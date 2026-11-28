@@ -13,6 +13,14 @@ import shopping from '@/features/lesson/art/level/shopping.webp';
 import keys from '@/features/reading/art/where-are-my-keys.webp';
 import umbrella from '@/features/reading/art/it-started-raining.webp';
 import books from '@/features/reading/art/at-the-library.webp';
+import readingCover1 from '@/features/reading/art/my-day.webp';
+import readingCover2 from '@/features/reading/art/my-trip-to-the-supermarket.webp';
+import readingCover3 from '@/features/reading/art/where-is-my-phone.webp';
+import readingCover4 from '@/features/reading/art/at-the-coffee-shop.webp';
+import readingCover5 from '@/features/reading/art/little-kitten.webp';
+import readingCover6 from '@/features/reading/art/why-i-learn-chinese.webp';
+import readingCover7 from '@/features/reading/art/a-rainy-morning.webp';
+import readingCover8 from '@/features/reading/art/first-time-in-beijing.webp';
 import PageToolbar from '@/features/settings/PageToolbar.tsx';
 import {
   readingPath,
@@ -31,6 +39,14 @@ const covers = new Map([
   ['where-are-my-keys', keys],
   ['it-started-raining', umbrella],
   ['at-the-library', books],
+  ['my-day', readingCover1],
+  ['my-trip-to-the-supermarket', readingCover2],
+  ['where-is-my-phone', readingCover3],
+  ['at-the-coffee-shop', readingCover4],
+  ['little-kitten', readingCover5],
+  ['why-i-learn-chinese', readingCover6],
+  ['a-rainy-morning', readingCover7],
+  ['first-time-in-beijing', readingCover8],
 ]);
 
 // The distinct dictionary words of each story; stories are static, so this runs once.
@@ -74,6 +90,7 @@ function ReadingLibrary() {
                   </span>
                   <span className="reading-card-english">{story.titleEn}</span>
                   <span className="reading-card-meta">
+                    {story.level && <span>{story.level}</span>}
                     {story.lessons && (
                       <span>{t.readingLessons(...story.lessons)}</span>
                     )}

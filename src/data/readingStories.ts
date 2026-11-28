@@ -12,6 +12,7 @@ export type ReadingStory = {
   titleEn: string;
   titlePinyin: string;
   lessons?: readonly [first: number, last: number];
+  level?: string;
   lines: readonly ReadingLine[];
 };
 
@@ -623,6 +624,368 @@ const stories: readonly StorySource[] = [
         segmented: '安娜|笑|了|：“|我|就|借|这|本|吧|！”',
         pinyin: 'Ānnà xiào le: “Wǒ jiù jiè zhè běn ba!”',
         en: 'Anna smiles. “I’ll borrow this one!”',
+      },
+    ],
+  },
+  {
+    id: 'my-day',
+    level: 'HSK 1',
+    titleZh: '我的一天',
+    titleEn: 'My Day',
+    titlePinyin: 'Wǒ de yì tiān',
+    lines: [
+      {
+        segmented: '我|每天|七|点|起床|。',
+        pinyin: 'Wǒ měitiān qī diǎn qǐchuáng.',
+        en: 'I get up at seven every day.',
+      },
+      {
+        segmented: '早上|我|喝|茶|，|吃|鸡蛋|。',
+        pinyin: 'Zǎoshang wǒ hē chá, chī jīdàn.',
+        en: 'In the morning, I drink tea and eat an egg.',
+      },
+      {
+        segmented: '八|点|我|去|工作|。',
+        pinyin: 'Bā diǎn wǒ qù gōngzuò.',
+        en: 'At eight, I go to work.',
+      },
+      {
+        segmented: '中午|我|和|朋友|一起|吃饭|。',
+        pinyin: 'Zhōngwǔ wǒ hé péngyou yìqǐ chīfàn.',
+        en: 'At noon, I eat with a friend.',
+      },
+      {
+        segmented: '下午|我|在|家|工作|。',
+        pinyin: 'Xiàwǔ wǒ zài jiā gōngzuò.',
+        en: 'In the afternoon, I work at home.',
+      },
+      {
+        segmented: '晚上|我|学习|汉语|，|也|看|书|。',
+        pinyin: 'Wǎnshang wǒ xuéxí Hànyǔ, yě kàn shū.',
+        en: 'In the evening, I study Chinese and read.',
+      },
+      {
+        segmented: '十|点|我|睡觉|。',
+        pinyin: 'Shí diǎn wǒ shuìjiào.',
+        en: 'I go to sleep at ten.',
+      },
+    ],
+  },
+  {
+    id: 'my-trip-to-the-supermarket',
+    level: 'HSK 1',
+    titleZh: '我去超市',
+    titleEn: 'Supermarket',
+    titlePinyin: 'Wǒ qù chāoshì',
+    lines: [
+      {
+        segmented: '今天|我|去|超市|买|东西|。',
+        pinyin: 'Jīntiān wǒ qù chāoshì mǎi dōngxi.',
+        en: 'Today I go to the supermarket to buy some things.',
+      },
+      {
+        segmented: '我|想|买|苹果|和|牛奶|。',
+        pinyin: 'Wǒ xiǎng mǎi píngguǒ hé niúnǎi.',
+        en: 'I want to buy apples and milk.',
+      },
+      {
+        segmented: '苹果|很|好|，|也|不|贵|。',
+        pinyin: 'Píngguǒ hěn hǎo, yě bú guì.',
+        en: 'The apples are good and not expensive.',
+      },
+      {
+        segmented: '我|买|了|三|个|苹果|和|一|瓶|牛奶|。',
+        pinyin: 'Wǒ mǎi le sān ge píngguǒ hé yì píng niúnǎi.',
+        en: 'I buy three apples and a bottle of milk.',
+      },
+      {
+        segmented: '妈妈|打电话|给|我|。',
+        pinyin: 'Māma dǎ diànhuà gěi wǒ.',
+        en: 'Mom calls me.',
+      },
+      {
+        segmented: '她|也|想|吃|香蕉|。',
+        pinyin: 'Tā yě xiǎng chī xiāngjiāo.',
+        en: 'She would also like some bananas.',
+      },
+      {
+        segmented: '我|买|了|香蕉|，|然后|回家|。',
+        pinyin: 'Wǒ mǎi le xiāngjiāo, ránhòu huí jiā.',
+        en: 'I buy bananas and then go home.',
+      },
+    ],
+  },
+  {
+    id: 'where-is-my-phone',
+    level: 'HSK 1+',
+    titleZh: '我的手机在哪儿？',
+    titleEn: 'Lost Phone',
+    titlePinyin: 'Wǒ de shǒujī zài nǎr?',
+    lines: [
+      {
+        segmented: '早上|我|想|给|朋友|打电话|。',
+        pinyin: 'Zǎoshang wǒ xiǎng gěi péngyou dǎ diànhuà.',
+        en: 'In the morning, I want to call my friend.',
+      },
+      {
+        segmented: '可是|我|的|手机|在|哪儿|？',
+        pinyin: 'Kěshì wǒ de shǒujī zài nǎr?',
+        en: 'But where is my phone?',
+      },
+      {
+        segmented: '我|看|桌子|上|，|没有|手机|。',
+        pinyin: 'Wǒ kàn zhuōzi shàng, méiyǒu shǒujī.',
+        en: 'I look on the table. The phone is not there.',
+      },
+      {
+        segmented: '我|看|包|里|，|也|没有|。',
+        pinyin: 'Wǒ kàn bāo lǐ, yě méiyǒu.',
+        en: 'I look in my bag. It is not there either.',
+      },
+      {
+        segmented: '我|问|妈妈|：“|你|看见|我|的|手机|了|吗|？”',
+        pinyin: 'Wǒ wèn māma: “Nǐ kànjiàn wǒ de shǒujī le ma?”',
+        en: 'I ask Mom, “Have you seen my phone?”',
+      },
+      {
+        segmented: '妈妈|说|：“|你|的|手机|在|床|上|。”',
+        pinyin: 'Māma shuō: “Nǐ de shǒujī zài chuáng shàng.”',
+        en: 'Mom says, “Your phone is on the bed.”',
+      },
+      {
+        segmented: '我|找到|手机|了|，|很|高兴|。',
+        pinyin: 'Wǒ zhǎodào shǒujī le, hěn gāoxìng.',
+        en: 'I find my phone and feel very happy.',
+      },
+    ],
+  },
+  {
+    id: 'at-the-coffee-shop',
+    level: 'HSK 1+',
+    titleZh: '在咖啡店',
+    titleEn: 'Coffee Shop',
+    titlePinyin: 'Zài kāfēidiàn',
+    lines: [
+      {
+        segmented: '今天|下午|我|和|朋友|去|咖啡店|。',
+        pinyin: 'Jīntiān xiàwǔ wǒ hé péngyou qù kāfēidiàn.',
+        en: 'This afternoon my friend and I go to a coffee shop.',
+      },
+      {
+        segmented: '我|想|喝|一|杯|咖啡|。',
+        pinyin: 'Wǒ xiǎng hē yì bēi kāfēi.',
+        en: 'I would like a cup of coffee.',
+      },
+      {
+        segmented: '朋友|不|喝|咖啡|，|她|想|喝|茶|。',
+        pinyin: 'Péngyou bù hē kāfēi, tā xiǎng hē chá.',
+        en: 'My friend does not drink coffee. She would like tea.',
+      },
+      {
+        segmented: '我们|也|买|了|一|个|蛋糕|。',
+        pinyin: 'Wǒmen yě mǎi le yí ge dàngāo.',
+        en: 'We also buy a cake.',
+      },
+      {
+        segmented: '蛋糕|很|好吃|，|咖啡|也|很|好|喝|。',
+        pinyin: 'Dàngāo hěn hǎochī, kāfēi yě hěn hǎo hē.',
+        en: 'The cake is delicious, and the coffee tastes good too.',
+      },
+      {
+        segmented: '我们|在|咖啡店|说话|，|看|书|。',
+        pinyin: 'Wǒmen zài kāfēidiàn shuōhuà, kàn shū.',
+        en: 'We talk and read at the coffee shop.',
+      },
+      {
+        segmented: '今天|我们|都|很|高兴|。',
+        pinyin: 'Jīntiān wǒmen dōu hěn gāoxìng.',
+        en: 'We are both very happy today.',
+      },
+    ],
+  },
+  {
+    id: 'little-kitten',
+    level: 'HSK 1+',
+    titleZh: '门外的小猫',
+    titleEn: 'Little Kitten',
+    titlePinyin: 'Mén wài de xiǎo māo',
+    lines: [
+      {
+        segmented: '今天|早上|，|我|在|门口|看见|一|只|小猫|。',
+        pinyin: 'Jīntiān zǎoshang, wǒ zài ménkǒu kànjiàn yì zhī xiǎo māo.',
+        en: 'This morning, I see a kitten by the door.',
+      },
+      {
+        segmented: '小猫|很|小|，|也|很|可爱|。',
+        pinyin: 'Xiǎo māo hěn xiǎo, yě hěn kě’ài.',
+        en: 'The kitten is very small and cute.',
+      },
+      {
+        segmented: '它|的|眼睛|很|大|。',
+        pinyin: 'Tā de yǎnjing hěn dà.',
+        en: 'Its eyes are big.',
+      },
+      {
+        segmented: '我|给|它|一|些|水|和|吃的|。',
+        pinyin: 'Wǒ gěi tā yìxiē shuǐ hé chī de.',
+        en: 'I give it some water and food.',
+      },
+      {
+        segmented: '小猫|吃|了|东西|，|坐|在|我|旁边|。',
+        pinyin: 'Xiǎo māo chī le dōngxi, zuò zài wǒ pángbiān.',
+        en: 'The kitten eats and sits beside me.',
+      },
+      {
+        segmented: '我|问|妈妈|：“|我们|可以|让|它|住|在|家|里|吗|？”',
+        pinyin: 'Wǒ wèn māma: “Wǒmen kěyǐ ràng tā zhù zài jiā lǐ ma?”',
+        en: 'I ask Mom, “Can we let it live at home?”',
+      },
+      {
+        segmented: '妈妈|说|：“|可以|，|我们|先|找找|它|的|家人|。”',
+        pinyin: 'Māma shuō: “Kěyǐ, wǒmen xiān zhǎozhao tā de jiārén.”',
+        en: 'Mom says, “Yes. Let’s first look for its family.”',
+      },
+      {
+        segmented: '我们|一起|照顾|小猫|。',
+        pinyin: 'Wǒmen yìqǐ zhàogù xiǎo māo.',
+        en: 'We take care of the kitten together.',
+      },
+    ],
+  },
+  {
+    id: 'why-i-learn-chinese',
+    level: 'HSK 1–2',
+    titleZh: '我为什么学汉语？',
+    titleEn: 'Learning Chinese',
+    titlePinyin: 'Wǒ wèishénme xué Hànyǔ?',
+    lines: [
+      {
+        segmented: '朋友|问|我|：“|你|为什么|学|汉语|？”',
+        pinyin: 'Péngyou wèn wǒ: “Nǐ wèishénme xué Hànyǔ?”',
+        en: 'A friend asks me, “Why do you study Chinese?”',
+      },
+      {
+        segmented: '我|说|：“|因为|我|觉得|汉语|很|有意思|。”',
+        pinyin: 'Wǒ shuō: “Yīnwèi wǒ juéde Hànyǔ hěn yǒuyìsi.”',
+        en: 'I say, “Because I find Chinese very interesting.”',
+      },
+      {
+        segmented: '我|喜欢|看|汉字|，|也|喜欢|写|汉字|。',
+        pinyin: 'Wǒ xǐhuan kàn Hànzì, yě xǐhuan xiě Hànzì.',
+        en: 'I like looking at Chinese characters and writing them.',
+      },
+      {
+        segmented: '每天|我|学|几|个|新|词|。',
+        pinyin: 'Měitiān wǒ xué jǐ ge xīn cí.',
+        en: 'Every day I learn a few new words.',
+      },
+      {
+        segmented: '有时候|我|听|中文|，|有时候|我|读|故事|。',
+        pinyin: 'Yǒushíhou wǒ tīng Zhōngwén, yǒushíhou wǒ dú gùshi.',
+        en: 'Sometimes I listen to Chinese, and sometimes I read stories.',
+      },
+      {
+        segmented: '汉语|有|一点|难|，|但是|我|不|着急|。',
+        pinyin: 'Hànyǔ yǒu yìdiǎn nán, dànshì wǒ bù zháojí.',
+        en: 'Chinese is a little difficult, but I am not in a hurry.',
+      },
+      {
+        segmented: '我|希望|以后|能|用|汉语|和|朋友|聊天|。',
+        pinyin: 'Wǒ xīwàng yǐhòu néng yòng Hànyǔ hé péngyou liáotiān.',
+        en: 'I hope to chat with friends in Chinese one day.',
+      },
+    ],
+  },
+  {
+    id: 'a-rainy-morning',
+    level: 'HSK 1–2',
+    titleZh: '一个下雨的早上',
+    titleEn: 'Rainy Morning',
+    titlePinyin: 'Yí ge xiàyǔ de zǎoshang',
+    lines: [
+      {
+        segmented: '今天|早上|，|我|想|去|公园|走走|。',
+        pinyin: 'Jīntiān zǎoshang, wǒ xiǎng qù gōngyuán zǒuzou.',
+        en: 'This morning, I want to take a walk in the park.',
+      },
+      {
+        segmented: '我|看|了|看|窗外|，|天|很|黑|。',
+        pinyin: 'Wǒ kàn le kan chuāngwài, tiān hěn hēi.',
+        en: 'I look out of the window. The sky is dark.',
+      },
+      {
+        segmented: '一会儿|就|下雨|了|。',
+        pinyin: 'Yíhuìr jiù xiàyǔ le.',
+        en: 'Soon it starts raining.',
+      },
+      {
+        segmented: '我|没有|出门|，|先|在|家|喝|了|一|杯|茶|。',
+        pinyin: 'Wǒ méiyǒu chūmén, xiān zài jiā hē le yì bēi chá.',
+        en: 'I stay at home and have a cup of tea first.',
+      },
+      {
+        segmented: '朋友|给|我|打电话|，|问|我|要不要|一起|吃|早饭|。',
+        pinyin: 'Péngyou gěi wǒ dǎ diànhuà, wèn wǒ yào bu yào yìqǐ chī zǎofàn.',
+        en: 'My friend calls and asks if I would like to have breakfast together.',
+      },
+      {
+        segmented: '我|拿|了|伞|，|走|到|咖啡店|。',
+        pinyin: 'Wǒ ná le sǎn, zǒu dào kāfēidiàn.',
+        en: 'I take an umbrella and walk to the coffee shop.',
+      },
+      {
+        segmented: '我们|吃饭|、|聊天|，|等|雨|停|了|再|去|公园|。',
+        pinyin: 'Wǒmen chīfàn, liáotiān, děng yǔ tíng le zài qù gōngyuán.',
+        en: 'We eat and chat, then go to the park after the rain stops.',
+      },
+    ],
+  },
+  {
+    id: 'first-time-in-beijing',
+    level: 'HSK 2',
+    titleZh: '第一次去北京',
+    titleEn: 'First Time in Beijing',
+    titlePinyin: 'Dì yī cì qù Běijīng',
+    lines: [
+      {
+        segmented: '今年|我|第一次|去|北京|。',
+        pinyin: 'Jīnnián wǒ dì yī cì qù Běijīng.',
+        en: 'This year I visit Beijing for the first time.',
+      },
+      {
+        segmented: '我|坐|飞机|到|北京|，|朋友|来|机场|接|我|。',
+        pinyin: 'Wǒ zuò fēijī dào Běijīng, péngyou lái jīchǎng jiē wǒ.',
+        en: 'I fly to Beijing, and my friend meets me at the airport.',
+      },
+      {
+        segmented: '我们|先|坐|地铁|去|酒店|放|行李|。',
+        pinyin: 'Wǒmen xiān zuò dìtiě qù jiǔdiàn fàng xíngli.',
+        en: 'First we take the subway to the hotel to drop off my luggage.',
+      },
+      {
+        segmented: '下午|我们|去|公园|，|拍|了|很多|照片|。',
+        pinyin: 'Xiàwǔ wǒmen qù gōngyuán, pāi le hěn duō zhàopiàn.',
+        en: 'In the afternoon we go to a park and take many photos.',
+      },
+      {
+        segmented: '我|想|用|汉语|买|一|杯|茶|。',
+        pinyin: 'Wǒ xiǎng yòng Hànyǔ mǎi yì bēi chá.',
+        en: 'I want to buy a cup of tea in Chinese.',
+      },
+      {
+        segmented: '店员|听懂|了|我|说|的|话|，|我|很|高兴|。',
+        pinyin: 'Diànyuán tīngdǒng le wǒ shuō de huà, wǒ hěn gāoxìng.',
+        en: 'The shop assistant understands what I say, and I am very happy.',
+      },
+      {
+        segmented: '晚上|朋友|请|我|吃|北京烤鸭|。',
+        pinyin: 'Wǎnshang péngyou qǐng wǒ chī Běijīng kǎoyā.',
+        en: 'In the evening, my friend treats me to Peking duck.',
+      },
+      {
+        segmented: '这|是|很|开心|的|一天|。',
+        pinyin: 'Zhè shì hěn kāixīn de yì tiān.',
+        en: 'It is a very happy day.',
       },
     ],
   },
