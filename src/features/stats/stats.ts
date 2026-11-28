@@ -2,7 +2,6 @@
 // nothing here is stored, so it never gets out of step with the data it reads.
 import { dayKey } from '@/domain/daily.ts';
 import type { Grade } from '@/domain/grading.ts';
-import { DAY_MS } from '@/domain/srs.ts';
 import type { HskWord } from '@/domain/types.ts';
 import type { DayActivity, Progress } from '@/features/progress/progress.ts';
 import type { WordStatuses } from '@/features/vocabulary/vocabularyStore.ts';
@@ -138,13 +137,11 @@ export function activityCalendar(
   return columns;
 }
 
-// Totals over the last `days` days, today included.
-export function activityTotals(p: Progress, now: number, days: number) {
-  const oldest = dayKey(now - (days - 1) * DAY_MS);
-  const today = dayKey(now);
+// Totals over the days a calendar shows, so the summary always matches what is drawn.
+export function activityTotals(calendar: readonly CalendarDay[][]) {
   const totals = { activeDays: 0, xp: 0, chars: 0, answers: 0 };
-  for (const [day, a] of Object.entries(p.history ?? {})) {
-    if (day < oldest || day > today) continue;
+  for (const { activity: a } of calendar.flat()) {
+    if (!a) continue;
     if (a.xp || a.chars || a.answers) totals.activeDays++;
     totals.xp += a.xp;
     totals.chars += a.chars;

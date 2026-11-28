@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
+import { dayKey } from '@/domain/daily.ts';
 import { _resetProgressCache } from '@/features/progress/progressStore.ts';
 import StatsPage from '@/features/stats/StatsPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
@@ -25,6 +26,39 @@ it('shows empty statistics for a new learner', () => {
   expect(screen.getByText(t.stats.historyNote)).toBeTruthy();
   expect(screen.getByText(t.stats.reviewEmpty)).toBeTruthy();
   expect(screen.getAllByText(t.stats.recentEmpty)).toHaveLength(2);
+});
+
+it('uses the selected activity period in both the calendar and the summary', () => {
+  const sixWeeksAgo = new Date();
+  sixWeeksAgo.setDate(sixWeeksAgo.getDate() - 42);
+  localStorage.setItem(
+    'hanzi:progress',
+    JSON.stringify({
+      version: 2,
+      chars: {},
+      lessons: {},
+      history: {
+        [dayKey(sixWeeksAgo.getTime())]: { xp: 12, chars: 0, answers: 1 },
+      },
+    }),
+  );
+  page();
+  expect(screen.getByText(t.stats.activeDaysValue(1, 12))).toBeTruthy();
+  expect(
+    screen.getByRole('img', { name: t.stats.activityLabel(1, 12) }),
+  ).toBeTruthy();
+
+  fireEvent.change(
+    screen.getByRole('combobox', { name: t.stats.activityPeriod }),
+    {
+      target: { value: '4' },
+    },
+  );
+
+  expect(screen.getByText(t.stats.activeDaysValue(0, 4))).toBeTruthy();
+  expect(
+    screen.getByRole('img', { name: t.stats.activityLabel(0, 4) }),
+  ).toBeTruthy();
 });
 
 it('shows written characters, word statuses and the review link', () => {

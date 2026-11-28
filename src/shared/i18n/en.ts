@@ -128,6 +128,8 @@ export const t = {
     activeDays: 'Active days',
     activeDaysValue: (n: number, weeks: number) => `${n} in ${weeks} weeks`,
     activity: 'Activity',
+    activityPeriod: 'Activity period',
+    lastWeeks: (weeks: number) => `Last ${weeks} weeks`,
     activityLabel: (days: number, weeks: number) =>
       `${count(days, 'active day')} in the last ${weeks} weeks`,
     dayTitle: (day: string, xp: number, chars: number, answers: number) =>
@@ -137,6 +139,7 @@ export const t = {
     historyNote:
       'Activity is recorded from the first practice after this update.',
     words: 'Words',
+    wordDetails: 'View details',
     wordsKnown: 'Known',
     wordsLearning: 'Learning',
     wordsNew: 'New',
@@ -147,12 +150,13 @@ export const t = {
     characters: 'Characters',
     charsWritten: 'Written',
     charsMastered: 'Three stars',
+    viewPractice: 'View practice',
     hsk1: 'HSK 1 coverage',
-    hsk1Words: (n: number, total: number) => `Words known: ${n} of ${total}`,
-    hsk1WordsWritten: (n: number, total: number) =>
-      `Words written: ${n} of ${total}`,
-    hsk1Chars: (n: number, total: number) =>
-      `Characters written: ${n} of ${total}`,
+    viewHsk1: 'View HSK 1',
+    hsk1Words: 'Words known',
+    hsk1WordsWritten: 'Words written',
+    hsk1Chars: 'Characters written',
+    coverageValue: (n: number, total: number) => `${n} / ${total}`,
     recent: 'Recently written',
     weak: 'Needs work',
     weakEmpty: 'Every character you wrote has three stars.',
@@ -161,6 +165,7 @@ export const t = {
     reviewCount: (n: number) => `${count(n, 'item')} ready to review`,
     reviewEmpty: 'Nothing to review right now.',
     reviewStart: 'Review now',
+    reviewOpen: 'Open review',
     charLabel: (char: string, stars: number, attempts: number) =>
       `${char}: ${stars} of 3 stars, ${count(attempts, 'attempt')}`,
   },

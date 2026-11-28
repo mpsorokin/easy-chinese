@@ -151,14 +151,20 @@ describe('activity', () => {
     expect(weeks[1]![2]!.activity?.xp).toBe(40);
   });
 
-  it('sums the last days', () => {
-    expect(activityTotals(p, NOW, 7)).toEqual({
+  it('sums the days the calendar shows', () => {
+    expect(activityTotals(activityCalendar(p, NOW, 2))).toEqual({
       activeDays: 2,
       xp: 45,
       chars: 1,
       answers: 0,
     });
-    expect(activityTotals(p, NOW, 1).activeDays).toBe(1);
+    // This week only (Monday 23rd to today): XP from the 18th is left out.
+    const thisWeek = activityCalendar(
+      logActivity(p, NOW - 7 * DAY_MS, { xp: 9 }),
+      NOW,
+      1,
+    );
+    expect(activityTotals(thisWeek).xp).toBe(45);
   });
 
   it('shades days against the goal', () => {
