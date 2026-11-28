@@ -112,9 +112,12 @@ function StoryWordCard({
               {t.readingNoSpeech}
             </p>
           ) : (
-            pronunciation.playback === 'error' && (
+            (pronunciation.playback === 'error' ||
+              pronunciation.playback === 'no-voice') && (
               <p className="story-word-audio-message" role="status">
-                {t.readingWordAudioError}
+                {pronunciation.playback === 'no-voice'
+                  ? t.readingNoChineseVoice
+                  : t.readingWordAudioError}
               </p>
             )
           )}

@@ -242,7 +242,13 @@ export default function StoryReader({
         {!audio.supported ? (
           <p role="status">{t.readingNoSpeech}</p>
         ) : (
-          audio.error && <p role="status">{t.readingAudioError}</p>
+          audio.error && (
+            <p role="status">
+              {audio.error === 'no-voice'
+                ? t.readingNoChineseVoice
+                : t.readingAudioError}
+            </p>
+          )
         )}
       </section>
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { speakChinese } from '@/shared/lib/speech.ts';
 
-type Playback = 'idle' | 'playing' | 'error';
+type Playback = 'idle' | 'playing' | 'error' | 'no-voice';
 
 // Says one word aloud: toggle() plays it or stops it. Speech is stopped on unmount, and
 // callbacks of an utterance that was stopped or replaced are ignored.
@@ -32,7 +32,8 @@ export function useWordPronunciation() {
     current.stop = speakChinese(text, {
       onEnd: () => finish('idle'),
       onStop: () => finish('idle'),
-      onError: () => finish('error'),
+      onError: (failure) =>
+        finish(failure === 'no-voice' ? 'no-voice' : 'error'),
     });
   }
 

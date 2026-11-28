@@ -138,7 +138,7 @@ it('reports a synthesis error', () => {
   act(() => result.current.toggle());
   speech.fail('synthesis-failed');
   expect(result.current.playing).toBe(false);
-  expect(result.current.error).toBe(true);
+  expect(result.current.error).toBe('failed');
 });
 
 it('stops speaking when the reader closes', () => {

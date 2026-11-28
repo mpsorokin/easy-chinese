@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { canSpeak, speakChinese, stopSpeaking } from '@/shared/lib/speech.ts';
+import {
+  canSpeak,
+  speakChinese,
+  stopSpeaking,
+  type SpeechFailure,
+} from '@/shared/lib/speech.ts';
 
 // Speech rates for SpeechSynthesisUtterance.rate (1 is the voice's normal speed).
 export const readingSpeeds = [0.5, 0.65, 0.8, 1, 1.25] as const;
@@ -15,7 +20,7 @@ export function useStoryAudio(
   const supported = canSpeak();
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<SpeechFailure | false>(false);
   const [repeat, setRepeat] = useState(false);
   const [speed, setSpeed] = useState(1);
   // Speech callbacks outlive the render that created them: read settings through refs,
@@ -60,10 +65,10 @@ export function useStoryAudio(
       onStop: () => {
         if (request.current === token) setPlaying(false);
       },
-      onError: () => {
+      onError: (failure) => {
         if (request.current !== token) return;
         pause();
-        setError(true);
+        setError(failure);
       },
     });
   }

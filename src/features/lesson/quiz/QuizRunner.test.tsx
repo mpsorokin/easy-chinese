@@ -116,7 +116,7 @@ it('waits for playback before accepting an English answer and revealing the text
       .getByRole('button', { name: 'Playing…' })
       .getAttribute('aria-disabled'),
   ).toBe('true');
-  act(() => speak.mock.lastCall?.[1]?.onError?.());
+  act(() => speak.mock.lastCall?.[1]?.onError?.('failed'));
   expect(screen.getByText(/Speech could not play/)).toBeTruthy();
   expect(hello.disabled).toBe(true);
   tap('Play audio');

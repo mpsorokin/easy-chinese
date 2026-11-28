@@ -70,6 +70,8 @@ export const t = {
   readingSpeed: 'Playback speed',
   readingAudioError: 'Speech could not play. Try pressing Play again.',
   readingNoSpeech: 'This browser cannot read text aloud.',
+  readingNoChineseVoice:
+    'This browser has no Chinese voice. Add the Chinese (Simplified) voice in your system speech settings, then restart the browser.',
   readingCoverage: (known: number, fresh: number) =>
     `${known}% known · ${count(fresh, 'new word')}`,
   vocabulary: 'My Vocabulary',
