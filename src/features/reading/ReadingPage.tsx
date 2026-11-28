@@ -10,6 +10,9 @@ import dinner from '@/features/lesson/art/exercises/dinner.webp';
 import phone from '@/features/lesson/art/exercises/smartphone.webp';
 import groceries from '@/features/lesson/art/exercises/groceries.webp';
 import shopping from '@/features/lesson/art/level/shopping.webp';
+import keys from '@/features/reading/art/where-are-my-keys.webp';
+import umbrella from '@/features/reading/art/it-started-raining.webp';
+import books from '@/features/reading/art/at-the-library.webp';
 import PageToolbar from '@/features/settings/PageToolbar.tsx';
 import {
   readingPath,
@@ -25,6 +28,9 @@ const covers = new Map([
   ['an-expensive-phone', phone],
   ['today-at-the-supermarket', groceries],
   ['lets-go-to-the-supermarket', shopping],
+  ['where-are-my-keys', keys],
+  ['it-started-raining', umbrella],
+  ['at-the-library', books],
 ]);
 
 // The distinct dictionary words of each story; stories are static, so this runs once.
