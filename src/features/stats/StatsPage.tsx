@@ -6,7 +6,7 @@ import { DAILY_GOAL, currentStreak, todayXp } from '@/domain/daily.ts';
 import { dueItems } from '@/domain/srs.ts';
 import { writingSummary } from '@/domain/wordWriting.ts';
 import { useProgress } from '@/features/progress/useProgress.ts';
-import PageToolbar from '@/features/settings/PageToolbar.tsx';
+import StudyPageHeader from '@/features/settings/StudyPageHeader.tsx';
 import {
   activityCalendar,
   activityLevel,
@@ -155,22 +155,14 @@ export default function StatsPage() {
   );
 
   return (
-    <main className="app page-frame stats-page">
-      <header className="page-header stats-hero">
-        <PageToolbar back={{ to: '/', children: t.homeLabel }}>
-          <WriteIcon name="chevron" className="stats-breadcrumb" />
-          <Link className="toolbar-link" to={vocabularyPath}>
-            {t.vocabulary}
-          </Link>
-        </PageToolbar>
-        <h1>
-          <span className="stats-hero-icon">
-            <WriteIcon name="chart" strokeWidth={3.4} />
-          </span>
-          {t.stats.title}
-        </h1>
-        <p>{t.stats.description}</p>
-      </header>
+    <main className="app page-frame study-page stats-page">
+      <StudyPageHeader
+        title={t.stats.title}
+        description={t.stats.description}
+        icon="chart"
+        iconStrokeWidth={3.4}
+        link={{ to: vocabularyPath, label: t.vocabulary }}
+      />
 
       <dl className="stats-tiles stats-summary">
         <Stat
@@ -195,7 +187,7 @@ export default function StatsPage() {
       </dl>
 
       <section
-        className="stats-card stats-activity"
+        className="study-card stats-card stats-activity"
         aria-labelledby="stats-activity"
       >
         <SectionHeading
@@ -259,7 +251,10 @@ export default function StatsPage() {
         </div>
       </section>
 
-      <section className="stats-card stats-words" aria-labelledby="stats-words">
+      <section
+        className="study-card stats-card stats-words"
+        aria-labelledby="stats-words"
+      >
         <SectionHeading
           id="stats-words"
           icon="book"
@@ -303,7 +298,7 @@ export default function StatsPage() {
       </section>
 
       <section
-        className="stats-card stats-writing"
+        className="study-card stats-card stats-writing"
         aria-labelledby="stats-word-writing"
       >
         <SectionHeading
@@ -335,7 +330,7 @@ export default function StatsPage() {
       </section>
 
       <section
-        className="stats-card stats-coverage"
+        className="study-card stats-card stats-coverage"
         aria-labelledby="stats-hsk1"
       >
         <SectionHeading
@@ -373,7 +368,7 @@ export default function StatsPage() {
       </section>
 
       <section
-        className="stats-card stats-characters"
+        className="study-card stats-card stats-characters"
         aria-labelledby="stats-chars"
       >
         <SectionHeading
@@ -418,7 +413,7 @@ export default function StatsPage() {
       </section>
 
       <section
-        className="stats-card stats-review"
+        className="study-card stats-card stats-review"
         aria-labelledby="stats-review"
       >
         <SectionHeading

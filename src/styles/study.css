@@ -1,0 +1,175 @@
+.study-page {
+  --study-ink: #382a24;
+  --study-muted: #64534a;
+  --study-panel: #fffdfa;
+  --study-panel-edge: #e3d3c5;
+  --study-line: #e1d4c9;
+  --study-rose: #a34b4b;
+  --study-violet: #65549a;
+  --study-jade: #386c52;
+  --study-gold: #926023;
+  --study-slate: #645771;
+  --study-action: #954332;
+  --study-icon: #a35743;
+  --study-shadow: 0 6px 18px rgb(84 47 31 / 6%);
+  --study-radius: clamp(17px, 2.5vw, 23px);
+  --study-gutter: clamp(15px, 2.7vw, 27px);
+  max-width: 960px;
+  gap: clamp(13px, 2.05vw, 20px);
+  padding-block: 0 36px;
+  color: var(--study-ink);
+}
+
+:root[data-theme='dark'] .study-page {
+  --study-ink: #fff3e8;
+  --study-muted: #e2cec5;
+  --study-panel: #242634;
+  --study-panel-edge: #575466;
+  --study-line: #4f4d5d;
+  --study-rose: #ffb7ad;
+  --study-violet: #cbb9ff;
+  --study-jade: #9ed9ad;
+  --study-gold: #ffc280;
+  --study-slate: #e5c5b2;
+  --study-action: #ffd1bc;
+  --study-icon: #ffc1a8;
+  --study-shadow: 0 8px 20px rgb(5 8 17 / 26%);
+}
+
+:root:has(.study-page) {
+  --page-background: #faf5ee;
+}
+
+:root[data-theme='dark']:has(.study-page) {
+  --page-background: #151923;
+}
+
+.study-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(154px, 21vw, 187px);
+}
+
+.study-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: 15%;
+  inset-inline-end: calc(-1 * var(--page-gutter));
+  background: var(--study-hero-art) right bottom / cover no-repeat;
+  background-position: right 12%;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 44%),
+    linear-gradient(#000 62%, transparent);
+  mask-composite: intersect;
+  opacity: 0.9;
+  pointer-events: none;
+  content: '';
+}
+
+.study-hero .theme-toolbar {
+  gap: 9px;
+}
+
+.study-hero .back-link,
+.study-hero .toolbar-link {
+  color: var(--study-ink);
+  font-size: 0.94rem;
+}
+
+.study-hero .back-link svg,
+.study-breadcrumb {
+  color: var(--study-action);
+}
+
+.study-breadcrumb {
+  width: 0.875rem;
+}
+
+.study-hero .theme-control {
+  border-color: var(--study-panel-edge);
+  background: color-mix(in srgb, var(--study-panel) 90%, transparent);
+  color: var(--study-ink);
+}
+
+.study-hero .theme-control::before {
+  background: color-mix(in srgb, var(--study-rose) 19%, var(--study-panel));
+}
+
+.study-hero .theme-control .is-active {
+  color: var(--study-rose);
+}
+
+.study-hero h1 {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 17px);
+  margin: clamp(15px, 3vw, 25px) 0 7px;
+  font:
+    700 clamp(2.35rem, 6.9vw, 3.65rem) / 1.04 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.025em;
+}
+
+.study-hero-icon {
+  display: grid;
+  width: 0.94em;
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border: 1px solid
+    color-mix(in srgb, var(--study-rose) 32%, var(--study-panel-edge));
+  border-radius: 0.28em;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--study-rose) 24%, var(--study-panel)),
+    var(--study-panel)
+  );
+  color: var(--study-rose);
+  box-shadow: var(--study-shadow);
+}
+
+.study-hero-icon .write-icon {
+  width: 0.66em;
+  height: 0.66em;
+}
+
+.study-hero p {
+  max-width: 33rem;
+  padding-bottom: 11px;
+  font-size: clamp(0.95rem, 2.3vw, 1.15rem);
+}
+
+/* The panel every block of a study page sits on. */
+.study-card {
+  border: 1px solid var(--study-panel-edge);
+  border-radius: var(--study-radius);
+  background:
+    radial-gradient(
+      ellipse at 10% 115%,
+      color-mix(in srgb, var(--study-rose) 8%, transparent),
+      transparent 67%
+    ),
+    var(--study-panel);
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 7%),
+    var(--study-shadow);
+}
+
+.study-page :where(a, button, input, select):focus-visible {
+  outline-color: var(--study-action);
+}
+
+@media (width <= 670px) {
+  .study-hero p {
+    width: min(88%, 29rem);
+  }
+
+  .study-hero::before {
+    inset-inline-start: 18%;
+    mask-image:
+      linear-gradient(90deg, transparent 5%, #000 59%),
+      linear-gradient(#000 44%, transparent);
+  }
+}

@@ -75,6 +75,7 @@ export const t = {
   vocabulary: 'My Vocabulary',
   vocabularyDescription: 'Track words as you read stories and study HSK.',
   vocabularySearch: 'Search Chinese, pinyin, or English',
+  vocabularySearchPlaceholder: 'Chinese, pinyin, or English',
   vocabularyFilter: 'Filter by word status',
   vocabularyAll: 'All words',
   vocabularyAllFilter: 'All',

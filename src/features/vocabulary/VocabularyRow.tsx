@@ -88,7 +88,7 @@ export default function VocabularyRow({
       ? t.wordWritten(written)
       : t.wordNotWritten;
   return (
-    <li>
+    <li className="study-card" data-word-status={status ?? 'new'}>
       <span className="vocabulary-entry">
         <b
           className="vocabulary-hanzi"
@@ -102,25 +102,24 @@ export default function VocabularyRow({
         </span>
         <span className="vocabulary-meaning">{en}</span>
         <PracticeBadges grade={wordGrade ?? written} label={label} box={box} />
-        <span className="vocabulary-writing-link">
-          <Link to={vocabularyWritingPath(w)}>
-            {active
-              ? t.wordWritingContinue(
-                  active.passes.length,
-                  WORD_WRITING_OUTLINES.length,
-                )
-              : t.wordWritingStart}
-          </Link>
-          {writing !== 'new' && (
-            <span>
-              {writing === 'learned'
-                ? t.wordWritingLearned
-                : t.wordWritingKnown}
-            </span>
-          )}
-        </span>
       </span>
-      <span className="vocabulary-status" data-word-status={status ?? 'new'}>
+      <span className="vocabulary-writing-link">
+        <Link to={vocabularyWritingPath(w)}>
+          <WriteIcon name="brush" />
+          {active
+            ? t.wordWritingContinue(
+                active.passes.length,
+                WORD_WRITING_OUTLINES.length,
+              )
+            : t.wordWritingStart}
+        </Link>
+        {writing !== 'new' && (
+          <span>
+            {writing === 'learned' ? t.wordWritingLearned : t.wordWritingKnown}
+          </span>
+        )}
+      </span>
+      <span className="vocabulary-status">
         <WordStatusControl
           word={w}
           status={status}

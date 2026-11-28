@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router';
 import { vocabulary } from '@/data/vocabulary.ts';
 import { searchVocabulary } from '@/features/vocabulary/searchVocabulary.ts';
 import {
@@ -7,7 +6,7 @@ import {
   wordStatuses,
   type WordStatus,
 } from '@/features/vocabulary/vocabularyStore.ts';
-import PageToolbar from '@/features/settings/PageToolbar.tsx';
+import StudyPageHeader from '@/features/settings/StudyPageHeader.tsx';
 import { useProgress } from '@/features/progress/useProgress.ts';
 import { writingStatus } from '@/domain/wordWriting.ts';
 import { useWordWritingJournals } from '@/features/word-writing/wordWritingStore.ts';
@@ -20,6 +19,12 @@ import '@/features/vocabulary/vocabulary.css';
 
 const filters = ['all', ...wordStatuses] as const;
 type Filter = (typeof filters)[number];
+const filterIcons = {
+  all: 'layers',
+  new: 'sparkles',
+  learning: 'graduation-cap',
+  known: 'circle-check',
+} as const satisfies Record<Filter, string>;
 const practiceFilters = ['any', 'written', 'unwritten'] as const;
 type PracticeFilter = (typeof practiceFilters)[number];
 
@@ -74,19 +79,15 @@ export default function VocabularyPage() {
   }
 
   return (
-    <main className="app page-frame vocabulary-page">
-      <header className="page-header">
-        <PageToolbar back={{ to: '/', children: t.homeLabel }}>
-          <Link className="toolbar-link" to={readingPath}>
-            {t.reading}
-          </Link>
-        </PageToolbar>
-        <div className="vocabulary-hero">
-          <h1>{t.vocabulary}</h1>
-          <p>{t.vocabularyDescription}</p>
-        </div>
-      </header>
-      <div className="vocabulary-controls">
+    <main className="app page-frame study-page vocabulary-page">
+      <StudyPageHeader
+        title={t.vocabulary}
+        description={t.vocabularyDescription}
+        icon="book"
+        iconStrokeWidth={2.3}
+        link={{ to: readingPath, label: t.reading }}
+      />
+      <div className="study-card vocabulary-controls">
         <div className="vocabulary-search" role="search">
           <WriteIcon name="search" />
           <input
@@ -94,13 +95,13 @@ export default function VocabularyPage() {
             type="search"
             value={query}
             aria-label={t.vocabularySearch}
-            placeholder={t.vocabularySearch}
+            placeholder={t.vocabularySearchPlaceholder}
             autoComplete="off"
             onChange={(event) => setQuery(event.target.value)}
           />
         </div>
         <div
-          className="vocabulary-filters"
+          className="vocabulary-filters vocabulary-status-filters"
           role="group"
           aria-label={t.vocabularyFilter}
           ref={filterGroup}
@@ -113,35 +114,38 @@ export default function VocabularyPage() {
               data-word-status={item}
               onClick={() => setFilter(item)}
             >
-              <span>
+              <span className="vocabulary-filter-label">
+                <WriteIcon name={filterIcons[item]} />
                 {item === 'all' ? t.vocabularyAllFilter : t.wordStatus[item]}
               </span>
               <span className="vocabulary-filter-count">{counts[item]}</span>
             </button>
           ))}
         </div>
-        <div
-          className="vocabulary-filters vocabulary-practice-filters"
-          role="group"
-          aria-label={t.vocabularyPracticeFilter}
-        >
-          {practiceFilters.map((item) => (
-            <button
-              type="button"
-              key={item}
-              aria-pressed={practice === item}
-              onClick={() => setPractice(item)}
-            >
-              {t.vocabularyPractice[item]}
-            </button>
-          ))}
+        <div className="vocabulary-filter-footer">
+          <div
+            className="vocabulary-filters vocabulary-practice-filters"
+            role="group"
+            aria-label={t.vocabularyPracticeFilter}
+          >
+            {practiceFilters.map((item) => (
+              <button
+                type="button"
+                key={item}
+                aria-pressed={practice === item}
+                onClick={() => setPractice(item)}
+              >
+                {t.vocabularyPractice[item]}
+              </button>
+            ))}
+          </div>
+          <p className="vocabulary-result-count" role="status">
+            {t.vocabularyResultCount(results.length, searching)}
+          </p>
         </div>
-        <p className="vocabulary-result-count" role="status">
-          {t.vocabularyResultCount(results.length, searching)}
-        </p>
       </div>
       {results.length === 0 && hiddenByPractice ? (
-        <section className="vocabulary-empty">
+        <section className="study-card vocabulary-empty">
           <h2>{t.vocabularyEmpty}</h2>
           <p>{t.vocabularyPracticeEmptyHint}</p>
           <button type="button" onClick={() => setPractice('any')}>
@@ -149,7 +153,7 @@ export default function VocabularyPage() {
           </button>
         </section>
       ) : results.length === 0 ? (
-        <section className="vocabulary-empty">
+        <section className="study-card vocabulary-empty">
           <h2>
             {searching ? t.vocabularyEmpty : t.vocabularyEmptyStatus[filter]}
           </h2>

@@ -1,67 +1,33 @@
 .vocabulary-page {
-  gap: clamp(12px, 2.4vw, 18px);
-  padding-block: 8px 36px;
+  --study-hero-art: url('../stats/art/day-calligraphy.webp');
 }
 
-.vocabulary-page .page-header {
-  display: grid;
-  gap: 12px;
+:root[data-theme='dark'] .vocabulary-page {
+  --study-hero-art: url('../stats/art/calligraphy-desk.webp');
 }
 
-.vocabulary-hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  min-height: clamp(116px, 19vw, 144px);
-  align-content: center;
-  gap: 5px;
-  overflow: hidden;
-  padding: clamp(16px, 3.2vw, 25px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: linear-gradient(110deg, var(--card) 35%, var(--accent-soft));
+.vocabulary-page .study-hero::before {
+  inset-inline-start: auto;
+  inline-size: min(56%, 510px);
+  background-position: right 57%;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 48%),
+    linear-gradient(transparent, #000 17%, #000 76%, transparent);
+  opacity: 0.96;
 }
 
-.vocabulary-hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: min(58%, 380px);
-  background:
-    url('../lesson/art/exercises/calligraphy.webp') right 35% bottom / auto 88%
-      no-repeat,
-    url('../home/art/plum-blossom.webp') right -4px top -28px / 56% auto
-      no-repeat;
-  mask-image: linear-gradient(to right, transparent, #000 32%);
-  opacity: 0.85;
-  pointer-events: none;
-  content: '';
+.vocabulary-page .study-hero h1 {
+  font-size: clamp(1.88rem, 6.3vw, 3.65rem);
 }
 
-[data-theme='dark'] .vocabulary-hero {
-  background: linear-gradient(110deg, var(--surface-raised) 35%, #583629);
-}
-
-[data-theme='dark'] .vocabulary-hero::before {
-  filter: var(--art-filter);
-}
-
-.vocabulary-hero h1 {
-  margin: 0;
-  font-size: clamp(1.75rem, 5.8vw, 2.6rem);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-}
-
-.vocabulary-hero p {
-  max-inline-size: 64%;
-  font-size: clamp(0.875rem, 2.1vw, 1rem);
-  text-wrap: pretty;
+.vocabulary-page .study-hero p {
+  max-width: 30rem;
 }
 
 .vocabulary-controls {
   display: grid;
-  gap: clamp(6px, 1.2vw, 9px);
+  gap: clamp(9px, 1.65vw, 15px);
+  padding: clamp(12px, 2.3vw, 20px);
 }
 
 .vocabulary-search {
@@ -71,134 +37,218 @@
 .vocabulary-search .write-icon {
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-start: 13px;
-  width: 18px;
-  height: 18px;
+  inset-inline-start: 14px;
+  width: 20px;
+  height: 20px;
   transform: translateY(-50%);
-  color: var(--accent-strong);
+  color: var(--study-icon);
   pointer-events: none;
 }
 
 .vocabulary-search input {
   width: 100%;
-  min-height: 48px;
-  padding: 8px 12px 8px 39px;
-  border: 1px solid var(--line);
+  min-height: 49px;
+  padding: 8px 13px 8px 44px;
+  border: 1px solid var(--study-panel-edge);
   border-radius: var(--radius-sm);
-  background: var(--card);
-  color: var(--ink);
+  background: color-mix(in srgb, var(--study-panel) 96%, var(--study-violet));
+  color: var(--study-ink);
   font: inherit;
   font-size: 1rem;
 }
 
 .vocabulary-search input::placeholder {
-  color: color-mix(in srgb, var(--ink) 70%, var(--card));
+  color: var(--study-muted);
   opacity: 1;
+}
+
+.vocabulary-page [data-word-status='new'] {
+  --vocabulary-tone: var(--study-gold);
+}
+
+.vocabulary-page [data-word-status='learning'] {
+  --vocabulary-tone: var(--study-violet);
+}
+
+.vocabulary-page [data-word-status='known'] {
+  --vocabulary-tone: var(--study-jade);
 }
 
 .vocabulary-filters {
   display: grid;
+  gap: clamp(5px, 1.3vw, 12px);
+}
+
+.vocabulary-status-filters {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
 }
 
 .vocabulary-filters button {
-  --filter-color: var(--word-mark, var(--accent-strong));
-  display: flex;
   min-height: 44px;
+  border: 1px solid var(--study-panel-edge);
+  color: var(--study-ink);
+}
+
+.vocabulary-status-filters button {
+  --filter-color: var(--vocabulary-tone, var(--study-rose));
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  justify-items: start;
+  gap: 5px;
+  padding: clamp(8px, 1.8vw, 14px);
+  border-color: color-mix(
+    in srgb,
+    var(--filter-color) 30%,
+    var(--study-panel-edge)
+  );
+  border-radius: clamp(12px, 2.1vw, 19px);
+  background:
+    radial-gradient(
+      ellipse at 100% 115%,
+      color-mix(in srgb, var(--filter-color) 20%, transparent),
+      transparent 75%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--filter-color) 12%, var(--study-panel)),
+      var(--study-panel)
+    );
+  text-align: start;
+}
+
+.vocabulary-filter-label {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 5px 4px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--card);
-  font-size: clamp(0.75rem, 2.15vw, 0.875rem);
-  font-weight: 650;
+  gap: clamp(4px, 1vw, 9px);
+  font-size: clamp(0.75rem, 1.8vw, 0.94rem);
+  line-height: 1.25;
 }
 
-.vocabulary-filters button:hover {
-  border-color: var(--filter-color);
-}
-
-.vocabulary-filters button[aria-pressed='true'] {
-  border-color: var(--filter-color);
-  background: color-mix(in srgb, var(--filter-color) 12%, var(--card));
+.vocabulary-filter-label .write-icon {
+  width: clamp(14px, 2.5vw, 24px);
+  height: auto;
+  color: var(--filter-color);
 }
 
 .vocabulary-filter-count {
-  color: color-mix(in srgb, var(--filter-color) 85%, var(--ink));
+  font-size: clamp(1.22rem, 3.4vw, 1.82rem);
+  font-weight: 725;
   font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.vocabulary-status-filters button:hover,
+.vocabulary-status-filters button[aria-pressed='true'] {
+  border-color: var(--filter-color);
+}
+
+.vocabulary-status-filters button[aria-pressed='true'] {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--filter-color) 24%, var(--study-panel)),
+    color-mix(in srgb, var(--filter-color) 9%, var(--study-panel))
+  );
+  box-shadow: inset 0 -2px
+    color-mix(in srgb, var(--filter-color) 65%, transparent);
+}
+
+.vocabulary-filter-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px 14px;
+}
+
+.vocabulary-practice-filters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.vocabulary-practice-filters button {
+  padding: 6px clamp(8px, 1.75vw, 17px);
+  border-radius: var(--radius-pill);
+  background: var(--study-panel);
+  font-size: clamp(0.76rem, 1.8vw, 0.875rem);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.vocabulary-practice-filters button:hover,
+.vocabulary-practice-filters button[aria-pressed='true'] {
+  border-color: var(--study-action);
+}
+
+.vocabulary-practice-filters button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--study-rose) 15%, var(--study-panel));
+  color: var(--study-action);
 }
 
 .vocabulary-result-count {
-  margin: 3px 2px 0;
-  color: color-mix(in srgb, var(--ink) 70%, var(--page-background));
-  font-size: 0.8125rem;
+  margin: 0;
+  color: var(--study-muted);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .vocabulary-list {
   display: grid;
-  gap: 8px;
+  gap: clamp(8px, 1.6vw, 13px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.vocabulary-writing-link {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
+.vocabulary-list > li {
+  display: grid;
+  min-width: 0;
+  min-height: 96px;
+  grid-template-areas: 'entry write status';
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 4px 12px;
-  font-size: 0.8125rem;
-}
-
-.vocabulary-writing-link a {
-  color: var(--ink);
-  font-weight: 650;
-}
-
-.vocabulary-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(8px, 2vw, 16px);
-  padding: clamp(10px, 2.2vw, 16px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--card);
+  gap: clamp(8px, 1.65vw, 16px);
+  padding: clamp(12px, 2.1vw, 18px);
 }
 
 .vocabulary-entry {
   display: grid;
   min-width: 0;
+  grid-area: entry;
   grid-template-areas: 'hanzi pinyin' 'hanzi meaning' 'hanzi practice';
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   align-content: center;
-  column-gap: clamp(8px, 2.2vw, 15px);
+  column-gap: clamp(10px, 2.2vw, 17px);
   overflow-wrap: anywhere;
 }
 
 .vocabulary-hanzi {
+  --tile-tone: var(--vocabulary-tone);
   display: grid;
-  min-height: clamp(52px, 10vw, 67px);
-  max-width: clamp(68px, 22vw, 160px);
+  min-height: clamp(53px, 10vw, 70px);
+  min-width: clamp(53px, 10vw, 70px);
+  max-width: clamp(67px, 25vw, 170px);
   grid-area: hanzi;
   place-items: center;
-  padding: 5px 7px;
-  border: 1px solid color-mix(in srgb, var(--grid) 75%, var(--line));
-  border-radius: 6px;
-  background-color: var(--accent-soft);
-  font-size: clamp(1.3rem, 3.5vw, 1.65rem);
+  padding: 5px 8px;
+  border: 1px solid
+    color-mix(in srgb, var(--tile-tone) 46%, var(--study-panel-edge));
+  border-radius: clamp(10px, 1.8vw, 14px);
+  background-color: color-mix(
+    in srgb,
+    var(--tile-tone) 12%,
+    var(--study-panel)
+  );
+  color: var(--study-ink);
+  font-size: clamp(1.29rem, 3.5vw, 1.75rem);
   line-height: 1.25;
   text-align: center;
 }
 
 .vocabulary-hanzi[data-single] {
-  --guide: color-mix(in srgb, var(--grid) 42%, transparent);
-  width: clamp(52px, 10vw, 67px);
+  --guide: color-mix(in srgb, var(--tile-tone) 34%, transparent);
+  width: clamp(53px, 10vw, 70px);
   aspect-ratio: 1;
   background-image:
     linear-gradient(var(--guide), var(--guide)),
@@ -227,53 +277,132 @@
 
 .vocabulary-pinyin {
   grid-area: pinyin;
-  color: var(--accent-strong);
-  font-size: 0.875rem;
+  color: var(--study-action);
+  font-size: clamp(0.85rem, 2.2vw, 0.98rem);
   font-weight: 650;
 }
 
 .vocabulary-meaning {
   grid-area: meaning;
-  font-size: 0.875rem;
-  line-height: 1.4;
+  font-size: clamp(0.86rem, 2.1vw, 1rem);
+  line-height: 1.35;
+}
+
+.vocabulary-writing-link {
+  display: grid;
+  grid-area: write;
+  justify-items: center;
+  gap: 4px;
+  color: var(--study-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.vocabulary-writing-link a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px clamp(11px, 1.85vw, 17px);
+  border: 1px solid
+    color-mix(in srgb, var(--study-rose) 30%, var(--study-panel-edge));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--study-rose) 11%, var(--study-panel));
+  color: var(--study-action);
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.vocabulary-writing-link a:hover {
+  border-color: var(--study-action);
 }
 
 .vocabulary-status {
   position: relative;
-  flex: none;
-  color: color-mix(in srgb, var(--ink) 60%, var(--word-mark));
+  grid-area: status;
+  justify-self: end;
+  color: color-mix(in srgb, var(--study-ink) 40%, var(--vocabulary-tone));
 }
 
 .vocabulary-status .word-status-control {
   display: block;
-  width: clamp(94px, 15vw, 111px);
-  padding-inline: 10px 24px;
-  border: 1px solid color-mix(in srgb, var(--word-mark) 55%, var(--line));
+  inline-size: clamp(99px, 16vw, 124px);
+  padding-inline: 12px 27px;
+  border: 1px solid
+    color-mix(in srgb, var(--vocabulary-tone) 56%, var(--study-panel-edge));
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--word-mark) 11%, var(--card));
+  background: color-mix(
+    in srgb,
+    var(--vocabulary-tone) 11%,
+    var(--study-panel)
+  );
   color: inherit;
-  font-size: 0.8125rem;
+  font-size: 0.84rem;
   font-weight: 650;
   appearance: none;
 }
 
 .vocabulary-status .word-status-control:hover {
-  border-color: var(--word-mark);
+  border-color: var(--vocabulary-tone);
 }
 
 .vocabulary-status .word-status-control option {
-  background: var(--card);
-  color: var(--ink);
+  background: var(--study-panel);
+  color: var(--study-ink);
 }
 
 .vocabulary-status .write-icon {
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-end: 8px;
+  inset-inline-end: 9px;
   width: 16px;
   height: 16px;
   transform: translateY(-50%) rotate(90deg);
   pointer-events: none;
+}
+
+.vocabulary-practice {
+  display: flex;
+  grid-area: practice;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 3px;
+  color: var(--study-muted);
+  font-size: 0.77rem;
+}
+
+.vocabulary-writing-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vocabulary-written[data-written] {
+  color: var(--study-gold);
+}
+
+.vocabulary-star-off,
+.vocabulary-memory span {
+  color: var(--study-line);
+}
+
+.vocabulary-memory {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.vocabulary-memory span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.vocabulary-memory span[data-on] {
+  color: var(--study-jade);
 }
 
 .vocabulary-empty {
@@ -281,10 +410,6 @@
   justify-items: start;
   gap: 8px;
   padding: clamp(16px, 4vw, 24px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: var(--shadow-card);
 }
 
 .vocabulary-empty h2,
@@ -297,6 +422,7 @@
 }
 
 .vocabulary-empty p {
+  color: var(--study-muted);
   line-height: 1.45;
 }
 
@@ -304,91 +430,60 @@
   min-height: 44px;
   margin-block-start: 3px;
   padding: 6px 12px;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+  border: 1px solid var(--study-panel-edge);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--study-rose) 12%, var(--study-panel));
+  color: var(--study-action);
   font-size: 0.875rem;
   font-weight: 650;
 }
 
-@media (width <= 460px) {
-  .vocabulary-hero::before {
-    width: 55%;
-    background-position:
-      right 6px bottom 5px,
-      right -14px top -8px;
-    background-size:
-      auto 72%,
-      84% auto;
-    mask-image: linear-gradient(to right, transparent, #000 65%);
+.vocabulary-empty button:hover {
+  border-color: var(--study-action);
+}
+
+@media (width <= 600px) {
+  .vocabulary-page .study-hero::before {
+    inline-size: min(45%, 290px);
+    mask-image:
+      linear-gradient(90deg, transparent 20%, #000 94%),
+      linear-gradient(transparent, #000 18%, #000 64%, transparent);
+    opacity: 0.76;
   }
 
-  .vocabulary-filters button[data-word-status] {
+  .vocabulary-list > li {
+    grid-template-areas: 'entry entry' 'write status';
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .vocabulary-writing-link {
+    justify-items: start;
+    text-align: start;
+  }
+
+  .vocabulary-status {
+    align-self: start;
+  }
+}
+
+@media (width <= 440px) {
+  .vocabulary-status-filters button {
+    padding-inline: 6px;
+  }
+
+  .vocabulary-filter-footer {
+    align-items: start;
     flex-direction: column;
-    gap: 0;
-    line-height: 1.25;
+    gap: 9px;
   }
 
   .vocabulary-practice-filters {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
   }
 }
 
-@media (width <= 360px) {
-  .vocabulary-entry:has(.vocabulary-hanzi:not([data-single])) {
-    grid-template-areas: 'hanzi' 'pinyin' 'meaning' 'practice';
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2px;
+@media (width <= 365px) {
+  .vocabulary-filter-label .write-icon {
+    display: none;
   }
-
-  .vocabulary-hanzi:not([data-single]) {
-    max-width: 100%;
-    justify-self: start;
-  }
-}
-
-.vocabulary-practice-filters button {
-  --filter-color: var(--accent-strong);
-}
-
-.vocabulary-practice {
-  display: flex;
-  grid-area: practice;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-
-.vocabulary-writing-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.vocabulary-written[data-written] {
-  color: var(--warn);
-}
-
-.vocabulary-star-off {
-  color: var(--line);
-}
-
-.vocabulary-memory {
-  display: inline-flex;
-  gap: 2px;
-}
-
-.vocabulary-memory span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--line);
-}
-
-.vocabulary-memory span[data-on] {
-  background: var(--good);
 }
