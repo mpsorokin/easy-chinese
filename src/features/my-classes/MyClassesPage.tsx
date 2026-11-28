@@ -6,6 +6,7 @@ import PageToolbar from '@/features/settings/PageToolbar.tsx';
 import family from '@/features/lesson/art/level/family.webp';
 import greetings from '@/features/lesson/art/level/introductions.webp';
 import hills from '@/features/lesson/art/level/hills.webp';
+import library from '@/features/lesson/art/level/library.webp';
 import grammar from '@/features/lesson/art/level/function-words.webp';
 import people from '@/features/lesson/art/level/people.webp';
 import speaking from '@/features/lesson/art/level/speaking.webp';
@@ -36,6 +37,7 @@ const covers = new Map([
   [1, greetings],
   [2, family],
   [3, people],
+  [4, library],
 ]);
 const sectionArt: Partial<Record<SectionKind, string>> = {
   grammar,

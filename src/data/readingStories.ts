@@ -26,6 +26,433 @@ type StorySource = Omit<ReadingStory, 'lines'> & {
 // punctuation stay consistent across devices.
 const stories: readonly StorySource[] = [
   {
+    id: 'what-time-shall-we-meet',
+    titleZh: '我们几点见？',
+    titleEn: 'What Time Shall We Meet?',
+    titlePinyin: 'Wǒmen jǐ diǎn jiàn?',
+    lessons: [6, 7],
+    lines: [
+      {
+        segmented: '今天|下午|，|李月|想|和|安娜|一起|看|电影|。',
+        pinyin: 'Jīntiān xiàwǔ, Lǐ Yuè xiǎng hé Ānnà yìqǐ kàn diànyǐng.',
+        en: 'This afternoon, Li Yue wants to watch a movie with Anna.',
+      },
+      {
+        segmented: '她|给|安娜|打电话|：“|你|今天|下午|忙|吗|？”',
+        pinyin: 'Tā gěi Ānnà dǎ diànhuà: “Nǐ jīntiān xiàwǔ máng ma?”',
+        en: 'She calls Anna: “Are you busy this afternoon?”',
+      },
+      {
+        segmented: '安娜|说|：“|我|两|点|有|课|，|四|点|半|下课|。”',
+        pinyin: 'Ānnà shuō: “Wǒ liǎng diǎn yǒu kè, sì diǎn bàn xiàkè.”',
+        en: 'Anna says, “I have class at two and finish at half past four.”',
+      },
+      {
+        segmented: '李月|问|：“|那|我们|五|点|见|，|好|吗|？”',
+        pinyin: 'Lǐ Yuè wèn: “Nà wǒmen wǔ diǎn jiàn, hǎo ma?”',
+        en: 'Li Yue asks, “Then shall we meet at five?”',
+      },
+      {
+        segmented: '安娜|说|：“|好|！|我们|在|哪儿|见|？”',
+        pinyin: 'Ānnà shuō: “Hǎo! Wǒmen zài nǎr jiàn?”',
+        en: 'Anna says, “Sure! Where shall we meet?”',
+      },
+      {
+        segmented:
+          '李月|说|：“|电影院|在|学校|后边|。|我们|在|电影院|见|吧|。”',
+        pinyin:
+          'Lǐ Yuè shuō: “Diànyǐngyuàn zài xuéxiào hòubian. Wǒmen zài diànyǐngyuàn jiàn ba.”',
+        en: 'Li Yue says, “The cinema is behind the school. Let’s meet there.”',
+      },
+      {
+        segmented: '下午|四|点|半|，|安娜|下课|了|。|可是|外面|下雨|了|。',
+        pinyin: 'Xiàwǔ sì diǎn bàn, Ānnà xiàkè le. Kěshì wàimian xiàyǔ le.',
+        en: 'At half past four, Anna finishes class. But it is raining outside.',
+      },
+      {
+        segmented: '她|给|李月|打电话|：“|我|没有|伞|，|今天|不能|去|了|。”',
+        pinyin:
+          'Tā gěi Lǐ Yuè dǎ diànhuà: “Wǒ méiyǒu sǎn, jīntiān bù néng qù le.”',
+        en: 'She calls Li Yue: “I don’t have an umbrella, so I can’t go today.”',
+      },
+      {
+        segmented: '李月|说|：“|没关系|！|我们|明天|下午|去|吧|。”',
+        pinyin: 'Lǐ Yuè shuō: “Méi guānxi! Wǒmen míngtiān xiàwǔ qù ba.”',
+        en: 'Li Yue says, “No problem! Let’s go tomorrow afternoon.”',
+      },
+      {
+        segmented: '安娜|说|：“|好的|，|明天|五|点|见|！”',
+        pinyin: 'Ānnà shuō: “Hǎo de, míngtiān wǔ diǎn jiàn!”',
+        en: 'Anna says, “Okay, see you tomorrow at five!”',
+      },
+    ],
+  },
+  {
+    id: 'can-my-brother-cook',
+    titleZh: '哥哥会做饭吗？',
+    titleEn: 'Can My Brother Cook?',
+    titlePinyin: 'Gēge huì zuòfàn ma?',
+    lessons: [2, 6],
+    lines: [
+      {
+        segmented: '星期天|，|我|和|哥哥|都|在|家|。',
+        pinyin: 'Xīngqītiān, wǒ hé gēge dōu zài jiā.',
+        en: 'On Sunday, my older brother and I are both at home.',
+      },
+      {
+        segmented: '中午|，|我们|想|吃|面条儿|。|可是|妈妈|不|在|家|。',
+        pinyin: 'Zhōngwǔ, wǒmen xiǎng chī miàntiáor. Kěshì māma bú zài jiā.',
+        en: 'At noon, we want to eat noodles. But Mom isn’t at home.',
+      },
+      {
+        segmented: '我|问|哥哥|：“|你|会|做饭|吗|？”',
+        pinyin: 'Wǒ wèn gēge: “Nǐ huì zuòfàn ma?”',
+        en: 'I ask my brother, “Can you cook?”',
+      },
+      {
+        segmented: '哥哥|说|：“|我|会|做饭|，|也|会|做|面条儿|。”',
+        pinyin: 'Gēge shuō: “Wǒ huì zuòfàn, yě huì zuò miàntiáor.”',
+        en: 'My brother says, “I can cook, and I can make noodles too.”',
+      },
+      {
+        segmented: '我|很|高兴|：“|太|好|了|！|我|也|想|学|。”',
+        pinyin: 'Wǒ hěn gāoxìng: “Tài hǎo le! Wǒ yě xiǎng xué.”',
+        en: 'I’m happy: “Great! I want to learn too.”',
+      },
+      {
+        segmented: '哥哥|说|：“|我们|家|没有|菜|。|你|去|超市|买|一些|吧|。”',
+        pinyin:
+          'Gēge shuō: “Wǒmen jiā méiyǒu cài. Nǐ qù chāoshì mǎi yìxiē ba.”',
+        en: 'My brother says, “We don’t have any vegetables at home. Go and buy some at the supermarket.”',
+      },
+      {
+        segmented: '我|买|了|菜|，|还|买|了|两|个|鸡蛋|。',
+        pinyin: 'Wǒ mǎi le cài, hái mǎi le liǎng ge jīdàn.',
+        en: 'I buy vegetables and two eggs.',
+      },
+      {
+        segmented: '回家|以后|，|我|和|哥哥|一起|做饭|。',
+        pinyin: 'Huí jiā yǐhòu, wǒ hé gēge yìqǐ zuòfàn.',
+        en: 'After I get home, my brother and I cook together.',
+      },
+      {
+        segmented:
+          '哥哥|问|：“|你|喜欢|吃|吗|？”|我|说|：“|喜欢|！|真|好吃|！”',
+        pinyin: 'Gēge wèn: “Nǐ xǐhuan chī ma?” Wǒ shuō: “Xǐhuan! Zhēn hǎochī!”',
+        en: 'My brother asks, “Do you like it?” I say, “Yes! It’s really delicious!”',
+      },
+      {
+        segmented:
+          '晚上|妈妈|回家|了|。|我|说|：“|妈妈|，|明天|我|也|会|做|面条儿|！”',
+        pinyin:
+          'Wǎnshang māma huí jiā le. Wǒ shuō: “Māma, míngtiān wǒ yě huì zuò miàntiáor!”',
+        en: 'In the evening, Mom comes home. I say, “Mom, tomorrow I’ll be able to make noodles too!”',
+      },
+    ],
+  },
+  {
+    id: 'evening-after-work',
+    titleZh: '下班以后的晚上',
+    titleEn: 'An Evening After Work',
+    titlePinyin: 'Xiàbān yǐhòu de wǎnshang',
+    lessons: [5, 7],
+    lines: [
+      {
+        segmented: '今天|星期五|，|我|上班|很|忙|。',
+        pinyin: 'Jīntiān xīngqīwǔ, wǒ shàngbān hěn máng.',
+        en: 'Today is Friday, and I’m very busy at work.',
+      },
+      {
+        segmented: '下午|六|点|，|我|下班|回家|。',
+        pinyin: 'Xiàwǔ liù diǎn, wǒ xiàbān huí jiā.',
+        en: 'At six in the afternoon, I finish work and go home.',
+      },
+      {
+        segmented: '我|有|一点|累|，|但是|今天|晚上|不用|上课|。',
+        pinyin: 'Wǒ yǒu yìdiǎn lèi, dànshì jīntiān wǎnshang búyòng shàngkè.',
+        en: 'I’m a little tired, but I don’t have class tonight.',
+      },
+      {
+        segmented: '我|想|先|吃|晚饭|，|然后|休息|一下|。',
+        pinyin: 'Wǒ xiǎng xiān chī wǎnfàn, ránhòu xiūxi yíxià.',
+        en: 'I want to have dinner first, then rest for a while.',
+      },
+      {
+        segmented: '吃饭|的|时候|，|朋友|给|我|打电话|。',
+        pinyin: 'Chīfàn de shíhou, péngyou gěi wǒ dǎ diànhuà.',
+        en: 'While I’m eating, a friend calls me.',
+      },
+      {
+        segmented: '他|问|：“|你|明天|上班|吗|？”',
+        pinyin: 'Tā wèn: “Nǐ míngtiān shàngbān ma?”',
+        en: 'He asks, “Are you working tomorrow?”',
+      },
+      {
+        segmented: '我|说|：“|明天|星期六|，|我|不|上班|。|你|呢|？”',
+        pinyin: 'Wǒ shuō: “Míngtiān xīngqīliù, wǒ bú shàngbān. Nǐ ne?”',
+        en: 'I say, “Tomorrow is Saturday. I’m not working. What about you?”',
+      },
+      {
+        segmented: '他|说|：“|我|也|不|上班|。|我们|去|书店|看看|，|好|吗|？”',
+        pinyin:
+          'Tā shuō: “Wǒ yě bú shàngbān. Wǒmen qù shūdiàn kànkan, hǎo ma?”',
+        en: 'He says, “I’m not working either. Shall we go and have a look around the bookshop?”',
+      },
+      {
+        segmented: '我|说|：“|好|！|我|想|买|一|本|中文|书|。”',
+        pinyin: 'Wǒ shuō: “Hǎo! Wǒ xiǎng mǎi yì běn Zhōngwén shū.”',
+        en: 'I say, “Sure! I’d like to buy a Chinese book.”',
+      },
+      {
+        segmented: '我们|说|明天|上午|十|点|在|书店|见|。',
+        pinyin: 'Wǒmen shuō míngtiān shàngwǔ shí diǎn zài shūdiàn jiàn.',
+        en: 'We agree to meet at the bookshop tomorrow at ten in the morning.',
+      },
+      {
+        segmented: '晚上|，|我|喝|茶|、|看|书|，|早点儿|休息|。',
+        pinyin: 'Wǎnshang, wǒ hē chá, kàn shū, zǎodiǎnr xiūxi.',
+        en: 'In the evening, I drink tea, read, and get some rest early.',
+      },
+    ],
+  },
+  {
+    id: 'finding-the-library',
+    titleZh: '图书馆在哪儿？',
+    titleEn: 'Where Is the Library?',
+    titlePinyin: 'Túshūguǎn zài nǎr?',
+    level: 'HSK 1+',
+    lines: [
+      {
+        segmented: '今天|上午|，|安娜|和|同学|李月|在|学校|。',
+        pinyin: 'Jīntiān shàngwǔ, Ānnà hé tóngxué Lǐ Yuè zài xuéxiào.',
+        en: 'This morning, Anna and her classmate Li Yue are at school.',
+      },
+      {
+        segmented: '她们|想|去|图书馆|看|汉语|书|。',
+        pinyin: 'Tāmen xiǎng qù túshūguǎn kàn Hànyǔ shū.',
+        en: 'They want to go to the library to read Chinese books.',
+      },
+      {
+        segmented: '可是|安娜|不|知道|图书馆|在|哪儿|。',
+        pinyin: 'Kěshì Ānnà bù zhīdào túshūguǎn zài nǎr.',
+        en: 'But Anna does not know where the library is.',
+      },
+      {
+        segmented: '她|问|李月|：“|你|知道|吗|？”',
+        pinyin: 'Tā wèn Lǐ Yuè: “Nǐ zhīdào ma?”',
+        en: 'She asks Li Yue, “Do you know?”',
+      },
+      {
+        segmented: '李月|说|：“|对不起|，|我|也|不|知道|。”',
+        pinyin: 'Lǐ Yuè shuō: “Duìbuqǐ, wǒ yě bù zhīdào.”',
+        en: 'Li Yue says, “Sorry, I do not know either.”',
+      },
+      {
+        segmented: '那儿|有|一个|老师|。',
+        pinyin: 'Nàr yǒu yí ge lǎoshī.',
+        en: 'There is a teacher over there.',
+      },
+      {
+        segmented: '安娜|问|：“|老师|，|您好|！|请问|，|图书馆|在|哪儿|？”',
+        pinyin: 'Ānnà wèn: “Lǎoshī, nín hǎo! Qǐngwèn, túshūguǎn zài nǎr?”',
+        en: 'Anna asks, “Hello, teacher! Excuse me, where is the library?”',
+      },
+      {
+        segmented: '老师|说|：“|图书馆|在|教学楼|的|右边|。”',
+        pinyin: 'Lǎoshī shuō: “Túshūguǎn zài jiàoxuélóu de yòubian.”',
+        en: 'The teacher says, “The library is to the right of the teaching building.”',
+      },
+      {
+        segmented: '李月|问|：“|那|是|教学楼|吗|？”',
+        pinyin: 'Lǐ Yuè wèn: “Nà shì jiàoxuélóu ma?”',
+        en: 'Li Yue asks, “Is that the teaching building?”',
+      },
+      {
+        segmented: '老师|说|：“|不|是|，|那|是|宿舍楼|。”',
+        pinyin: 'Lǎoshī shuō: “Bú shì, nà shì sùshèlóu.”',
+        en: 'The teacher says, “No, that is the dormitory.”',
+      },
+      {
+        segmented: '教学楼|在|宿舍楼|的|左边|。',
+        pinyin: 'Jiàoxuélóu zài sùshèlóu de zuǒbian.',
+        en: 'The teaching building is to the left of the dormitory.',
+      },
+      {
+        segmented: '安娜|说|：“|谢谢|老师|！|”|老师|说|：“|不用谢|。|”',
+        pinyin: 'Ānnà shuō: “Xièxie lǎoshī!” Lǎoshī shuō: “Búyòng xiè.”',
+        en: 'Anna says, “Thank you!” The teacher says, “You are welcome.”',
+      },
+      {
+        segmented: '她们|一起|去|图书馆|，|看|汉语|课本|。',
+        pinyin: 'Tāmen yìqǐ qù túshūguǎn, kàn Hànyǔ kèběn.',
+        en: 'They go to the library together and read their Chinese textbooks.',
+      },
+      {
+        segmented: '她们|有|一点|累|，|想|喝|水|，|也|想|休息|。',
+        pinyin: 'Tāmen yǒu yìdiǎn lèi, xiǎng hē shuǐ, yě xiǎng xiūxi.',
+        en: 'They are a little tired and want to drink water and rest.',
+      },
+    ],
+  },
+  {
+    id: 'whose-textbook',
+    titleZh: '这是谁的课本？',
+    titleEn: 'Whose Textbook Is This?',
+    titlePinyin: 'Zhè shì shéi de kèběn?',
+    level: 'HSK 1+',
+    lines: [
+      {
+        segmented: '今天|下午|，|安娜|和|李月|在|学校|学|汉语|。',
+        pinyin: 'Jīntiān xiàwǔ, Ānnà hé Lǐ Yuè zài xuéxiào xué Hànyǔ.',
+        en: 'This afternoon, Anna and Li Yue study Chinese at school.',
+      },
+      {
+        segmented: '下课|以后|，|桌子|上|有|两|本|书|。',
+        pinyin: 'Xiàkè yǐhòu, zhuōzi shàng yǒu liǎng běn shū.',
+        en: 'After class, there are two books on the table.',
+      },
+      {
+        segmented: '安娜|问|：“|这|是|谁|的|课本|？”',
+        pinyin: 'Ānnà wèn: “Zhè shì shéi de kèběn?”',
+        en: 'Anna asks, “Whose textbook is this?”',
+      },
+      {
+        segmented: '李月|说|：“|那|是|我|的|汉语|课本|。|”',
+        pinyin: 'Lǐ Yuè shuō: “Nà shì wǒ de Hànyǔ kèběn.”',
+        en: 'Li Yue says, “That is my Chinese textbook.”',
+      },
+      {
+        segmented: '安娜|问|：“|那|本|呢|？|也|是|你|的|吗|？”',
+        pinyin: 'Ānnà wèn: “Nà běn ne? Yě shì nǐ de ma?”',
+        en: 'Anna asks, “What about that one? Is it yours too?”',
+      },
+      {
+        segmented: '李月|说|：“|不|是|我|的|。|那|是|什么|书|？”',
+        pinyin: 'Lǐ Yuè shuō: “Bú shì wǒ de. Nà shì shénme shū?”',
+        en: 'Li Yue says, “It is not mine. What kind of book is that?”',
+      },
+      {
+        segmented: '安娜|说|：“|这|是|汉语|词典|，|不|是|课本|。|”',
+        pinyin: 'Ānnà shuō: “Zhè shì Hànyǔ cídiǎn, bú shì kèběn.”',
+        en: 'Anna says, “This is a Chinese dictionary, not a textbook.”',
+      },
+      {
+        segmented: '她们|问|同学|：“|这|是|你|的|词典|吗|？”',
+        pinyin: 'Tāmen wèn tóngxué: “Zhè shì nǐ de cídiǎn ma?”',
+        en: 'They ask a classmate, “Is this your dictionary?”',
+      },
+      {
+        segmented: '同学|说|：“|不|是|我|的|，|我|的|词典|在|家|。|”',
+        pinyin: 'Tóngxué shuō: “Bú shì wǒ de, wǒ de cídiǎn zài jiā.”',
+        en: 'The classmate says, “It is not mine. My dictionary is at home.”',
+      },
+      {
+        segmented: '王|老师|在|那儿|，|她们|问|老师|。',
+        pinyin: 'Wáng lǎoshī zài nàr, tāmen wèn lǎoshī.',
+        en: 'Teacher Wang is over there, so they ask him.',
+      },
+      {
+        segmented: '老师|说|：“|是|，|这|本|词典|是|我|的|。|谢谢|你们|！|”',
+        pinyin: 'Lǎoshī shuō: “Shì, zhè běn cídiǎn shì wǒ de. Xièxie nǐmen!”',
+        en: 'The teacher says, “Yes, this dictionary is mine. Thank you both!”',
+      },
+      {
+        segmented: '安娜|说|：“|不用谢|！|老师|，|您|忙|吗|？”',
+        pinyin: 'Ānnà shuō: “Búyòng xiè! Lǎoshī, nín máng ma?”',
+        en: 'Anna says, “You are welcome! Teacher, are you busy?”',
+      },
+      {
+        segmented: '老师|说|：“|我|不|忙|。|你们|想|喝|咖啡|吗|？”',
+        pinyin: 'Lǎoshī shuō: “Wǒ bù máng. Nǐmen xiǎng hē kāfēi ma?”',
+        en: 'The teacher says, “I am not busy. Would you like some coffee?”',
+      },
+      {
+        segmented: '李月|想|喝|咖啡|，|安娜|想|喝|茶|。',
+        pinyin: 'Lǐ Yuè xiǎng hē kāfēi, Ānnà xiǎng hē chá.',
+        en: 'Li Yue would like coffee, and Anna would like tea.',
+      },
+    ],
+  },
+  {
+    id: 'my-new-classmate',
+    titleZh: '我的新同学',
+    titleEn: 'My New Classmate',
+    titlePinyin: 'Wǒ de xīn tóngxué',
+    level: 'HSK 1+',
+    lines: [
+      {
+        segmented: '今天|我|在|学校|有|一个|新|同学|。',
+        pinyin: 'Jīntiān wǒ zài xuéxiào yǒu yí ge xīn tóngxué.',
+        en: 'Today I have a new classmate at school.',
+      },
+      {
+        segmented: '她|叫|安娜|，|是|留学生|。',
+        pinyin: 'Tā jiào Ānnà, shì liúxuéshēng.',
+        en: 'Her name is Anna, and she is an international student.',
+      },
+      {
+        segmented: '我|问|她|：“|你|是|哪|国|人|？”',
+        pinyin: 'Wǒ wèn tā: “Nǐ shì nǎ guó rén?”',
+        en: 'I ask her, “Where are you from?”',
+      },
+      {
+        segmented: '她|说|：“|我|是|法国|人|。|你|呢|？”',
+        pinyin: 'Tā shuō: “Wǒ shì Fǎguó rén. Nǐ ne?”',
+        en: 'She says, “I am French. What about you?”',
+      },
+      {
+        segmented: '我|说|：“|我|是|中国|人|。|”',
+        pinyin: 'Wǒ shuō: “Wǒ shì Zhōngguó rén.”',
+        en: 'I say, “I am Chinese.”',
+      },
+      {
+        segmented: '她|的|同屋|也|是|我|的|朋友|，|叫|李月|。',
+        pinyin: 'Tā de tóngwū yě shì wǒ de péngyou, jiào Lǐ Yuè.',
+        en: 'Her roommate is also my friend; her name is Li Yue.',
+      },
+      {
+        segmented: '李月|和|安娜|都|学|汉语|。',
+        pinyin: 'Lǐ Yuè hé Ānnà dōu xué Hànyǔ.',
+        en: 'Li Yue and Anna both study Chinese.',
+      },
+      {
+        segmented: '我|问|：“|你们|学|英语|吗|？”',
+        pinyin: 'Wǒ wèn: “Nǐmen xué Yīngyǔ ma?”',
+        en: 'I ask, “Do you study English?”',
+      },
+      {
+        segmented: '李月|说|：“|我|学|英语|，|也|学|法语|。|”',
+        pinyin: 'Lǐ Yuè shuō: “Wǒ xué Yīngyǔ, yě xué Fǎyǔ.”',
+        en: 'Li Yue says, “I study English and French too.”',
+      },
+      {
+        segmented: '安娜|说|：“|我|有|法语|书|，|也|有|英语|词典|。|”',
+        pinyin: 'Ānnà shuō: “Wǒ yǒu Fǎyǔ shū, yě yǒu Yīngyǔ cídiǎn.”',
+        en: 'Anna says, “I have French books and an English dictionary.”',
+      },
+      {
+        segmented: '下午|我们|都|不|忙|，|想|一起|去|图书馆|。',
+        pinyin: 'Xiàwǔ wǒmen dōu bù máng, xiǎng yìqǐ qù túshūguǎn.',
+        en: 'In the afternoon, none of us are busy, and we want to go to the library together.',
+      },
+      {
+        segmented: '安娜|问|：“|图书馆|在|哪儿|？”',
+        pinyin: 'Ānnà wèn: “Túshūguǎn zài nǎr?”',
+        en: 'Anna asks, “Where is the library?”',
+      },
+      {
+        segmented: '我|说|：“|图书馆|在|教学楼|的|右边|。|”',
+        pinyin: 'Wǒ shuō: “Túshūguǎn zài jiàoxuélóu de yòubian.”',
+        en: 'I say, “The library is to the right of the teaching building.”',
+      },
+      {
+        segmented: '我们|看|书|，|喝|茶|，|都|很|高兴|。',
+        pinyin: 'Wǒmen kàn shū, hē chá, dōu hěn gāoxìng.',
+        en: 'We read and drink tea, and we are all very happy.',
+      },
+    ],
+  },
+  {
     id: 'my-new-friend',
     titleZh: '我的新朋友',
     titleEn: 'My New Friend',

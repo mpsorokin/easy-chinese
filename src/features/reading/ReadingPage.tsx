@@ -13,6 +13,12 @@ import shopping from '@/features/lesson/art/level/shopping.webp';
 import keys from '@/features/reading/art/where-are-my-keys.webp';
 import umbrella from '@/features/reading/art/it-started-raining.webp';
 import books from '@/features/reading/art/at-the-library.webp';
+import meetingCover from '@/features/reading/art/what-time-shall-we-meet.webp';
+import cookingCover from '@/features/reading/art/can-my-brother-cook.webp';
+import eveningCover from '@/features/reading/art/evening-after-work.webp';
+import libraryCover from '@/features/reading/art/finding-the-library.webp';
+import textbookCover from '@/features/reading/art/whose-textbook.webp';
+import classmateCover from '@/features/reading/art/my-new-classmate.webp';
 import readingCover1 from '@/features/reading/art/my-day.webp';
 import readingCover2 from '@/features/reading/art/my-trip-to-the-supermarket.webp';
 import readingCover3 from '@/features/reading/art/where-is-my-phone.webp';
@@ -30,6 +36,12 @@ import {
 import '@/features/reading/reading.css';
 
 const covers = new Map([
+  ['what-time-shall-we-meet', meetingCover],
+  ['can-my-brother-cook', cookingCover],
+  ['evening-after-work', eveningCover],
+  ['finding-the-library', libraryCover],
+  ['whose-textbook', textbookCover],
+  ['my-new-classmate', classmateCover],
   ['my-new-friend', classmates],
   ['sunday-with-my-family', family],
   ['dinner-tomorrow', dinner],
@@ -59,8 +71,76 @@ const storyWords = new Map(
   ]),
 );
 
+const storyGroups = [
+  {
+    title: 'Friends & plans',
+    zh: '朋友与计划',
+    ids: [
+      'my-new-friend',
+      'my-new-classmate',
+      'dinner-tomorrow',
+      'what-time-shall-we-meet',
+    ],
+  },
+  {
+    title: 'Learning & school',
+    zh: '学习与学校',
+    ids: [
+      'finding-the-library',
+      'whose-textbook',
+      'at-the-library',
+      'why-i-learn-chinese',
+    ],
+  },
+  {
+    title: 'Family & daily life',
+    zh: '家人与日常',
+    ids: [
+      'sunday-with-my-family',
+      'can-my-brother-cook',
+      'my-day',
+      'evening-after-work',
+      'little-kitten',
+    ],
+  },
+  {
+    title: 'Shopping & food',
+    zh: '购物与美食',
+    ids: [
+      'an-expensive-phone',
+      'today-at-the-supermarket',
+      'lets-go-to-the-supermarket',
+      'my-trip-to-the-supermarket',
+      'at-the-coffee-shop',
+    ],
+  },
+  {
+    title: 'Out & about',
+    zh: '出门与旅行',
+    ids: [
+      'where-are-my-keys',
+      'where-is-my-phone',
+      'it-started-raining',
+      'a-rainy-morning',
+      'first-time-in-beijing',
+    ],
+  },
+];
+
 function ReadingLibrary() {
   const statuses = useWordStatuses();
+  const groupedIds = new Set(storyGroups.flatMap((group) => group.ids));
+  const ungrouped = readingStories.filter((story) => !groupedIds.has(story.id));
+  const groups = ungrouped.length
+    ? [
+        ...storyGroups,
+        {
+          title: 'More stories',
+          zh: '更多故事',
+          ids: ungrouped.map((story) => story.id),
+        },
+      ]
+    : storyGroups;
   return (
     <main className="app page-frame reading-library">
       <header className="reading-header">
@@ -74,47 +154,66 @@ function ReadingLibrary() {
         </h1>
         <p>{t.readingDescription}</p>
       </header>
-      <ul className="reading-list" role="list">
-        {readingStories.map((story) => {
-          const words = storyWords.get(story.id) ?? [];
-          const known = words.filter(
-            (word) => statuses[word] === 'known',
-          ).length;
-          const fresh = words.filter((word) => !statuses[word]).length;
-          return (
-            <li key={story.id}>
-              <Link to={readingStoryPath(story.id)} className="reading-card">
-                <span className="reading-card-copy">
-                  <span className="reading-card-title" lang="zh-Hans">
-                    {story.titleZh}
-                  </span>
-                  <span className="reading-card-english">{story.titleEn}</span>
-                  <span className="reading-card-meta">
-                    {story.level && <span>{story.level}</span>}
-                    {story.lessons && (
-                      <span>{t.readingLessons(...story.lessons)}</span>
-                    )}
-                    <span>{t.readingLines(story.lines.length)}</span>
-                  </span>
-                  <span className="reading-card-coverage">
-                    {t.readingCoverage(
-                      words.length
-                        ? Math.round((100 * known) / words.length)
-                        : 0,
-                      fresh,
-                    )}
-                  </span>
-                </span>
-                <img
-                  src={covers.get(story.id) ?? shopping}
-                  alt=""
-                  decoding="async"
-                />
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {groups.map((group) => {
+        const stories = group.ids.flatMap((id) => {
+          const story = readingStories.find((item) => item.id === id);
+          return story ? [story] : [];
+        });
+        return (
+          <section className="reading-group" key={group.title}>
+            <h2>
+              {group.title} <span lang="zh-Hans">{group.zh}</span>{' '}
+              <small>{stories.length}</small>
+            </h2>
+            <ul className="reading-list" role="list">
+              {stories.map((story) => {
+                const words = storyWords.get(story.id) ?? [];
+                const known = words.filter(
+                  (word) => statuses[word] === 'known',
+                ).length;
+                const fresh = words.filter((word) => !statuses[word]).length;
+                return (
+                  <li key={story.id}>
+                    <Link
+                      to={readingStoryPath(story.id)}
+                      className="reading-card"
+                    >
+                      <span className="reading-card-copy">
+                        <span className="reading-card-title" lang="zh-Hans">
+                          {story.titleZh}
+                        </span>
+                        <span className="reading-card-english">
+                          {story.titleEn}
+                        </span>
+                        <span className="reading-card-meta">
+                          {story.level && <span>{story.level}</span>}
+                          {story.lessons && (
+                            <span>{t.readingLessons(...story.lessons)}</span>
+                          )}
+                          <span>{t.readingLines(story.lines.length)}</span>
+                        </span>
+                        <span className="reading-card-coverage">
+                          {t.readingCoverage(
+                            words.length
+                              ? Math.round((100 * known) / words.length)
+                              : 0,
+                            fresh,
+                          )}
+                        </span>
+                      </span>
+                      <img
+                        src={covers.get(story.id) ?? shopping}
+                        alt=""
+                        decoding="async"
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
     </main>
   );
 }
