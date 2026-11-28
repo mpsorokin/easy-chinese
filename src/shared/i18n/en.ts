@@ -39,7 +39,7 @@ export const t = {
   reload: 'Reload',
 
   // Home
-  appTitle: 'Copybook',
+  appTitle: 'Easy Chinese',
   currentLesson: 'Current lesson',
   openLesson: 'Open lesson',
   viewCourse: 'View course',

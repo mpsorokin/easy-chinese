@@ -11,7 +11,13 @@
     "builtin": true,
     "es2026": true
   },
-  "ignorePatterns": ["dist/**", "public/hanzi/**", ".lesson-reference-tmp/**"],
+  "ignorePatterns": [
+    "dist/**",
+    "public/hanzi/**",
+    ".lesson-reference-tmp/**",
+    "test-results/**",
+    "playwright-report/**"
+  ],
   "rules": {
     "constructor-super": "error",
     "for-direction": "error",
@@ -201,7 +207,7 @@
       }
     },
     {
-      "files": ["scripts/**/*.ts", "*.config.ts", "*.config.js"],
+      "files": ["scripts/**/*.ts", "e2e/**/*.ts", "*.config.ts", "*.config.js"],
       "env": {
         "node": true
       }

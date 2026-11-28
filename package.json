@@ -21,6 +21,9 @@
     "pretest": "npm run data",
     "test": "vitest run",
     "test:watch": "vitest",
+    "pree2e": "npm run data",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run test"
   },
   "dependencies": {
@@ -31,6 +34,7 @@
     "react-router": "^8.5.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.6",

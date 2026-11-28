@@ -32,6 +32,20 @@ npm test              # Vitest
 
 Auto-fix lint: `npm run lint:fix`. Format: `npm run format`.
 
+### End-to-end tests
+
+```bash
+npx playwright install chromium   # once
+npm run e2e                       # builds, serves with `vite preview`, runs e2e/*.spec.ts
+npm run e2e:ui                    # Playwright UI mode
+```
+
+The suite covers the main flows (home, level tabs, character selection and PDF worksheet,
+copybook, course lessons and quizzes, topics, journey, vocabulary, reading, My Classes, stats,
+stored data) on a desktop and a mobile viewport. `e2e/fixtures.ts` seeds `hanzi:*` storage,
+seeds `Math.random`, fakes speech synthesis, answers quizzes from the saved round and draws
+characters along their stroke medians, so writing is checked with real strokes.
+
 ## Layout
 
 ```
