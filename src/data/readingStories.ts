@@ -457,6 +457,175 @@ const stories: readonly StorySource[] = [
       },
     ],
   },
+  {
+    id: 'where-are-my-keys',
+    titleZh: '我的钥匙在哪儿？',
+    titleEn: 'Where Are My Keys?',
+    titlePinyin: 'Wǒ de yàoshi zài nǎr?',
+    lessons: [5, 7],
+    lines: [
+      {
+        segmented: '早上|八|点|，|我|要|去|上班|了|。',
+        pinyin: 'Zǎoshang bā diǎn, wǒ yào qù shàngbān le.',
+        en: 'It’s eight in the morning, and I’m about to leave for work.',
+      },
+      {
+        segmented: '手机|在|包|里|，|可是|钥匙|不|在|包|里|。',
+        pinyin: 'Shǒujī zài bāo lǐ, kěshì yàoshi bú zài bāo lǐ.',
+        en: 'My phone is in my bag, but my keys aren’t.',
+      },
+      {
+        segmented: '我|问|妈妈|：“|我|的|钥匙|在|哪儿|？”',
+        pinyin: 'Wǒ wèn māma: “Wǒ de yàoshi zài nǎr?”',
+        en: 'I ask Mom, “Where are my keys?”',
+      },
+      {
+        segmented: '妈妈|说|：“|在|你|的|房间|里|吗|？”',
+        pinyin: 'Māma shuō: “Zài nǐ de fángjiān lǐ ma?”',
+        en: 'Mom says, “Are they in your room?”',
+      },
+      {
+        segmented: '我|去|房间|找|钥匙|，|可是|没有|找到|。',
+        pinyin: 'Wǒ qù fángjiān zhǎo yàoshi, kěshì méiyǒu zhǎodào.',
+        en: 'I go to my room to look for them, but I don’t find them.',
+      },
+      {
+        segmented: '哥哥|问|：“|桌子|上|的|钥匙|是|谁|的|？”',
+        pinyin: 'Gēge wèn: “Zhuōzi shàng de yàoshi shì shéi de?”',
+        en: 'My older brother asks, “Whose keys are on the table?”',
+      },
+      {
+        segmented: '我|一|看|，|钥匙|就|在|书|旁边|！',
+        pinyin: 'Wǒ yí kàn, yàoshi jiù zài shū pángbiān!',
+        en: 'I look, and my keys are right beside the book!',
+      },
+      {
+        segmented: '我|说|：“|是|我|的|！|谢谢|你|，|哥哥|！”',
+        pinyin: 'Wǒ shuō: “Shì wǒ de! Xièxie nǐ, gēge!”',
+        en: 'I say, “They’re mine! Thanks!”',
+      },
+      {
+        segmented: '我|拿|了|钥匙|，|就|去|上班|了|。',
+        pinyin: 'Wǒ ná le yàoshi, jiù qù shàngbān le.',
+        en: 'I grab my keys and leave for work.',
+      },
+    ],
+  },
+  {
+    id: 'it-started-raining',
+    titleZh: '下雨了！',
+    titleEn: 'It Started Raining!',
+    titlePinyin: 'Xiàyǔ le!',
+    lessons: [6, 7],
+    lines: [
+      {
+        segmented: '星期天|下午|，|我|和|妹妹|想|去|公园|。',
+        pinyin: 'Xīngqītiān xiàwǔ, wǒ hé mèimei xiǎng qù gōngyuán.',
+        en: 'On Sunday afternoon, my younger sister and I want to go to the park.',
+      },
+      {
+        segmented: '我们|走|到|门口|，|外面|下雨|了|。',
+        pinyin: 'Wǒmen zǒu dào ménkǒu, wàimian xiàyǔ le.',
+        en: 'We get to the door, and it’s raining outside.',
+      },
+      {
+        segmented: '妹妹|问|：“|我们|还|去|公园|吗|？”',
+        pinyin: 'Mèimei wèn: “Wǒmen hái qù gōngyuán ma?”',
+        en: 'My younger sister asks, “Are we still going to the park?”',
+      },
+      {
+        segmented: '我|说|：“|去|啊|，|我|有|一|把|伞|。”',
+        pinyin: 'Wǒ shuō: “Qù a, wǒ yǒu yì bǎ sǎn.”',
+        en: 'I say, “Of course. I have an umbrella.”',
+      },
+      {
+        segmented: '妹妹|说|：“|可是|我们|有|两|个|人|！”',
+        pinyin: 'Mèimei shuō: “Kěshì wǒmen yǒu liǎng ge rén!”',
+        en: 'My younger sister says, “But there are two of us!”',
+      },
+      {
+        segmented: '我|笑|了|：“|你|看|，|这|把|伞|很|大|。”',
+        pinyin: 'Wǒ xiào le: “Nǐ kàn, zhè bǎ sǎn hěn dà.”',
+        en: 'I laugh. “Look, this umbrella is big.”',
+      },
+      {
+        segmented: '我们|一起|打伞|去|公园|。',
+        pinyin: 'Wǒmen yìqǐ dǎ sǎn qù gōngyuán.',
+        en: 'We go to the park together under the umbrella.',
+      },
+      {
+        segmented: '到|了|公园|，|雨|停|了|。',
+        pinyin: 'Dào le gōngyuán, yǔ tíng le.',
+        en: 'When we get to the park, the rain stops.',
+      },
+      {
+        segmented: '妹妹|很|高兴|，|说|：“|我们|在|这儿|玩|吧|！”',
+        pinyin: 'Mèimei hěn gāoxìng, shuō: “Wǒmen zài zhèr wán ba!”',
+        en: 'My younger sister is happy and says, “Let’s play here!”',
+      },
+    ],
+  },
+  {
+    id: 'at-the-library',
+    titleZh: '在图书馆',
+    titleEn: 'At the Library',
+    titlePinyin: 'Zài túshūguǎn',
+    lessons: [3, 7],
+    lines: [
+      {
+        segmented: '今天|下课|以后|，|安娜|去|学校|的|图书馆|。',
+        pinyin: 'Jīntiān xiàkè yǐhòu, Ānnà qù xuéxiào de túshūguǎn.',
+        en: 'After class today, Anna goes to the school library.',
+      },
+      {
+        segmented: '她|想|借|一|本|中文|书|。',
+        pinyin: 'Tā xiǎng jiè yì běn Zhōngwén shū.',
+        en: 'She wants to borrow a book in Chinese.',
+      },
+      {
+        segmented: '李月|也|在|那儿|。',
+        pinyin: 'Lǐ Yuè yě zài nàr.',
+        en: 'Li Yue is there too.',
+      },
+      {
+        segmented: '李月|问|：“|你|在|找|什么|书|呢|？”',
+        pinyin: 'Lǐ Yuè wèn: “Nǐ zài zhǎo shénme shū ne?”',
+        en: 'Li Yue asks, “What kind of book are you looking for?”',
+      },
+      {
+        segmented:
+          '安娜|说|：“|我|想|看|中文|故事|，|可是|我|认识|的|字|不|多|。”',
+        pinyin:
+          'Ānnà shuō: “Wǒ xiǎng kàn Zhōngwén gùshi, kěshì wǒ rènshi de zì bù duō.”',
+        en: 'Anna says, “I want to read stories in Chinese, but I don’t know many characters.”',
+      },
+      {
+        segmented: '李月|拿|了|一|本|小|书|给|安娜|。',
+        pinyin: 'Lǐ Yuè ná le yì běn xiǎo shū gěi Ānnà.',
+        en: 'Li Yue picks up a little book and gives it to Anna.',
+      },
+      {
+        segmented: '她|说|：“|这|本|书|里|有|图|，|故事|也|不|长|。”',
+        pinyin: 'Tā shuō: “Zhè běn shū lǐ yǒu tú, gùshi yě bù cháng.”',
+        en: 'She says, “This book has pictures, and the stories are short.”',
+      },
+      {
+        segmented: '安娜|看|了|一|页|，|有|一|个|字|不|认识|。',
+        pinyin: 'Ānnà kàn le yí yè, yǒu yí ge zì bú rènshi.',
+        en: 'Anna reads a page and finds one character she doesn’t know.',
+      },
+      {
+        segmented: '她|问|：“|这|个|字|怎么|读|？”|李月|读|给|她|听|。',
+        pinyin: 'Tā wèn: “Zhè ge zì zěnme dú?” Lǐ Yuè dú gěi tā tīng.',
+        en: 'She asks, “How do you read this character?” Li Yue reads it aloud for her.',
+      },
+      {
+        segmented: '安娜|笑|了|：“|我|就|借|这|本|吧|！”',
+        pinyin: 'Ānnà xiào le: “Wǒ jiù jiè zhè běn ba!”',
+        en: 'Anna smiles. “I’ll borrow this one!”',
+      },
+    ],
+  },
 ];
 
 export const readingStories: readonly ReadingStory[] = stories.map((story) => ({
