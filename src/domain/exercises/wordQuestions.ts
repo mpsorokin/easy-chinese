@@ -170,9 +170,17 @@ export function wordQuiz(
   });
 }
 
-// Outline visibility for each pass of "Write the word": traced, faint, then from memory.
-export const WORD_PASSES = [0.7, 0.25, 0] as const;
 export const WORD_WRITE_MAX = 4;
+
+export const wordWriteQuestion = (w: HskWord): WriteQuestion => ({
+  kind: 'write',
+  prompt: w.en,
+  hint: w.py,
+  answer: w.w,
+  reveal: wordReveal(w),
+  audio: { text: w.w },
+  item: w.w,
+});
 
 // Multi-character words to write by hand, a few per round.
 export function wordWriteQuiz(
@@ -184,15 +192,7 @@ export function wordWriteQuiz(
     rng,
   )
     .slice(0, WORD_WRITE_MAX)
-    .map((w) => ({
-      kind: 'write',
-      prompt: w.en,
-      hint: w.py,
-      answer: w.w,
-      reveal: wordReveal(w),
-      audio: { text: w.w },
-      item: w.w,
-    }));
+    .map(wordWriteQuestion);
 }
 
 // A dialogue line for "Build the sentence": its characters (no punctuation), reading and

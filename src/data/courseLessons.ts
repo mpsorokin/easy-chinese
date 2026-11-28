@@ -1,13 +1,8 @@
 // Lessons of the "Lessons" tab (separate from the themed topics): exercise cards and content.
 import { hskEntry } from '@/data/hsk.ts';
 import type { HskChar, HskWord } from '@/domain/types.ts';
-import { lesson1 } from '@/data/lessons/lesson1.ts';
-import { lesson2 } from '@/data/lessons/lesson2.ts';
-import { lesson3 } from '@/data/lessons/lesson3.ts';
-import { lesson4 } from '@/data/lessons/lesson4.ts';
-import { lesson5 } from '@/data/lessons/lesson5.ts';
-import { lesson6 } from '@/data/lessons/lesson6.ts';
-import { lesson7 } from '@/data/lessons/lesson7.ts';
+import type { CourseLesson, DialogueLine } from '@/data/courseTypes.ts';
+import { COURSE_LESSONS } from '@/data/courseContent.ts';
 import {
   isDialogueExercise,
   type CourseExercise,
@@ -20,37 +15,6 @@ export {
   type CourseExercise,
   type DialogueExercise,
 } from '@/data/courseExercise.ts';
-
-// One piece of a dialogue line: a character with its pinyin, or text without a reading
-// (punctuation, Latin letters such as "AI").
-type Segment = { t: string; py?: string };
-
-export type DialogueLine = { segments: readonly Segment[]; en: string };
-
-// A vocabulary entry of the "Words" exercise.
-type CourseWord = { zh: string; py: string; en: string };
-
-export type CourseLesson = {
-  id: number;
-  exercises: readonly CourseExercise[];
-  dialogues: Partial<Record<DialogueExercise, readonly DialogueLine[]>>;
-  words?: readonly CourseWord[];
-  // Card subtitles of this lesson's exercises; without them the shared ones are shown.
-  descriptions?: Partial<Record<CourseExercise, string>>;
-  // Characters practised in the lesson's exercises (writing and quizzes), split into
-  // parts of 8-10 so each round stays short.
-  parts?: readonly string[];
-};
-
-export const COURSE_LESSONS: readonly CourseLesson[] = [
-  lesson1,
-  lesson2,
-  lesson3,
-  lesson4,
-  lesson5,
-  lesson6,
-  lesson7,
-];
 
 // Exercises shown as a list of lines: the dialogues and the vocabulary.
 type LinesExercise = DialogueExercise | 'words';

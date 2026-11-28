@@ -10,6 +10,7 @@ type SavedQuiz = {
   questions: Question[];
   answers: QuizAnswer[];
   at: number;
+  roundId?: string;
 };
 type SavedStory = { step: number; total: number; at: number };
 
@@ -22,8 +23,10 @@ type SessionStorage = { sessions: Sessions };
 
 const sessionStore = createStore<SessionStorage>('hanzi:');
 
-// Unfinished work older than this is forgotten.
+// Unfinished work older than this is forgotten. A round with "Write the word" questions
+// lives longer: its words keep their saved series (see wordWriting.ts) that long.
 export const SESSION_TTL_MS = 14 * 86_400_000;
+export const WRITING_SESSION_TTL_MS = 90 * 86_400_000;
 const MAX_QUIZZES = 30;
 
 const isObj = (x: unknown): x is Record<string, unknown> =>
@@ -69,14 +72,24 @@ const isAnswer = (x: unknown): x is QuizAnswer =>
 
 function normalizeQuiz(raw: unknown, now: number): SavedQuiz | undefined {
   if (!isObj(raw) || typeof raw.at !== 'number') return undefined;
-  if (now - raw.at > SESSION_TTL_MS) return undefined;
   const { questions, answers } = raw;
   if (!Array.isArray(questions) || !questions.length) return undefined;
   if (!questions.every(isQuestion)) return undefined;
   if (!Array.isArray(answers) || !answers.every(isAnswer)) return undefined;
   // A finished round is not resumed.
   if (answers.length >= questions.length) return undefined;
-  return { questions, answers, at: raw.at };
+  const roundId =
+    isStr(raw.roundId) && questions.some((q) => q.kind === 'write')
+      ? raw.roundId
+      : undefined;
+  const ttl = roundId ? WRITING_SESSION_TTL_MS : SESSION_TTL_MS;
+  if (now - raw.at > ttl) return undefined;
+  return {
+    questions,
+    answers,
+    at: raw.at,
+    ...(roundId && { roundId }),
+  };
 }
 
 function normalizeStory(raw: unknown, now: number): SavedStory | undefined {
@@ -120,17 +133,24 @@ function update(change: (s: Sessions) => Sessions) {
 export const loadQuiz = (key: string): SavedQuiz | undefined =>
   loadSessions().quiz[key];
 
-// Saves a round in progress; a finished round (or one with no answers) is removed.
+// Saves a round in progress; a finished round (or one with no answers) is removed. A round
+// with a `roundId` is kept from the start, so its first word resumes in the same order.
 export function saveQuiz(
   key: string,
   questions: Question[],
   answers: QuizAnswer[],
+  roundId?: string,
 ): void {
   update((s) => {
     const quiz = { ...s.quiz };
     delete quiz[key];
-    if (answers.length > 0 && answers.length < questions.length)
-      quiz[key] = { questions, answers, at: Date.now() };
+    if ((answers.length > 0 || roundId) && answers.length < questions.length)
+      quiz[key] = {
+        questions,
+        answers,
+        at: Date.now(),
+        ...(roundId && { roundId }),
+      };
     // Keep only the most recent rounds.
     const kept = Object.entries(quiz)
       .sort((a, b) => b[1].at - a[1].at)

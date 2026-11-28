@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { COURSE_LESSONS } from '@/data/courseLessons.ts';
+import { COURSE_LESSONS } from '@/data/courseContent.ts';
 import { readingStories } from '@/data/readingStories.ts';
 import { vocabularyEntry } from '@/data/vocabulary.ts';
 

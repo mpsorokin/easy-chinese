@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { COURSE_LESSONS } from '@/data/courseContent.ts';
 import {
-  COURSE_LESSONS,
   courseParts,
   courseWords,
   exerciseLines,

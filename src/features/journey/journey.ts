@@ -1,12 +1,9 @@
 // The journey map of a level: every course lesson as a region of steps (read the dialogues,
 // learn and practise each part, the checkpoint), each step's state from stored progress, and
 // the step to continue with. No React.
-import {
-  COURSE_LESSONS,
-  courseParts,
-  storySteps,
-} from '@/data/courseLessons.ts';
-import type { CourseLesson } from '@/data/courseLessons.ts';
+import { COURSE_LESSONS } from '@/data/courseContent.ts';
+import { courseParts, storySteps } from '@/data/courseLessons.ts';
+import type { CourseLesson } from '@/data/courseTypes.ts';
 import type { Grade } from '@/domain/grading.ts';
 import { dueItems } from '@/domain/srs.ts';
 import {

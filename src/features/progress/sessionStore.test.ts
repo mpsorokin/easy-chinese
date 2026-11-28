@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi, afterEach } from 'vitest';
 import type { ChoiceQuestion } from '@/domain/exercises/index.ts';
 import {
   SESSION_TTL_MS,
+  WRITING_SESSION_TTL_MS,
   clearQuiz,
   clearStory,
   isQuestion,
@@ -46,6 +47,40 @@ describe('sessionStore', () => {
     saveQuiz('c', [q('人'), q('大')], [right]);
     clearQuiz('c');
     expect(loadQuiz('c')).toBeUndefined();
+  });
+
+  it('restores the first word of a writing round before any quiz answer', () => {
+    const questions = [
+      {
+        kind: 'write',
+        prompt: 'hello',
+        hint: 'ni hao',
+        answer: '\u4f60\u597d',
+        reveal: 'hello',
+        audio: { text: '\u4f60\u597d' },
+      },
+    ] as const;
+    saveQuiz('writing', [...questions], [], 'writing-round');
+    vi.setSystemTime(1_000_000 + SESSION_TTL_MS + 1);
+    expect(loadQuiz('writing')).toMatchObject({
+      questions,
+      answers: [],
+      roundId: 'writing-round',
+    });
+  });
+
+  it('forgets a writing round after its longer lifetime', () => {
+    const write = {
+      kind: 'write',
+      prompt: 'hello',
+      hint: 'ni hao',
+      answer: '你好',
+      reveal: 'hello',
+      audio: { text: '你好' },
+    } as const;
+    saveQuiz('writing', [write], [], 'writing-round');
+    vi.setSystemTime(1_000_000 + WRITING_SESSION_TTL_MS + 1);
+    expect(loadQuiz('writing')).toBeUndefined();
   });
 
   it('forgets old work', () => {

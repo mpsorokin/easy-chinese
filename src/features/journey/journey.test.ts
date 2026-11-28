@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  COURSE_LESSONS,
-  courseParts,
-  coursePart,
-} from '@/data/courseLessons.ts';
+import { COURSE_LESSONS } from '@/data/courseContent.ts';
+import { courseParts, coursePart } from '@/data/courseLessons.ts';
 import { HSK1_LEVEL } from '@/data/hsk.ts';
 import type { Question } from '@/domain/exercises/index.ts';
 import { DAY_MS } from '@/domain/srs.ts';

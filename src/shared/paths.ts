@@ -68,6 +68,8 @@ export const readingPath = '/reading';
 export const readingStoryPath = (story: string, lesson?: number) =>
   `${readingPath}/${story}${lesson === undefined ? '' : `?lesson=${lesson}`}`;
 export const vocabularyPath = '/vocabulary';
+export const vocabularyWritingPath = (word: string) =>
+  `${vocabularyPath}/write/${encodeURIComponent(word)}`;
 export const statsPath = '/stats';
 
 // My Classes: notes from classes with a teacher, and translation rounds over their words.

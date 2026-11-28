@@ -16,6 +16,8 @@ import {
   type CharSummary,
 } from '@/features/stats/stats.ts';
 import { useProgress } from '@/features/progress/useProgress.ts';
+import { writingSummary } from '@/domain/wordWriting.ts';
+import { useWordWritingJournals } from '@/features/word-writing/wordWritingStore.ts';
 import {
   useWordStatuses,
   type WordStatus,
@@ -81,6 +83,7 @@ function CharList({
 export default function StatsPage() {
   const { progress } = useProgress();
   const statuses = useWordStatuses();
+  const journals = useWordWritingJournals();
   // One "now" per visit, as on the journey map.
   const [now] = useState(() => Date.now());
 
@@ -91,6 +94,9 @@ export default function StatsPage() {
   const hsk1 = wordStats(progress, statuses, HSK1_LEVEL.words);
   const chars = charStats(progress, hsk1Chars);
   const due = dueItems(progress.srs ?? {}, now).length;
+  const writing = writingSummary(
+    Object.values(journals).filter((journal) => journal !== undefined),
+  );
 
   return (
     <main className="app page-frame stats-page">
@@ -174,6 +180,15 @@ export default function StatsPage() {
             value={words.remembered}
             hint={t.stats.wordsRememberedHint}
           />
+        </dl>
+      </section>
+
+      <section className="stats-card" aria-labelledby="stats-word-writing">
+        <h2 id="stats-word-writing">{t.quizWriteWord}</h2>
+        <dl className="stats-counts">
+          <Stat label={t.wordWritingKnown} value={writing.known} />
+          <Stat label={t.wordWritingLearned} value={writing.learned} />
+          <Stat label={t.wordWritingCompleted} value={writing.completed} />
         </dl>
       </section>
 

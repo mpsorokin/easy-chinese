@@ -6,7 +6,7 @@ import PageToolbar from '@/features/settings/PageToolbar.tsx';
 import { usePersistentState } from '@/shared/hooks/usePersistentState.ts';
 import Seg from '@/shared/ui/Seg.tsx';
 import { t } from '@/shared/i18n/en.ts';
-import { COURSE_LESSONS } from '@/data/courseLessons.ts';
+import { COURSE_LESSONS } from '@/data/courseContent.ts';
 import JourneyMap from '@/features/journey/JourneyMap.tsx';
 import { courseLessonPath, lessonPath } from '@/shared/paths.ts';
 import {

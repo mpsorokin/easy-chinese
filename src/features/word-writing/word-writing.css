@@ -1,0 +1,33 @@
+.word-writing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.word-writing-result {
+  text-align: center;
+}
+
+.word-writing-history {
+  width: min(100%, 380px);
+  margin-inline: auto;
+}
+
+.word-writing-history summary {
+  cursor: pointer;
+}
+
+.word-writing-history ul {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.word-writing-history li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}

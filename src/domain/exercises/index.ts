@@ -25,7 +25,7 @@ export {
 export { meaningQuiz, pinyinQuiz } from '@/domain/exercises/charQuestions.ts';
 export {
   PICK_TILES,
-  WORD_PASSES,
+  wordWriteQuestion,
   WORD_WRITE_MAX,
   pickQuiz,
   sentenceQuiz,

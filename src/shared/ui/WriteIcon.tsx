@@ -4,6 +4,7 @@ const paths = {
   back: 'M5 12h14M5 12l7 7m-7-7 7-7',
   chevron: 'M9 6l6 6-6 6',
   check: 'M5 12l4 4L19 6',
+  close: 'm6 6 12 12M18 6 6 18',
   pencil: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
   printer:
     'M7 9V4h10v5M5 9h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM7 14h10v6H7z',
@@ -13,6 +14,7 @@ const paths = {
   search: 'M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m10.5 4.5L20 20',
   play: 'M8 5v14l11-7z',
   pause: 'M9 5v14m6-14v14',
+  stop: 'M7 7h10v10H7z',
   'skip-back': 'M6 5v14m12-14v14L8 12z',
   'skip-next': 'M18 5v14M6 5v14l10-7z',
   hint: 'M9 18h6m-5 3h4M9 15a6 6 0 1 1 6 0',

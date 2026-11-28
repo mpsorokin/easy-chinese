@@ -3,14 +3,14 @@
 // generators of domain/exercises.ts.
 import { hskEntry } from '@/data/hsk.ts';
 import type { LevelData } from '@/data/hsk.ts';
+import { COURSE_LESSONS } from '@/data/courseContent.ts';
 import {
-  COURSE_LESSONS,
   courseParts,
   courseWords,
   exerciseLines,
   isDialogueExercise,
 } from '@/data/courseLessons.ts';
-import type { CourseLesson } from '@/data/courseLessons.ts';
+import type { CourseLesson } from '@/data/courseTypes.ts';
 import {
   mixedQuiz,
   sentenceQuiz,

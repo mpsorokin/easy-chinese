@@ -36,6 +36,7 @@ type WritingCellProps = QuizCallbacks & {
   quizKey: string;
   strict: number;
   hint: number;
+  forceAfterMisses?: boolean;
   speed: number;
   children?: ReactNode;
 };
@@ -73,6 +74,7 @@ export default function WritingCell(props: WritingCellProps) {
     quizKey,
     strict,
     hint,
+    forceAfterMisses = true,
     speed,
     children,
     onStart,
@@ -230,7 +232,8 @@ export default function WritingCell(props: WritingCellProps) {
       void w.quiz({
         leniency: strict,
         showHintAfterMisses: hint > 0 ? hint : false,
-        markStrokeCorrectAfterMisses: hint > 0 ? hint + 2 : 4,
+        markStrokeCorrectAfterMisses:
+          forceAfterMisses && (hint > 0 ? hint + 2 : 4),
         highlightOnComplete: true,
         onCorrectStroke(sd) {
           paths[sd.strokeNum] = sd.drawnPath?.points;
@@ -258,7 +261,7 @@ export default function WritingCell(props: WritingCellProps) {
     return () => {
       cancelled = true;
     };
-  }, [char, active, quizKey, outline, strict, hint]);
+  }, [char, active, quizKey, outline, strict, hint, forceAfterMisses]);
 
   useImperativeHandle(
     ref,

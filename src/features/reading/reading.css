@@ -359,11 +359,13 @@
 }
 
 .story-word-dialog {
-  width: min(390px, calc(100% - 24px));
-  padding: 18px 20px 20px;
+  width: min(360px, calc(100% - 24px));
+  padding: clamp(16px, 4vw, 22px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--card);
+  background:
+    radial-gradient(ellipse at top left, var(--accent-soft), transparent 72%),
+    var(--card);
   color: var(--ink);
   box-shadow: var(--shadow-card);
 }
@@ -372,23 +374,204 @@
   background: var(--backdrop);
 }
 
-.story-word-dialog > form {
-  float: inline-end;
+.story-word-dialog[data-writing] {
+  width: min(460px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overscroll-behavior: contain;
+}
+
+.story-word-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
 }
 
 .story-word-close {
+  display: grid;
   width: 44px;
+  place-items: center;
   padding: 0;
-  font-size: 1.4rem;
+  background: transparent;
+  color: var(--muted);
+}
+
+.story-word-close:hover {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .story-word-dialog h2 {
-  margin: 0 48px 2px 0;
-  font-size: 2rem;
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
 }
 
-.story-word-dialog p {
-  margin: 0 0 8px;
+.story-word-heading .story-pinyin {
+  margin: 5px 0 0;
+  font-weight: 650;
+}
+
+.story-word-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0 16px;
+}
+
+.story-word-meaning {
+  flex: 1 1 7rem;
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.story-word-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.story-word-actions > button {
+  min-height: 48px;
+  padding-inline: 8px;
+}
+
+.story-word-status {
+  position: relative;
+  display: inline-grid;
+  inline-size: min(100%, 7.5rem);
+}
+
+.story-word-status .word-status-control {
+  width: 100%;
+  appearance: none;
+  padding-inline: 29px 24px;
+  border: 1px solid color-mix(in srgb, var(--word-mark) 38%, var(--line));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--word-mark) 10%, var(--card));
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.story-word-status .word-status-control:hover {
+  border-color: color-mix(in srgb, var(--word-mark) 70%, var(--line));
+  background: color-mix(in srgb, var(--word-mark) 16%, var(--card));
+}
+
+.story-word-status .word-status-control option {
+  background: var(--card);
+  color: var(--ink);
+}
+
+.story-word-status::before {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-start: 11px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--word-mark);
+  transform: translateY(-50%);
+  pointer-events: none;
+  content: '';
+}
+
+:is(.story-word-listen, .story-word-write, .story-word-back) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.story-word-listen {
+  border: 1px solid var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.story-word-write,
+.story-word-back {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--accent-strong);
+}
+
+.story-word-write {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+
+:is(.story-word-write, .story-word-back):hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.story-word-practice {
+  --quiz-accent: var(--accent-strong);
+  --quiz-muted: var(--muted);
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.story-word-back {
+  align-self: flex-start;
+}
+
+.story-word-practice .quiz-write .cell {
+  width: min(100%, 300px, max(175px, 44dvh));
+}
+
+.story-word-practice .quiz-character-progress {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.story-word-listen:not(:disabled):hover {
+  border-color: var(--accent-fill-hover);
+  background: var(--accent-fill-hover);
+}
+
+.story-word-listen:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.story-word-dialog .write-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.story-word-status .write-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 11px;
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  transform: translateY(-50%) rotate(90deg);
+  pointer-events: none;
+}
+
+.story-word-audio-message {
+  margin: 10px 0 0;
+  color: var(--accent-strong);
+  font-size: 0.8125rem;
 }
 
 @media (width <= 460px) {

@@ -1,14 +1,16 @@
 // Writes one stroke-data file per character to public/hanzi/<codepoint-hex>.json
 // from the hanzi-writer-data package, for every character in the decks in src/data/decks/
-// in the HSK character lists (src/data/hsk/<level>/chars.json) and in the print-preset extras
-// (src/data/presets/extra-chars.json).
+// in the HSK lists, in the print-preset extras and in the app's vocabulary.
 // The app fetches these files on demand (see src/data/charData.ts).
 // Usage: npm run data
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { charFile } from '../src/domain/charFile.ts';
-import type { CharGroup } from '../src/domain/types.ts';
+import type { CharGroup, HskWord } from '../src/domain/types.ts';
+import { collectVocabulary } from '../src/data/collectVocabulary.ts';
+import { COURSE_LESSONS } from '../src/data/courseContent.ts';
+import { storyGlosses } from '../src/data/storyGlosses.ts';
 
 const require = createRequire(import.meta.url);
 const dataDir = path.dirname(require.resolve('hanzi-writer-data/package.json'));
@@ -50,18 +52,33 @@ const groups = fs
   .sort()
   .flatMap(readDeck);
 
-function readHsk(): string[] {
+// Every file `name` of the HSK levels (src/data/hsk/<level>/<name>), as one list.
+function readHskLists(name: string): { file: string; list: unknown[] }[] {
   return fs
     .readdirSync(HSK_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .flatMap((d) => {
-      const file = path.join(HSK_DIR, d.name, 'chars.json');
+      const file = path.join(HSK_DIR, d.name, name);
       if (!fs.existsSync(file)) return [];
       const list: unknown = JSON.parse(fs.readFileSync(file, 'utf8'));
       if (!Array.isArray(list)) throw new Error(`${file}: not an array`);
-      return (list as unknown[]).map((it) => checkChar(file, it));
+      return [{ file, list: list as unknown[] }];
     });
 }
+
+const readHskChars = () =>
+  readHskLists('chars.json').flatMap(({ file, list }) =>
+    list.map((it) => checkChar(file, it)),
+  );
+
+const readHskWords = () =>
+  readHskLists('words.json').flatMap(({ file, list }) =>
+    list.map((it) => {
+      if (!isObject(it) || typeof it.w !== 'string')
+        throw new Error(`${file}: invalid word`);
+      return it as HskWord;
+    }),
+  );
 
 function readPresetExtras(): string[] {
   const list: unknown = JSON.parse(fs.readFileSync(PRESET_EXTRAS, 'utf8'));
@@ -69,11 +86,18 @@ function readPresetExtras(): string[] {
   return (list as unknown[]).map((it) => checkChar(PRESET_EXTRAS, it));
 }
 
-// Decks and the HSK lists overlap; each character is written once.
+// The sources overlap; each character is written once.
 const chars = new Set([
   ...groups.flatMap((g) => g.items.map((it) => it.c)),
-  ...readHsk(),
+  ...readHskChars(),
   ...readPresetExtras(),
+  // Vocabulary words are written character by character in "Write the word".
+  ...[
+    ...collectVocabulary(COURSE_LESSONS, [
+      ...readHskWords(),
+      ...storyGlosses,
+    ]).keys(),
+  ].flatMap((word) => [...word]),
 ]);
 
 // Start clean so removed characters don't leave stale files behind.

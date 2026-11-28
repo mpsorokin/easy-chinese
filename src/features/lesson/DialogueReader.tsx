@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { DialogueLine } from '@/data/courseLessons.ts';
+import type { DialogueLine } from '@/data/courseTypes.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { canSpeak, speakChinese } from '@/shared/lib/speech.ts';
 import PageToolbar from '@/features/settings/PageToolbar.tsx';

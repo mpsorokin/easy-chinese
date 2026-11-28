@@ -22,6 +22,7 @@ type Answer = QuizAnswer;
 // from `initialAnswers`; `onProgress` gets all answers so far after each one.
 export default function QuizRunner({
   questions,
+  roundId,
   initialAnswers = [],
   onProgress,
   onFinish,
@@ -33,6 +34,7 @@ export default function QuizRunner({
   manualNext = false,
 }: {
   questions: Question[];
+  roundId?: string;
   initialAnswers?: Answer[];
   onProgress?: (answers: Answer[]) => void;
   onFinish?: (grade: Grade) => void;
@@ -57,6 +59,8 @@ export default function QuizRunner({
     onProgress?.(next);
     if (next.length === questions.length)
       onFinish?.(quizGrade(next.filter((a) => a.right).length, next.length));
+    // A write question has its own Next button: skip the feedback row.
+    if (q.kind === 'write') setI(next.length);
   };
   const goNext = () => setI((n) => n + 1);
 
@@ -117,7 +121,12 @@ export default function QuizRunner({
       ) : q.kind === 'build' ? (
         <BuildQuestion key={i} q={q} onAnswer={answer} />
       ) : (
-        <WriteWordQuestion key={i} q={q} onAnswer={answer} />
+        <WriteWordQuestion
+          key={i}
+          q={q}
+          round={roundId ? `${roundId}:${i}` : undefined}
+          onAnswer={answer}
+        />
       )}
 
       <div

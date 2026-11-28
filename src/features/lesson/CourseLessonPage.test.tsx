@@ -2,7 +2,8 @@
 import { fireEvent, render } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, describe, expect, it } from 'vitest';
-import { COURSE_LESSONS, storySteps } from '@/data/courseLessons.ts';
+import { COURSE_LESSONS } from '@/data/courseContent.ts';
+import { storySteps } from '@/data/courseLessons.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { journeyKey } from '@/features/progress/progress.ts';
 import { saveStory } from '@/features/progress/sessionStore.ts';

@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { vocabulary } from '@/data/vocabulary.ts';
 import { searchVocabulary } from '@/features/vocabulary/searchVocabulary.ts';
-import WordStatusControl from '@/features/vocabulary/WordStatusControl.tsx';
 import {
   useWordStatuses,
   wordStatuses,
@@ -10,8 +9,10 @@ import {
 } from '@/features/vocabulary/vocabularyStore.ts';
 import PageToolbar from '@/features/settings/PageToolbar.tsx';
 import { useProgress } from '@/features/progress/useProgress.ts';
-import { TOP_BOX } from '@/domain/srs.ts';
-import { wordPractice, type WordPractice } from '@/features/stats/stats.ts';
+import { writingStatus } from '@/domain/wordWriting.ts';
+import { useWordWritingJournals } from '@/features/word-writing/wordWritingStore.ts';
+import VocabularyRow from '@/features/vocabulary/VocabularyRow.tsx';
+import { wordPractice } from '@/features/stats/stats.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { readingPath } from '@/shared/paths.ts';
 import WriteIcon from '@/shared/ui/WriteIcon.tsx';
@@ -22,51 +23,10 @@ type Filter = (typeof filters)[number];
 const practiceFilters = ['any', 'written', 'unwritten'] as const;
 type PracticeFilter = (typeof practiceFilters)[number];
 
-// Writing stars and quiz memory of a word, from the copybook and quizzes.
-function PracticeBadges({ written, box }: WordPractice) {
-  return (
-    <span className="vocabulary-practice">
-      <span
-        className="vocabulary-written"
-        data-written={written ? 'true' : undefined}
-        title={written ? t.wordWritten(written) : t.wordNotWritten}
-      >
-        <span className="vocabulary-writing-mark" aria-hidden>
-          <WriteIcon name="pencil" />
-          {written ? (
-            <>
-              {'★'.repeat(written)}
-              <span className="vocabulary-star-off">
-                {'★'.repeat(3 - written)}
-              </span>
-            </>
-          ) : (
-            '–'
-          )}
-        </span>
-        <span className="visually-hidden">
-          {written ? t.wordWritten(written) : t.wordNotWritten}
-        </span>
-      </span>
-      {box !== undefined && (
-        <span
-          className="vocabulary-memory"
-          title={t.wordMemory(box, TOP_BOX)}
-          role="img"
-          aria-label={t.wordMemory(box, TOP_BOX)}
-        >
-          {Array.from({ length: TOP_BOX }, (_, i) => (
-            <span key={i} data-on={i < box ? 'true' : undefined} />
-          ))}
-        </span>
-      )}
-    </span>
-  );
-}
-
 export default function VocabularyPage() {
   const statuses = useWordStatuses();
   const { progress } = useProgress();
+  const journals = useWordWritingJournals();
   const [query, setQuery] = useState('');
   const [practice, setPractice] = useState<PracticeFilter>('any');
   const [filter, setFilter] = useState<Filter>(() =>
@@ -80,6 +40,7 @@ export default function VocabularyPage() {
   const searching = query.trim() !== '';
   const matches = searchVocabulary(query);
   const written = (w: string) =>
+    writingStatus(journals[w]) !== 'new' ||
     wordPractice(progress, w).written !== undefined;
   const pool =
     practice === 'any'
@@ -217,34 +178,15 @@ export default function VocabularyPage() {
         </section>
       ) : (
         <ul className="vocabulary-list" role="list">
-          {results.map(({ w, py, en }) => (
-            <li key={w}>
-              <span className="vocabulary-entry">
-                <b
-                  className="vocabulary-hanzi"
-                  lang="zh-Hans"
-                  data-single={[...w].length === 1 ? '' : undefined}
-                >
-                  {w}
-                </b>
-                <span className="vocabulary-pinyin" lang="zh-Latn-pinyin">
-                  {py}
-                </span>
-                <span className="vocabulary-meaning">{en}</span>
-                <PracticeBadges {...wordPractice(progress, w)} />
-              </span>
-              <span
-                className="vocabulary-status"
-                data-word-status={statuses[w] ?? 'new'}
-              >
-                <WordStatusControl
-                  word={w}
-                  status={statuses[w]}
-                  beforeChange={moveFocusBeforeRemovingWord}
-                />
-                <WriteIcon name="chevron" />
-              </span>
-            </li>
+          {results.map((entry) => (
+            <VocabularyRow
+              key={entry.w}
+              entry={entry}
+              practice={wordPractice(progress, entry.w)}
+              journal={journals[entry.w]}
+              status={statuses[entry.w]}
+              beforeStatusChange={moveFocusBeforeRemovingWord}
+            />
           ))}
         </ul>
       )}

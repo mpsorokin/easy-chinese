@@ -63,6 +63,12 @@ export const router = createBrowserRouter(
           lazy: page(() => import('@/features/vocabulary/VocabularyPage.tsx')),
         },
         {
+          path: 'vocabulary/write/:word',
+          lazy: page(
+            () => import('@/features/vocabulary/VocabularyWritingPage.tsx'),
+          ),
+        },
+        {
           path: 'stats',
           lazy: page(() => import('@/features/stats/StatsPage.tsx')),
         },

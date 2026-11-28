@@ -145,6 +145,20 @@
   list-style: none;
 }
 
+.vocabulary-writing-link {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 0.8125rem;
+}
+
+.vocabulary-writing-link a {
+  color: var(--ink);
+  font-weight: 650;
+}
+
 .vocabulary-list li {
   display: flex;
   align-items: center;

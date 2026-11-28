@@ -32,11 +32,11 @@ export type SpeakOptions = {
 // speaking, and then never fires its events. Keep the current one alive.
 let current: SpeechSynthesisUtterance | undefined;
 
-// Speaks `text` in Mandarin, interrupting anything still being spoken.
+// Speaks `text` in Mandarin and returns a stop function for this utterance.
 export function speakChinese(
   text: string,
   { rate = 0.8, onEnd, onStop, onError }: SpeakOptions = {},
-): void {
+): (() => void) | undefined {
   if (!canSpeak()) return;
   const synth = window.speechSynthesis;
   const u = new SpeechSynthesisUtterance(text);
@@ -58,6 +58,9 @@ export function speakChinese(
   if (synth.speaking || synth.pending) synth.cancel();
   current = u;
   synth.speak(u);
+  return () => {
+    if (current === u) stopSpeaking();
+  };
 }
 
 export function stopSpeaking(): void {

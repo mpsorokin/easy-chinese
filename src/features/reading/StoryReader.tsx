@@ -8,12 +8,12 @@ import {
   readingSpeeds,
   useStoryAudio,
 } from '@/features/reading/useStoryAudio.ts';
+import StoryWordDialog from '@/features/reading/StoryWordDialog.tsx';
 import PageToolbar from '@/features/settings/PageToolbar.tsx';
 import {
   useWordStatuses,
   wordStatuses,
 } from '@/features/vocabulary/vocabularyStore.ts';
-import WordStatusControl from '@/features/vocabulary/WordStatusControl.tsx';
 import { t } from '@/shared/i18n/en.ts';
 import {
   COURSE_LEVEL,
@@ -32,7 +32,8 @@ export default function StoryReader({
 }) {
   const [showPinyin, setPinyin] = useState(false);
   const [showEnglish, setEnglish] = useState(false);
-  const [word, setWord] = useState<HskWord>();
+  // A new id per opening, so the dialog starts a fresh card each time.
+  const [word, setWord] = useState<{ entry: HskWord; id: number }>();
   const dialog = useRef<HTMLDialogElement>(null);
   const rows = useRef<HTMLLIElement[]>([]);
   const statuses = useWordStatuses();
@@ -46,7 +47,7 @@ export default function StoryReader({
   function openWord(entry: HskWord) {
     if (audio.playing) audio.pause();
     // Render the new word before the dialog opens, so it never shows the previous one.
-    flushSync(() => setWord(entry));
+    flushSync(() => setWord((open) => ({ entry, id: (open?.id ?? 0) + 1 })));
     dialog.current?.showModal();
   }
 
@@ -245,27 +246,11 @@ export default function StoryReader({
         )}
       </section>
 
-      <dialog
+      <StoryWordDialog
         ref={dialog}
-        className="story-word-dialog"
-        aria-label={t.wordDetails}
-      >
-        <form method="dialog">
-          <button className="story-word-close" aria-label={t.close}>
-            ×
-          </button>
-        </form>
-        {word && (
-          <>
-            <h2 lang="zh-Hans">{word.w}</h2>
-            <p className="story-pinyin" lang="zh-Latn-pinyin">
-              {word.py}
-            </p>
-            <p>{word.en}</p>
-            <WordStatusControl word={word.w} status={statuses[word.w]} />
-          </>
-        )}
-      </dialog>
+        word={word}
+        onClose={() => setWord(undefined)}
+      />
     </main>
   );
 }

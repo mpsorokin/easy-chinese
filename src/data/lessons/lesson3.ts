@@ -1,5 +1,5 @@
 // Lesson 3 of the "Lessons" tab.
-import type { CourseLesson } from '@/data/courseLessons.ts';
+import type { CourseLesson } from '@/data/courseTypes.ts';
 
 export const lesson3: CourseLesson = {
   id: 3,
