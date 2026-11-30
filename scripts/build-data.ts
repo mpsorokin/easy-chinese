@@ -1,22 +1,22 @@
 // Writes one stroke-data file per character to public/hanzi/<codepoint-hex>.json
-// from the hanzi-writer-data package, for every character in the decks in src/data/decks/
+// from the hanzi-writer-data package, for every character in the decks in src/entities/hanzi/data/decks/
 // in the HSK lists, in the print-preset extras and in the app's vocabulary.
-// The app fetches these files on demand (see src/data/charData.ts).
+// The app fetches these files on demand (see src/entities/hanzi/api/charData.ts).
 // Usage: npm run data
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { charFile } from '../src/domain/charFile.ts';
-import type { CharGroup, HskWord } from '../src/domain/types.ts';
-import { collectVocabulary } from '../src/data/collectVocabulary.ts';
-import { COURSE_LESSONS } from '../src/data/courseContent.ts';
-import { storyGlosses } from '../src/data/storyGlosses.ts';
+import { charFile } from '../src/entities/hanzi/lib/charFile.ts';
+import type { CharGroup, HskWord } from '../src/entities/hanzi/model/types.ts';
+import { collectVocabulary } from '../src/entities/course/model/collectVocabulary.ts';
+import { COURSE_LESSONS } from '../src/entities/course/model/courseContent.ts';
+import { storyGlosses } from '../src/entities/story/model/storyGlosses.ts';
 
 const require = createRequire(import.meta.url);
 const dataDir = path.dirname(require.resolve('hanzi-writer-data/package.json'));
-const DECKS_DIR = 'src/data/decks';
-const HSK_DIR = 'src/data/hsk';
-const PRESET_EXTRAS = 'src/data/presets/extra-chars.json';
+const DECKS_DIR = 'src/entities/hanzi/data/decks';
+const HSK_DIR = 'src/entities/hanzi/data/hsk';
+const PRESET_EXTRAS = 'src/entities/hanzi/data/presets/extra-chars.json';
 const OUT_DIR = 'public/hanzi';
 
 // A deck entry's `c` becomes part of a file path below, so it must be exactly one
@@ -52,7 +52,7 @@ const groups = fs
   .sort()
   .flatMap(readDeck);
 
-// Every file `name` of the HSK levels (src/data/hsk/<level>/<name>), as one list.
+// Every file `name` of the HSK levels (src/entities/hanzi/data/hsk/<level>/<name>), as one list.
 function readHskLists(name: string): { file: string; list: unknown[] }[] {
   return fs
     .readdirSync(HSK_DIR, { withFileTypes: true })

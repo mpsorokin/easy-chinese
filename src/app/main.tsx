@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
-import ThemeProvider from '@/features/settings/ThemeProvider.tsx';
-import '@/styles/base.css';
+import ThemeProvider from '@/app/providers/ThemeProvider.tsx';
+import '@/app/styles/base.css';
 import { migratePrefix } from '@/shared/lib/storage.ts';
 import { reloadOnce } from '@/shared/lib/staleBuild.ts';
 import { router } from '@/app/router.tsx';

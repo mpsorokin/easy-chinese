@@ -1,8 +1,8 @@
 // Shared setup for the end-to-end tests: a fake speech engine, a seeded Math.random,
 // localStorage seeding and helpers that answer quizzes and draw characters.
 import { test as base, expect, type Page } from '@playwright/test';
-import type { Question } from '@/domain/exercises/index.ts';
-import { charFile } from '@/domain/charFile.ts';
+import type { Question } from '@/entities/exercise/model/index.ts';
+import { charFile } from '@/entities/hanzi/lib/charFile.ts';
 import { t } from '@/shared/i18n/en.ts';
 
 export { expect, t };

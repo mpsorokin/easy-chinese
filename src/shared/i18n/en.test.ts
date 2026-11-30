@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { t } from '@/shared/i18n/en.ts';
-import { isDialogueExercise } from '@/data/courseLessons.ts';
+import { isDialogueExercise } from '@/entities/course/model/courseLessons.ts';
 
 test('exercise titles are generated for any number', () => {
   expect(t.courseExercises('exercise1')).toBe('Exercise 1');

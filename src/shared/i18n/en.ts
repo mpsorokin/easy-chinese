@@ -1,8 +1,11 @@
 // All user-facing strings (English). Keep UI text here rather than in components.
-import type { CharEntry } from '@/domain/types.ts';
+import type { CharEntry } from '@/entities/hanzi/model/types.ts';
 import { plural } from '@/shared/lib/plural.ts';
-import type { Grade } from '@/domain/grading.ts';
-import { exerciseNumber, type CourseExercise } from '@/data/courseExercise.ts';
+import type { Grade } from '@/entities/exercise/model/grading.ts';
+import {
+  exerciseNumber,
+  type CourseExercise,
+} from '@/entities/course/model/courseExercise.ts';
 
 // A number written in Chinese characters, up to 99: 1 → 一, 12 → 十二, 27 → 二十七.
 const CN_DIGITS = '零一二三四五六七八九';
@@ -222,7 +225,7 @@ export const t = {
   finishLesson: 'Finish lesson',
   stepOfTotal: (i: number, n: number) => `${i} / ${n}`,
   lessonProgressLabel: 'Lesson progress',
-  // Exercise cards of a lesson in the "Lessons" tab (features/lesson/lessonNav.ts).
+  // Exercise cards of a lesson in the "Lessons" tab (entities/course/model/lessonNav.ts).
   courseExercises: (ex: CourseExercise) =>
     ex === 'words' ? 'Words' : `Exercise ${exerciseNumber(ex)}`,
   // Chinese subtitle of a dialogue exercise.

@@ -1,12 +1,12 @@
 // One-off import of an HSK level from the official syllabus (《HSK 考试大纲》, CTI, 2025),
 // as mirrored in CSV form by https://github.com/ofou/hsk (汉字.csv, 词汇.csv).
-// Writes src/data/hsk/<level>/chars.json and words.json in the official order.
+// Writes src/entities/hanzi/data/hsk/<level>/chars.json and words.json in the official order.
 // Pinyin and English meanings already present in those files are kept, so the import can be
 // re-run after the meanings were filled in by hand; entries still missing a meaning are listed.
 // Usage: node scripts/import-hsk.ts <dir with the CSV files> [level=1]
 import fs from 'node:fs';
 import path from 'node:path';
-import type { HskChar, HskWord } from '../src/domain/types.ts';
+import type { HskChar, HskWord } from '../src/entities/hanzi/model/types.ts';
 
 const LEVEL_NAMES: Record<string, string> = {
   '1': '一级',
@@ -24,7 +24,7 @@ if (!csvDir || !levelName) {
   console.error('Usage: node scripts/import-hsk.ts <csv dir> [level]');
   process.exit(1);
 }
-const outDir = path.join('src/data/hsk', level);
+const outDir = path.join('src/entities/hanzi/data/hsk', level);
 
 // The syllabus CSVs have no quoted fields, so a plain split is enough.
 function readCsv(file: string): Record<string, string>[] {
