@@ -44,6 +44,16 @@ export const t = {
 
   // Home
   appTitle: 'Easy Chinese',
+  // Home card that offers to install the app (features/install-app).
+  install: {
+    title: 'Install Easy Chinese',
+    text: 'Open it from your home screen, full screen and offline.',
+    button: 'Install',
+    // iPhone and iPad: "Tap [Share icon] Share, then …"
+    iosStart: 'Tap',
+    iosEnd: 'Share, then “Add to Home Screen”.',
+    dismiss: 'Not now',
+  },
   currentLesson: 'Current lesson',
   openLesson: 'Open lesson',
   viewCourse: 'View course',
@@ -436,7 +446,7 @@ export const t = {
     initial: 'Write with your finger right in the cell',
     step: (i: number, badge: string) => `Step ${i}: ${badge.toLowerCase()}`,
     correct: (i: number, n: number) =>
-      `Stroke ${i} of ${n} ✓  — next is stroke ${i + 1}`,
+      `Stroke ${i} of ${n} ✓ — next is stroke ${i + 1}`,
     lastCorrect: 'Last stroke ✓',
     backwards: 'Wrong direction — draw the stroke from the other end',
     mistake: (i: number) => `Not quite — repeat stroke ${i}`,
@@ -466,8 +476,11 @@ export const t = {
   print: '🖨 Print PDF',
   preparing: 'Preparing…',
   printTitle: 'Print worksheet (PDF)',
+  // One character has no order to keep.
   printMeta: (n: number) =>
-    `${count(n, 'character')}, in the order you picked them`,
+    n === 1
+      ? count(n, 'character')
+      : `${count(n, 'character')}, in the order you picked them`,
   printRows: 'Practice rows',
   printGrid: 'Grid',
   printGo: 'Download PDF',

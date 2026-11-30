@@ -83,6 +83,21 @@ describe('buildJourney', () => {
     expect(practice!.href).toBe('/hsk/1/journey/practice/1/1');
     expect(regions[0]!.nodes.at(-1)!.href).toBe('/hsk/1/journey/checkpoint/1');
   });
+
+  it('skips the story step when the lesson has no dialogue', () => {
+    const lesson: CourseLesson = {
+      id: 98,
+      parts: ['你'],
+      exercises: ['words'],
+      dialogues: {},
+    };
+    const [region] = buildJourney('1', [lesson]);
+    expect(region!.nodes.map((n) => n.kind)).toEqual([
+      'learn',
+      'practice',
+      'checkpoint',
+    ]);
+  });
 });
 
 describe('nodeStatus', () => {
@@ -111,6 +126,12 @@ describe('nodeStatus', () => {
     p = recordLesson(p, key, 'pinyin', 3, 1);
     p = recordLesson(p, key, 'words', 2, 1);
     expect(nodeStatus(practice, p, '1')).toEqual({ state: 'done', stars: 2 });
+  });
+
+  it('leaves practice without a part untouched', () => {
+    expect(
+      nodeStatus({ ...practice, part: undefined }, emptyProgress(), '1').state,
+    ).toBe('untouched');
   });
 
   it('reads story, learn and checkpoint grades, and leaves review untouched', () => {
@@ -239,6 +260,10 @@ describe('journey quizzes', () => {
   it('review: characters and known words among the due items', () => {
     const qs = reviewQuiz(HSK1_LEVEL, ['你', '好', '老师', 'zz'], seeded());
     expect(new Set(items(qs))).toEqual(new Set(['你', '好', '老师']));
+  });
+
+  it('has no sentences for a lesson without dialogues', () => {
+    expect(sentenceLines({ ...lesson1, dialogues: {} })).toEqual([]);
   });
 
   it('drops a line with no reading, a short line, and unknown review items', () => {

@@ -3,8 +3,45 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { minimal2023Preset } from '@vite-pwa/assets-generator/config';
+import {
+  COURSE_LEVEL,
+  journeyPath,
+  levelCharsPath,
+  vocabularyPath,
+} from './src/shared/config/paths.ts';
 
 const PAPER = '#f7f2e8'; // --paper in src/styles/base.css
+
+const SCREENSHOT_LABELS = {
+  home: 'Home: the current lesson, streak and daily XP',
+  journey: 'The HSK 1 journey: learn, practice and review step by step',
+  write: 'Copybook: stroke order and a practice grid for each character',
+};
+
+// Manifest URLs are relative: they resolve against the manifest's own address, so they
+// keep working when GitHub Pages builds with `--base /<repo>/` (.github/workflows/pages.yml).
+const relative = (path: string) => path.replace(/^\//, '');
+
+// Long-press menu entry of the app icon; its icon is made by `npm run shortcut-icons`.
+const shortcut = (name: string, path: string, icon: string) => ({
+  name,
+  url: relative(path),
+  icons: [
+    { src: `shortcuts/${icon}.png`, sizes: '192x192', type: 'image/png' },
+  ],
+});
+
+// Manifest entry of one image made by `npm run screenshots` (scripts/screenshots.ts).
+const screenshot = (
+  name: keyof typeof SCREENSHOT_LABELS,
+  form_factor: 'narrow' | 'wide',
+) => ({
+  src: `screenshots/${name}-${form_factor}.webp`,
+  sizes: form_factor === 'narrow' ? '780x1688' : '1280x1000',
+  type: 'image/webp',
+  form_factor,
+  label: SCREENSHOT_LABELS[name],
+});
 
 // The icon already has a full-bleed paper background with the glyph inside the maskable
 // safe zone, so the padded variants (Android maskable, iOS home screen) need no extra padding.
@@ -20,7 +57,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      // Registered from src/app/main.tsx, which also checks for updates (appUpdates.ts).
+      injectRegister: false,
       // PNG icons, favicon.ico and apple-touch-icon are generated from icon.svg at build
       // time and injected into the manifest and index.html.
       pwaAssets: {
@@ -29,15 +67,43 @@ export default defineConfig({
         injectThemeColor: false, // index.html sets the browser color from the active theme.
       },
       manifest: {
-        name: 'Hanzi Copybook',
-        short_name: 'Hanzi',
+        name: 'Easy Chinese',
+        short_name: 'Easy Chinese', // 12 characters: fits under a home-screen icon
         lang: 'en',
+        // Resolves to start_url, the id Chrome used before, so existing installs stay one app.
+        id: './',
+        description:
+          'Learn to write Chinese characters stroke by stroke: an HSK 1 course, a copybook, vocabulary and printable worksheets.',
+        categories: ['education'],
         display: 'standalone',
-        orientation: 'portrait',
+        // No orientation lock: on a tablet with a stylus, landscape can be the better fit.
         theme_color: PAPER,
         background_color: PAPER,
+        // Long-press menu of the app icon. Labels match the app's own (src/shared/i18n/en.ts).
+        shortcuts: [
+          shortcut('Continue', journeyPath(COURSE_LEVEL), 'continue'),
+          shortcut(
+            'Free writing',
+            levelCharsPath(COURSE_LEVEL, 'write'),
+            'write',
+          ),
+          shortcut('My Vocabulary', vocabularyPath, 'vocabulary'),
+        ],
+        // Chrome's richer install dialog. .webp is not precached (globIgnores), so the
+        // images cost nothing offline.
+        screenshots: [
+          screenshot('home', 'narrow'),
+          screenshot('journey', 'narrow'),
+          screenshot('write', 'narrow'),
+          screenshot('home', 'wide'),
+          screenshot('write', 'wide'),
+        ],
       },
       workbox: {
+        // Take control of the page on the very first visit, not only after a reload, so
+        // lazy pages load offline right away (e2e/offline.spec.ts). autoUpdate only sets
+        // skipWaiting; the page and the precache come from the same build, so it is safe.
+        clientsClaim: true,
         // Precached on install, so the app works offline right away: app shell, all pages
         // and every stroke-data file (public/hanzi/*.json) the copybook needs.
         // No `webmanifest` here: the plugin adds manifest.webmanifest itself, and a second entry
@@ -85,11 +151,18 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/**/*.test.{ts,tsx}',
+        'src/shared/lib/testDom.ts',
         'src/**/*.css',
         'src/**/index.ts',
         'src/**/@x/**',
         'src/entities/course/data/**',
       ],
+      thresholds: {
+        statements: 70,
+        branches: 70,
+        functions: 70,
+        lines: 70,
+      },
     },
   },
 });

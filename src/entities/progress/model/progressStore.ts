@@ -3,6 +3,7 @@ import { normalizeBest } from '@/entities/exercise/@x/progress.ts';
 import type { BestGrades } from '@/entities/exercise/@x/progress.ts';
 import { createStore, sharedValue } from '@/shared/lib/index.ts';
 import {
+  emptyProgress,
   migrateBestGrades,
   normalizeProgress,
 } from '@/entities/progress/model/progress.ts';
@@ -29,3 +30,8 @@ export const updateProgress = (update: (p: Progress) => Progress): void =>
   progress.set(update(progress.get()));
 // Tests only: forget the in-memory copy.
 export const _resetProgressCache = progress.reset;
+// Tests only: save progress as an earlier session would have, then forget the in-memory copy.
+export const _seedProgress = (seed: Partial<Progress>): void => {
+  progressStore.set('progress', { ...emptyProgress(), ...seed });
+  progress.reset();
+};

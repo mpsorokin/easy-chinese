@@ -6,6 +6,9 @@ import '@/app/styles/base.css';
 import { migratePrefix } from '@/shared/lib/index.ts';
 import { reloadOnce } from '@/shared/lib/index.ts';
 import { router } from '@/app/router.tsx';
+import { registerSW } from 'virtual:pwa-register';
+import { checkForUpdates, loadNextPageInFull } from '@/app/appUpdates.ts';
+import { listenForInstallOffer } from '@/features/install-app/index.ts';
 
 // Storage prefix was renamed from `propis:` to `hanzi:`; carry over existing data.
 migratePrefix('propis:', 'hanzi:');
@@ -16,6 +19,24 @@ migratePrefix('propis:', 'hanzi:');
 window.addEventListener('vite:preloadError', (event) => {
   const next = router.state.navigation.location;
   if (reloadOnce(next && router.createHref(next))) event.preventDefault();
+});
+
+// The browser's install offer can come before the Home page has loaded.
+listenForInstallOffer();
+
+// Installed app: look for a new version on every return to it (see appUpdates.ts).
+let updated = false;
+registerSW({
+  immediate: true,
+  onRegisteredSW: (_url, registration) => {
+    if (registration) checkForUpdates(registration);
+  },
+  // A new version is active: switch to it on the next page instead of reloading now.
+  onNeedReload: () => {
+    if (updated) return;
+    updated = true;
+    loadNextPageInFull(router);
+  },
 });
 
 const root = document.getElementById('root');

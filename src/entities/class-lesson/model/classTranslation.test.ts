@@ -49,6 +49,25 @@ describe('classTranslationWords', () => {
   it('falls back to the HSK gloss', () => {
     expect(words.find(({ w }) => w === '八')?.en).toBe('eight');
   });
+
+  it('skips a vocabulary table that has no hanzi or pinyin column', () => {
+    const bare = parseClassLesson(
+      9,
+      `# 九 · jiǔ · Урок 9
+
+## 主题 Заголовок
+
+Вступление.
+
+## 1. Основная лексика
+
+| Пример |
+| --- |
+| x |
+`,
+    )!;
+    expect(classTranslationWords(bare)).toEqual([]);
+  });
 });
 
 describe('classTranslationQuestions', () => {
@@ -69,9 +88,10 @@ describe('classTranslationQuestions', () => {
     }
   });
 
-  it('needs enough meanings', () => {
+  it('needs enough meanings to build questions', () => {
     expect(canPracticeClass(words)).toBe(true);
     expect(canPracticeClass(words.slice(0, OPTIONS - 1))).toBe(false);
+    expect(classTranslationQuestions(words.slice(0, 2), 'zh-en')).toEqual([]);
   });
 
   it('uses four distinct English options and groups identical readings', () => {

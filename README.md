@@ -1,4 +1,4 @@
-# Hanzi copybook — React + TypeScript + Vite
+# Easy Chinese — React + TypeScript + Vite
 
 ## Run
 

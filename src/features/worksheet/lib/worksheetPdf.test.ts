@@ -10,6 +10,7 @@ import type {
   WorksheetRow,
 } from '@/features/worksheet/lib/worksheetPdf.ts';
 import type { PrintOptions } from '@/features/worksheet/model/printOptions.ts';
+import { t } from '@/shared/i18n/en.ts';
 
 // renderText runs in the browser (canvas); a 1x1 PNG stands in for it here.
 const PNG = Uint8Array.from(
@@ -67,5 +68,28 @@ describe('buildWorksheetPdf', () => {
 
   it('moves a block that does not fit to the next page', async () => {
     expect((await pageCount('再见明', { rows: 6, grid: 'mi' })).pages).toBe(2);
+  });
+
+  it('skips the words line when a character is in no word', async () => {
+    const texts: string[] = [];
+    const spy: RenderText = (lines, align) => {
+      texts.push(...lines.map((line) => line.text));
+      return renderText(lines, align);
+    };
+    const [row] = rows('你');
+    expect(row!.words.length).toBeGreaterThan(0);
+    const wordsLine = t.printWords(row!.words, '1');
+
+    await buildWorksheetPdf([row!], { rows: 3, grid: 'mi' }, spy);
+    expect(texts).toContain(wordsLine);
+
+    texts.length = 0;
+    await buildWorksheetPdf(
+      [{ ...row!, words: [] }],
+      { rows: 3, grid: 'mi' },
+      spy,
+    );
+    expect(texts).not.toContain(wordsLine);
+    expect(texts).toContain(row!.entry.en);
   });
 });

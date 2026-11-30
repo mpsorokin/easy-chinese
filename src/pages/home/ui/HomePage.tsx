@@ -26,6 +26,7 @@ import {
 } from '@/entities/course/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { ThemeControl } from '@/features/toggle-theme/index.ts';
+import { InstallCard } from '@/features/install-app/index.ts';
 import { JourneyCard } from '@/widgets/journey/index.ts';
 import mistyPavilion from '@/shared/art/home/misty-pavilion.webp';
 import '@/pages/home/ui/home.css';
@@ -221,6 +222,8 @@ export default function HomePage() {
           <b>{t.printPdf}</b>
         </button>
       </section>
+
+      <InstallCard className="home-panel" />
 
       <dialog
         ref={levelPicker}
