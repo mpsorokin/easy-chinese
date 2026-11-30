@@ -149,7 +149,7 @@ Imports inside `src/` use the `@/` alias for `src/`, set in `vite.config.ts` and
 
 Every slice (and every `shared` segment) has an `index.ts` public API: import another slice
 only through it (`@/entities/hanzi/index.ts`), never a file inside it. Inside a slice, import
-files directly. An entity that needs another entity imports its `@x` API
+files directly. An entity that needs another entity imports its API
 (`@/entities/exercise/@x/progress.ts`), which re-exports only what that entity uses.
 Each slice owns its localStorage keys in its own `*Store.ts` (all under the `hanzi:` prefix);
 `app/` holds none.
