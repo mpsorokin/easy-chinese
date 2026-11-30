@@ -1,5 +1,5 @@
 // Grades are 1..3 stars.
-import type { StrokePaths } from '@/entities/hanzi/model/types.ts';
+import type { StrokePaths } from '@/entities/hanzi/@x/exercise.ts';
 
 export type Grade = 1 | 2 | 3;
 

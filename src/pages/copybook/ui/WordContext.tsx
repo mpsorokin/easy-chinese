@@ -1,5 +1,5 @@
-import type { HskWord } from '@/entities/hanzi/model/types.ts';
-import { t } from '@/shared/i18n/en.ts';
+import type { HskWord } from '@/entities/hanzi/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 
 const MAX_WORDS = 3;
 

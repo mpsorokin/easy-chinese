@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { DialogueLine } from '@/entities/course/model/courseTypes.ts';
-import { t } from '@/shared/i18n/en.ts';
-import { canSpeak, speakChinese } from '@/shared/lib/speech.ts';
-import PageToolbar from '@/features/toggle-theme/ui/PageToolbar.tsx';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+import type { DialogueLine } from '@/entities/course/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
+import { PageToolbar } from '@/features/toggle-theme/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 import blossomsArt from '@/shared/art/lesson/dialogue-blossoms.webp';
 import hillsArt from '@/shared/art/lesson/dialogue-hills.webp';
 import '@/widgets/dialogue-reader/ui/courseExercise.css';

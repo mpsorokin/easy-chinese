@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import type { LevelData } from '@/entities/hanzi/model/hsk.ts';
+import type { LevelData } from '@/entities/hanzi/index.ts';
 import {
   DAILY_GOAL,
   currentStreak,
   todayXp,
-} from '@/entities/progress/model/daily.ts';
-import { t } from '@/shared/i18n/en.ts';
-import Meter from '@/shared/ui/Meter.tsx';
-import { journeyPath } from '@/shared/config/paths.ts';
-import type { Progress } from '@/entities/progress/model/progress.ts';
-import { loadSessions } from '@/entities/progress/model/sessionStore.ts';
-import { isDone, placeJourney } from '@/entities/journey/model/journey.ts';
+} from '@/entities/progress/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { Meter } from '@/shared/ui/index.ts';
+import { journeyPath } from '@/shared/config/index.ts';
+import type { Progress } from '@/entities/progress/index.ts';
+import { loadSessions } from '@/entities/progress/index.ts';
+import { isDone, placeJourney } from '@/entities/journey/index.ts';
 import {
   continueLabel,
   stepTitle,

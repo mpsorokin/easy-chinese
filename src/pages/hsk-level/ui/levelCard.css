@@ -69,8 +69,8 @@
   position: absolute;
   z-index: -1;
   inset: 0 clamp(5px, 1.35cqi, 10px) 0 0;
-  background: url('../../../shared/art/lesson/level/medallion.webp')
-    center / contain no-repeat;
+  background: url('../../../shared/art/lesson/level/medallion.webp') center /
+    contain no-repeat;
   content: '';
 }
 

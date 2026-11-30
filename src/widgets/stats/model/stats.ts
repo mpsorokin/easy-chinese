@@ -1,13 +1,10 @@
 // Cross-app statistics, derived from stored progress and word statuses. Pure TypeScript:
 // nothing here is stored, so it never gets out of step with the data it reads.
-import { dayKey } from '@/entities/progress/model/daily.ts';
-import type { Grade } from '@/entities/exercise/model/grading.ts';
-import type { HskWord } from '@/entities/hanzi/model/types.ts';
-import type {
-  DayActivity,
-  Progress,
-} from '@/entities/progress/model/progress.ts';
-import type { WordStatuses } from '@/entities/vocabulary/model/vocabularyStore.ts';
+import { dayKey } from '@/entities/progress/index.ts';
+import type { Grade } from '@/entities/exercise/index.ts';
+import type { HskWord } from '@/entities/hanzi/index.ts';
+import type { DayActivity, Progress } from '@/entities/progress/index.ts';
+import type { WordStatuses } from '@/entities/vocabulary/index.ts';
 
 const HAN = /\p{Script=Han}/u;
 

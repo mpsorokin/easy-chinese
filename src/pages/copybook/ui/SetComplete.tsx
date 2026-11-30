@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
-import { stars, t } from '@/shared/i18n/en.ts';
-import type { BestGrades } from '@/entities/exercise/model/grading.ts';
-import type { CharEntry } from '@/entities/hanzi/model/types.ts';
+import { stars, t } from '@/shared/i18n/index.ts';
+import type { BestGrades } from '@/entities/exercise/index.ts';
+import type { CharEntry } from '@/entities/hanzi/index.ts';
 import '@/pages/copybook/ui/copybook.css';
 
 // Shown instead of the writing cell once every character of a set is written, so the

@@ -1,22 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router';
-import { storySteps } from '@/entities/course/model/courseLessons.ts';
-import { t } from '@/shared/i18n/en.ts';
+import { storySteps } from '@/entities/course/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import {
   courseLessonPath,
   courseRunPath,
   FROM_JOURNEY,
   fromJourney,
   journeyPath,
-} from '@/shared/config/paths.ts';
-import { useCourseParams } from '@/entities/course/model/lessonRoute.ts';
-import { journeyKey } from '@/entities/progress/model/progress.ts';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import {
-  clearStory,
-  saveStory,
-} from '@/entities/progress/model/sessionStore.ts';
-import DialogueReader from '@/widgets/dialogue-reader/ui/DialogueReader.tsx';
+} from '@/shared/config/index.ts';
+import { useCourseParams } from '@/entities/course/index.ts';
+import { journeyKey } from '@/entities/progress/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
+import { clearStory, saveStory } from '@/entities/progress/index.ts';
+import { DialogueReader } from '@/widgets/dialogue-reader/index.ts';
 
 // "Start lesson": every dialogue exercise of the lesson (not the word list) in a row, one
 // per page with a progress bar; each step has its own link

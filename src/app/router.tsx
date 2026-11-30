@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import { Navigate, createBrowserRouter } from 'react-router';
-import { COURSE_LEVEL, levelPath } from '@/shared/config/paths.ts';
+import { COURSE_LEVEL, levelPath } from '@/shared/config/index.ts';
 import RootLayout from '@/app/RootLayout.tsx';
 import RouteError from '@/app/RouteError.tsx';
 import {
@@ -31,8 +31,8 @@ const page =
     Component: (await load())[name] as ComponentType,
   });
 
-const copybook = () => import('@/pages/copybook/ui/CopybookScreen.tsx');
-const journey = () => import('@/pages/journey/ui/JourneyQuizPages.tsx');
+const copybook = () => import('@/pages/copybook/index.ts');
+const journey = () => import('@/pages/journey/index.ts');
 // '/' home; '/write[/<level>]' the copybook; '/hsk/<level>' a level ('/hsk' alone opens
 // HSK 1) with the tabs Lessons, Topics and All characters;
 // '/hsk/<level>/topics/<n>[/<exercise>|/write]' a themed topic;
@@ -48,37 +48,31 @@ export const router = createBrowserRouter(
       children: [
         {
           index: true,
-          lazy: page(() => import('@/pages/home/ui/HomePage.tsx')),
+          lazy: page(() => import('@/pages/home/index.ts')),
         },
         {
           path: 'my-classes/:lesson?',
-          lazy: page(() => import('@/pages/my-classes/ui/MyClassesPage.tsx')),
+          lazy: page(() => import('@/pages/my-classes/index.ts')),
         },
         {
           path: 'reading/:story?',
-          lazy: page(() => import('@/pages/reading/ui/ReadingPage.tsx')),
+          lazy: page(() => import('@/pages/reading/index.ts')),
         },
         {
           path: 'vocabulary',
-          lazy: page(() => import('@/pages/vocabulary/ui/VocabularyPage.tsx')),
+          lazy: page(() => import('@/pages/vocabulary/index.ts')),
         },
         {
           path: 'vocabulary/write/:word',
-          lazy: page(
-            () =>
-              import('@/pages/vocabulary-writing/ui/VocabularyWritingPage.tsx'),
-          ),
+          lazy: page(() => import('@/pages/vocabulary-writing/index.ts')),
         },
         {
           path: 'stats',
-          lazy: page(() => import('@/pages/stats/ui/StatsPage.tsx')),
+          lazy: page(() => import('@/pages/stats/index.ts')),
         },
         {
           path: 'my-classes/:lesson/practice/:direction',
-          lazy: page(
-            () =>
-              import('@/pages/class-translation/ui/ClassTranslationPage.tsx'),
-          ),
+          lazy: page(() => import('@/pages/class-translation/index.ts')),
         },
         { path: 'write/:level?', lazy: page(copybook) },
         {
@@ -87,13 +81,13 @@ export const router = createBrowserRouter(
         },
         {
           path: 'hsk/:level',
-          lazy: page(() => import('@/pages/hsk-level/ui/LevelPage.tsx')),
+          lazy: page(() => import('@/pages/hsk-level/index.ts')),
         },
 
         { path: 'hsk/:level/topics', element: <TopicsTab /> },
         {
           path: 'hsk/:level/topics/:lesson',
-          lazy: page(() => import('@/pages/topic-lesson/ui/LessonPage.tsx')),
+          lazy: page(() => import('@/pages/topic-lesson/index.ts')),
         },
         {
           path: 'hsk/:level/topics/:lesson/write',
@@ -101,30 +95,21 @@ export const router = createBrowserRouter(
         },
         {
           path: 'hsk/:level/topics/:lesson/:exercise',
-          lazy: page(
-            () => import('@/pages/topic-exercise/ui/ExercisePage.tsx'),
-          ),
+          lazy: page(() => import('@/pages/topic-exercise/index.ts')),
         },
 
         { path: 'hsk/:level/lessons', element: <LessonsTab /> },
         {
           path: 'hsk/:level/lessons/:lesson',
-          lazy: page(
-            () => import('@/pages/course-lesson/ui/CourseLessonPage.tsx'),
-          ),
+          lazy: page(() => import('@/pages/course-lesson/index.ts')),
         },
         {
           path: 'hsk/:level/lessons/:lesson/:exercise',
-          lazy: page(
-            () => import('@/pages/course-exercise/ui/CourseExercisePage.tsx'),
-          ),
+          lazy: page(() => import('@/pages/course-exercise/index.ts')),
         },
         {
           path: 'hsk/:level/lessons/:lesson/play/:step',
-          lazy: page(
-            () =>
-              import('@/pages/course-lesson-run/ui/CourseLessonRunPage.tsx'),
-          ),
+          lazy: page(() => import('@/pages/course-lesson-run/index.ts')),
         },
         {
           path: 'hsk/:level/lessons/:lesson/write/:part',
@@ -132,7 +117,7 @@ export const router = createBrowserRouter(
         },
         {
           path: 'hsk/:level/lessons/:lesson/quiz/:part/:exercise',
-          lazy: page(() => import('@/pages/course-quiz/ui/CourseQuizPage.tsx')),
+          lazy: page(() => import('@/pages/course-quiz/index.ts')),
         },
 
         { path: 'hsk/:level/journey', element: <JourneyTab /> },

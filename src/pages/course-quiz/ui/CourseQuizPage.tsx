@@ -1,15 +1,12 @@
 import { Navigate, useParams } from 'react-router';
-import {
-  coursePart,
-  courseWords,
-} from '@/entities/course/model/courseLessons.ts';
-import { buildQuiz, isExercise } from '@/entities/exercise/model/index.ts';
-import { courseLessonKey } from '@/entities/progress/model/progress.ts';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import { t } from '@/shared/i18n/en.ts';
-import { useCourseParams } from '@/entities/course/model/lessonRoute.ts';
-import { courseLessonPath, levelLessonsPath } from '@/shared/config/paths.ts';
-import QuizPage from '@/widgets/quiz/ui/QuizPage.tsx';
+import { coursePart, courseWords } from '@/entities/course/index.ts';
+import { buildQuiz, isExercise } from '@/entities/exercise/index.ts';
+import { courseLessonKey } from '@/entities/progress/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { useCourseParams } from '@/entities/course/index.ts';
+import { courseLessonPath, levelLessonsPath } from '@/shared/config/index.ts';
+import { QuizPage } from '@/widgets/quiz/index.ts';
 
 // A quiz exercise of a lesson in the Lessons tab (writing runs in the copybook instead).
 export default function CourseQuizPage() {

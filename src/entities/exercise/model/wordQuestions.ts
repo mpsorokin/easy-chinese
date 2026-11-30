@@ -1,5 +1,5 @@
 // Questions about words and dialogue lines: tiles, dictation, readings and writing.
-import type { HskWord } from '@/entities/hanzi/model/types.ts';
+import type { HskWord } from '@/entities/hanzi/@x/exercise.ts';
 import { OPTIONS } from '@/entities/exercise/model/types.ts';
 import type {
   BuildQuestion,

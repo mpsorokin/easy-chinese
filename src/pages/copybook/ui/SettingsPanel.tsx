@@ -1,8 +1,8 @@
-import { SETTING_OPTIONS } from '@/entities/copybook/model/settings.ts';
-import type { Settings } from '@/entities/copybook/model/settings.ts';
-import Seg from '@/shared/ui/Seg.tsx';
-import { t } from '@/shared/i18n/en.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+import { SETTING_OPTIONS } from '@/entities/copybook/index.ts';
+import type { Settings } from '@/entities/copybook/index.ts';
+import { Seg } from '@/shared/ui/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/copybook/ui/SettingsPanel.css';
 
 // [value, label] pairs; indexing t.options by the value type keeps labels complete.

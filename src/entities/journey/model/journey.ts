@@ -1,14 +1,11 @@
 // The journey map of a level: every course lesson as a region of steps (read the dialogues,
 // learn and practise each part, the checkpoint), each step's state from stored progress, and
 // the step to continue with. No React.
-import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
-import {
-  courseParts,
-  storySteps,
-} from '@/entities/course/model/courseLessons.ts';
-import type { CourseLesson } from '@/entities/course/model/courseTypes.ts';
-import type { Grade } from '@/entities/exercise/model/grading.ts';
-import { dueItems } from '@/entities/progress/model/srs.ts';
+import { COURSE_LESSONS } from '@/entities/course/@x/journey.ts';
+import { courseParts, storySteps } from '@/entities/course/@x/journey.ts';
+import type { CourseLesson } from '@/entities/course/@x/journey.ts';
+import type { Grade } from '@/entities/exercise/@x/journey.ts';
+import { dueItems } from '@/entities/progress/@x/journey.ts';
 import {
   courseRunPath,
   courseWritePath,
@@ -16,16 +13,16 @@ import {
   journeyCheckpointPath,
   journeyPracticePath,
   journeyReviewPath,
-} from '@/shared/config/paths.ts';
+} from '@/shared/config/index.ts';
 import {
   PASS_GRADE,
   courseLessonKey,
   journeyKey,
   lessonResults,
   writeResult,
-} from '@/entities/progress/model/progress.ts';
-import type { Progress } from '@/entities/progress/model/progress.ts';
-import type { Sessions } from '@/entities/progress/model/sessionStore.ts';
+} from '@/entities/progress/@x/journey.ts';
+import type { Progress } from '@/entities/progress/@x/journey.ts';
+import type { Sessions } from '@/entities/progress/@x/journey.ts';
 
 export type NodeKind = 'story' | 'learn' | 'practice' | 'checkpoint' | 'review';
 

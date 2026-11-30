@@ -1,13 +1,13 @@
-import { shownWriting } from '@/entities/word-writing/model/wordWriting.ts';
+import { shownWriting } from '@/entities/word-writing/index.ts';
 import type {
   WordWritingMode,
   WritingAction,
-} from '@/entities/word-writing/model/wordWriting.ts';
+} from '@/entities/word-writing/index.ts';
 import {
   restartWordWriting,
   saveWordWriting,
   useWordWritingJournals,
-} from '@/entities/word-writing/model/wordWritingStore.ts';
+} from '@/entities/word-writing/index.ts';
 
 // The attempt shown for `word` (resumed from the journal, or a new one that is stored with
 // its first character) and where it stands. `round` ties it to a quiz round, so a word

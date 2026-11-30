@@ -24,7 +24,8 @@
     "pree2e": "npm run data",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test"
+    "check": "npm run lint && npm run lint:fsd && npm run format:check && npm run typecheck && npm run test",
+    "lint:fsd": "steiger ./src"
   },
   "dependencies": {
     "hanzi-writer": "^3.7.3",
@@ -34,6 +35,7 @@
     "react-router": "^8.5.1"
   },
   "devDependencies": {
+    "@feature-sliced/steiger-plugin": "^0.8.2",
     "@playwright/test": "^1.65.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
@@ -47,6 +49,7 @@
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
     "oxlint-tsgolint": "^7.0.2007",
+    "steiger": "^0.10.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vite-plugin-pwa": "^2.0.0",

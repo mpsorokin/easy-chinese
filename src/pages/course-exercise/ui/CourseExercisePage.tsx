@@ -1,16 +1,13 @@
 import { useState } from 'react';
 import { Navigate, useParams } from 'react-router';
-import {
-  exerciseLines,
-  isLinesExercise,
-} from '@/entities/course/model/courseLessons.ts';
-import { vocabularyEntry } from '@/entities/vocabulary/model/vocabulary.ts';
-import { t } from '@/shared/i18n/en.ts';
-import { courseLessonPath } from '@/shared/config/paths.ts';
-import { useCourseParams } from '@/entities/course/model/lessonRoute.ts';
-import DialogueReader from '@/widgets/dialogue-reader/ui/DialogueReader.tsx';
-import WordStatusControl from '@/features/word-status/ui/WordStatusControl.tsx';
-import { useWordStatuses } from '@/entities/vocabulary/model/vocabularyStore.ts';
+import { exerciseLines, isLinesExercise } from '@/entities/course/index.ts';
+import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { courseLessonPath } from '@/shared/config/index.ts';
+import { useCourseParams } from '@/entities/course/index.ts';
+import { DialogueReader } from '@/widgets/dialogue-reader/index.ts';
+import { WordStatusControl } from '@/features/word-status/index.ts';
+import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 
 export default function CourseExercisePage() {
   const { level, lesson } = useCourseParams();

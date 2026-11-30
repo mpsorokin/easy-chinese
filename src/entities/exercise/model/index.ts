@@ -1,6 +1,6 @@
 // Lesson exercises: ids and question generators. Pure TypeScript, no React.
 // Randomness comes in as `rng` (Math.random by default) so tests can fix it.
-import type { HskChar, HskWord } from '@/entities/hanzi/model/types.ts';
+import type { HskChar, HskWord } from '@/entities/hanzi/@x/exercise.ts';
 import type {
   ChoiceQuestion,
   Question,

@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
-import type { ExerciseId } from '@/entities/exercise/model/index.ts';
-import type { LessonProgress } from '@/entities/progress/model/progress.ts';
-import { PASS_GRADE } from '@/entities/progress/model/progress.ts';
-import { stars, t } from '@/shared/i18n/en.ts';
+import type { ExerciseId } from '@/entities/exercise/index.ts';
+import type { LessonProgress } from '@/entities/progress/index.ts';
+import { PASS_GRADE } from '@/entities/progress/index.ts';
+import { stars, t } from '@/shared/i18n/index.ts';
 import CourseCardArt from '@/widgets/lesson-cards/ui/CourseCardArt.tsx';
 import '@/widgets/lesson-cards/ui/lesson.css';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+import { WriteIcon } from '@/shared/ui/index.ts';
 
 const EXERCISE_ICONS: Record<
   ExerciseId,

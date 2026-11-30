@@ -51,10 +51,10 @@
   inset: 0 0 0 auto;
   width: min(72%, 570px);
   background:
-    url('../../../shared/art/home/plum-blossom.webp') right -4px top
-      -58px / clamp(154px, 42%, 235px) auto no-repeat,
-    url('../../../shared/art/home/misty-pavilion.webp') right center /
-      cover no-repeat;
+    url('../../../shared/art/home/plum-blossom.webp') right -4px top -58px /
+      clamp(154px, 42%, 235px) auto no-repeat,
+    url('../../../shared/art/home/misty-pavilion.webp') right center / cover
+      no-repeat;
   mask-image: linear-gradient(90deg, transparent, #000 62%);
   opacity: 0.83;
   content: '';
@@ -116,15 +116,15 @@
   padding: 10px 8px;
   border-inline-end: 1px solid var(--line);
   background:
-    url('../../../shared/art/lesson/level/hills.webp') center bottom /
-      95% auto no-repeat,
+    url('../../../shared/art/lesson/level/hills.webp') center bottom / 95% auto
+      no-repeat,
     linear-gradient(var(--class-art-surface), var(--class-accent-wash));
 }
 
 [data-theme='dark'] .class-card-scene {
   background:
-    url('../../../shared/art/lesson/level/hills.webp') center bottom /
-      95% auto no-repeat,
+    url('../../../shared/art/lesson/level/hills.webp') center bottom / 95% auto
+      no-repeat,
     var(--class-art-surface);
   background-blend-mode: soft-light;
 }

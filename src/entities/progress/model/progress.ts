@@ -1,9 +1,9 @@
 // Learning progress per character and per lesson exercise: pure data operations,
 // no React or storage.
-import { isGrade } from '@/entities/exercise/model/grading.ts';
-import type { BestGrades, Grade } from '@/entities/exercise/model/grading.ts';
-import { EXERCISES, isExercise } from '@/entities/exercise/model/index.ts';
-import type { ExerciseId } from '@/entities/exercise/model/index.ts';
+import { isGrade } from '@/entities/exercise/@x/progress.ts';
+import type { BestGrades, Grade } from '@/entities/exercise/@x/progress.ts';
+import { EXERCISES, isExercise } from '@/entities/exercise/@x/progress.ts';
+import type { ExerciseId } from '@/entities/exercise/@x/progress.ts';
 import {
   DAY_MS,
   isSrsEntry,

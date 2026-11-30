@@ -27,8 +27,8 @@ html:has(.hsk-level) {
   position: absolute;
   z-index: -1;
   inset: 0 calc(-1 * var(--page-gutter)) -2cqi;
-  background: url('../../../shared/art/lesson/level/hero.webp') no-repeat
-    top right / 87% auto;
+  background: url('../../../shared/art/lesson/level/hero.webp') no-repeat top
+    right / 87% auto;
   pointer-events: none;
   content: '';
 }

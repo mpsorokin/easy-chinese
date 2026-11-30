@@ -1,5 +1,5 @@
-import type { WordWritingMode } from '@/entities/word-writing/model/wordWriting.ts';
-import { t } from '@/shared/i18n/en.ts';
+import type { WordWritingMode } from '@/entities/word-writing/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 
 // The word built so far, a dot per repetition and (in a story) the characters written.
 export default function WordWritingProgress({

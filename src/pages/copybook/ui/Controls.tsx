@@ -1,5 +1,5 @@
-import { t } from '@/shared/i18n/en.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+import { t } from '@/shared/i18n/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/copybook/ui/copybook.css';
 
 export default function Controls({

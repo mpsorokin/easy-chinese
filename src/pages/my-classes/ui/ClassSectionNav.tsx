@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@/shared/i18n/en.ts';
-import type { ClassLesson } from '@/entities/class-lesson/model/classLessons.ts';
+import { t } from '@/shared/i18n/index.ts';
+import type { ClassLesson } from '@/entities/class-lesson/index.ts';
 import ClassText from '@/pages/my-classes/ui/ClassText.tsx';
 
 export default function ClassSectionNav({ lesson }: { lesson: ClassLesson }) {

@@ -1,8 +1,8 @@
-import { stars as starString, t } from '@/shared/i18n/en.ts';
-import type { CharEntry } from '@/entities/hanzi/model/types.ts';
-import type { Grade } from '@/entities/exercise/model/grading.ts';
-import { canSpeak, speakChinese } from '@/shared/lib/speech.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+import { stars as starString, t } from '@/shared/i18n/index.ts';
+import type { CharEntry } from '@/entities/hanzi/index.ts';
+import type { Grade } from '@/entities/exercise/index.ts';
+import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 
 export default function Header({
   item,

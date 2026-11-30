@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
-import BackLink from '@/shared/ui/BackLink.tsx';
+import { BackLink } from '@/shared/ui/index.ts';
 import ThemeControl from '@/features/toggle-theme/ui/ThemeControl.tsx';
 
 // The row at the top of most pages: a back link, optional extra links and the theme control.

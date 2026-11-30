@@ -1,5 +1,5 @@
 // Worksheet settings chosen in the print dialog; persisted in hskStore.ts.
-import type { GridKind } from '@/entities/hanzi/model/types.ts';
+import type { GridKind } from '@/entities/hanzi/index.ts';
 
 export type PrintOptions = { rows: number; grid: GridKind };
 

@@ -1,6 +1,6 @@
 // localStorage keys owned by the copybook (same `hanzi:` prefix as the rest of the app).
 import type { Settings } from '@/entities/copybook/model/settings.ts';
-import { createStore } from '@/shared/lib/storage.ts';
+import { createStore } from '@/shared/lib/index.ts';
 
 type CopybookStorage = {
   last: string; // open character of the deck copybook ('/write')

@@ -1,20 +1,20 @@
 import { useRef, useState } from 'react';
-import { vocabulary } from '@/entities/vocabulary/model/vocabulary.ts';
+import { vocabulary } from '@/entities/vocabulary/index.ts';
 import { searchVocabulary } from '@/pages/vocabulary/model/searchVocabulary.ts';
 import {
   useWordStatuses,
   wordStatuses,
   type WordStatus,
-} from '@/entities/vocabulary/model/vocabularyStore.ts';
-import StudyPageHeader from '@/widgets/study-header/ui/StudyPageHeader.tsx';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import { writingStatus } from '@/entities/word-writing/model/wordWriting.ts';
-import { useWordWritingJournals } from '@/entities/word-writing/model/wordWritingStore.ts';
+} from '@/entities/vocabulary/index.ts';
+import { StudyPageHeader } from '@/widgets/study-header/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
+import { writingStatus } from '@/entities/word-writing/index.ts';
+import { useWordWritingJournals } from '@/entities/word-writing/index.ts';
 import VocabularyRow from '@/pages/vocabulary/ui/VocabularyRow.tsx';
-import { wordPractice } from '@/widgets/stats/model/stats.ts';
-import { t } from '@/shared/i18n/en.ts';
-import { readingPath } from '@/shared/config/paths.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+import { wordPractice } from '@/widgets/stats/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { readingPath } from '@/shared/config/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/vocabulary/ui/vocabulary.css';
 
 const filters = ['all', ...wordStatuses] as const;

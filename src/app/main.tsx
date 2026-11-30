@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
 import ThemeProvider from '@/app/theme/ThemeProvider.tsx';
 import '@/app/styles/base.css';
-import { migratePrefix } from '@/shared/lib/storage.ts';
-import { reloadOnce } from '@/shared/lib/staleBuild.ts';
+import { migratePrefix } from '@/shared/lib/index.ts';
+import { reloadOnce } from '@/shared/lib/index.ts';
 import { router } from '@/app/router.tsx';
 
 // Storage prefix was renamed from `propis:` to `hanzi:`; carry over existing data.

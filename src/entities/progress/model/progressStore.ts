@@ -1,7 +1,7 @@
 // localStorage keys owned by the progress feature (same `hanzi:` prefix as the rest of the app).
-import { normalizeBest } from '@/entities/exercise/model/grading.ts';
-import type { BestGrades } from '@/entities/exercise/model/grading.ts';
-import { createStore, sharedValue } from '@/shared/lib/storage.ts';
+import { normalizeBest } from '@/entities/exercise/@x/progress.ts';
+import type { BestGrades } from '@/entities/exercise/@x/progress.ts';
+import { createStore, sharedValue } from '@/shared/lib/index.ts';
 import {
   migrateBestGrades,
   normalizeProgress,

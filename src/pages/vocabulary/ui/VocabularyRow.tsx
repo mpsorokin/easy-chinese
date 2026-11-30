@@ -1,20 +1,20 @@
 import { Link } from 'react-router';
-import type { Grade } from '@/entities/exercise/model/grading.ts';
-import { TOP_BOX } from '@/entities/progress/model/srs.ts';
-import type { HskWord } from '@/entities/hanzi/model/types.ts';
+import type { Grade } from '@/entities/exercise/index.ts';
+import { TOP_BOX } from '@/entities/progress/index.ts';
+import type { HskWord } from '@/entities/hanzi/index.ts';
 import {
   WORD_WRITING_OUTLINES,
   activeWriting,
   bestWritingGrade,
   writingStatus,
-} from '@/entities/word-writing/model/wordWriting.ts';
-import type { WordWritingJournal } from '@/entities/word-writing/model/wordWriting.ts';
-import type { WordPractice } from '@/widgets/stats/model/stats.ts';
-import WordStatusControl from '@/features/word-status/ui/WordStatusControl.tsx';
-import type { WordStatus } from '@/entities/vocabulary/model/vocabularyStore.ts';
-import { t } from '@/shared/i18n/en.ts';
-import { vocabularyWritingPath } from '@/shared/config/paths.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+} from '@/entities/word-writing/index.ts';
+import type { WordWritingJournal } from '@/entities/word-writing/index.ts';
+import type { WordPractice } from '@/widgets/stats/index.ts';
+import { WordStatusControl } from '@/features/word-status/index.ts';
+import type { WordStatus } from '@/entities/vocabulary/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { vocabularyWritingPath } from '@/shared/config/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 
 // Writing stars and quiz memory of a word.
 function PracticeBadges({

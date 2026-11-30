@@ -1,9 +1,9 @@
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
-import { readingStories } from '@/entities/story/model/readingStories.ts';
-import { vocabularyEntry } from '@/entities/vocabulary/model/vocabulary.ts';
-import { t } from '@/shared/i18n/en.ts';
+import { readingStories } from '@/entities/story/index.ts';
+import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
-import { useWordStatuses } from '@/entities/vocabulary/model/vocabularyStore.ts';
+import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 import classmates from '@/shared/art/lesson/lesson-3/classmates.webp';
 import family from '@/shared/art/lesson/level/family.webp';
 import dinner from '@/shared/art/lesson/exercises/dinner.webp';
@@ -27,12 +27,12 @@ import readingCover5 from '@/shared/art/reading/little-kitten.webp';
 import readingCover6 from '@/shared/art/reading/why-i-learn-chinese.webp';
 import readingCover7 from '@/shared/art/reading/a-rainy-morning.webp';
 import readingCover8 from '@/shared/art/reading/first-time-in-beijing.webp';
-import PageToolbar from '@/features/toggle-theme/ui/PageToolbar.tsx';
+import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   readingPath,
   readingStoryPath,
   vocabularyPath,
-} from '@/shared/config/paths.ts';
+} from '@/shared/config/index.ts';
 import '@/pages/reading/ui/reading.css';
 
 const covers = new Map([

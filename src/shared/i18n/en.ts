@@ -1,5 +1,5 @@
 // All user-facing strings (English). Keep UI text here rather than in components.
-import { plural } from '@/shared/lib/plural.ts';
+import { plural } from '@/shared/lib/index.ts';
 
 // Structural copies of entity types (shared must not import entities).
 type Grade = 1 | 2 | 3;
@@ -324,7 +324,7 @@ export const t = {
   quizExit: '✕',
   quizSentence: 'Build the sentence',
 
-  // Journey map (features/journey)
+  // Journey map (widgets/journey)
   tabJourney: 'Journey',
   journey: {
     lessonZh: (n: number) => `第${chineseNumber(n)}课`,
@@ -381,7 +381,7 @@ export const t = {
   strokeTitle: (i: number) => `Stroke ${i}`,
   strokeOrderHide: 'Hide',
   copybook: 'Copybook',
-  // Copybook steps by id (features/copybook/steps.ts): badge in the cell.
+  // Copybook steps by id (pages/copybook/model/steps.ts): badge in the cell.
   steps: {
     faint: { badge: 'Trace the faint outline' },
     barely: { badge: 'Barely visible outline' },
@@ -423,7 +423,7 @@ export const t = {
   settingStrict: 'Checking strictness',
   settingHint: 'Hint after mistakes',
   settingSpeed: 'Show and Hint speed',
-  // Option labels by value (features/settings/settings.ts).
+  // Option labels by value (entities/copybook/model/settings.ts).
   options: {
     grid: { tian: '田 four', mi: '米 eight' },
     strict: { 1.5: 'lenient', 1: 'normal', 0.7: 'strict' },

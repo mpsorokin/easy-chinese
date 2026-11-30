@@ -1,6 +1,6 @@
-import { writingOutlines } from '@/entities/word-writing/model/wordWriting.ts';
-import type { WordWritingJournal } from '@/entities/word-writing/model/wordWriting.ts';
-import { stars, t } from '@/shared/i18n/en.ts';
+import { writingOutlines } from '@/entities/word-writing/index.ts';
+import type { WordWritingJournal } from '@/entities/word-writing/index.ts';
+import { stars, t } from '@/shared/i18n/index.ts';
 
 const dateFormat = new Intl.DateTimeFormat(undefined, {
   dateStyle: 'medium',

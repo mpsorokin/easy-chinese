@@ -221,8 +221,8 @@
   z-index: -1;
   inset: 0 0 0 45%;
   border-radius: inherit;
-  background: url('../../../shared/art/home/misty-pavilion.webp') right
-    76% / cover;
+  background: url('../../../shared/art/home/misty-pavilion.webp') right 76% /
+    cover;
   mask-image: linear-gradient(90deg, transparent, #000);
   opacity: 0.19;
   content: '';

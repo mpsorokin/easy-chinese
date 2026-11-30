@@ -1,8 +1,8 @@
-import type { WriteQuestion } from '@/entities/exercise/model/index.ts';
-import type { WordWritingMode } from '@/entities/word-writing/model/wordWriting.ts';
+import type { WriteQuestion } from '@/entities/exercise/index.ts';
+import type { WordWritingMode } from '@/entities/word-writing/index.ts';
 import Prompt from '@/widgets/quiz/ui/Prompt.tsx';
-import WordWritingPractice from '@/features/word-writing/ui/WordWritingPractice.tsx';
-import { t } from '@/shared/i18n/en.ts';
+import { WordWritingPractice } from '@/features/word-writing/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 
 // "Write the word" as a quiz question: the meaning and reading above the practice.
 export default function WriteWordQuestion({

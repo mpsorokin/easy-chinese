@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { ColorScheme } from '@/shared/config/theme.ts';
+import type { ColorScheme } from '@/shared/config/index.ts';
 
 export type ThemePreference = ColorScheme | 'system';
 

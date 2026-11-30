@@ -1,5 +1,5 @@
-import { t } from '@/shared/i18n/en.ts';
-import { useTheme } from '@/shared/lib/useTheme.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { useTheme } from '@/shared/lib/index.ts';
 
 const icons = {
   light: (

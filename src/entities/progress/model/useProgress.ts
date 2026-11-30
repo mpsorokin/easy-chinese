@@ -11,8 +11,8 @@ import {
   recordLesson,
 } from '@/entities/progress/model/progress.ts';
 import type { AttemptResult } from '@/entities/progress/model/progress.ts';
-import type { ExerciseId } from '@/entities/exercise/model/index.ts';
-import type { Grade } from '@/entities/exercise/model/grading.ts';
+import type { ExerciseId } from '@/entities/exercise/@x/progress.ts';
+import type { Grade } from '@/entities/exercise/@x/progress.ts';
 import {
   getProgress,
   subscribeProgress,

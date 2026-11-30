@@ -1,28 +1,25 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import {
-  hskSelectionKey,
-  hskStore,
-} from '@/features/worksheet/model/hskStore.ts';
+import { hskSelectionKey, hskStore } from '@/features/worksheet/index.ts';
 import {
   HSK_MAX,
   byLetter,
   normalizeHskChars,
   searchHsk,
   unknownChars,
-} from '@/entities/hanzi/model/hsk.ts';
-import type { LevelData } from '@/entities/hanzi/model/hsk.ts';
-import { PRINT_PRESETS } from '@/entities/hanzi/model/presets.ts';
-import type { HskChar } from '@/entities/hanzi/model/types.ts';
-import type { BestGrades } from '@/entities/exercise/model/grading.ts';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
-import { t } from '@/shared/i18n/en.ts';
-import SelectionTray from '@/features/worksheet/ui/SelectionTray.tsx';
-import PrintDialog from '@/features/worksheet/ui/PrintDialog.tsx';
+} from '@/entities/hanzi/index.ts';
+import type { LevelData } from '@/entities/hanzi/index.ts';
+import { PRINT_PRESETS } from '@/entities/hanzi/index.ts';
+import type { HskChar } from '@/entities/hanzi/index.ts';
+import type { BestGrades } from '@/entities/exercise/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
+import { usePersistentState } from '@/shared/lib/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { SelectionTray } from '@/features/worksheet/index.ts';
+import { PrintDialog } from '@/features/worksheet/index.ts';
 import PresetCard from '@/pages/hsk-level/ui/PresetCard.tsx';
-import { useWorksheetPrint } from '@/features/worksheet/model/useWorksheetPrint.ts';
-import { selectionWritePath } from '@/shared/config/paths.ts';
+import { useWorksheetPrint } from '@/features/worksheet/index.ts';
+import { selectionWritePath } from '@/shared/config/index.ts';
 import '@/pages/hsk-level/ui/hsk.css';
 
 const HAN = /\p{Script=Han}/u;

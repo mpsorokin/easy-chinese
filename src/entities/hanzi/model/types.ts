@@ -12,8 +12,8 @@ export type CharGroup = {
   items: CharEntry[];
 };
 
-// Drawing primitives live in shared/lib/strokes.ts; re-exported as part of the character model.
-export type { GridKind, StrokePaths } from '@/shared/lib/strokes.ts';
+// Drawing primitives live in shared/strokes; re-exported as part of the character model.
+export type { GridKind, StrokePaths } from '@/shared/strokes/index.ts';
 
 // One character of an HSK level (English meaning, as on the HSK pages).
 export type HskChar = {

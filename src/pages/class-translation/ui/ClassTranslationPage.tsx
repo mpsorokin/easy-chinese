@@ -1,23 +1,23 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
-import { t } from '@/shared/i18n/en.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
-import QuizRunner from '@/widgets/quiz/ui/QuizRunner.tsx';
-import ThemeControl from '@/features/toggle-theme/ui/ThemeControl.tsx';
+import { t } from '@/shared/i18n/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
+import { QuizRunner } from '@/widgets/quiz/index.ts';
+import { ThemeControl } from '@/features/toggle-theme/index.ts';
 import {
   classLesson,
   type ClassLesson,
-} from '@/entities/class-lesson/model/classLessons.ts';
+} from '@/entities/class-lesson/index.ts';
 import {
   classesPath,
   classPath,
   isTranslationDirection,
   type TranslationDirection,
-} from '@/shared/config/paths.ts';
+} from '@/shared/config/index.ts';
 import {
   classTranslationQuestions,
   classTranslationWords,
-} from '@/entities/class-lesson/model/classTranslation.ts';
+} from '@/entities/class-lesson/index.ts';
 import '@/pages/class-translation/ui/classTranslation.css';
 
 function ClassTranslationRound({

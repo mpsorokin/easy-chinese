@@ -1,27 +1,24 @@
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link } from 'react-router';
-import type { ReadingStory } from '@/entities/story/model/readingStories.ts';
-import { vocabularyEntry } from '@/entities/vocabulary/model/vocabulary.ts';
-import type { HskWord } from '@/entities/hanzi/model/types.ts';
+import type { ReadingStory } from '@/entities/story/index.ts';
+import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
+import type { HskWord } from '@/entities/hanzi/index.ts';
 import {
   readingSpeeds,
   useStoryAudio,
 } from '@/pages/reading/model/useStoryAudio.ts';
 import StoryWordDialog from '@/pages/reading/ui/StoryWordDialog.tsx';
-import PageToolbar from '@/features/toggle-theme/ui/PageToolbar.tsx';
-import {
-  useWordStatuses,
-  wordStatuses,
-} from '@/entities/vocabulary/model/vocabularyStore.ts';
-import { t } from '@/shared/i18n/en.ts';
+import { PageToolbar } from '@/features/toggle-theme/index.ts';
+import { useWordStatuses, wordStatuses } from '@/entities/vocabulary/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import {
   COURSE_LEVEL,
   courseLessonPath,
   readingPath,
   vocabularyPath,
-} from '@/shared/config/paths.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+} from '@/shared/config/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 
 export default function StoryReader({
   story,

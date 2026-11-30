@@ -10,7 +10,7 @@ import {
   type WritingAction,
   type WritingPosition,
 } from '@/entities/word-writing/model/wordWriting.ts';
-import { createStore, sharedValue } from '@/shared/lib/storage.ts';
+import { createStore, sharedValue } from '@/shared/lib/index.ts';
 
 export type WordWritingJournals = Partial<Record<string, WordWritingJournal>>;
 

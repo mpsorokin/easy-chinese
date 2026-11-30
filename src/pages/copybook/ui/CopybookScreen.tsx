@@ -7,7 +7,7 @@ import {
   useSearchParams,
 } from 'react-router';
 import Copybook from '@/pages/copybook/ui/CopybookPage.tsx';
-import { ALL } from '@/entities/hanzi/model/chars.ts';
+import { ALL } from '@/entities/hanzi/index.ts';
 import {
   hskCharEntry,
   lessonChars,
@@ -15,14 +15,11 @@ import {
   levelData,
   normalizeHskChars,
   selectableEntry,
-} from '@/entities/hanzi/model/hsk.ts';
-import {
-  courseLesson,
-  coursePart,
-} from '@/entities/course/model/courseLessons.ts';
-import { toHskWord } from '@/entities/course/model/collectVocabulary.ts';
-import type { HskChar } from '@/entities/hanzi/model/types.ts';
-import { t } from '@/shared/i18n/en.ts';
+} from '@/entities/hanzi/index.ts';
+import { courseLesson, coursePart } from '@/entities/course/index.ts';
+import { toHskWord } from '@/entities/course/index.ts';
+import type { HskChar } from '@/entities/hanzi/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import {
   courseLessonPath,
   fromJourney,
@@ -31,7 +28,7 @@ import {
   levelCharsPath,
   levelLessonsPath,
   levelPath,
-} from '@/shared/config/paths.ts';
+} from '@/shared/config/index.ts';
 
 const entries = (chars: readonly HskChar[]) => chars.map(hskCharEntry);
 

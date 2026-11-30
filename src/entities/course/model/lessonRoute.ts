@@ -1,9 +1,9 @@
 // Hooks shared by the HSK pages: reading the level, topic or course lesson from the URL,
 // and opening a copybook. Pages redirect themselves when a value is missing.
 import { useNavigate, useParams } from 'react-router';
-import { levelData } from '@/entities/hanzi/model/hsk.ts';
+import { levelData } from '@/entities/hanzi/@x/course.ts';
 import { courseLesson } from '@/entities/course/model/courseLessons.ts';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
+import { useProgress } from '@/entities/progress/@x/course.ts';
 
 // '/hsk/:level/…': the level, undefined for an unknown id.
 export const useLevelParam = () => levelData(useParams().level);

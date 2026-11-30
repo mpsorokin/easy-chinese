@@ -1,30 +1,27 @@
 import { useEffect } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
-import { lessonStore } from '@/entities/course/model/lessonStore.ts';
-import { lessonChars, lessonWords } from '@/entities/hanzi/model/hsk.ts';
-import { availableExercises } from '@/entities/exercise/model/index.ts';
-import type { ExerciseId } from '@/entities/exercise/model/index.ts';
+import { lessonStore } from '@/entities/course/index.ts';
+import { lessonChars, lessonWords } from '@/entities/hanzi/index.ts';
+import { availableExercises } from '@/entities/exercise/index.ts';
+import type { ExerciseId } from '@/entities/exercise/index.ts';
 import {
   lessonKey,
   lessonResults,
   PASS_GRADE,
-} from '@/entities/progress/model/progress.ts';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import { t } from '@/shared/i18n/en.ts';
-import PageToolbar from '@/features/toggle-theme/ui/PageToolbar.tsx';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
-import Meter from '@/shared/ui/Meter.tsx';
-import LessonExerciseCards from '@/widgets/lesson-cards/ui/LessonExerciseCards.tsx';
-import {
-  useOpenCopybook,
-  useTopicParams,
-} from '@/entities/course/model/lessonRoute.ts';
+} from '@/entities/progress/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { PageToolbar } from '@/features/toggle-theme/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
+import { Meter } from '@/shared/ui/index.ts';
+import { LessonExerciseCards } from '@/widgets/lesson-cards/index.ts';
+import { useOpenCopybook, useTopicParams } from '@/entities/course/index.ts';
 import {
   exercisePath,
   lessonPath,
   levelPath,
   topicWritePath,
-} from '@/shared/config/paths.ts';
+} from '@/shared/config/index.ts';
 import '@/shared/ui/page.css';
 import '@/widgets/lesson-cards/ui/lesson.css';
 

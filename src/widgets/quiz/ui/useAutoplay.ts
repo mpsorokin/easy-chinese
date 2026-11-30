@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { canSpeak, speakChinese } from '@/shared/lib/speech.ts';
+import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
 
 // Plays a word once when a listening question opens.
 export function useAutoplay(text: string | undefined) {

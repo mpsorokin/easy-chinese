@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import type {
   Audio,
   ChoiceQuestion as Question,
-} from '@/entities/exercise/model/index.ts';
-import { t } from '@/shared/i18n/en.ts';
-import { canSpeak, speakChinese, stopSpeaking } from '@/shared/lib/speech.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+} from '@/entities/exercise/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { canSpeak, speakChinese, stopSpeaking } from '@/shared/lib/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 import Prompt, { SpeakerIcon } from '@/widgets/quiz/ui/Prompt.tsx';
 import { useAutoplay } from '@/widgets/quiz/ui/useAutoplay.ts';
 

@@ -1,14 +1,14 @@
 import { useId, useRef, useState } from 'react';
 import type { Ref } from 'react';
 import { flushSync } from 'react-dom';
-import type { HskWord } from '@/entities/hanzi/model/types.ts';
+import type { HskWord } from '@/entities/hanzi/index.ts';
 import { useWordPronunciation } from '@/pages/reading/model/useWordPronunciation.ts';
-import WordStatusControl from '@/features/word-status/ui/WordStatusControl.tsx';
-import { useWordStatuses } from '@/entities/vocabulary/model/vocabularyStore.ts';
-import WordWritingPractice from '@/features/word-writing/ui/WordWritingPractice.tsx';
-import { t } from '@/shared/i18n/en.ts';
-import { canSpeak } from '@/shared/lib/speech.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+import { WordStatusControl } from '@/features/word-status/index.ts';
+import { useWordStatuses } from '@/entities/vocabulary/index.ts';
+import { WordWritingPractice } from '@/features/word-writing/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { canSpeak } from '@/shared/lib/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 
 // A word opened from a story: its reading and meaning, learning status, pronunciation and
 // a short writing practice.

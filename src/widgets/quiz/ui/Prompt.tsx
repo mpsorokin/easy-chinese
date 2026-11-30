@@ -1,6 +1,6 @@
-import type { Audio } from '@/entities/exercise/model/index.ts';
-import { t } from '@/shared/i18n/en.ts';
-import { canSpeak, speakChinese } from '@/shared/lib/speech.ts';
+import type { Audio } from '@/entities/exercise/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
 
 // The question's prompt shared by every question kind: the text, its hint, a label and
 // a speaker button.

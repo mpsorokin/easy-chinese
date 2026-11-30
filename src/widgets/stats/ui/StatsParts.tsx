@@ -2,9 +2,9 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { CharSummary } from '@/widgets/stats/model/stats.ts';
-import { t } from '@/shared/i18n/en.ts';
-import Meter from '@/shared/ui/Meter.tsx';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+import { t } from '@/shared/i18n/index.ts';
+import { Meter } from '@/shared/ui/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 
 export type Icon = ComponentProps<typeof WriteIcon>['name'] | 'character';
 type Tone = 'jade' | 'violet' | 'gold' | 'rose' | 'slate';

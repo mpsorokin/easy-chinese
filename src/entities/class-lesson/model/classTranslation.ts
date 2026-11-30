@@ -2,11 +2,11 @@ import {
   OPTIONS,
   shuffle,
   type ChoiceQuestion,
-} from '@/entities/exercise/model/index.ts';
-import { HSK1_LEVEL } from '@/entities/hanzi/model/hsk.ts';
-import type { HskWord } from '@/entities/hanzi/model/types.ts';
+} from '@/entities/exercise/@x/class-lesson.ts';
+import { HSK1_LEVEL } from '@/entities/hanzi/@x/class-lesson.ts';
+import type { HskWord } from '@/entities/hanzi/@x/class-lesson.ts';
 import type { ClassLesson } from '@/entities/class-lesson/model/classLessons.ts';
-import { type TranslationDirection } from '@/shared/config/paths.ts';
+import { type TranslationDirection } from '@/shared/config/index.ts';
 
 // Keep the English glosses specific enough to work in both directions.
 const english: Readonly<Record<string, string>> = {

@@ -9,8 +9,8 @@
 // (cells keep their size), so five or four characters fit a page.
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import type { PDFFont, PDFImage, PDFPage, RGB } from 'pdf-lib';
-import type { GridKind, HskChar } from '@/entities/hanzi/model/types.ts';
-import { t } from '@/shared/i18n/en.ts';
+import type { GridKind, HskChar } from '@/entities/hanzi/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import type { PrintOptions } from '@/features/worksheet/model/printOptions.ts';
 
 // words: HSK words with the character, printed under its meaning.

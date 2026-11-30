@@ -1,12 +1,12 @@
 import { Navigate, useParams } from 'react-router';
-import { lessonChars, lessonWords } from '@/entities/hanzi/model/hsk.ts';
-import { buildQuiz, isExercise } from '@/entities/exercise/model/index.ts';
-import { lessonKey } from '@/entities/progress/model/progress.ts';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import { t } from '@/shared/i18n/en.ts';
-import { useTopicParams } from '@/entities/course/model/lessonRoute.ts';
-import { lessonPath, levelPath } from '@/shared/config/paths.ts';
-import QuizPage from '@/widgets/quiz/ui/QuizPage.tsx';
+import { lessonChars, lessonWords } from '@/entities/hanzi/index.ts';
+import { buildQuiz, isExercise } from '@/entities/exercise/index.ts';
+import { lessonKey } from '@/entities/progress/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { useTopicParams } from '@/entities/course/index.ts';
+import { lessonPath, levelPath } from '@/shared/config/index.ts';
+import { QuizPage } from '@/widgets/quiz/index.ts';
 
 // A quiz exercise of a topic lesson (the writing exercise runs in the copybook instead).
 export default function ExercisePage() {

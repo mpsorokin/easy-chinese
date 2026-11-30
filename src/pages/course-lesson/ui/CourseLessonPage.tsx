@@ -4,17 +4,17 @@ import {
   courseWords,
   isExerciseReady,
   storySteps,
-} from '@/entities/course/model/courseLessons.ts';
-import { storiesForLesson } from '@/entities/story/model/readingStories.ts';
-import { availableExercises } from '@/entities/exercise/model/index.ts';
-import type { ExerciseId } from '@/entities/exercise/model/index.ts';
+} from '@/entities/course/index.ts';
+import { storiesForLesson } from '@/entities/story/index.ts';
+import { availableExercises } from '@/entities/exercise/index.ts';
+import type { ExerciseId } from '@/entities/exercise/index.ts';
 import {
   courseLessonKey,
   journeyKey,
   lessonResults,
-} from '@/entities/progress/model/progress.ts';
-import { loadSessions } from '@/entities/progress/model/sessionStore.ts';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
+} from '@/entities/progress/index.ts';
+import { loadSessions } from '@/entities/progress/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
 import {
   COURSE_LEVEL,
   courseExercisePath,
@@ -23,20 +23,17 @@ import {
   courseWritePath,
   levelLessonsPath,
   readingStoryPath,
-} from '@/shared/config/paths.ts';
-import PageToolbar from '@/features/toggle-theme/ui/PageToolbar.tsx';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
-import CourseCardArt from '@/widgets/lesson-cards/ui/CourseCardArt.tsx';
-import LessonExerciseCards from '@/widgets/lesson-cards/ui/LessonExerciseCards.tsx';
-import {
-  useCourseParams,
-  useOpenCopybook,
-} from '@/entities/course/model/lessonRoute.ts';
-import { t } from '@/shared/i18n/en.ts';
+} from '@/shared/config/index.ts';
+import { PageToolbar } from '@/features/toggle-theme/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
+import { CourseCardArt } from '@/widgets/lesson-cards/index.ts';
+import { LessonExerciseCards } from '@/widgets/lesson-cards/index.ts';
+import { useCourseParams, useOpenCopybook } from '@/entities/course/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import {
   courseExerciseArt,
   coursePracticeArt,
-} from '@/entities/course/lib/courseExerciseArt.ts';
+} from '@/entities/course/index.ts';
 import '@/pages/course-lesson/ui/courseLesson.css';
 
 export default function CourseLessonPage() {

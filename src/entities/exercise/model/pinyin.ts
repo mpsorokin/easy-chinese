@@ -1,5 +1,5 @@
 // Pinyin helpers: tone variants of a syllable and splitting a word's reading.
-import type { HskWord } from '@/entities/hanzi/model/types.ts';
+import type { HskWord } from '@/entities/hanzi/@x/exercise.ts';
 
 const TONES: Record<string, string[]> = {
   a: ['a', 'ā', 'á', 'ǎ', 'à'],

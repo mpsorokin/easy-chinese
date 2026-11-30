@@ -1,11 +1,8 @@
 import type { ReactNode } from 'react';
-import { t } from '@/shared/i18n/en.ts';
-import { canSpeak, speakChinese } from '@/shared/lib/speech.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
-import type {
-  ClassBlock,
-  ClassTable,
-} from '@/entities/class-lesson/model/classLessons.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
+import type { ClassBlock, ClassTable } from '@/entities/class-lesson/index.ts';
 import ClassText from '@/pages/my-classes/ui/ClassText.tsx';
 
 const speechAvailable = canSpeak();

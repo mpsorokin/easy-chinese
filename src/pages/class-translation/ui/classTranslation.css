@@ -129,10 +129,10 @@
   z-index: -1;
   inset: 0;
   background:
-    url('../../../shared/art/home/plum-blossom.webp') right -4px top
-      -30px / clamp(114px, 41%, 290px) auto no-repeat,
-    url('../../../shared/art/lesson/level/hills.webp') left bottom -4px /
-      42% auto no-repeat;
+    url('../../../shared/art/home/plum-blossom.webp') right -4px top -30px /
+      clamp(114px, 41%, 290px) auto no-repeat,
+    url('../../../shared/art/lesson/level/hills.webp') left bottom -4px / 42%
+      auto no-repeat;
   filter: var(--art-filter, none);
   opacity: var(--listening-art-opacity);
   content: '';

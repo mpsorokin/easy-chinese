@@ -23,8 +23,9 @@ npm run preview   # serve the build locally
 ## Checks
 
 ```bash
-npm run check         # lint, format:check, typecheck and test
+npm run check         # lint, lint:fsd, format:check, typecheck and test
 npm run lint          # oxlint
+npm run lint:fsd      # Steiger: Feature-Sliced Design rules
 npm run format:check  # oxfmt (no writes)
 npm run typecheck     # TypeScript (tsc -b)
 npm test              # Vitest
@@ -48,57 +49,65 @@ characters along their stroke medians, so writing is checked with real strokes.
 
 ## Layout
 
+The app follows [Feature-Sliced Design](https://feature-sliced.design/): layers
+`app → pages → widgets → features → entities → shared`, each importing only from the layers
+below it. `npm run lint:fsd` ([Steiger](https://github.com/feature-sliced/steiger)) checks this.
+
 ```
 src/
-  app/                    — composition root: wires features together
+  app/                    — composition root
     main.tsx              — entry point
     router.tsx            — all routes, each page loaded lazily as its own chunk
     redirects.tsx         — short and old addresses (e.g. '/hsk/1/3' → '/hsk/1/topics/3')
     RootLayout.tsx        — page outlet and scroll restoration
-    CopybookScreen.tsx    — copybook pages; the character set always comes from the URL, Header.tsx
-  domain/                 — pure TypeScript, no React
-    types.ts              — CharEntry, CharGroup, GridKind, StrokePaths, HskChar, HskWord
-    grading.ts            — Grade, score per attempt and per copybook, normalizeBest
-    exercises.ts          — topic exercise ids and question generators
-    srs.ts                — spaced repetition (Leitner boxes) for quiz items
-    daily.ts              — daily XP goal and streak
-    charFile.ts           — stroke-data file name (shared with scripts/)
-  data/
-    decks/*.json          — which characters exist, one file per deck (edit this)
-    chars.ts              — character list (ALL, charAt, indexOfChar)
-    charData.ts           — on-demand stroke data loading (cached)
-    useCharData.ts        — loading/ready/error state + retry, prefetch of neighbors
-    hsk.ts, hsk/<level>/  — HSK characters, words and topic lessons
-    courseLessons.ts      — Lessons tab: types, the lesson list (COURSE_LESSONS) and helpers
-    courseExercise.ts     — Lessons tab exercise ids, without the lesson data
-    lessons/lesson<N>.ts  — one lesson each: exercise list, card subtitles, dialogues, words, parts
-    presets.ts, presets/  — ready-made printable character sets (extra-chars.json for non-HSK ones)
-    readingStories.ts     — stories of the Reading page
-  features/               — one folder per feature, with its own CSS
-    writer/               — WritingCell (HanziWriter wrapper) and its contract (types.ts)
-    copybook/             — copybook mode: useCopybook, steps, CopybookSteps, SummaryOverlay, Controls,
-                            copybookStore (open character per set, settings)
-    stroke-order/         — "Stroke order" strip
-    settings/             — settings model (settings.ts), SettingsPanel, theme (ThemeProvider,
-                            ThemeControl) and PageToolbar (back link + theme control)
-    progress/             — per-character and per-lesson progress (v2 schema, migration); one shared
+    theme/                — ThemeProvider (light/dark/system)
+    styles/base.css       — CSS variables, reset, .label/.status/.btn
+  pages/                  — one slice per route screen
+    home, hsk-level (tabs: lessons, topics, journey, all characters), topic-lesson,
+    topic-exercise, course-lesson, course-exercise, course-lesson-run, course-quiz,
+    journey (practice, checkpoint, review rounds), copybook (copybook mode: useCopybook,
+    steps, CopybookSteps, SummaryOverlay, Controls, SettingsPanel), reading (StoryReader,
+    story audio), vocabulary, vocabulary-writing, stats, my-classes, class-translation
+  widgets/                — composite blocks used by several pages
+    quiz/                 — QuizPage, QuizRunner and the question types
+    journey/              — journey map and the home-page journey card
+    lesson-cards/         — exercise cards of a topic or lesson
+    dialogue-reader/      — dialogue of a course exercise
+    stats/                — practice statistics (stats.ts) and their panels
+    study-header/         — header of the Vocabulary and Stats pages
+  features/               — user actions
+    word-writing/         — writing a word by hand (WordWritingPractice, history)
+    worksheet/            — character selection (hskStore) and worksheet PDF (worksheetPdf)
+    word-status/          — mark a word as new / learning / known
+    toggle-theme/         — ThemeControl and PageToolbar (back link + theme control)
+  entities/               — business data and its stores
+    hanzi/                — characters: types, decks (data/decks/*.json, edit these), HSK
+                            levels (data/hsk/<level>/), presets, on-demand stroke data
+                            (api/charData.ts, useCharData), WritingCell (HanziWriter wrapper,
+                            contract in model/writer.ts), StrokeOrder
+    exercise/             — topic exercise ids, question generators, grading
+    course/               — Lessons tab: lessons (data/lesson<N>.ts), COURSE_LESSONS
+                            (model/courseContent.ts), helpers (model/courseLessons.ts),
+                            exercise ids (model/courseExercise.ts), lesson routing
+    progress/             — per-character and per-lesson progress (v2 schema, migration),
+                            SRS (Leitner boxes), daily XP goal and streak; one shared
                             in-memory copy per tab (progressStore + useSyncExternalStore)
-    home/                 — home page
-    hsk/                  — HSK character list, selection (hskStore) and worksheet PDF
-    lesson/               — level page, topics ('/hsk/<level>/topics/<n>', words grouped by theme),
-                            lessons of the Lessons tab ('/hsk/<level>/lessons/<n>', parts),
-                            quizzes (QuizPage, QuizRunner)
-    journey/              — Journey tab: map of lesson steps, practice, checkpoints, SRS review
-    reading/              — Reading page ('/reading/<story>')
-    my-classes/           — My Classes: teacher's notes from private-lesson-content/, translation practice
-  shared/                 — reusable, knows nothing about features
-    ui/                   — CanvasCell, Seg, Meter, BackLink, WriteIcon, page.css
-    lib/                  — draw, storage (createStore), haptics, plural, speech
-    hooks/                — useCellSize, usePersistentState
+    vocabulary/           — vocabulary list and word statuses
+    word-writing/         — handwriting attempts and their store
+    story/                — Reading stories and their glosses
+    class-lesson/         — teacher's notes from private-lesson-content/, translation practice
+    journey/              — journey map model (steps, checkpoints)
+    copybook/             — copybook settings and the open character per set
+  shared/                 — reusable, knows nothing about the business
+    ui/                   — CanvasCell, Seg, Meter, BackLink, WriteIcon; page.css, quiz.css,
+                            journey.css (styles used across slices)
+    lib/                  — draw, storage (createStore), haptics, plural, speech,
+                            usePersistentState, useTheme
+    config/               — paths.ts (every app URL, safe to import from the entry chunk),
+                            theme.ts (canvas/HanziWriter colors, layout width)
     i18n/en.ts            — all interface strings (English only)
-    paths.ts              — every app URL as a plain function (safe to import from the entry chunk)
-    theme.ts              — canvas/HanziWriter colors, layout width
-  styles/base.css         — CSS variables, reset, .label/.status/.btn
+    art/                  — pictures (lesson/index.ts: art('name') → URL)
+    strokes/              — GridKind and StrokePaths (no DOM, shared with scripts/)
 public/icon.svg           — PWA icon source; raster icons are generated at build
 public/hanzi/<code>.json  — stroke data, one file per character (generated, not in git)
 scripts/build-data.ts     — generator for public/hanzi/
@@ -106,18 +115,21 @@ scripts/import-hsk.ts     — one-off import of an HSK level from the official s
 private-lesson-content/   — teacher's lesson notes (Markdown) for My Classes
 ```
 
-Imports inside `src/` use the `@/` alias for `src/` (`@/data/hsk.ts`), set in `vite.config.ts` and
+Imports inside `src/` use the `@/` alias for `src/`, set in `vite.config.ts` and
 `tsconfig.app.json`; `scripts/` uses relative paths.
 
-Dependency direction: `app → features → data/shared → domain`. A feature may use `writer` (other
-modes drive it through `features/writer/types.ts`); `shared` and `domain` never import from features.
-Each feature owns its localStorage keys in its own `*Store.ts` (all under the `hanzi:` prefix); `app/`
-holds none.
+Every slice (and every `shared` segment) has an `index.ts` public API: import another slice
+only through it (`@/entities/hanzi/index.ts`), never a file inside it. Inside a slice, import
+files directly. An entity that needs another entity imports its `@x` API
+(`@/entities/exercise/@x/progress.ts`), which re-exports only what that entity uses.
+Each slice owns its localStorage keys in its own `*Store.ts` (all under the `hanzi:` prefix);
+`app/` holds none.
 
 ## Add an exercise mode
 
-Create `src/features/<mode>/` with a hook like `useCopybook` (state machine over `QuizCallbacks`
-and `WriterHandle` from `features/writer/types.ts`) and its components, then add a route for it in `src/app/router.tsx`.
+Create `src/pages/<mode>/` with a hook like `useCopybook` (state machine over `QuizCallbacks`
+and `WriterHandle` from `entities/hanzi/model/writer.ts`) and its components, export the page from
+its `index.ts`, then add a route for it in `src/app/router.tsx`.
 
 ## Add a teacher's lesson to My Classes
 
@@ -128,12 +140,12 @@ Use paragraphs, lists and pipe tables for the material, and `### Ответы` t
 the answer key. Static builds include these materials in the app.
 
 Translation practice uses the words and pinyin in the `Основная лексика` section.
-Add precise English glosses in `src/features/my-classes/classTranslation.ts` to include new words.
+Add precise English glosses in `src/entities/class-lesson/model/classTranslation.ts` to include new words.
 
 ## Add a lesson or an exercise
 
-A lesson is `src/data/lessons/lesson<N>.ts`, exporting a `CourseLesson`; list it in `COURSE_LESSONS`
-in `src/data/courseLessons.ts`. An exercise is three edits in that file:
+A lesson is `src/entities/course/data/lesson<N>.ts`, exporting a `CourseLesson`; list it in `COURSE_LESSONS`
+in `src/entities/course/model/courseContent.ts`. An exercise is three edits in that file:
 
 1. `exercises` — append `'exerciseN'` (numbers run on with no gaps; there is no upper limit).
 2. `descriptions` — the card subtitle for `exerciseN`. Once a lesson has its own descriptions they must
@@ -147,14 +159,14 @@ Pinyin conventions used across the course: 一 and 不 carry their sandhi tone (
 (喜欢 xǐ huan, 东西 dōng xi, 吧 ba); 个 is always gè; 儿 is ér (哪儿 nǎ ér); 1 in phone numbers is yāo.
 
 `parts` (the characters practised in writing and quizzes, 8–10 per part) is optional; without it the
-lesson practises the characters of its `words` as one part, or has no practice if it has no words. Card art is optional too: `src/features/lesson/courseExerciseArt.ts`.
+lesson practises the characters of its `words` as one part, or has no practice if it has no words. Card art is optional too: `src/entities/course/lib/courseExerciseArt.ts`.
 
 ## Add a Reading story
 
-In `src/data/readingStories.ts`, separate words and punctuation with `|` and give each
+In `src/entities/story/model/readingStories.ts`, separate words and punctuation with `|` and give each
 sentence its pinyin and English translation. Use `spoken` if text needs a separate
 reading for the speech (for example, pinyin written inside the Chinese). The `lessons` range
-links the story to the course. Add entries to `src/data/vocabulary.ts` for words outside the
+links the story to the course. Add entries to `src/entities/vocabulary/model/vocabulary.ts` for words outside the
 HSK and course lists.
 
 Stories have no audio files. The player reads each sentence aloud with the browser's
@@ -164,14 +176,14 @@ may sound wrong, and without speech synthesis the player is disabled.
 
 ## Add characters
 
-1. Append to a deck in `src/data/decks/`: `{ "c": "水", "py": "shuǐ", "en": "water" }` (or add a new group).
+1. Append to a deck in `src/entities/hanzi/data/decks/`: `{ "c": "水", "py": "shuǐ", "en": "water" }` (or add a new group).
    A new deck is a new file there (an array of groups, same format); decks are ordered by file name.
 2. That is enough. `npm run dev` and `npm run build` regenerate stroke data themselves (or run `npm run data` by hand). Stroke data is not part of the JS bundle: each character is fetched as its own file (~0.5 KB) when opened. The source is the `hanzi-writer-data` package (~9000 characters).
 
 ## Easy to change
 
-- Step count and outline fade — `src/features/copybook/steps.ts` (labels in `en.ts`, `t.steps`).
-- Star scoring — `src/domain/grading.ts`.
+- Step count and outline fade — `src/pages/copybook/model/steps.ts` (labels in `en.ts`, `t.steps`).
+- Star scoring — `src/entities/exercise/model/grading.ts`.
 - Copy — `src/shared/i18n/en.ts`.
-- Interface colors — variables at the top of `src/styles/base.css`; canvas and writing-cell colors — `src/shared/theme.ts`.
-- Quiz tuning (stroke width, animation speed) — `new HanziWriter(...)` in `src/features/writer/WritingCell.tsx`.
+- Interface colors — variables at the top of `src/app/styles/base.css`; canvas and writing-cell colors — `src/shared/config/theme.ts`.
+- Quiz tuning (stroke width, animation speed) — `new HanziWriter(...)` in `src/entities/hanzi/ui/WritingCell.tsx`.

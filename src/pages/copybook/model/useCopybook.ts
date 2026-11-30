@@ -2,19 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import type { CharacterJson, StrokeData } from 'hanzi-writer';
 import { STEPS } from '@/pages/copybook/model/steps.ts';
-import type { Settings } from '@/entities/copybook/model/settings.ts';
-import { finalGrade, gradeFor } from '@/entities/exercise/model/grading.ts';
-import type {
-  FinalGrade,
-  StepResult,
-} from '@/entities/exercise/model/grading.ts';
-import type { CharEntry } from '@/entities/hanzi/model/types.ts';
-import { vibrate } from '@/shared/lib/haptics.ts';
-import { t } from '@/shared/i18n/en.ts';
-import type {
-  AttemptComplete,
-  WriterHandle,
-} from '@/entities/hanzi/model/writer.ts';
+import type { Settings } from '@/entities/copybook/index.ts';
+import { finalGrade, gradeFor } from '@/entities/exercise/index.ts';
+import type { FinalGrade, StepResult } from '@/entities/exercise/index.ts';
+import type { CharEntry } from '@/entities/hanzi/index.ts';
+import { vibrate } from '@/shared/lib/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import type { AttemptComplete, WriterHandle } from '@/entities/hanzi/index.ts';
 
 export const NEXT_STEP_DELAY = 1100; // ms between finishing a step and starting the next one
 export const AFTER_ANIMATION_DELAY = 500;

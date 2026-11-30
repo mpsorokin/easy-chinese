@@ -1,6 +1,6 @@
 // Lessons of the "Lessons" tab (separate from the themed topics): exercise cards and content.
-import { hskEntry } from '@/entities/hanzi/model/hsk.ts';
-import type { HskChar, HskWord } from '@/entities/hanzi/model/types.ts';
+import { hskEntry } from '@/entities/hanzi/@x/course.ts';
+import type { HskChar, HskWord } from '@/entities/hanzi/@x/course.ts';
 import type {
   CourseLesson,
   DialogueLine,

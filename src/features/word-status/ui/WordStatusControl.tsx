@@ -1,9 +1,9 @@
-import { t } from '@/shared/i18n/en.ts';
+import { t } from '@/shared/i18n/index.ts';
 import {
   setWordStatus,
   wordStatuses,
   type WordStatus,
-} from '@/entities/vocabulary/model/vocabularyStore.ts';
+} from '@/entities/vocabulary/index.ts';
 import '@/features/word-status/ui/WordStatusControl.css';
 
 export default function WordStatusControl({

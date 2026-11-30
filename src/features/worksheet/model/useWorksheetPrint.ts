@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { CharacterJson } from 'hanzi-writer';
 import { hskStore } from '@/features/worksheet/model/hskStore.ts';
-import { wordsWith } from '@/entities/hanzi/model/hsk.ts';
-import type { LevelData } from '@/entities/hanzi/model/hsk.ts';
-import { presetEntry } from '@/entities/hanzi/model/presets.ts';
-import { t } from '@/shared/i18n/en.ts';
-import { loadCharData } from '@/entities/hanzi/api/charData.ts';
-import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
+import { wordsWith } from '@/entities/hanzi/index.ts';
+import type { LevelData } from '@/entities/hanzi/index.ts';
+import { presetEntry } from '@/entities/hanzi/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { loadCharData } from '@/entities/hanzi/index.ts';
+import { usePersistentState } from '@/shared/lib/index.ts';
 import {
   normalizePrintOptions,
   worksheetFileName,

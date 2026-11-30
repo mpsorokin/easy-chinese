@@ -1,9 +1,9 @@
 import { useLayoutEffect, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
-import { createStore } from '@/shared/lib/storage.ts';
-import { normalizeTheme, ThemeContext } from '@/shared/lib/useTheme.ts';
-import type { ThemePreference } from '@/shared/lib/useTheme.ts';
+import { usePersistentState } from '@/shared/lib/index.ts';
+import { createStore } from '@/shared/lib/index.ts';
+import { normalizeTheme, ThemeContext } from '@/shared/lib/index.ts';
+import type { ThemePreference } from '@/shared/lib/index.ts';
 
 const store = createStore<{ theme: ThemePreference }>('hanzi:');
 const systemScheme = '(prefers-color-scheme: dark)';

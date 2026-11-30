@@ -1,6 +1,6 @@
 // Names and glyphs of journey steps, shared by the map and the home page card.
-import { t } from '@/shared/i18n/en.ts';
-import type { NodeKind, PlacedNode } from '@/entities/journey/model/journey.ts';
+import { t } from '@/shared/i18n/index.ts';
+import type { NodeKind, PlacedNode } from '@/entities/journey/index.ts';
 
 // Ink glyph on each kind of step.
 export const GLYPH: Record<NodeKind, string> = {

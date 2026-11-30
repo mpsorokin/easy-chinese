@@ -7,14 +7,14 @@ import {
 } from 'react';
 import type { ReactNode, Ref } from 'react';
 import HanziWriter from 'hanzi-writer';
-import CanvasCell from '@/shared/ui/CanvasCell.tsx';
-import { drawGrid } from '@/shared/lib/draw.ts';
+import { CanvasCell } from '@/shared/ui/index.ts';
+import { drawGrid } from '@/shared/lib/index.ts';
 import { loadCharData } from '@/entities/hanzi/api/charData.ts';
 import type { GridKind, StrokePaths } from '@/entities/hanzi/model/types.ts';
-import { rgba, writingColors } from '@/shared/config/theme.ts';
-import type { WritingColors } from '@/shared/config/theme.ts';
-import { vibrate } from '@/shared/lib/haptics.ts';
-import { useTheme } from '@/shared/lib/useTheme.ts';
+import { rgba, writingColors } from '@/shared/config/index.ts';
+import type { WritingColors } from '@/shared/config/index.ts';
+import { vibrate } from '@/shared/lib/index.ts';
+import { useTheme } from '@/shared/lib/index.ts';
 import type {
   QuizCallbacks,
   WriterHandle,

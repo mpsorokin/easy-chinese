@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { BuildQuestion as Question } from '@/entities/exercise/model/index.ts';
-import { t } from '@/shared/i18n/en.ts';
+import type { BuildQuestion as Question } from '@/entities/exercise/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import Prompt from '@/widgets/quiz/ui/Prompt.tsx';
 import { useAutoplay } from '@/widgets/quiz/ui/useAutoplay.ts';
 

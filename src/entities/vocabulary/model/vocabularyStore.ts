@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { vocabularyEntry } from '@/entities/vocabulary/model/vocabulary.ts';
-import { createStore, sharedValue } from '@/shared/lib/storage.ts';
+import { createStore, sharedValue } from '@/shared/lib/index.ts';
 
 export const wordStatuses = ['new', 'learning', 'known'] as const;
 export type WordStatus = (typeof wordStatuses)[number];

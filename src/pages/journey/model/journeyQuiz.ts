@@ -1,28 +1,24 @@
 // Question sets of the journey's own rounds: a part's practice, a lesson's checkpoint and
 // the review of due characters and words. Built from course data with the pure
-// generators of domain/exercises.ts.
-import { hskEntry } from '@/entities/hanzi/model/hsk.ts';
-import type { LevelData } from '@/entities/hanzi/model/hsk.ts';
-import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
+// generators of entities/exercise.
+import { hskEntry } from '@/entities/hanzi/index.ts';
+import type { LevelData } from '@/entities/hanzi/index.ts';
+import { COURSE_LESSONS } from '@/entities/course/index.ts';
 import {
   courseParts,
   courseWords,
   exerciseLines,
   isDialogueExercise,
-} from '@/entities/course/model/courseLessons.ts';
-import type { CourseLesson } from '@/entities/course/model/courseTypes.ts';
+} from '@/entities/course/index.ts';
+import type { CourseLesson } from '@/entities/course/index.ts';
 import {
   mixedQuiz,
   sentenceQuiz,
   shuffle,
   wordWriteQuiz,
-} from '@/entities/exercise/model/index.ts';
-import type {
-  Question,
-  Rng,
-  SentenceLine,
-} from '@/entities/exercise/model/index.ts';
-import type { HskWord } from '@/entities/hanzi/model/types.ts';
+} from '@/entities/exercise/index.ts';
+import type { Question, Rng, SentenceLine } from '@/entities/exercise/index.ts';
+import type { HskWord } from '@/entities/hanzi/index.ts';
 
 export const PRACTICE_SIZE = 14;
 export const CHECKPOINT = { chars: 12, words: 5, sentences: 3 } as const;

@@ -1,5 +1,5 @@
-import { toneless } from '@/entities/hanzi/model/hsk.ts';
-import { vocabulary } from '@/entities/vocabulary/model/vocabulary.ts';
+import { toneless } from '@/entities/hanzi/index.ts';
+import { vocabulary } from '@/entities/vocabulary/index.ts';
 
 const englishKey = (text: string) => toneless(text.trim()).replace(/\s+/g, ' ');
 

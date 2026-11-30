@@ -1,6 +1,6 @@
-import { wordWritingScore } from '@/entities/word-writing/model/wordWriting.ts';
-import type { WordWritingAttempt } from '@/entities/word-writing/model/wordWriting.ts';
-import { stars, t } from '@/shared/i18n/en.ts';
+import { wordWritingScore } from '@/entities/word-writing/index.ts';
+import type { WordWritingAttempt } from '@/entities/word-writing/index.ts';
+import { stars, t } from '@/shared/i18n/index.ts';
 
 // A finished series: its stars (an ungraded story series just says it is complete) and score.
 export default function WordWritingResult({

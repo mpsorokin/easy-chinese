@@ -1,7 +1,7 @@
-import { collectVocabulary } from '@/entities/course/model/collectVocabulary.ts';
-import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
-import { HSK1_LEVEL, toneless } from '@/entities/hanzi/model/hsk.ts';
-import { storyGlosses } from '@/entities/story/model/storyGlosses.ts';
+import { collectVocabulary } from '@/entities/course/@x/vocabulary.ts';
+import { COURSE_LESSONS } from '@/entities/course/@x/vocabulary.ts';
+import { HSK1_LEVEL, toneless } from '@/entities/hanzi/@x/vocabulary.ts';
+import { storyGlosses } from '@/entities/story/@x/vocabulary.ts';
 
 const byWord = collectVocabulary(COURSE_LESSONS, [
   ...HSK1_LEVEL.words,

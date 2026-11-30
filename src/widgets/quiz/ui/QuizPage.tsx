@@ -1,17 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
-import type { Question } from '@/entities/exercise/model/index.ts';
-import type { Grade } from '@/entities/exercise/model/grading.ts';
-import { t } from '@/shared/i18n/en.ts';
-import ThemeControl from '@/features/toggle-theme/ui/ThemeControl.tsx';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import {
-  clearQuiz,
-  loadQuiz,
-  saveQuiz,
-} from '@/entities/progress/model/sessionStore.ts';
-import type { QuizAnswer } from '@/entities/progress/model/sessionStore.ts';
+import type { Question } from '@/entities/exercise/index.ts';
+import type { Grade } from '@/entities/exercise/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { ThemeControl } from '@/features/toggle-theme/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
+import { clearQuiz, loadQuiz, saveQuiz } from '@/entities/progress/index.ts';
+import type { QuizAnswer } from '@/entities/progress/index.ts';
 import QuizRunner from '@/widgets/quiz/ui/QuizRunner.tsx';
 
 // Ties the words of a "Write the word" round to their saved series (see wordWriting.ts).

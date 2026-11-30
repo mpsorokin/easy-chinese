@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router';
-import { t } from '@/shared/i18n/en.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
-import PageToolbar from '@/features/toggle-theme/ui/PageToolbar.tsx';
+import { t } from '@/shared/i18n/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
+import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import family from '@/shared/art/lesson/level/family.webp';
 import greetings from '@/shared/art/lesson/level/introductions.webp';
 import hills from '@/shared/art/lesson/level/hills.webp';
@@ -17,7 +17,7 @@ import {
   classTranslationPath,
   readingPath,
   translationDirections,
-} from '@/shared/config/paths.ts';
+} from '@/shared/config/index.ts';
 import ClassBlocks from '@/pages/my-classes/ui/ClassBlocks.tsx';
 import ClassSectionNav from '@/pages/my-classes/ui/ClassSectionNav.tsx';
 import ClassText from '@/pages/my-classes/ui/ClassText.tsx';
@@ -26,11 +26,11 @@ import {
   classLessons,
   type ClassLesson,
   type SectionKind,
-} from '@/entities/class-lesson/model/classLessons.ts';
+} from '@/entities/class-lesson/index.ts';
 import {
   canPracticeClass,
   classTranslationWords,
-} from '@/entities/class-lesson/model/classTranslation.ts';
+} from '@/entities/class-lesson/index.ts';
 import '@/pages/my-classes/ui/myClasses.css';
 
 const covers = new Map([

@@ -1,15 +1,15 @@
 import { useState } from 'react';
-import { HSK1_LEVEL } from '@/entities/hanzi/model/hsk.ts';
-import { vocabulary } from '@/entities/vocabulary/model/vocabulary.ts';
+import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
+import { vocabulary } from '@/entities/vocabulary/index.ts';
 import {
   DAILY_GOAL,
   currentStreak,
   todayXp,
-} from '@/entities/progress/model/daily.ts';
-import { dueItems } from '@/entities/progress/model/srs.ts';
-import { writingSummary } from '@/entities/word-writing/model/wordWriting.ts';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import StudyPageHeader from '@/widgets/study-header/ui/StudyPageHeader.tsx';
+} from '@/entities/progress/index.ts';
+import { dueItems } from '@/entities/progress/index.ts';
+import { writingSummary } from '@/entities/word-writing/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
+import { StudyPageHeader } from '@/widgets/study-header/index.ts';
 import {
   activityCalendar,
   activityLevel,
@@ -18,23 +18,23 @@ import {
   recentChars,
   weakChars,
   wordStats,
-} from '@/widgets/stats/model/stats.ts';
-import { useWordWritingJournals } from '@/entities/word-writing/model/wordWritingStore.ts';
-import { useWordStatuses } from '@/entities/vocabulary/model/vocabularyStore.ts';
-import { t } from '@/shared/i18n/en.ts';
+} from '@/widgets/stats/index.ts';
+import { useWordWritingJournals } from '@/entities/word-writing/index.ts';
+import { useWordStatuses } from '@/entities/vocabulary/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import {
   journeyReviewPath,
   levelPath,
   vocabularyPath,
-} from '@/shared/config/paths.ts';
-import Meter from '@/shared/ui/Meter.tsx';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+} from '@/shared/config/index.ts';
+import { Meter } from '@/shared/ui/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 import {
   CharList,
   SectionHeading,
   Stat,
   StatsIcon,
-} from '@/widgets/stats/ui/StatsParts.tsx';
+} from '@/widgets/stats/index.ts';
 import '@/pages/stats/ui/stats.css';
 
 const ACTIVITY_WEEKS = [12, 8, 4] as const;

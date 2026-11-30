@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { Question } from '@/entities/exercise/model/index.ts';
-import { quizGrade } from '@/entities/exercise/model/grading.ts';
-import type { Grade } from '@/entities/exercise/model/grading.ts';
-import Meter from '@/shared/ui/Meter.tsx';
-import { stars, t } from '@/shared/i18n/en.ts';
-import type { QuizAnswer } from '@/entities/progress/model/sessionStore.ts';
+import type { Question } from '@/entities/exercise/index.ts';
+import { quizGrade } from '@/entities/exercise/index.ts';
+import type { Grade } from '@/entities/exercise/index.ts';
+import { Meter } from '@/shared/ui/index.ts';
+import { stars, t } from '@/shared/i18n/index.ts';
+import type { QuizAnswer } from '@/entities/progress/index.ts';
 import ChoiceQuestion from '@/widgets/quiz/ui/ChoiceQuestion.tsx';
 import BuildQuestion from '@/widgets/quiz/ui/BuildQuestion.tsx';
 import WriteWordQuestion from '@/widgets/quiz/ui/WriteWordQuestion.tsx';

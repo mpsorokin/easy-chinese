@@ -1,18 +1,15 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import {
-  hskSelectionKey,
-  hskStore,
-} from '@/features/worksheet/model/hskStore.ts';
-import { lessonStore } from '@/entities/course/model/lessonStore.ts';
-import { HSK_LEVELS, HSK1_LEVEL } from '@/entities/hanzi/model/hsk.ts';
-import { vocabulary } from '@/entities/vocabulary/model/vocabulary.ts';
-import { currentStreak } from '@/entities/progress/model/daily.ts';
-import { useWordStatuses } from '@/entities/vocabulary/model/vocabularyStore.ts';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
-import Meter from '@/shared/ui/Meter.tsx';
-import { t } from '@/shared/i18n/en.ts';
+import { hskSelectionKey, hskStore } from '@/features/worksheet/index.ts';
+import { lessonStore } from '@/entities/course/index.ts';
+import { HSK_LEVELS, HSK1_LEVEL } from '@/entities/hanzi/index.ts';
+import { vocabulary } from '@/entities/vocabulary/index.ts';
+import { currentStreak } from '@/entities/progress/index.ts';
+import { useWordStatuses } from '@/entities/vocabulary/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
+import { usePersistentState } from '@/shared/lib/index.ts';
+import { Meter } from '@/shared/ui/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import {
   classesPath,
   lessonPath,
@@ -21,15 +18,15 @@ import {
   readingPath,
   statsPath,
   vocabularyPath,
-} from '@/shared/config/paths.ts';
+} from '@/shared/config/index.ts';
 import {
   continueIndex,
   lessonsDone,
   normalizeLessonKey,
-} from '@/entities/course/model/lessonNav.ts';
-import WriteIcon from '@/shared/ui/WriteIcon.tsx';
-import ThemeControl from '@/features/toggle-theme/ui/ThemeControl.tsx';
-import JourneyCard from '@/widgets/journey/ui/JourneyCard.tsx';
+} from '@/entities/course/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
+import { ThemeControl } from '@/features/toggle-theme/index.ts';
+import { JourneyCard } from '@/widgets/journey/index.ts';
 import mistyPavilion from '@/shared/art/home/misty-pavilion.webp';
 import '@/pages/home/ui/home.css';
 

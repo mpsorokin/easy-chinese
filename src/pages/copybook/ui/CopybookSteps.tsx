@@ -1,18 +1,18 @@
 import type { CSSProperties } from 'react';
 import type { CharacterJson } from 'hanzi-writer';
-import CanvasCell from '@/shared/ui/CanvasCell.tsx';
+import { CanvasCell } from '@/shared/ui/index.ts';
 import {
   drawGrid,
   toCharSpace,
   fillStrokes,
   drawUserPaths,
-} from '@/shared/lib/draw.ts';
+} from '@/shared/lib/index.ts';
 import { STEPS } from '@/pages/copybook/model/steps.ts';
-import type { GridKind } from '@/entities/hanzi/model/types.ts';
-import { rgba, writingColors } from '@/shared/config/theme.ts';
-import { useTheme } from '@/shared/lib/useTheme.ts';
-import { t } from '@/shared/i18n/en.ts';
-import type { StepResult } from '@/entities/exercise/model/grading.ts';
+import type { GridKind } from '@/entities/hanzi/index.ts';
+import { rgba, writingColors } from '@/shared/config/index.ts';
+import { useTheme } from '@/shared/lib/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import type { StepResult } from '@/entities/exercise/index.ts';
 import '@/pages/copybook/ui/copybook.css';
 
 const FILL: CSSProperties = { width: '100%', height: '100%', display: 'block' };

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { speakChinese } from '@/shared/lib/speech.ts';
+import { speakChinese } from '@/shared/lib/index.ts';
 
 type Playback = 'idle' | 'playing' | 'error' | 'no-voice';
 

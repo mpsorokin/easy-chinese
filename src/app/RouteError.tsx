@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { useRouteError } from 'react-router';
-import { t } from '@/shared/i18n/en.ts';
+import { t } from '@/shared/i18n/index.ts';
 import {
   isChunkLoadError,
   isReloading,
   reloadOnce,
-} from '@/shared/lib/staleBuild.ts';
+} from '@/shared/lib/index.ts';
 
 // Shown instead of a page that failed to load or render. A page of an older build that is
 // gone after an update reloads into the new version by itself.

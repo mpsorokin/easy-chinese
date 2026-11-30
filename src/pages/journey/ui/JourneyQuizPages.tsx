@@ -1,25 +1,18 @@
 import { Navigate } from 'react-router';
-import { coursePart } from '@/entities/course/model/courseLessons.ts';
-import type { Grade } from '@/entities/exercise/model/grading.ts';
-import { t } from '@/shared/i18n/en.ts';
-import QuizPage from '@/widgets/quiz/ui/QuizPage.tsx';
-import { journeyPath } from '@/shared/config/paths.ts';
-import {
-  useCourseParams,
-  useLevelParam,
-} from '@/entities/course/model/lessonRoute.ts';
-import {
-  PASS_GRADE,
-  XP,
-  journeyKey,
-} from '@/entities/progress/model/progress.ts';
-import { getProgress } from '@/entities/progress/model/progressStore.ts';
-import { useProgress } from '@/entities/progress/model/useProgress.ts';
+import { coursePart } from '@/entities/course/index.ts';
+import type { Grade } from '@/entities/exercise/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { QuizPage } from '@/widgets/quiz/index.ts';
+import { journeyPath } from '@/shared/config/index.ts';
+import { useCourseParams, useLevelParam } from '@/entities/course/index.ts';
+import { PASS_GRADE, XP, journeyKey } from '@/entities/progress/index.ts';
+import { getProgress } from '@/entities/progress/index.ts';
+import { useProgress } from '@/entities/progress/index.ts';
 import {
   REVIEW_MAX,
   reviewItems,
   reviewKey,
-} from '@/entities/journey/model/journey.ts';
+} from '@/entities/journey/index.ts';
 import {
   checkpointQuiz,
   practiceQuiz,

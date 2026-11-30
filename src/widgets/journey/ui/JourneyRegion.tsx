@@ -1,13 +1,10 @@
 // One lesson of the journey map: its banner, the winding trail and the steps on it.
 import type { CSSProperties, RefObject } from 'react';
 import { Link } from 'react-router';
-import Meter from '@/shared/ui/Meter.tsx';
-import { stars, t } from '@/shared/i18n/en.ts';
-import { isDone } from '@/entities/journey/model/journey.ts';
-import type {
-  PlacedNode,
-  PlacedRegion,
-} from '@/entities/journey/model/journey.ts';
+import { Meter } from '@/shared/ui/index.ts';
+import { stars, t } from '@/shared/i18n/index.ts';
+import { isDone } from '@/entities/journey/index.ts';
+import type { PlacedNode, PlacedRegion } from '@/entities/journey/index.ts';
 import { GLYPH, stepTitle } from '@/widgets/journey/lib/journeyLabels.ts';
 
 const STEP_GAP = 102;

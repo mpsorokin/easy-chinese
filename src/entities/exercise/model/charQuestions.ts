@@ -1,5 +1,5 @@
 // Questions about single characters: meaning and pinyin.
-import type { HskChar } from '@/entities/hanzi/model/types.ts';
+import type { HskChar } from '@/entities/hanzi/@x/exercise.ts';
 import { OPTIONS } from '@/entities/exercise/model/types.ts';
 import type { ChoiceQuestion, Rng } from '@/entities/exercise/model/types.ts';
 import { choice, pick, shuffle } from '@/entities/exercise/model/random.ts';

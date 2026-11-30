@@ -4,7 +4,7 @@ import {
   speakChinese,
   stopSpeaking,
   type SpeechFailure,
-} from '@/shared/lib/speech.ts';
+} from '@/shared/lib/index.ts';
 
 // Speech rates for SpeechSynthesisUtterance.rate (1 is the voice's normal speed).
 export const readingSpeeds = [0.5, 0.65, 0.8, 1, 1.25] as const;
