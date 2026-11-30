@@ -18,7 +18,24 @@ npm run build     # static site in dist/, including the PWA
 npm run preview   # serve the build locally
 ```
 
-`vite-plugin-pwa` builds a standalone app (portrait, English). PNG icons, `favicon.ico` and the Apple touch icon are generated from `public/icon.svg` and injected into the manifest and `index.html`. The service worker caches the app shell and every `public/hanzi/*.json`, so an installed build works offline and updates itself on the next launch (`registerType: 'autoUpdate'`).
+`vite-plugin-pwa` builds a standalone app (English, no orientation lock). PNG icons, `favicon.ico` and the Apple touch icon are generated from `public/icon.svg` and injected into the manifest and `index.html`. The manifest also has app-icon shortcuts (Continue, Free writing, My Vocabulary) and screenshots for Chrome's install dialog.
+
+The service worker precaches the app shell, every page and every `public/hanzi/*.json`, so an installed build works offline from the first visit. The art (`*.webp`) and the worksheet PDF code (pdf-lib) are cached the first time they are used. Updates are silent: `src/app/appUpdates.ts` checks for a new service worker whenever the app is shown again and hourly, and the next page the learner opens is loaded in full with the new version. A lazy chunk of an old build that is gone after a deploy triggers one reload (`src/shared/lib/staleBuild.ts`).
+
+The Home page offers to install the app (`features/install-app`): the browser's install dialog where there is one, the Share-menu steps on iPhone and iPad.
+
+### Deploy
+
+`.github/workflows/pages.yml` deploys `main` to GitHub Pages (built with `--base /<repo>/`, `404.html` as the router fallback). `.github/workflows/ci.yml` runs `npm run check` and `npm run build` on every push and pull request.
+
+### Store images
+
+```bash
+npm run build && npm run screenshots   # public/screenshots/*.webp for the manifest
+npm run shortcut-icons                 # public/shortcuts/*.png for the app-icon shortcuts
+```
+
+Both write files that are committed; keep their names in sync with `vite.config.ts`.
 
 ## Checks
 
@@ -29,6 +46,8 @@ npm run lint:fsd      # Steiger: Feature-Sliced Design rules
 npm run format:check  # oxfmt (no writes)
 npm run typecheck     # TypeScript (tsc -b)
 npm test              # Vitest
+npm run test:coverage # Vitest with V8 coverage (70% thresholds)
+npm run test:watch    # Vitest in watch mode
 ```
 
 Auto-fix lint: `npm run lint:fix`. Format: `npm run format`.
@@ -43,7 +62,7 @@ npm run e2e:ui                    # Playwright UI mode
 
 The suite covers the main flows (home, level tabs, character selection and PDF worksheet,
 copybook, course lessons and quizzes, topics, journey, vocabulary, reading, My Classes, stats,
-stored data) on a desktop and a mobile viewport. `e2e/fixtures.ts` seeds `hanzi:*` storage,
+navigation, stored data, offline use) on a desktop and a mobile viewport. `e2e/fixtures.ts` seeds `hanzi:*` storage,
 seeds `Math.random`, fakes speech synthesis, answers quizzes from the saved round and draws
 characters along their stroke medians, so writing is checked with real strokes.
 
@@ -58,6 +77,8 @@ src/
   app/                    — composition root
     main.tsx              — entry point
     router.tsx            — all routes, each page loaded lazily as its own chunk
+    RouteError.tsx        — error page; reloads a page of an older build into the new one
+    appUpdates.ts         — silent PWA updates (checks on return to the app and hourly)
     redirects.tsx         — short and old addresses (e.g. '/hsk/1/3' → '/hsk/1/topics/3')
     RootLayout.tsx        — page outlet and scroll restoration
     theme/                — ThemeProvider (light/dark/system)
@@ -77,8 +98,10 @@ src/
     study-header/         — header of the Vocabulary and Stats pages
   features/               — user actions
     word-writing/         — writing a word by hand (WordWritingPractice, history)
-    worksheet/            — character selection (hskStore) and worksheet PDF (worksheetPdf)
+    worksheet/            — character selection (hskStore), print options, PrintDialog and
+                            worksheet PDF (lib/worksheetPdf, loaded on demand)
     word-status/          — mark a word as new / learning / known
+    install-app/          — install offer (beforeinstallprompt, iOS Share-menu steps)
     toggle-theme/         — ThemeControl and PageToolbar (back link + theme control)
   entities/               — business data and its stores
     hanzi/                — characters: types, decks (data/decks/*.json, edit these), HSK
@@ -99,20 +122,26 @@ src/
     journey/              — journey map model (steps, checkpoints)
     copybook/             — copybook settings and the open character per set
   shared/                 — reusable, knows nothing about the business
-    ui/                   — CanvasCell, Seg, Meter, BackLink, WriteIcon; page.css, quiz.css,
-                            journey.css (styles used across slices)
-    lib/                  — draw, storage (createStore), haptics, plural, speech,
-                            usePersistentState, useTheme
+    ui/                   — CanvasCell, Seg, Meter, BackLink, WriteIcon, iconPaths (line icons,
+                            also used by scripts/); page.css, quiz.css, journey.css
+    lib/                  — draw, storage (createStore, values shared across tabs), haptics,
+                            plural, speech, staleBuild, usePersistentState, useTheme
     config/               — paths.ts (every app URL, safe to import from the entry chunk),
                             theme.ts (canvas/HanziWriter colors, layout width)
     i18n/en.ts            — all interface strings (English only)
-    art/                  — pictures (lesson/index.ts: art('name') → URL)
+    art/                  — pictures (*.webp by folder; art('name') → URL)
     strokes/              — GridKind and StrokePaths (no DOM, shared with scripts/)
 public/icon.svg           — PWA icon source; raster icons are generated at build
+public/screenshots/       — manifest screenshots (npm run screenshots)
+public/shortcuts/         — app-icon shortcut icons (npm run shortcut-icons)
 public/hanzi/<code>.json  — stroke data, one file per character (generated, not in git)
 scripts/build-data.ts     — generator for public/hanzi/
 scripts/import-hsk.ts     — one-off import of an HSK level from the official syllabus CSVs
+scripts/screenshots.ts    — manifest screenshots of a seeded learner, from a preview build
+scripts/shortcut-icons.ts — shortcut icons from shared/ui/iconPaths.ts
 private-lesson-content/   — teacher's lesson notes (Markdown) for My Classes
+pdf-exports/              — printed worksheets for the lessons and their layout rules
+e2e/                      — Playwright tests
 ```
 
 Imports inside `src/` use the `@/` alias for `src/`, set in `vite.config.ts` and
@@ -176,7 +205,7 @@ may sound wrong, and without speech synthesis the player is disabled.
 
 ## Add characters
 
-1. Append to a deck in `src/entities/hanzi/data/decks/`: `{ "c": "水", "py": "shuǐ", "en": "water" }` (or add a new group).
+1. Append to a deck in `src/entities/hanzi/data/decks/` (now `01-basic.json`): `{ "c": "水", "py": "shuǐ", "en": "water" }` (or add a new group).
    A new deck is a new file there (an array of groups, same format); decks are ordered by file name.
 2. That is enough. `npm run dev` and `npm run build` regenerate stroke data themselves (or run `npm run data` by hand). Stroke data is not part of the JS bundle: each character is fetched as its own file (~0.5 KB) when opened. The source is the `hanzi-writer-data` package (~9000 characters).
 
