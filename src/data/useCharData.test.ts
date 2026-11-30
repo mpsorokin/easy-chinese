@@ -3,6 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { _resetCharDataCache } from '@/data/charData.ts';
 import { useCharData } from '@/data/useCharData.ts';
+import { charFile } from '@/domain/charFile.ts';
 
 const DATA = { strokes: ['M0 0'], medians: [[[0, 0]]] };
 const ok = () => ({
@@ -41,5 +42,21 @@ describe('useCharData', () => {
     act(() => result.current.retry());
     expect(result.current.status).toBe('loading');
     await waitFor(() => expect(result.current.status).toBe('ready'));
+  });
+
+  it('prefetches the given neighbors once the character is loaded', async () => {
+    const { result } = renderHook(() => useCharData('人', ['大', '小']));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    const urls = fetchMock.mock.calls.map(([url]) => String(url));
+    expect(urls.some((u) => u.endsWith(charFile('大')))).toBe(true);
+    expect(urls.some((u) => u.endsWith(charFile('小')))).toBe(true);
+  });
+
+  it('prefetches nothing without neighbors', async () => {
+    const { result } = renderHook(() => useCharData('人'));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

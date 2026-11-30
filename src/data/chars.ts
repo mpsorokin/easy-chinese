@@ -47,5 +47,3 @@ export const normalizeLastChar = (raw: unknown): string =>
     extraEntry(raw) !== undefined)
     ? raw
     : DEFAULT_CHAR;
-
-export const indexOfChar = (c: string) => indexByChar.get(c) ?? 0;

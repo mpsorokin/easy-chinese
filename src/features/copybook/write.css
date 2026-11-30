@@ -254,7 +254,7 @@
   background: #f9d8cd;
 }
 
-@media (max-width: 340px) {
+@media (width <= 340px) {
   .write-character {
     grid-template-columns: auto minmax(0, 1fr);
   }

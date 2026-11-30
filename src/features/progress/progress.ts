@@ -84,118 +84,100 @@ const SINGLE_CHAR = /^.$/u;
 const isCount = (x: unknown): x is number =>
   typeof x === 'number' && Number.isInteger(x) && x >= 0;
 
-function normalizeCharProgress(raw: unknown): CharProgress | undefined {
-  if (raw === null || typeof raw !== 'object') return undefined;
-  const r = raw as Record<string, unknown>;
-  if (!isGrade(r.best) || !isCount(r.attempts) || !isCount(r.mistakes))
-    return undefined;
-  const lastAt = typeof r.lastAt === 'number' && r.lastAt >= 0 ? r.lastAt : 0;
-  return {
-    best: r.best,
-    attempts: r.attempts,
-    mistakes: r.mistakes,
-    lastAt,
-  };
-}
+const isRecord = (x: unknown): x is Record<string, unknown> =>
+  x !== null && typeof x === 'object';
 
-function normalizeLessonProgress(raw: unknown): LessonProgress | undefined {
-  if (raw === null || typeof raw !== 'object') return undefined;
-  const entries: [ExerciseId, ExerciseProgress][] = [];
-  for (const [ex, v] of Object.entries(raw)) {
-    if (!isExercise(ex) || v === null || typeof v !== 'object') continue;
-    const r = v as Record<string, unknown>;
-    if (!isGrade(r.best)) continue;
-    const at = typeof r.at === 'number' && r.at >= 0 ? r.at : 0;
-    entries.push([ex, { best: r.best, at }]);
+// The valid entries of a stored map: keys that pass `keyOk`, values that normalize.
+// Undefined when raw is not an object or nothing in it is valid.
+// fromEntries defines own properties, so no key can touch the prototype.
+function normalizeMap<T>(
+  raw: unknown,
+  keyOk: (key: string) => boolean,
+  normalizeValue: (value: unknown) => T | undefined,
+): Record<string, T> | undefined {
+  if (!isRecord(raw)) return undefined;
+  const entries: [string, T][] = [];
+  for (const [k, v] of Object.entries(raw)) {
+    if (!keyOk(k)) continue;
+    const value = normalizeValue(v);
+    if (value !== undefined) entries.push([k, value]);
   }
   return entries.length ? Object.fromEntries(entries) : undefined;
 }
 
-function normalizeLessons(raw: unknown): Record<string, LessonProgress> {
-  if (raw === null || typeof raw !== 'object') return {};
-  const entries: [string, LessonProgress][] = [];
-  for (const [k, v] of Object.entries(raw)) {
-    const p = normalizeLessonProgress(v);
-    if (p && LESSON_KEY.test(k)) entries.push([k, p]);
-  }
-  return Object.fromEntries(entries);
+const keyMatches = (re: RegExp) => (key: string) => re.test(key);
+
+function normalizeCharProgress(raw: unknown): CharProgress | undefined {
+  if (!isRecord(raw)) return undefined;
+  if (!isGrade(raw.best) || !isCount(raw.attempts) || !isCount(raw.mistakes))
+    return undefined;
+  const lastAt =
+    typeof raw.lastAt === 'number' && raw.lastAt >= 0 ? raw.lastAt : 0;
+  return {
+    best: raw.best,
+    attempts: raw.attempts,
+    mistakes: raw.mistakes,
+    lastAt,
+  };
 }
+
+function normalizeExerciseProgress(raw: unknown): ExerciseProgress | undefined {
+  if (!isRecord(raw) || !isGrade(raw.best)) return undefined;
+  const at = typeof raw.at === 'number' && raw.at >= 0 ? raw.at : 0;
+  return { best: raw.best, at };
+}
+
+const normalizeLessonProgress = (raw: unknown): LessonProgress | undefined =>
+  normalizeMap(raw, isExercise, normalizeExerciseProgress);
+
+const normalizeLessons = (raw: unknown): Record<string, LessonProgress> =>
+  normalizeMap(raw, keyMatches(LESSON_KEY), normalizeLessonProgress) ?? {};
+
+const normalizeJourney = (raw: unknown) =>
+  normalizeMap(raw, keyMatches(JOURNEY_KEY), normalizeExerciseProgress);
+
+const normalizeHistory = (raw: unknown) =>
+  normalizeMap(raw, keyMatches(DAY_KEY), (v): DayActivity | undefined => {
+    if (!isRecord(v)) return undefined;
+    const count = (x: unknown) => (isCount(x) ? x : 0);
+    return {
+      xp: count(v.xp),
+      chars: count(v.chars),
+      answers: count(v.answers),
+    };
+  });
+
+const normalizeSrs = (raw: unknown) =>
+  normalizeMap(raw, keyMatches(SRS_KEY), (v): SrsEntry | undefined =>
+    isSrsEntry(v) ? { box: v.box, due: v.due } : undefined,
+  );
 
 // Stored progress → valid Progress. Invalid entries are dropped; v1 data gets empty lessons.
 // Returns undefined when raw is not a v1/v2 progress object at all (missing or foreign data),
 // so the caller can fall back to migrating older formats.
 export function normalizeProgress(raw: unknown): Progress | undefined {
-  if (raw === null || typeof raw !== 'object') return undefined;
-  const r = raw as Record<string, unknown>;
   if (
-    (r.version !== 1 && r.version !== 2) ||
-    r.chars === null ||
-    typeof r.chars !== 'object'
+    !isRecord(raw) ||
+    (raw.version !== 1 && raw.version !== 2) ||
+    !isRecord(raw.chars)
   )
     return undefined;
-  const entries: [string, CharProgress][] = [];
-  for (const [c, v] of Object.entries(r.chars)) {
-    const p = normalizeCharProgress(v);
-    // Keys are characters; anything longer ('__proto__', junk) is dropped.
-    if (p && SINGLE_CHAR.test(c)) entries.push([c, p]);
-  }
-  // fromEntries defines own properties, so no key can touch the prototype.
-  const journey = normalizeJourney(r.journey);
-  const srs = normalizeSrs(r.srs);
-  const history = normalizeHistory(r.history);
+  // Keys are characters; anything longer ('__proto__', junk) is dropped.
+  const chars =
+    normalizeMap(raw.chars, keyMatches(SINGLE_CHAR), normalizeCharProgress) ??
+    {};
+  const journey = normalizeJourney(raw.journey);
+  const srs = normalizeSrs(raw.srs);
+  const history = normalizeHistory(raw.history);
   return {
     version: 2,
-    chars: Object.fromEntries(entries),
-    lessons: r.version === 2 ? normalizeLessons(r.lessons) : {},
+    chars,
+    lessons: raw.version === 2 ? normalizeLessons(raw.lessons) : {},
     ...(journey ? { journey } : {}),
     ...(srs ? { srs } : {}),
-    ...(isDaily(r.daily) ? { daily: r.daily } : {}),
+    ...(isDaily(raw.daily) ? { daily: raw.daily } : {}),
     ...(history ? { history } : {}),
   };
-}
-
-function normalizeJourney(
-  raw: unknown,
-): Record<string, ExerciseProgress> | undefined {
-  if (raw === null || typeof raw !== 'object') return undefined;
-  const entries: [string, ExerciseProgress][] = [];
-  for (const [k, v] of Object.entries(raw)) {
-    if (!JOURNEY_KEY.test(k) || v === null || typeof v !== 'object') continue;
-    const r = v as Record<string, unknown>;
-    if (!isGrade(r.best)) continue;
-    const at = typeof r.at === 'number' && r.at >= 0 ? r.at : 0;
-    entries.push([k, { best: r.best, at }]);
-  }
-  return entries.length ? Object.fromEntries(entries) : undefined;
-}
-
-function normalizeHistory(
-  raw: unknown,
-): Record<string, DayActivity> | undefined {
-  if (raw === null || typeof raw !== 'object') return undefined;
-  const entries: [string, DayActivity][] = [];
-  for (const [day, v] of Object.entries(raw)) {
-    if (!DAY_KEY.test(day) || v === null || typeof v !== 'object') continue;
-    const r = v as Record<string, unknown>;
-    const count = (x: unknown) => (isCount(x) ? x : 0);
-    entries.push([
-      day,
-      { xp: count(r.xp), chars: count(r.chars), answers: count(r.answers) },
-    ]);
-  }
-  return entries.length ? Object.fromEntries(entries) : undefined;
-}
-
-function normalizeSrs(raw: unknown): Record<string, SrsEntry> | undefined {
-  if (raw === null || typeof raw !== 'object') return undefined;
-  const entries = Object.entries(raw).filter(
-    (e): e is [string, SrsEntry] => SRS_KEY.test(e[0]) && isSrsEntry(e[1]),
-  );
-  return entries.length
-    ? Object.fromEntries(
-        entries.map(([k, e]) => [k, { box: e.box, due: e.due }]),
-      )
-    : undefined;
 }
 
 // Builds progress from the pre-v1 format, where only the best grade per character was kept.

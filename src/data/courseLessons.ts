@@ -3,6 +3,7 @@ import { hskEntry } from '@/data/hsk.ts';
 import type { HskChar, HskWord } from '@/domain/types.ts';
 import type { CourseLesson, DialogueLine } from '@/data/courseTypes.ts';
 import { COURSE_LESSONS } from '@/data/courseContent.ts';
+import { toHskWord } from '@/data/collectVocabulary.ts';
 import {
   isDialogueExercise,
   type CourseExercise,
@@ -102,5 +103,5 @@ export function courseWords(lesson: CourseLesson, part: number): HskWord[] {
         (part === 1 || !cs.every((c) => knownEarlier.has(c)))
       );
     })
-    .map((w) => ({ w: w.zh, py: w.py, en: w.en }));
+    .map(toHskWord);
 }

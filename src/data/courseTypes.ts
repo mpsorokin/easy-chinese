@@ -12,7 +12,7 @@ type Segment = { t: string; py?: string };
 export type DialogueLine = { segments: readonly Segment[]; en: string };
 
 // A vocabulary entry of the "Words" exercise.
-type CourseWord = { zh: string; py: string; en: string };
+export type CourseWord = { zh: string; py: string; en: string };
 
 export type CourseLesson = {
   id: number;

@@ -1,5 +1,4 @@
-import { useState, type ComponentProps, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { useState } from 'react';
 import { HSK1_LEVEL } from '@/data/hsk.ts';
 import { vocabulary } from '@/data/vocabulary.ts';
 import { DAILY_GOAL, currentStreak, todayXp } from '@/domain/daily.ts';
@@ -15,7 +14,6 @@ import {
   recentChars,
   weakChars,
   wordStats,
-  type CharSummary,
 } from '@/features/stats/stats.ts';
 import { useWordWritingJournals } from '@/features/word-writing/wordWritingStore.ts';
 import { useWordStatuses } from '@/features/vocabulary/vocabularyStore.ts';
@@ -27,112 +25,17 @@ import {
 } from '@/shared/paths.ts';
 import Meter from '@/shared/ui/Meter.tsx';
 import WriteIcon from '@/shared/ui/WriteIcon.tsx';
+import {
+  CharList,
+  SectionHeading,
+  Stat,
+  StatsIcon,
+} from '@/features/stats/StatsParts.tsx';
 import '@/features/stats/stats.css';
 
 const ACTIVITY_WEEKS = [12, 8, 4] as const;
 const LIST_SIZE = 10;
 const hsk1Chars = HSK1_LEVEL.chars.map(({ c }) => c);
-
-type Icon = ComponentProps<typeof WriteIcon>['name'] | 'character';
-type Tone = 'jade' | 'violet' | 'gold' | 'rose' | 'slate';
-
-function StatsIcon({ name }: { name: Icon }) {
-  return name === 'character' ? (
-    <span className="stats-character-icon" aria-hidden lang="zh-Hans">
-      字
-    </span>
-  ) : (
-    <WriteIcon name={name} />
-  );
-}
-
-function Stat({
-  icon,
-  label,
-  value,
-  tone,
-  hint,
-  goal,
-}: {
-  icon: Icon;
-  label: string;
-  value: string | number;
-  tone?: Tone;
-  hint?: string;
-  goal?: { value: number; max: number };
-}) {
-  return (
-    <div className="stats-tile" data-tone={tone} title={hint}>
-      <dt>
-        <StatsIcon name={icon} />
-        {label}
-      </dt>
-      <dd>
-        {value}
-        {goal && <Meter value={goal.value} max={goal.max} />}
-      </dd>
-    </div>
-  );
-}
-
-function SectionHeading({
-  id,
-  icon,
-  title,
-  action,
-  children,
-}: {
-  id: string;
-  icon: Icon;
-  title: string;
-  action?: { to: string; label: string };
-  children?: ReactNode; // a control in place of the action link
-}) {
-  return (
-    <div className="stats-section-heading">
-      <h2 id={id}>
-        <StatsIcon name={icon} />
-        {title}
-      </h2>
-      {action && (
-        <Link className="stats-action" to={action.to}>
-          {action.label}
-          <WriteIcon name="arrow" />
-        </Link>
-      )}
-      {children}
-    </div>
-  );
-}
-
-function CharList({
-  chars,
-  empty,
-}: {
-  chars: readonly CharSummary[];
-  empty: string;
-}) {
-  if (!chars.length) return <p className="stats-empty">{empty}</p>;
-  return (
-    <ul className="stats-chars" role="list">
-      {chars.map(({ char, best, attempts }) => (
-        <li
-          key={char}
-          aria-label={t.stats.charLabel(char, best, attempts)}
-          title={t.stats.charLabel(char, best, attempts)}
-        >
-          <b lang="zh-Hans" aria-hidden>
-            {char}
-          </b>
-          <span className="stats-stars" aria-hidden>
-            {'★'.repeat(best)}
-            <span>{'★'.repeat(3 - best)}</span>
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function StatsPage() {
   const { progress } = useProgress();
