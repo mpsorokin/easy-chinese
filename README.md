@@ -2,7 +2,7 @@
 
 ## Run
 
-Node.js >= 22.18 (`engines` in `package.json`).
+Node.js 22.22.2+, 24.15+ or 26+ (`engines` in `package.json`; jsdom needs these).
 
 ```bash
 npm install

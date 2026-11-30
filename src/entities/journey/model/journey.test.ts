@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
+import type { CourseLesson } from '@/entities/course/model/courseTypes.ts';
 import {
   courseParts,
   coursePart,
@@ -18,6 +19,7 @@ import {
 } from '@/entities/progress/model/progress.ts';
 import type { Progress } from '@/entities/progress/model/progress.ts';
 import {
+  REVIEW_MAX,
   REVIEW_MIN,
   buildJourney,
   nodeStatus,
@@ -102,10 +104,56 @@ describe('nodeStatus', () => {
 
     const key = courseLessonKey('1', 1, 1);
     let p = recordLesson(emptyProgress(), key, 'meaning', 3, 1);
-    expect(nodeStatus(practice, p, '1').state).toBe('started');
+    expect(nodeStatus(practice, p, '1')).toEqual({
+      state: 'started',
+      stars: 0,
+    });
     p = recordLesson(p, key, 'pinyin', 3, 1);
     p = recordLesson(p, key, 'words', 2, 1);
     expect(nodeStatus(practice, p, '1')).toEqual({ state: 'done', stars: 2 });
+  });
+
+  it('reads story, learn and checkpoint grades, and leaves review untouched', () => {
+    const story = node(journeyKey('1', 1, 'story'));
+    const checkpoint = node(journeyKey('1', 1, 'checkpoint'));
+    expect(nodeStatus(story, emptyProgress(), '1')).toEqual({
+      state: 'untouched',
+      stars: 0,
+    });
+    expect(
+      nodeStatus(story, recordJourney(emptyProgress(), story.id, 3, 1), '1'),
+    ).toEqual({ state: 'done', stars: 0 });
+    expect(
+      nodeStatus(learn, writeAll(emptyProgress(), learn.chars, 2), '1'),
+    ).toEqual({ state: 'done', stars: 2 });
+    expect(
+      nodeStatus(learn, writeAll(emptyProgress(), learn.chars, 1), '1'),
+    ).toEqual({ state: 'started', stars: 1 });
+    expect(nodeStatus(checkpoint, emptyProgress(), '1')).toEqual({
+      state: 'untouched',
+      stars: 0,
+    });
+    expect(
+      nodeStatus(
+        checkpoint,
+        recordJourney(emptyProgress(), checkpoint.id, 3, 1),
+        '1',
+      ),
+    ).toEqual({ state: 'mastered', stars: 3 });
+    expect(
+      nodeStatus(
+        checkpoint,
+        recordJourney(emptyProgress(), checkpoint.id, 1, 1),
+        '1',
+      ),
+    ).toEqual({ state: 'started', stars: 1 });
+    expect(
+      nodeStatus(
+        { ...story, id: '1:review', kind: 'review' },
+        recordJourney(emptyProgress(), '1:review', 3, 1),
+        '1',
+      ),
+    ).toEqual({ state: 'untouched', stars: 0 });
   });
 });
 
@@ -139,6 +187,19 @@ describe('placeJourney', () => {
     expect(placed.regions[0]!.nodes[1]!.node.kind).toBe('review');
     expect(placed.next?.node.id).toBe('1:review');
     expect(placed.due).toBe(REVIEW_MIN);
+  });
+
+  it('caps the review step at the maximum number of due items', () => {
+    let p = emptyProgress();
+    const due = HSK1_LEVEL.chars.slice(0, REVIEW_MAX + 1);
+    for (const c of due) p = recordAnswer(p, c.c, false, 0);
+    const placed = placeJourney('1', p, 0);
+    const review = placed.regions
+      .flatMap((r) => r.nodes)
+      .find((n) => n.node.kind === 'review');
+    expect(placed.due).toBe(REVIEW_MAX + 1);
+    expect(review?.node.count).toBe(REVIEW_MAX);
+    expect(review?.status).toEqual({ state: 'untouched', stars: 0 });
   });
 });
 
@@ -179,6 +240,49 @@ describe('journey quizzes', () => {
     const qs = reviewQuiz(HSK1_LEVEL, ['你', '好', '老师', 'zz'], seeded());
     expect(new Set(items(qs))).toEqual(new Set(['你', '好', '老师']));
   });
+
+  it('drops a line with no reading, a short line, and unknown review items', () => {
+    const bare: CourseLesson = {
+      id: 99,
+      parts: ['你'],
+      exercises: ['exercise1'],
+      dialogues: {
+        exercise1: [
+          {
+            segments: [{ t: '你', py: 'nǐ' }, { t: '好' }],
+            en: 'missing reading',
+          },
+          {
+            segments: [
+              { t: '你', py: 'nǐ' },
+              { t: '好', py: 'hǎo' },
+              { t: '吗', py: 'ma' },
+            ],
+            en: 'How are you?',
+          },
+          {
+            segments: [{ t: '啊', py: 'a' }, { t: '。' }],
+            en: 'too short',
+          },
+        ],
+      },
+    };
+    expect(sentenceLines(bare).map((l) => l.en)).toEqual([
+      'How are you?',
+      'too short',
+    ]);
+    const sentences = checkpointQuiz(HSK1_LEVEL, bare, seeded()).filter(
+      (q) => q.kind === 'build' && q.mode === 'sentence',
+    );
+    expect(sentences).toHaveLength(1);
+    expect(practiceQuiz(HSK1_LEVEL, lesson1, 99, seeded())).toEqual([]);
+    const qs = reviewQuiz(
+      HSK1_LEVEL,
+      ['你', '龘', '老师', '甲乙丙', 'zz'],
+      seeded(),
+    );
+    expect(new Set(items(qs))).toEqual(new Set(['你', '老师']));
+  });
 });
 
 describe('unfinished rounds on the map', () => {
@@ -205,6 +309,18 @@ describe('unfinished rounds on the map', () => {
     expect(practice!.status.state).toBe('started');
     expect(practice!.status.partial?.done).toBe(1);
     expect(placed.next?.node.id).toBe(storyId);
+  });
+
+  it('shows how many characters of a learn step are written', () => {
+    const learn = node(`${courseLessonKey('1', 1, 1)}:learn`);
+    const half = learn.chars.slice(0, Math.floor(learn.chars.length / 2));
+    const placed = placeJourney('1', writeAll(emptyProgress(), half, 1), 0);
+    const step = placed.regions[0]!.nodes.find((n) => n.node.id === learn.id);
+    expect(step?.status).toMatchObject({
+      state: 'started',
+      stars: 0,
+      partial: { done: half.length, total: learn.chars.length },
+    });
   });
 
   it('counts the steps done', () => {

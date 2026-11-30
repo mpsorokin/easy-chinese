@@ -3,6 +3,7 @@ import {
   finalGrade,
   gradeFor,
   normalizeBest,
+  quizGrade,
 } from '@/entities/exercise/model/grading.ts';
 import type { Grade } from '@/entities/exercise/model/grading.ts';
 
@@ -18,6 +19,27 @@ describe('gradeFor', () => {
 
   it('gives 1 star when mistakes exceed tolerance', () => {
     expect(gradeFor(4, 9)).toBe(1);
+  });
+
+  it('keeps a one-mistake tolerance for characters of one or two strokes', () => {
+    expect(gradeFor(0, 1)).toBe(3);
+    expect(gradeFor(1, 1)).toBe(2);
+    expect(gradeFor(2, 1)).toBe(1);
+    expect(gradeFor(1, 2)).toBe(2);
+    expect(gradeFor(2, 2)).toBe(1);
+  });
+});
+
+describe('quizGrade', () => {
+  it('grades by the share of right answers', () => {
+    expect(quizGrade(9, 10)).toBe(3);
+    expect(quizGrade(7, 10)).toBe(2);
+    expect(quizGrade(6, 10)).toBe(1);
+    expect(quizGrade(0, 10)).toBe(1);
+  });
+
+  it('rejects a quiz with no questions', () => {
+    expect(() => quizGrade(0, 0)).toThrow('no questions');
   });
 });
 

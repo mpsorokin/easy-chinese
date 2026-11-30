@@ -15,6 +15,8 @@ import {
   EXERCISES,
   availableExercises,
   buildQuiz,
+  mixedQuiz,
+  sentenceQuiz,
 } from '@/entities/exercise/model/index.ts';
 import type {
   BuildQuestion,
@@ -64,6 +66,11 @@ describe('toneVariants', () => {
     expect(toneVariants('nǚ')).toContain('nǜ');
     expect(toneVariants('ma')).toContain('mā');
     expect(toneVariants('zǒu')).toContain('zóu');
+  });
+
+  it('leaves a syllable with no vowel or with a space unchanged', () => {
+    expect(toneVariants('m')).toEqual(['m']);
+    expect(toneVariants('ni hao')).toEqual(['ni hao']);
   });
 });
 
@@ -190,6 +197,67 @@ describe('wordQuiz', () => {
           const len = [...q.options[q.answer]!].length;
           for (const o of q.options) expect([...o]).toHaveLength(len);
         }
+  });
+
+  it('falls back to a meaning choice when no same-length distractors exist', () => {
+    const hello = { w: '你好', py: 'nǐ hǎo', en: 'hello' };
+    const [q] = wordQuiz([hello], [], [], () => 0.5);
+    expect(q).toMatchObject({ kind: 'choice', prompt: '你好', item: '你好' });
+    expect(q?.kind === 'choice' && q.mode).toBeUndefined();
+    if (q?.kind === 'choice') expect(q.options).toContain('hello');
+  });
+});
+
+describe('mixedQuiz', () => {
+  const you = HSK1_LEVEL.chars.find((c) => c.c === '你')!;
+  const good = HSK1_LEVEL.chars.find((c) => c.c === '好')!;
+
+  it('asks each character once, alternating meaning and pinyin', () => {
+    const qs = mixedQuiz([you, you, good], [], HSK1_LEVEL.chars, [], seeded(2));
+    expect(qs.map((q) => q.item).sort()).toEqual(['你', '好']);
+    const choices = qs.filter((q) => q.kind === 'choice');
+    expect(choices.filter((q) => q.hint)).toHaveLength(1);
+    expect(choices.filter((q) => !q.hint)).toHaveLength(1);
+  });
+
+  it('asks each word once', () => {
+    const hello = { w: '你好', py: 'nǐ hǎo', en: 'hello' };
+    const qs = mixedQuiz(
+      [],
+      [hello, { ...hello }],
+      HSK1_LEVEL.chars,
+      HSK1_LEVEL.words,
+      seeded(1),
+    );
+    expect(qs.filter((q) => q.item === '你好')).toHaveLength(1);
+  });
+});
+
+describe('sentenceQuiz', () => {
+  it('drops lines that are too short, too long, or repeated', () => {
+    const ok = {
+      chars: ['你', '好', '吗'],
+      py: 'nǐ hǎo ma',
+      en: 'How are you?',
+    };
+    const qs = sentenceQuiz(
+      [
+        { chars: ['你', '好'], py: 'nǐ hǎo', en: 'short' },
+        {
+          chars: ['你', '好', '吗', '你', '好', '吗', '啊', '呀'],
+          py: 'x',
+          en: 'long',
+        },
+        ok,
+        { ...ok, py: 'dup', en: 'same characters' },
+      ],
+      ['人', '大'],
+      5,
+      () => 0,
+    );
+    expect(qs).toHaveLength(1);
+    expect(qs[0]!.cells).toEqual(ok.chars);
+    expect(qs[0]!.prompt).toBe('same characters');
   });
 });
 

@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { speakChinese } from '@/shared/lib/speech.ts';
+import { speakChinese, stopSpeaking } from '@/shared/lib/speech.ts';
 
+type Voice = { lang: string; localService?: boolean };
 type Utterance = {
   text: string;
+  lang?: string;
+  rate?: number;
+  voice?: Voice;
   onstart?: (() => void) | null;
   onend?: (() => void) | null;
   onerror?: ((event: { error: string }) => void) | null;
@@ -12,16 +16,17 @@ type Utterance = {
 // A stuck engine: speak() is accepted but nothing starts until cancel() is called.
 function installSpeech({
   paused = false,
-  voices = [] as { lang: string }[],
+  speaking = false,
+  voices = [] as Voice[],
 } = {}) {
   const spoken: Utterance[] = [];
   let queued: Utterance | undefined;
   const synth = {
     paused,
+    speaking,
     get pending() {
       return queued !== undefined;
     },
-    speaking: false,
     getVoices: () => voices,
     speak: vi.fn((u: Utterance) => {
       spoken.push(u);
@@ -100,4 +105,74 @@ it('reports a missing Chinese voice instead of reading in silence', () => {
   speakChinese('你好', { onError });
   expect(onError).toHaveBeenCalledWith('no-voice');
   expect(synth.speak).not.toHaveBeenCalled();
+});
+
+it('speaks anyway when the voice list has not loaded yet', () => {
+  const { synth, spoken } = installSpeech();
+  speakChinese('你好', { rate: 1.2 });
+  expect(synth.speak).toHaveBeenCalledTimes(1);
+  expect(spoken[0]?.rate).toBe(1.2);
+  expect(spoken[0]?.lang).toBe('zh-CN');
+});
+
+it('prefers a local mainland voice, then any local Chinese voice', () => {
+  const mainland = installSpeech({
+    voices: [
+      { lang: 'zh-TW', localService: true },
+      { lang: 'zh-CN', localService: false },
+      { lang: 'zh-CN', localService: true },
+    ],
+  });
+  speakChinese('你好');
+  expect(mainland.spoken[0]?.voice).toMatchObject({
+    lang: 'zh-CN',
+    localService: true,
+  });
+
+  const taiwan = installSpeech({
+    voices: [
+      { lang: 'zh-TW', localService: false },
+      { lang: 'zh-TW', localService: true },
+    ],
+  });
+  speakChinese('好');
+  expect(taiwan.spoken[0]?.voice).toMatchObject({
+    lang: 'zh-TW',
+    localService: true,
+  });
+});
+
+it('reports a stop and a real speech error', () => {
+  const { spoken } = installSpeech();
+  const onStop = vi.fn();
+  const onError = vi.fn();
+  speakChinese('你好', { onStop, onError });
+  spoken[0]?.onerror?.({ error: 'interrupted' });
+  expect(onStop).toHaveBeenCalledTimes(1);
+  expect(onError).not.toHaveBeenCalled();
+
+  const failed = installSpeech();
+  const onFailed = vi.fn();
+  speakChinese('好', { onError: onFailed });
+  failed.spoken[0]?.onerror?.({ error: 'synthesis-failed' });
+  expect(onFailed).toHaveBeenCalledWith('failed');
+});
+
+it('stops the current utterance, and returns nothing without throwing when speech synthesis is missing', () => {
+  const { synth } = installSpeech({ speaking: true });
+  const stop = speakChinese('你好');
+  expect(synth.cancel).toHaveBeenCalled();
+  stop?.();
+  expect(synth.cancel).toHaveBeenCalledTimes(2);
+  stopSpeaking();
+  expect(synth.cancel).toHaveBeenCalledTimes(3);
+
+  const desc = Object.getOwnPropertyDescriptor(window, 'speechSynthesis');
+  Reflect.deleteProperty(window, 'speechSynthesis');
+  try {
+    expect(speakChinese('你好')).toBeUndefined();
+    stopSpeaking();
+  } finally {
+    if (desc) Object.defineProperty(window, 'speechSynthesis', desc);
+  }
 });

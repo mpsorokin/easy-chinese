@@ -102,6 +102,39 @@ describe('sessionStore', () => {
     expect(loadSessions().story).toEqual({});
   });
 
+  it('keeps only the 30 most recent rounds', () => {
+    for (let i = 0; i < 31; i++) {
+      vi.setSystemTime(1_000_000 + i);
+      saveQuiz(`q${i}`, [q('人'), q('大')], [right]);
+    }
+    const keys = Object.keys(loadSessions().quiz);
+    expect(keys).toHaveLength(30);
+    expect(keys).not.toContain('q0');
+    expect(keys).toContain('q30');
+  });
+
+  it('drops a stored key longer than 64 characters', () => {
+    const ok = 'k'.repeat(64);
+    const long = 'k'.repeat(65);
+    saveQuiz(ok, [q('人'), q('大')], [right]);
+    saveQuiz(long, [q('人'), q('大')], [right]);
+    expect(loadQuiz(ok)).toBeDefined();
+    expect(loadQuiz(long)).toBeUndefined();
+  });
+
+  it('ignores a writing round id on a quiz that does not write', () => {
+    saveQuiz('plain', [q('人'), q('大')], [right], 'should-drop');
+    expect(loadQuiz('plain')?.roundId).toBeUndefined();
+    vi.setSystemTime(1_000_000 + SESSION_TTL_MS + 1);
+    expect(loadQuiz('plain')).toBeUndefined();
+  });
+
+  it('drops a dialogue step of 0 or past the end', () => {
+    saveStory('zero', 0, 4);
+    saveStory('past', 5, 4);
+    expect(loadSessions().story).toEqual({});
+  });
+
   it('ignores broken stored data', () => {
     localStorage.setItem(
       'hanzi:sessions',

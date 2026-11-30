@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_PRINT_OPTIONS,
   normalizePrintOptions,
+  worksheetFileName,
 } from '@/features/worksheet/model/printOptions.ts';
 
 describe('normalizePrintOptions', () => {
@@ -21,5 +22,15 @@ describe('normalizePrintOptions', () => {
       rows: DEFAULT_PRINT_OPTIONS.rows,
       grid: 'tian',
     });
+  });
+});
+
+describe('worksheetFileName', () => {
+  it('uses the level and the first eight characters', () => {
+    expect(
+      worksheetFileName(['你', '好', '我', '他', '她', '们', '是', '不', '大']),
+    ).toBe('hsk1-worksheet-你好我他她们是不');
+    expect(worksheetFileName(['人'], '3')).toBe('hsk3-worksheet-人');
+    expect(worksheetFileName([])).toBe('hsk1-worksheet-');
   });
 });
