@@ -6,9 +6,9 @@
   border: 2px solid #d3321d;
   outline: 3px solid #fffaf6;
   background:
-    url('../../../shared/assets/art/home/plum-blossom.webp') no-repeat right
+    url('../../../shared/art/home/plum-blossom.webp') no-repeat right
       bottom / 25% auto,
-    url('../../../shared/assets/art/lesson/dialogue-hills.webp') no-repeat
+    url('../../../shared/art/lesson/dialogue-hills.webp') no-repeat
       center bottom / 100% auto,
     #fff9f5;
   box-shadow: 0 5px 15px rgb(118 56 35 / 23%);
@@ -69,9 +69,9 @@
   outline-color: var(--card);
   background:
     linear-gradient(rgb(28 25 23 / 88%), rgb(28 25 23 / 88%)),
-    url('../../../shared/assets/art/home/plum-blossom.webp') no-repeat right
+    url('../../../shared/art/home/plum-blossom.webp') no-repeat right
       bottom / 25% auto,
-    url('../../../shared/assets/art/lesson/dialogue-hills.webp') no-repeat
+    url('../../../shared/art/lesson/dialogue-hills.webp') no-repeat
       center bottom / 100% auto,
     var(--surface-inset);
   box-shadow: var(--shadow-card);

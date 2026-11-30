@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_SETTINGS,
   normalizeSettings,
-} from '@/entities/settings/model/settings.ts';
+} from '@/entities/copybook/model/settings.ts';
 
 describe('normalizeSettings', () => {
   it('returns defaults for empty stored object', () => {

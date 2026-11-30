@@ -35,7 +35,7 @@
   position: absolute;
   z-index: -1;
   inset: 0 -4.6%;
-  background: url('../../../shared/assets/art/lesson/reference-hero.webp') top
+  background: url('../../../shared/art/lesson/reference-hero.webp') top
     right / 69% auto no-repeat;
   pointer-events: none;
   content: '';

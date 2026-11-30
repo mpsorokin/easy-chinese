@@ -4,8 +4,8 @@ import { t } from '@/shared/i18n/en.ts';
 import { canSpeak, speakChinese } from '@/shared/lib/speech.ts';
 import PageToolbar from '@/features/toggle-theme/ui/PageToolbar.tsx';
 import WriteIcon from '@/shared/ui/WriteIcon.tsx';
-import blossomsArt from '@/shared/assets/art/lesson/dialogue-blossoms.webp';
-import hillsArt from '@/shared/assets/art/lesson/dialogue-hills.webp';
+import blossomsArt from '@/shared/art/lesson/dialogue-blossoms.webp';
+import hillsArt from '@/shared/art/lesson/dialogue-hills.webp';
 import '@/widgets/dialogue-reader/ui/courseExercise.css';
 
 const dialogueArt = {

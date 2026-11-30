@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
 import { courseExerciseArt } from '@/entities/course/lib/courseExerciseArt.ts';
-import { art, artPaths } from '@/shared/assets/art/lesson/index.ts';
+import { art, artPaths } from '@/shared/art/lesson/index.ts';
 
 describe('lesson art', () => {
   it('has a unique name for every picture', () => {

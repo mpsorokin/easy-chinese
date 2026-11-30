@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createStore } from '@/shared/lib/storage.ts';
-import { usePersistentState } from '@/shared/hooks/usePersistentState.ts';
+import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
 
 type Schema = { n: number };
 const store = createStore<Schema>('test:');

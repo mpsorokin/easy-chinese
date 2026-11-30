@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { useStoryAudio } from '@/widgets/story-reader/model/useStoryAudio.ts';
+import { useStoryAudio } from '@/pages/reading/model/useStoryAudio.ts';
 
 type Utterance = {
   text: string;

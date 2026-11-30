@@ -16,14 +16,14 @@ import { PRINT_PRESETS } from '@/entities/hanzi/model/presets.ts';
 import type { HskChar } from '@/entities/hanzi/model/types.ts';
 import type { BestGrades } from '@/entities/exercise/model/grading.ts';
 import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import { usePersistentState } from '@/shared/hooks/usePersistentState.ts';
+import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
 import { t } from '@/shared/i18n/en.ts';
 import SelectionTray from '@/features/worksheet/ui/SelectionTray.tsx';
 import PrintDialog from '@/features/worksheet/ui/PrintDialog.tsx';
-import PresetCard from '@/widgets/hsk-chars/ui/PresetCard.tsx';
+import PresetCard from '@/pages/hsk-level/ui/PresetCard.tsx';
 import { useWorksheetPrint } from '@/features/worksheet/model/useWorksheetPrint.ts';
 import { selectionWritePath } from '@/shared/config/paths.ts';
-import '@/widgets/hsk-chars/ui/hsk.css';
+import '@/pages/hsk-level/ui/hsk.css';
 
 const HAN = /\p{Script=Han}/u;
 

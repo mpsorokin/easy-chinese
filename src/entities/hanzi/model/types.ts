@@ -1,5 +1,4 @@
 // Domain types shared by data, features and shared code. Pure TypeScript, no React.
-import type { Point } from 'hanzi-writer';
 
 // One character in the study list.
 export type CharEntry = {
@@ -13,12 +12,8 @@ export type CharGroup = {
   items: CharEntry[];
 };
 
-// Writing-cell grid: 田 (4 lines) or 米 (8 lines).
-export type GridKind = 'tian' | 'mi';
-
-// The user's finger path per stroke in character data coordinates;
-// undefined for a stroke that was not drawn (e.g. auto-completed after misses).
-export type StrokePaths = (Point[] | undefined)[];
+// Drawing primitives live in shared/lib/strokes.ts; re-exported as part of the character model.
+export type { GridKind, StrokePaths } from '@/shared/lib/strokes.ts';
 
 // One character of an HSK level (English meaning, as on the HSK pages).
 export type HskChar = {

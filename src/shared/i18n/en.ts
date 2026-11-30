@@ -1,11 +1,12 @@
 // All user-facing strings (English). Keep UI text here rather than in components.
-import type { CharEntry } from '@/entities/hanzi/model/types.ts';
 import { plural } from '@/shared/lib/plural.ts';
-import type { Grade } from '@/entities/exercise/model/grading.ts';
-import {
-  exerciseNumber,
-  type CourseExercise,
-} from '@/entities/course/model/courseExercise.ts';
+
+// Structural copies of entity types (shared must not import entities).
+type Grade = 1 | 2 | 3;
+type CharEntry = { c: string; py: string; en: string };
+type CourseExercise = `exercise${number}` | 'words';
+const exerciseNumber = (ex: `exercise${number}`) =>
+  Number(ex.slice('exercise'.length));
 
 // A number written in Chinese characters, up to 99: 1 → 一, 12 → 十二, 27 → 二十七.
 const CN_DIGITS = '零一二三四五六七八九';

@@ -2,14 +2,14 @@
 import { act, renderHook } from '@testing-library/react';
 import type { StrokeData } from 'hanzi-writer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { STEPS } from '@/features/copybook/model/steps.ts';
-import { DEFAULT_SETTINGS } from '@/entities/settings/model/settings.ts';
+import { STEPS } from '@/pages/copybook/model/steps.ts';
+import { DEFAULT_SETTINGS } from '@/entities/copybook/model/settings.ts';
 import { t } from '@/shared/i18n/en.ts';
 import {
   AFTER_ANIMATION_DELAY,
   NEXT_STEP_DELAY,
   useCopybook,
-} from '@/features/copybook/model/useCopybook.ts';
+} from '@/pages/copybook/model/useCopybook.ts';
 
 const item = { c: '人', py: 'rén', en: 'person' };
 const data = { strokes: ['M0 0', 'M1 1'], medians: [[], []] };

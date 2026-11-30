@@ -10,7 +10,7 @@ import {
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, it, vi } from 'vitest';
 import { readingStories } from '@/entities/story/model/readingStories.ts';
-import StoryReader from '@/widgets/story-reader/ui/StoryReader.tsx';
+import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
 
 afterEach(() => {
   cleanup();

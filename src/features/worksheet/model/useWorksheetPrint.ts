@@ -6,7 +6,7 @@ import type { LevelData } from '@/entities/hanzi/model/hsk.ts';
 import { presetEntry } from '@/entities/hanzi/model/presets.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { loadCharData } from '@/entities/hanzi/api/charData.ts';
-import { usePersistentState } from '@/shared/hooks/usePersistentState.ts';
+import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
 import {
   normalizePrintOptions,
   worksheetFileName,

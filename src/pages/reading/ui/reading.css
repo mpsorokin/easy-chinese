@@ -15,9 +15,9 @@
   inset: 0 0 0 auto;
   width: min(74%, 520px);
   background:
-    url('../../../shared/assets/art/home/plum-blossom.webp') right top -42px /
+    url('../../../shared/art/home/plum-blossom.webp') right top -42px /
       47% auto no-repeat,
-    url('../../../shared/assets/art/home/misty-pavilion.webp') right center /
+    url('../../../shared/art/home/misty-pavilion.webp') right center /
       cover no-repeat;
   mask-image: radial-gradient(ellipse at 74% 40%, #000 25%, transparent 76%);
   pointer-events: none;

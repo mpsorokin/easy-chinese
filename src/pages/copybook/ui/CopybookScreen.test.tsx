@@ -13,8 +13,8 @@ import {
   coursePart,
   courseLesson,
 } from '@/entities/course/model/courseLessons.ts';
-import { STEPS } from '@/features/copybook/model/steps.ts';
-import { NEXT_STEP_DELAY } from '@/features/copybook/model/useCopybook.ts';
+import { STEPS } from '@/pages/copybook/model/steps.ts';
+import { NEXT_STEP_DELAY } from '@/pages/copybook/model/useCopybook.ts';
 import type { AttemptComplete } from '@/entities/hanzi/model/writer.ts';
 import { _resetProgressCache } from '@/entities/progress/model/progressStore.ts';
 import { t } from '@/shared/i18n/en.ts';
@@ -40,7 +40,7 @@ vi.mock('@/entities/hanzi/ui/WritingCell.tsx', () => ({
   ),
 }));
 // jsdom has no canvas: the stroke drawings are left out.
-vi.mock('@/features/copybook/ui/CopybookSteps.tsx', () => ({
+vi.mock('@/pages/copybook/ui/CopybookSteps.tsx', () => ({
   default: () => null,
 }));
 vi.mock('@/entities/hanzi/ui/StrokeOrder.tsx', () => ({

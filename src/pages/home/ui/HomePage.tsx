@@ -10,7 +10,7 @@ import { vocabulary } from '@/entities/vocabulary/model/vocabulary.ts';
 import { currentStreak } from '@/entities/progress/model/daily.ts';
 import { useWordStatuses } from '@/entities/vocabulary/model/vocabularyStore.ts';
 import { useProgress } from '@/entities/progress/model/useProgress.ts';
-import { usePersistentState } from '@/shared/hooks/usePersistentState.ts';
+import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
 import Meter from '@/shared/ui/Meter.tsx';
 import { t } from '@/shared/i18n/en.ts';
 import {
@@ -30,7 +30,7 @@ import {
 import WriteIcon from '@/shared/ui/WriteIcon.tsx';
 import ThemeControl from '@/features/toggle-theme/ui/ThemeControl.tsx';
 import JourneyCard from '@/widgets/journey/ui/JourneyCard.tsx';
-import mistyPavilion from '@/shared/assets/art/home/misty-pavilion.webp';
+import mistyPavilion from '@/shared/art/home/misty-pavilion.webp';
 import '@/pages/home/ui/home.css';
 
 const HERO_CHARS = 4;

@@ -7,8 +7,8 @@ import type { HskWord } from '@/entities/hanzi/model/types.ts';
 import {
   readingSpeeds,
   useStoryAudio,
-} from '@/widgets/story-reader/model/useStoryAudio.ts';
-import StoryWordDialog from '@/widgets/story-reader/ui/StoryWordDialog.tsx';
+} from '@/pages/reading/model/useStoryAudio.ts';
+import StoryWordDialog from '@/pages/reading/ui/StoryWordDialog.tsx';
 import PageToolbar from '@/features/toggle-theme/ui/PageToolbar.tsx';
 import {
   useWordStatuses,

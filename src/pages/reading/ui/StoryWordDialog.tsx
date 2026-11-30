@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react';
 import type { Ref } from 'react';
 import { flushSync } from 'react-dom';
 import type { HskWord } from '@/entities/hanzi/model/types.ts';
-import { useWordPronunciation } from '@/widgets/story-reader/model/useWordPronunciation.ts';
+import { useWordPronunciation } from '@/pages/reading/model/useWordPronunciation.ts';
 import WordStatusControl from '@/features/word-status/ui/WordStatusControl.tsx';
 import { useWordStatuses } from '@/entities/vocabulary/model/vocabularyStore.ts';
 import WordWritingPractice from '@/features/word-writing/ui/WordWritingPractice.tsx';

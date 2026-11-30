@@ -59,8 +59,8 @@
   --shadow-card: 0 4px 14px rgb(0 0 0 / 20%);
   --art-filter: brightness(0.66) saturate(0.8);
   --art-veil: rgb(35 31 29 / 80%);
-  --night-blossoms: url('../../shared/assets/art/home/plum-blossom.webp');
-  --night-pavilion: url('../../shared/assets/art/home/misty-pavilion.webp');
+  --night-blossoms: url('../../shared/art/home/plum-blossom.webp');
+  --night-pavilion: url('../../shared/art/home/misty-pavilion.webp');
   --icon-dark: #ffb2a4; /* icons on dark pages */
 }
 * {

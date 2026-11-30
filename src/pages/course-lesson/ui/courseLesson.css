@@ -50,7 +50,7 @@
   z-index: -1;
   inset: 0 0 0 auto;
   width: 86%;
-  background: url('../../../shared/assets/art/lesson/level/hero.webp') right
+  background: url('../../../shared/art/lesson/level/hero.webp') right
     center / auto 100% no-repeat;
   mask-image: linear-gradient(90deg, transparent 18%, #000 66%);
   opacity: 0.84;
@@ -160,12 +160,12 @@
 }
 
 .course-lesson-art:empty {
-  background: url('../../../shared/assets/art/lesson/reference-bamboo.webp')
+  background: url('../../../shared/art/lesson/reference-bamboo.webp')
     right var(--exercise-art-inset) center / auto 110% no-repeat;
 }
 
 [data-exercise='words'] .course-lesson-art:empty {
-  background-image: url('../../../shared/assets/art/lesson/level/school.webp');
+  background-image: url('../../../shared/art/lesson/level/school.webp');
 }
 
 .course-lesson-card.is-ready {

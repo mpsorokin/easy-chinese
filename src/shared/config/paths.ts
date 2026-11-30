@@ -1,7 +1,7 @@
 // Every URL of the app, as plain functions with no other dependencies, so any module (even
 // the router in the entry chunk) can build links without loading data or progress code.
-import type { CourseExercise } from '@/entities/course/model/courseLessons.ts';
-import type { ExerciseId } from '@/entities/exercise/model/index.ts';
+// Exercise ids are plain strings here: shared code knows nothing about the course entities.
+type CourseExercise = `exercise${number}` | 'words';
 
 export const levelPath = (level: string) => `/hsk/${level}`;
 export const levelCharsPath = (level: string, mode?: 'write') =>
@@ -41,7 +41,7 @@ export const courseQuizPath = (
   level: string,
   lesson: number,
   part: number,
-  ex: ExerciseId,
+  ex: string,
 ) => `${courseLessonPath(level, lesson)}/quiz/${part}/${ex}`;
 
 // The journey map (a tab of the level page) and its own rounds. Pages opened from the map
@@ -60,7 +60,7 @@ export const journeyCheckpointPath = (level: string, lesson: number) =>
 export const journeyReviewPath = (level: string) =>
   `/hsk/${level}/journey/review`;
 
-export const exercisePath = (level: string, lesson: number, ex: ExerciseId) =>
+export const exercisePath = (level: string, lesson: number, ex: string) =>
   `${lessonPath(level, lesson)}/${ex}`;
 
 // Reading: short stories.

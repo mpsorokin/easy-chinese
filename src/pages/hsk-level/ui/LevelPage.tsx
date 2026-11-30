@@ -1,9 +1,9 @@
 import { Navigate, useSearchParams } from 'react-router';
 import { lessonStore } from '@/entities/course/model/lessonStore.ts';
-import HskChars from '@/widgets/hsk-chars/ui/HskChars.tsx';
+import HskChars from '@/pages/hsk-level/ui/HskChars.tsx';
 import { useProgress } from '@/entities/progress/model/useProgress.ts';
 import PageToolbar from '@/features/toggle-theme/ui/PageToolbar.tsx';
-import { usePersistentState } from '@/shared/hooks/usePersistentState.ts';
+import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
 import Seg from '@/shared/ui/Seg.tsx';
 import { t } from '@/shared/i18n/en.ts';
 import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
@@ -15,7 +15,7 @@ import {
   normalizeLessonKey,
   statusOf,
 } from '@/entities/course/model/lessonNav.ts';
-import { art } from '@/shared/assets/art/lesson/index.ts';
+import { art } from '@/shared/art/lesson/index.ts';
 import LevelCard from '@/pages/hsk-level/ui/LevelCard.tsx';
 import { useLevelParam } from '@/entities/course/model/lessonRoute.ts';
 import '@/shared/ui/page.css';

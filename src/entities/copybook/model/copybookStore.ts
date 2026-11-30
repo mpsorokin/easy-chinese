@@ -1,5 +1,5 @@
 // localStorage keys owned by the copybook (same `hanzi:` prefix as the rest of the app).
-import type { Settings } from '@/entities/settings/model/settings.ts';
+import type { Settings } from '@/entities/copybook/model/settings.ts';
 import { createStore } from '@/shared/lib/storage.ts';
 
 type CopybookStorage = {

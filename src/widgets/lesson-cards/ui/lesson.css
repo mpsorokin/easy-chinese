@@ -23,9 +23,9 @@
   inset: auto 0 0;
   height: clamp(45px, 11cqi, 98px);
   background:
-    url('../../../shared/assets/art/lesson/level/hills.webp') left -40px bottom
+    url('../../../shared/art/lesson/level/hills.webp') left -40px bottom
       -26px / 39% auto no-repeat,
-    url('../../../shared/assets/art/lesson/level/hills.webp') right -36px bottom
+    url('../../../shared/art/lesson/level/hills.webp') right -36px bottom
       -30px / 45% auto no-repeat;
   opacity: 0.75;
   pointer-events: none;
@@ -46,9 +46,9 @@
   width: min(100%, 690px);
   height: clamp(136px, 23cqi, 195px);
   background:
-    url('../../../shared/assets/art/home/plum-blossom.webp') right -12px top
+    url('../../../shared/art/home/plum-blossom.webp') right -12px top
       -72px / clamp(170px, 39%, 283px) auto no-repeat,
-    url('../../../shared/assets/art/home/misty-pavilion.webp') right -22px top
+    url('../../../shared/art/home/misty-pavilion.webp') right -22px top
       20% / 100% auto no-repeat;
   mask-image: linear-gradient(#000 70%, transparent);
   pointer-events: none;
@@ -175,7 +175,7 @@
   flex: none;
   width: 1.2em;
   aspect-ratio: 1;
-  background: url('../../../shared/assets/art/lesson/level/medallion.webp')
+  background: url('../../../shared/art/lesson/level/medallion.webp')
     center / contain no-repeat;
   filter: saturate(4) brightness(0.84) hue-rotate(-14deg);
   content: '';
@@ -195,7 +195,7 @@
   border: 1px solid #fffaf3;
   border-radius: clamp(14px, 2.55cqi, 22px);
   background:
-    url('../../../shared/assets/art/lesson/level/hills.webp') right bottom / 55%
+    url('../../../shared/art/lesson/level/hills.webp') right bottom / 55%
       auto no-repeat,
     linear-gradient(155deg, #fffcf6, #fff2df);
   box-shadow: var(--lesson-shadow);
@@ -264,7 +264,7 @@
   inset: auto auto -18px calc(-1 * clamp(14px, 5.5vw, 52px));
   width: clamp(90px, 24cqi, 200px);
   aspect-ratio: 1;
-  background: url('../../../shared/assets/art/lesson/reference-bamboo.webp')
+  background: url('../../../shared/art/lesson/reference-bamboo.webp')
     center / contain no-repeat;
   opacity: 0.7;
   transform: scaleX(-1);
@@ -489,7 +489,7 @@
   border-color: var(--lesson-line);
   background:
     linear-gradient(90deg, var(--card) 35%, var(--art-veil)),
-    url('../../../shared/assets/art/lesson/level/hills.webp') right bottom / 51%
+    url('../../../shared/art/lesson/level/hills.webp') right bottom / 51%
       auto no-repeat,
     var(--card);
 }

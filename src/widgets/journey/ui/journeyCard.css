@@ -8,7 +8,7 @@
   --journey-track: #d9bfaa;
   --journey-fill: #a84332;
   --journey-streak: #8b4a23;
-  --journey-art: url('../../../shared/assets/art/home/journey-watercolor-light.webp');
+  --journey-art: url('../../../shared/art/home/journey-watercolor-light.webp');
   position: relative;
   isolation: isolate;
   display: flex;
@@ -33,7 +33,7 @@
   --journey-track: #746050;
   --journey-fill: #edbc8b;
   --journey-streak: #ffd49a;
-  --journey-art: url('../../../shared/assets/art/home/journey-study.webp');
+  --journey-art: url('../../../shared/art/home/journey-study.webp');
 }
 
 .journey-card::after {

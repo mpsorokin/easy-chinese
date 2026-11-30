@@ -1,9 +1,9 @@
-import { SETTING_OPTIONS } from '@/entities/settings/model/settings.ts';
-import type { Settings } from '@/entities/settings/model/settings.ts';
+import { SETTING_OPTIONS } from '@/entities/copybook/model/settings.ts';
+import type { Settings } from '@/entities/copybook/model/settings.ts';
 import Seg from '@/shared/ui/Seg.tsx';
 import { t } from '@/shared/i18n/en.ts';
 import WriteIcon from '@/shared/ui/WriteIcon.tsx';
-import '@/features/copybook/ui/SettingsPanel.css';
+import '@/pages/copybook/ui/SettingsPanel.css';
 
 // [value, label] pairs; indexing t.options by the value type keeps labels complete.
 const GRID = SETTING_OPTIONS.grid.map((v) => [v, t.options.grid[v]] as const);

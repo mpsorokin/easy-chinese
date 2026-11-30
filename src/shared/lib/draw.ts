@@ -1,5 +1,5 @@
 // Canvas drawing in the character data coordinate space (1024×1024, Y axis up).
-import type { GridKind, StrokePaths } from '@/entities/hanzi/model/types.ts';
+import type { GridKind, StrokePaths } from '@/shared/lib/strokes.ts';
 import { rgba } from '@/shared/config/theme.ts';
 
 // hanzi-writer-data glyphs live in a 1024 box with the baseline offset by 124,

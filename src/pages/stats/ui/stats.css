@@ -2,22 +2,22 @@
   --stats-track: #e9ddd3;
   --stats-heat-empty: #e9ddd2;
   --stats-heat: #278760;
-  --study-hero-art: url('../../../shared/assets/art/stats/day-pavilion.webp');
-  --stats-activity-art: url('../../../shared/assets/art/stats/day-lantern.webp');
-  --stats-writing-art: url('../../../shared/assets/art/stats/day-calligraphy.webp');
+  --study-hero-art: url('../../../shared/art/stats/day-pavilion.webp');
+  --stats-activity-art: url('../../../shared/art/stats/day-lantern.webp');
+  --stats-writing-art: url('../../../shared/art/stats/day-calligraphy.webp');
   --stats-art-opacity: 0.58;
-  --stats-hills: url('../../../shared/assets/art/stats/day-ridges.webp');
+  --stats-hills: url('../../../shared/art/stats/day-ridges.webp');
 }
 
 :root[data-theme='dark'] .stats-page {
   --stats-track: #535263;
   --stats-heat-empty: #494a5c;
   --stats-heat: #9ef1ca;
-  --study-hero-art: url('../../../shared/assets/art/stats/moon-pavilion.webp');
-  --stats-activity-art: url('../../../shared/assets/art/stats/study-lantern.webp');
-  --stats-writing-art: url('../../../shared/assets/art/stats/calligraphy-desk.webp');
+  --study-hero-art: url('../../../shared/art/stats/moon-pavilion.webp');
+  --stats-activity-art: url('../../../shared/art/stats/study-lantern.webp');
+  --stats-writing-art: url('../../../shared/art/stats/calligraphy-desk.webp');
   --stats-art-opacity: 0.95;
-  --stats-hills: url('../../../shared/assets/art/stats/mountain-ridges.webp');
+  --stats-hills: url('../../../shared/art/stats/mountain-ridges.webp');
 }
 
 .stats-card,
@@ -79,12 +79,12 @@
 
 .stats-tile[data-tone='rose'] {
   --stats-tone: var(--study-rose);
-  --stats-art: url('../../../shared/assets/art/home/plum-blossom.webp');
+  --stats-art: url('../../../shared/art/home/plum-blossom.webp');
 }
 
 .stats-tile[data-tone='violet'] {
   --stats-tone: var(--study-violet);
-  --stats-art: url('../../../shared/assets/art/home/misty-pavilion.webp');
+  --stats-art: url('../../../shared/art/home/misty-pavilion.webp');
 }
 
 .stats-tile[data-tone='jade'] {
@@ -105,7 +105,7 @@
 }
 
 .stats-tile[data-tone='slate'] {
-  --stats-art: url('../../../shared/assets/art/lesson/reference-bamboo.webp');
+  --stats-art: url('../../../shared/art/lesson/reference-bamboo.webp');
 }
 
 :root[data-theme='dark'] .stats-tile::before {

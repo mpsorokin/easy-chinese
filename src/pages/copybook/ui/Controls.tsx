@@ -1,6 +1,6 @@
 import { t } from '@/shared/i18n/en.ts';
 import WriteIcon from '@/shared/ui/WriteIcon.tsx';
-import '@/features/copybook/ui/copybook.css';
+import '@/pages/copybook/ui/copybook.css';
 
 export default function Controls({
   onShow,

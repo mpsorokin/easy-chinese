@@ -5,7 +5,7 @@
   --journey-marker-line: #927c6b;
   --journey-marker-bg: color-mix(in srgb, var(--card) 94%, var(--paper));
   --journey-marker-size: clamp(50px, 14cqi, 64px);
-  --journey-art: url('../assets/art/journey/journey-day.webp');
+  --journey-art: url('../art/journey/journey-day.webp');
   position: relative;
   display: grid;
   color: var(--ink);
@@ -16,7 +16,7 @@
   --journey-travelled: #dfa892;
   --journey-marker-line: #897164;
   --journey-marker-bg: color-mix(in srgb, var(--card) 90%, var(--paper));
-  --journey-art: url('../assets/art/journey/journey-night.webp');
+  --journey-art: url('../art/journey/journey-night.webp');
 }
 
 .journey-head {

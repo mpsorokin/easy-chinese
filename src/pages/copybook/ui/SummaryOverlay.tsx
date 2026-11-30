@@ -1,7 +1,7 @@
 import { stars, t } from '@/shared/i18n/en.ts';
 import type { CharEntry } from '@/entities/hanzi/model/types.ts';
 import type { FinalGrade } from '@/entities/exercise/model/grading.ts';
-import '@/features/copybook/ui/copybook.css';
+import '@/pages/copybook/ui/copybook.css';
 
 // Result card shown over the writing cell after the last step.
 // The wrapper is always rendered so the CSS fade-in transition can run.

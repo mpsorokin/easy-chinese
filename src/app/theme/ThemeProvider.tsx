@@ -1,6 +1,6 @@
 import { useLayoutEffect, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { usePersistentState } from '@/shared/hooks/usePersistentState.ts';
+import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
 import { createStore } from '@/shared/lib/storage.ts';
 import { normalizeTheme, ThemeContext } from '@/shared/lib/useTheme.ts';
 import type { ThemePreference } from '@/shared/lib/useTheme.ts';

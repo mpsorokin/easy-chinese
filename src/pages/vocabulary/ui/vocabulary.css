@@ -1,9 +1,9 @@
 .vocabulary-page {
-  --study-hero-art: url('../../../shared/assets/art/stats/day-calligraphy.webp');
+  --study-hero-art: url('../../../shared/art/stats/day-calligraphy.webp');
 }
 
 :root[data-theme='dark'] .vocabulary-page {
-  --study-hero-art: url('../../../shared/assets/art/stats/calligraphy-desk.webp');
+  --study-hero-art: url('../../../shared/art/stats/calligraphy-desk.webp');
 }
 
 .vocabulary-page .study-hero::before {

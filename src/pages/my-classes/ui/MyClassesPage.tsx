@@ -3,14 +3,14 @@ import { Link, Navigate, useLocation, useParams } from 'react-router';
 import { t } from '@/shared/i18n/en.ts';
 import WriteIcon from '@/shared/ui/WriteIcon.tsx';
 import PageToolbar from '@/features/toggle-theme/ui/PageToolbar.tsx';
-import family from '@/shared/assets/art/lesson/level/family.webp';
-import greetings from '@/shared/assets/art/lesson/level/introductions.webp';
-import hills from '@/shared/assets/art/lesson/level/hills.webp';
-import library from '@/shared/assets/art/lesson/level/library.webp';
-import grammar from '@/shared/assets/art/lesson/level/function-words.webp';
-import people from '@/shared/assets/art/lesson/level/people.webp';
-import speaking from '@/shared/assets/art/lesson/level/speaking.webp';
-import writing from '@/shared/assets/art/lesson/exercises/calligraphy.webp';
+import family from '@/shared/art/lesson/level/family.webp';
+import greetings from '@/shared/art/lesson/level/introductions.webp';
+import hills from '@/shared/art/lesson/level/hills.webp';
+import library from '@/shared/art/lesson/level/library.webp';
+import grammar from '@/shared/art/lesson/level/function-words.webp';
+import people from '@/shared/art/lesson/level/people.webp';
+import speaking from '@/shared/art/lesson/level/speaking.webp';
+import writing from '@/shared/art/lesson/exercises/calligraphy.webp';
 import {
   classesPath,
   classPath,

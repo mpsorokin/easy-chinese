@@ -4,8 +4,8 @@ import { prefetchCharData } from '@/entities/hanzi/api/charData.ts';
 import { useCharData } from '@/entities/hanzi/model/useCharData.ts';
 import { writingOutlines } from '@/entities/word-writing/model/wordWriting.ts';
 import type { WordWritingMode } from '@/entities/word-writing/model/wordWriting.ts';
-import { copybookStore } from '@/entities/settings/model/copybookStore.ts';
-import { normalizeSettings } from '@/entities/settings/model/settings.ts';
+import { copybookStore } from '@/entities/copybook/model/copybookStore.ts';
+import { normalizeSettings } from '@/entities/copybook/model/settings.ts';
 import WritingCell from '@/entities/hanzi/ui/WritingCell.tsx';
 import type { WriterHandle } from '@/entities/hanzi/model/writer.ts';
 import { useWordWritingSession } from '@/features/word-writing/model/useWordWritingSession.ts';
@@ -13,7 +13,7 @@ import WordWritingProgress from '@/features/word-writing/ui/WordWritingProgress.
 import WordWritingResult from '@/features/word-writing/ui/WordWritingResult.tsx';
 import { t } from '@/shared/i18n/en.ts';
 import { vibrate } from '@/shared/lib/haptics.ts';
-import { usePersistentState } from '@/shared/hooks/usePersistentState.ts';
+import { usePersistentState } from '@/shared/lib/usePersistentState.ts';
 import '@/shared/ui/quiz.css';
 import '@/features/word-writing/ui/word-writing.css';
 

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import type { CharacterJson, StrokeData } from 'hanzi-writer';
-import { STEPS } from '@/features/copybook/model/steps.ts';
-import type { Settings } from '@/entities/settings/model/settings.ts';
+import { STEPS } from '@/pages/copybook/model/steps.ts';
+import type { Settings } from '@/entities/copybook/model/settings.ts';
 import { finalGrade, gradeFor } from '@/entities/exercise/model/grading.ts';
 import type {
   FinalGrade,

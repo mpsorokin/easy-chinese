@@ -25,7 +25,7 @@
   z-index: -1;
   inset: 0 0 auto;
   height: clamp(83px, 23cqi, 125px);
-  background: url('../../../shared/assets/art/lesson/level/hero.webp') no-repeat
+  background: url('../../../shared/art/lesson/level/hero.webp') no-repeat
     right top / 66% auto;
   pointer-events: none;
   content: '';
@@ -135,9 +135,9 @@
   border: 1px solid var(--line);
   border-radius: clamp(13px, 3.4cqi, 20px);
   background:
-    url('../../../shared/assets/art/lesson/reference-bamboo.webp') no-repeat
+    url('../../../shared/art/lesson/reference-bamboo.webp') no-repeat
       right top / auto 108%,
-    url('../../../shared/assets/art/lesson/dialogue-hills.webp') no-repeat right
+    url('../../../shared/art/lesson/dialogue-hills.webp') no-repeat right
       bottom / 60% auto,
     var(--write-surface);
   box-shadow: var(--write-shadow);
@@ -308,7 +308,7 @@
 [data-theme='dark'] .write-character {
   background:
     linear-gradient(90deg, var(--card) 38%, var(--art-veil)),
-    url('../../../shared/assets/art/lesson/dialogue-hills.webp') no-repeat right
+    url('../../../shared/art/lesson/dialogue-hills.webp') no-repeat right
       bottom / 65% auto,
     var(--write-surface);
 }
