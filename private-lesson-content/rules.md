@@ -1,8 +1,10 @@
 # Adding a class lesson from a PDF
 
 How to turn a teacher's PDF into `lessonNN.md` for the My Classes page. Source of truth for
-the format: `src/features/my-classes/classLessons.ts` (parser) and `classTranslation.ts`
-(translation practice). Use `lesson03.md` as the reference example.
+the format, all in `src/entities/class-lesson/model/`: `classLessons.ts` (parser),
+`classTranslation.ts` (translation practice and English glosses), `classWriting.ts` (the
+class copybook) and `classMistakes.ts` (the mistakes list). Use `lesson04.md` and
+`lesson05.md` as reference examples.
 
 The notes themselves are written in **Russian**: the parser matches Russian headings and
 column names. Everything outside this folder (code, glosses, comments) stays in English.
@@ -18,11 +20,22 @@ column names. Everything outside this folder (code, glosses, comments) stays in 
 
 ## 2. Reading the PDF
 
-- Extract the text layer first. For pages without one (scans, slides as images), read the
-  page images; if a separate text version of the material exists (another PDF of the same
-  lesson, `Easy_Chinese_Lesson_NN.pdf`), use it and say so in the sources section.
-- Take content only from the PDF and the matching course lesson
-  `src/data/lessons/lessonN.ts`. Do not invent words, dialogues or names that are not there.
+- Teachers' PDFs come from Telegram (`Downloads/Telegram Desktop/第N课….pdf`). The file name
+  does not always match the lesson number: pick the newest file and check its content. Copy
+  it into its own scratchpad folder before reading it.
+- Extract the text layer first (`pdftotext -layout`). Slides are usually images without a
+  text layer: render the pages to PNG and read them. Without a renderer on the machine,
+  install PyMuPDF into the scratchpad only (`pip install --target <scratchpad>/pylib
+  pymupdf`) and save each page with `page.get_pixmap(dpi=110)`. If a separate text version of
+  the material exists (another PDF of the same lesson), use it and say so in the sources.
+- Read **every** page before writing. A PDF often starts and ends with a review of the
+  previous lesson: put it in `### Повторение: …` blocks (see `lesson05.md`), not in the new
+  vocabulary.
+- Take content only from the PDF and the Easy Chinese course lessons
+  `src/entities/course/data/lessonN.ts`. The course lesson with the same number is often on
+  another topic, so take phrases from any course lesson that uses this lesson's words. Do not
+  invent words, dialogues or names that are not there; simple example sentences built only
+  from this and earlier lessons' words are fine.
 - Fix obvious OCR and typing errors in the PDF; use standard readings and translations
   rather than copying mistakes.
 - Note the PDF pages each part came from (`с. 25–33`) for the sources section.
@@ -81,11 +94,19 @@ A table with both `汉字` and `Pinyin` shows as cards on phones. Other headers 
 
 - Columns: `| 汉字 | Pinyin | Перевод | Пример |` (`Пример` may be dropped in sub-tables).
 - One word per row, `汉字` cell is **only** the bold word: `**朋友**`. Anything else in that
-  cell (slashes, punctuation, two words) keeps the row out of translation practice.
+  cell (slashes, punctuation, two words) keeps the row out of practice and the copybook.
+- `Пример` cells are exactly `**汉字** · Pinyin · перевод`, separated by ` · ` (space, middle
+  dot, space), never ` — `. Only then the example shows on three lines, and when its bold
+  part is characters and Chinese punctuation only, it gets a listen button.
 - Group by topic with `###` (people, countries, drinks). Classroom phrases may go in a last
-  table; they are skipped by practice because of punctuation.
+  table (`### На уроке`); they are skipped by practice because of punctuation.
+- Proper names go in their own `### Имена собственные` table and get no gloss, so they stay
+  out of practice.
 - Do not repeat a word already taught in an earlier lesson's vocabulary unless the PDF
-  gives it a new meaning.
+  gives it a new meaning. Mention known words in a sentence instead (`Уже знакомые
+  профессии: …`).
+- Aim for 10–40 practice words. Up to 20 words make one round per exercise; more are split
+  evenly into parts I / II / III of at most 20 (25 → 13 + 12, 53 → 18 + 18 + 17).
 
 ### 2. Грамматика
 
@@ -97,7 +118,10 @@ A table with both `汉字` and `Pinyin` shows as cards on phones. Other headers 
 ### 3. Диалоги
 
 - One `###` per dialogue with a Russian title.
-- Columns: `| Кто говорит | 汉字 | Pinyin | Перевод |`, one line per row.
+- Columns: `| Кто говорит | 汉字 | Pinyin | Перевод |`, one line per row. Speakers are `A` /
+  `B` or the names from the PDF (`玛莎`, `学生A`).
+- After a dialogue, a substitution line: `Замени **医生** на **护士、厨师…**`.
+- Review dialogues of the previous lesson go last, as `### Повторение: …`.
 
 ### 4. Произношение
 
@@ -113,7 +137,9 @@ A table with both `汉字` and `Pinyin` shows as cards on phones. Other headers 
 
 ### 6. Дополнительная практика из Easy Chinese
 
-- 5–10 phrases from `src/data/lessons/lessonN.ts` in `| 汉字 | Pinyin | Перевод |`.
+- 5–10 phrases from `src/entities/course/data/lesson*.ts` in `| 汉字 | Pinyin | Перевод |`,
+  then one line explaining the words they add (`**会** (_huì_) — «уметь»`). The course
+  stores pinyin per syllable: write it as words (`péng yǒu` → `péngyou`).
 - Optionally `### Чтение без пиньиня` with a short text, then `### Ответы`.
 
 ## 5. Exercises and answers
@@ -137,7 +163,7 @@ Section `## 7. Упражнения`, each list under its own `###`, items as `1
 | С русского | 1   | **那是我朋友。** | Nà shì wǒ péngyou.  |
 ```
 
-- Headers exactly `Задание | № | 汉字 | Pinyin`, labels exactly as above, and the number of
+- Headers exactly `Задание | № | 汉字 | Pinyin` (not `Упражнение`), labels exactly as above, and the number of
   answers per label equal to the number of items in its list. Then each answer is shown
   under its exercise; otherwise the whole key is shown as one folded block.
 - `### Ответы` also works in any other section (as in section 6); everything after it is
@@ -154,32 +180,48 @@ Section `## 7. Упражнения`, each list under its own `###`, items as `1
 
 ## 7. Sources
 
-Last section `## Источники` (or `## Материалы`), a bullet list:
+Last section `## Источники` (or `## Материалы`), a bullet list. Name the pages of each part
+and any PDF mistakes you corrected (`_dàfū_ → _dàifu_`):
 
 ```md
 - **第四课.pdf** — материал частного урока. Лексика на с. 2–5, диалоги на с. 8–10.
-- [Easy Chinese · Lesson 4](../src/data/lessons/lesson4.ts) — дополнительные фразы.
+- [Easy Chinese · Lesson 4](../src/entities/course/data/lesson4.ts) — дополнительные фразы.
 ```
 
 ## 8. App changes after adding a lesson
 
+From its vocabulary alone, every lesson card gets: **Lesson**; the three translation rounds
+(Chinese → English, English → Chinese, Audio → English), split into parts I / II / III when
+there are more than 20 words; **Writing** (each character 4 times, then each word of several
+characters twice, by the same parts); and **Mistakes** (words answered wrong, to go over
+again).
+
 1. **Translation glosses.** Every bold word of `Основная лексика` needs an English gloss to
-   appear in translation practice. HSK 1 words fall back to the HSK list; for other words,
-   or where the HSK gloss is too vague to tell words apart, add an entry to `english` in
-   `src/features/my-classes/classTranslation.ts`.
-2. **Checks.** Run `npm test` (the test "every class lesson with vocabulary can be practised"
-   needs at least 4 distinct meanings) and `npm run e2e -- my-classes`.
-3. **Look at the page.** Open My Classes, check the card title, the section nav, the tables
-   on a narrow screen and that answers appear under their exercises.
+   appear in practice. HSK 1 words fall back to the HSK list; for other words, or where the
+   HSK gloss is too vague to tell words apart, add an entry to `english` in
+   `src/entities/class-lesson/model/classTranslation.ts`. Glosses must differ within a
+   lesson.
+2. **Cover.** Add the lesson id to `covers` in `src/pages/my-classes/ui/MyClassesPage.tsx`
+   with an image from `src/shared/art/lesson/` that fits the topic (otherwise it shows hills).
+3. **Stroke data.** `npm run data` writes stroke files for every character of the lesson
+   files, which Writing needs. It prints `No data for: …` when a character has none.
+4. **Checks.** Run `npm test` (each part needs at least 4 distinct meanings; a test checks the
+   generated stroke files), `npm run typecheck`, `npm run lint` and
+   `npm run e2e -- my-classes`.
+5. **Look at the page.** Open My Classes, check the card title and cover, the part buttons,
+   the section nav, the tables on a narrow screen and that answers appear under their
+   exercises.
 
 ## 9. Checklist
 
 - [ ] `lessonNN.md`, first line `# 汉字 · pinyin · Урок N`
 - [ ] First `##` is `<Chinese title>。/！/？ <Russian title>` with a goal paragraph
 - [ ] Special section titles and column headers spelled exactly
-- [ ] Vocabulary `汉字` cells hold one bold word each
+- [ ] Every PDF page read; the review of the previous lesson kept apart
+- [ ] Vocabulary `汉字` cells hold one bold word each, none repeated from earlier lessons
+- [ ] `Пример` cells use ` · `, not ` — `
 - [ ] Blank line between blocks, no mixed lines inside a block
-- [ ] Exercise answers: labels match, counts match the lists
+- [ ] Exercise answers: header `Задание`, labels match, counts match the lists
 - [ ] Pinyin with tone marks, 不/一 sandhi marked
-- [ ] Sources list the PDF and pages
-- [ ] Glosses added for new non-HSK words, `npm test` passes
+- [ ] Sources list the PDF, pages and corrected mistakes
+- [ ] Glosses and cover added, `npm run data`, `npm test`, typecheck and lint pass

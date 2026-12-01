@@ -142,6 +142,19 @@ export default defineConfig({
     // url() (lesson.css uses hills.webp three times) and cannot be cached on their own.
     // Small SVG icons are still inlined.
     assetsInlineLimit: (file) => (file.endsWith('.webp') ? false : undefined),
+    rollupOptions: {
+      output: {
+        // React and the router change only with a dependency update. In their own chunk
+        // they keep their hash across content releases, so an installed app's service
+        // worker does not download them again with every new lesson.
+        manualChunks: (id) =>
+          /[\\/]node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/.test(
+            id,
+          )
+            ? 'vendor'
+            : undefined,
+      },
+    },
   },
   test: {
     environment: 'node',
@@ -156,6 +169,7 @@ export default defineConfig({
         'src/**/index.ts',
         'src/**/@x/**',
         'src/entities/course/data/**',
+        'src/entities/story/data/**',
       ],
       thresholds: {
         statements: 70,

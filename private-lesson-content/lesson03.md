@@ -281,4 +281,4 @@
 ## Источники
 
 - **第三课...pdf** — предоставленный оригинал. Для страниц без текстового слоя использована текстовая версия материала из **第三课。。.pdf** и **Easy_Chinese_Lesson_03.pdf**.
-- [Easy Chinese · Lesson 3](../src/data/lessons/lesson3.ts) — дополнительные фразы для практики.
+- [Easy Chinese · Lesson 3](../src/entities/course/data/lesson3.ts) — дополнительные фразы для практики.

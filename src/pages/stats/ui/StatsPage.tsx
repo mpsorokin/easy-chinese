@@ -1,44 +1,34 @@
 import { useState } from 'react';
 import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
-import { vocabulary } from '@/entities/vocabulary/index.ts';
+import { vocabulary, useWordStatuses } from '@/entities/vocabulary/index.ts';
 import {
   DAILY_GOAL,
   currentStreak,
+  dueItems,
   todayXp,
+  useProgress,
 } from '@/entities/progress/index.ts';
-import { dueItems } from '@/entities/progress/index.ts';
-import { writingSummary } from '@/entities/word-writing/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
+import {
+  useWordWritingJournals,
+  writingSummary,
+} from '@/entities/word-writing/index.ts';
 import { StudyPageHeader } from '@/widgets/study-header/index.ts';
 import {
   activityCalendar,
-  activityLevel,
   activityTotals,
   charStats,
-  recentChars,
-  weakChars,
-  wordStats,
-} from '@/widgets/stats/index.ts';
-import { useWordWritingJournals } from '@/entities/word-writing/index.ts';
-import { useWordStatuses } from '@/entities/vocabulary/index.ts';
-import { t } from '@/shared/i18n/index.ts';
-import {
-  journeyReviewPath,
-  levelPath,
-  vocabularyPath,
-} from '@/shared/config/index.ts';
-import { Meter } from '@/shared/ui/index.ts';
-import { WriteIcon } from '@/shared/ui/index.ts';
-import {
-  CharList,
   SectionHeading,
   Stat,
-  StatsIcon,
+  wordStats,
 } from '@/widgets/stats/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { journeyReviewPath, vocabularyPath } from '@/shared/config/index.ts';
+import ActivityCard from '@/pages/stats/ui/ActivityCard.tsx';
+import CharactersCard from '@/pages/stats/ui/CharactersCard.tsx';
+import CoverageCard from '@/pages/stats/ui/CoverageCard.tsx';
 import '@/pages/stats/ui/stats.css';
 
 const ACTIVITY_WEEKS = [12, 8, 4] as const;
-const LIST_SIZE = 10;
 const hsk1Chars = HSK1_LEVEL.chars.map(({ c }) => c);
 
 export default function StatsPage() {
@@ -93,70 +83,14 @@ export default function StatsPage() {
         />
       </dl>
 
-      <section
-        className="study-card stats-card stats-activity"
-        aria-labelledby="stats-activity"
-      >
-        <SectionHeading
-          id="stats-activity"
-          icon="calendar"
-          title={t.stats.activity}
-        >
-          <label className="stats-period">
-            <span className="visually-hidden">{t.stats.activityPeriod}</span>
-            <select
-              value={weeks}
-              onChange={(event) => setWeeks(Number(event.currentTarget.value))}
-            >
-              {ACTIVITY_WEEKS.map((period) => (
-                <option key={period} value={period}>
-                  {t.stats.lastWeeks(period)}
-                </option>
-              ))}
-            </select>
-            <WriteIcon name="chevron" />
-          </label>
-        </SectionHeading>
-        <div
-          className="stats-calendar"
-          role="img"
-          aria-label={t.stats.activityLabel(totals.activeDays, weeks)}
-        >
-          {calendar.map((week) => (
-            <div key={week[0]?.day} className="stats-week">
-              {week.map(({ day, activity }) => (
-                <span
-                  key={day}
-                  data-level={activityLevel(activity, DAILY_GOAL)}
-                  title={t.stats.dayTitle(
-                    day,
-                    activity?.xp ?? 0,
-                    activity?.chars ?? 0,
-                    activity?.answers ?? 0,
-                  )}
-                />
-              ))}
-            </div>
-          ))}
-        </div>
-        <div className="stats-activity-footer">
-          <div className="stats-legend" aria-hidden>
-            {t.stats.less}
-            <span className="stats-legend-scale">
-              {[0, 1, 2, 3, 4].map((level) => (
-                <span key={level} data-level={level} />
-              ))}
-            </span>
-            {t.stats.more}
-          </div>
-          {!progress.history && (
-            <p className="stats-empty">
-              <WriteIcon name="info" />
-              {t.stats.historyNote}
-            </p>
-          )}
-        </div>
-      </section>
+      <ActivityCard
+        calendar={calendar}
+        activeDays={totals.activeDays}
+        periods={ACTIVITY_WEEKS}
+        weeks={weeks}
+        onWeeksChange={setWeeks}
+        hasHistory={Boolean(progress.history)}
+      />
 
       <section
         className="study-card stats-card stats-words"
@@ -236,88 +170,9 @@ export default function StatsPage() {
         </dl>
       </section>
 
-      <section
-        className="study-card stats-card stats-coverage"
-        aria-labelledby="stats-hsk1"
-      >
-        <SectionHeading
-          id="stats-hsk1"
-          icon="medal"
-          title={t.stats.hsk1}
-          action={{ to: levelPath(HSK1_LEVEL.id), label: t.stats.viewHsk1 }}
-        />
-        <ul className="stats-meters" role="list">
-          {(
-            [
-              ['book', t.stats.hsk1Words, hsk1.known, hsk1.total],
-              ['pencil', t.stats.hsk1WordsWritten, hsk1.written, hsk1.total],
-              [
-                'character',
-                t.stats.hsk1Chars,
-                chars.levelWritten,
-                chars.levelTotal,
-              ],
-            ] as const
-          ).map(([icon, label, value, max]) => (
-            <li key={label}>
-              <span className="stats-meter-label">
-                <StatsIcon name={icon} />
-                {label}
-              </span>
-              <span className="stats-meter-progress">
-                <span>{t.stats.coverageValue(value, max)}</span>
-                <Meter value={value} max={max} />
-              </span>
-              <b>{max ? Math.round((value / max) * 100) : 0}%</b>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <CoverageCard words={hsk1} chars={chars} />
 
-      <section
-        className="study-card stats-card stats-characters"
-        aria-labelledby="stats-chars"
-      >
-        <SectionHeading
-          id="stats-chars"
-          icon="character"
-          title={t.stats.characters}
-        />
-        <dl className="stats-tiles stats-counts">
-          <Stat
-            icon="pencil"
-            label={t.stats.charsWritten}
-            value={chars.written}
-          />
-          <Stat
-            icon="star"
-            label={t.stats.charsMastered}
-            value={chars.mastered}
-          />
-        </dl>
-        <div className="stats-char-groups">
-          <div>
-            <h3>
-              <WriteIcon name="clock" />
-              {t.stats.recent}
-            </h3>
-            <CharList
-              chars={recentChars(progress, LIST_SIZE)}
-              empty={t.stats.recentEmpty}
-            />
-          </div>
-          <div>
-            <h3>
-              <WriteIcon name="bolt" />
-              {t.stats.weak}
-            </h3>
-            <CharList
-              chars={weakChars(progress, LIST_SIZE)}
-              empty={chars.written ? t.stats.weakEmpty : t.stats.recentEmpty}
-            />
-          </div>
-        </div>
-      </section>
+      <CharactersCard progress={progress} chars={chars} />
 
       <section
         className="study-card stats-card stats-review"
