@@ -9,6 +9,23 @@ const speechAvailable = canSpeak();
 // A cell that is a whole Chinese phrase in bold can be listened to.
 const PHRASE = /^\*\*([\p{Script=Han}，。！？、；：“”‘’…\s]+)\*\*$/u;
 
+function SpeakButton({ phrase }: { phrase: string }) {
+  return (
+    <button
+      type="button"
+      className="class-audio"
+      lang="en"
+      onClick={() => speakChinese(phrase)}
+      aria-label={t.listenCharacter(phrase)}
+    >
+      <WriteIcon name="volume" />
+    </button>
+  );
+}
+
+const spokenPhrase = (text: string) =>
+  speechAvailable ? PHRASE.exec(text)?.[1] : undefined;
+
 function TableCell({
   table,
   cell,
@@ -20,39 +37,34 @@ function TableCell({
 }) {
   const kind = table.columns[column];
   if (kind === 'hanzi') {
-    const phrase = speechAvailable ? PHRASE.exec(cell)?.[1] : undefined;
+    const phrase = spokenPhrase(cell);
     return (
       <div className="class-phrase">
         <span>
           <ClassText text={cell} />
         </span>
-        {phrase && (
-          <button
-            type="button"
-            className="class-audio"
-            lang="en"
-            onClick={() => speakChinese(phrase)}
-            aria-label={t.listenCharacter(phrase)}
-          >
-            <WriteIcon name="volume" />
-          </button>
-        )}
+        {phrase && <SpeakButton phrase={phrase} />}
       </div>
     );
   }
 
   // "**你呢？** · Nǐ ne? · А ты?": characters, pinyin and translation on their own lines.
   const example = kind === 'example' ? cell.split(' · ') : [];
-  if (example.length === 3)
+  if (example.length === 3) {
+    const phrase = spokenPhrase(example[0] ?? '');
     return (
       <div className="class-example">
-        <span>
-          <ClassText text={example[0] ?? ''} />
-        </span>
+        <div className="class-example-phrase">
+          <span>
+            <ClassText text={example[0] ?? ''} />
+          </span>
+          {phrase && <SpeakButton phrase={phrase} />}
+        </div>
         <span lang="zh-Latn-pinyin">{example[1]}</span>
         <span>{example[2]}</span>
       </div>
     );
+  }
   return <ClassText text={cell} />;
 }
 

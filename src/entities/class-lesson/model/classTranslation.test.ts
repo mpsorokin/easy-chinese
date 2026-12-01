@@ -6,6 +6,7 @@ import {
 } from '@/entities/class-lesson/model/classLessons.ts';
 import {
   canPracticeClass,
+  classTranslationParts,
   classTranslationQuestions,
   classTranslationWords,
 } from '@/entities/class-lesson/model/classTranslation.ts';
@@ -141,10 +142,40 @@ describe('classTranslationQuestions', () => {
 it('every class lesson with vocabulary can be practised', () => {
   for (const lesson of classLessons) {
     if (!lesson.sections.some(({ kind }) => kind === 'vocabulary')) continue;
-    const words = classTranslationWords(lesson);
-    expect(canPracticeClass(words)).toBe(true);
-    expect(canPracticeClass(words, 'listen-en')).toBe(true);
+    for (const words of classTranslationParts(classTranslationWords(lesson))) {
+      expect(canPracticeClass(words)).toBe(true);
+      expect(canPracticeClass(words, 'listen-en')).toBe(true);
+    }
   }
+});
+
+describe('classTranslationParts', () => {
+  const make = (count: number) =>
+    Array.from({ length: count }, (_, index) => ({
+      w: `字${index}`,
+      py: `zì${index}`,
+      en: `word ${index}`,
+    }));
+  const sizes = (count: number) =>
+    classTranslationParts(make(count)).map((part) => part.length);
+
+  it('keeps up to twenty words in one part', () => {
+    expect(sizes(5)).toEqual([5]);
+    expect(sizes(18)).toEqual([18]);
+    expect(sizes(20)).toEqual([20]);
+    expect(sizes(0)).toEqual([0]);
+  });
+
+  it('splits a longer list evenly into parts of at most twenty words', () => {
+    expect(sizes(21)).toEqual([11, 10]);
+    expect(sizes(40)).toEqual([20, 20]);
+    expect(sizes(53)).toEqual([18, 18, 17]);
+  });
+
+  it('keeps every word once, in lesson order', () => {
+    const words = make(53);
+    expect(classTranslationParts(words).flat()).toEqual(words);
+  });
 });
 
 it('includes the pronouns, professions, countries and nationalities from lesson 3', () => {

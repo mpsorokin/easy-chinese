@@ -84,7 +84,10 @@ export const isTranslationDirection = (
 ): value is TranslationDirection =>
   translationDirections.includes(value as TranslationDirection);
 
+// A lesson with more words than one round takes is practised in numbered parts (from 1).
 export const classTranslationPath = (
   lesson: number,
   direction: TranslationDirection,
-) => `${classPath(lesson)}/practice/${direction}`;
+  part?: number,
+) =>
+  `${classPath(lesson)}/practice/${direction}${part === undefined ? '' : `/${part}`}`;

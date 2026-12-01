@@ -195,6 +195,8 @@ export const t = {
     'en-zh': 'English → Chinese',
     'listen-en': 'Audio → English',
   },
+  classTranslationPart: (direction: string, part: string) =>
+    `${direction}, part ${part}`,
   classChooseTranslation: 'Choose the correct translation.',
   classSections: 'Lesson sections',
   classSectionsMenu: 'Sections',

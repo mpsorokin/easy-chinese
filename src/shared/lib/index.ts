@@ -2,6 +2,7 @@
 export * from './draw.ts';
 export * from './haptics.ts';
 export * from './plural.ts';
+export * from './roman.ts';
 export * from './speech.ts';
 export * from './staleBuild.ts';
 export * from './storage.ts';

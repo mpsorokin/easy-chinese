@@ -10,6 +10,13 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import type { ClassBlock } from '@/entities/class-lesson/model/classLessons.ts';
 import { classLessons } from '@/entities/class-lesson/model/classLessons.ts';
+import {
+  classTranslationParts,
+  classTranslationWords,
+  PART_MAX,
+} from '@/entities/class-lesson/model/classTranslation.ts';
+import { classTranslationPath } from '@/shared/config/paths.ts';
+import { romanNumeral } from '@/shared/lib/roman.ts';
 import MyClassesPage from '@/pages/my-classes/ui/MyClassesPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
 import {
@@ -140,4 +147,21 @@ it('links the last class back to the previous one only', () => {
     a.getAttribute('href'),
   );
   expect(links).toEqual([expect.stringContaining(String(previous.id))]);
+});
+
+it('splits the practice of a long class into numbered parts', () => {
+  renderClasses('/my-classes');
+  const long = classLessons.find(
+    (lesson) => classTranslationWords(lesson).length > PART_MAX,
+  );
+  if (!long) return;
+  const parts = classTranslationParts(classTranslationWords(long));
+  const name = t.classTranslationPart(
+    t.classTranslation['zh-en'],
+    romanNumeral(parts.length),
+  );
+  const links = screen
+    .getAllByRole('link', { name })
+    .map((link) => link.getAttribute('href'));
+  expect(links).toContain(classTranslationPath(long.id, 'zh-en', parts.length));
 });

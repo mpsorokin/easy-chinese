@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router';
 import { t } from '@/shared/i18n/index.ts';
+import { romanNumeral } from '@/shared/lib/index.ts';
+import { classPracticeKey, useProgress } from '@/entities/progress/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import family from '@/shared/art/lesson/level/family.webp';
@@ -17,6 +19,7 @@ import {
   classTranslationPath,
   readingPath,
   translationDirections,
+  type TranslationDirection,
 } from '@/shared/config/index.ts';
 import ClassBlocks from '@/pages/my-classes/ui/ClassBlocks.tsx';
 import ClassSectionNav from '@/pages/my-classes/ui/ClassSectionNav.tsx';
@@ -29,6 +32,7 @@ import {
 } from '@/entities/class-lesson/index.ts';
 import {
   canPracticeClass,
+  classTranslationParts,
   classTranslationWords,
 } from '@/entities/class-lesson/index.ts';
 import '@/pages/my-classes/ui/myClasses.css';
@@ -44,17 +48,91 @@ const sectionArt: Partial<Record<SectionKind, string>> = {
   dialogues: speaking,
   writing,
 };
+// The directions every part of a lesson can be practised in, and how many parts it has.
 const practiceModes = new Map(
   classLessons.map((lesson) => {
-    const words = classTranslationWords(lesson);
+    const parts = classTranslationParts(classTranslationWords(lesson));
     return [
       lesson.id,
-      translationDirections.filter((direction) =>
-        canPracticeClass(words, direction),
-      ),
+      {
+        parts: parts.length,
+        directions: translationDirections.filter((direction) =>
+          parts.every((words) => canPracticeClass(words, direction)),
+        ),
+      },
     ];
   }),
 );
+
+// One button per part: "Chinese → English II" when the lesson is practised in several.
+function PracticeLinks({
+  lesson,
+  direction,
+  parts,
+  results,
+}: {
+  lesson: ClassLesson;
+  direction: TranslationDirection;
+  parts: number;
+  results: Record<string, number>;
+}) {
+  return Array.from({ length: parts }, (_, index) => {
+    const score =
+      results[classPracticeKey(lesson.id, direction, index + 1)] ?? 0;
+    const numeral = parts > 1 ? romanNumeral(index + 1) : undefined;
+    return (
+      <Link
+        key={index}
+        className="class-action"
+        to={classTranslationPath(
+          lesson.id,
+          direction,
+          numeral ? index + 1 : undefined,
+        )}
+        aria-description={`${score} out of 5 stars`}
+        aria-label={
+          numeral
+            ? t.classTranslationPart(t.classTranslation[direction], numeral)
+            : t.classTranslation[direction]
+        }
+      >
+        <span className="class-action-icon" aria-hidden="true">
+          <WriteIcon name={direction === 'listen-en' ? 'volume' : 'book'} />
+        </span>
+        <span className="class-action-content">
+          <span className="class-action-title">
+            <span>
+              {direction === 'en-zh'
+                ? 'English'
+                : direction === 'listen-en'
+                  ? 'Audio'
+                  : 'Chinese'}{' '}
+              →
+            </span>
+            <span>
+              {direction === 'en-zh' ? 'Chinese' : 'English'}
+              {numeral && <span className="class-action-part"> {numeral}</span>}
+            </span>
+          </span>
+          <span
+            className="class-action-stars"
+            aria-label={`${score} out of 5 stars`}
+          >
+            {Array.from({ length: 5 }, (_, i) => (
+              <span
+                key={i}
+                className={i < score ? 'is-filled' : undefined}
+                aria-hidden="true"
+              >
+                ★
+              </span>
+            ))}
+          </span>
+        </span>
+      </Link>
+    );
+  });
+}
 
 function ClassCover({ lesson }: { lesson: ClassLesson }) {
   return (
@@ -69,6 +147,8 @@ function ClassCover({ lesson }: { lesson: ClassLesson }) {
 
 function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
   const titleId = `class-title-${lesson.id}`;
+  const practice = practiceModes.get(lesson.id);
+  const { progress } = useProgress();
 
   return (
     <article className="class-card" aria-labelledby={titleId}>
@@ -99,15 +179,14 @@ function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
           <WriteIcon name="layers" />
           {t.classLessonMaterial}
         </Link>
-        {practiceModes.get(lesson.id)?.map((direction) => (
-          <Link
-            className="class-action"
-            to={classTranslationPath(lesson.id, direction)}
+        {practice?.directions.map((direction) => (
+          <PracticeLinks
             key={direction}
-          >
-            {direction === 'listen-en' && <WriteIcon name="volume" />}
-            {t.classTranslation[direction]}
-          </Link>
+            lesson={lesson}
+            direction={direction}
+            parts={practice.parts}
+            results={progress.classPractice ?? {}}
+          />
         ))}
       </nav>
     </article>

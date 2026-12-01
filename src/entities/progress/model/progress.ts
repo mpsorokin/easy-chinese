@@ -39,6 +39,7 @@ export type Progress = {
   version: 2;
   chars: Record<string, CharProgress>;
   lessons: Record<string, LessonProgress>; // by lessonKey
+  classPractice?: Record<string, number>; // best score, 0 to 5, per class/direction/part
   journey?: Record<string, ExerciseProgress>; // by journeyKey
   srs?: Record<string, SrsEntry>; // by character or word
   daily?: Daily;
@@ -170,6 +171,17 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
   const chars =
     normalizeMap(raw.chars, keyMatches(SINGLE_CHAR), normalizeCharProgress) ??
     {};
+  const classPractice = normalizeMap(
+    raw.classPractice,
+    keyMatches(/^\d+:(zh-en|en-zh|listen-en):\d+$/),
+    (value) =>
+      typeof value === 'number' &&
+      Number.isInteger(value) &&
+      value >= 0 &&
+      value <= 5
+        ? value
+        : undefined,
+  );
   const journey = normalizeJourney(raw.journey);
   const srs = normalizeSrs(raw.srs);
   const history = normalizeHistory(raw.history);
@@ -177,6 +189,7 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     version: 2,
     chars,
     lessons: raw.version === 2 ? normalizeLessons(raw.lessons) : {},
+    ...(classPractice ? { classPractice } : {}),
     ...(journey ? { journey } : {}),
     ...(srs ? { srs } : {}),
     ...(isDaily(raw.daily) ? { daily: raw.daily } : {}),
@@ -339,5 +352,28 @@ export function lessonStatus(
     complete: done === COUNTED.length,
     started: results.length > 0,
     lastAt: Math.max(0, ...results.map((r) => r.at)),
+  };
+}
+
+export const classPracticeKey = (
+  lesson: number,
+  direction: string,
+  part: number,
+) => `${lesson}:${direction}:${part}`;
+
+export const classPracticeStars = (right: number, total: number) =>
+  total > 0 ? Math.ceil((Math.max(0, Math.min(right, total)) / total) * 5) : 0;
+
+export function recordClassPractice(
+  p: Progress,
+  key: string,
+  score: number,
+): Progress {
+  return {
+    ...p,
+    classPractice: {
+      ...p.classPractice,
+      [key]: Math.max(p.classPractice?.[key] ?? 0, score),
+    },
   };
 }

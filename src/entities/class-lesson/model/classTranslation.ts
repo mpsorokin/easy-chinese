@@ -137,6 +137,22 @@ export function classTranslationWords(lesson: ClassLesson): HskWord[] {
   return [...words.values()];
 }
 
+// A round covers at most this many words; a longer lesson is split into parts of even size.
+export const PART_MAX = 20;
+
+// The words of a lesson cut, in lesson order, into parts whose sizes differ by at most one.
+export function classTranslationParts(words: readonly HskWord[]): HskWord[][] {
+  const count = Math.max(1, Math.ceil(words.length / PART_MAX));
+  const parts: HskWord[][] = [];
+  let start = 0;
+  for (let index = 0; index < count; index++) {
+    const size = Math.ceil((words.length - start) / (count - index));
+    parts.push(words.slice(start, start + size));
+    start += size;
+  }
+  return parts;
+}
+
 type PracticeWord = HskWord & { variants?: string };
 
 // Homophones make one audible prompt and share a single answer option.

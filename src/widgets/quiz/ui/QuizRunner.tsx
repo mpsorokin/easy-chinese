@@ -31,6 +31,7 @@ export default function QuizRunner({
   onExit,
   exitLabel = t.quizToLesson,
   resultNote,
+  resultStars,
   manualNext = false,
 }: {
   questions: Question[];
@@ -43,6 +44,7 @@ export default function QuizRunner({
   onExit: () => void;
   exitLabel?: string;
   resultNote?: (right: number, total: number, grade: Grade) => ReactNode;
+  resultStars?: (right: number, total: number) => number;
   manualNext?: boolean;
 }) {
   const [i, setI] = useState(initialAnswers.length);
@@ -76,7 +78,11 @@ export default function QuizRunner({
     const mistakes = answers.filter((a) => !a.right);
     return (
       <div className="quiz-result">
-        <div className="quiz-result-stars">{stars(grade)}</div>
+        <div className="quiz-result-stars">
+          {resultStars
+            ? stars(resultStars(right, answers.length), 5)
+            : stars(grade)}
+        </div>
         <h2>{t.quizDone(grade)}</h2>
         <p>{t.quizScore(right, answers.length)}</p>
         {resultNote && (
