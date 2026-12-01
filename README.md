@@ -1,32 +1,58 @@
-# Easy Chinese — React + TypeScript + Vite
+# Easy Chinese
 
-## Run
+A small app for learning to read and write Chinese characters. You trace characters in a
+copybook, work through course lessons and HSK topics, take quizzes, read short stories aloud
+and keep track of the words you know. It installs on a phone like a native app and works
+offline.
 
-Node.js 22.22.2+, 24.15+ or 26+ (`engines` in `package.json`; jsdom needs these).
+Built with React, TypeScript and Vite.
+
+## Getting started
+
+You'll need Node.js 22.22.2+, 24.15+ or 26+. jsdom needs one of these versions, and they're
+also listed under `engines` in `package.json`.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Opens http://localhost:5173. The `Network: http://192.168.x.x:5173` line is the address for a phone on the same Wi-Fi network.
+Then open http://localhost:5173. Want to try it on your phone? Vite also prints a
+`Network: http://192.168.x.x:5173` line. Open that address on any device on the same Wi-Fi.
 
-## Build
+## Building
 
 ```bash
-npm run build     # static site in dist/, including the PWA
-npm run preview   # serve the build locally
+npm run build     # static site in dist/, PWA included
+npm run preview   # serve that build locally
 ```
 
-`vite-plugin-pwa` builds a standalone app (English, no orientation lock). PNG icons, `favicon.ico` and the Apple touch icon are generated from `public/icon.svg` and injected into the manifest and `index.html`. The manifest also has app-icon shortcuts (Continue, Free writing, My Vocabulary) and screenshots for Chrome's install dialog.
+The build is a full PWA (via `vite-plugin-pwa`): a standalone app in English with no
+orientation lock. You only maintain one icon, `public/icon.svg`. The PNG icons, `favicon.ico`
+and the Apple touch icon are generated from it at build time. The manifest also has app-icon
+shortcuts (Continue, Free writing, My Vocabulary) and screenshots for Chrome's install dialog.
 
-The service worker precaches the app shell, every page and every `public/hanzi/*.json`, so an installed build works offline from the first visit. The art (`*.webp`) and the worksheet PDF code (pdf-lib) are cached the first time they are used. Updates are silent: `src/app/appUpdates.ts` checks for a new service worker whenever the app is shown again and hourly, and the next page the learner opens is loaded in full with the new version. A lazy chunk of an old build that is gone after a deploy triggers one reload (`src/shared/lib/staleBuild.ts`).
+**Offline.** The service worker precaches the app shell, every page and every
+`public/hanzi/*.json`, so an installed app works offline from the very first visit. The bigger
+things are cached the first time they're used: the artwork (`*.webp`) and the worksheet PDF
+code (pdf-lib).
 
-The Home page offers to install the app (`features/install-app`): the browser's install dialog where there is one, the Share-menu steps on iPhone and iPad.
+**Updates.** Updates are silent, with no "new version available" popup.
+`src/app/appUpdates.ts` checks for a new service worker every time the app comes back to the
+foreground, and once an hour. The next page the learner opens then loads with the new version.
+Sometimes an open tab tries to load a lazy chunk from an old build that was removed by a
+deploy. In that case the page reloads once (`src/shared/lib/staleBuild.ts`).
 
-### Deploy
+**Install prompt.** The Home page offers to install the app (`features/install-app`). Browsers
+that have an install dialog get that dialog. On iPhone and iPad, where there isn't one, the card
+explains how to add the app from the Share menu.
 
-`.github/workflows/pages.yml` deploys `main` to GitHub Pages (built with `--base /<repo>/`, `404.html` as the router fallback). `.github/workflows/ci.yml` runs `npm run check` and `npm run build` on every push and pull request.
+### Deploying
+
+Pushing to `main` deploys to GitHub Pages (`.github/workflows/pages.yml`). The site is built
+with `--base /<repo>/`, and `404.html` serves as the router fallback.
+`.github/workflows/ci.yml` runs `npm run check` and `npm run build` on every push and pull
+request.
 
 ### Store images
 
@@ -35,22 +61,27 @@ npm run build && npm run screenshots   # public/screenshots/*.webp for the manif
 npm run shortcut-icons                 # public/shortcuts/*.png for the app-icon shortcuts
 ```
 
-Both write files that are committed; keep their names in sync with `vite.config.ts`.
+Both scripts write files that get committed. If you rename anything, update `vite.config.ts`
+too.
 
-## Checks
+## Checks and tests
+
+`npm run check` runs everything CI runs. The individual commands are below if you only need
+one:
 
 ```bash
 npm run check         # lint, lint:fsd, format:check, typecheck and test
 npm run lint          # oxlint
 npm run lint:fsd      # Steiger: Feature-Sliced Design rules
-npm run format:check  # oxfmt (no writes)
+npm run format:check  # oxfmt (doesn't write anything)
 npm run typecheck     # TypeScript (tsc -b)
 npm test              # Vitest
 npm run test:coverage # Vitest with V8 coverage (70% thresholds)
 npm run test:watch    # Vitest in watch mode
 ```
 
-Auto-fix lint: `npm run lint:fix`. Format: `npm run format`.
+`npm run lint:fix` fixes what the linter can fix on its own, and `npm run format` formats the
+code.
 
 ### End-to-end tests
 
@@ -60,17 +91,22 @@ npm run e2e                       # builds, serves with `vite preview`, runs e2e
 npm run e2e:ui                    # Playwright UI mode
 ```
 
-The suite covers the main flows (home, level tabs, character selection and PDF worksheet,
-copybook, course lessons and quizzes, topics, journey, vocabulary, reading, My Classes, stats,
-navigation, stored data, offline use) on a desktop and a mobile viewport. `e2e/fixtures.ts` seeds `hanzi:*` storage,
-seeds `Math.random`, fakes speech synthesis, answers quizzes from the saved round and draws
-characters along their stroke medians, so writing is checked with real strokes.
+The e2e suite goes through the app the way a learner would: home, the level tabs, picking
+characters and printing a worksheet, the copybook, course lessons and quizzes, topics, the
+journey, vocabulary, reading, My Classes, stats, navigation, saved data and offline use. It
+runs on a desktop and a mobile viewport.
 
-## Layout
+`e2e/fixtures.ts` makes all of this deterministic. It seeds the `hanzi:*` storage and
+`Math.random`, fakes speech synthesis, and answers quizzes from the saved round. It also draws
+characters along their real stroke medians, so writing is tested with actual strokes, not
+mocks.
 
-The app follows [Feature-Sliced Design](https://feature-sliced.design/): layers
-`app → pages → widgets → features → entities → shared`, each importing only from the layers
-below it. `npm run lint:fsd` ([Steiger](https://github.com/feature-sliced/steiger)) checks this.
+## How the code is organized
+
+The app follows [Feature-Sliced Design](https://feature-sliced.design/). There are six layers,
+`app → pages → widgets → features → entities → shared`, and each one may only import from the
+layers below it. `npm run lint:fsd` ([Steiger](https://github.com/feature-sliced/steiger))
+enforces this.
 
 ```
 src/
@@ -84,11 +120,23 @@ src/
     theme/                — ThemeProvider (light/dark/system)
     styles/base.css       — CSS variables, reset, .label/.status/.btn
   pages/                  — one slice per route screen
-    home, hsk-level (tabs: lessons, topics, journey, all characters), topic-lesson,
-    topic-exercise, course-lesson, course-exercise, course-lesson-run, course-quiz,
-    journey (practice, checkpoint, review rounds), copybook (copybook mode: useCopybook,
-    steps, CopybookSteps, SummaryOverlay, Controls, SettingsPanel), reading (StoryReader,
-    story audio), vocabulary, vocabulary-writing, stats, my-classes, class-translation
+    home/                 — home page
+    hsk-level/            — level tabs: lessons, topics, journey, all characters
+    topic-lesson/         — a topic and its exercises
+    topic-exercise/       — one topic exercise
+    course-lesson/        — a course lesson and its exercises
+    course-exercise/      — one course exercise (dialogue)
+    course-lesson-run/    — "Start lesson": the dialogues in a row, one per step
+    course-quiz/          — a quiz over one part of a lesson
+    journey/              — practice, checkpoint and review rounds
+    copybook/             — copybook mode: useCopybook, steps, CopybookSteps,
+                            SummaryOverlay, Controls, SettingsPanel
+    reading/              — StoryReader and story audio
+    vocabulary/           — My Vocabulary
+    vocabulary-writing/   — "Write the word" for one vocabulary word
+    stats/                — practice statistics
+    my-classes/           — teacher's lessons
+    class-translation/    — translation practice for a class
   widgets/                — composite blocks used by several pages
     quiz/                 — QuizPage, QuizRunner and the question types
     journey/              — journey map and the home-page journey card
@@ -144,75 +192,112 @@ pdf-exports/              — printed worksheets for the lessons and their layou
 e2e/                      — Playwright tests
 ```
 
-Imports inside `src/` use the `@/` alias for `src/`, set in `vite.config.ts` and
-`tsconfig.app.json`; `scripts/` uses relative paths.
+A few import rules:
 
-Every slice (and every `shared` segment) has an `index.ts` public API: import another slice
-only through it (`@/entities/hanzi/index.ts`), never a file inside it. Inside a slice, import
-files directly. An entity that needs another entity imports its API
-(`@/entities/exercise/@x/progress.ts`), which re-exports only what that entity uses.
-Each slice owns its localStorage keys in its own `*Store.ts` (all under the `hanzi:` prefix);
-`app/` holds none.
+- Inside `src/`, imports use the `@/` alias for `src/` (set in `vite.config.ts` and
+  `tsconfig.app.json`). `scripts/` uses relative paths.
+- Every slice, and every `shared` segment, has an `index.ts` that serves as its public API.
+  Import another slice only through it (`@/entities/hanzi/index.ts`), never through a file deep
+  inside it. Within a slice, import files directly.
+- When one entity needs another, it imports that entity's `@x` API
+  (`@/entities/exercise/@x/progress.ts`), which re-exports only the parts it actually uses.
+- Each slice owns its localStorage keys in its own `*Store.ts`, all under the `hanzi:` prefix.
+  `app/` doesn't keep any keys.
 
-## Add an exercise mode
+## Common tasks
 
-Create `src/pages/<mode>/` with a hook like `useCopybook` (state machine over `QuizCallbacks`
-and `WriterHandle` from `entities/hanzi/model/writer.ts`) and its components, export the page from
-its `index.ts`, then add a route for it in `src/app/router.tsx`.
+### Add an exercise mode
 
-## Add a teacher's lesson to My Classes
+Create `src/pages/<mode>/` with a hook like `useCopybook`. That hook is a state machine over
+`QuizCallbacks` and `WriterHandle` from `entities/hanzi/model/writer.ts`. Add the hook's
+components, export the page from the slice's `index.ts`, and add a route in
+`src/app/router.tsx`.
 
-Save a UTF-8 Markdown file as `private-lesson-content/lessonNN.md`. My Classes orders the
-files by number and uses the first heading (`# 汉字 · Pinyin · Урок N`) and first
-second-level heading for the lesson card. Other second-level headings become sections.
-Use paragraphs, lists and pipe tables for the material, and `### Ответы` to fold away
-the answer key. Static builds include these materials in the app.
+### Add a teacher's lesson to My Classes
 
-Translation practice uses the words and pinyin in the `Основная лексика` section.
-Add precise English glosses in `src/entities/class-lesson/model/classTranslation.ts` to include new words.
+Save the notes as a UTF-8 Markdown file named `private-lesson-content/lessonNN.md`.
+My Classes sorts the files by number. The lesson card is built from:
 
-## Add a lesson or an exercise
+- the first heading (`# 汉字 · Pinyin · Урок N`)
+- the first second-level heading
 
-A lesson is `src/entities/course/data/lesson<N>.ts`, exporting a `CourseLesson`; list it in `COURSE_LESSONS`
-in `src/entities/course/model/courseContent.ts`. An exercise is three edits in that file:
+Every other second-level heading becomes a section. Write the material as paragraphs, lists
+and pipe tables. A `### Ответы` heading folds the answer key away. These notes are bundled
+into static builds.
 
-1. `exercises` — append `'exerciseN'` (numbers run on with no gaps; there is no upper limit).
-2. `descriptions` — the card subtitle for `exerciseN`. Once a lesson has its own descriptions they must
-   cover every exercise (a test checks this), otherwise lesson 1's subtitles would show.
-3. `dialogues.exerciseN` — the lines. Each line is `{ segments, en }`; a segment is one character with
-   its pinyin (`{ t: '我', py: 'wǒ' }`) or text without a reading (`{ t: '，' }`, `{ t: 'AI' }`). A
-   number is one segment read in full: `{ t: '2026', py: 'èr líng èr liù' }`.
+Translation practice uses the words and pinyin from the `Основная лексика` section. A new
+word only shows up there once it has an English gloss. Add precise glosses in
+`src/entities/class-lesson/model/classTranslation.ts`.
 
-Pinyin conventions used across the course: 一 and 不 carry their sandhi tone (一个 yí gè, 一些 yì xiē,
-不是 bú shì), but 不 in A-不-A questions is neutral (去不去 qù bu qù); neutral tones as in the dictionary
-(喜欢 xǐ huan, 东西 dōng xi, 吧 ba); 个 is always gè; 儿 is ér (哪儿 nǎ ér); 1 in phone numbers is yāo.
+### Add a course lesson or exercise
 
-`parts` (the characters practised in writing and quizzes, 8–10 per part) is optional; without it the
-lesson practises the characters of its `words` as one part, or has no practice if it has no words. Card art is optional too: `src/entities/course/lib/courseExerciseArt.ts`.
+A lesson is a file, `src/entities/course/data/lesson<N>.ts`, that exports a `CourseLesson`.
+List it in `COURSE_LESSONS` in `src/entities/course/model/courseContent.ts`.
 
-## Add a Reading story
+Adding an exercise takes three edits in that file:
 
-In `src/entities/story/model/readingStories.ts`, separate words and punctuation with `|` and give each
-sentence its pinyin and English translation. Use `spoken` if text needs a separate
-reading for the speech (for example, pinyin written inside the Chinese). The `lessons` range
-links the story to the course. Add entries to `src/entities/vocabulary/model/vocabulary.ts` for words outside the
-HSK and course lists.
+1. **`exercises`**: append `'exerciseN'`. The numbers run on with no gaps, and there's no upper
+   limit.
+2. **`descriptions`**: the card subtitle for `exerciseN`. Once a lesson has its own descriptions,
+   they must cover every exercise, and a test checks this. Otherwise lesson 1's subtitles would
+   show up instead.
+3. **`dialogues.exerciseN`**: the lines. Each line is `{ segments, en }`. A segment is either one
+   character with its pinyin (`{ t: '我', py: 'wǒ' }`) or text with no reading (`{ t: '，' }`,
+   `{ t: 'AI' }`). A number is a single segment read in full:
+   `{ t: '2026', py: 'èr líng èr liù' }`.
 
-Stories have no audio files. The player reads each sentence aloud with the browser's
-speech synthesis (`speechSynthesis`, `src/shared/lib/speech.ts`), and the speed menu sets the
-speech rate. The voice depends on the browser and the system: without a Chinese voice it
-may sound wrong, and without speech synthesis the player is disabled.
+The whole course follows the same pinyin conventions:
 
-## Add characters
+- 一 and 不 carry their sandhi tone: 一个 yí gè, 一些 yì xiē, 不是 bú shì.
+- In A-不-A questions 不 is neutral: 去不去 qù bu qù.
+- Neutral tones follow the dictionary: 喜欢 xǐ huan, 东西 dōng xi, 吧 ba.
+- 个 is always gè.
+- 儿 is ér: 哪儿 nǎ ér.
+- 1 in phone numbers is yāo.
 
-1. Append to a deck in `src/entities/hanzi/data/decks/` (now `01-basic.json`): `{ "c": "水", "py": "shuǐ", "en": "water" }` (or add a new group).
-   A new deck is a new file there (an array of groups, same format); decks are ordered by file name.
-2. That is enough. `npm run dev` and `npm run build` regenerate stroke data themselves (or run `npm run data` by hand). Stroke data is not part of the JS bundle: each character is fetched as its own file (~0.5 KB) when opened. The source is the `hanzi-writer-data` package (~9000 characters).
+`parts` is optional. It lists the characters practised in writing and quizzes, 8–10 per part.
+Without it, the lesson practises the characters of its `words` as a single part, and a lesson
+with no words has no practice at all. Card art is optional too
+(`src/entities/course/lib/courseExerciseArt.ts`).
 
-## Easy to change
+### Add a Reading story
 
-- Step count and outline fade — `src/pages/copybook/model/steps.ts` (labels in `en.ts`, `t.steps`).
-- Star scoring — `src/entities/exercise/model/grading.ts`.
-- Copy — `src/shared/i18n/en.ts`.
-- Interface colors — variables at the top of `src/app/styles/base.css`; canvas and writing-cell colors — `src/shared/config/theme.ts`.
-- Quiz tuning (stroke width, animation speed) — `new HanziWriter(...)` in `src/entities/hanzi/ui/WritingCell.tsx`.
+Stories live in `src/entities/story/model/readingStories.ts`:
+
+- Separate words and punctuation with `|`.
+- Give each sentence its pinyin and an English translation.
+- If the text needs a different reading for speech, for example when pinyin is written inside
+  the Chinese, use `spoken`.
+- The `lessons` range links the story to the course.
+
+If a story uses words that aren't in the HSK or course lists, add them to
+`src/entities/vocabulary/model/vocabulary.ts`.
+
+Stories don't come with audio files. The player reads each sentence aloud with the browser's
+own speech synthesis (`speechSynthesis`, via `src/shared/lib/speech.ts`), and the speed menu
+sets the speech rate. So the voice depends on the browser and the OS. Without a Chinese voice
+it may sound off, and without speech synthesis at all the player is disabled.
+
+### Add characters
+
+1. Append the character to a deck in `src/entities/hanzi/data/decks/`. Right now there's one,
+   `01-basic.json`. An entry looks like `{ "c": "水", "py": "shuǐ", "en": "water" }`, and you
+   can also add a new group. A new deck is just a new file in that folder, an array of groups
+   in the same format. Decks are ordered by file name.
+2. That's it. `npm run dev` and `npm run build` regenerate the stroke data on their own, or you
+   can run `npm run data` by hand.
+
+Stroke data isn't part of the JS bundle. Each character is fetched as its own small file
+(~0.5 KB) when it's opened. The data comes from the `hanzi-writer-data` package, which has
+about 9000 characters.
+
+## Quick tweaks
+
+- **Copybook steps and how the outline fades**: `src/pages/copybook/model/steps.ts` (labels in
+  `en.ts`, under `t.steps`).
+- **Star scoring**: `src/entities/exercise/model/grading.ts`.
+- **Any interface text**: `src/shared/i18n/en.ts`.
+- **Colors**: interface colors are the variables at the top of `src/app/styles/base.css`.
+  Canvas and writing-cell colors are in `src/shared/config/theme.ts`.
+- **Quiz writing feel** (stroke width, animation speed): the `new HanziWriter(...)` call in
+  `src/entities/hanzi/ui/WritingCell.tsx`.
