@@ -185,4 +185,77 @@ describe('useCopybook', () => {
       kind: 'err',
     });
   });
+
+  it('names the step on start and the stroke just drawn', () => {
+    const { hook } = setup();
+    act(() => hook.result.current.handlers.onStart());
+    expect(hook.result.current.curStroke).toBe(0);
+    expect(hook.result.current.status).toEqual({
+      text: t.status.step(1, t.steps.faint.badge),
+      kind: '',
+    });
+
+    act(() =>
+      hook.result.current.handlers.onCorrect({
+        strokeNum: 0,
+        strokesRemaining: 1,
+      } as StrokeData),
+    );
+    expect(hook.result.current.curStroke).toBe(1);
+    expect(hook.result.current.status).toEqual({
+      text: t.status.correct(1, data.strokes.length),
+      kind: 'ok',
+    });
+
+    act(() =>
+      hook.result.current.handlers.onCorrect({
+        strokeNum: 1,
+        strokesRemaining: 0,
+      } as StrokeData),
+    );
+    expect(hook.result.current.status).toEqual({
+      text: t.status.lastCorrect,
+      kind: 'ok',
+    });
+  });
+
+  it('says when a stroke was drawn backwards, before any hint', () => {
+    const { hook } = setup();
+    act(() =>
+      hook.result.current.handlers.onMistake({
+        strokeNum: 2,
+        isBackwards: true,
+        mistakesOnStroke: 1,
+      } as StrokeData),
+    );
+    expect(hook.result.current.status).toEqual({
+      text: t.status.backwards,
+      kind: 'err',
+    });
+  });
+
+  it('showHint() does nothing once the exercise is finished', () => {
+    const { hook, writerRef } = setup();
+    for (let i = 0; i < STEPS.length; i++) completeStep(hook);
+    act(() => hook.result.current.showHint());
+    expect(writerRef.current.highlight).not.toHaveBeenCalled();
+    expect(hook.result.current.curStroke).toBe(-1);
+    expect(hook.result.current.status.text).toBe(t.status.summary);
+  });
+
+  it('showAnimation() in the middle keeps the step and the results', () => {
+    const { hook } = setup();
+    completeStep(hook, 1);
+    expect(hook.result.current.step).toBe(1);
+    act(() => hook.result.current.showAnimation());
+    expect(hook.result.current.status.text).toBe(t.status.watching);
+    act(() => {
+      vi.advanceTimersByTime(AFTER_ANIMATION_DELAY);
+    });
+    expect(hook.result.current.step).toBe(1);
+    expect(hook.result.current.results).toEqual([
+      { grade: 2, mistakes: 1, paths: [] },
+    ]);
+    expect(hook.result.current.active).toBe(true);
+  });
 });

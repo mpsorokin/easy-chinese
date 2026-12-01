@@ -119,6 +119,23 @@ describe('classTranslationQuestions', () => {
     ]);
     expect(they[0]?.options[they[0].answer]).toBe('they');
   });
+
+  it('keeps the full gloss when the short one is already an answer', () => {
+    const questions = classTranslationQuestions(
+      [
+        { w: '他', py: 'tā', en: 'person (male)' },
+        { w: '她', py: 'tā', en: 'person (female)' },
+        { w: '人', py: 'rén', en: 'person' },
+        { w: '水', py: 'shuǐ', en: 'water' },
+        { w: '茶', py: 'chá', en: 'tea' },
+      ],
+      'listen-en',
+    );
+    const homophones = questions.find(({ prompt }) => prompt === '他、她');
+    expect(homophones?.options[homophones.answer]).toBe(
+      'person (male) / person (female)',
+    );
+  });
 });
 
 it('every class lesson with vocabulary can be practised', () => {

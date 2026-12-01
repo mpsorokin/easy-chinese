@@ -12,7 +12,7 @@ import WriteWordQuestion from '@/widgets/quiz/ui/WriteWordQuestion.tsx';
 import '@/shared/ui/quiz.css';
 
 // By default a right answer moves on after this delay.
-const AUTO_NEXT_MS = 700;
+export const AUTO_NEXT_MS = 700;
 
 type Answer = QuizAnswer;
 

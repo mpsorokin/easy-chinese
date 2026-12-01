@@ -21,6 +21,7 @@ import {
   isInstalled,
   isIos,
   listenForInstallOffer,
+  promptInstall,
 } from '@/features/install-app/model/installOffer.ts';
 import InstallCard from '@/features/install-app/ui/InstallCard.tsx';
 import { t } from '@/shared/i18n/en.ts';
@@ -91,6 +92,18 @@ describe('platform checks', () => {
     window.matchMedia = vi.fn(() => ({ matches: true }) as MediaQueryList);
     expect(isInstalled(window)).toBe(true);
   });
+
+  it('counts an iPhone home-screen launch even without display-mode', () => {
+    const win = {
+      matchMedia: () => ({ matches: false }),
+      navigator: { standalone: true },
+    } as unknown as Window;
+    expect(isInstalled(win)).toBe(true);
+  });
+
+  it('does nothing when the browser has not offered to install', async () => {
+    await expect(promptInstall()).resolves.toBe(false);
+  });
 });
 
 describe('InstallCard', () => {
@@ -115,6 +128,18 @@ describe('InstallCard', () => {
       window.dispatchEvent(new Event('appinstalled'));
     });
     expect(screen.queryByRole('heading', { name: t.install.title })).toBeNull();
+  });
+
+  it('hides after the browser dialog is dismissed and can be offered again', async () => {
+    render(<InstallCard />);
+    const event = offerInstall('dismissed');
+    fireEvent.click(screen.getByRole('button', { name: t.install.button }));
+    await act(() => event.userChoice);
+    expect(event.prompt).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('heading', { name: t.install.title })).toBeNull();
+
+    offerInstall();
+    expect(screen.getByRole('heading', { name: t.install.title })).toBeTruthy();
   });
 
   it('shows the Share-menu steps on an iPhone', () => {
