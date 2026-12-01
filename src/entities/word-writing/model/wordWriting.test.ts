@@ -143,3 +143,31 @@ it('summarises known, learned and completed series', () => {
   });
   expect(bestWritingGrade(known)).toBeUndefined();
 });
+
+it('grades the short class series without counting it for the word', () => {
+  const journal: WordWritingJournal = { word, attempts: [] };
+  const words = openWriting(journal, 'class:1', 1, false, 'class-word');
+  writePass(journal, words.id, 0, 2);
+  updateWriting(journal, { id: words.id, pass: 1, character: 0 }, 3, {
+    mistakes: 1,
+  });
+  updateWriting(journal, { id: words.id, pass: 1, character: 1 }, 3, {
+    mistakes: 0,
+  });
+  expect(words).toMatchObject({ completedAt: 3, grade: 1 });
+
+  const clean = openWriting(journal, 'class:2', 4, false, 'class-word');
+  writePass(journal, clean.id, 0, 5);
+  writePass(journal, clean.id, 1, 6);
+  expect(clean).toMatchObject({ completedAt: 6, grade: 3 });
+  expect(bestWritingGrade(journal)).toBeUndefined();
+  expect(writingStatus(journal)).toBe('known');
+
+  const chars: WordWritingJournal = { word: '你', attempts: [] };
+  const series = openWriting(chars, 'class:3', 1, false, 'class-character');
+  for (let pass = 0; pass < 4; pass++)
+    updateWriting(chars, { id: series.id, pass, character: 0 }, 2 + pass, {
+      mistakes: pass === 3 ? 2 : 0,
+    });
+  expect(series).toMatchObject({ completedAt: 5, grade: 2 });
+});

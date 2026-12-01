@@ -131,6 +131,7 @@ export default function QuizRunner({
           key={i}
           q={q}
           round={roundId ? `${roundId}:${i}` : undefined}
+          mode={q.mode}
           onAnswer={answer}
         />
       )}

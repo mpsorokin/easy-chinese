@@ -197,6 +197,13 @@ export const t = {
   },
   classTranslationPart: (direction: string, part: string) =>
     `${direction}, part ${part}`,
+  classWriting: 'Writing',
+  classWritingPart: (part: string) => `Writing, part ${part}`,
+  classWritingInstruction:
+    'Write each character 4 times, then each longer word twice.',
+  classMistakes: 'Mistakes',
+  classMistakesCount: (n: number) => `Mistakes: ${count(n, 'word')}`,
+  classNoMistakes: 'No mistakes yet',
   classChooseTranslation: 'Choose the correct translation.',
   classSections: 'Lesson sections',
   classSectionsMenu: 'Sections',

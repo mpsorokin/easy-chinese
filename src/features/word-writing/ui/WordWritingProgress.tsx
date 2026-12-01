@@ -40,7 +40,7 @@ export default function WordWritingProgress({
         ))}
         <span>{t.wordWritingProgress(pass, total)}</span>
       </span>
-      {mode === 'reading' && chars.length > 1 && (
+      {mode !== 'standard' && chars.length > 1 && (
         <span className="quiz-character-progress">
           {t.wordWritingCharacters(
             pass * chars.length + character,

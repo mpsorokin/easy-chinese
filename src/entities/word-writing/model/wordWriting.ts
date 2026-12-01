@@ -7,6 +7,9 @@ import type { Grade } from '@/entities/exercise/@x/word-writing.ts';
 export const WORD_WRITING_OUTLINES = [0.7, 0.25, 0, 0, 0, 0, 0, 0] as const;
 // The shorter series started from a word in a story; it is not graded.
 const READING_WRITING_OUTLINES = [0.7, 0.25, 0, 0] as const;
+// The copybook of a class: each character four times, then each longer word twice.
+const CLASS_CHARACTER_OUTLINES = [0.7, 0.25, 0, 0] as const;
+const CLASS_WORD_OUTLINES = [0.25, 0] as const;
 
 // Clean repetitions from memory needed for three and two stars.
 const CLEAN_FOR_THREE_STARS = 5;
@@ -17,10 +20,23 @@ const CLEAN_FOR_TWO_STARS = 3;
 const MAX_PAST_ATTEMPTS = 30;
 const MAX_ROUNDS = 10;
 
-export type WordWritingMode = 'standard' | 'reading';
+export const WORD_WRITING_MODES = [
+  'standard',
+  'reading',
+  'class-character',
+  'class-word',
+] as const;
+export type WordWritingMode = (typeof WORD_WRITING_MODES)[number];
+
+const OUTLINES: Record<WordWritingMode, readonly number[]> = {
+  standard: WORD_WRITING_OUTLINES,
+  reading: READING_WRITING_OUTLINES,
+  'class-character': CLASS_CHARACTER_OUTLINES,
+  'class-word': CLASS_WORD_OUTLINES,
+};
 
 export const writingOutlines = (mode: WordWritingMode = 'standard') =>
-  mode === 'reading' ? READING_WRITING_OUTLINES : WORD_WRITING_OUTLINES;
+  OUTLINES[mode];
 
 type WritingPass = {
   // Stroke mistakes of each character of the word, in order.
@@ -158,11 +174,16 @@ export function wordWritingScore(attempt: WordWritingAttempt) {
   const clean = independent.filter(
     (pass) => !pass.assisted && pass.mistakes.every((n) => n === 0),
   ).length;
+  // A class series has one or two passes from memory: all clean for three stars, one
+  // for two.
+  const [forThree, forTwo] =
+    attempt.mode === 'standard'
+      ? [CLEAN_FOR_THREE_STARS, CLEAN_FOR_TWO_STARS]
+      : [independent.length, 1];
   const grade: Grade =
-    clean >= CLEAN_FOR_THREE_STARS &&
-    independent.every((pass) => !pass.assisted)
+    clean >= forThree && independent.every((pass) => !pass.assisted)
       ? 3
-      : clean >= CLEAN_FOR_TWO_STARS
+      : clean >= forTwo
         ? 2
         : 1;
   return {
@@ -210,10 +231,17 @@ export function updateWriting(
   return attempt;
 }
 
+// Only the full series counts for a word's best grade and status: the shorter ones are
+// graded just to score their round.
 function bestAttempt(journal: WordWritingJournal) {
   let best: WordWritingAttempt | undefined;
   for (const attempt of journal.attempts)
-    if (attempt.grade && attempt.grade > (best?.grade ?? 0)) best = attempt;
+    if (
+      attempt.mode === 'standard' &&
+      attempt.grade &&
+      attempt.grade > (best?.grade ?? 0)
+    )
+      best = attempt;
   return best;
 }
 
@@ -224,7 +252,12 @@ export function writingStatus(
   journal: WordWritingJournal | undefined,
 ): WritingStatus {
   const attempts = journal?.attempts ?? [];
-  if (attempts.some((attempt) => attempt.grade === 3)) return 'learned';
+  if (
+    attempts.some(
+      (attempt) => attempt.mode === 'standard' && attempt.grade === 3,
+    )
+  )
+    return 'learned';
   return attempts.some((attempt) => attempt.passes.length > 0)
     ? 'known'
     : 'new';

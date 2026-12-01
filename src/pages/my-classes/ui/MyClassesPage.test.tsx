@@ -15,7 +15,16 @@ import {
   classTranslationWords,
   PART_MAX,
 } from '@/entities/class-lesson/model/classTranslation.ts';
-import { classTranslationPath } from '@/shared/config/paths.ts';
+import {
+  addClassMistakes,
+  removeClassMistakes,
+  resetClassMistakes,
+} from '@/entities/class-lesson/model/classMistakes.ts';
+import {
+  classMistakesPath,
+  classTranslationPath,
+  classWritingPath,
+} from '@/shared/config/paths.ts';
 import { romanNumeral } from '@/shared/lib/roman.ts';
 import MyClassesPage from '@/pages/my-classes/ui/MyClassesPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
@@ -164,4 +173,29 @@ it('splits the practice of a long class into numbered parts', () => {
     .getAllByRole('link', { name })
     .map((link) => link.getAttribute('href'));
   expect(links).toContain(classTranslationPath(long.id, 'zh-en', parts.length));
+});
+
+it('opens the mistakes of a class once it has some', () => {
+  const lesson = classLessons[0]!;
+  resetClassMistakes();
+  renderClasses('/my-classes');
+  expect(screen.queryByRole('link', { name: /Mistakes/ })).toBeNull();
+  cleanup();
+
+  const word = classTranslationWords(lesson)[0]!.w;
+  act(() => addClassMistakes(lesson.id, [word, 'not a word']));
+  renderClasses('/my-classes');
+  const link = screen.getByRole('link', { name: /Mistakes: 1 word/ });
+  expect(link.getAttribute('href')).toBe(classMistakesPath(lesson.id));
+  act(() => removeClassMistakes(lesson.id, [word, 'not a word']));
+});
+
+it('links the copybook of every class', () => {
+  renderClasses('/my-classes');
+  const first = classLessons[0]!;
+  expect(
+    screen
+      .getAllByRole('link', { name: t.classWriting })
+      .map((link) => link.getAttribute('href')),
+  ).toContain(classWritingPath(first.id));
 });

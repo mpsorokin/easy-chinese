@@ -6,9 +6,11 @@ import {
 } from '@/entities/class-lesson/model/classLessons.ts';
 import {
   canPracticeClass,
+  classMistakeQuestions,
   classTranslationParts,
   classTranslationQuestions,
   classTranslationWords,
+  questionWords,
 } from '@/entities/class-lesson/model/classTranslation.ts';
 
 const lesson = parseClassLesson(
@@ -191,4 +193,28 @@ it('includes the pronouns, professions, countries and nationalities from lesson 
     ]),
   );
   expect(new Set(words.map(({ en }) => en)).size).toBe(words.length);
+});
+
+describe('classMistakeQuestions', () => {
+  const firstClass = classLessons.find(({ id }) => id === 1)!;
+  const all = classTranslationWords(firstClass);
+
+  it('asks each wrong word once, with wrong options from the whole lesson', () => {
+    const wrong = all.slice(0, 2);
+    const questions = classMistakeQuestions(wrong, all);
+    expect(questions).toHaveLength(2);
+    expect(questions.flatMap(({ item }) => questionWords(item)).sort()).toEqual(
+      wrong.map(({ w }) => w).sort(),
+    );
+    for (const q of questions) {
+      expect(q.options).toHaveLength(OPTIONS);
+      expect(new Set(q.options).size).toBe(OPTIONS);
+    }
+  });
+
+  it('names every homophone a listening question asks', () => {
+    const questions = classTranslationQuestions(all, 'listen-en');
+    const they = questions.find(({ hint }) => hint === 'tāmen');
+    expect(questionWords(they?.item)).toEqual(['他们', '她们', '它们']);
+  });
 });

@@ -81,6 +81,9 @@ export type BuildQuestion = {
 // Write a whole word by hand, several passes with a fading outline.
 export type WriteQuestion = {
   kind: 'write';
+  // The shorter series of a class copybook: a character four times, a word twice.
+  // The full series of eight repetitions without it.
+  mode?: 'class-character' | 'class-word';
   prompt: string; // the meaning
   hint: string; // pinyin
   answer: string; // the word

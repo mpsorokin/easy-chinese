@@ -54,9 +54,18 @@ describe('decks', () => {
     }
   });
 
-  it('generates exactly the stroke files needed for the decks and word writing', () => {
+  it('generates exactly the stroke files needed for the decks, word writing and classes', () => {
     const used = [...ALL, ...HSK1, ...PRESET_EXTRA_CHARS].map(({ c }) => c);
     used.push(...vocabulary.flatMap(({ w }) => [...w]));
+    // Every character of the class notes, for the class copybook.
+    const notes = 'private-lesson-content';
+    for (const file of fs.readdirSync(notes))
+      if (/^lesson.*\.md$/.test(file))
+        used.push(
+          ...[...fs.readFileSync(path.join(notes, file), 'utf8')].filter((c) =>
+            /\p{Script=Han}/u.test(c),
+          ),
+        );
     const expected = [...new Set(used.map(charFile))].sort();
     expect(fs.readdirSync(DATA_DIR).sort()).toEqual(expected);
   });

@@ -91,3 +91,14 @@ export const classTranslationPath = (
   part?: number,
 ) =>
   `${classPath(lesson)}/practice/${direction}${part === undefined ? '' : `/${part}`}`;
+
+// A round over the words of a class answered wrong in its practice.
+export const classMistakesPath = (lesson: number) =>
+  `${classPath(lesson)}/practice/mistakes`;
+
+// The copybook of a class keeps its stars beside the rounds' (classPracticeKey) as this.
+export const CLASS_WRITING = 'write';
+
+// The copybook of a class: its characters and words to write, by part like the rounds.
+export const classWritingPath = (lesson: number, part?: number) =>
+  `${classPath(lesson)}/write${part === undefined ? '' : `/${part}`}`;

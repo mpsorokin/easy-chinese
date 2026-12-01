@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 import {
   openWriting,
   updateWriting,
+  WORD_WRITING_MODES,
   type WordWritingAttempt,
   type WordWritingJournal,
   type WordWritingMode,
@@ -24,7 +25,7 @@ const isTime = (x: unknown) => x === undefined || typeof x === 'number';
 function isAttempt(x: unknown): x is WordWritingAttempt {
   if (!isObj(x) || !isCount(x.id) || typeof x.startedAt !== 'number')
     return false;
-  if (x.mode !== 'standard' && x.mode !== 'reading') return false;
+  if (!WORD_WRITING_MODES.includes(x.mode as WordWritingMode)) return false;
   if (!Array.isArray(x.rounds) || !x.rounds.every((r) => typeof r === 'string'))
     return false;
   if (!isObj(x.current) || !isCounts(x.current.mistakes)) return false;

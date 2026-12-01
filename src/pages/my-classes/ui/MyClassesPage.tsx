@@ -14,7 +14,10 @@ import people from '@/shared/art/lesson/level/people.webp';
 import speaking from '@/shared/art/lesson/level/speaking.webp';
 import writing from '@/shared/art/lesson/exercises/calligraphy.webp';
 import {
+  CLASS_WRITING,
   classesPath,
+  classMistakesPath,
+  classWritingPath,
   classPath,
   classTranslationPath,
   readingPath,
@@ -34,6 +37,7 @@ import {
   canPracticeClass,
   classTranslationParts,
   classTranslationWords,
+  useClassMistakes,
 } from '@/entities/class-lesson/index.ts';
 import '@/pages/my-classes/ui/myClasses.css';
 
@@ -56,6 +60,7 @@ const practiceModes = new Map(
       lesson.id,
       {
         parts: parts.length,
+        words: parts.flat().length,
         directions: translationDirections.filter((direction) =>
           parts.every((words) => canPracticeClass(words, direction)),
         ),
@@ -63,6 +68,68 @@ const practiceModes = new Map(
     ];
   }),
 );
+
+const lessonWords = new Map(
+  classLessons.map((lesson) => [
+    lesson.id,
+    new Set(classTranslationWords(lesson).map(({ w }) => w)),
+  ]),
+);
+
+function Stars({ score }: { score: number }) {
+  return (
+    <span className="class-action-stars" aria-label={`${score} out of 5 stars`}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <span
+          key={i}
+          className={i < score ? 'is-filled' : undefined}
+          aria-hidden="true"
+        >
+          ★
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// The class copybook, one button per part like the rounds.
+function WritingLinks({
+  lesson,
+  parts,
+  results,
+}: {
+  lesson: ClassLesson;
+  parts: number;
+  results: Record<string, number>;
+}) {
+  return Array.from({ length: parts }, (_, index) => {
+    const score =
+      results[classPracticeKey(lesson.id, CLASS_WRITING, index + 1)] ?? 0;
+    const numeral = parts > 1 ? romanNumeral(index + 1) : undefined;
+    return (
+      <Link
+        key={index}
+        className="class-action"
+        to={classWritingPath(lesson.id, numeral ? index + 1 : undefined)}
+        aria-description={`${score} out of 5 stars`}
+        aria-label={numeral ? t.classWritingPart(numeral) : t.classWriting}
+      >
+        <span className="class-action-icon" aria-hidden="true">
+          <WriteIcon name="brush" />
+        </span>
+        <span className="class-action-content">
+          <span className="class-action-title">
+            <span>
+              {t.classWriting}
+              {numeral && <span className="class-action-part"> {numeral}</span>}
+            </span>
+          </span>
+          <Stars score={score} />
+        </span>
+      </Link>
+    );
+  });
+}
 
 // One button per part: "Chinese → English II" when the lesson is practised in several.
 function PracticeLinks({
@@ -114,24 +181,44 @@ function PracticeLinks({
               {numeral && <span className="class-action-part"> {numeral}</span>}
             </span>
           </span>
-          <span
-            className="class-action-stars"
-            aria-label={`${score} out of 5 stars`}
-          >
-            {Array.from({ length: 5 }, (_, i) => (
-              <span
-                key={i}
-                className={i < score ? 'is-filled' : undefined}
-                aria-hidden="true"
-              >
-                ★
-              </span>
-            ))}
-          </span>
+          <Stars score={score} />
         </span>
       </Link>
     );
   });
+}
+
+// The words of the lesson answered wrong in its practice, to go over again.
+function MistakesLink({ lesson }: { lesson: ClassLesson }) {
+  const known = lessonWords.get(lesson.id);
+  const count = (useClassMistakes()[lesson.id] ?? []).filter((w) =>
+    known?.has(w),
+  ).length;
+  const content = (
+    <>
+      <span className="class-action-icon" aria-hidden="true">
+        <WriteIcon name="target" />
+      </span>
+      <span className="class-action-content">
+        <span className="class-action-title">{t.classMistakes}</span>
+        <span className="class-action-note">
+          {count ? t.classMistakesCount(count) : t.classNoMistakes}
+        </span>
+      </span>
+    </>
+  );
+  return count ? (
+    <Link
+      className="class-action class-action-mistakes"
+      to={classMistakesPath(lesson.id)}
+    >
+      {content}
+    </Link>
+  ) : (
+    <span className="class-action class-action-mistakes" aria-disabled="true">
+      {content}
+    </span>
+  );
 }
 
 function ClassCover({ lesson }: { lesson: ClassLesson }) {
@@ -188,6 +275,14 @@ function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
             results={progress.classPractice ?? {}}
           />
         ))}
+        {practice && practice.words > 0 && (
+          <WritingLinks
+            lesson={lesson}
+            parts={practice.parts}
+            results={progress.classPractice ?? {}}
+          />
+        )}
+        {practice?.directions.length ? <MistakesLink lesson={lesson} /> : null}
       </nav>
     </article>
   );

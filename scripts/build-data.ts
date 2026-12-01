@@ -86,11 +86,26 @@ function readPresetExtras(): string[] {
   return (list as unknown[]).map((it) => checkChar(PRESET_EXTRAS, it));
 }
 
+// Every character of the notes from classes: their words are written in the class copybook.
+const CLASS_NOTES_DIR = 'private-lesson-content';
+function readClassChars(): string[] {
+  if (!fs.existsSync(CLASS_NOTES_DIR)) return [];
+  return fs
+    .readdirSync(CLASS_NOTES_DIR)
+    .filter((f) => /^lesson.*\.md$/.test(f))
+    .flatMap((f) =>
+      [...fs.readFileSync(path.join(CLASS_NOTES_DIR, f), 'utf8')].filter((c) =>
+        /\p{Script=Han}/u.test(c),
+      ),
+    );
+}
+
 // The sources overlap; each character is written once.
 const chars = new Set([
   ...groups.flatMap((g) => g.items.map((it) => it.c)),
   ...readHskChars(),
   ...readPresetExtras(),
+  ...readClassChars(),
   // Vocabulary words are written character by character in "Write the word".
   ...[
     ...collectVocabulary(COURSE_LESSONS, [

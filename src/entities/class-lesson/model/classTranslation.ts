@@ -203,19 +203,25 @@ export const canPracticeClass = (
     ),
   ).size >= OPTIONS;
 
+// Asks every word once; the wrong options come from `pool` (by default the same words).
+// `item` names the asked words, joined by 、 when homophones share a question.
 export function classTranslationQuestions(
   words: readonly HskWord[],
   direction: TranslationDirection,
+  pool: readonly HskWord[] = words,
 ): ChoiceQuestion[] {
   const toChinese = direction === 'en-zh';
   const listening = direction === 'listen-en';
   const entries: readonly PracticeWord[] = listening
     ? listeningWords(words)
     : words;
+  const others: readonly PracticeWord[] = listening
+    ? listeningWords(pool)
+    : pool;
   return shuffle(entries).flatMap((word): ChoiceQuestion[] => {
     const right = toChinese ? word.w : word.en;
     const wrong = new Set(
-      entries
+      others
         .filter((other) => other.w !== word.w && other.en !== word.en)
         .map((other) => (toChinese ? other.w : other.en)),
     );
@@ -235,7 +241,24 @@ export function classTranslationQuestions(
         answer: options.indexOf(right),
         reveal: `${word.variants ?? word.w} · ${word.py} — ${word.en}`,
         audio: { text: word.w, afterAnswer: toChinese },
+        item: word.variants ?? word.w,
       },
     ];
   });
+}
+
+// The words a question asked (see `item` above).
+export const questionWords = (item: string | undefined) =>
+  item ? item.split('、') : [];
+
+// The mistakes round: each word once, read or recalled at random, with wrong options from
+// the whole lesson.
+export function classMistakeQuestions(
+  words: readonly HskWord[],
+  pool: readonly HskWord[],
+  rng: () => number = Math.random,
+): ChoiceQuestion[] {
+  return shuffle(words).flatMap((word) =>
+    classTranslationQuestions([word], rng() < 0.5 ? 'zh-en' : 'en-zh', pool),
+  );
 }

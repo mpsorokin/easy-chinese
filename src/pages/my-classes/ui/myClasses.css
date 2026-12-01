@@ -284,6 +284,17 @@
   opacity: 1;
 }
 
+.class-action-note {
+  color: var(--class-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.class-action-mistakes[aria-disabled='true'] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
 .class-action-part {
   color: var(--accent-strong);
   font-family: Georgia, 'Times New Roman', serif;
