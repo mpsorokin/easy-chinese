@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Commit messages
 
-Releases are cut by semantic-release (`.releaserc.json`, `.github/workflows/release.yml`).
+The version is bumped by semantic-release (`.releaserc.json`, `.github/workflows/release.yml`).
 It reads commit messages on `main` to pick the next version and write `CHANGELOG.md`, so every
 commit message must follow [Conventional Commits](https://www.conventionalcommits.org/).
 
@@ -27,7 +27,7 @@ commit message must follow [Conventional Commits](https://www.conventionalcommit
 
 ## Types and their effect on the version
 
-| Type       | Use for                                          | Release |
+| Type       | Use for                                          | Version |
 | ---------- | ------------------------------------------------ | ------- |
 | `feat`     | New user-visible feature, lesson, exercise, mode | minor   |
 | `fix`      | Bug fix, wrong pinyin/translation/data           | patch   |
@@ -40,7 +40,7 @@ commit message must follow [Conventional Commits](https://www.conventionalcommit
 | `ci`       | GitHub Actions workflows                         | none    |
 | `chore`    | Anything else that doesn't touch the app         | none    |
 
-Breaking change (major): add `!` after the type (`feat!: ...`) or a footer
+Breaking change (major version): add `!` after the type (`feat!: ...`) or a footer
 `BREAKING CHANGE: <what breaks and how to migrate>`. Use it for changes that lose or
 invalidate saved user progress (e.g. the `hanzi:` storage format).
 

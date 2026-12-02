@@ -1,8 +1,8 @@
-name: Release
+name: Version
 
 # Runs after CI passes on main. semantic-release reads the Conventional Commits
-# since the last tag, bumps the version, updates CHANGELOG.md, tags the commit
-# and publishes a GitHub release. The package is private, so nothing goes to npm.
+# since the last tag, bumps the version in package.json, updates CHANGELOG.md and
+# tags the commit. No GitHub release is created and nothing goes to npm.
 on:
   workflow_run:
     workflows: [CI]
@@ -10,16 +10,14 @@ on:
     branches: [main]
 
 permissions:
-  contents: write # push the release commit and tag
-  issues: write # comment on issues fixed by the release
-  pull-requests: write # comment on pull requests in the release
+  contents: write # push the version commit and tag
 
 concurrency:
-  group: release
+  group: version
   cancel-in-progress: false
 
 jobs:
-  release:
+  version:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +29,7 @@ jobs:
         with:
           node-version: 26 # semantic-release 26 needs Node >= 26.13
       # Installed here rather than in devDependencies: local development runs on Node 22/24.
-      - name: Release
+      - name: Bump version
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >-

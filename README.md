@@ -56,13 +56,13 @@ with `--base /<repo>/`, and `404.html` serves as the router fallback.
 `.github/workflows/ci.yml` runs `npm run check` and `npm run build` on every push and pull
 request.
 
-### Releases
+### Versioning
 
 When CI passes on `main`, `.github/workflows/release.yml` runs semantic-release
 (`.releaserc.json`). It reads the commits since the last tag, bumps the version in
-`package.json`, updates `CHANGELOG.md`, tags `vX.Y.Z` and publishes a GitHub release. `feat:`
-gives a minor release, `fix:`/`perf:` a patch, `!` or `BREAKING CHANGE:` a major; other types
-don't release. Commit messages must follow Conventional Commits — see
+`package.json`, updates `CHANGELOG.md` and tags `vX.Y.Z`. It doesn't create GitHub releases.
+`feat:` bumps the minor version, `fix:`/`perf:` the patch, `!` or `BREAKING CHANGE:` the major;
+other types leave the version as it is. Commit messages must follow Conventional Commits — see
 `.cursor/rules/commit-messages.mdc`.
 
 ### Store images
