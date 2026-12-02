@@ -1,0 +1,59 @@
+---
+description: Write commit messages in the Conventional Commits format (drives semantic-release)
+alwaysApply: true
+---
+
+# Commit messages
+
+Releases are cut by semantic-release (`.releaserc.json`, `.github/workflows/release.yml`).
+It reads commit messages on `main` to pick the next version and write `CHANGELOG.md`, so every
+commit message must follow [Conventional Commits](https://www.conventionalcommits.org/).
+
+## Format
+
+```
+<type>(<optional scope>): <summary>
+
+<optional body: what and why>
+
+<optional footer: BREAKING CHANGE: ..., Closes #12>
+```
+
+- Summary in English, imperative mood, lowercase start, no trailing period, at most ~72 chars:
+  `feat(lessons): add lesson 7 exercises`, not `Added new exercises.`
+- Scope is optional; use an area of the app: `lessons`, `reading`, `copybook`, `pwa`,
+  `worksheets`, `ci`, `deps`.
+- One logical change per commit. Don't mix a feature with unrelated refactoring.
+
+## Types and their effect on the version
+
+| Type       | Use for                                          | Release |
+| ---------- | ------------------------------------------------ | ------- |
+| `feat`     | New user-visible feature, lesson, exercise, mode | minor   |
+| `fix`      | Bug fix, wrong pinyin/translation/data           | patch   |
+| `perf`     | Performance improvement                          | patch   |
+| `refactor` | Code change with no behaviour change             | none    |
+| `style`    | Formatting only                                  | none    |
+| `test`     | Adding or fixing tests                           | none    |
+| `docs`     | README, docs/, comments                          | none    |
+| `build`    | Build scripts, Vite config, dependencies         | none    |
+| `ci`       | GitHub Actions workflows                         | none    |
+| `chore`    | Anything else that doesn't touch the app         | none    |
+
+Breaking change (major): add `!` after the type (`feat!: ...`) or a footer
+`BREAKING CHANGE: <what breaks and how to migrate>`. Use it for changes that lose or
+invalidate saved user progress (e.g. the `hanzi:` storage format).
+
+`chore(release): ...` commits are made by semantic-release itself; don't write them by hand.
+
+## Examples
+
+```
+feat(lessons): add lesson 8 with numbers and dates
+fix(pinyin): read 一 as yì before tone 1–3
+docs: describe the release workflow in README
+build(deps): bump vite to 8.4.0
+feat(storage)!: move progress to IndexedDB
+
+BREAKING CHANGE: progress saved in localStorage is not migrated.
+```
