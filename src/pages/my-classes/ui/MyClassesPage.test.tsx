@@ -11,6 +11,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest';
 import type { ClassBlock } from '@/entities/class-lesson/model/classLessons.ts';
 import { classLessons } from '@/entities/class-lesson/model/classLessons.ts';
 import {
+  canPracticeClass,
   classTranslationParts,
   classTranslationWords,
   PART_MAX,
@@ -25,6 +26,11 @@ import {
   classTranslationPath,
   classWritingPath,
 } from '@/shared/config/paths.ts';
+import { classPracticeKey } from '@/entities/progress/model/progress.ts';
+import {
+  _resetProgressCache,
+  _seedProgress,
+} from '@/entities/progress/model/progressStore.ts';
 import { romanNumeral } from '@/shared/lib/roman.ts';
 import MyClassesPage from '@/pages/my-classes/ui/MyClassesPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
@@ -58,6 +64,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   window.location.hash = '';
+  _resetProgressCache();
 });
 
 it('lists every class and a link to reading', () => {
@@ -188,6 +195,27 @@ it('opens the mistakes of a class once it has some', () => {
   const link = screen.getByRole('link', { name: /Mistakes: 1 word/ });
   expect(link.getAttribute('href')).toBe(classMistakesPath(lesson.id));
   act(() => removeClassMistakes(lesson.id, [word, 'not a word']));
+});
+
+it('shows the saved stars on a practice card', () => {
+  const practiced = classLessons.find((item) =>
+    canPracticeClass(classTranslationWords(item), 'zh-en'),
+  )!;
+  const parts = classTranslationParts(classTranslationWords(practiced)).length;
+  _seedProgress({
+    classPractice: { [classPracticeKey(practiced.id, 'zh-en', 1)]: 5 },
+  });
+  renderClasses('/my-classes');
+  const href = classTranslationPath(
+    practiced.id,
+    'zh-en',
+    parts > 1 ? 1 : undefined,
+  );
+  expect(
+    document
+      .querySelector(`a[href="${href}"]`)
+      ?.getAttribute('aria-description'),
+  ).toBe('5 out of 5 stars');
 });
 
 it('links the copybook of every class', () => {

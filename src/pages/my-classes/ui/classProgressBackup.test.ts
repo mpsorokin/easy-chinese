@@ -1,6 +1,9 @@
 // @vitest-environment jsdom
-import { beforeEach, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { _resetProgressCache } from '@/entities/progress/index.ts';
+import ClassProgressBackup from './ClassProgressBackup.tsx';
 import {
   exportClassProgress,
   importClassProgress,
@@ -9,6 +12,14 @@ import {
 beforeEach(() => {
   localStorage.clear();
   _resetProgressCache();
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:progress');
+  vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
 });
 
 it('round trips class progress and merges without touching other progress', () => {
@@ -52,6 +63,33 @@ it('round trips class progress and merges without touching other progress', () =
   expect(JSON.parse(localStorage.getItem('hanzi:classMistakes')!)).toEqual({
     '1': ['妈妈', '你好'],
   });
+});
+
+it('tells the learner when a backup was exported or imported', async () => {
+  render(createElement(ClassProgressBackup));
+  fireEvent.click(screen.getByRole('button', { name: 'Export progress' }));
+  expect(screen.getByRole('status').textContent).toBe('Progress exported.');
+
+  const input = document.querySelector('input[type="file"]')!;
+  fireEvent.change(input, {
+    target: {
+      files: [new File([exportClassProgress()], 'backup.json')],
+    },
+  });
+  expect(
+    await screen.findByText(
+      'Progress imported. Best scores and mistakes were combined.',
+    ),
+  ).toBeTruthy();
+
+  fireEvent.change(input, {
+    target: { files: [new File(['nope'], 'bad.json')] },
+  });
+  expect(
+    await screen.findByText(
+      'Could not import progress. Check that this is a valid My Classes backup.',
+    ),
+  ).toBeTruthy();
 });
 
 it('rejects invalid files without changing stored progress', () => {

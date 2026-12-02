@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
-import { expect, goOn, t, test } from './fixtures.ts';
+import { expect, goOn, readStorage, t, test } from './fixtures.ts';
 
 type ClassLessonApi = typeof import('@/entities/class-lesson/index.ts');
 
@@ -83,6 +83,13 @@ test.describe('my classes', () => {
     await expect(page.locator('.quiz-result')).toContainText(
       t.quizScore(total, total),
     );
+    const lesson = new URL(page.url()).pathname.match(
+      /\/my-classes\/(\d+)\/practice\/zh-en$/,
+    )?.[1];
+    const progress = await readStorage<{
+      classPractice?: Record<string, number>;
+    }>(page, 'progress');
+    expect(progress?.classPractice?.[`${lesson}:zh-en:1`]).toBe(5);
   });
 
   test('audio practice plays the word before the options open', async ({

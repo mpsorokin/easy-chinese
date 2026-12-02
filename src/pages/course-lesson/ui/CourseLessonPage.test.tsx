@@ -4,6 +4,8 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, describe, expect, it } from 'vitest';
 import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
 import { storySteps } from '@/entities/course/model/courseLessons.ts';
+import { storiesForLesson } from '@/entities/story/index.ts';
+import { readingStoryPath } from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { journeyKey } from '@/entities/progress/model/progress.ts';
 import { saveStory } from '@/entities/progress/model/sessionStore.ts';
@@ -41,6 +43,23 @@ it('uses the fallback when an illustration fails to load', () => {
     container.querySelector('[data-exercise="exercise15"] .course-lesson-art')
       ?.childElementCount,
   ).toBe(0);
+});
+
+it('links the stories that go with the lesson', () => {
+  const lesson = COURSE_LESSONS.find(
+    (item) => storiesForLesson(item.id).length > 0,
+  )!;
+  const container = renderLesson(lesson.id);
+  expect(container.querySelector('#course-reading-title')?.textContent).toBe(
+    t.relatedStories,
+  );
+  for (const story of storiesForLesson(lesson.id)) {
+    const link = container.querySelector(
+      `a[href="${readingStoryPath(story.id, lesson.id)}"]`,
+    );
+    expect(link?.textContent).toContain(story.titleZh);
+    expect(link?.textContent).toContain(story.titleEn);
+  }
 });
 
 describe('start lesson button', () => {

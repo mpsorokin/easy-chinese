@@ -33,6 +33,15 @@ test.describe('reading', () => {
       .getByRole('combobox', { name: t.wordStatusLabel(text) })
       .selectOption('known');
     await dialog.getByRole('button', { name: t.readingListenWord }).click();
+    await dialog.getByRole('button', { name: t.wordWritingStart }).click();
+    await expect(
+      dialog.getByRole('button', { name: t.readingBackToWord }),
+    ).toBeVisible();
+    await expect(dialog.locator('.writer-host')).toBeVisible();
+    await dialog.getByRole('button', { name: t.readingBackToWord }).click();
+    await expect(
+      dialog.getByRole('button', { name: t.readingListenWord }),
+    ).toBeVisible();
     await dialog.getByRole('button', { name: t.close }).click();
     await expect(dialog).toBeHidden();
 
