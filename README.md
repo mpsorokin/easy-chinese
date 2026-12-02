@@ -58,11 +58,11 @@ request.
 
 ### Versioning
 
-When CI passes on `main`, `.github/workflows/release.yml` runs semantic-release
-(`.releaserc.json`). It reads the commits since the last tag, bumps the version in
-`package.json`, updates `CHANGELOG.md` and tags `vX.Y.Z`. It doesn't create GitHub releases.
-`feat:` bumps the minor version, `fix:`/`perf:` the patch, `!` or `BREAKING CHANGE:` the major;
-other types leave the version as it is. Commit messages must follow Conventional Commits — see
+A git `post-commit` hook (`.githooks/post-commit` → `scripts/bump-version.ts`) bumps
+`"version"` in `package.json` and `package-lock.json` and amends it into the commit you just
+made. `feat:` bumps the minor version, `fix:`/`perf:` the patch, `!` or `BREAKING CHANGE:` the
+major; other types leave it as it is. No tags or releases. `npm install` turns the hook on
+(`prepare` sets `core.hooksPath`). Commit messages must follow Conventional Commits — see
 `.cursor/rules/commit-messages.mdc`.
 
 ### Store images
