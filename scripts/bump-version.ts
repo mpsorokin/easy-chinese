@@ -1,6 +1,7 @@
 // Run by .githooks/post-commit. Bumps "version" in package.json and package-lock.json from the
 // Conventional Commit type of the commit just made, and amends those files into it:
-// feat → minor, fix/perf → patch, `!` or a BREAKING CHANGE footer → major, anything else → none.
+// `!` or a BREAKING CHANGE footer → major, feat → minor, anything else (any type, or a message
+// without one) → patch. Every commit bumps.
 // No tags or releases. See .cursor/rules/commit-messages.mdc.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,13 +24,11 @@ function tryGit(...args: string[]): string | null {
 
 type Bump = 'major' | 'minor' | 'patch';
 
-function bumpFor(message: string): Bump | null {
+function bumpFor(message: string): Bump {
   const header = /^(\w+)(?:\([^)]*\))?(!)?: /.exec(message);
-  if (!header) return null;
-  if (header[2] || /^BREAKING[ -]CHANGE: /m.test(message)) return 'major';
-  if (header[1] === 'feat') return 'minor';
-  if (header[1] === 'fix' || header[1] === 'perf') return 'patch';
-  return null;
+  if (header?.[2] || /^BREAKING[ -]CHANGE: /m.test(message)) return 'major';
+  if (header?.[1] === 'feat') return 'minor';
+  return 'patch';
 }
 
 function next(version: string, bump: Bump): string {
@@ -59,9 +58,9 @@ if (busy.some((name) => existsSync(git('rev-parse', '--git-path', name))))
 
 const bump = bumpFor(git('log', '-1', '--format=%B'));
 const parentVersion = versionAt('HEAD~1');
-// No bump for this type, a root commit, or the commit already changes the version
+// A root commit, or the commit already changes the version
 // (this hook's own amend, or `git commit --amend` of a bumped commit).
-if (!bump || parentVersion === null || versionAt('HEAD') !== parentVersion)
+if (parentVersion === null || versionAt('HEAD') !== parentVersion)
   process.exit(0);
 
 if (tryGit('diff', '--quiet', '--', ...FILES) === null) {

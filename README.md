@@ -60,8 +60,8 @@ request.
 
 A git `post-commit` hook (`.githooks/post-commit` → `scripts/bump-version.ts`) bumps
 `"version"` in `package.json` and `package-lock.json` and amends it into the commit you just
-made. `feat:` bumps the minor version, `fix:`/`perf:` the patch, `!` or `BREAKING CHANGE:` the
-major; other types leave it as it is. No tags or releases. `npm install` turns the hook on
+made. Every commit bumps it: `!` or `BREAKING CHANGE:` the major version, `feat:` the minor,
+anything else (any other type, or no type) the patch. No tags or releases. `npm install` turns the hook on
 (`prepare` sets `core.hooksPath`). Commit messages must follow Conventional Commits — see
 `.cursor/rules/commit-messages.mdc`.
 
