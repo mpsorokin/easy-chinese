@@ -73,7 +73,10 @@ it('drops a word once the mistakes round is answered right', () => {
   renderPractice('/my-classes/1/practice/mistakes');
   const prompt = document.querySelector('.quiz-prompt-text')?.textContent;
   const answer = prompt === word.w ? word.en : word.w;
-  fireEvent.click(screen.getByRole('button', { name: answer, exact: true }));
+  const right = [...document.querySelectorAll('.quiz-option')].find(
+    (option) => option.textContent === answer,
+  )!;
+  fireEvent.click(right);
   expect(storedMistakes()).toEqual({});
 });
 
