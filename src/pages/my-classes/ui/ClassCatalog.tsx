@@ -21,6 +21,7 @@ import {
   type ClassLesson,
 } from '@/entities/class-lesson/index.ts';
 import ClassCover from '@/pages/my-classes/ui/ClassCover.tsx';
+import ClassProgressBackup from '@/pages/my-classes/ui/ClassProgressBackup.tsx';
 import ClassText from '@/pages/my-classes/ui/ClassText.tsx';
 
 // The directions every part of a lesson can be practised in, and how many parts it has.
@@ -250,6 +251,7 @@ export default function ClassCatalog() {
       <header className="classes-banner">
         <h1>{t.myClasses}</h1>
         <p>{t.myClassesDescription}</p>
+        <ClassProgressBackup />
       </header>
       {classLessons.length ? (
         <ul className="class-list" role="list">

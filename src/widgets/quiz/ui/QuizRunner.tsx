@@ -33,6 +33,7 @@ export default function QuizRunner({
   resultNote,
   resultStars,
   manualNext = false,
+  afterNext,
 }: {
   questions: Question[];
   roundId?: string;
@@ -46,6 +47,7 @@ export default function QuizRunner({
   resultNote?: (right: number, total: number, grade: Grade) => ReactNode;
   resultStars?: (right: number, total: number) => number;
   manualNext?: boolean;
+  afterNext?: (question: Question) => ReactNode;
 }) {
   const [i, setI] = useState(initialAnswers.length);
   const [answers, setAnswers] = useState<Answer[]>(initialAnswers);
@@ -165,6 +167,7 @@ export default function QuizRunner({
           {t.nextArrow}
         </button>
       )}
+      {current && afterNext?.(q)}
     </div>
   );
 }

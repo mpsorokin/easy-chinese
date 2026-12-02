@@ -18,6 +18,7 @@ import {
   classMistakes,
   questionWords,
   removeClassMistakes,
+  useClassMistakes,
   type ClassLesson,
 } from '@/entities/class-lesson/index.ts';
 import {
@@ -33,6 +34,22 @@ import {
 } from '@/entities/class-lesson/index.ts';
 import type { ChoiceQuestion } from '@/entities/exercise/index.ts';
 import '@/pages/class-translation/ui/classTranslation.css';
+
+function AddToMistakes({ word, lesson }: { word: string; lesson: number }) {
+  const mistakes = useClassMistakes();
+  const words = questionWords(word);
+  const added = words.every((item) => (mistakes[lesson] ?? []).includes(item));
+  return (
+    <button
+      type="button"
+      className="btn class-add-mistakes"
+      disabled={added}
+      onClick={() => addClassMistakes(lesson, words)}
+    >
+      {added ? t.classAddedToMistakes : t.classAddToMistakes}
+    </button>
+  );
+}
 
 // A practice round of a class: a translation direction over one part of its words, or
 // (without `direction`) the words answered wrong before. A wrong answer adds the asked
@@ -91,6 +108,11 @@ function ClassTranslationRound({
         key={round.id}
         questions={round.questions}
         manualNext
+        afterNext={(question) =>
+          question.item ? (
+            <AddToMistakes word={question.item} lesson={lesson.id} />
+          ) : null
+        }
         resultStars={(right, total) => classPracticeStars(right, total)}
         onAnswer={(question, right) => {
           const words = questionWords(question.item);

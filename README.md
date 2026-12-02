@@ -7,6 +7,8 @@ offline.
 
 Built with React, TypeScript and Vite.
 
+See [User flows](docs/user-flows/README.md) for learner journeys, saved progress and edge cases.
+
 ## Getting started
 
 You'll need Node.js 22.22.2+, 24.15+ or 26+. jsdom needs one of these versions, and they're

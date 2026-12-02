@@ -1,0 +1,36 @@
+# Reading and vocabulary
+
+## Read and listen to a story
+
+1. Open **Reading** (`/reading`) from Home and choose a story from a themed group. Its card
+   shows reading details and how much of its dictionary vocabulary you have marked as known.
+   Stories also open from related HSK lessons.
+2. Read at `/reading/{story}`. Toggle **Pinyin** and **English** independently. Use the audio
+   player to play or pause, jump to a sentence, repeat a sentence or change speed. You can also
+   start playback from an individual sentence.
+3. Select a dictionary word to open its card. Review the Chinese, pinyin and English gloss.
+   Choose **Listen** for Chinese pronunciation or **Write** to practice the word inside the
+   card. **Back to word** returns from writing to the word details.
+4. Change the status to **New**, **Learning** or **Known** to update the same word in **My
+   Vocabulary** and the story's coverage. Close the card to continue reading. A missing story
+   ID falls back to the library. A story opened from an associated lesson offers a link back
+   to that lesson.
+
+Playback uses the browser's speech synthesis. The reader shows a message if speech is
+unavailable. The word card can report a missing Chinese voice or a playback failure.
+
+## Find, mark or write a word
+
+1. Open **My Vocabulary** (`/vocabulary`) from Home or Reading. Search by Chinese, pinyin or
+   English and filter by word status and writing activity. If you already have words marked
+   **Learning**, that filter is selected when the page opens.
+2. Change a word's status in its row. If it disappears from the current filter, switch to its
+   new status or **All**. The status survives reload and is shared with Reading and Stats.
+3. Select **Write** or **Continue** on a word (`/vocabulary/write/{word}`). Complete the series
+   or resume the unfinished repetitions when you return. The writing result and history are
+   saved for that word.
+4. If there are no results, follow the empty-state action to clear your search or broaden the
+   filter that is hiding matches.
+
+Verification: [story navigation, audio and statuses](../../e2e/reading.spec.ts) and
+[vocabulary search and writing](../../e2e/vocabulary.spec.ts).

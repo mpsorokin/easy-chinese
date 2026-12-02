@@ -202,6 +202,8 @@ export const t = {
   classWritingInstruction:
     'Write each character 4 times, then each longer word twice.',
   classMistakes: 'Mistakes',
+  classAddToMistakes: 'Add to Mistakes',
+  classAddedToMistakes: 'Added to Mistakes',
   classMistakesCount: (n: number) => `Mistakes: ${count(n, 'word')}`,
   classNoMistakes: 'No mistakes yet',
   classChooseTranslation: 'Choose the correct translation.',

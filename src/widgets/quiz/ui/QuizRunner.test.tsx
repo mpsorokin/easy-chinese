@@ -64,6 +64,24 @@ const choice = (prompt: string): Question => ({
 const tap = (text: string) =>
   fireEvent.click(screen.getByRole('button', { name: text }));
 
+it('speaks the Chinese word from an English prompt before an answer is selected', () => {
+  vi.spyOn(speech, 'canSpeak').mockReturnValue(true);
+  const speak = vi
+    .spyOn(speech, 'speakChinese')
+    .mockImplementation(() => undefined);
+  run({
+    kind: 'choice',
+    mode: 'toWord',
+    prompt: 'to buy',
+    options: ['买', '做', '喜欢', '工作'],
+    answer: 0,
+    reveal: '买',
+    audio: { text: '买' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /listen/i }));
+  expect(speak).toHaveBeenCalledWith('买');
+});
+
 it('picks every character of the word from the tiles', () => {
   const onFinish = run({
     kind: 'build',

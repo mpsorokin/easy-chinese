@@ -173,7 +173,7 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     {};
   const classPractice = normalizeMap(
     raw.classPractice,
-    keyMatches(/^\d+:(zh-en|en-zh|listen-en):\d+$/),
+    keyMatches(/^\d+:(zh-en|en-zh|listen-en|write):\d+$/),
     (value) =>
       typeof value === 'number' &&
       Number.isInteger(value) &&

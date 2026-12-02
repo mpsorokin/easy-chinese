@@ -698,3 +698,36 @@
     display: none;
   }
 }
+.class-backup {
+  margin-top: 20px;
+  max-width: 62ch;
+}
+
+.class-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.class-backup-actions button {
+  min-height: 42px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--accent-strong);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.class-backup-actions button:hover {
+  border-color: var(--accent);
+  background: var(--class-accent-wash);
+}
+
+.class-backup p {
+  margin: 8px 0 0;
+  color: var(--class-muted);
+  font-size: 0.875rem;
+}

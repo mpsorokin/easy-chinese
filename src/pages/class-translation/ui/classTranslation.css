@@ -268,3 +268,16 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.class-translation-page .class-add-mistakes {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--quiz-edge);
+  background: var(--quiz-surface);
+  color: var(--quiz-ink);
+}
+
+.class-translation-page .class-add-mistakes:disabled {
+  opacity: 0.75;
+  cursor: default;
+}

@@ -199,6 +199,14 @@ describe('classMistakeQuestions', () => {
   const firstClass = classLessons.find(({ id }) => id === 1)!;
   const all = classTranslationWords(firstClass);
 
+  it('allows hearing the Chinese answer before selecting an English-to-Chinese answer', () => {
+    const [question] = classMistakeQuestions(all.slice(0, 1), all, () => 1);
+    if (!question || !all[0]) throw new Error('Expected a practice question');
+    expect(question.mode).toBe('toWord');
+    expect(question.audio).toEqual({ text: all[0].w });
+    expect(question.options[question.answer]).toBe(all[0].w);
+  });
+
   it('asks each wrong word once, with wrong options from the whole lesson', () => {
     const wrong = all.slice(0, 2);
     const questions = classMistakeQuestions(wrong, all);

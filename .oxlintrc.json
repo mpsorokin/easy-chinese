@@ -12,6 +12,7 @@
     "es2026": true
   },
   "ignorePatterns": [
+    "docs/user-flows/**",
     "dist/**",
     "public/hanzi/**",
     ".lesson-reference-tmp/**",

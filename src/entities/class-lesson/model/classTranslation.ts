@@ -157,6 +157,13 @@ export function classMistakeQuestions(
   rng: () => number = Math.random,
 ): ChoiceQuestion[] {
   return shuffle(words).flatMap((word) =>
-    classTranslationQuestions([word], rng() < 0.5 ? 'zh-en' : 'en-zh', pool),
+    classTranslationQuestions(
+      [word],
+      rng() < 0.5 ? 'zh-en' : 'en-zh',
+      pool,
+    ).map((question) => ({
+      ...question,
+      audio: { text: word.w },
+    })),
   );
 }
