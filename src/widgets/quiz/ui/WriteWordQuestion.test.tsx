@@ -7,7 +7,7 @@ import {
   waitFor,
 } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { wordWriteQuestion } from '@/entities/exercise/model/index.ts';
+import { wordWriteQuestion } from '@/entities/practice/model/exercises.ts';
 import { writingStatus } from '@/entities/word-writing/model/wordWriting.ts';
 import WriteWordQuestion from '@/widgets/quiz/ui/WriteWordQuestion.tsx';
 import WordWritingPractice from '@/features/word-writing/ui/WordWritingPractice.tsx';

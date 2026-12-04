@@ -16,6 +16,15 @@ import type { PrintState } from '@/features/worksheet/ui/PrintDialog.tsx';
 // What the print dialog is open for: the characters and the level label used in the PDF.
 type PrintJob = { chars: string[]; level: string; meta: string };
 
+// The PDF code (pdf-lib) loads only when a worksheet is printed. Kept outside the hook:
+// React Compiler cannot compile a hook with an import() expression in it.
+const loadPdfTools = () =>
+  Promise.all([
+    import('@/features/worksheet/lib/worksheetPdf.ts'),
+    import('@/features/worksheet/lib/savePdf.ts'),
+    import('@/features/worksheet/lib/textImage.ts'),
+  ]);
+
 // Print dialog state shared by the selection tray and the ready-made sets: which characters
 // are being printed, the persisted worksheet options and the build/save status.
 export function useWorksheetPrint(level: LevelData) {
@@ -28,13 +37,13 @@ export function useWorksheetPrint(level: LevelData) {
   );
 
   // label: level shown in the PDF; meta: the line under the dialog title.
-  const open = (
-    chars: string[],
-    label = level.id,
-    meta = t.printMeta(chars.length),
-  ) => {
+  const open = (chars: string[], label?: string, meta?: string) => {
     setPrintState({ status: 'idle' });
-    setJob({ chars, level: label, meta });
+    setJob({
+      chars,
+      level: label ?? level.id,
+      meta: meta ?? t.printMeta(chars.length),
+    });
   };
   const close = () => setJob(null);
 
@@ -43,11 +52,9 @@ export function useWorksheetPrint(level: LevelData) {
     if (!job) return;
     setPrintState({ status: 'loading' });
     try {
-      const [data, pdf, save, text] = await Promise.all([
+      const [data, [pdf, save, text]] = await Promise.all([
         Promise.all<CharacterJson>(job.chars.map(loadCharData)),
-        import('@/features/worksheet/lib/worksheetPdf.ts'),
-        import('@/features/worksheet/lib/savePdf.ts'),
-        import('@/features/worksheet/lib/textImage.ts'),
+        loadPdfTools(),
       ]);
       const rows = job.chars.flatMap((c, i) => {
         const entry = presetEntry(c);

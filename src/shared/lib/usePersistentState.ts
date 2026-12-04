@@ -1,9 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { Normalizer, Store } from '@/shared/lib/storage.ts';
 
-// useState backed by a store key: read (and normalized) once, written back on every change,
-// and (with sync) re-read when another tab writes the key, so tabs don't overwrite each
-// other's data. Turn sync off for per-tab state such as the open character.
+type SetValue<T> = (next: T | ((prev: T) => T)) => void;
+
+const ownTab = () => () => {};
+
+// useState backed by a store key. By default every reader of the key, in this tab and in
+// others, sees the same value (see storage.ts), so a setting changed in one place shows up
+// everywhere. Turn sync off for per-tab state such as the open character: the component
+// then keeps its own copy and only writes it back.
 export function usePersistentState<
   Schema extends Record<string, unknown>,
   K extends keyof Schema & string,
@@ -16,17 +21,31 @@ export function usePersistentState<
     initial,
   }: {
     sync?: boolean;
-    // Used instead of the stored value on mount (and then stored).
+    // Per-tab state only: used instead of the stored value on mount (and then stored).
     initial?: Schema[K];
   } = {},
-) {
-  const [value, setValue] = useState(() =>
-    initial !== undefined ? initial : store.get(key, normalize),
+): readonly [Schema[K], SetValue<Schema[K]>] {
+  const stored = store.key(key, normalize);
+  const shared = useSyncExternalStore(
+    sync ? stored.subscribe : ownTab,
+    stored.get,
   );
-  useEffect(() => store.set(key, value), [store, key, value]);
+  const [own, setOwn] = useState(() =>
+    initial !== undefined ? initial : stored.get(),
+  );
+  // The per-tab copy is written back whenever it changes (and once on mount, for `initial`).
   useEffect(() => {
-    if (!sync) return;
-    return store.subscribe(key, () => setValue(store.get(key, normalize)));
-  }, [store, key, normalize, sync]);
-  return [value, setValue] as const;
+    if (!sync) stored.set(own);
+  }, [sync, stored, own]);
+
+  const set: SetValue<Schema[K]> = (next) => {
+    if (!sync) setOwn(next);
+    else
+      stored.set(
+        typeof next === 'function'
+          ? (next as (prev: Schema[K]) => Schema[K])(stored.get())
+          : next,
+      );
+  };
+  return [sync ? shared : own, set] as const;
 }

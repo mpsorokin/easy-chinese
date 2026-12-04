@@ -3,11 +3,11 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { HSK1_LEVEL } from '@/entities/hanzi/model/hsk.ts';
-import { dayKey } from '@/entities/progress/model/daily.ts';
+import { dayKey } from '@/entities/practice/model/daily.ts';
 import {
   _resetProgressCache,
   _seedProgress,
-} from '@/entities/progress/model/progressStore.ts';
+} from '@/entities/practice/model/progressStore.ts';
 import HomePage from '@/pages/home/ui/HomePage.tsx';
 import { levelCharsPath, lessonPath } from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';

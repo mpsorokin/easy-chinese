@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
-import { wordWriteQuestion } from '@/entities/exercise/index.ts';
+import { wordWriteQuestion } from '@/entities/practice/index.ts';
 import { WriteWordQuestion } from '@/widgets/quiz/index.ts';
 import { ThemeControl } from '@/features/toggle-theme/index.ts';
 import { WordWritingHistory } from '@/features/word-writing/index.ts';

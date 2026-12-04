@@ -16,7 +16,7 @@ import {
 import { STEPS } from '@/pages/copybook/model/steps.ts';
 import { NEXT_STEP_DELAY } from '@/pages/copybook/model/useCopybook.ts';
 import type { AttemptComplete } from '@/entities/hanzi/model/writer.ts';
-import { _resetProgressCache } from '@/entities/progress/model/progressStore.ts';
+import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { CourseCopybookScreen } from '@/pages/copybook/ui/CopybookScreen.tsx';
 

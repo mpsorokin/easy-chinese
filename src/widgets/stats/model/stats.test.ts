@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { DAY_MS } from '@/entities/progress/model/srs.ts';
+import { DAY_MS } from '@/entities/practice/model/srs.ts';
 import {
   emptyProgress,
+  normalizeProgress,
+  type Progress,
+} from '@/entities/practice/model/progress.ts';
+import {
   gainXp,
   logActivity,
-  normalizeProgress,
   recordAttempt,
-  type Progress,
-} from '@/entities/progress/model/progress.ts';
+} from '@/entities/practice/model/progressUpdates.ts';
 import {
   activityCalendar,
   activityLevel,

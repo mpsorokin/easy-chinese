@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OPTIONS } from '@/entities/exercise/model/index.ts';
+import { OPTIONS } from '@/entities/practice/model/exercises.ts';
 import {
   classLessons,
   parseClassLesson,

@@ -5,13 +5,13 @@ import {
   DAILY_GOAL,
   currentStreak,
   todayXp,
-} from '@/entities/progress/index.ts';
+} from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { Meter } from '@/shared/ui/index.ts';
 import { journeyPath } from '@/shared/config/index.ts';
-import type { Progress } from '@/entities/progress/index.ts';
-import { loadSessions } from '@/entities/progress/index.ts';
-import { isDone, placeJourney } from '@/entities/journey/index.ts';
+import type { Progress } from '@/entities/practice/index.ts';
+import { loadSessions } from '@/entities/practice/index.ts';
+import { isDone, placeJourney } from '@/features/journey/index.ts';
 import {
   continueLabel,
   stepTitle,

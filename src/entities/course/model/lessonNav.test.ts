@@ -3,10 +3,12 @@ import type { LevelData } from '@/entities/hanzi/model/hsk.ts';
 import {
   emptyProgress,
   lessonKey,
+} from '@/entities/practice/model/progress.ts';
+import {
   recordAttempt,
   recordLesson,
-} from '@/entities/progress/model/progress.ts';
-import type { Progress } from '@/entities/progress/model/progress.ts';
+} from '@/entities/practice/model/progressUpdates.ts';
+import type { Progress } from '@/entities/practice/model/progress.ts';
 import {
   continueIndex,
   lessonsDone,

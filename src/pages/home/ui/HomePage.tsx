@@ -3,10 +3,9 @@ import { Link } from 'react-router';
 import { hskSelectionKey, hskStore } from '@/features/worksheet/index.ts';
 import { lessonStore } from '@/entities/course/index.ts';
 import { HSK_LEVELS, HSK1_LEVEL } from '@/entities/hanzi/index.ts';
-import { vocabulary } from '@/entities/vocabulary/index.ts';
-import { currentStreak } from '@/entities/progress/index.ts';
+import { currentStreak } from '@/entities/practice/index.ts';
 import { useWordStatuses } from '@/entities/vocabulary/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
+import { useProgress } from '@/entities/practice/index.ts';
 import { usePersistentState } from '@/shared/lib/index.ts';
 import { Meter } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
@@ -171,7 +170,9 @@ export default function HomePage() {
           <span className="home-level-meta">
             {t.stats.homeMeta(
               currentStreak(progress.daily, now),
-              vocabulary.filter(({ w }) => statuses[w] === 'known').length,
+              // Counted from the statuses alone: the catalogue holds every lesson
+              // and story, too much to load for one number on the first page.
+              Object.values(statuses).filter((s) => s === 'known').length,
               Object.keys(progress.chars).length,
             )}
           </span>

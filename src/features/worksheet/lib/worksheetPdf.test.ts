@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import type { CharacterJson } from 'hanzi-writer';
 import { hskEntry, wordsWith } from '@/entities/hanzi/model/hsk.ts';
-import { charFile } from '@/entities/hanzi/lib/charFile.ts';
+import { charPack } from '@/entities/hanzi/lib/charPack.ts';
 import { buildWorksheetPdf } from '@/features/worksheet/lib/worksheetPdf.ts';
 import type {
   RenderText,
@@ -26,9 +26,13 @@ const rows = (chars: string): WorksheetRow[] =>
   Array.from(chars).map((c) => {
     const entry = hskEntry(c);
     if (!entry) throw new Error(`not in HSK 1: ${c}`);
-    const data = JSON.parse(
-      readFileSync(`public/hanzi/${charFile(c)}`, 'utf8'),
-    ) as CharacterJson;
+    const data = (
+      JSON.parse(readFileSync(`public/hanzi/${charPack(c)}`, 'utf8')) as Record<
+        string,
+        CharacterJson
+      >
+    )[c];
+    if (!data) throw new Error(`no stroke data: ${c}`);
     return { entry, words: wordsWith(c), strokes: data.strokes };
   });
 

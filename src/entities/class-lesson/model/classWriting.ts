@@ -4,7 +4,7 @@ import {
   wordSyllables,
   wordWriteQuestion,
   type WriteQuestion,
-} from '@/entities/exercise/@x/class-lesson.ts';
+} from '@/entities/practice/@x/class-lesson.ts';
 import {
   extraEntry,
   hskEntry,

@@ -1,5 +1,6 @@
 // Public API of shared/lib.
 export * from './draw.ts';
+export * from './guards.ts';
 export * from './haptics.ts';
 export * from './plural.ts';
 export * from './roman.ts';

@@ -1,4 +1,4 @@
-import type { WriteQuestion } from '@/entities/exercise/index.ts';
+import type { WriteQuestion } from '@/entities/practice/index.ts';
 import type { WordWritingMode } from '@/entities/word-writing/index.ts';
 import Prompt from '@/widgets/quiz/ui/Prompt.tsx';
 import { WordWritingPractice } from '@/features/word-writing/index.ts';

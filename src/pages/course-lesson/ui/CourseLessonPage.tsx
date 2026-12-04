@@ -6,15 +6,15 @@ import {
   storySteps,
 } from '@/entities/course/index.ts';
 import { storiesForLesson } from '@/entities/story/index.ts';
-import { availableExercises } from '@/entities/exercise/index.ts';
-import type { ExerciseId } from '@/entities/exercise/index.ts';
+import { availableExercises } from '@/entities/practice/index.ts';
+import type { ExerciseId } from '@/entities/practice/index.ts';
 import {
   courseLessonKey,
   journeyKey,
   lessonResults,
-} from '@/entities/progress/index.ts';
-import { loadSessions } from '@/entities/progress/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
+} from '@/entities/practice/index.ts';
+import { useSavedStoryStep } from '@/entities/practice/index.ts';
+import { useProgress } from '@/entities/practice/index.ts';
 import {
   COURSE_LEVEL,
   courseExercisePath,
@@ -41,6 +41,10 @@ export default function CourseLessonPage() {
   const { progress } = useProgress();
   const navigate = useNavigate();
   const openCopybook = useOpenCopybook();
+  // The dialogues left mid-way (here or on the journey map) resume at the step reached.
+  const storedStep = useSavedStoryStep(
+    level && lesson ? journeyKey(level.id, lesson.id, 'story') : '',
+  );
   if (!level) return <Navigate to="/" replace />;
   if (!lesson) return <Navigate to={levelLessonsPath(level.id)} replace />;
 
@@ -55,11 +59,10 @@ export default function CourseLessonPage() {
   const available = lesson.exercises.filter((exercise) =>
     isExerciseReady(lesson, exercise),
   ).length;
-  // The dialogues left mid-way (here or on the journey map) resume at the step reached.
   // A saved step past the end (the dialogues changed since) starts over.
-  const stored = loadSessions().story[journeyKey(level.id, lesson.id, 'story')];
   const steps = storySteps(lesson).length;
-  const saved = stored && stored.step <= steps ? stored : undefined;
+  const savedStep =
+    storedStep !== undefined && storedStep <= steps ? storedStep : undefined;
   const stories = level.id === COURSE_LEVEL ? storiesForLesson(lesson.id) : [];
 
   return (
@@ -88,9 +91,9 @@ export default function CourseLessonPage() {
         <div className="course-lesson-start">
           <Link
             className="course-lesson-start-button"
-            to={courseRunPath(level.id, lesson.id, saved?.step ?? 1)}
+            to={courseRunPath(level.id, lesson.id, savedStep ?? 1)}
           >
-            {saved ? t.continueLesson(saved.step, steps) : t.startLesson}
+            {savedStep ? t.continueLesson(savedStep, steps) : t.startLesson}
           </Link>
         </div>
       )}

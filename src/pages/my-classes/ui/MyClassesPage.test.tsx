@@ -26,11 +26,11 @@ import {
   classTranslationPath,
   classWritingPath,
 } from '@/shared/config/paths.ts';
-import { classPracticeKey } from '@/entities/progress/model/progress.ts';
+import { classPracticeKey } from '@/entities/practice/model/progress.ts';
 import {
   _resetProgressCache,
   _seedProgress,
-} from '@/entities/progress/model/progressStore.ts';
+} from '@/entities/practice/model/progressStore.ts';
 import { romanNumeral } from '@/shared/lib/roman.ts';
 import MyClassesPage from '@/pages/my-classes/ui/MyClassesPage.tsx';
 import { t } from '@/shared/i18n/en.ts';

@@ -1,5 +1,5 @@
 // The "Write the word" journal of every word, stored under `hanzi:wordWriting` and shared
-// by every reader of the tab (see sharedValue).
+// by every reader of the tab (see storage.ts).
 import { useSyncExternalStore } from 'react';
 import {
   openWriting,
@@ -11,24 +11,22 @@ import {
   type WritingAction,
   type WritingPosition,
 } from '@/entities/word-writing/model/wordWriting.ts';
-import { createStore, sharedValue } from '@/shared/lib/index.ts';
+import { createStore, isRecord } from '@/shared/lib/index.ts';
 
 export type WordWritingJournals = Partial<Record<string, WordWritingJournal>>;
 
-const isObj = (x: unknown): x is Record<string, unknown> =>
-  x !== null && typeof x === 'object' && !Array.isArray(x);
 const isCount = (x: unknown) => Number.isInteger(x) && (x as number) >= 0;
 const isCounts = (x: unknown): x is number[] =>
   Array.isArray(x) && x.every(isCount);
 const isTime = (x: unknown) => x === undefined || typeof x === 'number';
 
 function isAttempt(x: unknown): x is WordWritingAttempt {
-  if (!isObj(x) || !isCount(x.id) || typeof x.startedAt !== 'number')
+  if (!isRecord(x) || !isCount(x.id) || typeof x.startedAt !== 'number')
     return false;
   if (!WORD_WRITING_MODES.includes(x.mode as WordWritingMode)) return false;
   if (!Array.isArray(x.rounds) || !x.rounds.every((r) => typeof r === 'string'))
     return false;
-  if (!isObj(x.current) || !isCounts(x.current.mistakes)) return false;
+  if (!isRecord(x.current) || !isCounts(x.current.mistakes)) return false;
   if (!isTime(x.completedAt) || !isTime(x.abandonedAt)) return false;
   if (x.grade !== undefined && x.grade !== 1 && x.grade !== 2 && x.grade !== 3)
     return false;
@@ -36,7 +34,7 @@ function isAttempt(x: unknown): x is WordWritingAttempt {
     Array.isArray(x.passes) &&
     x.passes.every(
       (pass) =>
-        isObj(pass) &&
+        isRecord(pass) &&
         isCounts(pass.mistakes) &&
         typeof pass.assisted === 'boolean' &&
         typeof pass.completedAt === 'number',
@@ -46,11 +44,11 @@ function isAttempt(x: unknown): x is WordWritingAttempt {
 
 // A journal with a broken attempt is dropped whole: its positions would not line up.
 function normalize(raw: unknown): WordWritingJournals {
-  if (!isObj(raw)) return {};
+  if (!isRecord(raw)) return {};
   return Object.fromEntries(
     Object.entries(raw).filter(
       ([word, journal]) =>
-        isObj(journal) &&
+        isRecord(journal) &&
         journal.word === word &&
         Array.isArray(journal.attempts) &&
         journal.attempts.every(isAttempt),
@@ -58,11 +56,9 @@ function normalize(raw: unknown): WordWritingJournals {
   ) as WordWritingJournals;
 }
 
-const journals = sharedValue(
-  createStore<{ wordWriting: WordWritingJournals }>('hanzi:'),
-  'wordWriting',
-  normalize,
-);
+const journals = createStore<{ wordWriting: WordWritingJournals }>(
+  'hanzi:',
+).key('wordWriting', normalize);
 
 export const useWordWritingJournals = () =>
   useSyncExternalStore(journals.subscribe, journals.get);

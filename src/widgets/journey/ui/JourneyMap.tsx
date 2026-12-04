@@ -5,11 +5,11 @@ import {
   DAILY_GOAL,
   currentStreak,
   todayXp,
-} from '@/entities/progress/index.ts';
+} from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import type { Progress } from '@/entities/progress/index.ts';
-import { loadSessions } from '@/entities/progress/index.ts';
-import { placeJourney } from '@/entities/journey/index.ts';
+import type { Progress } from '@/entities/practice/index.ts';
+import { loadSessions } from '@/entities/practice/index.ts';
+import { placeJourney } from '@/features/journey/index.ts';
 import { continueLabel } from '@/widgets/journey/lib/journeyLabels.ts';
 import JourneyRegion from '@/widgets/journey/ui/JourneyRegion.tsx';
 import '@/shared/ui/journey.css';

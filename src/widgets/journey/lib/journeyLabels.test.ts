@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PlacedNode } from '@/entities/journey/index.ts';
+import type { PlacedNode } from '@/features/journey/index.ts';
 import {
   GLYPH,
   continueLabel,

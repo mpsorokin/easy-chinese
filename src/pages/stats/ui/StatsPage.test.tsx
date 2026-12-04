@@ -2,8 +2,8 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { dayKey } from '@/entities/progress/model/daily.ts';
-import { _resetProgressCache } from '@/entities/progress/model/progressStore.ts';
+import { dayKey } from '@/entities/practice/model/daily.ts';
+import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
 import StatsPage from '@/pages/stats/ui/StatsPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
 

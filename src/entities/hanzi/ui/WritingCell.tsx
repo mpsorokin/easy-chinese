@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useImperativeHandle,
   useLayoutEffect,
@@ -29,6 +30,37 @@ const writerColors = (colors: WritingColors, outline: number) => ({
     outline >= 1 ? colors.outlineSolid : rgba(colors.outlineRgb, outline),
 });
 const padFor = (size: number) => Math.round(size * 0.06);
+
+type DocumentListener = Parameters<Document['addEventListener']>;
+
+// HanziWriter adds `mouseup` and `touchend` listeners to `document` in its constructor and
+// has no way to remove them, so every unmounted cell would stay reachable from `document`
+// (with its SVG) and keep answering every touch. Record what `create` adds there, and
+// return a function that removes it.
+function trackDocumentListeners<T>(create: () => T): [T, () => void] {
+  const added: DocumentListener[] = [];
+  const own = Object.getOwnPropertyDescriptor(document, 'addEventListener');
+  // An own property shadows Document.prototype's method; deleting it restores the original.
+  Object.defineProperty(document, 'addEventListener', {
+    configurable: true,
+    value: (...args: DocumentListener) => {
+      added.push(args);
+      Document.prototype.addEventListener.apply(document, args);
+    },
+  });
+  try {
+    const value = create();
+    return [
+      value,
+      () => {
+        for (const args of added) document.removeEventListener(...args);
+      },
+    ];
+  } finally {
+    if (own) Object.defineProperty(document, 'addEventListener', own);
+    else Reflect.deleteProperty(document, 'addEventListener');
+  }
+}
 
 type WritingCellProps = QuizCallbacks & {
   ref?: Ref<WriterHandle>;
@@ -161,28 +193,34 @@ export default function WritingCell(props: WritingCellProps) {
     if (!host || !cell) return;
     const { clientWidth: width, clientHeight: height } = cell;
     const { colors, outline } = paletteRef.current;
-    const w = new HanziWriter(host, {
-      width,
-      height,
-      padding: padFor(height),
-      renderer: 'svg',
-      showCharacter: false,
-      showOutline: true,
-      radicalColor: null,
-      ...writerColors(colors, outline),
-      drawingWidth: Math.max(14, Math.round(height / 22)),
-      highlightCompleteColor: colors.good,
-      ...animationSpeeds(1),
-      charDataLoader: (c) => loadCharData(c),
-      // Without this handler HanziWriter rethrows, and its later calls throw synchronously.
-      onLoadCharDataError: (err) => {
-        loadFailedRef.current = true;
-        console.error(err);
-      },
-    });
+    const [w, removeDocumentListeners] = trackDocumentListeners(
+      () =>
+        new HanziWriter(host, {
+          width,
+          height,
+          padding: padFor(height),
+          renderer: 'svg',
+          showCharacter: false,
+          showOutline: true,
+          radicalColor: null,
+          ...writerColors(colors, outline),
+          drawingWidth: Math.max(14, Math.round(height / 22)),
+          highlightCompleteColor: colors.good,
+          ...animationSpeeds(1),
+          charDataLoader: (c) => loadCharData(c),
+          // Without this handler HanziWriter rethrows, and its later calls throw synchronously.
+          onLoadCharDataError: (err) => {
+            loadFailedRef.current = true;
+            console.error(err);
+          },
+        }),
+    );
     writerRef.current = w;
     return () => {
       w.cancelQuiz();
+      // Stops a running Show or Hint animation, which would otherwise keep its frames going.
+      w._renderState?.cancelAll();
+      removeDocumentListeners();
       host.innerHTML = '';
       writerRef.current = null;
       loadedRef.current = null;
@@ -296,6 +334,13 @@ export default function WritingCell(props: WritingCellProps) {
     return () => el.removeEventListener('touchmove', stop);
   }, []);
 
+  // Stable, so the grid is redrawn only when its look or size changes, not on every stroke.
+  const drawCellGrid = useCallback(
+    (ctx: CanvasRenderingContext2D, s: number) =>
+      drawGrid(ctx, s, gridKind, colors.gridRgb, 0.55, height),
+    [gridKind, colors.gridRgb, height],
+  );
+
   return (
     <div className="cell" ref={cellRef}>
       <CanvasCell
@@ -303,9 +348,7 @@ export default function WritingCell(props: WritingCellProps) {
         height={height}
         className="grid"
         aria-hidden="true"
-        draw={(ctx, s) =>
-          drawGrid(ctx, s, gridKind, colors.gridRgb, 0.55, height)
-        }
+        draw={drawCellGrid}
       />
       <div ref={hostRef} className="writer-host" />
       {children}

@@ -17,7 +17,7 @@ test('after the first visit the app works without a network', async ({
   await context.setOffline(true);
 
   // A full load of a page never opened online: its chunk and the stroke data of 你
-  // (public/hanzi/*.json) come from the precache.
+  // (its pack in public/hanzi/) come from the precache.
   await page.goto(selectionWritePath('1', ['你']));
   await expect(page.getByText(t.strokeCount(7))).toBeVisible();
   await expect(page.getByText(t.errorTitle)).toHaveCount(0);

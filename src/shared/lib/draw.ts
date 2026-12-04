@@ -67,6 +67,20 @@ export function toCharSpace(
   ctx.scale(1, -1);
 }
 
+// Parsed paths per stroke list. A character's stroke data is loaded once and kept, so its
+// array is a stable key; the stroke-order strip fills every stroke of a character in each of
+// its cells, and parsing the SVG paths again each time is the expensive part.
+const parsed = new WeakMap<readonly string[], Path2D[]>();
+
+function strokePaths(strokes: readonly string[]): Path2D[] {
+  let paths = parsed.get(strokes);
+  if (!paths) {
+    paths = strokes.map((d) => new Path2D(d));
+    parsed.set(strokes, paths);
+  }
+  return paths;
+}
+
 // Fills strokes [from, to) given as SVG path strings.
 export function fillStrokes(
   ctx: CanvasRenderingContext2D,
@@ -76,7 +90,7 @@ export function fillStrokes(
   color: string,
 ) {
   ctx.fillStyle = color;
-  for (const d of strokes.slice(from, to)) ctx.fill(new Path2D(d));
+  for (const path of strokePaths(strokes).slice(from, to)) ctx.fill(path);
 }
 
 // Draws the user's finger paths (arrays of {x, y} in character space).

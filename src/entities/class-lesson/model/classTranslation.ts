@@ -2,9 +2,9 @@ import {
   OPTIONS,
   shuffle,
   type ChoiceQuestion,
-} from '@/entities/exercise/@x/class-lesson.ts';
+} from '@/entities/practice/@x/class-lesson.ts';
 import { HSK1_LEVEL } from '@/entities/hanzi/@x/class-lesson.ts';
-import type { HskWord } from '@/entities/hanzi/@x/class-lesson.ts';
+import type { HskWord } from '@/shared/content/index.ts';
 import type { ClassLesson } from '@/entities/class-lesson/model/classLessons.ts';
 import { classGlosses } from '@/entities/class-lesson/model/classGlosses.ts';
 import { type TranslationDirection } from '@/shared/config/index.ts';

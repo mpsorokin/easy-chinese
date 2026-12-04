@@ -1,6 +1,6 @@
 import { stars, t } from '@/shared/i18n/index.ts';
 import type { CharEntry } from '@/entities/hanzi/index.ts';
-import type { FinalGrade } from '@/entities/exercise/index.ts';
+import type { FinalGrade } from '@/entities/practice/index.ts';
 import '@/pages/copybook/ui/copybook.css';
 
 // Result card shown over the writing cell after the last step.

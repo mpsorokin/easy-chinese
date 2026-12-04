@@ -1,0 +1,35 @@
+// localStorage keys owned by the progress feature (same `hanzi:` prefix as the rest of the app).
+import { normalizeBest } from '@/entities/practice/model/grading.ts';
+import type { BestGrades } from '@/entities/practice/model/grading.ts';
+import { createStore } from '@/shared/lib/index.ts';
+import {
+  emptyProgress,
+  migrateBestGrades,
+  normalizeProgress,
+} from '@/entities/practice/model/progress.ts';
+import type { Progress } from '@/entities/practice/model/progress.ts';
+
+type ProgressStorage = {
+  progress: Progress;
+  best: BestGrades; // legacy (pre-v1): read once for migration, never written or deleted
+};
+
+const progressStore = createStore<ProgressStorage>('hanzi:');
+
+// Normalizer for the `progress` key: valid v1 data, otherwise migrated legacy best grades.
+export const loadProgress = (raw: unknown): Progress =>
+  normalizeProgress(raw) ??
+  migrateBestGrades(progressStore.get('best', normalizeBest));
+
+// One copy per tab, shared by every reader (see storage.ts).
+const progress = progressStore.key('progress', loadProgress);
+
+export const getProgress = progress.get;
+export const subscribeProgress = progress.subscribe;
+export const updateProgress = progress.update;
+// Tests only: forget the in-memory copy.
+export const _resetProgressCache = progress.reset;
+// Tests only: save progress as an earlier session would have.
+export const _seedProgress = (seed: Partial<Progress>): void => {
+  progress.set({ ...emptyProgress(), ...seed });
+};

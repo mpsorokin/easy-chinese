@@ -32,7 +32,6 @@
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--card) 96%, transparent);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(8px);
 }
 
 .journey-streak,

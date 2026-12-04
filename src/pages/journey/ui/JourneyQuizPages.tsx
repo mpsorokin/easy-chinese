@@ -1,18 +1,18 @@
 import { Navigate } from 'react-router';
 import { coursePart } from '@/entities/course/index.ts';
-import type { Grade } from '@/entities/exercise/index.ts';
+import type { Grade } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 import { journeyPath } from '@/shared/config/index.ts';
 import { useCourseParams, useLevelParam } from '@/entities/course/index.ts';
-import { PASS_GRADE, XP, journeyKey } from '@/entities/progress/index.ts';
-import { getProgress } from '@/entities/progress/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
+import { PASS_GRADE, XP, journeyKey } from '@/entities/practice/index.ts';
+import { getProgress } from '@/entities/practice/index.ts';
+import { saveStep } from '@/entities/practice/index.ts';
 import {
   REVIEW_MAX,
   reviewItems,
   reviewKey,
-} from '@/entities/journey/index.ts';
+} from '@/features/journey/index.ts';
 import {
   checkpointQuiz,
   practiceQuiz,
@@ -30,7 +30,6 @@ const xpNote = (right: number, _total: number, grade: Grade) =>
 // '/hsk/<level>/journey/practice/<lesson>/<part>': a mixed round over one part.
 export function JourneyPracticePage() {
   const { level, lesson, part } = useCourseParams();
-  const { recordStep } = useProgress();
   if (!level) return <Navigate to="/" replace />;
   const back = journeyPath(level.id);
   if (!lesson || !coursePart(lesson, part)?.length)
@@ -44,7 +43,7 @@ export function JourneyPracticePage() {
       exitLabel={t.journey.toMap}
       build={() => practiceQuiz(level, lesson, part)}
       onFinish={(grade) =>
-        recordStep(journeyKey(level.id, lesson.id, 'practice', part), grade)
+        saveStep(journeyKey(level.id, lesson.id, 'practice', part), grade)
       }
       resultNote={xpNote}
     />
@@ -54,7 +53,6 @@ export function JourneyPracticePage() {
 // '/hsk/<level>/journey/checkpoint/<lesson>': the whole lesson; two stars seal it.
 export function JourneyCheckpointPage() {
   const { level, lesson } = useCourseParams();
-  const { recordStep } = useProgress();
   if (!level) return <Navigate to="/" replace />;
   const back = journeyPath(level.id);
   if (!lesson) return <Navigate to={back} replace />;
@@ -68,7 +66,7 @@ export function JourneyCheckpointPage() {
       exitLabel={t.journey.toMap}
       build={() => checkpointQuiz(level, lesson)}
       onFinish={(grade) =>
-        recordStep(journeyKey(level.id, lesson.id, 'checkpoint'), grade)
+        saveStep(journeyKey(level.id, lesson.id, 'checkpoint'), grade)
       }
       resultNote={(right, total, grade) => (
         <>

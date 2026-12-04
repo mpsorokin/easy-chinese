@@ -15,10 +15,10 @@ import SettingsPanel from '@/pages/copybook/ui/SettingsPanel.tsx';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { normalizeLastChar, wrapAt } from '@/entities/hanzi/index.ts';
 import type { CharEntry, HskWord } from '@/entities/hanzi/index.ts';
-import type { FinalGrade } from '@/entities/exercise/index.ts';
+import type { FinalGrade } from '@/entities/practice/index.ts';
 import { copybookStore } from '@/entities/copybook/index.ts';
 import type { LastKey } from '@/entities/copybook/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
+import { saveAttempt, useProgress } from '@/entities/practice/index.ts';
 import { normalizeSettings } from '@/entities/copybook/index.ts';
 import { usePersistentState } from '@/shared/lib/index.ts';
 import { useCharData } from '@/entities/hanzi/index.ts';
@@ -96,7 +96,7 @@ function CopybookPage({ set }: { set: CopybookSet }) {
     'strokeOrderShown',
     normalizeShown,
   );
-  const { best, record } = useProgress();
+  const { best } = useProgress();
 
   const writerRef = useRef<WriterHandle>(null);
   // Without a stored character a set opens at its first character not written yet
@@ -121,14 +121,14 @@ function CopybookPage({ set }: { set: CopybookSet }) {
   // Event handler (called when the last step is done), not during render.
   const onFinish = useCallback(
     (char: string, { grade, total }: FinalGrade) =>
-      record({
+      saveAttempt({
         char,
         mode: 'copybook',
         grade,
         mistakes: total,
         at: Date.now(),
       }),
-    [record],
+    [],
   );
 
   const copybook = useCopybook({

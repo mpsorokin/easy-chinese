@@ -6,7 +6,7 @@ import type {
   CourseLesson,
   CourseWord,
 } from '@/entities/course/model/courseTypes.ts';
-import type { HskWord } from '@/entities/hanzi/@x/course.ts';
+import type { HskWord } from '@/shared/content/index.ts';
 
 // An entry of a lesson's word list as a vocabulary word.
 export const toHskWord = ({ zh, py, en }: CourseWord): HskWord => ({

@@ -1,4 +1,4 @@
-import type { Progress } from '@/entities/progress/index.ts';
+import type { Progress } from '@/entities/practice/index.ts';
 import {
   CharList,
   recentChars,

@@ -1,9 +1,8 @@
 // All user-facing strings (English). Keep UI text here rather than in components.
 import { plural } from '@/shared/lib/index.ts';
+import type { CharEntry, Grade } from '@/shared/content/index.ts';
 
-// Structural copies of entity types (shared must not import entities).
-type Grade = 1 | 2 | 3;
-type CharEntry = { c: string; py: string; en: string };
+// Structural copy of an entity type (shared must not import entities).
 type CourseExercise = `exercise${number}` | 'words';
 const exerciseNumber = (ex: `exercise${number}`) =>
   Number(ex.slice('exercise'.length));

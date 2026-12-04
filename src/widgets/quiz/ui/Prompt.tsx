@@ -1,4 +1,4 @@
-import type { Audio } from '@/entities/exercise/index.ts';
+import type { Audio } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
 

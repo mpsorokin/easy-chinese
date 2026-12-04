@@ -45,8 +45,9 @@ export function useStoryAudio(
     setPlaying(false);
   }
 
-  function play(target: number, rate = settings.current.speed) {
+  function play(target: number, speed?: number) {
     const text = sentences[target];
+    const rate = speed ?? settings.current.speed;
     if (!supported || text === undefined) return;
     const token = ++request.current;
     setIndex(target);

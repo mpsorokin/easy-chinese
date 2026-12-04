@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import {
   exportClassProgress,
   importClassProgress,
-} from './classProgressBackup.ts';
+} from '@/pages/my-classes/model/classProgressBackup.ts';
 
 export default function ClassProgressBackup() {
   const input = useRef<HTMLInputElement>(null);

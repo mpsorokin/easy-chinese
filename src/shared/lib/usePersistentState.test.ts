@@ -16,7 +16,10 @@ function writeFromOtherTab(key: string, value: string | null) {
 }
 
 describe('usePersistentState', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    store.key('n', num).reset();
+  });
 
   it('reads the stored value and writes changes back', () => {
     localStorage.setItem('test:n', '5');
@@ -44,9 +47,31 @@ describe('usePersistentState', () => {
   it('starts from `initial` instead of the stored value and stores it', () => {
     localStorage.setItem('test:n', '5');
     const { result } = renderHook(() =>
-      usePersistentState(store, 'n', num, { initial: 7 }),
+      usePersistentState(store, 'n', num, { sync: false, initial: 7 }),
     );
     expect(result.current[0]).toBe(7);
     expect(localStorage.getItem('test:n')).toBe('7');
+  });
+
+  it('keeps every reader of the tab in step', () => {
+    const a = renderHook(() => usePersistentState(store, 'n', num));
+    const b = renderHook(() => usePersistentState(store, 'n', num));
+    act(() => a.result.current[1]((n) => n + 2));
+    expect(b.result.current[0]).toBe(2);
+  });
+
+  it('does not write anything just by reading', () => {
+    renderHook(() => usePersistentState(store, 'n', num));
+    expect(localStorage.getItem('test:n')).toBeNull();
+  });
+
+  it('writes a per-tab value back without touching other tabs', () => {
+    const { result } = renderHook(() =>
+      usePersistentState(store, 'n', num, { sync: false }),
+    );
+    act(() => result.current[1](3));
+    expect(localStorage.getItem('test:n')).toBe('3');
+    act(() => writeFromOtherTab('test:n', '9'));
+    expect(result.current[0]).toBe(3);
   });
 });

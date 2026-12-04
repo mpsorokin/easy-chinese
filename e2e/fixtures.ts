@@ -1,8 +1,8 @@
 // Shared setup for the end-to-end tests: a fake speech engine, a seeded Math.random,
 // localStorage seeding and helpers that answer quizzes and draw characters.
 import { test as base, expect, type Page } from '@playwright/test';
-import type { Question } from '@/entities/exercise/model/index.ts';
-import { charFile } from '@/entities/hanzi/lib/charFile.ts';
+import type { Question } from '@/entities/practice/model/exercises.ts';
+import { charPack } from '@/entities/hanzi/lib/charPack.ts';
 import { t } from '@/shared/i18n/en.ts';
 
 export { expect, t };
@@ -205,9 +205,11 @@ type StrokeData = { strokes: string[]; medians: [number, number][][] };
 // would. Maps character space (0..1024 × -124..900, y up) to the cell like hanzi-writer's
 // Positioner does.
 export async function drawCharacter(page: Page, char: string, cell = 0) {
-  const data = (await (
-    await page.request.get(`/hanzi/${charFile(char)}`)
-  ).json()) as StrokeData;
+  const pack = (await (
+    await page.request.get(`/hanzi/${charPack(char)}`)
+  ).json()) as Record<string, StrokeData>;
+  const data = pack[char];
+  if (!data) throw new Error(`drawCharacter: no stroke data for ${char}`);
   const svg = page.locator('.writer-host svg').nth(cell);
   await expect(svg).toBeVisible();
   // Mouse events only reach what is on screen: center the cell first.

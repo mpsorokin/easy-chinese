@@ -11,7 +11,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import type {
   ChoiceQuestion,
   Question,
-} from '@/entities/exercise/model/index.ts';
+} from '@/entities/practice/model/exercises.ts';
 import type { QuizCallbacks } from '@/entities/hanzi/model/writer.ts';
 import { _resetWordWritingStore } from '@/entities/word-writing/model/wordWritingStore.ts';
 import QuizRunner, { AUTO_NEXT_MS } from '@/widgets/quiz/ui/QuizRunner.tsx';

@@ -1,4 +1,4 @@
-import { DAILY_GOAL } from '@/entities/progress/index.ts';
+import { DAILY_GOAL } from '@/entities/practice/index.ts';
 import {
   activityLevel,
   SectionHeading,

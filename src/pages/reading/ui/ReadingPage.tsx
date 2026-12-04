@@ -204,6 +204,7 @@ function ReadingLibrary() {
                       <img
                         src={covers.get(story.id) ?? shopping}
                         alt=""
+                        loading="lazy"
                         decoding="async"
                       />
                     </Link>

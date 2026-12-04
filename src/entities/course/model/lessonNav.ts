@@ -1,7 +1,7 @@
 // The choice of the lesson to continue with (URLs are in shared/paths.ts).
 import type { LevelData } from '@/entities/hanzi/@x/course.ts';
-import { lessonKey, lessonStatus } from '@/entities/progress/@x/course.ts';
-import type { Progress } from '@/entities/progress/@x/course.ts';
+import { lessonKey, lessonStatus } from '@/entities/practice/@x/course.ts';
+import type { Progress } from '@/entities/practice/@x/course.ts';
 
 // Stored last lesson key: "1:3"-like strings only.
 export const normalizeLessonKey = (raw: unknown): string =>

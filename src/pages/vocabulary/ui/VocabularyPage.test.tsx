@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { _resetProgressCache } from '@/entities/progress/model/progressStore.ts';
+import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
 import { vocabulary } from '@/entities/vocabulary/model/vocabulary.ts';
 import { _resetWordWritingStore } from '@/entities/word-writing/model/wordWritingStore.ts';
 import VocabularyPage from '@/pages/vocabulary/ui/VocabularyPage.tsx';

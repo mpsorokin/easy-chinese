@@ -2,14 +2,14 @@ import { useEffect } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
 import { lessonStore } from '@/entities/course/index.ts';
 import { lessonChars, lessonWords } from '@/entities/hanzi/index.ts';
-import { availableExercises } from '@/entities/exercise/index.ts';
-import type { ExerciseId } from '@/entities/exercise/index.ts';
+import { availableExercises } from '@/entities/practice/index.ts';
+import type { ExerciseId } from '@/entities/practice/index.ts';
 import {
   lessonKey,
   lessonResults,
   PASS_GRADE,
-} from '@/entities/progress/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
+} from '@/entities/practice/index.ts';
+import { useProgress } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';

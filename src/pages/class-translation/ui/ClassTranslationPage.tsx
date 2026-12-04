@@ -6,9 +6,8 @@ import { WriteIcon } from '@/shared/ui/index.ts';
 import {
   classPracticeKey,
   classPracticeStars,
-  recordClassPractice,
-  updateProgress,
-} from '@/entities/progress/index.ts';
+  saveClassPractice,
+} from '@/entities/practice/index.ts';
 import { QuizRunner } from '@/widgets/quiz/index.ts';
 import { ThemeControl } from '@/features/toggle-theme/index.ts';
 import {
@@ -32,7 +31,7 @@ import {
   classTranslationQuestions,
   classTranslationWords,
 } from '@/entities/class-lesson/index.ts';
-import type { ChoiceQuestion } from '@/entities/exercise/index.ts';
+import type { ChoiceQuestion } from '@/entities/practice/index.ts';
 import '@/pages/class-translation/ui/classTranslation.css';
 
 function AddToMistakes({ word, lesson }: { word: string; lesson: number }) {
@@ -129,12 +128,9 @@ function ClassTranslationRound({
               answers.filter((answer) => answer.right).length,
               answers.length,
             );
-            updateProgress((progress) =>
-              recordClassPractice(
-                progress,
-                classPracticeKey(lesson.id, direction, partNumber),
-                score,
-              ),
+            saveClassPractice(
+              classPracticeKey(lesson.id, direction, partNumber),
+              score,
             );
           }
         }}

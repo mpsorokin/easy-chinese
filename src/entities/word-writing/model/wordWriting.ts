@@ -1,7 +1,7 @@
 // "Write the word" practice: a series of repetitions of a whole word, kept per word in a
 // journal of attempts. Pure logic: the functions change the journal they are given (a
 // draft copy made by the store) and never touch storage themselves.
-import type { Grade } from '@/entities/exercise/@x/word-writing.ts';
+import type { Grade } from '@/entities/practice/@x/word-writing.ts';
 
 // Outline visibility of each repetition: traced, faint, then from memory.
 export const WORD_WRITING_OUTLINES = [0.7, 0.25, 0, 0, 0, 0, 0, 0] as const;

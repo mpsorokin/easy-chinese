@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { stars, t } from '@/shared/i18n/index.ts';
-import type { BestGrades } from '@/entities/exercise/index.ts';
+import type { BestGrades } from '@/entities/practice/index.ts';
 import type { CharEntry } from '@/entities/hanzi/index.ts';
 import '@/pages/copybook/ui/copybook.css';
 

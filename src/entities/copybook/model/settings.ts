@@ -1,6 +1,6 @@
 // User settings: defaults, allowed options and normalization of stored values.
 // Option labels live in i18n (t.options).
-import type { GridKind } from '@/entities/hanzi/@x/copybook.ts';
+import type { GridKind } from '@/shared/strokes/index.ts';
 
 export type Settings = {
   grid: GridKind;

@@ -1,8 +1,8 @@
 import { Navigate, useParams } from 'react-router';
 import { coursePart, courseWords } from '@/entities/course/index.ts';
-import { buildQuiz, isExercise } from '@/entities/exercise/index.ts';
-import { courseLessonKey } from '@/entities/progress/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
+import { buildQuiz, isExercise } from '@/entities/practice/index.ts';
+import { courseLessonKey } from '@/entities/practice/index.ts';
+import { saveExercise } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { useCourseParams } from '@/entities/course/index.ts';
 import { courseLessonPath, levelLessonsPath } from '@/shared/config/index.ts';
@@ -12,7 +12,6 @@ import { QuizPage } from '@/widgets/quiz/index.ts';
 export default function CourseQuizPage() {
   const { level, lesson, part } = useCourseParams();
   const ex = useParams().exercise;
-  const { recordExercise } = useProgress();
 
   if (!level) return <Navigate to="/" replace />;
   if (!lesson) return <Navigate to={levelLessonsPath(level.id)} replace />;
@@ -37,7 +36,7 @@ export default function CourseQuizPage() {
         })
       }
       onFinish={(grade) =>
-        recordExercise(courseLessonKey(level.id, lesson.id, part), ex, grade)
+        saveExercise(courseLessonKey(level.id, lesson.id, part), ex, grade)
       }
     />
   );

@@ -14,13 +14,21 @@ const covers = new Map([
   [5, work],
 ]);
 
-// The picture of a class, on its catalog card and at the top of its page.
-export default function ClassCover({ lesson }: { lesson: ClassLesson }) {
+// The picture of a class, on its catalog card and at the top of its page. Catalog cards
+// load lazily; the page's own cover is at the top, so it loads at once.
+export default function ClassCover({
+  lesson,
+  lazy = false,
+}: {
+  lesson: ClassLesson;
+  lazy?: boolean;
+}) {
   return (
     <img
       className="class-cover"
       src={covers.get(lesson.id) ?? hills}
       alt=""
+      loading={lazy ? 'lazy' : 'eager'}
       decoding="async"
     />
   );

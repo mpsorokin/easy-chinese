@@ -8,7 +8,10 @@ import { reloadOnce } from '@/shared/lib/index.ts';
 import { router } from '@/app/router.tsx';
 import { registerSW } from 'virtual:pwa-register';
 import { checkForUpdates, loadNextPageInFull } from '@/app/appUpdates.ts';
-import { listenForInstallOffer } from '@/features/install-app/index.ts';
+import {
+  keepStorageWhenInstalled,
+  listenForInstallOffer,
+} from '@/features/install-app/index.ts';
 
 // Storage prefix was renamed from `propis:` to `hanzi:`; carry over existing data.
 migratePrefix('propis:', 'hanzi:');
@@ -23,6 +26,7 @@ window.addEventListener('vite:preloadError', (event) => {
 
 // The browser's install offer can come before the Home page has loaded.
 listenForInstallOffer();
+keepStorageWhenInstalled();
 
 // Installed app: look for a new version on every return to it (see appUpdates.ts).
 let updated = false;

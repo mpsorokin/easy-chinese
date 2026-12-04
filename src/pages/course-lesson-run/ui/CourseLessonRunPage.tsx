@@ -10,9 +10,12 @@ import {
   journeyPath,
 } from '@/shared/config/index.ts';
 import { useCourseParams } from '@/entities/course/index.ts';
-import { journeyKey } from '@/entities/progress/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
-import { clearStory, saveStory } from '@/entities/progress/index.ts';
+import { journeyKey } from '@/entities/practice/index.ts';
+import {
+  clearStory,
+  saveStory,
+  saveStoryRead,
+} from '@/entities/practice/index.ts';
 import { DialogueReader } from '@/widgets/dialogue-reader/index.ts';
 
 // "Start lesson": every dialogue exercise of the lesson (not the word list) in a row, one
@@ -23,7 +26,6 @@ export default function CourseLessonRunPage() {
   const step = Number(useParams().step);
   const { search } = useLocation();
   const toMap = fromJourney(search);
-  const { readStory } = useProgress();
   // Pinyin and English start hidden; the choice carries over to the next steps.
   const [shown, setShown] = useState(false);
 
@@ -90,7 +92,7 @@ export default function CourseLessonRunPage() {
             last
               ? () => {
                   clearStory(storyKey);
-                  readStory(storyKey);
+                  saveStoryRead(storyKey);
                 }
               : undefined
           }

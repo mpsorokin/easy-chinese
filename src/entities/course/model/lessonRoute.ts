@@ -3,7 +3,7 @@
 import { useNavigate, useParams } from 'react-router';
 import { levelData } from '@/entities/hanzi/@x/course.ts';
 import { courseLesson } from '@/entities/course/model/courseLessons.ts';
-import { useProgress } from '@/entities/progress/@x/course.ts';
+import { useProgress } from '@/entities/practice/@x/course.ts';
 
 // '/hsk/:level/…': the level, undefined for an unknown id.
 export const useLevelParam = () => levelData(useParams().level);

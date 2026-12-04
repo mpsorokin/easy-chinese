@@ -1,4 +1,4 @@
-import type { HskWord } from '@/entities/hanzi/@x/story.ts';
+import type { HskWord } from '@/shared/content/index.ts';
 
 // Story vocabulary beyond the syllabus and the course's word lists.
 export const storyGlosses: readonly HskWord[] = [

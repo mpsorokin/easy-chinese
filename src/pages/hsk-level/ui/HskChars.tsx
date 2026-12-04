@@ -11,8 +11,8 @@ import {
 import type { LevelData } from '@/entities/hanzi/index.ts';
 import { PRINT_PRESETS } from '@/entities/hanzi/index.ts';
 import type { HskChar } from '@/entities/hanzi/index.ts';
-import type { BestGrades } from '@/entities/exercise/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
+import type { BestGrades } from '@/entities/practice/index.ts';
+import { useProgress } from '@/entities/practice/index.ts';
 import { usePersistentState } from '@/shared/lib/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { SelectionTray } from '@/features/worksheet/index.ts';

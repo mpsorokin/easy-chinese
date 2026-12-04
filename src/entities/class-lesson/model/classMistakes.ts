@@ -2,7 +2,7 @@
 // `hanzi:classMistakes` as { lessonId: [word, …] } and shared by every reader of the tab.
 // A word leaves the list once it is answered right in the mistakes round.
 import { useSyncExternalStore } from 'react';
-import { createStore, sharedValue } from '@/shared/lib/index.ts';
+import { createStore } from '@/shared/lib/index.ts';
 
 export type ClassMistakes = Partial<Record<string, string[]>>;
 
@@ -19,14 +19,17 @@ function normalize(raw: unknown): ClassMistakes {
   );
 }
 
-const mistakes = sharedValue(
-  createStore<{ classMistakes: ClassMistakes }>('hanzi:'),
+const mistakes = createStore<{ classMistakes: ClassMistakes }>('hanzi:').key(
   'classMistakes',
   normalize,
 );
 
 export const useClassMistakes = () =>
   useSyncExternalStore(mistakes.subscribe, mistakes.get);
+
+// Every lesson's list, and a whole new set of lists (false when storage refused it).
+export const allClassMistakes = mistakes.get;
+export const replaceClassMistakes = mistakes.set;
 
 export const classMistakes = (lesson: number): string[] =>
   mistakes.get()[lesson] ?? [];

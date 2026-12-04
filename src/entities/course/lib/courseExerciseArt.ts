@@ -1,6 +1,6 @@
 import type { CourseExercise } from '@/entities/course/model/courseLessons.ts';
 import { exerciseNumber } from '@/entities/course/model/courseLessons.ts';
-import type { ExerciseId } from '@/entities/exercise/@x/course.ts';
+import type { ExerciseId } from '@/entities/practice/@x/course.ts';
 import { art } from '@/shared/art/index.ts';
 
 // Card pictures of each lesson's exercises (file names in ./art), exercise 1 first; they

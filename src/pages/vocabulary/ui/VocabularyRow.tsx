@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
-import type { Grade } from '@/entities/exercise/index.ts';
-import { TOP_BOX } from '@/entities/progress/index.ts';
+import type { Grade } from '@/entities/practice/index.ts';
+import { TOP_BOX } from '@/entities/practice/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 import {
   WORD_WRITING_OUTLINES,

@@ -7,8 +7,8 @@ import { storySteps } from '@/entities/course/model/courseLessons.ts';
 import { storiesForLesson } from '@/entities/story/index.ts';
 import { readingStoryPath } from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
-import { journeyKey } from '@/entities/progress/model/progress.ts';
-import { saveStory } from '@/entities/progress/model/sessionStore.ts';
+import { journeyKey } from '@/entities/practice/model/progress.ts';
+import { saveStory } from '@/entities/practice/model/sessionStore.ts';
 import CourseLessonPage from '@/pages/course-lesson/ui/CourseLessonPage.tsx';
 
 function renderLesson(id: number) {

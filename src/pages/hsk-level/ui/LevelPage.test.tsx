@@ -3,11 +3,11 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { HSK1_LEVEL, HSK_MAX } from '@/entities/hanzi/model/hsk.ts';
-import { DAILY_GOAL, dayKey } from '@/entities/progress/model/daily.ts';
+import { DAILY_GOAL, dayKey } from '@/entities/practice/model/daily.ts';
 import {
   _resetProgressCache,
   _seedProgress,
-} from '@/entities/progress/model/progressStore.ts';
+} from '@/entities/practice/model/progressStore.ts';
 import LevelPage from '@/pages/hsk-level/ui/LevelPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
 import { stubDialog } from '@/shared/lib/testDom.ts';

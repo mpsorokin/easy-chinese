@@ -7,9 +7,8 @@ import { romanNumeral } from '@/shared/lib/index.ts';
 import {
   classPracticeKey,
   classPracticeStars,
-  recordClassPractice,
-  updateProgress,
-} from '@/entities/progress/index.ts';
+  saveClassPractice,
+} from '@/entities/practice/index.ts';
 import { QuizRunner } from '@/widgets/quiz/index.ts';
 import { ThemeControl } from '@/features/toggle-theme/index.ts';
 import {
@@ -76,12 +75,9 @@ function ClassWritingRound({
             answers.filter((answer) => answer.right).length,
             answers.length,
           );
-          updateProgress((progress) =>
-            recordClassPractice(
-              progress,
-              classPracticeKey(lesson.id, CLASS_WRITING, partNumber),
-              score,
-            ),
+          saveClassPractice(
+            classPracticeKey(lesson.id, CLASS_WRITING, partNumber),
+            score,
           );
         }}
         exitLabel={t.myClasses}

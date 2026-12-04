@@ -1,14 +1,42 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { CharacterJson } from 'hanzi-writer';
 import { CanvasCell } from '@/shared/ui/index.ts';
 import { toCharSpace, fillStrokes } from '@/shared/lib/index.ts';
 import { writingColors } from '@/shared/config/index.ts';
+import type { WritingColors } from '@/shared/config/index.ts';
 import { useTheme } from '@/shared/lib/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/entities/hanzi/ui/StrokeOrder.css';
 
 const CELL = 64;
+const FILL = { width: '100%', height: '100%' };
+
+// One cell of the strip: the strokes before `index`, the stroke itself and the rest.
+// A stable `draw` keeps the cell from being redrawn when only the current stroke moves.
+function StrokeCell({
+  strokes,
+  index,
+  colors,
+}: {
+  strokes: readonly string[];
+  index: number;
+  colors: WritingColors;
+}) {
+  const draw = useCallback(
+    (ctx: CanvasRenderingContext2D, s: number) => {
+      const n = strokes.length;
+      ctx.save();
+      toCharSpace(ctx, s, 6);
+      fillStrokes(ctx, strokes, index + 1, n, colors.strokeTodo);
+      fillStrokes(ctx, strokes, 0, index, colors.strokeDone);
+      fillStrokes(ctx, strokes, index, index + 1, colors.accent);
+      ctx.restore();
+    },
+    [strokes, index, colors],
+  );
+  return <CanvasCell size={CELL} style={FILL} aria-hidden="true" draw={draw} />;
+}
 
 // "Stroke order" strip: each cell shows the previous strokes plus the current one in red.
 export default function StrokeOrder({
@@ -76,19 +104,7 @@ export default function StrokeOrder({
             aria-current={i === current ? 'step' : undefined}
             onClick={() => onPick(i)}
           >
-            <CanvasCell
-              size={CELL}
-              style={{ width: '100%', height: '100%' }}
-              aria-hidden="true"
-              draw={(ctx, s) => {
-                ctx.save();
-                toCharSpace(ctx, s, 6);
-                fillStrokes(ctx, strokes, i + 1, n, colors.strokeTodo);
-                fillStrokes(ctx, strokes, 0, i, colors.strokeDone);
-                fillStrokes(ctx, strokes, i, i + 1, colors.accent);
-                ctx.restore();
-              }}
-            />
+            <StrokeCell strokes={strokes} index={i} colors={colors} />
           </button>
         ))}
       </div>

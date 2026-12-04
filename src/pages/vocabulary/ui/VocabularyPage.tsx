@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { vocabulary } from '@/entities/vocabulary/index.ts';
 import { searchVocabulary } from '@/pages/vocabulary/model/searchVocabulary.ts';
 import {
@@ -7,7 +7,7 @@ import {
   type WordStatus,
 } from '@/entities/vocabulary/index.ts';
 import { StudyPageHeader } from '@/widgets/study-header/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
+import { useProgress } from '@/entities/practice/index.ts';
 import { writingStatus } from '@/entities/word-writing/index.ts';
 import { useWordWritingJournals } from '@/entities/word-writing/index.ts';
 import VocabularyRow from '@/pages/vocabulary/ui/VocabularyRow.tsx';
@@ -41,12 +41,20 @@ export default function VocabularyPage() {
   const filterGroup = useRef<HTMLDivElement>(null);
   const counts = { all: vocabulary.length, new: 0, learning: 0, known: 0 };
   for (const { w } of vocabulary) counts[statuses[w] ?? 'new']++;
+  // Practice of every word, worked out once per progress change rather than per keystroke;
+  // the same object per word also lets an unchanged row skip rendering.
+  const practiceOf = useMemo(
+    () => new Map(vocabulary.map(({ w }) => [w, wordPractice(progress, w)])),
+    [progress],
+  );
 
-  const searching = query.trim() !== '';
-  const matches = searchVocabulary(query);
+  // Typing stays responsive: the list follows the field once React has time for it.
+  const search = useDeferredValue(query);
+  const searching = search.trim() !== '';
+  const matches = searchVocabulary(search);
   const written = (w: string) =>
     writingStatus(journals[w]) !== 'new' ||
-    wordPractice(progress, w).written !== undefined;
+    practiceOf.get(w)?.written !== undefined;
   const pool =
     practice === 'any'
       ? matches
@@ -186,7 +194,9 @@ export default function VocabularyPage() {
             <VocabularyRow
               key={entry.w}
               entry={entry}
-              practice={wordPractice(progress, entry.w)}
+              practice={
+                practiceOf.get(entry.w) ?? wordPractice(progress, entry.w)
+              }
               journal={journals[entry.w]}
               status={statuses[entry.w]}
               beforeStatusChange={moveFocusBeforeRemovingWord}

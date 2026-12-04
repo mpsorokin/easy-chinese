@@ -7,7 +7,7 @@ import {
   dueItems,
   todayXp,
   useProgress,
-} from '@/entities/progress/index.ts';
+} from '@/entities/practice/index.ts';
 import {
   useWordWritingJournals,
   writingSummary,

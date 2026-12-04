@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
-import react from '@vitejs/plugin-react';
+import babel from '@rolldown/plugin-babel';
+import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { minimal2023Preset } from '@vite-pwa/assets-generator/config';
 import {
@@ -55,6 +56,9 @@ const iconPreset = {
 export default defineConfig({
   plugins: [
     react(),
+    // React Compiler memoizes components and hooks at build time, so the code needs no
+    // hand-written memo/useMemo/useCallback for render performance.
+    babel({ presets: [reactCompilerPreset()] }),
     VitePWA({
       registerType: 'autoUpdate',
       // Registered from src/app/main.tsx, which also checks for updates (appUpdates.ts).
@@ -105,7 +109,7 @@ export default defineConfig({
         // skipWaiting; the page and the precache come from the same build, so it is safe.
         clientsClaim: true,
         // Precached on install, so the app works offline right away: app shell, all pages
-        // and every stroke-data file (public/hanzi/*.json) the copybook needs.
+        // and every stroke-data pack (public/hanzi/pack-*.json) the copybook needs.
         // No `webmanifest` here: the plugin adds manifest.webmanifest itself, and a second entry
         // with another revision makes Workbox throw while the SW loads, so nothing is cached.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],

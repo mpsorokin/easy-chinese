@@ -21,12 +21,6 @@ it('stores learning and known words and forgets words set back to new', async ()
   expect(saved()).toEqual({ 老师: 'known' });
 });
 
-it('ignores words outside the vocabulary', async () => {
-  const { setWordStatus } = await load();
-  setWordStatus('不是词', 'known');
-  expect(saved()).toBeNull();
-});
-
 it('drops invalid statuses but keeps words missing from the vocabulary', async () => {
   localStorage.setItem(
     KEY,

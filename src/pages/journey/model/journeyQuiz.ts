@@ -16,8 +16,8 @@ import {
   sentenceQuiz,
   shuffle,
   wordWriteQuiz,
-} from '@/entities/exercise/index.ts';
-import type { Question, Rng, SentenceLine } from '@/entities/exercise/index.ts';
+} from '@/entities/practice/index.ts';
+import type { Question, Rng, SentenceLine } from '@/entities/practice/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 
 export const PRACTICE_SIZE = 14;

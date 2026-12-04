@@ -57,6 +57,13 @@ export const isInstalled = (win: Window = window): boolean =>
   win.matchMedia?.('(display-mode: standalone)').matches === true ||
   (win.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
+// Progress lives in localStorage, which the browser may clear under storage pressure.
+// Installed, the app asks for it to be kept; browsers grant this without a prompt to an
+// installed app (or refuse quietly).
+export function keepStorageWhenInstalled(win: Window = window): void {
+  if (isInstalled(win)) void win.navigator.storage?.persist?.().catch(() => {});
+}
+
 // iPhone and iPad; iPadOS reports itself as a Mac, but a Mac has no touch screen.
 export const isIos = (nav: Navigator = navigator): boolean =>
   /iPad|iPhone|iPod/.test(nav.userAgent) ||

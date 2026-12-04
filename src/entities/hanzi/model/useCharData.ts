@@ -20,11 +20,13 @@ export function useCharData(
   c: string,
   neighbors: readonly string[] = [],
 ): CharDataState & { retry: () => void } {
-  // Result of the last finished load; `attempt` ties it to a specific retry.
+  // Result of the last finished load; `attempt` ties it to a specific retry. The data is
+  // kept in state, not only read from the module cache: a render must depend on state for
+  // React (and React Compiler's memoization) to see the change.
   const [state, setState] = useState<{
     c: string;
     attempt: number;
-    ok: boolean;
+    data: CharacterJson | null;
   } | null>(null);
   const [attempt, setAttempt] = useState(0);
   // A new array every render; the joined characters keep the effect from rerunning.
@@ -34,10 +36,10 @@ export function useCharData(
     let cancelled = false;
     loadCharData(c)
       .then(
-        () => !cancelled && setState({ c, attempt, ok: true }),
+        (data) => !cancelled && setState({ c, attempt, data }),
         (err: unknown) => {
           console.error(err);
-          if (!cancelled) setState({ c, attempt, ok: false });
+          if (!cancelled) setState({ c, attempt, data: null });
         },
       )
       .finally(() => {
@@ -51,9 +53,10 @@ export function useCharData(
   const retry = () => setAttempt((a) => a + 1);
 
   // The cache answers synchronously, so a cached character never shows a loading frame.
-  const data = getCachedCharData(c);
+  const current = state?.c === c ? state : null;
+  const data = current?.data ?? getCachedCharData(c);
   if (data) return { status: 'ready', data, retry };
-  if (state?.c === c && state.attempt === attempt && !state.ok)
+  if (current?.attempt === attempt)
     return { status: 'error', data: null, retry };
   return { status: 'loading', data: null, retry };
 }

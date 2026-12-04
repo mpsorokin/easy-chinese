@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
-import type { Question } from '@/entities/exercise/index.ts';
-import type { Grade } from '@/entities/exercise/index.ts';
+import type { Question } from '@/entities/practice/index.ts';
+import type { Grade } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { ThemeControl } from '@/features/toggle-theme/index.ts';
-import { useProgress } from '@/entities/progress/index.ts';
-import { clearQuiz, loadQuiz, saveQuiz } from '@/entities/progress/index.ts';
-import type { QuizAnswer } from '@/entities/progress/index.ts';
+import { saveAnswer } from '@/entities/practice/index.ts';
+import { clearQuiz, loadQuiz, saveQuiz } from '@/entities/practice/index.ts';
+import type { QuizAnswer } from '@/entities/practice/index.ts';
 import QuizRunner from '@/widgets/quiz/ui/QuizRunner.tsx';
 
 // Ties the words of a "Write the word" round to their saved series (see wordWriting.ts).
@@ -41,7 +41,6 @@ export default function QuizPage({
   className?: string;
 }) {
   const navigate = useNavigate();
-  const { answer } = useProgress();
   // A new round (same exercise, new shuffle) on "again".
   const [round, setRound] = useState(0);
   const [start] = useState(() => {
@@ -93,7 +92,7 @@ export default function QuizPage({
           if (session) saveQuiz(session, questions, answers, roundId);
         }}
         onFinish={onFinish}
-        onAnswer={(q, right) => answer(q.item, right)}
+        onAnswer={(q, right) => saveAnswer(q.item, right)}
         exitLabel={exitLabel}
         resultNote={resultNote}
         onAgain={() => {

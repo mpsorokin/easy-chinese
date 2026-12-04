@@ -7,7 +7,7 @@ import {
   levelLessonsPath,
   levelPath,
 } from '@/shared/config/index.ts';
-import { isExercise } from '@/entities/exercise/index.ts';
+import { isExercise } from '@/entities/practice/index.ts';
 
 // '/hsk/<level>/lessons' alone is the Lessons tab of the level page.
 export function LessonsTab() {

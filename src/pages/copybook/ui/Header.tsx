@@ -1,6 +1,6 @@
 import { stars as starString, t } from '@/shared/i18n/index.ts';
 import type { CharEntry } from '@/entities/hanzi/index.ts';
-import type { Grade } from '@/entities/exercise/index.ts';
+import type { Grade } from '@/entities/practice/index.ts';
 import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 

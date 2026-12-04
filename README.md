@@ -34,8 +34,8 @@ orientation lock. You only maintain one icon, `public/icon.svg`. The PNG icons, 
 and the Apple touch icon are generated from it at build time. The manifest also has app-icon
 shortcuts (Continue, Free writing, My Vocabulary) and screenshots for Chrome's install dialog.
 
-**Offline.** The service worker precaches the app shell, every page and every
-`public/hanzi/*.json`, so an installed app works offline from the very first visit. The bigger
+**Offline.** The service worker precaches the app shell, every page and the stroke-data
+packs in `public/hanzi/`, so an installed app works offline from the very first visit. The bigger
 things are cached the first time they're used: the artwork (`*.webp`) and the worksheet PDF
 code (pdf-lib).
 
@@ -156,6 +156,7 @@ src/
     stats/                — practice statistics (stats.ts) and their panels
     study-header/         — header of the Vocabulary and Stats pages
   features/               — user actions
+    journey/              — journey map model (steps, checkpoints) over course and practice
     word-writing/         — writing a word by hand (WordWritingPractice, history)
     worksheet/            — character selection (hskStore), print options, PrintDialog and
                             worksheet PDF (lib/worksheetPdf, loaded on demand)
@@ -167,33 +168,35 @@ src/
                             levels (data/hsk/<level>/), presets, on-demand stroke data
                             (api/charData.ts, useCharData), WritingCell (HanziWriter wrapper,
                             contract in model/writer.ts), StrokeOrder
-    exercise/             — topic exercise ids, question generators, grading
     course/               — Lessons tab: lessons (data/lesson<N>.ts), COURSE_LESSONS
                             (model/courseContent.ts), helpers (model/courseLessons.ts),
                             exercise ids (model/courseExercise.ts), lesson routing
-    progress/             — per-character and per-lesson progress (v2 schema, migration),
-                            SRS (Leitner boxes), daily XP goal and streak; one shared
-                            in-memory copy per tab (progressStore + useSyncExternalStore)
+    practice/             — the learning loop: exercise ids, question generators, grading;
+                            progress (v2 schema in progress.ts, changes in progressUpdates.ts,
+                            views in progressQueries.ts), SRS (Leitner boxes), daily XP and
+                            streak, unfinished rounds (sessionStore); save* functions write
+                            progress, useProgress() reads it
     vocabulary/           — vocabulary list and word statuses
     word-writing/         — handwriting attempts and their store
     story/                — Reading stories and their glosses
     class-lesson/         — teacher's notes from private-lesson-content/, translation practice
-    journey/              — journey map model (steps, checkpoints)
     copybook/             — copybook settings and the open character per set
   shared/                 — reusable, knows nothing about the business
     ui/                   — CanvasCell, Seg, Meter, BackLink, WriteIcon, iconPaths (line icons,
                             also used by scripts/); page.css, quiz.css, journey.css
-    lib/                  — draw, storage (createStore, values shared across tabs), haptics,
-                            plural, speech, staleBuild, usePersistentState, useTheme
+    lib/                  — draw, storage (createStore: one shared value per key, in step
+                            across components and tabs), guards, haptics, plural, speech,
+                            staleBuild, usePersistentState, useTheme
     config/               — paths.ts (every app URL, safe to import from the entry chunk),
                             theme.ts (canvas/HanziWriter colors, layout width)
     i18n/en.ts            — all interface strings (English only)
     art/                  — pictures (*.webp by folder; art('name') → URL)
     strokes/              — GridKind and StrokePaths (no DOM, shared with scripts/)
+    content/              — content types every layer uses: CharEntry, HskWord, Lesson, Grade
 public/icon.svg           — PWA icon source; raster icons are generated at build
 public/screenshots/       — manifest screenshots (npm run screenshots)
 public/shortcuts/         — app-icon shortcut icons (npm run shortcut-icons)
-public/hanzi/<code>.json  — stroke data, one file per character (generated, not in git)
+public/hanzi/pack-<n>.json — stroke data in 16 packs by code point (generated, not in git)
 scripts/build-data.ts     — generator for public/hanzi/
 scripts/import-hsk.ts     — one-off import of an HSK level from the official syllabus CSVs
 scripts/screenshots.ts    — manifest screenshots of a seeded learner, from a preview build
@@ -211,7 +214,7 @@ A few import rules:
   Import another slice only through it (`@/entities/hanzi/index.ts`), never through a file deep
   inside it. Within a slice, import files directly.
 - When one entity needs another, it imports that entity's `@x` API
-  (`@/entities/exercise/@x/progress.ts`), which re-exports only the parts it actually uses.
+  (`@/entities/practice/@x/course.ts`), which names only the parts it actually uses.
 - Each slice owns its localStorage keys in its own `*Store.ts`, all under the `hanzi:` prefix.
   `app/` doesn't keep any keys.
 
@@ -298,15 +301,16 @@ it may sound off, and without speech synthesis at all the player is disabled.
 2. That's it. `npm run dev` and `npm run build` regenerate the stroke data on their own, or you
    can run `npm run data` by hand.
 
-Stroke data isn't part of the JS bundle. Each character is fetched as its own small file
-(~0.5 KB) when it's opened. The data comes from the `hanzi-writer-data` package, which has
+Stroke data isn't part of the JS bundle. It comes in 16 packs split by code point
+(`src/entities/hanzi/lib/charPack.ts`); opening a character fetches its pack, which also
+brings its neighbors in the pack. The data comes from the `hanzi-writer-data` package, which has
 about 9000 characters.
 
 ## Quick tweaks
 
 - **Copybook steps and how the outline fades**: `src/pages/copybook/model/steps.ts` (labels in
   `en.ts`, under `t.steps`).
-- **Star scoring**: `src/entities/exercise/model/grading.ts`.
+- **Star scoring**: `src/entities/practice/model/grading.ts`.
 - **Any interface text**: `src/shared/i18n/en.ts`.
 - **Colors**: interface colors are the variables at the top of `src/app/styles/base.css`.
   Canvas and writing-cell colors are in `src/shared/config/theme.ts`.

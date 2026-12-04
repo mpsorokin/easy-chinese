@@ -1,12 +1,12 @@
-// Writes one stroke-data file per character to public/hanzi/<codepoint-hex>.json
-// from the hanzi-writer-data package, for every character in the decks in src/entities/hanzi/data/decks/
+// Writes stroke data, packed by code point (src/entities/hanzi/lib/charPack.ts), to
+// public/hanzi/pack-<n>.json from the hanzi-writer-data package, for every character in the decks in src/entities/hanzi/data/decks/
 // in the HSK lists, in the print-preset extras and in the app's vocabulary.
 // The app fetches these files on demand (see src/entities/hanzi/api/charData.ts).
 // Usage: npm run data
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { charFile } from '../src/entities/hanzi/lib/charFile.ts';
+import { charPack } from '../src/entities/hanzi/lib/charPack.ts';
 import type { CharGroup, HskWord } from '../src/entities/hanzi/model/types.ts';
 import { collectVocabulary } from '../src/entities/course/model/collectVocabulary.ts';
 import { COURSE_LESSONS } from '../src/entities/course/model/courseContent.ts';
@@ -121,6 +121,7 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 
 let written = 0;
 const missing: string[] = [];
+const packs = new Map<string, Record<string, unknown>>();
 for (const c of chars) {
   const file = path.join(dataDir, `${c}.json`);
   if (!fs.existsSync(file)) {
@@ -133,8 +134,17 @@ for (const c of chars) {
   };
   // radStrokes is omitted: radical coloring is disabled in WritingCell.
   const out = { strokes: j.strokes, medians: j.medians };
-  fs.writeFileSync(path.join(OUT_DIR, charFile(c)), JSON.stringify(out));
+  const pack = packs.get(charPack(c)) ?? {};
+  pack[c] = out;
+  packs.set(charPack(c), pack);
   written++;
 }
-console.log(`Done, characters: ${written}`);
+// Sorted keys keep a pack's bytes, and so its precache revision, stable between builds.
+for (const [file, pack] of packs) {
+  const sorted = Object.fromEntries(
+    Object.entries(pack).sort(([a], [b]) => (a < b ? -1 : 1)),
+  );
+  fs.writeFileSync(path.join(OUT_DIR, file), JSON.stringify(sorted));
+}
+console.log(`Done, characters: ${written} in ${packs.size} packs`);
 if (missing.length) console.warn('No data for:', missing.join(' '));

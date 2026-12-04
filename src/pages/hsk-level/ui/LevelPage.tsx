@@ -1,7 +1,7 @@
 import { Navigate, useSearchParams } from 'react-router';
 import { lessonStore } from '@/entities/course/index.ts';
 import HskChars from '@/pages/hsk-level/ui/HskChars.tsx';
-import { useProgress } from '@/entities/progress/index.ts';
+import { useProgress } from '@/entities/practice/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { usePersistentState } from '@/shared/lib/index.ts';
 import { Seg } from '@/shared/ui/index.ts';

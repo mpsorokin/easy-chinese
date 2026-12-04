@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type {
   Audio,
   ChoiceQuestion as Question,
-} from '@/entities/exercise/index.ts';
+} from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { canSpeak, speakChinese, stopSpeaking } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';

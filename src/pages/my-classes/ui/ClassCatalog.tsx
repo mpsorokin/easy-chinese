@@ -11,7 +11,7 @@ import {
   translationDirections,
   type TranslationDirection,
 } from '@/shared/config/index.ts';
-import { classPracticeKey, useProgress } from '@/entities/progress/index.ts';
+import { classPracticeKey, useProgress } from '@/entities/practice/index.ts';
 import {
   canPracticeClass,
   classLessons,
@@ -196,7 +196,7 @@ function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
   return (
     <article className="class-card" aria-labelledby={titleId}>
       <div className="class-card-scene">
-        <ClassCover lesson={lesson} />
+        <ClassCover lesson={lesson} lazy />
       </div>
       <div className="class-card-copy" lang="ru">
         <p className="class-label" id={`class-number-${lesson.id}`}>

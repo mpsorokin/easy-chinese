@@ -9,7 +9,9 @@ type CanvasCellProps = Omit<ComponentProps<'canvas'>, 'size' | 'height'> & {
 };
 
 // Small canvas that renders crisply on high-DPI screens.
-// draw(ctx, size) runs after every render; the drawings are cheap.
+// draw(ctx, size) runs when the size or `draw` itself changes: resizing a canvas reallocates
+// and clears it, so redrawing on every render of a strip of cells adds up. The React Compiler
+// keeps an inline `draw` the same function until something it reads changes.
 export default function CanvasCell({
   size,
   height = size,
@@ -23,7 +25,7 @@ export default function CanvasCell({
     if (!ref.current) return;
     const ctx = prepCanvas(ref.current, size, height);
     draw(ctx, size);
-  });
+  }, [size, height, draw]);
   return (
     <canvas
       ref={ref}
