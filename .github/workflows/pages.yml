@@ -45,9 +45,15 @@ jobs:
           base_path="${PAGES_BASE_PATH:-/}"
           base_path="${base_path%/}/"
           npm run build -- --base "$base_path"
-          # Fail deployment if the stroke files needed by the copybook are absent.
-          test -f dist/hanzi/4e00.json
-          test -f dist/hanzi/4eba.json
+          # Fail deployment if the stroke packs needed by the copybook are absent
+          # (packed by code point, see src/entities/hanzi/lib/charPack.ts).
+          node -e '
+            const fs = require("fs");
+            for (const [file, ch] of [["pack-0.json", "一"], ["pack-a.json", "人"]]) {
+              const pack = JSON.parse(fs.readFileSync("dist/hanzi/" + file, "utf8"));
+              if (!pack[ch]) throw new Error(`dist/hanzi/${file} has no ${ch}`);
+            }
+          '
       - name: Add the browser router fallback
         run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v5
