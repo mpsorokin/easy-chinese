@@ -6,3 +6,4 @@ public/hanzi/
 test-results/
 playwright-report/
 blob-report/
+*.log
