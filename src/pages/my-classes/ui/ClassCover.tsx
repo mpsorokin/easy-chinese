@@ -3,6 +3,7 @@ import greetings from '@/shared/art/lesson/level/introductions.webp';
 import hills from '@/shared/art/lesson/level/hills.webp';
 import library from '@/shared/art/lesson/level/library.webp';
 import people from '@/shared/art/lesson/level/people.webp';
+import politeness from '@/shared/art/lesson/level/politeness.webp';
 import work from '@/shared/art/lesson/exercises/name-card.webp';
 import type { ClassLesson } from '@/entities/class-lesson/index.ts';
 
@@ -12,6 +13,7 @@ const covers = new Map([
   [3, people],
   [4, library],
   [5, work],
+  [6, politeness],
 ]);
 
 // The picture of a class, on its catalog card and at the top of its page. Catalog cards

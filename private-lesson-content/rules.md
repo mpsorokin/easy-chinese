@@ -148,11 +148,14 @@ Section `## 7. Упражнения`, each list under its own `###`, items as `1
 
 | `###` heading                          | Label in the answer key |
 | -------------------------------------- | ----------------------- |
+| `Заполни пропуски`                     | `Пропуски`              |
 | `Закончи ответ`                        | `Закончи ответ`         |
 | `Переведи на китайский`                | `С русского`            |
 | `Собери фразы`                         | `Порядок слов`          |
 | `Переведи с английского на китайский`  | `С английского`         |
 
+- `Заполни пропуски` holds a teacher's gap-fill task from the PDF; give its word bank in a
+  paragraph above the list.
 - Gaps are `______`; scrambled words are `**谁 / 是 / 那**`.
 - 4–6 items per list, built only from this and earlier lessons' words.
 - The last block of the section is `### Ответы` with one table:
