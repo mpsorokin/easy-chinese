@@ -2,9 +2,9 @@
 
 How to turn a teacher's PDF into `lessonNN.md` for the My Classes page. Source of truth for
 the format, all in `src/entities/class-lesson/model/`: `classLessons.ts` (parser),
-`classTranslation.ts` (translation practice and English glosses), `classWriting.ts` (the
-class copybook) and `classMistakes.ts` (the mistakes list). Use `lesson04.md` and
-`lesson05.md` as reference examples.
+`classTranslation.ts` (translation practice), `classGlosses.ts` (English glosses),
+`classWriting.ts` (the class copybook) and `classMistakes.ts` (the mistakes list). Use
+`lesson05.md`–`lesson07.md` as reference examples.
 
 The notes themselves are written in **Russian**: the parser matches Russian headings and
 column names. Everything outside this folder (code, glosses, comments) stays in English.
@@ -38,6 +38,8 @@ column names. Everything outside this folder (code, glosses, comments) stays in 
   from this and earlier lessons' words are fine.
 - Fix obvious OCR and typing errors in the PDF; use standard readings and translations
   rather than copying mistakes.
+- Use only characters that have stroke data (see section 8). 〇 has none: write 零
+  (`二零四号`) and describe the slide's circle in words.
 - Note the PDF pages each part came from (`с. 25–33`) for the sources section.
 
 ## 3. Document structure
@@ -201,15 +203,19 @@ again).
 
 1. **Translation glosses.** Every bold word of `Основная лексика` needs an English gloss to
    appear in practice. HSK 1 words fall back to the HSK list; for other words, or where the
-   HSK gloss is too vague to tell words apart, add an entry to `english` in
-   `src/entities/class-lesson/model/classTranslation.ts`. Glosses must differ within a
-   lesson.
-2. **Cover.** Add the lesson id to `covers` in `src/pages/my-classes/ui/MyClassesPage.tsx`
-   with an image from `src/shared/art/lesson/` that fits the topic (otherwise it shows hills).
-3. **Stroke data.** `npm run data` writes stroke files for every character of the lesson
-   files, which Writing needs. It prints `No data for: …` when a character has none.
-4. **Checks.** Run `npm test` (each part needs at least 4 distinct meanings; a test checks the
-   generated stroke files), `npm run typecheck`, `npm run lint` and
+   HSK gloss is too vague to tell words apart, add an entry to `classGlosses` in
+   `src/entities/class-lesson/model/classGlosses.ts` (one `word: 'gloss'` line, after the
+   previous lesson's entries). Skip words that already have an entry. Glosses must differ
+   within a lesson.
+2. **Cover.** Import an image from `src/shared/art/lesson/` that fits the topic and add
+   `[N, image]` to `covers` in `src/pages/my-classes/ui/ClassCover.tsx` (otherwise it shows
+   hills).
+3. **Stroke data.** `npm run data` writes the stroke data for every Han character of the
+   lesson files into packs `public/hanzi/pack-<n>.json`, which Writing needs. It prints
+   `No data for: …` when a character has none; replace that character in the lesson file,
+   or the stroke-data test fails.
+4. **Checks.** Run `npm test` (each part needs at least 4 distinct meanings; a test checks that
+   the stroke packs hold exactly the characters used), `npm run typecheck`, `npm run lint` and
    `npm run e2e -- my-classes`.
 5. **Look at the page.** Open My Classes, check the card title and cover, the part buttons,
    the section nav, the tables on a narrow screen and that answers appear under their
@@ -226,5 +232,6 @@ again).
 - [ ] Blank line between blocks, no mixed lines inside a block
 - [ ] Exercise answers: header `Задание`, labels match, counts match the lists
 - [ ] Pinyin with tone marks, 不/一 sandhi marked
+- [ ] `npm run data` prints no `No data for: …` (no 〇)
 - [ ] Sources list the PDF, pages and corrected mistakes
 - [ ] Glosses and cover added, `npm run data`, `npm test`, typecheck and lint pass

@@ -4,9 +4,11 @@ How the "Print worksheet (PDF)" feature builds its document. Source of truth:
 `src/features/hsk/worksheetPdf.ts` (layout), `textImage.ts` (text rendering),
 `printOptions.ts` (options, file name), `useWorksheetPrint.ts` (flow), `savePdf.ts` (download).
 
-The worksheets in this folder follow these rules. They differ from the app in four ways:
-one traced copy instead of five, word blocks, no level/lesson labels, and section breaks
-(see the last section).
+The worksheets in this folder follow these rules. They differ from the app in several ways:
+one traced copy instead of five, word blocks, extra exercise pages (sentences, radical,
+story), no level/lesson labels, and section breaks (see the last section).
+
+All text printed on a worksheet is in English or Chinese — never Russian.
 
 All sizes are in PDF points (1 pt = 1/72 in ≈ 0.353 mm). Vertical positions are measured
 from the top of the page.
@@ -133,7 +135,36 @@ always on its own page, after the character and word sections.
    - All cells are empty — no trace copies.
 - Height: task (≈ 32) + 12 + per group `head + headGap + N × 30.33 + (N − 1) × 7`.
   With 2 words × 3 sentences ≈ 380 pt — fits one page.
+- One word is also fine, e.g. `Write five sentences with 的 (de).` /
+  `用“的（de）”写五个句子。` with 5 fields (lesson 7). For a particle the meaning line
+  names its role (`possessive particle`).
+- The page holds only the task: no word blocks or other exercises on it.
 - Pinyin follows the standard readings (谁 = shéi).
+
+### Radical page
+
+Characters that share one radical (部首). One page, its own section.
+
+1. **Header** — model cell (`head × head`) with the radical in ink, text block 10 pt to the
+   right, vertically centered: `Radical 讠 · yánzìpáng (言字旁) · speech, words`
+   (13 pt, bold 700, `#1f1a17`). No rule or explanation line under it.
+   Gap 14 to the first row.
+2. **Character rows** — 10–13 characters, mostly HSK 1–3, each with stroke data.
+   The radical itself is not practiced.
+   - Text line at the left margin, 9.5 pt, weight 600: `讠 + 兑 → 说   shuō   to speak, to say`
+     (decomposition, character, pinyin, English meaning). Gap 3 below it.
+   - One row of sentence-field cells: cell ≈ 30.33, gap 2, 16 per row, full content width.
+   - Cell 1: one trace copy at 30 % ink; cells 2–16 are empty. No ink model in the row.
+   - Rows (text + cells) are 7 pt apart.
+- Row height ≈ 13 + 3 + 30.33 + 7 ≈ 53.3, so 13 characters end at ≈ 773 (limit 809.89).
+
+### Story page
+
+The last page: a blank grid for free writing, no task text.
+
+- Sentence-field cells (≈ 30.33, gap 2, 16 per row), rows 7 pt apart, from the top margin.
+- As many rows as fit: `floor((779.89 + 7) / (30.33 + 7))` = 21.
+- No numbers, no trace copies.
 
 ### Block height
 
@@ -190,10 +221,17 @@ height = head + headGap + lbl
 
 ## Sections
 
-- Characters and words are grouped into sections (e.g. per lesson); each section starts
-  on a new page. There is no section heading — no lesson names are printed.
-- Order: first all single characters (one section), then all words (one section, even if
-  they come from different lessons), then the sentence exercise as the last section.
+- The worksheet is split into sections; there is no section heading — no lesson names are
+  printed.
+- Order and page breaks:
+  1. Single characters — start on page 1.
+  2. Words (all lessons together) — follow the characters right away, on the same page if
+     they fit (no page break).
+  3. Sentence exercise — new page.
+  4. Radical page — new page.
+  5. Story page — new page, always last.
+- Sections 3–5 are added only when asked for.
+- Characters and words already on an earlier worksheet in this folder are not repeated.
 
 ## Document metadata
 
@@ -209,7 +247,8 @@ The app's "Print worksheet (PDF)" (`src/features/hsk/worksheetPdf.ts`) currently
 | Tag             | `HSK {level} · N STROKES`             | none                     |
 | Words line      | `HSK {level} words: …` (max 6, ` …`)  | `Words: 男人 nánrén`      |
 | Word blocks     | none                                  | yes                      |
-| Sections        | none, one continuous flow             | each on a new page       |
+| Extra pages     | none                                  | sentences, radical, story |
+| Sections        | none, one continuous flow             | see Sections             |
 | Title           | `HSK {level} Writing Worksheet`       | `Writing Worksheet`      |
 | File name       | `hsk{level}-worksheet-{chars}.pdf`    | chosen per export        |
 
