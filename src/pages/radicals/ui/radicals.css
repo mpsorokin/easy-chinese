@@ -1,0 +1,44 @@
+.radicals-intro {
+  max-width: 46ch;
+  margin: 6px 0 0;
+  color: var(--lesson-brown);
+}
+
+.radicals-list {
+  display: grid;
+  gap: clamp(9px, 2.45cqi, 21px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.radical-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.radical-tile {
+  font-family:
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  font-size: clamp(20px, 4.6cqi, 38px);
+  line-height: 1;
+}
+
+.radical-card-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lesson-brown);
+  font-size: 13px;
+}
+
+.radical-card-progress .meter {
+  flex: 1;
+  max-width: 220px;
+}
+
+.radical-parts {
+  color: var(--lesson-brown);
+  font-size: clamp(11px, 1.8cqi, 15px);
+  white-space: nowrap;
+}

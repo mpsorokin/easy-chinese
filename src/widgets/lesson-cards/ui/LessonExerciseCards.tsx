@@ -9,7 +9,7 @@ import { WriteIcon } from '@/shared/ui/index.ts';
 
 const EXERCISE_ICONS: Record<
   ExerciseId,
-  'brush' | 'target' | 'volume' | 'book'
+  'brush' | 'target' | 'volume' | 'book' | 'play'
 > = {
   write: 'brush',
   wordWrite: 'brush',
@@ -17,6 +17,7 @@ const EXERCISE_ICONS: Record<
   meaning: 'target',
   pinyin: 'volume',
   words: 'book',
+  listen: 'play',
 };
 
 // The "Exercises" section: Writing, 字 → meaning, 字 → pinyin and 词 Words cards with

@@ -9,6 +9,7 @@ import type {
 } from '@/entities/practice/model/types.ts';
 import { shuffle } from '@/entities/practice/model/random.ts';
 import {
+  listenQuiz,
   meaningQuiz,
   pinyinQuiz,
 } from '@/entities/practice/model/charQuestions.ts';
@@ -26,6 +27,7 @@ export {
   wordSyllables,
 } from '@/entities/practice/model/pinyin.ts';
 export {
+  listenQuiz,
   meaningQuiz,
   pinyinQuiz,
 } from '@/entities/practice/model/charQuestions.ts';
@@ -89,6 +91,8 @@ export function buildQuiz(
       return meaningQuiz(chars, pool.chars, rng);
     case 'pinyin':
       return pinyinQuiz(chars, pool.chars, rng);
+    case 'listen':
+      return listenQuiz(chars, pool.chars, rng);
     case 'pick':
       return pickQuiz(
         words,

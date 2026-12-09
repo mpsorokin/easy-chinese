@@ -9,7 +9,11 @@ import {
   _seedProgress,
 } from '@/entities/practice/model/progressStore.ts';
 import HomePage from '@/pages/home/ui/HomePage.tsx';
-import { levelCharsPath, lessonPath } from '@/shared/config/paths.ts';
+import {
+  levelCharsPath,
+  lessonPath,
+  radicalsPath,
+} from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { stubDialog } from '@/shared/lib/testDom.ts';
 import { ThemeContext } from '@/shared/lib/useTheme.ts';
@@ -48,6 +52,11 @@ it('offers the current lesson, the course and the levels still to come', () => {
   expect(
     screen.getByRole('link', { name: new RegExp(t.viewStories) }),
   ).toBeTruthy();
+  expect(
+    screen
+      .getByRole('link', { name: new RegExp(t.viewRadicals) })
+      .getAttribute('href'),
+  ).toBe(radicalsPath);
   expect(screen.getByText(t.otherLevels)).toBeTruthy();
   expect(screen.getAllByText(t.levelTitle('2')).length).toBeGreaterThan(0);
   expect(screen.getByText(t.stats.homeMeta(0, 0, 0))).toBeTruthy();

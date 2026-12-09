@@ -4,17 +4,16 @@ import { lessonStore } from '@/entities/course/index.ts';
 import { lessonChars, lessonWords } from '@/entities/hanzi/index.ts';
 import { availableExercises } from '@/entities/practice/index.ts';
 import type { ExerciseId } from '@/entities/practice/index.ts';
-import {
-  lessonKey,
-  lessonResults,
-  PASS_GRADE,
-} from '@/entities/practice/index.ts';
+import { exerciseSummary, lessonKey } from '@/entities/practice/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { Meter } from '@/shared/ui/index.ts';
-import { LessonExerciseCards } from '@/widgets/lesson-cards/index.ts';
+import {
+  LessonCharCard,
+  LessonExerciseCards,
+  LessonToolbar,
+} from '@/widgets/lesson-cards/index.ts';
 import { useOpenCopybook, useTopicParams } from '@/entities/course/index.ts';
 import {
   exercisePath,
@@ -42,15 +41,16 @@ export default function LessonPage() {
 
   const chars = lessonChars(level, idx);
   const words = lessonWords(level, idx);
-  const results = lessonResults(progress, key, lesson.chars);
   const exercises = availableExercises({
     hasWords: words.length > 0,
     hasMultiWords: words.some((w) => [...w.w].length > 1),
   });
-  const passed = exercises.filter(
-    (ex) => (results[ex]?.best ?? 0) >= PASS_GRADE,
-  ).length;
-  const written = lesson.chars.filter((c) => progress.chars[c]).length;
+  const { results, passed, written } = exerciseSummary(
+    progress,
+    key,
+    lesson.chars,
+    exercises,
+  );
   const prev = level.lessons[idx - 1];
   const next = level.lessons[idx + 1];
 
@@ -63,14 +63,9 @@ export default function LessonPage() {
   return (
     <main className="app page-frame lesson-page">
       <header className="lesson-head">
-        <PageToolbar
-          back={{
-            to: levelPath(level.id),
-            icon: 'chevron',
-            className: 'hsk-back lesson-back',
-            children: t.levelTitle(level.id),
-          }}
-        />
+        <LessonToolbar to={levelPath(level.id)}>
+          {t.levelTitle(level.id)}
+        </LessonToolbar>
         <p className="lesson-kicker">{t.lessonN(lesson.id)}</p>
         <h1>{lesson.title}</h1>
         <div className="lesson-overview">
@@ -90,18 +85,7 @@ export default function LessonPage() {
         <h2>{t.lessonChars(chars.length)}</h2>
         <div className="lesson-grid">
           {chars.map((e) => (
-            <div key={e.c} className="lesson-card">
-              <span className="lesson-c" lang="zh-Hans">
-                {e.c}
-              </span>
-              <span className="lesson-py" lang="zh-Latn">
-                {e.py}
-              </span>
-              <span className="lesson-en">{e.en}</span>
-              {best[e.c] ? (
-                <span className="lesson-stars">{'★'.repeat(best[e.c]!)}</span>
-              ) : null}
-            </div>
+            <LessonCharCard key={e.c} entry={e} best={best[e.c]} />
           ))}
         </div>
       </section>

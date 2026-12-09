@@ -61,6 +61,17 @@ export const t = {
   readingDescription:
     'Read short Chinese stories and listen sentence by sentence.',
   viewStories: 'View stories',
+  radicals: 'Radicals',
+  radicalsDescription: (radicals: number, chars: number) =>
+    `${count(radicals, 'radical')} · ${count(chars, 'character')}`,
+  viewRadicals: 'View radicals',
+  radicalsIntro:
+    'Parts that many characters share. Learn one and a whole family of characters gets easier.',
+  radicalLabel: 'Radical',
+  radicalProgress: 'Progress',
+  radicalBack: 'Back to the radical',
+  radicalChars: (n: number) => `Characters (${n})`,
+  radicalCharCount: (n: number) => count(n, 'character'),
   readingLines: (n: number) => count(n, 'sentence'),
   readingLessons: (first: number, last: number) =>
     `HSK Lessons ${first}–${last}`,
@@ -300,6 +311,7 @@ export const t = {
     meaning: { title: '字 → meaning', hint: 'recognize the meaning' },
     pinyin: { title: '字 → pinyin', hint: 'reading and tone' },
     words: { title: '词 Words', hint: 'words of the lesson' },
+    listen: { title: '听 Listen', hint: 'hear it, pick the character' },
   },
   writeProgress: (done: number, total: number) => `${done}/${total} characters`,
   partOfWord: 'Part of the word',

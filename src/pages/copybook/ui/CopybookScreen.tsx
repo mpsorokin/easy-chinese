@@ -18,6 +18,7 @@ import {
 } from '@/entities/hanzi/index.ts';
 import { courseLesson, coursePart } from '@/entities/course/index.ts';
 import { toHskWord } from '@/entities/course/index.ts';
+import { radicalById } from '@/entities/radical/index.ts';
 import type { HskChar } from '@/entities/hanzi/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import {
@@ -28,6 +29,8 @@ import {
   levelCharsPath,
   levelLessonsPath,
   levelPath,
+  radicalPath,
+  radicalsPath,
 } from '@/shared/config/index.ts';
 
 const entries = (chars: readonly HskChar[]) => chars.map(hskCharEntry);
@@ -144,6 +147,23 @@ export function CourseCopybookScreen() {
         exitable: true,
         // All the lesson's words, also those finished in a later part.
         words: (lesson.words ?? []).map(toHskWord),
+      }}
+    />
+  );
+}
+
+// '/radicals/<id>/write': the characters of a radical.
+export function RadicalCopybookScreen() {
+  const r = radicalById(useParams().radical);
+  if (!r) return <Navigate to={radicalsPath} replace />;
+  return (
+    <Copybook
+      set={{
+        id: `r:${r.id}`,
+        list: entries(r.chars),
+        lastKey: `last:r:${r.id}`,
+        back: { to: radicalPath(r.id), label: `${t.radicalLabel} ${r.form}` },
+        exitable: true,
       }}
     />
   );

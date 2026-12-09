@@ -2,6 +2,7 @@
 // Pure data, no React or storage.
 import type { BestGrades, Grade } from '@/entities/practice/model/grading.ts';
 import { EXERCISES } from '@/entities/practice/model/types.ts';
+import type { ExerciseId } from '@/entities/practice/model/types.ts';
 import type {
   CharProgress,
   ExerciseProgress,
@@ -44,6 +45,23 @@ export function lessonResults(
   return { ...p.lessons[key], ...(write ? { write } : {}) };
 }
 
+// The exercise cards of a lesson or radical: results, how many passed, characters written.
+export function exerciseSummary(
+  p: Progress,
+  key: string,
+  chars: readonly string[],
+  exercises: readonly ExerciseId[],
+) {
+  const results = lessonResults(p, key, chars);
+  return {
+    results,
+    passed: exercises.filter((ex) => (results[ex]?.best ?? 0) >= PASS_GRADE)
+      .length,
+    total: exercises.length,
+    written: chars.filter((c) => p.chars[c]).length,
+  };
+}
+
 type LessonStatus = {
   done: number; // exercises passed
   total: number;
@@ -53,8 +71,10 @@ type LessonStatus = {
 };
 
 // Exercises a lesson's status counts. Writing and picking whole words are extra practice, so adding it
-// did not take "complete" away from lessons finished before it existed.
-const COUNTED = EXERCISES.filter((ex) => ex !== 'wordWrite' && ex !== 'pick');
+// did not take "complete" away from lessons finished before it existed; lessons do not offer listening.
+const COUNTED = EXERCISES.filter(
+  (ex) => ex !== 'wordWrite' && ex !== 'pick' && ex !== 'listen',
+);
 
 export function lessonStatus(
   p: Progress,

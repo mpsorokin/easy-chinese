@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { seeded } from '@/shared/lib/testRng.ts';
 import {
   OPTIONS,
+  listenQuiz,
   meaningQuiz,
   pinyinQuiz,
   WORD_WRITE_MAX,
@@ -28,16 +30,6 @@ import {
   lessonChars,
   lessonWords,
 } from '@/entities/hanzi/model/hsk.ts';
-
-// Deterministic generator (mulberry32) so runs can be compared.
-function seeded(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
-    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const pool = HSK1_LEVEL.chars;
 const lessonCount = HSK1_LEVEL.lessons.length;
@@ -115,6 +107,30 @@ describe('pinyinQuiz', () => {
     const [q] = pinyinQuiz(good, pool, seeded(3));
     const tones = toneVariants('hǎo');
     expect(q?.options.filter((o) => tones.includes(o))).toHaveLength(3);
+  });
+});
+
+describe('listenQuiz', () => {
+  it('plays the character and offers it among distinct characters', () => {
+    for (let i = 0; i < lessonCount; i++) {
+      const chars = lessonChars(HSK1_LEVEL, i);
+      for (const q of listenQuiz(chars, pool, seeded(i))) {
+        checkChoice(q);
+        expect(q.mode).toBe('listen');
+        expect(q.audio).toEqual({ text: q.prompt });
+        expect(q.options[q.answer]).toBe(q.prompt);
+      }
+    }
+  });
+
+  it('leaves out characters that sound exactly the same', () => {
+    const shi = [{ c: '识', py: 'shí', en: 'to know' }];
+    const same = [
+      { c: '十', py: 'shí', en: 'ten' },
+      { c: '时', py: 'shí', en: 'time' },
+    ];
+    const [q] = listenQuiz(shi, [...same, ...pool], seeded(4));
+    expect(q?.options.some((o) => o === '十' || o === '时')).toBe(false);
   });
 });
 
@@ -307,6 +323,7 @@ describe('buildQuiz', () => {
     const direct = {
       meaning: meaningQuiz(chars, pool, seeded(5)),
       pinyin: pinyinQuiz(chars, pool, seeded(5)),
+      listen: listenQuiz(chars, pool, seeded(5)),
       pick: pickQuiz(
         words,
         chars.map((c) => c.c),
@@ -322,9 +339,9 @@ describe('buildQuiz', () => {
 });
 
 describe('availableExercises', () => {
-  it('offers every exercise when there are multi-character words', () => {
+  it('offers every lesson exercise when there are multi-character words', () => {
     expect(availableExercises({ hasWords: true, hasMultiWords: true })).toEqual(
-      [...EXERCISES],
+      EXERCISES.filter((ex) => ex !== 'listen'),
     );
   });
 

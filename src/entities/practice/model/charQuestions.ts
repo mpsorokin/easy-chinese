@@ -1,4 +1,4 @@
-// Questions about single characters: meaning and pinyin.
+// Questions about single characters: meaning, pinyin and listening.
 import type { HskChar } from '@/shared/content/index.ts';
 import { OPTIONS } from '@/entities/practice/model/types.ts';
 import type { ChoiceQuestion, Rng } from '@/entities/practice/model/types.ts';
@@ -53,6 +53,37 @@ export function pinyinQuiz(
       ...choice(e.py, wrong, rng),
       reveal: reveal(e),
       audio: { text: e.c, afterAnswer: true },
+      item: e.c,
+    };
+  });
+}
+
+// Sound → character: the character is only heard (it shows once answered); pick it among
+// characters of the set first, then of the pool. Characters read exactly the same way are
+// left out of the options: they cannot be told apart by ear.
+export function listenQuiz(
+  chars: readonly HskChar[],
+  pool: readonly HskChar[],
+  rng: Rng = Math.random,
+): ChoiceQuestion[] {
+  const all = [...chars, ...pool];
+  return shuffle(chars, rng).map((e) => {
+    const sameSound = all.filter((x) => x.py === e.py).map((x) => x.c);
+    const wrong = pick(
+      [chars.map((x) => x.c), pool.map((x) => x.c)],
+      OPTIONS - 1,
+      new Set([e.c, ...sameSound]),
+      rng,
+    );
+    return {
+      kind: 'choice',
+      mode: 'listen',
+      optionLang: 'zh',
+      prompt: e.c,
+      hint: e.py,
+      ...choice(e.c, wrong, rng),
+      reveal: reveal(e),
+      audio: { text: e.c },
       item: e.c,
     };
   });

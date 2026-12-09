@@ -66,7 +66,8 @@ export const lessonKey = (level: string, lesson: number) =>
 // Lessons of the Lessons tab, kept apart from the themed topics with the same number.
 export const courseLessonKey = (level: string, lesson: number, part: number) =>
   `${level}:c${lesson}p${part}`;
-const LESSON_KEY = /^[0-9-]+:(\d+|c\d+(p\d+)?)$/;
+// Radicals keep theirs as "radical:yan".
+const LESSON_KEY = /^([0-9-]+:(\d+|c\d+(p\d+)?)|radical:[a-z]+)$/;
 
 // Journey steps with a stored result: a lesson's dialogues, a part's practice round and the
 // lesson's checkpoint, "1:c3:story", "1:c3p2:practice", "1:c3:checkpoint".

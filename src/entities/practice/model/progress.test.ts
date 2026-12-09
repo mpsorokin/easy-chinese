@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   bestGrades,
+  exerciseSummary,
   lessonStatus,
   writeResult,
 } from '@/entities/practice/model/progressQueries.ts';
@@ -122,6 +123,26 @@ describe('lesson progress', () => {
     });
   });
 
+  it('keeps the exercise results of a radical', () => {
+    const raw = {
+      version: 2,
+      chars: {},
+      lessons: {
+        'radical:yan': {
+          meaning: { best: 1, at: 3 },
+          pinyin: { best: 2, at: 2 },
+        },
+        'radical:Yan1': { meaning: { best: 3, at: 1 } },
+      },
+    };
+    expect(normalizeProgress(raw)?.lessons).toEqual({
+      'radical:yan': {
+        meaning: { best: 1, at: 3 },
+        pinyin: { best: 2, at: 2 },
+      },
+    });
+  });
+
   it('records the best grade per exercise', () => {
     let p = recordLesson(emptyProgress(), '1:1', 'meaning', 3, 10);
     p = recordLesson(p, '1:1', 'meaning', 1, 20);
@@ -153,6 +174,27 @@ describe('lesson progress', () => {
     p = recordLesson(p, '1:1', 'words', 3, 5);
     expect(lessonStatus(p, '1:1', ['人']).complete).toBe(true);
     expect(lessonStatus(p, '1:1', ['人', '大']).complete).toBe(false);
+  });
+});
+
+describe('exerciseSummary', () => {
+  it('counts the shown exercises passed and the characters written', () => {
+    let p = recordAttempt(
+      emptyProgress(),
+      attempt({ char: '人', grade: 3, at: 1 }),
+    );
+    p = recordLesson(p, 'radical:yan', 'meaning', 2, 2);
+    p = recordLesson(p, 'radical:yan', 'pinyin', 1, 3);
+    p = recordLesson(p, 'radical:yan', 'words', 3, 4);
+    const s = exerciseSummary(
+      p,
+      'radical:yan',
+      ['人', '大'],
+      ['write', 'meaning', 'pinyin'],
+    );
+    expect(s).toMatchObject({ passed: 1, total: 3, written: 1 });
+    expect(s.results.write).toBeUndefined();
+    expect(s.results.words?.best).toBe(3);
   });
 });
 

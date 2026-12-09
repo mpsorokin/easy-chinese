@@ -94,4 +94,5 @@ export const coursePracticeArt: Readonly<Record<ExerciseId, string>> = {
   meaning: art('function-words'),
   pinyin: art('speaking'),
   words: art('school'),
+  listen: art('speaking'),
 };

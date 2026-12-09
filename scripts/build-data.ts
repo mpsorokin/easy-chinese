@@ -10,6 +10,7 @@ import { charPack } from '../src/entities/hanzi/lib/charPack.ts';
 import type { CharGroup, HskWord } from '../src/entities/hanzi/model/types.ts';
 import { collectVocabulary } from '../src/entities/course/model/collectVocabulary.ts';
 import { COURSE_LESSONS } from '../src/entities/course/model/courseContent.ts';
+import { RADICALS } from '../src/entities/radical/model/radicals.ts';
 import { storyGlosses } from '../src/entities/story/model/storyGlosses.ts';
 
 const require = createRequire(import.meta.url);
@@ -106,6 +107,8 @@ const chars = new Set([
   ...readHskChars(),
   ...readPresetExtras(),
   ...readClassChars(),
+  // The Radicals section writes its characters in the copybook.
+  ...RADICALS.flatMap((r) => r.chars.map((e) => e.c)),
   // Vocabulary words are written character by character in "Write the word".
   ...[
     ...collectVocabulary(COURSE_LESSONS, [

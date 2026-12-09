@@ -67,6 +67,18 @@ export const router = createBrowserRouter(
           lazy: page(() => import('@/pages/vocabulary-writing/index.ts')),
         },
         {
+          path: 'radicals/:radical?',
+          lazy: page(() => import('@/pages/radicals/index.ts')),
+        },
+        {
+          path: 'radicals/:radical/write',
+          lazy: page(copybook, 'RadicalCopybookScreen'),
+        },
+        {
+          path: 'radicals/:radical/quiz/:exercise',
+          lazy: page(() => import('@/pages/radical-quiz/index.ts')),
+        },
+        {
           path: 'stats',
           lazy: page(() => import('@/pages/stats/index.ts')),
         },

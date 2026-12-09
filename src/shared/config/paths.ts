@@ -72,6 +72,14 @@ export const vocabularyWritingPath = (word: string) =>
   `${vocabularyPath}/write/${encodeURIComponent(word)}`;
 export const statsPath = '/stats';
 
+// Radicals: a list, a page per radical with its characters and exercises.
+export const radicalsPath = '/radicals';
+export const radicalPath = (radical: string) => `${radicalsPath}/${radical}`;
+export const radicalWritePath = (radical: string) =>
+  `${radicalPath(radical)}/write`;
+export const radicalQuizPath = (radical: string, ex: string) =>
+  `${radicalPath(radical)}/quiz/${ex}`;
+
 // My Classes: notes from classes with a teacher, and translation rounds over their words.
 export const classesPath = '/my-classes';
 export const classPath = (lesson: number) => `${classesPath}/${lesson}`;

@@ -6,17 +6,37 @@ export const EXERCISES = [
   'meaning',
   'pinyin',
   'words',
+  'listen',
 ] as const;
 export type ExerciseId = (typeof EXERCISES)[number];
 
 export const isExercise = (x: unknown): x is ExerciseId =>
   typeof x === 'string' && (EXERCISES as readonly string[]).includes(x);
 
+// The exercises of a radical, in card order.
+export const RADICAL_EXERCISES = [
+  'write',
+  'meaning',
+  'pinyin',
+  'listen',
+] as const satisfies readonly ExerciseId[];
+
+// A radical's exercises run as a quiz; writing runs in the copybook instead.
+export type RadicalQuizKind = Exclude<
+  (typeof RADICAL_EXERCISES)[number],
+  'write'
+>;
+export const isRadicalQuizKind = (x: unknown): x is RadicalQuizKind =>
+  x !== 'write' &&
+  typeof x === 'string' &&
+  (RADICAL_EXERCISES as readonly string[]).includes(x);
+
 // Exercises run as a quiz; writing runs in the copybook instead.
 export type QuizId = Exclude<ExerciseId, 'write'>;
 
 // The exercises a set of characters offers. Without words there is no word quiz; without
 // multi-character words there is nothing to write as a word or to pick from tiles.
+// Listening is the Radicals section's for now; lessons do not offer it.
 export const availableExercises = ({
   hasWords,
   hasMultiWords,
@@ -26,6 +46,7 @@ export const availableExercises = ({
 }): ExerciseId[] =>
   EXERCISES.filter(
     (ex) =>
+      ex !== 'listen' &&
       (ex !== 'words' || hasWords) &&
       ((ex !== 'wordWrite' && ex !== 'pick') || hasMultiWords),
   );

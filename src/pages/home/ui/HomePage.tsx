@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { hskSelectionKey, hskStore } from '@/features/worksheet/index.ts';
 import { lessonStore } from '@/entities/course/index.ts';
 import { HSK_LEVELS, HSK1_LEVEL } from '@/entities/hanzi/index.ts';
+import { RADICAL_SUMMARY } from '@/entities/radical/index.ts';
 import { currentStreak } from '@/entities/practice/index.ts';
 import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
@@ -14,6 +15,7 @@ import {
   lessonPath,
   levelCharsPath,
   levelPath,
+  radicalsPath,
   readingPath,
   statsPath,
   vocabularyPath,
@@ -149,6 +151,24 @@ export default function HomePage() {
         </span>
         <span className="home-panel-action">
           {t.viewStories}
+          <span className="home-chevron" aria-hidden />
+        </span>
+      </Link>
+
+      <Link className="home-level home-panel" to={radicalsPath}>
+        <span className="home-level-info">
+          <b>
+            {t.radicals} <span lang="zh-Hans">部首</span>
+          </b>
+          <span className="home-level-meta">
+            {t.radicalsDescription(
+              RADICAL_SUMMARY.radicals,
+              RADICAL_SUMMARY.chars,
+            )}
+          </span>
+        </span>
+        <span className="home-panel-action">
+          {t.viewRadicals}
           <span className="home-chevron" aria-hidden />
         </span>
       </Link>
