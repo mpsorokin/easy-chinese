@@ -147,7 +147,7 @@ src/
     vocabulary-writing/   — "Write the word" for one vocabulary word
     stats/                — practice statistics
     my-classes/           — teacher's lessons
-    class-translation/    — translation practice for a class
+    class-translation/    — practice rounds and the copybook of a class
   widgets/                — composite blocks used by several pages
     quiz/                 — QuizPage, QuizRunner and the question types
     journey/              — journey map and the home-page journey card
@@ -179,7 +179,7 @@ src/
     vocabulary/           — vocabulary list and word statuses
     word-writing/         — handwriting attempts and their store
     story/                — Reading stories and their glosses
-    class-lesson/         — teacher's notes from private-lesson-content/, translation practice
+    class-lesson/         — teacher's notes from private-lesson-content/, class practice
     copybook/             — copybook settings and the open character per set
   shared/                 — reusable, knows nothing about the business
     ui/                   — CanvasCell, Seg, Meter, BackLink, WriteIcon, iconPaths (line icons,
@@ -239,9 +239,16 @@ Every other second-level heading becomes a section. Write the material as paragr
 and pipe tables. A `### Ответы` heading folds the answer key away. These notes are bundled
 into static builds.
 
-Translation practice uses the words and pinyin from the `Основная лексика` section. A new
-word only shows up there once it has an English gloss. Add precise glosses in
-`src/entities/class-lesson/model/classTranslation.ts`.
+Practice uses the words and pinyin from the `Основная лексика` section. A new word only
+shows up there once it has an English gloss. Add precise glosses in
+`src/entities/class-lesson/model/classGlosses.ts`.
+
+A lesson with more than 20 words is split into parts of equal size (I, II, III). Every exercise
+of a part asks each of its words once, in random order: Chinese → English, English → Chinese,
+Audio → English (homophones share one question), Writing (each word written four times,
+its characters in turn) and Hanzi → Pinyin. Choice options are drawn anew every round, with
+the right answer at a random place. Tests in `src/entities/class-lesson/model/` check this
+for every lesson.
 
 ### Add a course lesson or exercise
 

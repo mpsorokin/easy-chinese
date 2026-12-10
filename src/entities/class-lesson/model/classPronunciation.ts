@@ -36,8 +36,11 @@ export const canPracticeClassPronunciation = (
   words: readonly HskWord[],
 ): boolean => readings(words).size >= OPTIONS;
 
-// Asks every word once; the wrong options come from `pool` (by default the same words),
-// those of words as long as the asked one first.
+// Asks every word once; the wrong options come from `pool` (by default the same words):
+// up to SAME_LENGTH of them as long as the asked word, the rest from any word, so the
+// options change from round to round even when few words have that length.
+const SAME_LENGTH = 2;
+
 export function classPronunciationQuestions(
   words: readonly HskWord[],
   pool: readonly HskWord[] = words,
@@ -52,7 +55,10 @@ export function classPronunciationQuestions(
     );
     const wrong = pick(
       [
-        candidates.filter((other) => [...other.w].length === length),
+        shuffle(
+          candidates.filter((other) => [...other.w].length === length),
+          rng,
+        ).slice(0, SAME_LENGTH),
         candidates,
       ].map((group) => group.map(({ py }) => py)),
       OPTIONS - 1,

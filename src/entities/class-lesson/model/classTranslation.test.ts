@@ -154,6 +154,36 @@ it('every class lesson with vocabulary can be practised', () => {
   }
 });
 
+it.each(['zh-en', 'en-zh', 'listen-en'] as const)(
+  'draws new options and a new place for the answer from round to round (%s)',
+  (direction) => {
+    for (const lesson of classLessons) {
+      for (const words of classTranslationParts(
+        classTranslationWords(lesson),
+      )) {
+        const seen = new Map<
+          string,
+          { sets: Set<string>; places: Set<number> }
+        >();
+        for (let round = 0; round < 30; round++)
+          for (const q of classTranslationQuestions(words, direction)) {
+            const entry = seen.get(q.prompt) ?? {
+              sets: new Set(),
+              places: new Set(),
+            };
+            entry.sets.add([...q.options].sort().join('|'));
+            entry.places.add(q.answer);
+            seen.set(q.prompt, entry);
+          }
+        for (const [prompt, { sets, places }] of seen) {
+          expect(sets.size, `${lesson.id}: ${prompt}`).toBeGreaterThan(1);
+          expect(places.size, `${lesson.id}: ${prompt}`).toBeGreaterThan(1);
+        }
+      }
+    }
+  },
+);
+
 describe('classTranslationParts', () => {
   const make = (count: number) =>
     Array.from({ length: count }, (_, index) => ({

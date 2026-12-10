@@ -45,3 +45,29 @@ it('never offers a homophone as a wrong option and speaks 好 as its homophone',
   const good = questions.find(({ prompt }) => prompt === '好')!;
   expect(good.optionAudio?.[good.answer]).toBe('郝');
 });
+
+it('draws new options and a new place for the answer from round to round', () => {
+  for (const lesson of classLessons) {
+    const all = classTranslationWords(lesson);
+    for (const words of classTranslationParts(all)) {
+      const seen = new Map<
+        string,
+        { sets: Set<string>; places: Set<number> }
+      >();
+      for (let round = 0; round < 30; round++)
+        for (const q of classPronunciationQuestions(words, all)) {
+          const entry = seen.get(q.prompt) ?? {
+            sets: new Set(),
+            places: new Set(),
+          };
+          entry.sets.add([...q.options].sort().join('|'));
+          entry.places.add(q.answer);
+          seen.set(q.prompt, entry);
+        }
+      for (const [word, { sets, places }] of seen) {
+        expect(sets.size, `${lesson.id}: ${word}`).toBeGreaterThan(1);
+        expect(places.size, `${lesson.id}: ${word}`).toBeGreaterThan(1);
+      }
+    }
+  }
+});
