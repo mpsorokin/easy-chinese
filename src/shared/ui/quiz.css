@@ -226,6 +226,44 @@
   color: #7c2e23;
 }
 
+.quiz-audio-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(44px, 11vw, 58px);
+  gap: 5px;
+  min-width: 0;
+}
+
+.quiz-audio-option .quiz-option {
+  padding-inline: 5px;
+}
+
+.quiz-option-speaker {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--quiz-edge);
+  border-radius: var(--radius-sm);
+  background: var(--quiz-surface);
+  color: var(--quiz-accent);
+}
+
+.quiz-option-speaker:enabled:is(:hover, :active) {
+  border-color: var(--quiz-accent);
+  background: var(--accent-soft);
+}
+
+.quiz-option-speaker:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.quiz-option-audio-error {
+  margin: 0;
+  color: var(--quiz-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 .quiz-built,
 .quiz-tiles {
   display: flex;

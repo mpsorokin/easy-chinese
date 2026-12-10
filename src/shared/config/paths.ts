@@ -104,6 +104,10 @@ export const classTranslationPath = (
 export const classMistakesPath = (lesson: number) =>
   `${classPath(lesson)}/practice/mistakes`;
 
+export const CLASS_PRONUNCIATION = 'pronunciation';
+export const classPronunciationPath = (lesson: number, part?: number) =>
+  `${classPath(lesson)}/practice/${CLASS_PRONUNCIATION}${part === undefined ? '' : `/${part}`}`;
+
 // The copybook of a class keeps its stars beside the rounds' (classPracticeKey) as this.
 export const CLASS_WRITING = 'write';
 

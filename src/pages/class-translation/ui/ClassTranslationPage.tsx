@@ -15,6 +15,7 @@ import {
   classLesson,
   classMistakeQuestions,
   classMistakes,
+  classPronunciationQuestions,
   questionWords,
   removeClassMistakes,
   useClassMistakes,
@@ -22,6 +23,7 @@ import {
 } from '@/entities/class-lesson/index.ts';
 import {
   classesPath,
+  CLASS_PRONUNCIATION,
   classPath,
   isTranslationDirection,
   type TranslationDirection,
@@ -61,7 +63,7 @@ function ClassTranslationRound({
   partNumber,
 }: {
   lesson: ClassLesson;
-  direction?: TranslationDirection;
+  direction?: TranslationDirection | typeof CLASS_PRONUNCIATION;
   makeQuestions: () => ChoiceQuestion[];
   // Roman numeral of the part, when the lesson is practised in several.
   part?: string;
@@ -69,6 +71,12 @@ function ClassTranslationRound({
 }) {
   const navigate = useNavigate();
   const listening = direction === 'listen-en';
+  const pronunciation = direction === CLASS_PRONUNCIATION;
+  const title = pronunciation
+    ? t.classPronunciation
+    : direction
+      ? t.classTranslation[direction]
+      : t.classMistakes;
   const [round, setRound] = useState(() => ({
     id: 0,
     questions: makeQuestions(),
@@ -96,13 +104,15 @@ function ClassTranslationRound({
             {lesson.label}
             {part && ` · ${part}`}
           </p>
-          <h1>{direction ? t.classTranslation[direction] : t.classMistakes}</h1>
+          <h1>{title}</h1>
         </div>
         <ThemeControl />
       </header>
       {!listening && (
         <p className="class-translation-instruction">
-          {t.classChooseTranslation}
+          {pronunciation
+            ? t.classChoosePronunciation
+            : t.classChooseTranslation}
         </p>
       )}
       <QuizRunner
@@ -116,6 +126,7 @@ function ClassTranslationRound({
         }
         resultStars={(right, total) => classPracticeStars(right, total)}
         onAnswer={(question, right) => {
+          if (!question.item) return;
           const words = questionWords(question.item);
           if (!right) addClassMistakes(lesson.id, words);
           else if (!direction) removeClassMistakes(lesson.id, words);
@@ -150,7 +161,7 @@ function ClassTranslationRound({
 }
 
 export default function ClassTranslationPage() {
-  const { lesson: id, direction, part = '1' } = useParams();
+  const { lesson: id, direction, part } = useParams();
   const lesson = classLesson(id);
   if (!lesson) return <Navigate to={classesPath} replace />;
   const all = classTranslationWords(lesson);
@@ -171,16 +182,22 @@ export default function ClassTranslationPage() {
     );
   }
   const parts = classTranslationParts(all);
-  const index = /^[1-9]\d*$/.test(part) ? Number(part) - 1 : -1;
+  const partId = part ?? '1';
+  const index = /^[1-9]\d*$/.test(partId) ? Number(partId) - 1 : -1;
   const words = parts[index];
-  if (!isTranslationDirection(direction) || !words)
+  const pronunciation = direction === CLASS_PRONUNCIATION;
+  if (!(pronunciation || isTranslationDirection(direction)) || !words)
     return <Navigate to={classPath(lesson.id)} replace />;
   return (
     <ClassTranslationRound
       key={`${lesson.id}:${direction}:${index}`}
       lesson={lesson}
       direction={direction}
-      makeQuestions={() => classTranslationQuestions(words, direction)}
+      makeQuestions={() =>
+        pronunciation
+          ? classPronunciationQuestions(words, all)
+          : classTranslationQuestions(words, direction)
+      }
       partNumber={index + 1}
       part={parts.length > 1 ? romanNumeral(index + 1) : undefined}
     />

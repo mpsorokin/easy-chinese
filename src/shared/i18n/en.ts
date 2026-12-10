@@ -218,6 +218,10 @@ export const t = {
   classMistakesCount: (n: number) => count(n, 'word'),
   classNoMistakes: 'No mistakes yet',
   classChooseTranslation: 'Choose the correct translation.',
+  classPronunciation: 'Hanzi → Pinyin',
+  classChoosePronunciation:
+    'Choose the correct pinyin. Tap a speaker to hear that option.',
+  quizPlayPronunciation: (pinyin: string) => `Play ${pinyin}`,
   classSections: 'Lesson sections',
   classSectionsMenu: 'Sections',
   classNeighbors: 'Other classes',

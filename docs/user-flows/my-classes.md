@@ -12,16 +12,18 @@ short summary in English and Chinese.
 ## Practice translation, listening or writing
 
 Open the lesson and choose an activity under **Exercises**. When the vocabulary is divided into
-several parts, the exercise cards display a Roman numeral for each part.
+several parts, the exercise cards display a Roman numeral for each part. Every exercise of a part
+asks each of its words once.
 
 | Action | What to do | Route below `/my-classes/{lesson}` |
 | --- | --- | --- |
 | Chinese → English | Read the Chinese word and select its English meaning. | `/practice/zh-en` |
 | English → Chinese | Read the English prompt and select the Chinese answer. Use the pronunciation control beside the prompt if you want to hear the Chinese word. | `/practice/en-zh` |
 | Audio → English | Play the Chinese audio prompt. When playback finishes, the English choices become selectable. | `/practice/listen-en` |
-| Writing | Write each character four times, then each multi-character word twice. | `/write` |
+| Writing | Write each word of the part four times, its characters in turn, with the outline fading. | `/write` |
+| Hanzi → Pinyin | Read the word and choose its pinyin. The speaker beside each option plays that option without submitting it. | `/practice/pronunciation` |
 
-You can append `/{part}` to these routes to address a numbered part, starting at `1`. Translation
+You can append `/{part}` to translation, listening, writing and pronunciation routes to address a numbered part, starting at `1`. Translation
 rounds show feedback after each answer and wait for **Next**. Finish the round to see the result
 out of five stars. The lesson page shows the best score for each activity and part. Use **Again**
 to retry or **Back to lesson** to return to the lesson. An unknown lesson returns to the catalog.
@@ -31,7 +33,7 @@ playback again when the control is available.
 
 ## Save and review mistakes
 
-1. A wrong translation or listening answer automatically saves the question's words to that
+1. A wrong translation, listening or pronunciation answer automatically saves the question's words to that
    lesson's **Mistakes** list. After answering, you can also select **Add to Mistakes** below
    **Next** to save the word manually, including after a correct answer. The button then shows
    **Added to Mistakes**. This changes the lesson's review list while preserving the word's

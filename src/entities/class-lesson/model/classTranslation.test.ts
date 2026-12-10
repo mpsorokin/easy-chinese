@@ -6,12 +6,15 @@ import {
 } from '@/entities/class-lesson/model/classLessons.ts';
 import {
   canPracticeClass,
+  PART_MAX,
   classMistakeQuestions,
   classTranslationParts,
   classTranslationQuestions,
   classTranslationWords,
   questionWords,
 } from '@/entities/class-lesson/model/classTranslation.ts';
+import { classWritingQuestions } from '@/entities/class-lesson/model/classWriting.ts';
+import { classPronunciationQuestions } from '@/entities/class-lesson/model/classPronunciation.ts';
 
 const lesson = parseClassLesson(
   1,
@@ -177,6 +180,37 @@ describe('classTranslationParts', () => {
   it('keeps every word once, in lesson order', () => {
     const words = make(53);
     expect(classTranslationParts(words).flat()).toEqual(words);
+  });
+
+  // Every exercise of a lesson works on the same parts, so they must be of one size.
+  it.each(
+    classLessons
+      .map((lesson) => ({
+        id: lesson.id,
+        words: classTranslationWords(lesson),
+      }))
+      .filter(({ words }) => words.length > 0),
+  )('gives lesson $id parts of equal size', ({ words }) => {
+    const parts = classTranslationParts(words);
+    const partSizes = parts.map((part) => part.length);
+    expect(Math.max(...partSizes) - Math.min(...partSizes)).toBeLessThanOrEqual(
+      1,
+    );
+    expect(Math.max(...partSizes)).toBeLessThanOrEqual(PART_MAX);
+    expect(parts.flat()).toEqual(words);
+    // ...and ask every word of a part once (listening merges homophones on purpose).
+    for (const part of parts) {
+      expect(classTranslationQuestions(part, 'zh-en')).toHaveLength(
+        part.length,
+      );
+      expect(classTranslationQuestions(part, 'en-zh')).toHaveLength(
+        part.length,
+      );
+      expect(classWritingQuestions(part)).toHaveLength(part.length);
+      expect(classPronunciationQuestions(part, words)).toHaveLength(
+        part.length,
+      );
+    }
   });
 });
 

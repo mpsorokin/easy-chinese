@@ -7,9 +7,9 @@ import type { Grade } from '@/entities/practice/@x/word-writing.ts';
 export const WORD_WRITING_OUTLINES = [0.7, 0.25, 0, 0, 0, 0, 0, 0] as const;
 // The shorter series started from a word in a story; it is not graded.
 const READING_WRITING_OUTLINES = [0.7, 0.25, 0, 0] as const;
-// The copybook of a class: each character four times, then each longer word twice.
-const CLASS_CHARACTER_OUTLINES = [0.7, 0.25, 0, 0] as const;
-const CLASS_WORD_OUTLINES = [0.25, 0] as const;
+// The copybook of a class: each word four times, its characters in turn. Words of one
+// character and of several keep their own modes, so earlier series still resume.
+const CLASS_WRITING_OUTLINES = [0.7, 0.25, 0, 0] as const;
 
 // Clean repetitions from memory needed for three and two stars.
 const CLEAN_FOR_THREE_STARS = 5;
@@ -31,8 +31,8 @@ export type WordWritingMode = (typeof WORD_WRITING_MODES)[number];
 const OUTLINES: Record<WordWritingMode, readonly number[]> = {
   standard: WORD_WRITING_OUTLINES,
   reading: READING_WRITING_OUTLINES,
-  'class-character': CLASS_CHARACTER_OUTLINES,
-  'class-word': CLASS_WORD_OUTLINES,
+  'class-character': CLASS_WRITING_OUTLINES,
+  'class-word': CLASS_WRITING_OUTLINES,
 };
 
 export const writingOutlines = (mode: WordWritingMode = 'standard') =>
@@ -174,8 +174,7 @@ export function wordWritingScore(attempt: WordWritingAttempt) {
   const clean = independent.filter(
     (pass) => !pass.assisted && pass.mistakes.every((n) => n === 0),
   ).length;
-  // A class series has one or two passes from memory: all clean for three stars, one
-  // for two.
+  // A class series has two passes from memory: both clean for three stars, one for two.
   const [forThree, forTwo] =
     attempt.mode === 'standard'
       ? [CLEAN_FOR_THREE_STARS, CLEAN_FOR_TWO_STARS]

@@ -3,13 +3,23 @@ import { createServer } from 'vite';
 import { expect, goOn, readStorage, t, test } from './fixtures.ts';
 
 type ClassLessonApi = typeof import('@/entities/class-lesson/index.ts');
+type ClassLesson = ClassLessonApi['classLessons'][number];
 
 // Playwright's loader cannot import the lesson module (JSON and import.meta.glob),
 // so the real glossary is loaded through Vite, once per worker.
 let glosses: Promise<Map<string, string>> | undefined;
 const zhEnGlosses = () => (glosses ??= loadZhEnGlosses());
 
-async function loadZhEnGlosses(): Promise<Map<string, string>> {
+function loadZhEnGlosses(): Promise<Map<string, string>> {
+  return withFirstClass(
+    (mod, lesson) =>
+      new Map(mod.classTranslationWords(lesson).map(({ w, en }) => [w, en])),
+  );
+}
+
+async function withFirstClass<T>(
+  read: (mod: ClassLessonApi, lesson: ClassLesson) => T,
+): Promise<T> {
   const server = await createServer({
     configFile: false,
     root: fileURLToPath(new URL('..', import.meta.url)),
@@ -29,9 +39,7 @@ async function loadZhEnGlosses(): Promise<Map<string, string>> {
       mod.canPracticeClass(mod.classTranslationWords(item), 'zh-en'),
     );
     if (!lesson) throw new Error('no class has translation practice');
-    return new Map(
-      mod.classTranslationWords(lesson).map((word) => [word.w, word.en]),
-    );
+    return read(mod, lesson);
   } finally {
     await server.close();
   }
@@ -117,5 +125,50 @@ test.describe('my classes', () => {
     await expect(
       page.getByRole('button', { name: t.quizReplayAudio }),
     ).toBeVisible();
+  });
+
+  test('pronunciation previews the options and saves stars after answering', async ({
+    page,
+  }) => {
+    const { id, answers } = await withFirstClass((mod, lesson) => ({
+      id: lesson.id,
+      answers: new Map(
+        mod
+          .classPronunciationQuestions(mod.classTranslationWords(lesson))
+          .map((q) => [q.prompt, q.options[q.answer]!]),
+      ),
+    }));
+    await page.goto(`/my-classes/${id}`);
+    await page.getByRole('link', { name: t.classPronunciation }).click();
+    await expect(page).toHaveURL(`/my-classes/${id}/practice/pronunciation`);
+
+    const question = page.locator('.quiz-prompt-text');
+    await expect(question).toHaveText(/^\p{Script=Han}+$/u);
+    await expect(page.locator('.quiz-prompt button')).toHaveCount(0);
+    const speakers = page.getByRole('button', { name: /^Play / });
+    await expect(speakers).toHaveCount(4);
+    for (const speaker of await speakers.all()) await speaker.click();
+    await expect(page.getByRole('button', { name: t.nextArrow })).toHaveCount(
+      0,
+    );
+
+    const counter = page.locator('.quiz-top > span:not(.meter)');
+    await expect(counter).toHaveText(/^1 \/ \d+$/);
+    const total = Number((await counter.textContent())?.split('/')[1]);
+    for (let i = 1; i <= total; i++) {
+      await expect(counter).toHaveText(t.stepOfTotal(i, total));
+      const pinyin = answers.get(await question.innerText());
+      if (!pinyin) throw new Error('No reading for the word');
+      await page.getByRole('button', { name: pinyin, exact: true }).click();
+      await expect(page.getByRole('status')).toContainText(t.quizRight);
+      await goOn(page, true, true);
+    }
+    await expect(page.locator('.quiz-result')).toContainText(
+      t.quizScore(total, total),
+    );
+    await page.getByRole('button', { name: t.classBackToLesson }).click();
+    await expect(
+      page.getByRole('link', { name: t.classPronunciation }),
+    ).toHaveAttribute('aria-description', '5 out of 5 stars');
   });
 });

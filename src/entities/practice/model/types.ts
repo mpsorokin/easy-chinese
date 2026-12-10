@@ -61,14 +61,15 @@ export type Audio = { text: string; afterAnswer?: boolean };
 // Options are shown as text; for 'build' questions they are characters to tap in order.
 // Modes: 'show' shows the prompt (default); 'listen' hides it when audio is available;
 // 'listenOnly' requires playback before choosing and hides the prompt until answered.
-// optionLang 'zh' — the options are Chinese words (shown with a CJK font).
+// optionAudio supplies the speech text for each option at the same index.
 export type ChoiceQuestion = {
   kind: 'choice';
   mode?: 'show' | 'listen' | 'listenOnly' | 'toWord';
-  optionLang?: 'zh';
+  optionLang?: 'zh' | 'pinyin';
   prompt: string;
   hint?: string;
   options: string[];
+  optionAudio?: string[];
   answer: number; // index into options
   // Shown after answering: the full entry, so a wrong answer still teaches.
   reveal: string;
@@ -102,7 +103,8 @@ export type BuildQuestion = {
 // Write a whole word by hand, several passes with a fading outline.
 export type WriteQuestion = {
   kind: 'write';
-  // The shorter series of a class copybook: a character four times, a word twice.
+  // The shorter series of a class copybook: a word of one or of several characters,
+  // four times.
   // The full series of eight repetitions without it.
   mode?: 'class-character' | 'class-word';
   prompt: string; // the meaning

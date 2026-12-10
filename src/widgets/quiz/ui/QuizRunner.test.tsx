@@ -196,6 +196,51 @@ it('keeps the listening prompt hidden when speech synthesis is unavailable', () 
   ).toBe(true);
 });
 
+const pronunciationQuestion: ChoiceQuestion = {
+  kind: 'choice',
+  optionLang: 'pinyin',
+  prompt: '好',
+  options: ['hào', 'hǎo', 'hěn', 'wǒ'],
+  optionAudio: ['号', '郝', '很', '我'],
+  answer: 1,
+  reveal: '好 · hǎo',
+};
+
+it('plays each pronunciation only on demand and grades only the pinyin choice', () => {
+  vi.spyOn(speech, 'canSpeak').mockReturnValue(true);
+  const stop = vi.fn();
+  const speak = vi.spyOn(speech, 'speakChinese').mockReturnValue(stop);
+  const onFinish = run(pronunciationQuestion);
+
+  expect(screen.getByText('好')).toBeTruthy();
+  expect(speak).not.toHaveBeenCalled();
+  for (const [index, option] of pronunciationQuestion.options.entries()) {
+    tap(`Play ${option}`);
+    expect(speak.mock.lastCall?.[0]).toBe(
+      pronunciationQuestion.optionAudio?.[index],
+    );
+  }
+  expect(stop).toHaveBeenCalledTimes(3);
+  expect(onFinish).not.toHaveBeenCalled();
+  const answer = screen.getByRole('button', { name: 'hǎo' });
+  expect(answer.getAttribute('lang')).toBe('zh-Latn-pinyin');
+  fireEvent.click(answer);
+  expect(onFinish).toHaveBeenCalledWith(3);
+  expect(answer.classList.contains('right')).toBe(true);
+});
+
+it('accepts a pinyin answer even when audio is unavailable', () => {
+  vi.spyOn(speech, 'canSpeak').mockReturnValue(false);
+  const onFinish = run(pronunciationQuestion);
+  expect(
+    screen.getByRole<HTMLButtonElement>('button', { name: 'Play hǎo' })
+      .disabled,
+  ).toBe(true);
+  tap('hào');
+  expect(onFinish).toHaveBeenCalledWith(1);
+  expect(screen.getByText('Not quite')).toBeTruthy();
+});
+
 it('resumes a saved round at the first unanswered question', () => {
   const onFinish = vi.fn();
   const onProgress = vi.fn();

@@ -3,16 +3,18 @@ import { t } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import {
+  CLASS_PRONUNCIATION,
   CLASS_WRITING,
   classMistakesPath,
   classWritingPath,
   classTranslationPath,
+  classPronunciationPath,
   translationDirections,
-  type TranslationDirection,
 } from '@/shared/config/index.ts';
 import { classPracticeKey, useProgress } from '@/entities/practice/index.ts';
 import {
   canPracticeClass,
+  canPracticeClassPronunciation,
   classTranslationParts,
   classTranslationWords,
   useClassMistakes,
@@ -31,14 +33,21 @@ function Stars({ score }: { score: number }) {
   );
 }
 
-type ExerciseMode = TranslationDirection | typeof CLASS_WRITING;
+const exerciseTitles = {
+  ...t.classTranslation,
+  [CLASS_WRITING]: t.classWriting,
+  [CLASS_PRONUNCIATION]: t.classPronunciation,
+};
 
 const exerciseIcons = {
   'zh-en': 'book',
   'en-zh': 'book',
   'listen-en': 'volume',
   [CLASS_WRITING]: 'brush',
+  [CLASS_PRONUNCIATION]: 'volume',
 } as const;
+
+type ExerciseMode = keyof typeof exerciseTitles;
 
 function ExerciseLink({
   lesson,
@@ -52,10 +61,13 @@ function ExerciseLink({
   score: number;
 }) {
   const writing = mode === CLASS_WRITING;
-  const title = writing ? t.classWriting : t.classTranslation[mode];
+  const pronunciation = mode === CLASS_PRONUNCIATION;
+  const title = exerciseTitles[mode];
   const path = writing
     ? classWritingPath(lesson, part)
-    : classTranslationPath(lesson, mode, part);
+    : pronunciation
+      ? classPronunciationPath(lesson, part)
+      : classTranslationPath(lesson, mode, part);
   const numeral = part === undefined ? undefined : romanNumeral(part);
   let label = title;
   if (numeral) {
@@ -129,7 +141,9 @@ export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
   const directions = translationDirections.filter((direction) =>
     parts.every((part) => canPracticeClass(part, direction)),
   );
-  const modes = [...directions, CLASS_WRITING] as const;
+  const pronunciation = parts.every(canPracticeClassPronunciation);
+  const modes: ExerciseMode[] = [...directions, CLASS_WRITING];
+  if (pronunciation) modes.push(CLASS_PRONUNCIATION);
   const results = progress.classPractice ?? {};
 
   return (
@@ -140,7 +154,13 @@ export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
       <header className="class-section-head">
         <h2 id="class-exercises-title">{t.exercisesLabel}</h2>
       </header>
-      <div className="class-exercise-grid">
+      <div
+        className={
+          modes.length === 5
+            ? 'class-exercise-grid class-exercise-grid-five'
+            : 'class-exercise-grid'
+        }
+      >
         {parts.flatMap((_, index) => {
           const part = index + 1;
           return modes.map((mode) => {

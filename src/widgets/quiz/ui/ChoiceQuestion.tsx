@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type {
   Audio,
   ChoiceQuestion as Question,
@@ -24,8 +24,27 @@ export default function ChoiceQuestion({
 }) {
   const [picked, setPicked] = useState<number>();
   const [heard, setHeard] = useState(false);
+  const [optionSpeechError, setOptionSpeechError] = useState(false);
+  const stopOption = useRef<(() => void) | undefined>(undefined);
   const mode = q.mode ?? 'show';
   const audioOnly = mode === 'listenOnly';
+  const optionSpeechAvailable = !!q.optionAudio && canSpeak();
+  const optionLang =
+    q.optionLang === 'zh'
+      ? 'zh-Hans'
+      : q.optionLang === 'pinyin'
+        ? 'zh-Latn-pinyin'
+        : undefined;
+
+  useEffect(() => () => stopOption.current?.(), []);
+
+  const playOption = (text: string) => {
+    stopOption.current?.();
+    setOptionSpeechError(false);
+    stopOption.current = speakChinese(text, {
+      onError: () => setOptionSpeechError(true),
+    });
+  };
   const pick = (k: number) => {
     if (picked !== undefined) return;
     setPicked(k);
@@ -62,16 +81,18 @@ export default function ChoiceQuestion({
         {q.options.map((option, k) => {
           const right = picked !== undefined && k === q.answer;
           const wrong = picked === k && k !== q.answer;
-          return (
+          const speech = q.optionAudio?.[k];
+          const button = (
             <button
               key={option}
+              type="button"
               className={
                 'quiz-option' +
                 (q.optionLang === 'zh' ? ' quiz-option-zh' : '') +
                 (right ? ' right' : '') +
                 (wrong ? ' wrong' : '')
               }
-              lang={q.optionLang === 'zh' ? 'zh-Hans' : undefined}
+              lang={optionLang}
               disabled={picked !== undefined || (audioOnly && !heard)}
               onClick={() => pick(k)}
             >
@@ -79,8 +100,29 @@ export default function ChoiceQuestion({
               {audioOnly && right && <WriteIcon name="check" />}
             </button>
           );
+          return speech ? (
+            <div className="quiz-audio-option" key={option}>
+              {button}
+              <button
+                type="button"
+                className="quiz-option-speaker"
+                aria-label={t.quizPlayPronunciation(option)}
+                disabled={!optionSpeechAvailable}
+                onClick={() => playOption(speech)}
+              >
+                <SpeakerIcon />
+              </button>
+            </div>
+          ) : (
+            button
+          );
         })}
       </div>
+      {q.optionAudio && (!optionSpeechAvailable || optionSpeechError) && (
+        <p className="quiz-option-audio-error" role="status">
+          {optionSpeechAvailable ? t.readingAudioError : t.readingNoSpeech}
+        </p>
+      )}
     </>
   );
 }

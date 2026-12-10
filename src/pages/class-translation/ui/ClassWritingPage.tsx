@@ -1,5 +1,5 @@
-// '/my-classes/<n>/write[/<part>]': the copybook of a class. Every character of the part's
-// words is written four times, then every word of several characters twice.
+// '/my-classes/<n>/write[/<part>]': the copybook of a class. Every word of the part, in
+// random order, is written four times, its characters in turn.
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { t } from '@/shared/i18n/index.ts';
@@ -29,21 +29,22 @@ import '@/pages/class-translation/ui/classTranslation.css';
 function ClassWritingRound({
   lesson,
   words,
-  lessonWords,
   partNumber,
   part,
 }: {
   lesson: ClassLesson;
   words: readonly HskWord[];
-  lessonWords: readonly HskWord[];
   partNumber: number;
   // Roman numeral of the part, when the lesson is written in several.
   part?: string;
 }) {
   const navigate = useNavigate();
-  const [questions] = useState(() => classWritingQuestions(words, lessonWords));
-  // Each round starts its own series; an unfinished one is resumed anyway.
-  const [round, setRound] = useState(() => Date.now());
+  // Each round starts its own series, the words in a new order; an unfinished series is
+  // resumed anyway.
+  const [{ round, questions }, setRound] = useState(() => ({
+    round: Date.now(),
+    questions: classWritingQuestions(words),
+  }));
   const lessonPath = classPath(lesson.id);
   if (!questions.length) return <Navigate to={lessonPath} replace />;
 
@@ -86,7 +87,12 @@ function ClassWritingRound({
           );
         }}
         exitLabel={t.classBackToLesson}
-        onAgain={() => setRound(Date.now())}
+        onAgain={() =>
+          setRound({
+            round: Date.now(),
+            questions: classWritingQuestions(words),
+          })
+        }
         onExit={() => void navigate(lessonPath)}
       />
     </main>
@@ -107,7 +113,6 @@ export default function ClassWritingPage() {
       key={`${lesson.id}:${index}`}
       lesson={lesson}
       words={words}
-      lessonWords={all}
       partNumber={index + 1}
       part={parts.length > 1 ? romanNumeral(index + 1) : undefined}
     />

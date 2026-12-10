@@ -10,31 +10,37 @@ const words = [
   { w: '喝水', py: 'hē shuǐ', en: 'to drink water' },
 ];
 
-it('writes each new character four times, then a longer word twice', () => {
+it('writes each word once, even when its characters repeat', () => {
   const questions = classWritingQuestions(words);
-  expect(questions.map(({ answer, mode }) => [answer, mode])).toEqual([
-    ['咖', 'class-character'],
-    ['啡', 'class-character'],
-    ['咖啡', 'class-word'],
-    ['喝', 'class-character'],
-    ['水', 'class-character'],
-    ['喝水', 'class-word'],
-  ]);
+  expect(questions).toHaveLength(words.length);
+  expect(questions.map(({ answer, mode }) => [answer, mode])).toEqual(
+    expect.arrayContaining([
+      ['咖啡', 'class-word'],
+      ['喝', 'class-character'],
+      ['水', 'class-character'],
+      ['喝水', 'class-word'],
+    ]),
+  );
 });
 
-it('names a character by its own word, the HSK list or its word', () => {
-  const questions = classWritingQuestions(words);
-  const of = (c: string) => questions.find(({ answer }) => answer === c)!;
-  expect([of('喝').prompt, of('喝').hint]).toEqual(['to drink', 'hē']);
-  expect(of('咖').hint).toBe('kā');
+it('puts the words in a random order', () => {
+  const order = (rng: () => number) =>
+    classWritingQuestions(words, rng).map(({ answer }) => answer);
+  expect(order(() => 0)).not.toEqual(order(() => 0.99));
 });
 
-it('every class lesson has something to write', () => {
+it('names a word by its gloss and pinyin', () => {
+  const coffee = classWritingQuestions(words).find(
+    ({ answer }) => answer === '咖啡',
+  )!;
+  expect([coffee.prompt, coffee.hint]).toEqual(['coffee', 'kāfēi']);
+});
+
+it('every class lesson has a writing task per word', () => {
   for (const lesson of classLessons) {
     const all = classTranslationWords(lesson);
-    if (!all.length) continue;
     const questions = classWritingQuestions(all);
-    expect(questions.length).toBeGreaterThan(0);
+    expect(questions).toHaveLength(all.length);
     for (const q of questions) {
       expect(q.prompt).not.toBe('');
       expect(q.hint).not.toBe('');
