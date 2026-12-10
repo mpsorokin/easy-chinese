@@ -154,6 +154,28 @@ it('every class lesson with vocabulary can be practised', () => {
   }
 });
 
+it('lists every vocabulary word once, in one lesson only', () => {
+  const firstSeen = new Map<string, number>();
+  for (const lesson of classLessons)
+    for (const section of lesson.sections) {
+      if (section.kind !== 'vocabulary') continue;
+      for (const block of section.blocks) {
+        if (block.type !== 'table') continue;
+        const column = block.table.columns.indexOf('hanzi');
+        if (column < 0) continue;
+        for (const row of block.table.rows) {
+          const word = (row[column] ?? '').replaceAll('**', '').trim();
+          const earlier = firstSeen.get(word);
+          expect(
+            earlier,
+            `${word} of lesson ${lesson.id} is already in lesson ${earlier}`,
+          ).toBeUndefined();
+          firstSeen.set(word, lesson.id);
+        }
+      }
+    }
+});
+
 it.each(['zh-en', 'en-zh', 'listen-en'] as const)(
   'draws new options and a new place for the answer from round to round (%s)',
   (direction) => {
