@@ -94,6 +94,23 @@ describe('classTranslationQuestions', () => {
     }
   });
 
+  it('lets every Chinese option be heard in English → Chinese', () => {
+    for (const q of classTranslationQuestions(words, 'en-zh')) {
+      expect(q.optionAudio).toHaveLength(OPTIONS);
+      q.options.forEach((option, k) => {
+        const homophone: Record<string, string> = {
+          好: '郝',
+          都: '兜',
+          要: '耀',
+        };
+        expect(q.optionAudio![k]).toBe(homophone[option] ?? option);
+      });
+    }
+    expect(
+      classTranslationQuestions(words, 'zh-en')[0]!.optionAudio,
+    ).toBeUndefined();
+  });
+
   it('needs enough meanings to build questions', () => {
     expect(canPracticeClass(words)).toBe(true);
     expect(canPracticeClass(words.slice(0, OPTIONS - 1))).toBe(false);

@@ -30,7 +30,8 @@ function readings(words: readonly HskWord[]) {
   return byPinyin;
 }
 
-const speech = (word: HskWord) => audioHomophones[word.w] ?? word.w;
+// What to speak to say `word` (some single characters through a homophone).
+export const wordSpeech = (word: HskWord) => audioHomophones[word.w] ?? word.w;
 
 export const canPracticeClassPronunciation = (
   words: readonly HskWord[],
@@ -75,8 +76,8 @@ export function classPronunciationQuestions(
         ...answers,
         optionAudio: answers.options.map((option) =>
           option === right
-            ? speech(word)
-            : speech(others.get(pinyinKey(option))!),
+            ? wordSpeech(word)
+            : wordSpeech(others.get(pinyinKey(option))!),
         ),
         reveal: `${word.w} · ${word.py}`,
         item: word.w,

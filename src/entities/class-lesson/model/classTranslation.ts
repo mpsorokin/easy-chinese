@@ -7,6 +7,7 @@ import { HSK1_LEVEL } from '@/entities/hanzi/@x/class-lesson.ts';
 import type { HskWord } from '@/shared/content/index.ts';
 import type { ClassLesson } from '@/entities/class-lesson/model/classLessons.ts';
 import { classGlosses } from '@/entities/class-lesson/model/classGlosses.ts';
+import { wordSpeech } from '@/entities/class-lesson/model/classPronunciation.ts';
 import { type TranslationDirection } from '@/shared/config/index.ts';
 
 const hskGloss = new Map(HSK1_LEVEL.words.map((word) => [word.w, word.en]));
@@ -129,10 +130,20 @@ export function classTranslationQuestions(
       right,
       ...shuffle([...wrong]).slice(0, OPTIONS - 1),
     ]);
+    // The Chinese options can each be heard before answering, the asked word's too.
+    const byWord = new Map([...others, word].map((other) => [other.w, other]));
     return [
       {
         kind: 'choice',
-        ...(toChinese ? { mode: 'toWord', optionLang: 'zh' } : {}),
+        ...(toChinese
+          ? {
+              mode: 'toWord',
+              optionLang: 'zh',
+              optionAudio: options.map((option) =>
+                wordSpeech(byWord.get(option)!),
+              ),
+            }
+          : {}),
         ...(listening ? { mode: 'listenOnly', hint: word.py } : {}),
         prompt: toChinese ? word.en : (word.variants ?? word.w),
         options,
