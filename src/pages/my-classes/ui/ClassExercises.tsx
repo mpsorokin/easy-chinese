@@ -53,11 +53,13 @@ function ExerciseLink({
   lesson,
   mode,
   part,
+  partStart,
   score,
 }: {
   lesson: number;
   mode: ExerciseMode;
   part?: number;
+  partStart?: boolean;
   score: number;
 }) {
   const writing = mode === CLASS_WRITING;
@@ -78,7 +80,9 @@ function ExerciseLink({
 
   return (
     <Link
-      className="class-action"
+      className={
+        partStart ? 'class-action class-action-part-start' : 'class-action'
+      }
       to={path}
       aria-description={`${score} out of 5 stars`}
       aria-label={label}
@@ -163,7 +167,7 @@ export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
       >
         {parts.flatMap((_, index) => {
           const part = index + 1;
-          return modes.map((mode) => {
+          return modes.map((mode, modeIndex) => {
             const key = classPracticeKey(lesson.id, mode, part);
             return (
               <ExerciseLink
@@ -171,6 +175,7 @@ export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
                 lesson={lesson.id}
                 mode={mode}
                 part={parts.length > 1 ? part : undefined}
+                partStart={parts.length > 1 && modeIndex === 0}
                 score={results[key] ?? 0}
               />
             );

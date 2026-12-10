@@ -257,6 +257,11 @@
   margin-top: 12px;
 }
 
+/* Each part starts on its own row, even when a row holds fewer tiles than a part has. */
+.class-exercise-grid > .class-action-part-start {
+  grid-column-start: 1;
+}
+
 .class-action {
   display: grid;
   grid-template:
