@@ -199,7 +199,8 @@ export const t = {
   myClassesDescription: 'Materials from lessons with your teacher',
   viewClasses: 'View classes',
   noClasses: 'No class materials yet.',
-  classLessonMaterial: 'Lesson',
+  classOpenLesson: 'Open lesson',
+  classBackToLesson: 'Back to lesson',
   classTranslation: {
     'zh-en': 'Chinese → English',
     'en-zh': 'English → Chinese',
@@ -214,7 +215,7 @@ export const t = {
   classMistakes: 'Mistakes',
   classAddToMistakes: 'Add to Mistakes',
   classAddedToMistakes: 'Added to Mistakes',
-  classMistakesCount: (n: number) => `Mistakes: ${count(n, 'word')}`,
+  classMistakesCount: (n: number) => count(n, 'word'),
   classNoMistakes: 'No mistakes yet',
   classChooseTranslation: 'Choose the correct translation.',
   classSections: 'Lesson sections',

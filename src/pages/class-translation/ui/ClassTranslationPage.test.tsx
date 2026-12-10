@@ -80,9 +80,9 @@ it('drops a word once the mistakes round is answered right', () => {
   expect(storedMistakes()).toEqual({});
 });
 
-it('sends an empty mistakes round back to the catalog', () => {
+it('sends an empty mistakes round back to the lesson', () => {
   const { router } = renderPractice('/my-classes/1/practice/mistakes');
-  expect(router.state.location.pathname).toBe('/my-classes');
+  expect(router.state.location.pathname).toBe('/my-classes/1');
 });
 
 it('sends an unknown direction or part back to the lesson', () => {

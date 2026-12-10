@@ -44,12 +44,17 @@ function ClassWritingRound({
   const [questions] = useState(() => classWritingQuestions(words, lessonWords));
   // Each round starts its own series; an unfinished one is resumed anyway.
   const [round, setRound] = useState(() => Date.now());
-  if (!questions.length) return <Navigate to={classPath(lesson.id)} replace />;
+  const lessonPath = classPath(lesson.id);
+  if (!questions.length) return <Navigate to={lessonPath} replace />;
 
   return (
     <main className="app page-frame quiz-page class-translation-page">
       <header className="quiz-head">
-        <Link className="quiz-close" to={classesPath} aria-label={t.myClasses}>
+        <Link
+          className="quiz-close"
+          to={lessonPath}
+          aria-label={t.classBackToLesson}
+        >
           {t.quizExit}
         </Link>
         <div>
@@ -80,9 +85,9 @@ function ClassWritingRound({
             score,
           );
         }}
-        exitLabel={t.myClasses}
+        exitLabel={t.classBackToLesson}
         onAgain={() => setRound(Date.now())}
-        onExit={() => void navigate(classesPath)}
+        onExit={() => void navigate(lessonPath)}
       />
     </main>
   );

@@ -80,7 +80,12 @@ function Table({ table }: { table: ClassTable }) {
         <thead role="rowgroup">
           <tr role="row">
             {table.headers.map((cell, index) => (
-              <th key={index} scope="col" role="columnheader">
+              <th
+                key={index}
+                scope="col"
+                role="columnheader"
+                data-column={table.columns[index]}
+              >
                 <ClassText text={cell} />
               </th>
             ))}

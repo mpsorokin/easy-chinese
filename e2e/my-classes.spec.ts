@@ -45,20 +45,24 @@ test.describe('my classes', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       t.myClasses,
     );
-    await page
-      .getByRole('link', { name: t.classLessonMaterial, exact: true })
-      .first()
-      .click();
-    await expect(page).toHaveURL(/\/my-classes\/[^/]+$/);
+    await page.getByRole('link', { name: t.classOpenLesson }).first().click();
+    await expect(page).toHaveURL(/\/my-classes\/\d+$/);
+    await page.reload();
     await expect(
       page.getByRole('navigation', { name: t.classSections }),
     ).toBeAttached();
+    await expect(
+      page.getByRole('heading', { name: t.exercisesLabel }),
+    ).toBeVisible();
+    await page.getByRole('link', { name: t.myClasses }).click();
+    await expect(page).toHaveURL(/\/my-classes$/);
   });
 
   test('translation practice runs to the result', async ({ page }) => {
     const gloss = await zhEnGlosses();
 
     await page.goto('/my-classes');
+    await page.getByRole('link', { name: t.classOpenLesson }).first().click();
     await page
       .getByRole('link', { name: t.classTranslation['zh-en'] })
       .first()
@@ -90,12 +94,18 @@ test.describe('my classes', () => {
       classPractice?: Record<string, number>;
     }>(page, 'progress');
     expect(progress?.classPractice?.[`${lesson}:zh-en:1`]).toBe(5);
+    await page.getByRole('button', { name: t.classBackToLesson }).click();
+    await expect(page).toHaveURL(`/my-classes/${lesson}`);
+    await expect(
+      page.getByRole('link', { name: t.classTranslation['zh-en'] }),
+    ).toHaveAttribute('aria-description', '5 out of 5 stars');
   });
 
   test('audio practice plays the word before the options open', async ({
     page,
   }) => {
     await page.goto('/my-classes');
+    await page.getByRole('link', { name: t.classOpenLesson }).first().click();
     await page
       .getByRole('link', { name: t.classTranslation['listen-en'] })
       .first()

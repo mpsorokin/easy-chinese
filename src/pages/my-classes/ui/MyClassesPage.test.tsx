@@ -32,7 +32,9 @@ import {
   _seedProgress,
 } from '@/entities/practice/model/progressStore.ts';
 import { romanNumeral } from '@/shared/lib/roman.ts';
-import MyClassesPage from '@/pages/my-classes/ui/MyClassesPage.tsx';
+import MyClassesPage, {
+  ClassLessonPage,
+} from '@/pages/my-classes/ui/MyClassesPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
 import {
   nextFrame,
@@ -42,7 +44,10 @@ import {
 
 function renderClasses(entry: string) {
   const router = createMemoryRouter(
-    [{ path: '/my-classes/:lesson?', element: <MyClassesPage /> }],
+    [
+      { path: '/my-classes', element: <MyClassesPage /> },
+      { path: '/my-classes/:lesson', element: <ClassLessonPage /> },
+    ],
     { initialEntries: [entry] },
   );
   return { router, ...render(<RouterProvider router={router} />) };
@@ -67,18 +72,24 @@ afterEach(() => {
   _resetProgressCache();
 });
 
-it('lists every class and a link to reading', () => {
+it('lists every class with English and Chinese summaries and a link to its lesson', () => {
   renderClasses('/my-classes');
   expect(screen.getByRole('heading', { name: t.myClasses })).toBeTruthy();
   expect(screen.getByRole('link', { name: /阅读/ })).toBeTruthy();
   const first = classLessons[0]!;
-  expect(screen.getByText(first.label)).toBeTruthy();
+  expect(screen.getByText(t.lessonN(first.id))).toBeTruthy();
+  expect(screen.queryByText(first.label)).toBeNull();
   expect(
-    screen.getAllByRole('link', { name: t.classLessonMaterial }),
+    screen.getAllByRole('link', { name: new RegExp(t.classOpenLesson) }),
   ).toHaveLength(classLessons.length);
+  for (const language of ['en', 'zh-Hans']) {
+    expect(
+      document.querySelectorAll(`.class-card-summary p[lang="${language}"]`),
+    ).toHaveLength(classLessons.length);
+  }
   expect(
-    screen.getAllByRole('link', { name: t.classTranslation['zh-en'] }).length,
-  ).toBeGreaterThan(0);
+    screen.queryByRole('link', { name: t.classTranslation['zh-en'] }),
+  ).toBeNull();
 });
 
 it('sends an unknown class back to the catalog', () => {
@@ -166,11 +177,11 @@ it('links the last class back to the previous one only', () => {
 });
 
 it('splits the practice of a long class into numbered parts', () => {
-  renderClasses('/my-classes');
   const long = classLessons.find(
     (lesson) => classTranslationWords(lesson).length > PART_MAX,
   );
   if (!long) return;
+  renderClasses(`/my-classes/${long.id}`);
   const parts = classTranslationParts(classTranslationWords(long));
   const name = t.classTranslationPart(
     t.classTranslation['zh-en'],
@@ -185,13 +196,13 @@ it('splits the practice of a long class into numbered parts', () => {
 it('opens the mistakes of a class once it has some', () => {
   const lesson = classLessons[0]!;
   resetClassMistakes();
-  renderClasses('/my-classes');
+  renderClasses(`/my-classes/${lesson.id}`);
   expect(screen.queryByRole('link', { name: /Mistakes/ })).toBeNull();
   cleanup();
 
   const word = classTranslationWords(lesson)[0]!.w;
   act(() => addClassMistakes(lesson.id, [word, 'not a word']));
-  renderClasses('/my-classes');
+  renderClasses(`/my-classes/${lesson.id}`);
   const link = screen.getByRole('link', { name: /Mistakes: 1 word/ });
   expect(link.getAttribute('href')).toBe(classMistakesPath(lesson.id));
   act(() => removeClassMistakes(lesson.id, [word, 'not a word']));
@@ -205,7 +216,7 @@ it('shows the saved stars on a practice card', () => {
   _seedProgress({
     classPractice: { [classPracticeKey(practiced.id, 'zh-en', 1)]: 5 },
   });
-  renderClasses('/my-classes');
+  renderClasses(`/my-classes/${practiced.id}`);
   const href = classTranslationPath(
     practiced.id,
     'zh-en',
@@ -218,9 +229,9 @@ it('shows the saved stars on a practice card', () => {
   ).toBe('5 out of 5 stars');
 });
 
-it('links the copybook of every class', () => {
-  renderClasses('/my-classes');
+it('links the copybook from the lesson page', () => {
   const first = classLessons[0]!;
+  renderClasses(`/my-classes/${first.id}`);
   expect(
     screen
       .getAllByRole('link', { name: t.classWriting })

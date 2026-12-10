@@ -33,6 +33,7 @@ const page =
 
 const copybook = () => import('@/pages/copybook/index.ts');
 const journey = () => import('@/pages/journey/index.ts');
+const myClasses = () => import('@/pages/my-classes/index.ts');
 // '/' home; '/write[/<level>]' the copybook; '/hsk/<level>' a level ('/hsk' alone opens
 // HSK 1) with the tabs Lessons, Topics and All characters;
 // '/hsk/<level>/topics/<n>[/<exercise>|/write]' a themed topic;
@@ -51,8 +52,12 @@ export const router = createBrowserRouter(
           lazy: page(() => import('@/pages/home/index.ts')),
         },
         {
-          path: 'my-classes/:lesson?',
-          lazy: page(() => import('@/pages/my-classes/index.ts')),
+          path: 'my-classes',
+          lazy: page(myClasses),
+        },
+        {
+          path: 'my-classes/:lesson',
+          lazy: page(myClasses, 'ClassLessonPage'),
         },
         {
           path: 'reading/:story?',

@@ -73,10 +73,8 @@ function ClassTranslationRound({
     id: 0,
     questions: makeQuestions(),
   }));
-  if (!round.questions.length)
-    return (
-      <Navigate to={direction ? classPath(lesson.id) : classesPath} replace />
-    );
+  const lessonPath = classPath(lesson.id);
+  if (!round.questions.length) return <Navigate to={lessonPath} replace />;
 
   return (
     <main
@@ -86,7 +84,11 @@ function ClassTranslationRound({
       }
     >
       <header className="quiz-head">
-        <Link className="quiz-close" to={classesPath} aria-label={t.myClasses}>
+        <Link
+          className="quiz-close"
+          to={lessonPath}
+          aria-label={t.classBackToLesson}
+        >
           {listening ? <WriteIcon name="back" /> : t.quizExit}
         </Link>
         <div>
@@ -134,14 +136,14 @@ function ClassTranslationRound({
             );
           }
         }}
-        exitLabel={t.myClasses}
+        exitLabel={t.classBackToLesson}
         onAgain={() =>
           setRound({
             id: round.id + 1,
             questions: makeQuestions(),
           })
         }
-        onExit={() => void navigate(classesPath)}
+        onExit={() => void navigate(lessonPath)}
       />
     </main>
   );

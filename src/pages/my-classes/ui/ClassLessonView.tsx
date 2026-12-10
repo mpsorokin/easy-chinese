@@ -12,6 +12,7 @@ import {
 } from '@/entities/class-lesson/index.ts';
 import ClassBlocks from '@/pages/my-classes/ui/ClassBlocks.tsx';
 import ClassCover from '@/pages/my-classes/ui/ClassCover.tsx';
+import ClassExercises from '@/pages/my-classes/ui/ClassExercises.tsx';
 import ClassSectionNav from '@/pages/my-classes/ui/ClassSectionNav.tsx';
 import ClassText from '@/pages/my-classes/ui/ClassText.tsx';
 
@@ -63,6 +64,8 @@ export default function ClassLessonView({ lesson }: { lesson: ClassLesson }) {
       </header>
 
       <ClassSectionNav lesson={lesson} />
+
+      <ClassExercises lesson={lesson} />
 
       {lesson.sections.map(({ anchor, title, kind, blocks }) => {
         const art = sectionArt[kind];

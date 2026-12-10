@@ -90,32 +90,38 @@
 
 .class-list {
   display: grid;
-  gap: clamp(12px, 2.4vw, 18px);
+  gap: clamp(10px, 2vw, 14px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .class-card {
-  --class-pad: clamp(12px, 2.4vw, 20px);
-  container-type: inline-size;
   display: grid;
-  grid-template: 'cover copy' auto 'cover actions' auto / minmax(
-      135px,
-      28%
-    ) minmax(0, 1fr);
-  overflow: hidden;
+  grid-template:
+    'cover heading arrow' auto
+    'cover summary arrow' auto / clamp(88px, 18%, 120px) minmax(0, 1fr) 36px;
+  gap: 5px clamp(10px, 2.2vw, 16px);
+  padding: clamp(12px, 2.3vw, 16px);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.class-card:hover {
+  border-color: var(--accent);
 }
 
 .class-card-scene {
   display: grid;
   grid-area: cover;
   min-width: 0;
-  min-height: 100px;
+  aspect-ratio: 1.15;
+  align-self: center;
   place-items: center;
   overflow: hidden;
-  padding: 10px 8px;
-  border-inline-end: 1px solid var(--line);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   background:
     url('../../../shared/art/lesson/level/hills.webp') center bottom / 95% auto
       no-repeat,
@@ -138,20 +144,16 @@
   object-fit: contain;
 }
 
-.class-card-scene .class-cover {
-  max-height: 160px;
-}
-
 [data-theme='dark'] .class-cover,
 [data-theme='dark'] .class-section-head img {
   filter: brightness(0.82) saturate(0.82);
 }
 
-.class-card-copy {
+.class-card-heading {
   display: grid;
-  grid-area: copy;
-  gap: 4px;
-  padding: var(--class-pad) var(--class-pad) 0;
+  grid-area: heading;
+  align-self: end;
+  gap: 3px;
 }
 
 .class-label {
@@ -184,25 +186,90 @@
   line-height: 1.28;
 }
 
-.class-card-actions {
+.class-card .class-topic {
+  font-size: clamp(22px, 3.8vw, 28px);
+}
+
+.class-card h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+  font-size: clamp(1rem, 2.4vw, 1.125rem);
+}
+
+.class-card .class-label {
+  font-size: 0.8125rem;
+}
+
+.class-card-summary {
   display: grid;
-  grid-area: actions;
+  grid-area: summary;
+  align-self: start;
+  gap: 3px;
+  max-width: 66ch;
+  color: var(--class-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.class-card-summary p {
+  margin: 0;
+}
+
+.class-card-arrow {
+  display: grid;
+  grid-area: arrow;
+  width: 36px;
+  height: 36px;
+  place-self: center;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--accent-strong);
+}
+
+.class-card:is(:hover, :focus-visible) .class-card-arrow {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.class-card-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.class-exercises {
+  container-type: inline-size;
+}
+
+.class-exercises .class-section-head {
+  min-height: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.class-exercise-grid {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(6px, 1.4vw, 10px);
-  padding: 14px var(--class-pad) var(--class-pad);
+  margin-top: 12px;
 }
 
 .class-action {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template:
+    'icon title' 1fr
+    '. stars' auto / 28px minmax(0, 1fr);
   min-width: 0;
-  min-height: 88px;
+  min-height: 70px;
   align-items: center;
-  gap: 8px;
-  padding: 10px;
+  gap: 5px 8px;
+  padding: 8px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 60%, var(--card));
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 700;
@@ -211,25 +278,16 @@
   text-decoration: none;
   transition:
     border-color 160ms ease,
-    transform 160ms ease,
     background 160ms ease;
 }
 
-.class-action-lesson {
-  display: flex;
-  justify-content: center;
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-  text-align: center;
-}
-
-.class-action:hover {
-  transform: translateY(-2px);
+a.class-action:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
 
-.class-action:focus-visible {
+.class-action:focus-visible,
+.class-card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -242,8 +300,9 @@
 
 .class-action-icon {
   display: grid;
-  width: 30px;
-  height: 30px;
+  grid-area: icon;
+  width: 28px;
+  height: 28px;
   flex: none;
   place-items: center;
   border-radius: 10px;
@@ -251,25 +310,13 @@
   color: var(--accent-strong);
 }
 
-.class-action-content {
-  display: grid;
-  grid-template-rows: 2.6em auto;
-  min-width: 0;
-  align-items: center;
-  gap: 6px;
-}
-
 .class-action-title {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow-wrap: normal;
-  word-break: normal;
-  white-space: nowrap;
+  grid-area: title;
 }
 
 .class-action-stars {
   display: flex;
+  grid-area: stars;
   gap: 2px;
   color: var(--class-muted);
   font-size: 13px;
@@ -280,19 +327,47 @@
   opacity: 0.3;
 }
 .class-action-stars .is-filled {
-  color: #d29a42;
+  color: var(--warn);
   opacity: 1;
 }
 
-.class-action-note {
-  color: var(--class-muted);
+.class-action-mistakes {
+  display: flex;
+  min-height: 48px;
+  gap: 8px;
+  margin-top: 10px;
+  padding-inline: 8px 12px;
+}
+
+a.class-action-mistakes {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--card));
+}
+
+.class-mistakes-count {
+  margin-inline-start: auto;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 650;
+  text-align: end;
+}
+
+.class-action-mistakes .write-icon-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-strong);
 }
 
 .class-action-mistakes[aria-disabled='true'] {
-  opacity: 0.6;
-  pointer-events: none;
+  color: var(--class-muted);
+}
+
+.class-action-mistakes[aria-disabled='true']
+  :is(.class-action-icon, .class-mistakes-count) {
+  background: transparent;
+  color: inherit;
 }
 
 .class-action-part {
@@ -307,43 +382,35 @@
   }
 }
 
-@container (min-width: 600px) {
-  .class-card-actions {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@container (min-width: 850px) {
-  .class-card-actions {
+@container (min-width: 590px) {
+  .class-exercise-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @media (width < 560px) {
   .class-card {
-    grid-template: 'cover copy' auto 'actions actions' auto / minmax(
-        80px,
-        28%
-      ) minmax(0, 1fr);
+    grid-template:
+      'cover heading arrow' auto
+      'summary summary summary' auto / clamp(54px, 16vw, 72px) minmax(
+        0,
+        1fr
+      ) 30px;
+    row-gap: 8px;
   }
 
-  .class-card-scene {
-    border-bottom: 1px solid var(--line);
-    border-end-end-radius: 12px;
-  }
-
-  .class-card-copy {
-    align-content: center;
-    gap: 3px;
-    padding: var(--class-pad) 12px;
+  .class-card-heading {
+    align-self: center;
   }
 
   .class-card h2 {
-    font-size: 1rem;
+    display: grid;
+    gap: 2px;
   }
 
-  .class-card-actions {
-    padding: 10px 10px 12px;
+  .class-card-arrow {
+    width: 30px;
+    height: 30px;
   }
 }
 
@@ -527,7 +594,7 @@
   line-height: 1.6;
 }
 
-.class-section a {
+.class-section a:not(.class-action) {
   color: var(--accent-strong);
   text-underline-offset: 3px;
 }
@@ -567,6 +634,20 @@
 
 .class-table th {
   background: var(--paper);
+}
+
+@media (width >= 620px) {
+  .class-table th[data-column='pinyin'] {
+    white-space: nowrap;
+  }
+
+  .class-table-phrases:has(th[data-column='example']) th[data-column='hanzi'] {
+    width: 21%;
+  }
+
+  .class-table-phrases th[data-column='example'] {
+    width: 40%;
+  }
 }
 
 .class-table td {
@@ -689,15 +770,6 @@
   }
 }
 
-@media (width < 360px) {
-  .class-action {
-    grid-template-columns: 1fr;
-    gap: 5px;
-  }
-  .class-action-icon {
-    display: none;
-  }
-}
 .class-backup {
   margin-top: 20px;
   max-width: 62ch;
