@@ -104,9 +104,9 @@ A table with both `汉字` and `Pinyin` shows as cards on phones. Other headers 
   table (`### На уроке`); they are skipped by practice because of punctuation.
 - Proper names go in their own `### Имена собственные` table and get no gloss, so they stay
   out of practice.
-- Do not repeat a word already taught in an earlier lesson's vocabulary unless the PDF
-  gives it a new meaning. Mention known words in a sentence instead (`Уже знакомые
-  профессии: …`).
+- Every word appears in the vocabulary tables once across all lessons: never repeat a word
+  of an earlier lesson, nor a word of another table of the same lesson. A test fails on any
+  repeat. Mention known words in a sentence instead (`Уже знакомые профессии: …`).
 - Aim for 10–40 practice words. Up to 20 words make one round per exercise; more are split
   evenly into parts I / II / III of at most 20 (25 → 13 + 12, 53 → 18 + 18 + 17).
 
@@ -217,7 +217,11 @@ again).
 4. **Checks.** Run `npm test` (each part needs at least 4 distinct meanings; a test checks that
    the stroke packs hold exactly the characters used), `npm run typecheck`, `npm run lint` and
    `npm run e2e -- my-classes`.
-5. **Look at the page.** Open My Classes, check the card title and cover, the part buttons,
+5. **HSK counter.** The tiles under the progress backup on My Classes (words in classes,
+   HSK 1 · X / 300, HSK 2 · Y / 200) are counted from the bold words of every `Основная
+   лексика` and update by themselves; nothing to edit. Check that the numbers grew after
+   the new lesson. The HSK 2 list lives in `src/entities/hanzi/data/presets/hsk2-words.json`.
+6. **Look at the page.** Open My Classes, check the card title and cover, the part buttons,
    the section nav, the tables on a narrow screen and that answers appear under their
    exercises.
 
@@ -227,7 +231,8 @@ again).
 - [ ] First `##` is `<Chinese title>。/！/？ <Russian title>` with a goal paragraph
 - [ ] Special section titles and column headers spelled exactly
 - [ ] Every PDF page read; the review of the previous lesson kept apart
-- [ ] Vocabulary `汉字` cells hold one bold word each, none repeated from earlier lessons
+- [ ] Vocabulary `汉字` cells hold one bold word each, none repeated in this or earlier lessons
+- [ ] HSK 1 / HSK 2 tiles on My Classes show the new words
 - [ ] `Пример` cells use ` · `, not ` — `
 - [ ] Blank line between blocks, no mixed lines inside a block
 - [ ] Exercise answers: header `Задание`, labels match, counts match the lists
