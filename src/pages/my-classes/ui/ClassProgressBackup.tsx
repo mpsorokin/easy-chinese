@@ -3,6 +3,7 @@ import {
   exportClassProgress,
   importClassProgress,
 } from '@/pages/my-classes/model/classProgressBackup.ts';
+import ClassHskCoverage from './ClassHskCoverage.tsx';
 
 export default function ClassProgressBackup() {
   const input = useRef<HTMLInputElement>(null);
@@ -58,6 +59,7 @@ export default function ClassProgressBackup() {
         Save or transfer your class stars and mistakes. Import keeps your best
         scores.
       </p>
+      <ClassHskCoverage />
       {message && <p role="status">{message}</p>}
     </div>
   );

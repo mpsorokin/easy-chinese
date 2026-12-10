@@ -9,6 +9,7 @@ import type {
 import hsk1Chars from '@/entities/hanzi/data/hsk/1/chars.json';
 import hsk1Words from '@/entities/hanzi/data/hsk/1/words.json';
 import hsk1Lessons from '@/entities/hanzi/data/hsk/1/lessons.json';
+import hsk2Words from '@/entities/hanzi/data/presets/hsk2-words.json';
 import extraChars from '@/entities/hanzi/data/presets/extra-chars.json';
 
 // Everything the app knows about one level.
@@ -33,6 +34,10 @@ export const HSK1_LEVEL: LevelData = {
   words: hsk1Words,
   lessons: hsk1Lessons,
 };
+
+// The bare HSK 2 word list of the 2025 syllabus (no readings or meanings): enough to count
+// which words a text covers. Kept out of data/hsk/ so no stroke data is built for it.
+export const HSK2_WORDS: readonly string[] = hsk2Words;
 
 export const HSK_LEVELS: HskLevel[] = [
   { id: '1', words: 300, chars: 246, data: HSK1_LEVEL },

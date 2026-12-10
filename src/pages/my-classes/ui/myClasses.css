@@ -807,3 +807,61 @@ a.class-action-mistakes {
   color: var(--class-muted);
   font-size: 0.875rem;
 }
+
+.class-hsk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 0;
+}
+
+.class-hsk-tile {
+  display: flex;
+  flex: 1 1 120px;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 180px;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.class-hsk dt {
+  color: var(--class-muted);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.class-hsk dd {
+  margin: 0;
+}
+
+.class-hsk-count {
+  color: var(--accent-strong);
+  font-size: 1.5rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.class-hsk-total {
+  color: var(--class-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.class-hsk .class-hsk-bar {
+  height: 6px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--class-accent-wash);
+}
+
+.class-hsk-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}

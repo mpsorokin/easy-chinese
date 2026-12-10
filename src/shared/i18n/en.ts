@@ -199,6 +199,13 @@ export const t = {
   myClassesDescription: 'Materials from lessons with your teacher',
   viewClasses: 'View classes',
   noClasses: 'No class materials yet.',
+  classHsk: {
+    label: 'Class vocabulary and HSK',
+    words: 'words in classes',
+    level: (id: string) => `HSK ${id}`,
+    coverage: (found: number, total: number, id: string) =>
+      `${found} of ${total} HSK ${id} words`,
+  },
   classOpenLesson: 'Open lesson',
   classBackToLesson: 'Back to lesson',
   classTranslation: {

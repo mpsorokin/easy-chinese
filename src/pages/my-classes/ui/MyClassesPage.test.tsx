@@ -10,6 +10,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import type { ClassBlock } from '@/entities/class-lesson/model/classLessons.ts';
 import { classLessons } from '@/entities/class-lesson/model/classLessons.ts';
+import { classHskCoverage } from '@/entities/class-lesson/model/classHsk.ts';
 import {
   canPracticeClass,
   classTranslationParts,
@@ -90,6 +91,16 @@ it('lists every class with English and Chinese summaries and a link to its lesso
   expect(
     screen.queryByRole('link', { name: t.classTranslation['zh-en'] }),
   ).toBeNull();
+});
+
+it('shows how many class words each HSK level lists', () => {
+  renderClasses('/my-classes');
+  const { words, levels } = classHskCoverage();
+  const stats = screen.getByRole('group', { name: t.classHsk.label });
+
+  expect(stats.textContent).toContain(`${t.classHsk.words}${words}`);
+  for (const { id, found, total } of levels)
+    expect(stats.textContent).toContain(t.classHsk.coverage(found, total, id));
 });
 
 it('sends an unknown class back to the catalog', () => {
