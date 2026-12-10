@@ -87,7 +87,7 @@ npm run lint:fsd      # Steiger: Feature-Sliced Design rules
 npm run format:check  # oxfmt (doesn't write anything)
 npm run typecheck     # TypeScript (tsc -b)
 npm test              # Vitest
-npm run test:coverage # Vitest with V8 coverage (70% thresholds)
+npm run test:coverage # Vitest with V8 coverage (70%, branches 75%)
 npm run test:watch    # Vitest in watch mode
 ```
 

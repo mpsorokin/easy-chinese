@@ -1,0 +1,123 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { afterEach, beforeEach, expect, it } from 'vitest';
+import { yan } from '@/entities/radical/data/yan.ts';
+import { decomposition } from '@/entities/radical/model/radicals.ts';
+import {
+  _resetProgressCache,
+  _seedProgress,
+} from '@/entities/practice/model/progressStore.ts';
+import {
+  radicalPath,
+  radicalQuizPath,
+  radicalWritePath,
+} from '@/shared/config/paths.ts';
+import { t } from '@/shared/i18n/en.ts';
+import RadicalsPage from './RadicalsPage.tsx';
+
+function renderRadicals(entry: string) {
+  const router = createMemoryRouter(
+    [
+      { path: '/radicals/:radical/write', element: <p>copybook</p> },
+      { path: '/radicals/:radical/quiz/:exercise', element: <p>quiz</p> },
+      { path: '/radicals/:radical?', element: <RadicalsPage /> },
+      { path: '/', element: <p>home</p> },
+    ],
+    { initialEntries: [entry] },
+  );
+  return { router, ...render(<RouterProvider router={router} />) };
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  _resetProgressCache();
+});
+afterEach(cleanup);
+
+it('lists the radicals and links to each one', () => {
+  renderRadicals('/radicals');
+  expect(screen.getByRole('heading', { name: t.radicals })).toBeTruthy();
+  expect(screen.getByText(t.radicalsIntro)).toBeTruthy();
+  const link = screen.getByRole('link', { name: new RegExp(yan.form) });
+  expect(link.getAttribute('href')).toBe(radicalPath(yan.id));
+  expect(link.textContent).toContain(yan.py);
+  expect(link.textContent).toContain(t.radicalCharCount(yan.chars.length));
+  expect(screen.getByText(t.exercisesDone(0, 4))).toBeTruthy();
+  expect(link.className).not.toContain('done');
+});
+
+it('shows a radical, its characters and its exercises', () => {
+  renderRadicals(radicalPath(yan.id));
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
+    yan.form,
+  );
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
+    yan.py,
+  );
+  expect(screen.getByText(t.radicalChars(yan.chars.length))).toBeTruthy();
+  const first = yan.chars[0]!;
+  expect(screen.getByText(decomposition(yan, first))).toBeTruthy();
+  expect(screen.getByText(first.py)).toBeTruthy();
+  expect(screen.getByText(first.en)).toBeTruthy();
+  expect(document.querySelector('.lesson-stars')).toBeNull();
+  for (const ex of ['write', 'meaning', 'pinyin', 'listen'] as const)
+    expect(
+      screen.getByRole('button', { name: new RegExp(t.exercises[ex].title) }),
+    ).toBeTruthy();
+  expect(screen.getByText(t.writeProgress(0, yan.chars.length))).toBeTruthy();
+  expect(screen.getByText(t.exercisesDone(0, 4))).toBeTruthy();
+});
+
+it('sends an unknown radical back to the list', () => {
+  const { router } = renderRadicals('/radicals/nope');
+  expect(router.state.location.pathname).toBe('/radicals');
+  expect(screen.getByRole('heading', { name: t.radicals })).toBeTruthy();
+});
+
+it('opens the copybook on the first character not written yet', () => {
+  _seedProgress({
+    chars: { 说: { best: 1, attempts: 1, mistakes: 0, lastAt: 1 } },
+  });
+  const { router } = renderRadicals(radicalPath(yan.id));
+  expect(screen.getByText('★')).toBeTruthy();
+  fireEvent.click(
+    screen.getByRole('button', { name: new RegExp(t.exercises.write.title) }),
+  );
+  expect(router.state.location.pathname).toBe(radicalWritePath(yan.id));
+  expect(router.state.location.state).toEqual({ start: '话' });
+});
+
+it('opens a quiz for the other exercises', () => {
+  const { router } = renderRadicals(radicalPath(yan.id));
+  fireEvent.click(
+    screen.getByRole('button', {
+      name: new RegExp(t.exercises.meaning.title),
+    }),
+  );
+  expect(router.state.location.pathname).toBe(
+    radicalQuizPath(yan.id, 'meaning'),
+  );
+});
+
+it('marks the card done when every exercise has passed', () => {
+  _seedProgress({
+    chars: Object.fromEntries(
+      yan.chars.map((c) => [
+        c.c,
+        { best: 3, attempts: 1, mistakes: 0, lastAt: 1 },
+      ]),
+    ),
+    lessons: {
+      'radical:yan': {
+        meaning: { best: 3, at: 1 },
+        pinyin: { best: 2, at: 1 },
+        listen: { best: 3, at: 1 },
+      },
+    },
+  });
+  renderRadicals('/radicals');
+  const link = screen.getByRole('link', { name: new RegExp(yan.form) });
+  expect(link.className).toContain('done');
+  expect(screen.getByText(t.exercisesDone(4, 4))).toBeTruthy();
+});

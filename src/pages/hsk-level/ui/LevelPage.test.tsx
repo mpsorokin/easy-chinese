@@ -1,5 +1,12 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { HSK1_LEVEL, HSK_MAX } from '@/entities/hanzi/model/hsk.ts';
@@ -132,7 +139,7 @@ it('toggles, removes and clears selected characters, then writes them', () => {
   expect(router.state.location.pathname).toBe('/write/1');
 });
 
-it('opens the print dialog for a preset and for the selection', () => {
+it('opens the print dialog for a preset and for the selection', async () => {
   const { container } = renderLevel('/hsk/1?tab=chars');
   fireEvent.click(screen.getByRole('button', { name: t.presetPrint }));
   expect(screen.getByRole('dialog', { name: t.printTitle })).toBeTruthy();
@@ -141,7 +148,18 @@ it('opens the print dialog for a preset and for the selection', () => {
 
   fireEvent.click(container.querySelector<HTMLButtonElement>('.hsk-card')!);
   fireEvent.click(screen.getByRole('button', { name: t.print }));
-  expect(screen.getByRole('dialog', { name: t.printTitle })).toBeTruthy();
+  const dialog = screen.getByRole('dialog', { name: t.printTitle });
+  fireEvent.click(within(dialog).getByRole('button', { name: '田' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: '6' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: t.printGo }));
+  await waitFor(() => {
+    expect(
+      within(dialog).queryByRole('alert') ??
+        within(dialog).queryByRole('status'),
+    ).toBeTruthy();
+  });
+  fireEvent.click(dialog);
+  expect(screen.queryByRole('dialog', { name: t.printTitle })).toBeNull();
 });
 
 it('hides printing when the tab is opened to write', () => {
