@@ -4,14 +4,17 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { readingStories } from '@/entities/story/model/readingStories.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/model/vocabulary.ts';
-import ReadingPage from '@/pages/reading/ui/ReadingPage.tsx';
-import { courseLessonPath } from '@/shared/config/paths.ts';
+import ReadingPage, {
+  ReadingHskZeroPage,
+} from '@/pages/reading/ui/ReadingPage.tsx';
+import { courseLessonPath, readingHskZeroPath } from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { stubDialog } from '@/shared/lib/testDom.ts';
 
 function renderReading(entry: string) {
   const router = createMemoryRouter(
     [
+      { path: readingHskZeroPath, element: <ReadingHskZeroPage /> },
       { path: '/reading/:story?', element: <ReadingPage /> },
       { path: '/hsk/:level/lessons/:lesson', element: <h1>lesson</h1> },
     ],
@@ -26,7 +29,7 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-it('groups the stories and counts known words', () => {
+it('opens the HSK-0 folder with every story and counts known words', () => {
   const withLessons = readingStories.find((story) => story.lessons)!;
   const word = withLessons.lines
     .flatMap((line) => line.tokens)
@@ -35,7 +38,13 @@ it('groups the stories and counts known words', () => {
   renderReading('/reading');
   expect(screen.getByRole('heading', { name: /阅读/ })).toBeTruthy();
   expect(screen.getByRole('link', { name: t.vocabulary })).toBeTruthy();
+  expect(screen.queryByRole('listitem')).toBeNull();
+  fireEvent.click(screen.getByRole('link', { name: /^HSK-0/ }));
+  expect(
+    screen.getByRole('heading', { level: 1, name: /^HSK-0/ }),
+  ).toBeTruthy();
   expect(screen.getByRole('heading', { name: /Friends & plans/ })).toBeTruthy();
+  expect(screen.getAllByRole('listitem')).toHaveLength(readingStories.length);
   const ranged = screen.getByRole('link', {
     name: new RegExp(withLessons.titleEn),
   });
@@ -71,6 +80,6 @@ it('opens a story from a lesson and toggles the readings', () => {
 it('ignores a lesson number outside the story', () => {
   renderReading('/reading/my-new-friend?lesson=9');
   expect(
-    screen.getByRole('link', { name: t.reading }).getAttribute('href'),
-  ).toBe('/reading');
+    screen.getByRole('link', { name: t.readingHskZero }).getAttribute('href'),
+  ).toBe(readingHskZeroPath);
 });

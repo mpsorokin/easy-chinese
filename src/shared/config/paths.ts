@@ -65,6 +65,8 @@ export const exercisePath = (level: string, lesson: number, ex: string) =>
 
 // Reading: short stories.
 export const readingPath = '/reading';
+export const readingHskZeroPath = `${readingPath}/hsk-0`;
+export const readingHskOnePath = `${readingPath}/hsk-1`;
 export const readingStoryPath = (story: string, lesson?: number) =>
   `${readingPath}/${story}${lesson === undefined ? '' : `?lesson=${lesson}`}`;
 export const vocabularyPath = '/vocabulary';

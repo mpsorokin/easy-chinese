@@ -2,9 +2,9 @@
 
 ## Read and listen to a story
 
-1. Open **Reading** (`/reading`) from Home and choose a story from a themed group. Its card
-   shows reading details and how much of its dictionary vocabulary you have marked as known.
-   Stories also open from related HSK lessons.
+1. Open **Reading** (`/reading`) from Home, enter **HSK-0** (`/reading/hsk-0`), and choose
+   a story from a themed group. Its card shows reading details and how much of its dictionary
+   vocabulary you have marked as known. Stories also open from related HSK lessons.
 2. Read at `/reading/{story}`. Toggle **Pinyin** and **English** independently. Use the audio
    player to play or pause, jump to a sentence, repeat a sentence or change speed. You can also
    start playback from an individual sentence.

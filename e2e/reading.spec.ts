@@ -1,11 +1,27 @@
 import { expect, readStorage, t, test } from './fixtures.ts';
 
 test.describe('reading', () => {
-  test('opens a story from the list', async ({ page }) => {
+  test('opens a story from HSK-0 and the empty HSK-1 folder', async ({
+    page,
+  }) => {
     await page.goto('/reading');
+    await page.getByRole('link', { name: /^HSK-0/ }).click();
+    await expect(page).toHaveURL(/\/reading\/hsk-0$/);
     await page.locator('a[href$="/reading/my-new-friend"]').click();
     await expect(page).toHaveURL(/\/reading\/my-new-friend$/);
     await expect(page.locator('.story-word').first()).toBeVisible();
+    await page.getByRole('link', { name: t.readingHskZero }).click();
+    await expect(page).toHaveURL(/\/reading\/hsk-0$/);
+    await page.getByRole('link', { name: t.reading, exact: true }).click();
+    await expect(page).toHaveURL(/\/reading$/);
+    await page.getByRole('link', { name: /^HSK-1/ }).click();
+    await expect(page).toHaveURL(/\/reading\/hsk-1$/);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: /^HSK-1/ })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: t.readingEmpty }),
+    ).toBeVisible();
+    await expect(page.locator('.reading-card')).toHaveCount(0);
   });
 
   test('pinyin and English can be switched on and off', async ({ page }) => {

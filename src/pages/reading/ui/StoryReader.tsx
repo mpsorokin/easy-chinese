@@ -15,7 +15,7 @@ import { t } from '@/shared/i18n/index.ts';
 import {
   COURSE_LEVEL,
   courseLessonPath,
-  readingPath,
+  readingHskZeroPath,
   vocabularyPath,
 } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -54,7 +54,7 @@ export default function StoryReader({
         <PageToolbar
           back={
             fromLesson === undefined
-              ? { to: readingPath, children: t.reading }
+              ? { to: readingHskZeroPath, children: t.readingHskZero }
               : {
                   to: courseLessonPath(COURSE_LEVEL, fromLesson),
                   children: t.lessonN(fromLesson),

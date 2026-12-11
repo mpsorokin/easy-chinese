@@ -58,6 +58,10 @@ export const t = {
   viewCourse: 'View course',
   myClasses: 'My Classes',
   reading: 'Reading',
+  readingHskZero: 'HSK-0',
+  readingHskOne: 'HSK-1',
+  readingFolders: 'Reading folders',
+  readingEmpty: 'No stories yet',
   readingDescription:
     'Read short Chinese stories and listen sentence by sentence.',
   viewStories: 'View stories',
@@ -73,6 +77,7 @@ export const t = {
   radicalChars: (n: number) => `Characters (${n})`,
   radicalCharCount: (n: number) => count(n, 'character'),
   readingLines: (n: number) => count(n, 'sentence'),
+  readingStoryCount: (n: number) => count(n, 'story', 'stories'),
   readingLessons: (first: number, last: number) =>
     `HSK Lessons ${first}–${last}`,
   relatedStories: 'Related stories',

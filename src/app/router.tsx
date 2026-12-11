@@ -1,6 +1,11 @@
 import type { ComponentType } from 'react';
 import { Navigate, createBrowserRouter } from 'react-router';
-import { COURSE_LEVEL, levelPath } from '@/shared/config/index.ts';
+import {
+  COURSE_LEVEL,
+  levelPath,
+  readingHskOnePath,
+  readingHskZeroPath,
+} from '@/shared/config/index.ts';
 import RootLayout from '@/app/RootLayout.tsx';
 import RouteError from '@/app/RouteError.tsx';
 import {
@@ -34,6 +39,7 @@ const page =
 const copybook = () => import('@/pages/copybook/index.ts');
 const journey = () => import('@/pages/journey/index.ts');
 const myClasses = () => import('@/pages/my-classes/index.ts');
+const reading = () => import('@/pages/reading/index.ts');
 // '/' home; '/write[/<level>]' the copybook; '/hsk/<level>' a level ('/hsk' alone opens
 // HSK 1) with the tabs Lessons, Topics and All characters;
 // '/hsk/<level>/topics/<n>[/<exercise>|/write]' a themed topic;
@@ -60,9 +66,14 @@ export const router = createBrowserRouter(
           lazy: page(myClasses, 'ClassLessonPage'),
         },
         {
-          path: 'reading/:story?',
-          lazy: page(() => import('@/pages/reading/index.ts')),
+          path: readingHskZeroPath,
+          lazy: page(reading, 'ReadingHskZeroPage'),
         },
+        {
+          path: readingHskOnePath,
+          lazy: page(reading, 'ReadingHskOnePage'),
+        },
+        { path: 'reading/:story?', lazy: page(reading) },
         {
           path: 'vocabulary',
           lazy: page(() => import('@/pages/vocabulary/index.ts')),

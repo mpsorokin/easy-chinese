@@ -44,6 +44,184 @@
   line-height: 1.5;
 }
 
+.reading-catalog-header {
+  display: grid;
+  gap: clamp(8px, 1.6vw, 14px);
+}
+
+.reading-catalog-header .toolbar-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-inline-start: auto;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--accent-strong);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.reading-catalog-header .toolbar-link:hover {
+  border-color: var(--accent);
+}
+
+.reading-catalog-header .theme-control {
+  margin-inline-start: 0;
+}
+
+.reading-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(20px, 4.5vw, 34px) clamp(18px, 4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent-soft) 46%, var(--card));
+  box-shadow: var(--shadow-card);
+}
+
+.reading-banner::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(67%, 490px);
+  background:
+    url('../../../shared/art/home/plum-blossom.webp') right top -23px / 47% auto
+      no-repeat,
+    url('../../../shared/art/home/misty-pavilion.webp') right center / cover
+      no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 78%);
+  opacity: 0.72;
+  pointer-events: none;
+  content: '';
+}
+
+[data-theme='dark'] .reading-banner::before {
+  filter: var(--art-filter);
+  opacity: 0.5;
+}
+
+.reading-banner h1 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 46px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.reading-banner h1 span {
+  margin-inline-start: 4px;
+  color: var(--accent-strong);
+  font-family: KaiTi, STKaiti, 'Kaiti SC', 'Noto Serif SC', serif;
+  font-size: 0.8em;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.reading-banner p {
+  max-width: 33ch;
+  margin: 9px 0 0;
+  line-height: 1.5;
+}
+
+.reading-folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  gap: clamp(10px, 2vw, 15px);
+}
+
+.reading-folder {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 2.1vw, 16px);
+  padding: clamp(10px, 2vw, 14px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+}
+
+.reading-folder:hover {
+  border-color: var(--accent);
+}
+
+.reading-folder-art {
+  display: grid;
+  width: clamp(62px, 10vw, 82px);
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 70% 80%, var(--accent-soft), transparent 80%),
+    var(--paper);
+}
+
+.reading-folder-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+[data-theme='dark'] .reading-folder-art img {
+  filter: brightness(0.82) saturate(0.82);
+}
+
+.reading-folder-copy {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+
+.reading-folder-copy strong {
+  font-size: clamp(1.125rem, 3vw, 1.4rem);
+  line-height: 1.15;
+}
+
+.reading-folder-copy span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.reading-folder-arrow,
+.reading-folder-icon {
+  display: grid;
+  width: 36px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.reading-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(26px, 6vw, 48px) 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.reading-folder-icon {
+  width: 48px;
+  font-size: 20px;
+}
+
+.reading-empty h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
 .reading-group {
   display: grid;
   gap: 12px;

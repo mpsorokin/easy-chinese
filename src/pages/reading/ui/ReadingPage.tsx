@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
-import { readingStories } from '@/entities/story/index.ts';
+import { readingStories, type ReadingStory } from '@/entities/story/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
@@ -7,6 +7,7 @@ import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 import classmates from '@/shared/art/lesson/lesson-3/classmates.webp';
 import family from '@/shared/art/lesson/level/family.webp';
 import dinner from '@/shared/art/lesson/exercises/dinner.webp';
+import calligraphy from '@/shared/art/lesson/exercises/calligraphy.webp';
 import phone from '@/shared/art/lesson/exercises/smartphone.webp';
 import groceries from '@/shared/art/lesson/exercises/groceries.webp';
 import shopping from '@/shared/art/lesson/level/shopping.webp';
@@ -29,11 +30,36 @@ import readingCover7 from '@/shared/art/reading/a-rainy-morning.webp';
 import readingCover8 from '@/shared/art/reading/first-time-in-beijing.webp';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
+  readingHskOnePath,
+  readingHskZeroPath,
   readingPath,
   readingStoryPath,
   vocabularyPath,
 } from '@/shared/config/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/reading/ui/reading.css';
+
+type ReadingFolder = {
+  path: string;
+  title: string;
+  cover: string;
+  stories: readonly ReadingStory[];
+};
+
+const readingFolders = {
+  hskZero: {
+    path: readingHskZeroPath,
+    title: t.readingHskZero,
+    cover: books,
+    stories: readingStories,
+  },
+  hskOne: {
+    path: readingHskOnePath,
+    title: t.readingHskOne,
+    cover: calligraphy,
+    stories: [],
+  },
+} satisfies Record<string, ReadingFolder>;
 
 const covers = new Map([
   ['what-time-shall-we-meet', meetingCover],
@@ -127,10 +153,69 @@ const storyGroups = [
   },
 ];
 
-function ReadingLibrary() {
+function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
+  return (
+    <main className="app page-frame reading-library">
+      <header className={folder ? 'reading-header' : 'reading-catalog-header'}>
+        <PageToolbar
+          back={
+            folder
+              ? { to: readingPath, children: t.reading }
+              : { to: '/', children: t.homeLabel }
+          }
+        >
+          <Link className="toolbar-link" to={vocabularyPath}>
+            {t.vocabulary}
+          </Link>
+        </PageToolbar>
+        <div className={folder ? undefined : 'reading-banner'}>
+          <h1>
+            {folder?.title ?? t.reading} <span lang="zh-Hans">阅读</span>
+          </h1>
+          <p>{t.readingDescription}</p>
+        </div>
+      </header>
+      {!folder ? (
+        <nav className="reading-folders" aria-label={t.readingFolders}>
+          {Object.values(readingFolders).map(
+            ({ path, title, cover, stories }) => (
+              <Link className="reading-folder" key={path} to={path}>
+                <span className="reading-folder-art">
+                  <img src={cover} alt="" decoding="async" />
+                </span>
+                <span className="reading-folder-copy">
+                  <strong>{title}</strong>
+                  <span>
+                    {stories.length
+                      ? t.readingStoryCount(stories.length)
+                      : t.readingEmpty}
+                  </span>
+                </span>
+                <span className="reading-folder-arrow">
+                  <WriteIcon name="chevron" />
+                </span>
+              </Link>
+            ),
+          )}
+        </nav>
+      ) : folder.stories.length ? (
+        <StoryGroups stories={folder.stories} />
+      ) : (
+        <section className="reading-empty">
+          <span className="reading-folder-icon">
+            <WriteIcon name="folder" />
+          </span>
+          <h2>{t.readingEmpty}</h2>
+        </section>
+      )}
+    </main>
+  );
+}
+
+function StoryGroups({ stories }: { stories: readonly ReadingStory[] }) {
   const statuses = useWordStatuses();
   const groupedIds = new Set(storyGroups.flatMap((group) => group.ids));
-  const ungrouped = readingStories.filter((story) => !groupedIds.has(story.id));
+  const ungrouped = stories.filter((story) => !groupedIds.has(story.id));
   const groups = ungrouped.length
     ? [
         ...storyGroups,
@@ -142,31 +227,21 @@ function ReadingLibrary() {
       ]
     : storyGroups;
   return (
-    <main className="app page-frame reading-library">
-      <header className="reading-header">
-        <PageToolbar back={{ to: '/', children: t.homeLabel }}>
-          <Link className="toolbar-link" to={vocabularyPath}>
-            {t.vocabulary}
-          </Link>
-        </PageToolbar>
-        <h1>
-          {t.reading} <span lang="zh-Hans">阅读</span>
-        </h1>
-        <p>{t.readingDescription}</p>
-      </header>
+    <>
       {groups.map((group) => {
-        const stories = group.ids.flatMap((id) => {
-          const story = readingStories.find((item) => item.id === id);
+        const groupStories = group.ids.flatMap((id) => {
+          const story = stories.find((item) => item.id === id);
           return story ? [story] : [];
         });
+        if (!groupStories.length) return null;
         return (
           <section className="reading-group" key={group.title}>
             <h2>
               {group.title} <span lang="zh-Hans">{group.zh}</span>{' '}
-              <small>{stories.length}</small>
+              <small>{groupStories.length}</small>
             </h2>
             <ul className="reading-list" role="list">
-              {stories.map((story) => {
+              {groupStories.map((story) => {
                 const words = storyWords.get(story.id) ?? [];
                 const known = words.filter(
                   (word) => statuses[word] === 'known',
@@ -215,8 +290,16 @@ function ReadingLibrary() {
           </section>
         );
       })}
-    </main>
+    </>
   );
+}
+
+export function ReadingHskZeroPage() {
+  return <ReadingLibrary folder={readingFolders.hskZero} />;
+}
+
+export function ReadingHskOnePage() {
+  return <ReadingLibrary folder={readingFolders.hskOne} />;
 }
 
 export default function ReadingPage() {

@@ -7,7 +7,9 @@ import {
 } from '@/shared/lib/index.ts';
 
 // Speech rates for SpeechSynthesisUtterance.rate (1 is the voice's normal speed).
-export const readingSpeeds = [0.5, 0.65, 0.8, 1, 1.25] as const;
+export const readingSpeeds = [
+  0.5, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 1, 1.1,
+] as const;
 
 // Reads a story aloud sentence by sentence with the browser's speech synthesis.
 // There are no audio files: the voice and the speed come from the browser alone.
