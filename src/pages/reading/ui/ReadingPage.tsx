@@ -21,6 +21,8 @@ import groceries from '@/shared/art/lesson/exercises/groceries.webp';
 import shopping from '@/shared/art/lesson/level/shopping.webp';
 import travel from '@/shared/art/lesson/exercises/travel.webp';
 import speaking from '@/shared/art/lesson/level/speaking.webp';
+import leisure from '@/shared/art/lesson/level/leisure.webp';
+import activities from '@/shared/art/lesson/level/activities.webp';
 import keys from '@/shared/art/reading/where-are-my-keys.webp';
 import umbrella from '@/shared/art/reading/it-started-raining.webp';
 import books from '@/shared/art/reading/at-the-library.webp';
@@ -99,6 +101,8 @@ const covers = new Map([
   ['first-time-in-beijing', readingCover8],
   ['a-new-friend-in-shanghai', speaking],
   ['a-trip-to-thailand', travel],
+  ['a-week-in-da-nang', leisure],
+  ['a-month-in-phuket', activities],
 ]);
 
 // The distinct dictionary words of each story; stories are static, so this runs once.

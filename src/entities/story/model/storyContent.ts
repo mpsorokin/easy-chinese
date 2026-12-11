@@ -27,6 +27,8 @@ import { aRainyMorning } from '../data/a-rainy-morning.ts';
 import { firstTimeInBeijing } from '../data/first-time-in-beijing.ts';
 import { aNewFriendInShanghai } from '../data/a-new-friend-in-shanghai.ts';
 import { aTripToThailand } from '../data/a-trip-to-thailand.ts';
+import { aWeekInDaNang } from '../data/a-week-in-da-nang.ts';
+import { aMonthInPhuket } from '../data/a-month-in-phuket.ts';
 
 export const STORY_SOURCES: readonly StorySource[] = [
   whatTimeShallWeMeet,
@@ -54,4 +56,6 @@ export const STORY_SOURCES: readonly StorySource[] = [
   firstTimeInBeijing,
   aNewFriendInShanghai,
   aTripToThailand,
+  aWeekInDaNang,
+  aMonthInPhuket,
 ];

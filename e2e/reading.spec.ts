@@ -22,7 +22,7 @@ test.describe('reading', () => {
     await expect(page).toHaveURL(/\/reading\/hsk-1$/);
     await page.reload();
     await expect(page.getByRole('heading', { name: /^HSK-1/ })).toBeVisible();
-    await expect(page.locator('.reading-card')).toHaveCount(2);
+    await expect(page.locator('.reading-card')).toHaveCount(4);
     await page
       .locator('a[href$="/reading/hsk-1/a-new-friend-in-shanghai"]')
       .click();
