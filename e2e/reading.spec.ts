@@ -1,9 +1,7 @@
 import { expect, readStorage, t, test } from './fixtures.ts';
 
 test.describe('reading', () => {
-  test('opens a story from HSK-0 and the empty HSK-1 folder', async ({
-    page,
-  }) => {
+  test('opens a story from HSK-0 and the HSK-1 folder', async ({ page }) => {
     await page.goto('/reading');
     await page.getByRole('link', { name: /^HSK-0/ }).click();
     await expect(page).toHaveURL(/\/reading\/hsk-0$/);
@@ -24,10 +22,13 @@ test.describe('reading', () => {
     await expect(page).toHaveURL(/\/reading\/hsk-1$/);
     await page.reload();
     await expect(page.getByRole('heading', { name: /^HSK-1/ })).toBeVisible();
+    await expect(page.locator('.reading-card')).toHaveCount(2);
+    await page
+      .locator('a[href$="/reading/hsk-1/a-new-friend-in-shanghai"]')
+      .click();
     await expect(
-      page.getByRole('heading', { name: t.readingEmpty }),
+      page.getByRole('heading', { level: 1, name: '上海的新朋友' }),
     ).toBeVisible();
-    await expect(page.locator('.reading-card')).toHaveCount(0);
   });
 
   test('a story round keeps a skipped word in the story Mistakes', async ({

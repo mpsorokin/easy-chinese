@@ -4,6 +4,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import {
   readingStories,
+  storiesInFolder,
   storyPath,
 } from '@/entities/story/model/readingStories.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/model/vocabulary.ts';
@@ -54,7 +55,9 @@ it('opens the HSK-0 folder with every story and counts known words', () => {
     screen.getByRole('heading', { level: 1, name: /^HSK-0/ }),
   ).toBeTruthy();
   expect(screen.getByRole('heading', { name: /Friends & plans/ })).toBeTruthy();
-  expect(screen.getAllByRole('listitem')).toHaveLength(readingStories.length);
+  expect(screen.getAllByRole('listitem')).toHaveLength(
+    storiesInFolder('hsk-0').length,
+  );
   const ranged = screen.getByRole('link', {
     name: new RegExp(withLessons.titleEn),
   });
@@ -70,6 +73,21 @@ it('opens the HSK-0 folder with every story and counts known words', () => {
 it('sends an unknown story back to the library', () => {
   renderReading('/reading/no-such-story');
   expect(screen.getByRole('heading', { name: /阅读/ })).toBeTruthy();
+});
+
+it('lists the HSK-1 stories and moves one under HSK-0 back to HSK-1', () => {
+  renderReading('/reading/hsk-0/a-new-friend-in-shanghai');
+  expect(
+    screen.getByRole('heading', { level: 1, name: '上海的新朋友' }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole('link', { name: t.readingHskOne }).getAttribute('href'),
+  ).toBe('/reading/hsk-1');
+  expect(
+    screen
+      .getByRole('link', { name: new RegExp(t.readingReadText) })
+      .getAttribute('href'),
+  ).toBe('/reading/hsk-1/a-new-friend-in-shanghai/read');
 });
 
 it('moves an old story link into its HSK folder', () => {
