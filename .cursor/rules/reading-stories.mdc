@@ -1,5 +1,5 @@
 ---
-description: How to add or change a reading story (text, cover, group, new words for practice)
+description: How to add or change a reading story (text, cover, new words for practice)
 globs: src/entities/story/**
 alwaysApply: false
 ---
@@ -15,10 +15,9 @@ only.
 1. Create `src/entities/story/data/<id>.ts` exporting a `StorySource`. The `id` is kebab-case
    and the same as the file name.
 2. Import it and add it to `STORY_SOURCES` in `src/entities/story/model/storyContent.ts`. The
-   order of that list is the order of the stories.
+   order of that list is the order of the stories: a folder lists them as Text 1, Text 2, …
 3. In `src/pages/reading/ui/ReadingPage.tsx`, add a cover to `covers` (an image in
-   `src/shared/art/reading/<id>.webp`) and the id to a group in `storyGroups`. A story in no
-   group is listed under its own group at the end.
+   `src/shared/art/reading/<id>.webp`).
 4. Run `npm run check`.
 
 ## Fields

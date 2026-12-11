@@ -111,62 +111,6 @@ const storyWords = new Map(
   ]),
 );
 
-const storyGroups = [
-  {
-    title: 'Friends & plans',
-    zh: '朋友与计划',
-    ids: [
-      'my-new-friend',
-      'my-new-classmate',
-      'dinner-tomorrow',
-      'what-time-shall-we-meet',
-    ],
-  },
-  {
-    title: 'Learning & school',
-    zh: '学习与学校',
-    ids: [
-      'finding-the-library',
-      'whose-textbook',
-      'at-the-library',
-      'why-i-learn-chinese',
-    ],
-  },
-  {
-    title: 'Family & daily life',
-    zh: '家人与日常',
-    ids: [
-      'sunday-with-my-family',
-      'can-my-brother-cook',
-      'my-day',
-      'evening-after-work',
-      'little-kitten',
-    ],
-  },
-  {
-    title: 'Shopping & food',
-    zh: '购物与美食',
-    ids: [
-      'an-expensive-phone',
-      'today-at-the-supermarket',
-      'lets-go-to-the-supermarket',
-      'my-trip-to-the-supermarket',
-      'at-the-coffee-shop',
-    ],
-  },
-  {
-    title: 'Out & about',
-    zh: '出门与旅行',
-    ids: [
-      'where-are-my-keys',
-      'where-is-my-phone',
-      'it-started-raining',
-      'a-rainy-morning',
-      'first-time-in-beijing',
-    ],
-  },
-];
-
 function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
   return (
     <main className="app page-frame reading-library">
@@ -213,7 +157,7 @@ function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
           )}
         </nav>
       ) : folder.stories.length ? (
-        <StoryGroups stories={folder.stories} />
+        <StoryList stories={folder.stories} />
       ) : (
         <section className="reading-empty">
           <span className="reading-folder-icon">
@@ -226,82 +170,50 @@ function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
   );
 }
 
-function StoryGroups({ stories }: { stories: readonly ReadingStory[] }) {
+function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
   const statuses = useWordStatuses();
-  const groupedIds = new Set(storyGroups.flatMap((group) => group.ids));
-  const ungrouped = stories.filter((story) => !groupedIds.has(story.id));
-  const groups = ungrouped.length
-    ? [
-        ...storyGroups,
-        {
-          title: 'More stories',
-          zh: '更多故事',
-          ids: ungrouped.map((story) => story.id),
-        },
-      ]
-    : storyGroups;
   return (
-    <>
-      {groups.map((group) => {
-        const groupStories = group.ids.flatMap((id) => {
-          const story = stories.find((item) => item.id === id);
-          return story ? [story] : [];
-        });
-        if (!groupStories.length) return null;
+    <ul className="reading-list" role="list">
+      {stories.map((story, index) => {
+        const words = storyWords.get(story.id) ?? [];
+        const known = words.filter((word) => statuses[word] === 'known').length;
+        const fresh = words.filter((word) => !statuses[word]).length;
         return (
-          <section className="reading-group" key={group.title}>
-            <h2>
-              {group.title} <span lang="zh-Hans">{group.zh}</span>{' '}
-              <small>{groupStories.length}</small>
-            </h2>
-            <ul className="reading-list" role="list">
-              {groupStories.map((story) => {
-                const words = storyWords.get(story.id) ?? [];
-                const known = words.filter(
-                  (word) => statuses[word] === 'known',
-                ).length;
-                const fresh = words.filter((word) => !statuses[word]).length;
-                return (
-                  <li key={story.id}>
-                    <Link to={storyPath(story)} className="reading-card">
-                      <span className="reading-card-copy">
-                        <span className="reading-card-title" lang="zh-Hans">
-                          {story.titleZh}
-                        </span>
-                        <span className="reading-card-english">
-                          {story.titleEn}
-                        </span>
-                        <span className="reading-card-meta">
-                          {story.level && <span>{story.level}</span>}
-                          {story.lessons && (
-                            <span>{t.readingLessons(...story.lessons)}</span>
-                          )}
-                          <span>{t.readingLines(story.lines.length)}</span>
-                        </span>
-                        <span className="reading-card-coverage">
-                          {t.readingCoverage(
-                            words.length
-                              ? Math.round((100 * known) / words.length)
-                              : 0,
-                            fresh,
-                          )}
-                        </span>
-                      </span>
-                      <img
-                        src={covers.get(story.id) ?? shopping}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+          <li key={story.id}>
+            <Link to={storyPath(story)} className="reading-card">
+              <span className="reading-card-copy">
+                <span className="reading-card-number">
+                  {t.readingTextNumber(index + 1)}
+                </span>
+                <span className="reading-card-title" lang="zh-Hans">
+                  {story.titleZh}
+                </span>
+                <span className="reading-card-english">{story.titleEn}</span>
+                <span className="reading-card-meta">
+                  {story.level && <span>{story.level}</span>}
+                  {story.lessons && (
+                    <span>{t.readingLessons(...story.lessons)}</span>
+                  )}
+                  <span>{t.readingLines(story.lines.length)}</span>
+                </span>
+                <span className="reading-card-coverage">
+                  {t.readingCoverage(
+                    words.length ? Math.round((100 * known) / words.length) : 0,
+                    fresh,
+                  )}
+                </span>
+              </span>
+              <img
+                src={covers.get(story.id) ?? shopping}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </Link>
+          </li>
         );
       })}
-    </>
+    </ul>
   );
 }
 
