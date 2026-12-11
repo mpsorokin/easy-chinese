@@ -11,13 +11,17 @@ import {
   classPronunciationPath,
   translationDirections,
 } from '@/shared/config/index.ts';
-import { classPracticeKey, useProgress } from '@/entities/practice/index.ts';
+import {
+  classPracticeKey,
+  pendingMistakes,
+  useProgress,
+  type Mistakes,
+} from '@/entities/practice/index.ts';
 import {
   canPracticeClass,
   canPracticeClassPronunciation,
   classTranslationParts,
   classTranslationWords,
-  useClassMistakes,
   type ClassLesson,
 } from '@/entities/class-lesson/index.ts';
 
@@ -99,18 +103,15 @@ function ExerciseLink({
   );
 }
 
-// The words of the lesson answered wrong in its practice, to go over again.
 function MistakesLink({
   lesson,
-  known,
+  mistakes,
 }: {
-  lesson: ClassLesson;
-  known: ReadonlySet<string>;
+  lesson: number;
+  mistakes?: Mistakes;
 }) {
-  const count = (useClassMistakes()[lesson.id] ?? []).filter((w) =>
-    known.has(w),
-  ).length;
-  const status = count ? t.classMistakesCount(count) : t.classNoMistakes;
+  const count = pendingMistakes(mistakes, lesson).length;
+  const status = count ? t.mistakes.pending(count) : t.classNoMistakes;
   const content = (
     <>
       <span className="class-action-icon">
@@ -120,19 +121,15 @@ function MistakesLink({
       <span className="class-mistakes-count">{status}</span>
     </>
   );
-  return count ? (
+  return (
     <Link
       className="class-action class-action-mistakes"
-      to={classMistakesPath(lesson.id)}
+      to={classMistakesPath(lesson)}
       aria-label={`${t.classMistakes}: ${status}`}
     >
       {content}
       <WriteIcon name="chevron" />
     </Link>
-  ) : (
-    <span className="class-action class-action-mistakes" aria-disabled="true">
-      {content}
-    </span>
   );
 }
 
@@ -182,12 +179,7 @@ export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
           });
         })}
       </div>
-      {directions.length > 0 && (
-        <MistakesLink
-          lesson={lesson}
-          known={new Set(words.map(({ w }) => w))}
-        />
-      )}
+      <MistakesLink lesson={lesson.id} mistakes={progress.mistakes} />
     </section>
   );
 }

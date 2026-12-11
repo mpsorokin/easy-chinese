@@ -11,3 +11,4 @@ export * from './model/progressStore.ts';
 export * from './model/sessionStore.ts';
 export * from './model/srs.ts';
 export * from './model/useProgress.ts';
+export * from './model/mistakes.ts';

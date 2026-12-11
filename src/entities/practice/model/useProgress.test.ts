@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  saveAnswer,
+  saveQuizAnswer,
   saveAttempt,
   saveExercise,
   saveStep,
@@ -76,22 +76,44 @@ describe('useProgress rewards', () => {
   it('logs a quiz answer and adds XP only when it is right', () => {
     const { result } = renderHook(() => useProgress());
     const day = dayKey(Date.now());
-    act(() => saveAnswer(undefined, false));
+    const question = {
+      kind: 'choice',
+      prompt: 'Pick a meaning',
+      options: ['one', 'two'],
+      answer: 0,
+      reveal: 'one',
+    } as const;
+    const q = { ...question, options: [...question.options] };
+    act(() => saveQuizAnswer(q, 'a:0', 'lesson', 'wrong', true));
     expect(result.current.progress.srs).toBeUndefined();
     expect(result.current.progress.daily).toBeUndefined();
     expect(result.current.progress.history?.[day]?.answers).toBe(1);
 
-    act(() => saveAnswer('人', true));
+    act(() =>
+      saveQuizAnswer({ ...q, item: '人' }, 'a:1', 'lesson', 'right', true),
+    );
     expect(result.current.progress.srs?.['人']?.box).toBe(1);
     expect(result.current.progress.daily?.xp).toBe(XP.answer);
 
-    act(() => saveAnswer('大', false));
+    act(() =>
+      saveQuizAnswer({ ...q, item: '大' }, 'a:2', 'lesson', 'wrong', true),
+    );
     expect(result.current.progress.srs?.['大']).toEqual({
       box: 0,
       due: Date.now(),
     });
     expect(result.current.progress.daily?.xp).toBe(XP.answer);
     expect(result.current.progress.history?.[day]?.answers).toBe(3);
+
+    act(() =>
+      saveQuizAnswer({ ...q, item: '人' }, 'a:3', 'lesson', 'skipped', true),
+    );
+    expect(result.current.progress.srs?.['人']?.box).toBe(1);
+    expect(result.current.progress.history?.[day]?.answers).toBe(3);
+    expect(result.current.progress.mistakes?.['a:3']).toMatchObject({
+      item: '人',
+      reason: 'skipped',
+    });
   });
 
   it('stores a lesson exercise grade', () => {

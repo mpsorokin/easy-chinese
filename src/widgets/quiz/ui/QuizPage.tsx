@@ -1,70 +1,80 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
-import type { Question } from '@/entities/practice/index.ts';
-import type { Grade } from '@/entities/practice/index.ts';
+import {
+  clearQuiz,
+  loadQuiz,
+  saveQuiz,
+  saveQuizAnswer,
+  type Grade,
+  type Question,
+  type QuizAnswer,
+} from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { ThemeControl } from '@/features/toggle-theme/index.ts';
-import { saveAnswer } from '@/entities/practice/index.ts';
-import { clearQuiz, loadQuiz, saveQuiz } from '@/entities/practice/index.ts';
-import type { QuizAnswer } from '@/entities/practice/index.ts';
 import QuizRunner from '@/widgets/quiz/ui/QuizRunner.tsx';
 
-// Ties the words of a "Write the word" round to their saved series (see wordWriting.ts).
-// Not crypto.randomUUID: it is missing on plain http, such as the dev server on the LAN.
-const newWritingRoundId = (questions: Question[]) =>
-  questions.some((q) => q.kind === 'write')
-    ? crypto.getRandomValues(new Uint32Array(4)).join('-')
-    : undefined;
+// getRandomValues is also available on plain HTTP on the local network.
+const newRoundId = () => crypto.getRandomValues(new Uint32Array(4)).join('-');
 
-// The page around a quiz: close link, title and the runner. Pages that use it must give it
-// a `key` that changes with the exercise, so new route params build new questions.
-// Every answer feeds the review boxes and today's XP. With a `session` key the round is
-// saved after each answer, and opening the page again resumes it where it was left.
+const startRound = (build: () => Question[]) => ({
+  questions: build(),
+  answers: [] as QuizAnswer[],
+  roundId: newRoundId(),
+  pendingReveal: undefined,
+});
+
+// Give this page a key that changes with the exercise so that route changes start a new round.
 export default function QuizPage({
   session,
   title,
   back,
   build,
   onFinish,
-  exitLabel,
+  onComplete,
+  exitLabel = t.quizToLesson,
   resultNote,
+  resultStars,
   className,
+  subtitle,
+  instructions,
+  closeIcon = t.quizExit,
+  manualNext,
+  trackActivity = true,
+  mistakes = false,
 }: {
-  session?: string;
+  session: string;
   title: ReactNode;
   back: string;
   build: () => Question[];
-  onFinish: (grade: Grade) => void;
+  onFinish?: (grade: Grade) => void;
+  onComplete?: (answers: QuizAnswer[]) => void;
   exitLabel?: string;
   resultNote?: (right: number, total: number, grade: Grade) => ReactNode;
+  resultStars?: (right: number, total: number) => number;
   className?: string;
+  subtitle?: ReactNode;
+  instructions?: ReactNode;
+  closeIcon?: ReactNode;
+  manualNext?: boolean;
+  trackActivity?: boolean;
+  // Class lesson rounds only: record mistakes under `session` and offer Add to Mistakes.
+  mistakes?: boolean;
 }) {
   const navigate = useNavigate();
-  // A new round (same exercise, new shuffle) on "again".
-  const [round, setRound] = useState(0);
-  const [start] = useState(() => {
-    const saved = session ? loadQuiz(session) : undefined;
-    if (saved) return saved;
-    return {
-      questions: build(),
-      answers: [] as QuizAnswer[],
-      roundId: undefined,
-    };
+  const [round, setRound] = useState(() => {
+    const saved = loadQuiz(session);
+    if (!saved) return startRound(build);
+    return { ...saved, roundId: saved.roundId ?? newRoundId() };
   });
-  const [questions, setQuestions] = useState<Question[]>(start.questions);
-  const [initialAnswers, setInitialAnswers] = useState(start.answers);
-  const [roundId, setRoundId] = useState(
-    () => start.roundId ?? newWritingRoundId(start.questions),
-  );
+  const { questions, roundId, answers, pendingReveal } = round;
 
-  // A writing round is saved before its first answer, so its word order survives a reload.
   useEffect(() => {
-    if (session && roundId)
-      saveQuiz(session, questions, initialAnswers, roundId);
-  }, [session, roundId, questions, initialAnswers]);
+    if (questions.length)
+      saveQuiz(session, questions, answers, roundId, pendingReveal);
+  }, [session, questions, answers, roundId, pendingReveal]);
 
-  if (questions.length === 0) return <Navigate to={back} replace />;
+  if (!questions.length) return <Navigate to={back} replace />;
 
   return (
     <main
@@ -73,35 +83,49 @@ export default function QuizPage({
       }
     >
       <header className="quiz-head">
-        <Link
-          className="quiz-close"
-          to={back}
-          aria-label={exitLabel ?? t.quizToLesson}
-        >
-          {t.quizExit}
+        <Link className="quiz-close" to={back} aria-label={exitLabel}>
+          {closeIcon}
         </Link>
-        <h1>{title}</h1>
+        {subtitle ? (
+          <div>
+            {subtitle}
+            <h1>{title}</h1>
+          </div>
+        ) : (
+          <h1>{title}</h1>
+        )}
         <ThemeControl />
       </header>
+      {instructions}
       <QuizRunner
-        key={round}
+        key={roundId}
         roundId={roundId}
         questions={questions}
-        initialAnswers={initialAnswers}
-        onProgress={(answers) => {
-          if (session) saveQuiz(session, questions, answers, roundId);
+        initialAnswers={answers}
+        pendingReveal={pendingReveal}
+        onProgress={(next) => {
+          saveQuiz(session, questions, next, roundId, next.at(-1)?.skipped);
+          if (next.length === questions.length) onComplete?.(next);
         }}
+        onRevealComplete={(next) => saveQuiz(session, questions, next, roundId)}
         onFinish={onFinish}
-        onAnswer={(q, right) => saveAnswer(q.item, right)}
+        onAnswer={(question, outcome, index) =>
+          saveQuizAnswer(
+            question,
+            `${roundId}:${index}`,
+            mistakes ? session : undefined,
+            outcome,
+            trackActivity,
+          )
+        }
         exitLabel={exitLabel}
         resultNote={resultNote}
+        resultStars={resultStars}
+        manualNext={manualNext}
+        canAddToMistakes={mistakes}
         onAgain={() => {
-          if (session) clearQuiz(session);
-          const next = build();
-          setInitialAnswers([]);
-          setQuestions(next);
-          setRoundId(newWritingRoundId(next));
-          setRound((r) => r + 1);
+          clearQuiz(session);
+          setRound(startRound(build));
         }}
         onExit={() => void navigate(back)}
       />

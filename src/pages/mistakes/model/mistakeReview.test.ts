@@ -1,0 +1,132 @@
+import { expect, it } from 'vitest';
+import {
+  pendingMistakes,
+  questionFormat,
+  recordMistake,
+  sentenceQuiz,
+  type ChoiceQuestion,
+  type Mistakes,
+} from '@/entities/practice/index.ts';
+import { buildMistakesReview, reviewSummary } from './mistakeReview.ts';
+
+const choice = (word = '电脑'): ChoiceQuestion => ({
+  kind: 'choice',
+  prompt: word,
+  options: ['computer', 'book', 'bottle', 'tea'],
+  answer: 0,
+  item: word,
+  reveal: `${word} · diànnǎo — computer`,
+  audio: { text: word },
+});
+
+it('groups repeated failures, keeps the question formats and interleaves different words', () => {
+  let mistakes = recordMistake(
+    undefined,
+    choice(),
+    'a:0',
+    'class:1:zh-en:1',
+    'wrong',
+    123,
+  );
+  const audio = { ...choice(), mode: 'listenOnly' as const };
+  mistakes = recordMistake(
+    mistakes,
+    audio,
+    'b:0',
+    'class:1:listen-en:1',
+    'skipped',
+    124,
+  );
+  mistakes = recordMistake(
+    mistakes,
+    choice('书'),
+    'b:1',
+    'class:1:zh-en:1',
+    'wrong',
+    125,
+  );
+
+  expect(
+    reviewSummary(mistakes, 1).rows.map(({ item, count }) => [item, count]),
+  ).toEqual([
+    ['电脑', 2],
+    ['书', 1],
+  ]);
+  expect(reviewSummary(mistakes, 2).rows).toEqual([]);
+  const round = buildMistakesReview(mistakes, 'mixed', 1);
+  expect(round.map((q) => [q.reviewId, questionFormat(q)])).toEqual([
+    ['a:0', 'meaning'],
+    ['b:1', 'meaning'],
+    ['b:0', 'listening'],
+  ]);
+  expect(buildMistakesReview(mistakes, 'writing', 1)).toHaveLength(3);
+
+  const beforeReview = mistakes;
+  expect(
+    recordMistake(
+      mistakes,
+      round[2]!,
+      'c:2',
+      'class:1:listen-en:1',
+      'wrong',
+      126,
+    ),
+  ).toBe(beforeReview);
+  mistakes = recordMistake(mistakes, round[0]!, 'c:0', undefined, 'right', 127);
+  expect(pendingMistakes(mistakes, 1).map(([id]) => id)).toEqual([
+    'b:0',
+    'b:1',
+  ]);
+  expect(
+    recordMistake(mistakes, round[0]!, 'c:0', undefined, 'right', 128),
+  ).toBe(mistakes);
+  expect(round).toHaveLength(3);
+});
+
+it('chooses a different format for repeat misses and leaves skipped review items pending', () => {
+  let mistakes: Mistakes | undefined;
+  for (const id of ['a:0', 'b:0'])
+    mistakes = recordMistake(
+      mistakes,
+      choice(),
+      id,
+      'class:1:zh-en:1',
+      'wrong',
+      123,
+    );
+  const round = buildMistakesReview(mistakes, 'mixed', 1);
+  expect(round.map(questionFormat)).toEqual(['meaning', 'pinyin']);
+  expect(
+    recordMistake(mistakes, round[0]!, 'c:0', undefined, 'skipped', 124),
+  ).toBe(mistakes);
+  expect(pendingMistakes(mistakes, 1)).toHaveLength(2);
+  expect(round).toHaveLength(2);
+});
+
+it('only offers sentence assembly for a saved sentence', () => {
+  const sentence = sentenceQuiz(
+    [{ chars: ['我', '喝', '水'], py: 'wǒ hē shuǐ', en: 'I drink water' }],
+    ['你', '吃'],
+    1,
+  )[0]!;
+  const mistakes = recordMistake(
+    undefined,
+    sentence,
+    'a:0',
+    'class:1:sentence',
+    'wrong',
+    123,
+  );
+  expect(reviewSummary(mistakes, 1).counts).toEqual(
+    new Map([
+      ['mixed', 1],
+      ['sentence', 1],
+    ]),
+  );
+  expect(buildMistakesReview(mistakes, 'sentence', 1)[0]).toMatchObject({
+    mode: 'sentence',
+    reviewId: 'a:0',
+    cells: ['我', '喝', '水'],
+  });
+  expect(buildMistakesReview(mistakes, 'writing', 1)).toEqual([]);
+});

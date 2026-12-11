@@ -2,8 +2,12 @@
 import { createElement } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { _resetProgressCache } from '@/entities/practice/index.ts';
-import { resetClassMistakes } from '@/entities/class-lesson/index.ts';
+import {
+  _resetProgressCache,
+  getProgress,
+  pendingMistakes,
+  updateProgress,
+} from '@/entities/practice/index.ts';
 import ClassProgressBackup from '@/pages/my-classes/ui/ClassProgressBackup.tsx';
 import {
   exportClassProgress,
@@ -13,7 +17,6 @@ import {
 beforeEach(() => {
   localStorage.clear();
   _resetProgressCache();
-  resetClassMistakes();
   vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:progress');
   vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
@@ -62,9 +65,9 @@ it('round trips class progress and merges without touching other progress', () =
   expect(saved.lessons).toEqual({
     '1:3': { meaning: { best: 2, at: 1 } },
   });
-  expect(JSON.parse(localStorage.getItem('hanzi:classMistakes')!)).toEqual({
-    '1': ['妈妈', '你好'],
-  });
+  expect(
+    pendingMistakes(getProgress().mistakes).map(([, mistake]) => mistake.item),
+  ).toEqual(['妈妈', '你好']);
 });
 
 it('tells the learner when a backup was exported or imported', async () => {
@@ -122,4 +125,31 @@ it('changes nothing when storage refuses the import', () => {
   });
   expect(() => importClassProgress(backup)).toThrow();
   expect(localStorage.getItem('hanzi:progress')).toBe(before);
+});
+
+it('imports legacy backups once and keeps completed repetitions closed across imports', () => {
+  const old = JSON.stringify({
+    format: 'hanzi-my-classes',
+    version: 1,
+    classPractice: {},
+    classMistakes: { '1': ['你好'] },
+  });
+  importClassProgress(old);
+  const [id, entry] = pendingMistakes(getProgress().mistakes)[0]!;
+  const pending = exportClassProgress();
+  updateProgress((progress) => ({
+    ...progress,
+    mistakes: { ...progress.mistakes, [id]: { ...entry, reviewedAt: 123 } },
+  }));
+  const completed = exportClassProgress();
+  importClassProgress(pending);
+  importClassProgress(old);
+  expect(pendingMistakes(getProgress().mistakes)).toEqual([]);
+
+  localStorage.clear();
+  _resetProgressCache();
+  importClassProgress(completed);
+  importClassProgress(pending);
+  expect(getProgress().mistakes?.[id]?.reviewedAt).toBe(123);
+  expect(pendingMistakes(getProgress().mistakes)).toEqual([]);
 });

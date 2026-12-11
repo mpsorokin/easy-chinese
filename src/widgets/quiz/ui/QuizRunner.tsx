@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Question } from '@/entities/practice/index.ts';
-import { quizGrade } from '@/entities/practice/index.ts';
+import { OPTIONS, quizGrade } from '@/entities/practice/index.ts';
 import type { Grade } from '@/entities/practice/index.ts';
 import { Meter } from '@/shared/ui/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
@@ -13,6 +13,7 @@ import '@/shared/ui/quiz.css';
 
 // By default a right answer moves on after this delay.
 export const AUTO_NEXT_MS = 700;
+export const SKIP_REVEAL_MS = 4_000;
 
 type Answer = QuizAnswer;
 
@@ -24,6 +25,7 @@ export default function QuizRunner({
   questions,
   roundId,
   initialAnswers = [],
+  pendingReveal,
   onProgress,
   onFinish,
   onAnswer,
@@ -33,46 +35,71 @@ export default function QuizRunner({
   resultNote,
   resultStars,
   manualNext = false,
-  afterNext,
+  canAddToMistakes = false,
+  onRevealComplete,
 }: {
   questions: Question[];
   roundId?: string;
   initialAnswers?: Answer[];
+  pendingReveal?: true;
   onProgress?: (answers: Answer[]) => void;
   onFinish?: (grade: Grade) => void;
-  onAnswer?: (q: Question, right: boolean) => void;
+  onAnswer?: (
+    q: Question,
+    outcome: 'right' | 'wrong' | 'skipped',
+    index: number,
+  ) => void;
   onAgain: () => void;
   onExit: () => void;
   exitLabel?: string;
   resultNote?: (right: number, total: number, grade: Grade) => ReactNode;
   resultStars?: (right: number, total: number) => number;
   manualNext?: boolean;
-  afterNext?: (question: Question) => ReactNode;
+  canAddToMistakes?: boolean;
+  onRevealComplete?: (answers: Answer[]) => void;
 }) {
-  const [i, setI] = useState(initialAnswers.length);
+  const [i, setI] = useState(initialAnswers.length - (pendingReveal ? 1 : 0));
+  const submitted = useRef(initialAnswers.length);
+  const advanced = useRef(-1);
   const [answers, setAnswers] = useState<Answer[]>(initialAnswers);
   const q = questions[i];
   const answered = answers.length > i;
   const current = answers[i];
 
-  const answer = (right: boolean) => {
-    if (!q || answered) return;
-    const next = [...answers, { right, reveal: q.reveal }];
+  const answer = (right: boolean, skipped?: true) => {
+    if (!q || submitted.current > i) return;
+    submitted.current = i + 1;
+    const next: Answer[] = [
+      ...answers,
+      {
+        right,
+        reveal: q.reveal,
+        ...(skipped && { skipped }),
+      },
+    ];
     setAnswers(next);
-    onAnswer?.(q, right);
+    onAnswer?.(q, skipped ? 'skipped' : right ? 'right' : 'wrong', i);
     onProgress?.(next);
     if (next.length === questions.length)
       onFinish?.(quizGrade(next.filter((a) => a.right).length, next.length));
     // A write question has its own Next button: skip the feedback row.
     if (q.kind === 'write') setI(next.length);
   };
-  const goNext = () => setI((n) => n + 1);
+  const goNext = useCallback(() => {
+    if (advanced.current >= i) return;
+    advanced.current = i;
+    if (current?.skipped) onRevealComplete?.(answers);
+    setI(i + 1);
+  }, [i, current, onRevealComplete, answers]);
 
   useEffect(() => {
-    if (manualNext || !current?.right) return;
-    const id = setTimeout(() => setI((n) => n + 1), AUTO_NEXT_MS);
+    if (!current?.skipped && (manualNext || !current?.right)) return;
+    const id = setTimeout(
+      goNext,
+      current?.skipped ? SKIP_REVEAL_MS : AUTO_NEXT_MS,
+    );
     return () => clearTimeout(id);
-  }, [current, manualNext]);
+  }, [current, manualNext, goNext]);
 
   if (!q) {
     const right = answers.filter((a) => a.right).length;
@@ -97,7 +124,10 @@ export default function QuizRunner({
             <h3 className="label">{t.quizMistakes}</h3>
             <ul>
               {mistakes.map((a, k) => (
-                <li key={k}>{a.reveal}</li>
+                <li key={k}>
+                  {a.skipped ? `${t.quizSkipped} · ` : ''}
+                  {a.reveal}
+                </li>
               ))}
             </ul>
           </div>
@@ -125,7 +155,7 @@ export default function QuizRunner({
       </div>
 
       {q.kind === 'choice' ? (
-        <ChoiceQuestion key={i} q={q} onAnswer={answer} />
+        <ChoiceQuestion key={i} q={q} answered={answered} onAnswer={answer} />
       ) : q.kind === 'build' ? (
         <BuildQuestion key={i} q={q} onAnswer={answer} />
       ) : (
@@ -138,15 +168,41 @@ export default function QuizRunner({
         />
       )}
 
+      {canAddToMistakes &&
+        q.kind === 'choice' &&
+        q.options.length === OPTIONS &&
+        !current && (
+          <button
+            type="button"
+            className="btn quiz-add-mistakes"
+            onClick={() => answer(false, true)}
+          >
+            {t.classAddToMistakes}
+          </button>
+        )}
+
       <div
         className={
-          'quiz-feedback' + (current ? (current.right ? ' ok' : ' err') : '')
+          'quiz-feedback' +
+          (current
+            ? current.skipped
+              ? ' skipped'
+              : current.right
+                ? ' ok'
+                : ' err'
+            : '')
         }
         role="status"
       >
         {current && (
           <>
-            <b>{current.right ? t.quizRight : t.quizWrong}</b>
+            <b>
+              {current.skipped
+                ? t.classAddedToMistakes
+                : current.right
+                  ? t.quizRight
+                  : t.quizWrong}
+            </b>
             {listening ? (
               <span className="quiz-listening-reveal">
                 <strong lang="zh-Hans">{listening.prompt}</strong>
@@ -167,7 +223,6 @@ export default function QuizRunner({
           {t.nextArrow}
         </button>
       )}
-      {current && afterNext?.(q)}
     </div>
   );
 }

@@ -1,16 +1,15 @@
 // '/my-classes/<n>/write[/<part>]': the copybook of a class. Every word of the part, in
 // random order, is written four times, its characters in turn.
-import { useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router';
 import { t } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
 import {
+  classMistakeSource,
   classPracticeKey,
   classPracticeStars,
   saveClassPractice,
 } from '@/entities/practice/index.ts';
-import { QuizRunner } from '@/widgets/quiz/index.ts';
-import { ThemeControl } from '@/features/toggle-theme/index.ts';
+import { QuizPage } from '@/widgets/quiz/index.ts';
 import {
   classLesson,
   classTranslationParts,
@@ -38,64 +37,39 @@ function ClassWritingRound({
   // Roman numeral of the part, when the lesson is written in several.
   part?: string;
 }) {
-  const navigate = useNavigate();
-  // Each round starts its own series, the words in a new order; an unfinished series is
-  // resumed anyway.
-  const [{ round, questions }, setRound] = useState(() => ({
-    round: Date.now(),
-    questions: classWritingQuestions(words),
-  }));
-  const lessonPath = classPath(lesson.id);
-  if (!questions.length) return <Navigate to={lessonPath} replace />;
-
+  const practiceKey = classPracticeKey(lesson.id, CLASS_WRITING, partNumber);
   return (
-    <main className="app page-frame quiz-page class-translation-page">
-      <header className="quiz-head">
-        <Link
-          className="quiz-close"
-          to={lessonPath}
-          aria-label={t.classBackToLesson}
-        >
-          {t.quizExit}
-        </Link>
-        <div>
-          <p className="class-translation-lesson" lang="ru">
-            {lesson.label}
-            {part && ` · ${part}`}
-          </p>
-          <h1>{t.classWriting}</h1>
-        </div>
-        <ThemeControl />
-      </header>
-      <p className="class-translation-instruction">
-        {t.classWritingInstruction}
-      </p>
-      <QuizRunner
-        key={round}
-        roundId={`class:${lesson.id}:${partNumber}:${round}`}
-        questions={questions}
-        resultStars={(right, total) => classPracticeStars(right, total)}
-        onProgress={(answers) => {
-          if (answers.length !== questions.length) return;
-          const score = classPracticeStars(
+    <QuizPage
+      session={classMistakeSource(practiceKey)}
+      title={t.classWriting}
+      subtitle={
+        <p className="class-translation-lesson" lang="ru">
+          {lesson.label}
+          {part && ` · ${part}`}
+        </p>
+      }
+      instructions={
+        <p className="class-translation-instruction">
+          {t.classWritingInstruction}
+        </p>
+      }
+      className="class-translation-page"
+      back={classPath(lesson.id)}
+      exitLabel={t.classBackToLesson}
+      build={() => classWritingQuestions(words)}
+      trackActivity={false}
+      mistakes
+      resultStars={classPracticeStars}
+      onComplete={(answers) =>
+        saveClassPractice(
+          practiceKey,
+          classPracticeStars(
             answers.filter((answer) => answer.right).length,
             answers.length,
-          );
-          saveClassPractice(
-            classPracticeKey(lesson.id, CLASS_WRITING, partNumber),
-            score,
-          );
-        }}
-        exitLabel={t.classBackToLesson}
-        onAgain={() =>
-          setRound({
-            round: Date.now(),
-            questions: classWritingQuestions(words),
-          })
-        }
-        onExit={() => void navigate(lessonPath)}
-      />
-    </main>
+          ),
+        )
+      }
+    />
   );
 }
 

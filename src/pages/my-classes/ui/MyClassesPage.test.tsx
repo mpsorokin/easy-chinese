@@ -17,11 +17,7 @@ import {
   classTranslationWords,
   PART_MAX,
 } from '@/entities/class-lesson/model/classTranslation.ts';
-import {
-  addClassMistakes,
-  removeClassMistakes,
-  resetClassMistakes,
-} from '@/entities/class-lesson/model/classMistakes.ts';
+import { legacyClassMistakes } from '@/entities/practice/index.ts';
 import {
   classMistakesPath,
   classTranslationPath,
@@ -204,19 +200,13 @@ it('splits the practice of a long class into numbered parts', () => {
   expect(links).toContain(classTranslationPath(long.id, 'zh-en', parts.length));
 });
 
-it('opens the mistakes of a class once it has some', () => {
+it('links to the class queue and shows its pending repetitions', () => {
   const lesson = classLessons[0]!;
-  resetClassMistakes();
-  renderClasses(`/my-classes/${lesson.id}`);
-  expect(screen.queryByRole('link', { name: /Mistakes/ })).toBeNull();
-  cleanup();
-
   const word = classTranslationWords(lesson)[0]!.w;
-  act(() => addClassMistakes(lesson.id, [word, 'not a word']));
+  _seedProgress({ mistakes: legacyClassMistakes({ [lesson.id]: [word] }) });
   renderClasses(`/my-classes/${lesson.id}`);
-  const link = screen.getByRole('link', { name: /Mistakes: 1 word/ });
+  const link = screen.getByRole('link', { name: /Mistakes: 1 pending/ });
   expect(link.getAttribute('href')).toBe(classMistakesPath(lesson.id));
-  act(() => removeClassMistakes(lesson.id, [word, 'not a word']));
 });
 
 it('shows the saved stars on a practice card', () => {

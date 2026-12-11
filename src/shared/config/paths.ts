@@ -100,7 +100,7 @@ export const classTranslationPath = (
 ) =>
   `${classPath(lesson)}/practice/${direction}${part === undefined ? '' : `/${part}`}`;
 
-// A round over the words of a class answered wrong in its practice.
+// A review of the pending repetitions recorded in one class.
 export const classMistakesPath = (lesson: number) =>
   `${classPath(lesson)}/practice/mistakes`;
 

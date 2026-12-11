@@ -103,7 +103,7 @@ export const canPracticeClass = (
   ).size >= OPTIONS;
 
 // Asks every word once; the wrong options come from `pool` (by default the same words).
-// `item` names the asked words, joined by 、 when homophones share a question.
+// A shared audio prompt keeps the spoken word as its queue target and shows every homophone after answering.
 export function classTranslationQuestions(
   words: readonly HskWord[],
   direction: TranslationDirection,
@@ -150,31 +150,8 @@ export function classTranslationQuestions(
         answer: options.indexOf(right),
         reveal: `${word.variants ?? word.w} · ${word.py} — ${word.en}`,
         audio: { text: word.w, afterAnswer: toChinese },
-        item: word.variants ?? word.w,
+        item: word.w,
       },
     ];
   });
-}
-
-// The words a question asked (see `item` above).
-export const questionWords = (item: string | undefined) =>
-  item ? item.split('、') : [];
-
-// The mistakes round: each word once, read or recalled at random, with wrong options from
-// the whole lesson.
-export function classMistakeQuestions(
-  words: readonly HskWord[],
-  pool: readonly HskWord[],
-  rng: () => number = Math.random,
-): ChoiceQuestion[] {
-  return shuffle(words).flatMap((word) =>
-    classTranslationQuestions(
-      [word],
-      rng() < 0.5 ? 'zh-en' : 'en-zh',
-      pool,
-    ).map((question) => ({
-      ...question,
-      audio: { text: word.w },
-    })),
-  );
 }

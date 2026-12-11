@@ -88,6 +88,10 @@ export const router = createBrowserRouter(
           lazy: page(() => import('@/pages/stats/index.ts')),
         },
         {
+          path: 'my-classes/:lesson/practice/mistakes/:format?',
+          lazy: page(() => import('@/pages/mistakes/index.ts')),
+        },
+        {
           path: 'my-classes/:lesson/practice/:direction/:part?',
           lazy: page(() => import('@/pages/class-translation/index.ts')),
         },

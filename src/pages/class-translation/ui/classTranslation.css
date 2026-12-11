@@ -269,15 +269,10 @@
   }
 }
 
-.class-translation-page .class-add-mistakes {
+.class-translation-page .quiz-add-mistakes {
   width: 100%;
   min-height: 48px;
   border: 1px solid var(--quiz-edge);
   background: var(--quiz-surface);
   color: var(--quiz-ink);
-}
-
-.class-translation-page .class-add-mistakes:disabled {
-  opacity: 0.75;
-  cursor: default;
 }

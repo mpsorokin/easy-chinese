@@ -1,19 +1,13 @@
-// A file with the My Classes progress (best scores and mistake lists), so it can move to
-// another device or browser. Importing merges it with what is stored here.
+// Transfers class scores and the review queue. Older backups hold one word per lesson.
 import { isRecord } from '@/shared/lib/index.ts';
-import { getProgress, updateProgress } from '@/entities/practice/index.ts';
 import {
-  allClassMistakes,
-  replaceClassMistakes,
-} from '@/entities/class-lesson/index.ts';
-
-type Backup = {
-  format: 'hanzi-my-classes';
-  version: 1;
-  exportedAt: string;
-  classPractice: Record<string, number>;
-  classMistakes: Record<string, string[]>;
-};
+  getProgress,
+  isMistakeEntry,
+  legacyClassMistakes,
+  mergeMistakes,
+  normalizeMistakes,
+  updateProgress,
+} from '@/entities/practice/index.ts';
 
 const isScore = (score: unknown): score is number =>
   typeof score === 'number' &&
@@ -24,59 +18,68 @@ const isScore = (score: unknown): score is number =>
 const isWords = (words: unknown): words is string[] =>
   Array.isArray(words) && words.every((word) => typeof word === 'string');
 
-function parseBackup(text: string): Backup {
+function parseBackup(text: string) {
   const raw: unknown = JSON.parse(text);
   if (
     !isRecord(raw) ||
     raw.format !== 'hanzi-my-classes' ||
-    raw.version !== 1 ||
-    !isRecord(raw.classPractice) ||
-    !isRecord(raw.classMistakes) ||
-    !Object.entries(raw.classPractice).every(
-      ([key, score]) => /^\d+:[a-z-]+:\d+$/.test(key) && isScore(score),
-    ) ||
-    !Object.entries(raw.classMistakes).every(
+    !isRecord(raw.classPractice)
+  )
+    throw new Error('Invalid backup');
+
+  const scores = Object.entries(raw.classPractice);
+  const classPractice = scores.filter(
+    (entry): entry is [string, number] =>
+      /^\d+:(zh-en|en-zh|listen-en|pronunciation|write):\d+$/.test(entry[0]) &&
+      isScore(entry[1]),
+  );
+  if (classPractice.length !== scores.length) throw new Error('Invalid backup');
+
+  if (
+    raw.version === 1 &&
+    isRecord(raw.classMistakes) &&
+    Object.entries(raw.classMistakes).every(
       ([key, words]) => /^\d+$/.test(key) && isWords(words),
     )
   )
-    throw new Error('Invalid backup');
-  return raw as Backup;
+    return { classPractice, mistakes: legacyClassMistakes(raw.classMistakes) };
+
+  if (
+    raw.version === 2 &&
+    isRecord(raw.mistakes) &&
+    Object.entries(raw.mistakes).every(([id, entry]) =>
+      isMistakeEntry(id, entry),
+    )
+  )
+    return { classPractice, mistakes: normalizeMistakes(raw.mistakes) };
+
+  throw new Error('Invalid backup');
 }
 
 export function exportClassProgress(): string {
-  const backup: Backup = {
-    format: 'hanzi-my-classes',
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    classPractice: getProgress().classPractice ?? {},
-    classMistakes: Object.fromEntries(
-      Object.entries(allClassMistakes()).flatMap(([lesson, words]) =>
-        words ? [[lesson, words]] : [],
-      ),
-    ),
-  };
-  return JSON.stringify(backup, null, 2);
+  const progress = getProgress();
+  return JSON.stringify(
+    {
+      format: 'hanzi-my-classes',
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      classPractice: progress.classPractice ?? {},
+      mistakes: progress.mistakes ?? {},
+    },
+    null,
+    2,
+  );
 }
 
-// Keeps the better score of each round and the union of each mistakes list. Throws on an
-// invalid file, or when storage refuses the result; nothing is changed then.
 export function importClassProgress(text: string): void {
   const backup = parseBackup(text);
-
-  const progressBefore = getProgress();
-  const scores = { ...progressBefore.classPractice };
-  for (const [key, score] of Object.entries(backup.classPractice))
-    scores[key] = Math.max(scores[key] ?? 0, score);
-  const mistakes = { ...allClassMistakes() };
-  for (const [lesson, words] of Object.entries(backup.classMistakes))
-    mistakes[lesson] = [...new Set([...(mistakes[lesson] ?? []), ...words])];
-
-  const progressSaved = updateProgress((p) => ({
-    ...p,
-    classPractice: scores,
-  }));
-  if (!progressSaved || !replaceClassMistakes(mistakes)) {
-    updateProgress(() => progressBefore);
+  const before = getProgress();
+  const classPractice = { ...before.classPractice };
+  for (const [key, score] of backup.classPractice)
+    classPractice[key] = Math.max(classPractice[key] ?? 0, score);
+  const mistakes = mergeMistakes(before.mistakes, backup.mistakes);
+  if (!updateProgress(() => ({ ...before, classPractice, mistakes }))) {
+    updateProgress(() => before);
     throw new Error('Could not save the imported progress');
   }
 }

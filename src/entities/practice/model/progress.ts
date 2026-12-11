@@ -10,6 +10,9 @@ import type { SrsEntry } from '@/entities/practice/model/srs.ts';
 import { isDaily } from '@/entities/practice/model/daily.ts';
 import type { Daily } from '@/entities/practice/model/daily.ts';
 
+import { normalizeMistakes } from '@/entities/practice/model/mistakes.ts';
+import type { Mistakes } from '@/entities/practice/model/mistakes.ts';
+
 // One finished exercise on a character, reported by an exercise mode.
 export type AttemptResult = {
   char: string;
@@ -40,6 +43,7 @@ export type Progress = {
   journey?: Record<string, ExerciseProgress>; // by journeyKey
   srs?: Record<string, SrsEntry>; // by character or word
   daily?: Daily;
+  mistakes?: Mistakes;
   history?: Record<string, DayActivity>; // by dayKey, the last HISTORY_DAYS days
 };
 
@@ -172,7 +176,7 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     {};
   const classPractice = normalizeMap(
     raw.classPractice,
-    keyMatches(/^\d+:(zh-en|en-zh|listen-en|write):\d+$/),
+    keyMatches(/^\d+:(zh-en|en-zh|listen-en|pronunciation|write):\d+$/),
     (value) =>
       typeof value === 'number' &&
       Number.isInteger(value) &&
@@ -181,6 +185,7 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
         ? value
         : undefined,
   );
+  const mistakes = normalizeMistakes(raw.mistakes);
   const journey = normalizeJourney(raw.journey);
   const srs = normalizeSrs(raw.srs);
   const history = normalizeHistory(raw.history);
@@ -190,6 +195,7 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     lessons: raw.version === 2 ? normalizeLessons(raw.lessons) : {},
     ...(classPractice ? { classPractice } : {}),
     ...(journey ? { journey } : {}),
+    ...(Object.keys(mistakes).length ? { mistakes } : {}),
     ...(srs ? { srs } : {}),
     ...(isDaily(raw.daily) ? { daily: raw.daily } : {}),
     ...(history ? { history } : {}),

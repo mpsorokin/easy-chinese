@@ -50,6 +50,7 @@ export function pinyinQuiz(
       kind: 'choice',
       prompt: e.c,
       hint: e.en,
+      optionLang: 'pinyin',
       ...choice(e.py, wrong, rng),
       reveal: reveal(e),
       audio: { text: e.c, afterAnswer: true },

@@ -322,7 +322,8 @@
 }
 
 .quiz-feedback.ok,
-.quiz-feedback.err {
+.quiz-feedback.err,
+.quiz-feedback.skipped {
   padding: 8px 12px;
 }
 
@@ -631,4 +632,14 @@
   [data-theme='dark'] .quiz-page .btn.primary:hover {
     background: var(--accent-fill-hover);
   }
+}
+
+.quiz .quiz-add-mistakes {
+  justify-self: center;
+}
+
+.quiz-feedback.skipped {
+  background: var(--quiz-surface, var(--card));
+  border: 1px solid var(--quiz-edge, var(--line));
+  color: var(--quiz-ink, var(--text));
 }

@@ -82,6 +82,7 @@ export function wordQuiz(
   pool: readonly HskWord[],
   tilePool: readonly string[],
   rng: Rng = Math.random,
+  exercise?: (typeof WORD_MODES)[number],
 ): Question[] {
   const offset = Math.floor(rng() * WORD_MODES.length);
   let multi = 0;
@@ -89,9 +90,10 @@ export function wordQuiz(
   return shuffle(words, rng).map((w): Question => {
     const chars = [...w.w];
     const mode =
-      chars.length > 1
+      exercise ??
+      (chars.length > 1
         ? WORD_MODES[(offset + multi++) % WORD_MODES.length]!
-        : 'choice';
+        : 'choice');
     const all = chars.map((_, k) => k);
     const base = {
       kind: 'build' as const,

@@ -25,7 +25,7 @@ it.each(classLessons.filter((lesson) => classTranslationWords(lesson).length))(
         expect(q.item).toBe(word.w);
         expect(new Set(q.options).size).toBe(4);
         expect(new Set(q.optionAudio).size).toBe(4);
-        expect(q.reveal).toBe(`${word.w} · ${word.py}`);
+        expect(q.reveal).toBe(`${word.w} · ${word.py} — ${word.en}`);
       }
     }
   },

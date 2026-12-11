@@ -115,6 +115,8 @@ export type WriteQuestion = {
   item?: string;
 };
 
-export type Question = ChoiceQuestion | BuildQuestion | WriteQuestion;
+export type Question = (ChoiceQuestion | BuildQuestion | WriteQuestion) & {
+  reviewId?: string; // queue entry closed by a correct answer in this round
+};
 
 export const OPTIONS = 4;

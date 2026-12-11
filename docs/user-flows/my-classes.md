@@ -33,16 +33,14 @@ playback again when the control is available.
 
 ## Save and review mistakes
 
-1. A wrong translation, listening or pronunciation answer automatically saves the question's words to that
-   lesson's **Mistakes** list. After answering, you can also select **Add to Mistakes** below
-   **Next** to save the word manually, including after a correct answer. The button then shows
-   **Added to Mistakes**. This changes the lesson's review list while preserving the word's
-   vocabulary status.
+1. A wrong answer in a lesson exercise adds a repetition to that lesson's **Mistakes** queue.
+   In a four-choice lesson exercise, you can also select **Add to Mistakes** before answering.
+   This saves the question, reveals the correct answer and advances to the next question.
 2. Return to the lesson and open **Mistakes** under **Exercises**
-   (`/my-classes/{lesson}/practice/mistakes`). The row shows the count and is disabled when the
-   list is empty. Opening an empty review by URL returns to the lesson.
-3. Answer correctly in the Mistakes round to remove the reviewed word. Words you miss remain
-   available for another round.
+   (`/my-classes/{lesson}/practice/mistakes`). Choose **Mixed review** or a specific practice format.
+   The queue groups pending repetitions for each word or sentence.
+3. A correct answer in a Mistakes round clears one pending repetition. A wrong answer leaves
+   the original repetition pending. Mistakes rounds never add repetitions to the queue.
 
 ## Export and import progress
 

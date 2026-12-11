@@ -79,7 +79,7 @@ export function classPronunciationQuestions(
             ? wordSpeech(word)
             : wordSpeech(others.get(pinyinKey(option))!),
         ),
-        reveal: `${word.w} · ${word.py}`,
+        reveal: `${word.w} · ${word.py} — ${word.en}`,
         item: word.w,
       },
     ];

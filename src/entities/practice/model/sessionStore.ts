@@ -5,13 +5,17 @@ import { useSyncExternalStore } from 'react';
 import type { Question } from '@/entities/practice/model/types.ts';
 import { createStore, isRecord } from '@/shared/lib/index.ts';
 
-export type QuizAnswer = { right: boolean; reveal: string };
+import { isQuestion } from '@/entities/practice/model/questionValidation.ts';
+
+export { isQuestion };
+export type QuizAnswer = { right: boolean; reveal: string; skipped?: true };
 
 type SavedQuiz = {
   questions: Question[];
   answers: QuizAnswer[];
   at: number;
   roundId?: string;
+  pendingReveal?: true;
 };
 type SavedStory = { step: number; total: number; at: number };
 
@@ -28,44 +32,11 @@ export const SESSION_TTL_MS = 14 * 86_400_000;
 export const WRITING_SESSION_TTL_MS = 90 * 86_400_000;
 const MAX_QUIZZES = 30;
 
-const isStr = (x: unknown): x is string => typeof x === 'string';
-const isStrs = (x: unknown): x is string[] =>
-  Array.isArray(x) && x.every(isStr);
-const isInts = (x: unknown): x is number[] =>
-  Array.isArray(x) && x.every((n) => Number.isInteger(n) && n >= 0);
-
-// Enough checking that the quiz screens can render a stored question.
-export function isQuestion(x: unknown): x is Question {
-  if (!isRecord(x) || !isStr(x.prompt) || !isStr(x.reveal)) return false;
-  if (x.kind === 'choice')
-    return (
-      isStrs(x.options) &&
-      Number.isInteger(x.answer) &&
-      (x.answer as number) >= 0 &&
-      (x.answer as number) < x.options.length
-    );
-  if (x.kind === 'build')
-    return (
-      isStr(x.mode) &&
-      isStrs(x.cells) &&
-      isInts(x.blanks) &&
-      x.blanks.every((b) => b < (x.cells as string[]).length) &&
-      isStrs(x.tiles) &&
-      (x.tileLang === 'zh' || x.tileLang === 'pinyin')
-    );
-  if (x.kind === 'write')
-    return (
-      isStr(x.hint) &&
-      isStr(x.answer) &&
-      x.answer.length > 0 &&
-      isRecord(x.audio) &&
-      isStr(x.audio.text)
-    );
-  return false;
-}
-
 const isAnswer = (x: unknown): x is QuizAnswer =>
-  isRecord(x) && typeof x.right === 'boolean' && isStr(x.reveal);
+  isRecord(x) &&
+  typeof x.right === 'boolean' &&
+  typeof x.reveal === 'string' &&
+  (x.skipped === undefined || (x.skipped === true && !x.right));
 
 function normalizeQuiz(raw: unknown, now: number): SavedQuiz | undefined {
   if (!isRecord(raw) || typeof raw.at !== 'number') return undefined;
@@ -73,19 +44,24 @@ function normalizeQuiz(raw: unknown, now: number): SavedQuiz | undefined {
   if (!Array.isArray(questions) || !questions.length) return undefined;
   if (!questions.every(isQuestion)) return undefined;
   if (!Array.isArray(answers) || !answers.every(isAnswer)) return undefined;
-  // A finished round is not resumed.
-  if (answers.length >= questions.length) return undefined;
-  const roundId =
-    isStr(raw.roundId) && questions.some((q) => q.kind === 'write')
-      ? raw.roundId
-      : undefined;
-  const ttl = roundId ? WRITING_SESSION_TTL_MS : SESSION_TTL_MS;
+  const pendingReveal = raw.pendingReveal === true && answers.at(-1)?.skipped;
+  if (
+    answers.length > questions.length ||
+    (answers.length === questions.length && !pendingReveal)
+  )
+    return undefined;
+  const roundId = typeof raw.roundId === 'string' ? raw.roundId : undefined;
+  const ttl =
+    roundId && questions.some((q) => q.kind === 'write')
+      ? WRITING_SESSION_TTL_MS
+      : SESSION_TTL_MS;
   if (now - raw.at > ttl) return undefined;
   return {
     questions,
     answers,
     at: raw.at,
     ...(roundId && { roundId }),
+    ...(pendingReveal && { pendingReveal }),
   };
 }
 
@@ -144,23 +120,30 @@ export function useSavedStoryStep(key: string): number | undefined {
 export const loadQuiz = (key: string): SavedQuiz | undefined =>
   loadSessions().quiz[key];
 
-// Saves a round in progress; a finished round (or one with no answers) is removed. A round
-// with a `roundId` is kept from the start, so its first word resumes in the same order.
+// Keep a round once it has an answer, through any pending skip feedback. A writing round
+// is kept from the start, so its first word resumes in the same order.
 export function saveQuiz(
   key: string,
   questions: Question[],
   answers: QuizAnswer[],
   roundId?: string,
+  pendingReveal?: true,
 ): void {
   update((s) => {
     const quiz = { ...s.quiz };
     delete quiz[key];
-    if ((answers.length > 0 || roundId) && answers.length < questions.length)
+    if (
+      questions.length &&
+      (answers.length > 0 ||
+        (roundId && questions.some((q) => q.kind === 'write'))) &&
+      (answers.length < questions.length || pendingReveal)
+    )
       quiz[key] = {
         questions,
         answers,
         at: Date.now(),
         ...(roundId && { roundId }),
+        ...(pendingReveal && { pendingReveal }),
       };
     // Keep only the most recent rounds.
     const kept = Object.entries(quiz)

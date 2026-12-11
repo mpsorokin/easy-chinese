@@ -7,11 +7,9 @@ import {
 import {
   canPracticeClass,
   PART_MAX,
-  classMistakeQuestions,
   classTranslationParts,
   classTranslationQuestions,
   classTranslationWords,
-  questionWords,
 } from '@/entities/class-lesson/model/classTranslation.ts';
 import { classWritingQuestions } from '@/entities/class-lesson/model/classWriting.ts';
 import { classPronunciationQuestions } from '@/entities/class-lesson/model/classPronunciation.ts';
@@ -298,34 +296,13 @@ it('includes the pronouns, professions, countries and nationalities from lesson 
   expect(new Set(words.map(({ en }) => en)).size).toBe(words.length);
 });
 
-describe('classMistakeQuestions', () => {
+it('names every homophone a listening question asks', () => {
   const firstClass = classLessons.find(({ id }) => id === 1)!;
-  const all = classTranslationWords(firstClass);
-
-  it('allows hearing the Chinese answer before selecting an English-to-Chinese answer', () => {
-    const [question] = classMistakeQuestions(all.slice(0, 1), all, () => 1);
-    if (!question || !all[0]) throw new Error('Expected a practice question');
-    expect(question.mode).toBe('toWord');
-    expect(question.audio).toEqual({ text: all[0].w });
-    expect(question.options[question.answer]).toBe(all[0].w);
-  });
-
-  it('asks each wrong word once, with wrong options from the whole lesson', () => {
-    const wrong = all.slice(0, 2);
-    const questions = classMistakeQuestions(wrong, all);
-    expect(questions).toHaveLength(2);
-    expect(questions.flatMap(({ item }) => questionWords(item)).sort()).toEqual(
-      wrong.map(({ w }) => w).sort(),
-    );
-    for (const q of questions) {
-      expect(q.options).toHaveLength(OPTIONS);
-      expect(new Set(q.options).size).toBe(OPTIONS);
-    }
-  });
-
-  it('names every homophone a listening question asks', () => {
-    const questions = classTranslationQuestions(all, 'listen-en');
-    const they = questions.find(({ hint }) => hint === 'tāmen');
-    expect(questionWords(they?.item)).toEqual(['他们', '她们', '它们']);
-  });
+  const questions = classTranslationQuestions(
+    classTranslationWords(firstClass),
+    'listen-en',
+  );
+  const they = questions.find(({ hint }) => hint === 'tāmen');
+  expect(they?.prompt).toBe('他们、她们、它们');
+  expect(they?.item).toBe('他们');
 });

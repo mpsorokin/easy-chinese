@@ -13,6 +13,8 @@ import {
   reward,
 } from '@/entities/practice/model/progressUpdates.ts';
 import type { AttemptResult } from '@/entities/practice/model/progress.ts';
+import { recordMistake } from '@/entities/practice/model/mistakes.ts';
+import type { Question } from '@/entities/practice/model/types.ts';
 import type { ExerciseId } from '@/entities/practice/model/types.ts';
 import type { Grade } from '@/entities/practice/model/grading.ts';
 import {
@@ -44,15 +46,40 @@ export function saveExercise(key: string, ex: ExerciseId, grade: Grade) {
   updateProgress((p) => recordLesson(p, key, ex, grade, Date.now()));
 }
 
-// A quiz answer: review boxes for its character or word, and XP when right.
-export function saveAnswer(item: string | undefined, right: boolean) {
+// Review answers can clear an existing mistake. Only regular class rounds supply a source for new mistakes.
+export function saveQuizAnswer(
+  question: Question,
+  id: string,
+  source: string | undefined,
+  outcome: 'right' | 'wrong' | 'skipped',
+  trackActivity: boolean,
+) {
   const now = Date.now();
-  updateProgress((p) =>
-    reward(item ? recordAnswer(p, item, right, now) : p, now, {
-      answers: 1,
-      xp: right ? XP.answer : 0,
-    }),
-  );
+  updateProgress((progress) => {
+    const mistakes = recordMistake(
+      progress.mistakes,
+      question,
+      id,
+      source,
+      outcome,
+      now,
+    );
+    const next =
+      mistakes === progress.mistakes ? progress : { ...progress, mistakes };
+    if (
+      !trackActivity ||
+      outcome === 'skipped' ||
+      (outcome === 'wrong' && progress.mistakes?.[id]) ||
+      (question.reviewId && outcome === 'right' && next === progress)
+    )
+      return next;
+    const right = outcome === 'right';
+    return reward(
+      question.item ? recordAnswer(next, question.item, right, now) : next,
+      now,
+      { answers: 1, xp: right ? XP.answer : 0 },
+    );
+  });
 }
 
 // A finished journey round; passing it earns the round bonus.

@@ -122,9 +122,14 @@ describe('sessionStore', () => {
     expect(loadQuiz(long)).toBeUndefined();
   });
 
-  it('ignores a writing round id on a quiz that does not write', () => {
-    saveQuiz('plain', [q('人'), q('大')], [right], 'should-drop');
-    expect(loadQuiz('plain')?.roundId).toBeUndefined();
+  it('does not keep a choice round that has no answers yet', () => {
+    saveQuiz('plain', [q('人'), q('大')], [], 'choice-round');
+    expect(loadQuiz('plain')).toBeUndefined();
+  });
+
+  it('keeps the attempt ID of a choice round for its normal lifetime', () => {
+    saveQuiz('plain', [q('人'), q('大')], [right], 'choice-round');
+    expect(loadQuiz('plain')?.roundId).toBe('choice-round');
     vi.setSystemTime(1_000_000 + SESSION_TTL_MS + 1);
     expect(loadQuiz('plain')).toBeUndefined();
   });

@@ -14,7 +14,10 @@ import type {
 } from '@/entities/practice/model/exercises.ts';
 import type { QuizCallbacks } from '@/entities/hanzi/model/writer.ts';
 import { _resetWordWritingStore } from '@/entities/word-writing/model/wordWritingStore.ts';
-import QuizRunner, { AUTO_NEXT_MS } from '@/widgets/quiz/ui/QuizRunner.tsx';
+import QuizRunner, {
+  AUTO_NEXT_MS,
+  SKIP_REVEAL_MS,
+} from '@/widgets/quiz/ui/QuizRunner.tsx';
 import * as speech from '@/shared/lib/speech.ts';
 
 vi.mock('@/entities/hanzi/model/useCharData.ts', () => ({
@@ -40,11 +43,12 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const run = (q: Question) => {
+const run = (q: Question, canAddToMistakes = false) => {
   const onFinish = vi.fn();
   render(
     <QuizRunner
       questions={[q]}
+      canAddToMistakes={canAddToMistakes}
       onFinish={onFinish}
       onAgain={() => {}}
       onExit={() => {}}
@@ -336,7 +340,8 @@ it('ignores a second tap on the same option', () => {
   expect(onAnswer).toHaveBeenCalledTimes(1);
   expect(onAnswer).toHaveBeenCalledWith(
     expect.objectContaining({ prompt: '人' }),
-    true,
+    'right',
+    0,
   );
 });
 
@@ -403,7 +408,8 @@ it('skips the feedback of a written word and opens the next question', async () 
   expect(onAnswer).toHaveBeenCalledTimes(1);
   expect(onAnswer).toHaveBeenCalledWith(
     expect.objectContaining({ kind: 'write', answer: '一' }),
-    true,
+    'right',
+    0,
   );
 });
 
@@ -433,4 +439,31 @@ it('keeps the given characters of a sentence and undoes a tile', () => {
   tap('吗');
   expect(onFinish).toHaveBeenCalledWith(3);
   expect(document.querySelector('.quiz-built.right')).toBeTruthy();
+});
+
+it('offers Add to Mistakes only when the round records mistakes', () => {
+  run(choice('一'));
+  expect(screen.queryByRole('button', { name: 'Add to Mistakes' })).toBeNull();
+});
+
+it('reveals the last listening answer after a skip and moves to results automatically', () => {
+  vi.useFakeTimers();
+  vi.spyOn(speech, 'canSpeak').mockReturnValue(true);
+  const onFinish = run(listeningQuestion, true);
+  tap('Add to Mistakes');
+  const feedback = within(screen.getByRole('status'));
+  expect(feedback.getByText('你好')).toBeTruthy();
+  expect(feedback.getByText('nǐ hǎo')).toBeTruthy();
+  expect(
+    screen.getByRole('button', { name: 'hello' }).classList.contains('right'),
+  ).toBe(true);
+  expect(screen.getByRole('button', { name: 'Replay' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Next ›' })).toBeTruthy();
+  expect(onFinish).toHaveBeenCalledWith(1);
+
+  act(() => {
+    vi.advanceTimersByTime(SKIP_REVEAL_MS);
+  });
+  expect(screen.getByText('Correct answers: 0 of 1')).toBeTruthy();
+  expect(screen.getByText(/Skipped · 你好/)).toBeTruthy();
 });

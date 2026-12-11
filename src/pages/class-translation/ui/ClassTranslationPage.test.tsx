@@ -3,11 +3,14 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import {
-  addClassMistakes,
   classLessons,
   classTranslationWords,
-  resetClassMistakes,
 } from '@/entities/class-lesson/index.ts';
+import {
+  _resetProgressCache,
+  getProgress,
+  pendingMistakes,
+} from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/en.ts';
 import ClassTranslationPage from './ClassTranslationPage.tsx';
 
@@ -32,29 +35,34 @@ function askedWord() {
   return classTranslationWords(lesson).find((item) => item.w === prompt)!;
 }
 
-function storedMistakes() {
-  return JSON.parse(
-    localStorage.getItem('hanzi:classMistakes') ?? '{}',
-  ) as Record<string, string[]>;
-}
-
 afterEach(() => {
   cleanup();
   localStorage.clear();
-  resetClassMistakes();
+  _resetProgressCache();
 });
 
-it('adds a correctly answered word to the lesson mistakes', () => {
-  renderPractice('/my-classes/1/practice/zh-en');
+it('queues a skipped word immediately and restores its revealed answer only once', () => {
+  const entry = '/my-classes/1/practice/zh-en';
+  renderPractice(entry);
   const word = askedWord();
-  fireEvent.click(screen.getByRole('button', { name: word.en }));
   fireEvent.click(screen.getByRole('button', { name: t.classAddToMistakes }));
-  expect(storedMistakes()).toEqual({ 1: [word.w] });
+  expect(screen.getByText(t.classAddedToMistakes)).toBeTruthy();
   expect(
-    screen
-      .getByRole('button', { name: t.classAddedToMistakes })
-      .hasAttribute('disabled'),
+    screen.getByRole('button', { name: word.en }).classList.contains('right'),
   ).toBe(true);
+  expect(pendingMistakes(getProgress().mistakes, 1)).toMatchObject([
+    [
+      expect.any(String),
+      { item: word.w, reason: 'skipped', format: 'meaning' },
+    ],
+  ]);
+
+  cleanup();
+  renderPractice(entry);
+  expect(screen.getByText(t.classAddedToMistakes)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: t.nextArrow }));
+  expect(screen.queryByText(t.classAddedToMistakes)).toBeNull();
+  expect(pendingMistakes(getProgress().mistakes, 1)).toHaveLength(1);
 });
 
 it('saves a wrong answer without using Add to Mistakes', () => {
@@ -64,25 +72,9 @@ it('saves a wrong answer without using Add to Mistakes', () => {
     (option) => option.textContent !== word.en,
   )!;
   fireEvent.click(wrong);
-  expect(storedMistakes()).toEqual({ 1: [word.w] });
-});
-
-it('drops a word once the mistakes round is answered right', () => {
-  const word = classTranslationWords(lesson)[0]!;
-  addClassMistakes(lesson.id, [word.w]);
-  renderPractice('/my-classes/1/practice/mistakes');
-  const prompt = document.querySelector('.quiz-prompt-text')?.textContent;
-  const answer = prompt === word.w ? word.en : word.w;
-  const right = [...document.querySelectorAll('.quiz-option')].find(
-    (option) => option.textContent === answer,
-  )!;
-  fireEvent.click(right);
-  expect(storedMistakes()).toEqual({});
-});
-
-it('sends an empty mistakes round back to the lesson', () => {
-  const { router } = renderPractice('/my-classes/1/practice/mistakes');
-  expect(router.state.location.pathname).toBe('/my-classes/1');
+  expect(pendingMistakes(getProgress().mistakes, 1)).toMatchObject([
+    [expect.any(String), { item: word.w, reason: 'wrong' }],
+  ]);
 });
 
 it('sends an unknown direction or part back to the lesson', () => {

@@ -56,8 +56,8 @@ export default function ClassProgressBackup() {
         />
       </div>
       <p>
-        Save or transfer your class stars and mistakes. Import keeps your best
-        scores.
+        Save or transfer your class stars and review queue. Import keeps your
+        best scores and completed repetitions.
       </p>
       <ClassHskCoverage />
       {message && <p role="status">{message}</p>}

@@ -17,9 +17,11 @@ const CHOICE_LABEL = {
 
 export default function ChoiceQuestion({
   q,
+  answered,
   onAnswer,
 }: {
   q: Question;
+  answered: boolean;
   onAnswer: (right: boolean) => void;
 }) {
   const [picked, setPicked] = useState<number>();
@@ -46,18 +48,18 @@ export default function ChoiceQuestion({
     });
   };
   const pick = (k: number) => {
-    if (picked !== undefined) return;
+    if (answered) return;
     setPicked(k);
     onAnswer(k === q.answer);
   };
-  useAutoplay(mode === 'listen' ? q.audio?.text : undefined);
+  useAutoplay(mode === 'listen' && !answered ? q.audio?.text : undefined);
   return (
     <>
       {audioOnly ? (
         <>
           <ListeningPrompt
             audio={q.audio}
-            heard={heard}
+            heard={heard || answered}
             onPlayed={() => setHeard(true)}
           />
           <p className="quiz-listening-instruction">{t.quizChooseEnglish}</p>
@@ -69,7 +71,7 @@ export default function ChoiceQuestion({
           small={mode === 'toWord'}
           label={CHOICE_LABEL[mode]}
           audio={q.audio}
-          answered={picked !== undefined}
+          answered={answered}
           listen={mode === 'listen'}
         />
       )}
@@ -79,7 +81,7 @@ export default function ChoiceQuestion({
         aria-label={audioOnly ? t.quizChooseEnglish : undefined}
       >
         {q.options.map((option, k) => {
-          const right = picked !== undefined && k === q.answer;
+          const right = answered && k === q.answer;
           const wrong = picked === k && k !== q.answer;
           const speech = q.optionAudio?.[k];
           const button = (
@@ -93,7 +95,7 @@ export default function ChoiceQuestion({
                 (wrong ? ' wrong' : '')
               }
               lang={optionLang}
-              disabled={picked !== undefined || (audioOnly && !heard)}
+              disabled={answered || (audioOnly && !heard)}
               onClick={() => pick(k)}
             >
               {option}
