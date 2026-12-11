@@ -5,7 +5,7 @@ import {
   isExerciseReady,
   storySteps,
 } from '@/entities/course/index.ts';
-import { storiesForLesson } from '@/entities/story/index.ts';
+import { storiesForLesson, storyPath } from '@/entities/story/index.ts';
 import { availableExercises } from '@/entities/practice/index.ts';
 import type { ExerciseId } from '@/entities/practice/index.ts';
 import {
@@ -22,7 +22,6 @@ import {
   courseRunPath,
   courseWritePath,
   levelLessonsPath,
-  readingStoryPath,
 } from '@/shared/config/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -175,7 +174,7 @@ export default function CourseLessonPage() {
               <li key={story.id}>
                 <Link
                   className="course-lesson-card is-ready"
-                  to={readingStoryPath(story.id, lesson.id)}
+                  to={storyPath(story, lesson.id)}
                 >
                   <span className="course-lesson-tile" aria-hidden="true">
                     <WriteIcon name="book" />

@@ -1,5 +1,11 @@
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
-import { readingStories, type ReadingStory } from '@/entities/story/index.ts';
+import {
+  readingStories,
+  storiesInFolder,
+  storyFolder,
+  storyPath,
+  type ReadingStory,
+} from '@/entities/story/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
@@ -30,11 +36,13 @@ import readingCover7 from '@/shared/art/reading/a-rainy-morning.webp';
 import readingCover8 from '@/shared/art/reading/first-time-in-beijing.webp';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
+  readingFolderIds,
   readingHskOnePath,
   readingHskZeroPath,
+  readingFolderPath,
   readingPath,
-  readingStoryPath,
   vocabularyPath,
+  type ReadingFolderId,
 } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/reading/ui/reading.css';
@@ -51,13 +59,13 @@ const readingFolders = {
     path: readingHskZeroPath,
     title: t.readingHskZero,
     cover: books,
-    stories: readingStories,
+    stories: storiesInFolder('hsk-0'),
   },
   hskOne: {
     path: readingHskOnePath,
     title: t.readingHskOne,
     cover: calligraphy,
-    stories: [],
+    stories: storiesInFolder('hsk-1'),
   },
 } satisfies Record<string, ReadingFolder>;
 
@@ -249,10 +257,7 @@ function StoryGroups({ stories }: { stories: readonly ReadingStory[] }) {
                 const fresh = words.filter((word) => !statuses[word]).length;
                 return (
                   <li key={story.id}>
-                    <Link
-                      to={readingStoryPath(story.id)}
-                      className="reading-card"
-                    >
+                    <Link to={storyPath(story)} className="reading-card">
                       <span className="reading-card-copy">
                         <span className="reading-card-title" lang="zh-Hans">
                           {story.titleZh}
@@ -302,13 +307,32 @@ export function ReadingHskOnePage() {
   return <ReadingLibrary folder={readingFolders.hskOne} />;
 }
 
+function isFolder(folder: string | undefined): folder is ReadingFolderId {
+  return readingFolderIds.some((id) => id === folder);
+}
+
+// '/reading' lists the folders; '/reading/<folder>/<story>' reads a story. An old
+// '/reading/<story>' link, or a story under the wrong folder, moves to its own folder.
 export default function ReadingPage() {
-  const { story: id } = useParams();
+  const { folder, story: id } = useParams();
   const [params] = useSearchParams();
   if (!id) return <ReadingLibrary />;
   const story = readingStories.find((item) => item.id === id);
-  if (!story) return <Navigate to={readingPath} replace />;
+  if (!story)
+    return (
+      <Navigate
+        to={isFolder(folder) ? readingFolderPath(folder) : readingPath}
+        replace
+      />
+    );
   const lesson = Number(params.get('lesson'));
+  if (folder !== storyFolder(story))
+    return (
+      <Navigate
+        to={storyPath(story, params.has('lesson') ? lesson : undefined)}
+        replace
+      />
+    );
   const fromLesson =
     story.lessons &&
     Number.isInteger(lesson) &&

@@ -7,8 +7,8 @@ test.describe('reading', () => {
     await page.goto('/reading');
     await page.getByRole('link', { name: /^HSK-0/ }).click();
     await expect(page).toHaveURL(/\/reading\/hsk-0$/);
-    await page.locator('a[href$="/reading/my-new-friend"]').click();
-    await expect(page).toHaveURL(/\/reading\/my-new-friend$/);
+    await page.locator('a[href$="/reading/hsk-0/my-new-friend"]').click();
+    await expect(page).toHaveURL(/\/reading\/hsk-0\/my-new-friend$/);
     await expect(page.locator('.story-word').first()).toBeVisible();
     await page.getByRole('link', { name: t.readingHskZero }).click();
     await expect(page).toHaveURL(/\/reading\/hsk-0$/);
@@ -25,7 +25,7 @@ test.describe('reading', () => {
   });
 
   test('pinyin and English can be switched on and off', async ({ page }) => {
-    await page.goto('/reading/my-new-friend');
+    await page.goto('/reading/hsk-0/my-new-friend');
     for (const name of [t.readingPinyin, t.readingEnglish]) {
       const toggle = page.getByRole('button', { name, exact: true });
       const before = await toggle.getAttribute('aria-pressed');
@@ -37,7 +37,7 @@ test.describe('reading', () => {
   test('a word opens its card, takes a status and keeps it', async ({
     page,
   }) => {
-    await page.goto('/reading/my-new-friend');
+    await page.goto('/reading/hsk-0/my-new-friend');
     const word = page.locator('.story-word').first();
     const text = (await word.textContent())?.trim() ?? '';
     await word.click();
@@ -68,7 +68,7 @@ test.describe('reading', () => {
   });
 
   test('the player steps through the sentences', async ({ page }) => {
-    await page.goto('/reading/my-new-friend');
+    await page.goto('/reading/hsk-0/my-new-friend');
     const player = page.getByRole('region', { name: t.readingPlayer });
     const slider = player.getByRole('slider', {
       name: t.readingSelectSentence,

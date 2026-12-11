@@ -5,7 +5,8 @@
 1. Open **Reading** (`/reading`) from Home, enter **HSK-0** (`/reading/hsk-0`), and choose
    a story from a themed group. Its card shows reading details and how much of its dictionary
    vocabulary you have marked as known. Stories also open from related HSK lessons.
-2. Read at `/reading/{story}`. Toggle **Pinyin** and **English** independently. Use the audio
+2. Read at `/reading/{folder}/{story}` (for example `/reading/hsk-0/my-new-friend`); an old
+   `/reading/{story}` link moves to the story's folder. Toggle **Pinyin** and **English** independently. Use the audio
    player to play or pause, jump to a sentence, repeat a sentence or change speed. You can also
    start playback from an individual sentence.
 3. Select a dictionary word to open its card. Review the Chinese, pinyin and English gloss.

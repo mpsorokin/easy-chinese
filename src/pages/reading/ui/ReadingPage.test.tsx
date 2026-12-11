@@ -2,7 +2,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { readingStories } from '@/entities/story/model/readingStories.ts';
+import {
+  readingStories,
+  storyPath,
+} from '@/entities/story/model/readingStories.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/model/vocabulary.ts';
 import ReadingPage, {
   ReadingHskZeroPage,
@@ -15,6 +18,7 @@ function renderReading(entry: string) {
   const router = createMemoryRouter(
     [
       { path: readingHskZeroPath, element: <ReadingHskZeroPage /> },
+      { path: '/reading/:folder/:story', element: <ReadingPage /> },
       { path: '/reading/:story?', element: <ReadingPage /> },
       { path: '/hsk/:level/lessons/:lesson', element: <h1>lesson</h1> },
     ],
@@ -62,8 +66,24 @@ it('sends an unknown story back to the library', () => {
   expect(screen.getByRole('heading', { name: /阅读/ })).toBeTruthy();
 });
 
-it('opens a story from a lesson and toggles the readings', () => {
+it('moves an old story link into its HSK folder', () => {
+  const story = readingStories.find((item) => item.id === 'my-new-friend')!;
+  const href = (link: HTMLElement) => link.getAttribute('href');
   renderReading('/reading/my-new-friend?lesson=2');
+  expect(storyPath(story, 2)).toBe('/reading/hsk-0/my-new-friend?lesson=2');
+  const back = document.querySelector<HTMLElement>(
+    '.story-heading .back-link',
+  )!;
+  expect(back.textContent).toContain(t.lessonN(2));
+  cleanup();
+  renderReading('/reading/hsk-1/my-new-friend');
+  expect(href(screen.getByRole('link', { name: t.readingHskZero }))).toBe(
+    readingHskZeroPath,
+  );
+});
+
+it('opens a story from a lesson and toggles the readings', () => {
+  renderReading('/reading/hsk-0/my-new-friend?lesson=2');
   const back = document.querySelector('.story-heading .back-link')!;
   expect(back.textContent).toContain(t.lessonN(2));
   expect(back.getAttribute('href')).toBe(courseLessonPath('1', 2));
@@ -78,7 +98,7 @@ it('opens a story from a lesson and toggles the readings', () => {
 });
 
 it('ignores a lesson number outside the story', () => {
-  renderReading('/reading/my-new-friend?lesson=9');
+  renderReading('/reading/hsk-0/my-new-friend?lesson=9');
   expect(
     screen.getByRole('link', { name: t.readingHskZero }).getAttribute('href'),
   ).toBe(readingHskZeroPath);

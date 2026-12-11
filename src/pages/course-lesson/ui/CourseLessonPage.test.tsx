@@ -4,8 +4,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, describe, expect, it } from 'vitest';
 import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
 import { storySteps } from '@/entities/course/model/courseLessons.ts';
-import { storiesForLesson } from '@/entities/story/index.ts';
-import { readingStoryPath } from '@/shared/config/paths.ts';
+import { storiesForLesson, storyPath } from '@/entities/story/index.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { journeyKey } from '@/entities/practice/model/progress.ts';
 import { saveStory } from '@/entities/practice/model/sessionStore.ts';
@@ -55,7 +54,7 @@ it('links the stories that go with the lesson', () => {
   );
   for (const story of storiesForLesson(lesson.id)) {
     const link = container.querySelector(
-      `a[href="${readingStoryPath(story.id, lesson.id)}"]`,
+      `a[href="${storyPath(story, lesson.id)}"]`,
     );
     expect(link?.textContent).toContain(story.titleZh);
     expect(link?.textContent).toContain(story.titleEn);

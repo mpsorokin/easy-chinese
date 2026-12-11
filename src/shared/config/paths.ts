@@ -65,10 +65,19 @@ export const exercisePath = (level: string, lesson: number, ex: string) =>
 
 // Reading: short stories.
 export const readingPath = '/reading';
-export const readingHskZeroPath = `${readingPath}/hsk-0`;
-export const readingHskOnePath = `${readingPath}/hsk-1`;
-export const readingStoryPath = (story: string, lesson?: number) =>
-  `${readingPath}/${story}${lesson === undefined ? '' : `?lesson=${lesson}`}`;
+// Stories live in HSK folders: '/reading/<folder>' lists them, '/reading/<folder>/<story>' reads one.
+export const readingFolderIds = ['hsk-0', 'hsk-1'] as const;
+export type ReadingFolderId = (typeof readingFolderIds)[number];
+export const readingFolderPath = (folder: ReadingFolderId) =>
+  `${readingPath}/${folder}`;
+export const readingHskZeroPath = readingFolderPath('hsk-0');
+export const readingHskOnePath = readingFolderPath('hsk-1');
+export const readingStoryPath = (
+  folder: ReadingFolderId,
+  story: string,
+  lesson?: number,
+) =>
+  `${readingFolderPath(folder)}/${story}${lesson === undefined ? '' : `?lesson=${lesson}`}`;
 export const vocabularyPath = '/vocabulary';
 export const vocabularyWritingPath = (word: string) =>
   `${vocabularyPath}/write/${encodeURIComponent(word)}`;

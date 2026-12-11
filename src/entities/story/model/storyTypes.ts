@@ -1,4 +1,6 @@
 // Types of the reading stories and of their source data (src/entities/story/data).
+import type { ReadingFolderId } from '@/shared/config/index.ts';
+
 export type ReadingLine = {
   zh: string;
   tokens: readonly string[];
@@ -14,6 +16,8 @@ export type ReadingStory = {
   titlePinyin: string;
   lessons?: readonly [first: number, last: number];
   level?: string;
+  // The reading folder the story belongs to; HSK-0 when left out.
+  folder?: ReadingFolderId;
   lines: readonly ReadingLine[];
 };
 

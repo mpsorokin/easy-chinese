@@ -73,6 +73,7 @@ export const router = createBrowserRouter(
           path: readingHskOnePath,
           lazy: page(reading, 'ReadingHskOnePage'),
         },
+        { path: 'reading/:folder/:story', lazy: page(reading) },
         { path: 'reading/:story?', lazy: page(reading) },
         {
           path: 'vocabulary',
