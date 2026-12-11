@@ -5,10 +5,11 @@
 1. Open **Reading** (`/reading`) from Home, enter **HSK-0** (`/reading/hsk-0`), and choose
    a story from a themed group. Its card shows reading details and how much of its dictionary
    vocabulary you have marked as known. Stories also open from related HSK lessons.
-2. Read at `/reading/{folder}/{story}` (for example `/reading/hsk-0/my-new-friend`); an old
-   `/reading/{story}` link moves to the story's folder. Toggle **Pinyin** and **English** independently. Use the audio
-   player to play or pause, jump to a sentence, repeat a sentence or change speed. You can also
-   start playback from an individual sentence.
+2. A story opens on its menu at `/reading/{folder}/{story}` (for example
+   `/reading/hsk-0/my-new-friend`); an old `/reading/{story}` link moves to the story's folder.
+   **Read text** opens the story at `/reading/{folder}/{story}/read`. Toggle **Pinyin** and
+   **English** independently. Use the audio player to play or pause, jump to a sentence, repeat
+   a sentence or change speed. You can also start playback from an individual sentence.
 3. Select a dictionary word to open its card. Review the Chinese, pinyin and English gloss.
    Choose **Listen** for Chinese pronunciation or **Write** to practice the word inside the
    card. **Back to word** returns from writing to the word details.
@@ -16,6 +17,14 @@
    Vocabulary** and the story's coverage. Close the card to continue reading. A missing story
    ID falls back to the library. A story opened from an associated lesson offers a link back
    to that lesson.
+
+## Practise a story's new words
+
+1. On a story's menu, **Exercises** lists Chinese → English, English → Chinese, Audio → English
+   and Hanzi → Pinyin over the words picked as new in that story (no writing). A set holds up to
+   15 words; longer lists are split into parts I, II, … Each round keeps its best stars.
+2. Wrong or skipped answers go to the story's own **Mistakes**
+   (`/reading/{folder}/{story}/practice/mistakes`), apart from the classes and other stories.
 
 Playback uses the browser's speech synthesis. The reader shows a message if speech is
 unavailable. The word card can report a missing Chinese voice or a playback failure.

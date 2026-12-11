@@ -7,6 +7,22 @@ export const myTripToTheSupermarket: StorySource = {
   titleZh: '我去超市',
   titleEn: 'Supermarket',
   titlePinyin: 'Wǒ qù chāoshì',
+  newWords: [
+    '今天',
+    '超市',
+    '买',
+    '东西',
+    '苹果',
+    '牛奶',
+    '贵',
+    '瓶',
+    '妈妈',
+    '打电话',
+    '吃',
+    '香蕉',
+    '然后',
+    '回家',
+  ],
   lines: [
     {
       segmented: '今天|我|去|超市|买|东西|。',

@@ -40,6 +40,7 @@ export type Progress = {
   chars: Record<string, CharProgress>;
   lessons: Record<string, LessonProgress>; // by lessonKey
   classPractice?: Record<string, number>; // best score, 0 to 5, per class/direction/part
+  storyPractice?: Record<string, number>; // best score, 0 to 5, per story/direction/part
   journey?: Record<string, ExerciseProgress>; // by journeyKey
   srs?: Record<string, SrsEntry>; // by character or word
   daily?: Daily;
@@ -174,16 +175,22 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
   const chars =
     normalizeMap(raw.chars, keyMatches(SINGLE_CHAR), normalizeCharProgress) ??
     {};
+  const stars = (value: unknown) =>
+    typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= 5
+      ? value
+      : undefined;
   const classPractice = normalizeMap(
     raw.classPractice,
     keyMatches(/^\d+:(zh-en|en-zh|listen-en|pronunciation|write):\d+$/),
-    (value) =>
-      typeof value === 'number' &&
-      Number.isInteger(value) &&
-      value >= 0 &&
-      value <= 5
-        ? value
-        : undefined,
+    stars,
+  );
+  const storyPractice = normalizeMap(
+    raw.storyPractice,
+    keyMatches(/^[a-z\d-]+:(zh-en|en-zh|listen-en|pronunciation):\d+$/),
+    stars,
   );
   const mistakes = normalizeMistakes(raw.mistakes);
   const journey = normalizeJourney(raw.journey);
@@ -194,6 +201,7 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     chars,
     lessons: raw.version === 2 ? normalizeLessons(raw.lessons) : {},
     ...(classPractice ? { classPractice } : {}),
+    ...(storyPractice ? { storyPractice } : {}),
     ...(journey ? { journey } : {}),
     ...(Object.keys(mistakes).length ? { mistakes } : {}),
     ...(srs ? { srs } : {}),
@@ -215,3 +223,9 @@ export const classPracticeKey = (
   direction: string,
   part: number,
 ) => `${lesson}:${direction}:${part}`;
+
+export const storyPracticeKey = (
+  story: string,
+  direction: string,
+  part: number,
+) => `${story}:${direction}:${part}`;

@@ -7,6 +7,23 @@ export const aRainyMorning: StorySource = {
   titleZh: '一个下雨的早上',
   titleEn: 'Rainy Morning',
   titlePinyin: 'Yí ge xiàyǔ de zǎoshang',
+  newWords: [
+    '早上',
+    '公园',
+    '窗外',
+    '一会儿',
+    '下雨',
+    '出门',
+    '杯',
+    '茶',
+    '打电话',
+    '早饭',
+    '伞',
+    '咖啡店',
+    '聊天',
+    '等',
+    '停',
+  ],
   lines: [
     {
       segmented: '今天|早上|，|我|想|去|公园|走走|。',

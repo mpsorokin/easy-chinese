@@ -785,3 +785,37 @@
     margin-bottom: max(12px, env(safe-area-inset-bottom));
   }
 }
+
+/* A story's menu: Read text, then the rounds over its new words. */
+.story-menu .story-heading .story-pinyin {
+  color: var(--muted);
+}
+
+.story-menu-exercises {
+  min-width: 0;
+  padding: clamp(14px, 3.1vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.story-menu-exercises > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.story-menu-exercises h2 {
+  margin: 0;
+  font-size: clamp(20px, 4vw, 26px);
+  line-height: 1.25;
+}
+
+.story-menu-exercises > header span {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+}

@@ -7,6 +7,22 @@ export const atTheCoffeeShop: StorySource = {
   titleZh: '在咖啡店',
   titleEn: 'Coffee Shop',
   titlePinyin: 'Zài kāfēidiàn',
+  newWords: [
+    '下午',
+    '朋友',
+    '咖啡店',
+    '喝',
+    '杯',
+    '咖啡',
+    '茶',
+    '买',
+    '蛋糕',
+    '好吃',
+    '说话',
+    '看',
+    '书',
+    '高兴',
+  ],
   lines: [
     {
       segmented: '今天|下午|我|和|朋友|去|咖啡店|。',

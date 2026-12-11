@@ -40,6 +40,8 @@ const copybook = () => import('@/pages/copybook/index.ts');
 const journey = () => import('@/pages/journey/index.ts');
 const myClasses = () => import('@/pages/my-classes/index.ts');
 const reading = () => import('@/pages/reading/index.ts');
+const mistakes = () => import('@/pages/mistakes/index.ts');
+const classTranslation = () => import('@/pages/class-translation/index.ts');
 // '/' home; '/write[/<level>]' the copybook; '/hsk/<level>' a level ('/hsk' alone opens
 // HSK 1) with the tabs Lessons, Topics and All characters;
 // '/hsk/<level>/topics/<n>[/<exercise>|/write]' a themed topic;
@@ -74,6 +76,18 @@ export const router = createBrowserRouter(
           lazy: page(reading, 'ReadingHskOnePage'),
         },
         { path: 'reading/:folder/:story', lazy: page(reading) },
+        {
+          path: 'reading/:folder/:story/read',
+          lazy: page(reading, 'StoryTextPage'),
+        },
+        {
+          path: 'reading/:folder/:story/practice/mistakes/:format?',
+          lazy: page(mistakes, 'StoryMistakesPage'),
+        },
+        {
+          path: 'reading/:folder/:story/practice/:direction/:part?',
+          lazy: page(classTranslation, 'StoryTranslationPage'),
+        },
         { path: 'reading/:story?', lazy: page(reading) },
         {
           path: 'vocabulary',
@@ -101,18 +115,15 @@ export const router = createBrowserRouter(
         },
         {
           path: 'my-classes/:lesson/practice/mistakes/:format?',
-          lazy: page(() => import('@/pages/mistakes/index.ts')),
+          lazy: page(mistakes),
         },
         {
           path: 'my-classes/:lesson/practice/:direction/:part?',
-          lazy: page(() => import('@/pages/class-translation/index.ts')),
+          lazy: page(classTranslation),
         },
         {
           path: 'my-classes/:lesson/write/:part?',
-          lazy: page(
-            () => import('@/pages/class-translation/index.ts'),
-            'ClassWritingPage',
-          ),
+          lazy: page(classTranslation, 'ClassWritingPage'),
         },
         { path: 'write/:level?', lazy: page(copybook) },
         {

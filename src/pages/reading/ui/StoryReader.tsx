@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link } from 'react-router';
-import { storyFolder, type ReadingStory } from '@/entities/story/index.ts';
+import { storyPath, type ReadingStory } from '@/entities/story/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 import {
@@ -15,7 +15,6 @@ import { t } from '@/shared/i18n/index.ts';
 import {
   COURSE_LEVEL,
   courseLessonPath,
-  readingFolderPath,
   vocabularyPath,
 } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -52,20 +51,10 @@ export default function StoryReader({
     <main className="app page-frame story-reader">
       <header className="reading-header story-heading">
         <PageToolbar
-          back={
-            fromLesson === undefined
-              ? {
-                  to: readingFolderPath(storyFolder(story)),
-                  children:
-                    storyFolder(story) === 'hsk-1'
-                      ? t.readingHskOne
-                      : t.readingHskZero,
-                }
-              : {
-                  to: courseLessonPath(COURSE_LEVEL, fromLesson),
-                  children: t.lessonN(fromLesson),
-                }
-          }
+          back={{
+            to: storyPath(story, fromLesson),
+            children: story.titleEn,
+          }}
         >
           <Link className="toolbar-link" to={vocabularyPath}>
             {t.vocabulary}

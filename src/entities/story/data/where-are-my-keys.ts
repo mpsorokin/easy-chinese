@@ -7,6 +7,23 @@ export const whereAreMyKeys: StorySource = {
   titleEn: 'Where Are My Keys?',
   titlePinyin: 'Wǒ de yàoshi zài nǎr?',
   lessons: [5, 7],
+  newWords: [
+    '早上',
+    '上班',
+    '手机',
+    '包',
+    '钥匙',
+    '妈妈',
+    '哪儿',
+    '房间',
+    '找',
+    '找到',
+    '哥哥',
+    '桌子',
+    '谁',
+    '旁边',
+    '谢谢',
+  ],
   lines: [
     {
       segmented: '早上|八|点|，|我|要|去|上班|了|。',

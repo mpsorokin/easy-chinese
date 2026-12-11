@@ -8,6 +8,7 @@ import {
   recordAnswer,
   recordAttempt,
   recordClassPractice,
+  recordStoryPractice,
   recordJourney,
   recordLesson,
   reward,
@@ -105,4 +106,9 @@ export function saveStoryRead(key: string) {
 // The best score of a class practice round.
 export function saveClassPractice(key: string, score: number) {
   updateProgress((p) => recordClassPractice(p, key, score));
+}
+
+// The best score of a story practice round.
+export function saveStoryPractice(key: string, score: number) {
+  updateProgress((p) => recordStoryPractice(p, key, score));
 }

@@ -123,3 +123,17 @@ export function recordClassPractice(
     },
   };
 }
+
+export function recordStoryPractice(
+  p: Progress,
+  key: string,
+  score: number,
+): Progress {
+  return {
+    ...p,
+    storyPractice: {
+      ...p.storyPractice,
+      [key]: Math.max(p.storyPractice?.[key] ?? 0, score),
+    },
+  };
+}

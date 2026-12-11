@@ -81,6 +81,11 @@ export const t = {
   readingLessons: (first: number, last: number) =>
     `HSK Lessons ${first}–${last}`,
   relatedStories: 'Related stories',
+  readingReadText: 'Read text',
+  readingReadTextHint: (n: number) =>
+    `The whole story · ${count(n, 'sentence')}`,
+  readingBackToStory: 'Back to story',
+  readingNewWords: (n: number) => `New words · ${n}`,
   readingPinyin: 'Pinyin',
   readingEnglish: 'English',
   readingSentence: (n: number, total: number) => `Sentence ${n} of ${total}`,

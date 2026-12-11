@@ -4,11 +4,13 @@ import {
   storiesInFolder,
   storyFolder,
   storyPath,
+  storyTextPath,
   type ReadingStory,
 } from '@/entities/story/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
+import StoryMenu from '@/pages/reading/ui/StoryMenu.tsx';
 import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 import classmates from '@/shared/art/lesson/lesson-3/classmates.webp';
 import family from '@/shared/art/lesson/level/family.webp';
@@ -311,28 +313,26 @@ function isFolder(folder: string | undefined): folder is ReadingFolderId {
   return readingFolderIds.some((id) => id === folder);
 }
 
-// '/reading' lists the folders; '/reading/<folder>/<story>' reads a story. An old
-// '/reading/<story>' link, or a story under the wrong folder, moves to its own folder.
-export default function ReadingPage() {
+// The story of a '/reading/<folder>/<story>' route and the HSK lesson it was opened from,
+// or where to go instead: an unknown story goes to its folder (or the library), and an
+// old '/reading/<story>' link or a story under the wrong folder moves to its own folder.
+function useStoryRoute(
+  path: (story: ReadingStory, lesson?: number) => string,
+):
+  | { story: ReadingStory; fromLesson?: number; redirect?: undefined }
+  | { redirect: string } {
   const { folder, story: id } = useParams();
   const [params] = useSearchParams();
-  if (!id) return <ReadingLibrary />;
   const story = readingStories.find((item) => item.id === id);
   if (!story)
-    return (
-      <Navigate
-        to={isFolder(folder) ? readingFolderPath(folder) : readingPath}
-        replace
-      />
-    );
+    return {
+      redirect: isFolder(folder) ? readingFolderPath(folder) : readingPath,
+    };
   const lesson = Number(params.get('lesson'));
   if (folder !== storyFolder(story))
-    return (
-      <Navigate
-        to={storyPath(story, params.has('lesson') ? lesson : undefined)}
-        replace
-      />
-    );
+    return {
+      redirect: path(story, params.has('lesson') ? lesson : undefined),
+    };
   const fromLesson =
     story.lessons &&
     Number.isInteger(lesson) &&
@@ -340,5 +340,32 @@ export default function ReadingPage() {
     lesson <= story.lessons[1]
       ? lesson
       : undefined;
+  return { story, fromLesson };
+}
+
+// '/reading' lists the folders; '/reading/<folder>/<story>' is a story's menu.
+export default function ReadingPage() {
+  const { story: id } = useParams();
+  const route = useStoryRoute(storyPath);
+  if (!id) return <ReadingLibrary />;
+  if (route.redirect !== undefined)
+    return <Navigate to={route.redirect} replace />;
+  const { story, fromLesson } = route;
+  return (
+    <StoryMenu
+      key={story.id}
+      story={story}
+      cover={covers.get(story.id) ?? shopping}
+      fromLesson={fromLesson}
+    />
+  );
+}
+
+// '/reading/<folder>/<story>/read': the story's text with its audio player.
+export function StoryTextPage() {
+  const route = useStoryRoute(storyTextPath);
+  if (route.redirect !== undefined)
+    return <Navigate to={route.redirect} replace />;
+  const { story, fromLesson } = route;
   return <StoryReader key={story.id} story={story} fromLesson={fromLesson} />;
 }

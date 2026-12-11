@@ -9,6 +9,7 @@ import {
 import { vocabularyEntry } from '@/entities/vocabulary/model/vocabulary.ts';
 import ReadingPage, {
   ReadingHskZeroPage,
+  StoryTextPage,
 } from '@/pages/reading/ui/ReadingPage.tsx';
 import { courseLessonPath, readingHskZeroPath } from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
@@ -19,6 +20,11 @@ function renderReading(entry: string) {
     [
       { path: readingHskZeroPath, element: <ReadingHskZeroPage /> },
       { path: '/reading/:folder/:story', element: <ReadingPage /> },
+      { path: '/reading/:folder/:story/read', element: <StoryTextPage /> },
+      {
+        path: '/reading/:folder/:story/practice/*',
+        element: <h1>practice</h1>,
+      },
       { path: '/reading/:story?', element: <ReadingPage /> },
       { path: '/hsk/:level/lessons/:lesson', element: <h1>lesson</h1> },
     ],
@@ -82,11 +88,52 @@ it('moves an old story link into its HSK folder', () => {
   );
 });
 
+it('opens a story menu with its text, rounds by part and mistakes', () => {
+  renderReading('/reading/hsk-0/my-new-friend');
+  const story = readingStories.find((item) => item.id === 'my-new-friend')!;
+  const read = screen.getByRole('link', {
+    name: new RegExp(t.readingReadText),
+  });
+  expect(read.getAttribute('href')).toBe('/reading/hsk-0/my-new-friend/read');
+  expect(
+    screen.getByText(t.readingNewWords(story.newWords!.length)),
+  ).toBeTruthy();
+  const first = screen.getByRole('link', {
+    name: t.classTranslationPart(t.classTranslation['zh-en'], 'I'),
+  });
+  expect(first.getAttribute('href')).toBe(
+    '/reading/hsk-0/my-new-friend/practice/zh-en/1',
+  );
+  expect(
+    screen
+      .getByRole('link', {
+        name: t.classTranslationPart(t.classPronunciation, 'II'),
+      })
+      .getAttribute('href'),
+  ).toBe('/reading/hsk-0/my-new-friend/practice/pronunciation/2');
+  expect(
+    document.querySelectorAll('.class-action:not(.class-action-mistakes)'),
+  ).toHaveLength(8);
+  expect(
+    screen
+      .getByRole('link', { name: `${t.classMistakes}: ${t.classNoMistakes}` })
+      .getAttribute('href'),
+  ).toBe('/reading/hsk-0/my-new-friend/practice/mistakes');
+  expect(screen.queryByRole('link', { name: /Writing/ })).toBeNull();
+});
+
 it('opens a story from a lesson and toggles the readings', () => {
   renderReading('/reading/hsk-0/my-new-friend?lesson=2');
+  const menuBack = document.querySelector('.story-heading .back-link')!;
+  expect(menuBack.textContent).toContain(t.lessonN(2));
+  expect(menuBack.getAttribute('href')).toBe(courseLessonPath('1', 2));
+  fireEvent.click(
+    screen.getByRole('link', { name: new RegExp(t.readingReadText) }),
+  );
   const back = document.querySelector('.story-heading .back-link')!;
-  expect(back.textContent).toContain(t.lessonN(2));
-  expect(back.getAttribute('href')).toBe(courseLessonPath('1', 2));
+  expect(back.getAttribute('href')).toBe(
+    '/reading/hsk-0/my-new-friend?lesson=2',
+  );
   fireEvent.click(screen.getByRole('button', { name: t.readingPinyin }));
   expect(screen.getByText(/Wǒ de xīn péngyou/)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: t.readingEnglish }));
@@ -98,6 +145,11 @@ it('opens a story from a lesson and toggles the readings', () => {
 });
 
 it('ignores a lesson number outside the story', () => {
+  renderReading('/reading/hsk-0/my-new-friend/read?lesson=9');
+  expect(
+    document.querySelector('.story-heading .back-link')!.getAttribute('href'),
+  ).toBe('/reading/hsk-0/my-new-friend');
+  cleanup();
   renderReading('/reading/hsk-0/my-new-friend?lesson=9');
   expect(
     screen.getByRole('link', { name: t.readingHskZero }).getAttribute('href'),

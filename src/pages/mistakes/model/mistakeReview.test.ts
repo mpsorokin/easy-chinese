@@ -47,19 +47,22 @@ it('groups repeated failures, keeps the question formats and interleaves differe
   );
 
   expect(
-    reviewSummary(mistakes, 1).rows.map(({ item, count }) => [item, count]),
+    reviewSummary(mistakes, 'class:1').rows.map(({ item, count }) => [
+      item,
+      count,
+    ]),
   ).toEqual([
     ['电脑', 2],
     ['书', 1],
   ]);
-  expect(reviewSummary(mistakes, 2).rows).toEqual([]);
-  const round = buildMistakesReview(mistakes, 'mixed', 1);
+  expect(reviewSummary(mistakes, 'class:2').rows).toEqual([]);
+  const round = buildMistakesReview(mistakes, 'mixed', 'class:1');
   expect(round.map((q) => [q.reviewId, questionFormat(q)])).toEqual([
     ['a:0', 'meaning'],
     ['b:1', 'meaning'],
     ['b:0', 'listening'],
   ]);
-  expect(buildMistakesReview(mistakes, 'writing', 1)).toHaveLength(3);
+  expect(buildMistakesReview(mistakes, 'writing', 'class:1')).toHaveLength(3);
 
   const beforeReview = mistakes;
   expect(
@@ -73,7 +76,7 @@ it('groups repeated failures, keeps the question formats and interleaves differe
     ),
   ).toBe(beforeReview);
   mistakes = recordMistake(mistakes, round[0]!, 'c:0', undefined, 'right', 127);
-  expect(pendingMistakes(mistakes, 1).map(([id]) => id)).toEqual([
+  expect(pendingMistakes(mistakes, 'class:1').map(([id]) => id)).toEqual([
     'b:0',
     'b:1',
   ]);
@@ -94,12 +97,12 @@ it('chooses a different format for repeat misses and leaves skipped review items
       'wrong',
       123,
     );
-  const round = buildMistakesReview(mistakes, 'mixed', 1);
+  const round = buildMistakesReview(mistakes, 'mixed', 'class:1');
   expect(round.map(questionFormat)).toEqual(['meaning', 'pinyin']);
   expect(
     recordMistake(mistakes, round[0]!, 'c:0', undefined, 'skipped', 124),
   ).toBe(mistakes);
-  expect(pendingMistakes(mistakes, 1)).toHaveLength(2);
+  expect(pendingMistakes(mistakes, 'class:1')).toHaveLength(2);
   expect(round).toHaveLength(2);
 });
 
@@ -117,16 +120,35 @@ it('only offers sentence assembly for a saved sentence', () => {
     'wrong',
     123,
   );
-  expect(reviewSummary(mistakes, 1).counts).toEqual(
+  expect(reviewSummary(mistakes, 'class:1').counts).toEqual(
     new Map([
       ['mixed', 1],
       ['sentence', 1],
     ]),
   );
-  expect(buildMistakesReview(mistakes, 'sentence', 1)[0]).toMatchObject({
-    mode: 'sentence',
-    reviewId: 'a:0',
-    cells: ['我', '喝', '水'],
-  });
-  expect(buildMistakesReview(mistakes, 'writing', 1)).toEqual([]);
+  expect(buildMistakesReview(mistakes, 'sentence', 'class:1')[0]).toMatchObject(
+    {
+      mode: 'sentence',
+      reviewId: 'a:0',
+      cells: ['我', '喝', '水'],
+    },
+  );
+  expect(buildMistakesReview(mistakes, 'writing', 'class:1')).toEqual([]);
+});
+
+it('keeps a story review apart from the classes and other stories, without writing', () => {
+  const mistakes = recordMistake(
+    undefined,
+    choice(),
+    'a:0',
+    'story:my-new-friend:zh-en:1',
+    'wrong',
+    123,
+  );
+  expect(reviewSummary(mistakes, 'story:my-new-friend').rows).toHaveLength(1);
+  expect(reviewSummary(mistakes, 'story:my-new').rows).toEqual([]);
+  expect(reviewSummary(mistakes, 'class:1').rows).toEqual([]);
+  expect(
+    buildMistakesReview(mistakes, 'writing', 'story:my-new-friend'),
+  ).toEqual([]);
 });

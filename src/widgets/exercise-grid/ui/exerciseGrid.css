@@ -1,0 +1,150 @@
+/* Exercise tiles with stars, by part, and the Mistakes link (My Classes, reading stories). */
+.exercise-grid {
+  container: exercise-grid / inline-size;
+}
+
+.class-exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1.4vw, 10px);
+  margin-top: 12px;
+}
+
+/* Each part starts on its own row, even when a row holds fewer tiles than a part has. */
+.class-exercise-grid > .class-action-part-start {
+  grid-column-start: 1;
+}
+
+.class-action {
+  display: grid;
+  grid-template:
+    'icon title' 1fr
+    '. stars' auto / 28px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 70px;
+  align-items: center;
+  gap: 5px 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--paper) 60%, var(--card));
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+a.class-action:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.class-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.class-action svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.class-action-icon {
+  display: grid;
+  grid-area: icon;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.class-action-title {
+  grid-area: title;
+}
+
+.class-action-stars {
+  display: flex;
+  grid-area: stars;
+  gap: 2px;
+  color: var(--class-muted, var(--muted));
+  font-size: 13px;
+  line-height: 1;
+}
+
+.class-action-stars span {
+  opacity: 0.3;
+}
+.class-action-stars .is-filled {
+  color: var(--warn);
+  opacity: 1;
+}
+
+.class-action-mistakes {
+  display: flex;
+  min-height: 48px;
+  gap: 8px;
+  margin-top: 10px;
+  padding-inline: 8px 12px;
+}
+
+a.class-action-mistakes {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--card));
+}
+
+.class-mistakes-count {
+  margin-inline-start: auto;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  text-align: end;
+}
+
+.class-action-mistakes .write-icon-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-strong);
+}
+
+.class-action-mistakes[aria-disabled='true'] {
+  color: var(--class-muted, var(--muted));
+}
+
+.class-action-mistakes[aria-disabled='true']
+  :is(.class-action-icon, .class-mistakes-count) {
+  background: transparent;
+  color: inherit;
+}
+
+.class-action-part {
+  color: var(--accent-strong);
+  font-family: Georgia, 'Times New Roman', serif;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .class-action {
+    transition: none;
+  }
+}
+
+@container exercise-grid (min-width: 590px) {
+  .class-exercise-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .class-exercise-grid-five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

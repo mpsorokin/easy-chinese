@@ -33,12 +33,15 @@ export type Mistake = {
 
 export type Mistakes = Record<string, Mistake>;
 
+// A mistake's source names where it was made: 'class:<lesson>[:…]' or 'story:<story>[:…]'.
+// A scope is such a prefix, e.g. 'class:3' or 'story:my-new-friend'.
 export const classMistakeSource = (lesson: number | string) =>
   `class:${lesson}`;
-export const fromClass = (source: string, lesson: number | string) => {
-  const prefix = classMistakeSource(lesson);
-  return source === prefix || source.startsWith(`${prefix}:`);
-};
+export const storyMistakeSource = (story: string) => `story:${story}`;
+export const inScope = (source: string, scope: string) =>
+  source === scope || source.startsWith(`${scope}:`);
+export const fromClass = (source: string, lesson: number | string) =>
+  inScope(source, classMistakeSource(lesson));
 
 export function questionFormat(q: Question): MistakeFormat {
   if (q.kind === 'write') return 'writing';
@@ -56,11 +59,12 @@ const isTarget = (item: unknown): item is string =>
   typeof item === 'string' &&
   /^[\p{Script=Han}]+(?:、[\p{Script=Han}]+)*$/u.test(item);
 
-export function pendingMistakes(mistakes?: Mistakes, lesson?: number) {
+// The mistakes still to review, of one scope ('class:3', 'story:my-new-friend') or all.
+export function pendingMistakes(mistakes?: Mistakes, scope?: string) {
   return Object.entries(mistakes ?? {}).filter(
     ([, entry]) =>
       entry.reviewedAt === undefined &&
-      (lesson === undefined || fromClass(entry.source, lesson)),
+      (scope === undefined || inScope(entry.source, scope)),
   );
 }
 
@@ -134,7 +138,8 @@ export const normalizeMistakes = (raw: unknown): Mistakes =>
         Object.entries(raw).filter(
           (entry): entry is [string, Mistake] =>
             isMistakeEntry(entry[0], entry[1]) &&
-            entry[1].source.startsWith(classMistakeSource('')),
+            (entry[1].source.startsWith(classMistakeSource('')) ||
+              entry[1].source.startsWith(storyMistakeSource(''))),
         ),
       )
     : {};

@@ -7,6 +7,23 @@ export const atTheLibrary: StorySource = {
   titleEn: 'At the Library',
   titlePinyin: 'Zài túshūguǎn',
   lessons: [3, 7],
+  newWords: [
+    '下课',
+    '以后',
+    '学校',
+    '图书馆',
+    '借',
+    '本',
+    '中文',
+    '找',
+    '图',
+    '故事',
+    '页',
+    '字',
+    '认识',
+    '读',
+    '笑',
+  ],
   lines: [
     {
       segmented: '今天|下课|以后|，|安娜|去|学校|的|图书馆|。',

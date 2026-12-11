@@ -39,9 +39,13 @@ export function classTranslationWords(lesson: ClassLesson): HskWord[] {
 // A round covers at most this many words; a longer lesson is split into parts of even size.
 export const PART_MAX = 20;
 
-// The words of a lesson cut, in lesson order, into parts whose sizes differ by at most one.
-export function classTranslationParts(words: readonly HskWord[]): HskWord[][] {
-  const count = Math.max(1, Math.ceil(words.length / PART_MAX));
+// The words of a lesson cut, in lesson order, into parts of at most `max` words whose
+// sizes differ by at most one.
+export function classTranslationParts(
+  words: readonly HskWord[],
+  max: number = PART_MAX,
+): HskWord[][] {
+  const count = Math.max(1, Math.ceil(words.length / max));
   const parts: HskWord[][] = [];
   let start = 0;
   for (let index = 0; index < count; index++) {

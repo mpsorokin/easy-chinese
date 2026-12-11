@@ -72,12 +72,33 @@ export const readingFolderPath = (folder: ReadingFolderId) =>
   `${readingPath}/${folder}`;
 export const readingHskZeroPath = readingFolderPath('hsk-0');
 export const readingHskOnePath = readingFolderPath('hsk-1');
+// A story opens on its menu; '/read' is its text, '/practice/…' the rounds over its new words.
+// `lesson` (an HSK lesson the story was opened from) leads the back links there.
+const lessonQuery = (lesson?: number) =>
+  lesson === undefined ? '' : `?lesson=${lesson}`;
 export const readingStoryPath = (
   folder: ReadingFolderId,
   story: string,
   lesson?: number,
+) => `${readingFolderPath(folder)}/${story}${lessonQuery(lesson)}`;
+export const READ_STORY = 'read';
+export const readingStoryTextPath = (
+  folder: ReadingFolderId,
+  story: string,
+  lesson?: number,
 ) =>
-  `${readingFolderPath(folder)}/${story}${lesson === undefined ? '' : `?lesson=${lesson}`}`;
+  `${readingFolderPath(folder)}/${story}/${READ_STORY}${lessonQuery(lesson)}`;
+export const readingStoryPracticePath = (
+  folder: ReadingFolderId,
+  story: string,
+  direction: TranslationDirection | typeof CLASS_PRONUNCIATION,
+  part?: number,
+) =>
+  `${readingFolderPath(folder)}/${story}/practice/${direction}${part === undefined ? '' : `/${part}`}`;
+export const readingStoryMistakesPath = (
+  folder: ReadingFolderId,
+  story: string,
+) => `${readingFolderPath(folder)}/${story}/practice/mistakes`;
 export const vocabularyPath = '/vocabulary';
 export const vocabularyWritingPath = (word: string) =>
   `${vocabularyPath}/write/${encodeURIComponent(word)}`;

@@ -1,7 +1,5 @@
-import { Link } from 'react-router';
 import { t } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
-import { WriteIcon } from '@/shared/ui/index.ts';
 import {
   CLASS_PRONUNCIATION,
   CLASS_WRITING,
@@ -12,10 +10,10 @@ import {
   translationDirections,
 } from '@/shared/config/index.ts';
 import {
+  classMistakeSource,
   classPracticeKey,
   pendingMistakes,
   useProgress,
-  type Mistakes,
 } from '@/entities/practice/index.ts';
 import {
   canPracticeClass,
@@ -24,18 +22,10 @@ import {
   classTranslationWords,
   type ClassLesson,
 } from '@/entities/class-lesson/index.ts';
-
-function Stars({ score }: { score: number }) {
-  return (
-    <span className="class-action-stars" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, i) => (
-        <span key={i} className={i < score ? 'is-filled' : undefined}>
-          ★
-        </span>
-      ))}
-    </span>
-  );
-}
+import {
+  ExerciseGrid,
+  type ExerciseTile,
+} from '@/widgets/exercise-grid/index.ts';
 
 const exerciseTitles = {
   ...t.classTranslation,
@@ -53,84 +43,31 @@ const exerciseIcons = {
 
 type ExerciseMode = keyof typeof exerciseTitles;
 
-function ExerciseLink({
-  lesson,
-  mode,
-  part,
-  partStart,
-  score,
-}: {
-  lesson: number;
-  mode: ExerciseMode;
-  part?: number;
-  partStart?: boolean;
-  score: number;
-}) {
+function exerciseTile(
+  lesson: number,
+  mode: ExerciseMode,
+  part: number | undefined,
+  score: number,
+): ExerciseTile {
   const writing = mode === CLASS_WRITING;
-  const pronunciation = mode === CLASS_PRONUNCIATION;
   const title = exerciseTitles[mode];
-  const path = writing
-    ? classWritingPath(lesson, part)
-    : pronunciation
-      ? classPronunciationPath(lesson, part)
-      : classTranslationPath(lesson, mode, part);
   const numeral = part === undefined ? undefined : romanNumeral(part);
-  let label = title;
-  if (numeral) {
-    label = writing
-      ? t.classWritingPart(numeral)
-      : t.classTranslationPart(title, numeral);
-  }
-
-  return (
-    <Link
-      className={
-        partStart ? 'class-action class-action-part-start' : 'class-action'
-      }
-      to={path}
-      aria-description={`${score} out of 5 stars`}
-      aria-label={label}
-    >
-      <span className="class-action-icon">
-        <WriteIcon name={exerciseIcons[mode]} />
-      </span>
-      <span className="class-action-title">
-        {title}
-        {numeral && <span className="class-action-part"> {numeral}</span>}
-      </span>
-      <Stars score={score} />
-    </Link>
-  );
-}
-
-function MistakesLink({
-  lesson,
-  mistakes,
-}: {
-  lesson: number;
-  mistakes?: Mistakes;
-}) {
-  const count = pendingMistakes(mistakes, lesson).length;
-  const status = count ? t.mistakes.pending(count) : t.classNoMistakes;
-  const content = (
-    <>
-      <span className="class-action-icon">
-        <WriteIcon name="target" />
-      </span>
-      <span className="class-action-title">{t.classMistakes}</span>
-      <span className="class-mistakes-count">{status}</span>
-    </>
-  );
-  return (
-    <Link
-      className="class-action class-action-mistakes"
-      to={classMistakesPath(lesson)}
-      aria-label={`${t.classMistakes}: ${status}`}
-    >
-      {content}
-      <WriteIcon name="chevron" />
-    </Link>
-  );
+  return {
+    to: writing
+      ? classWritingPath(lesson, part)
+      : mode === CLASS_PRONUNCIATION
+        ? classPronunciationPath(lesson, part)
+        : classTranslationPath(lesson, mode, part),
+    title,
+    icon: exerciseIcons[mode],
+    score,
+    numeral,
+    label: !numeral
+      ? title
+      : writing
+        ? t.classWritingPart(numeral)
+        : t.classTranslationPart(title, numeral),
+  };
 }
 
 export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
@@ -146,6 +83,7 @@ export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
   const modes: ExerciseMode[] = [...directions, CLASS_WRITING];
   if (pronunciation) modes.push(CLASS_PRONUNCIATION);
   const results = progress.classPractice ?? {};
+  const several = parts.length > 1;
 
   return (
     <section
@@ -155,31 +93,32 @@ export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
       <header className="class-section-head">
         <h2 id="class-exercises-title">{t.exercisesLabel}</h2>
       </header>
-      <div
-        className={
-          modes.length === 5
-            ? 'class-exercise-grid class-exercise-grid-five'
-            : 'class-exercise-grid'
-        }
-      >
-        {parts.flatMap((_, index) => {
+      <ExerciseGrid
+        columns={modes.length}
+        tiles={parts.flatMap((_, index) => {
           const part = index + 1;
           return modes.map((mode, modeIndex) => {
             const key = classPracticeKey(lesson.id, mode, part);
-            return (
-              <ExerciseLink
-                key={key}
-                lesson={lesson.id}
-                mode={mode}
-                part={parts.length > 1 ? part : undefined}
-                partStart={parts.length > 1 && modeIndex === 0}
-                score={results[key] ?? 0}
-              />
-            );
+            return {
+              key,
+              ...exerciseTile(
+                lesson.id,
+                mode,
+                several ? part : undefined,
+                results[key] ?? 0,
+              ),
+              partStart: several && modeIndex === 0,
+            };
           });
         })}
-      </div>
-      <MistakesLink lesson={lesson.id} mistakes={progress.mistakes} />
+        mistakes={{
+          to: classMistakesPath(lesson.id),
+          count: pendingMistakes(
+            progress.mistakes,
+            classMistakeSource(lesson.id),
+          ).length,
+        }}
+      />
     </section>
   );
 }

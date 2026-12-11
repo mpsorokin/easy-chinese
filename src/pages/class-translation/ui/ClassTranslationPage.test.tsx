@@ -50,7 +50,7 @@ it('queues a skipped word immediately and restores its revealed answer only once
   expect(
     screen.getByRole('button', { name: word.en }).classList.contains('right'),
   ).toBe(true);
-  expect(pendingMistakes(getProgress().mistakes, 1)).toMatchObject([
+  expect(pendingMistakes(getProgress().mistakes, 'class:1')).toMatchObject([
     [
       expect.any(String),
       { item: word.w, reason: 'skipped', format: 'meaning' },
@@ -62,7 +62,7 @@ it('queues a skipped word immediately and restores its revealed answer only once
   expect(screen.getByText(t.classAddedToMistakes)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: t.nextArrow }));
   expect(screen.queryByText(t.classAddedToMistakes)).toBeNull();
-  expect(pendingMistakes(getProgress().mistakes, 1)).toHaveLength(1);
+  expect(pendingMistakes(getProgress().mistakes, 'class:1')).toHaveLength(1);
 });
 
 it('saves a wrong answer without using Add to Mistakes', () => {
@@ -72,7 +72,7 @@ it('saves a wrong answer without using Add to Mistakes', () => {
     (option) => option.textContent !== word.en,
   )!;
   fireEvent.click(wrong);
-  expect(pendingMistakes(getProgress().mistakes, 1)).toMatchObject([
+  expect(pendingMistakes(getProgress().mistakes, 'class:1')).toMatchObject([
     [expect.any(String), { item: word.w, reason: 'wrong' }],
   ]);
 });

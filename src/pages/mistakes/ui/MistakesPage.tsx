@@ -2,11 +2,19 @@ import { useMemo } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { classLesson } from '@/entities/class-lesson/index.ts';
 import {
+  readingStory,
+  storyFolder,
+  storyMistakesPath,
+  storyPath,
+} from '@/entities/story/index.ts';
+import {
+  classMistakeSource,
   getProgress,
   isMistakeMode,
   loadSessions,
   mistakeModes,
   useProgress,
+  storyMistakeSource,
   type MistakeMode,
 } from '@/entities/practice/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
@@ -14,6 +22,10 @@ import {
   classesPath,
   classMistakesPath,
   classPath,
+  readingFolderIds,
+  readingFolderPath,
+  readingPath,
+  type ReadingFolderId,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -24,8 +36,19 @@ import {
 } from '@/pages/mistakes/model/mistakeReview.ts';
 import '@/pages/mistakes/ui/mistakes.css';
 
-const sessionKey = (mode: MistakeMode, lesson: number) =>
-  `mistakes:${lesson}:${mode}`;
+// Class reviews keep their old session keys ('mistakes:3:mixed'); stories add theirs.
+const sessionKey = (mode: MistakeMode, session: string) =>
+  `mistakes:${session}:${mode}`;
+
+// Where the mistakes of one class or one story are reviewed.
+type MistakesScope = {
+  source: string; // the mistakes' source prefix
+  session: string;
+  path: string;
+  back: { to: string; children: string };
+  context: string;
+  contextLang?: string;
+};
 const formatIcons = {
   mixed: 'restart',
   meaning: 'book',
@@ -35,18 +58,20 @@ const formatIcons = {
   sentence: 'layers',
 } as const;
 
-export default function MistakesPage() {
-  const { lesson: lessonParam, format } = useParams();
-  const lesson = classLesson(lessonParam);
-  if (!lesson) return <Navigate to={classesPath} replace />;
-  const { id } = lesson;
-  const path = classMistakesPath(id);
+function Mistakes({
+  scope,
+  format,
+}: {
+  scope: MistakesScope;
+  format: string | undefined;
+}) {
+  const { path, session, source } = scope;
   if (format !== undefined) {
     if (!isMistakeMode(format)) return <Navigate to={path} replace />;
     return (
       <QuizPage
-        key={sessionKey(format, id)}
-        session={sessionKey(format, id)}
+        key={sessionKey(format, session)}
+        session={sessionKey(format, session)}
         title={t.mistakes.modes[format]}
         subtitle={<p className="mistakes-context">{t.classMistakes}</p>}
         className="mistakes-quiz"
@@ -54,22 +79,76 @@ export default function MistakesPage() {
         back={path}
         exitLabel={t.classMistakes}
         instructions={<p className="mistakes-review-rule">{t.mistakes.rule}</p>}
-        build={() => buildMistakesReview(getProgress().mistakes, format, id)}
+        build={() =>
+          buildMistakesReview(getProgress().mistakes, format, source)
+        }
       />
     );
   }
-  return <MistakesList key={path} lesson={id} path={path} />;
+  return <MistakesList key={path} scope={scope} />;
 }
 
-function MistakesList({ lesson, path }: { lesson: number; path: string }) {
+export default function MistakesPage() {
+  const { lesson: lessonParam, format } = useParams();
+  const lesson = classLesson(lessonParam);
+  if (!lesson) return <Navigate to={classesPath} replace />;
+  const { id } = lesson;
+  return (
+    <Mistakes
+      format={format}
+      scope={{
+        source: classMistakeSource(id),
+        session: String(id),
+        path: classMistakesPath(id),
+        back: { to: classPath(id), children: t.classBackToLesson },
+        context: t.lessonN(id),
+      }}
+    />
+  );
+}
+
+// The review of the mistakes made in one story's rounds.
+export function StoryMistakesPage() {
+  const { folder, story: storyId, format } = useParams();
+  const story = readingStory(storyId);
+  if (!story)
+    return (
+      <Navigate
+        to={
+          readingFolderIds.includes(folder as ReadingFolderId)
+            ? readingFolderPath(folder as ReadingFolderId)
+            : readingPath
+        }
+        replace
+      />
+    );
+  if (folder !== storyFolder(story))
+    return <Navigate to={storyMistakesPath(story)} replace />;
+  return (
+    <Mistakes
+      format={format}
+      scope={{
+        source: storyMistakeSource(story.id),
+        session: `story-${story.id}`,
+        path: storyMistakesPath(story),
+        back: { to: storyPath(story), children: t.readingBackToStory },
+        context: story.titleZh,
+        contextLang: 'zh-Hans',
+      }}
+    />
+  );
+}
+
+function MistakesList({ scope }: { scope: MistakesScope }) {
+  const { path, session, source, back, context, contextLang } = scope;
   const { progress } = useProgress();
   const { rows, counts } = useMemo(
-    () => reviewSummary(progress.mistakes, lesson),
-    [progress.mistakes, lesson],
+    () => reviewSummary(progress.mistakes, source),
+    [progress.mistakes, source],
   );
   const { quiz } = loadSessions();
   const rounds = mistakeModes.flatMap((mode) => {
-    const saved = quiz[sessionKey(mode, lesson)];
+    const saved = quiz[sessionKey(mode, session)];
     const count = counts.get(mode) ?? 0;
     return saved || count
       ? [{ mode, saved, count: saved?.questions.length ?? count }]
@@ -81,11 +160,11 @@ function MistakesList({ lesson, path }: { lesson: number; path: string }) {
 
   return (
     <main className="app page-frame mistakes-page">
-      <PageToolbar
-        back={{ to: classPath(lesson), children: t.classBackToLesson }}
-      />
+      <PageToolbar back={back} />
       <header className="mistakes-heading">
-        <p className="mistakes-context">{t.lessonN(lesson)}</p>
+        <p className="mistakes-context" lang={contextLang}>
+          {context}
+        </p>
         <h1>{t.classMistakes}</h1>
         {total > 0 && (
           <p className="mistakes-meta">{t.mistakes.total(total)}</p>

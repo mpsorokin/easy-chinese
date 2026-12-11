@@ -1,8 +1,13 @@
 import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
 import { STORY_SOURCES } from '@/entities/story/model/storyContent.ts';
 import {
+  readingStoryMistakesPath,
   readingStoryPath,
+  readingStoryPracticePath,
+  readingStoryTextPath,
+  type CLASS_PRONUNCIATION,
   type ReadingFolderId,
+  type TranslationDirection,
 } from '@/shared/config/index.ts';
 
 export type {
@@ -41,3 +46,21 @@ export function storiesInFolder(
 export function storyPath(story: ReadingStory, lesson?: number): string {
   return readingStoryPath(storyFolder(story), story.id, lesson);
 }
+
+export const storyTextPath = (story: ReadingStory, lesson?: number) =>
+  readingStoryTextPath(storyFolder(story), story.id, lesson);
+
+export const storyPracticePath = (
+  story: ReadingStory,
+  direction: TranslationDirection | typeof CLASS_PRONUNCIATION,
+  part?: number,
+) => readingStoryPracticePath(storyFolder(story), story.id, direction, part);
+
+export const storyMistakesPath = (story: ReadingStory) =>
+  readingStoryMistakesPath(storyFolder(story), story.id);
+
+export const readingStory = (id: string | undefined) =>
+  readingStories.find((story) => story.id === id);
+
+// A story's new words are practised in rounds of at most this many words.
+export const STORY_PART_MAX = 15;

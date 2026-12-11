@@ -16,6 +16,7 @@ import {
   pinyinQuiz,
   questionFormat,
   shuffle,
+  storyMistakeSource,
   wordQuiz,
   type Mistake,
   type MistakeFormat,
@@ -91,7 +92,9 @@ function candidates(
     add(wordQuiz([word], pool, tiles, undefined, 'hear')[0]);
     add(pickQuiz([word], tiles, pool)[0]);
   }
-  add(classWritingQuestions([word])[0]);
+  // Stories practise no writing, so their words are not reviewed by writing either.
+  if (!entry.source.startsWith(storyMistakeSource('')))
+    add(classWritingQuestions([word])[0]);
   return options;
 }
 
@@ -102,9 +105,10 @@ type Review = {
   word: ReturnType<typeof entryWord>;
 };
 
-function groupReviews(mistakes: Mistakes | undefined, lesson: number) {
+// `scope` is a source prefix: 'class:3' or 'story:my-new-friend'.
+function groupReviews(mistakes: Mistakes | undefined, scope: string) {
   const groups = new Map<string, Review[]>();
-  for (const [id, entry] of pendingMistakes(mistakes, lesson)) {
+  for (const [id, entry] of pendingMistakes(mistakes, scope)) {
     const group = groups.get(entry.item) ?? [];
     const word = entryWord(entry);
     group.push({ id, entry, options: candidates(entry, word), word });
@@ -113,8 +117,8 @@ function groupReviews(mistakes: Mistakes | undefined, lesson: number) {
   return groups;
 }
 
-export function reviewSummary(mistakes: Mistakes | undefined, lesson: number) {
-  const groups = groupReviews(mistakes, lesson);
+export function reviewSummary(mistakes: Mistakes | undefined, scope: string) {
+  const groups = groupReviews(mistakes, scope);
   const counts = new Map<MistakeMode, number>();
   for (const reviews of groups.values()) {
     for (const { options } of reviews) {
@@ -143,9 +147,9 @@ export function reviewSummary(mistakes: Mistakes | undefined, lesson: number) {
 export function buildMistakesReview(
   mistakes: Mistakes | undefined,
   mode: MistakeMode,
-  lesson: number,
+  scope: string,
 ): Question[] {
-  const groups = groupReviews(mistakes, lesson);
+  const groups = groupReviews(mistakes, scope);
   const rounds: Question[][] = [];
   for (const reviews of groups.values()) {
     const used = new Set<MistakeFormat>();

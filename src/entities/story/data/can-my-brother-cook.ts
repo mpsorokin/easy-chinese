@@ -7,6 +7,23 @@ export const canMyBrotherCook: StorySource = {
   titleEn: 'Can My Brother Cook?',
   titlePinyin: 'Gēge huì zuòfàn ma?',
   lessons: [2, 6],
+  newWords: [
+    '星期天',
+    '哥哥',
+    '中午',
+    '面条儿',
+    '可是',
+    '会',
+    '做饭',
+    '学',
+    '菜',
+    '超市',
+    '一些',
+    '鸡蛋',
+    '回家',
+    '一起',
+    '好吃',
+  ],
   lines: [
     {
       segmented: '星期天|，|我|和|哥哥|都|在|家|。',

@@ -9,7 +9,13 @@ test.describe('reading', () => {
     await expect(page).toHaveURL(/\/reading\/hsk-0$/);
     await page.locator('a[href$="/reading/hsk-0/my-new-friend"]').click();
     await expect(page).toHaveURL(/\/reading\/hsk-0\/my-new-friend$/);
+    await page
+      .getByRole('link', { name: new RegExp(t.readingReadText) })
+      .click();
+    await expect(page).toHaveURL(/\/reading\/hsk-0\/my-new-friend\/read$/);
     await expect(page.locator('.story-word').first()).toBeVisible();
+    await page.getByRole('link', { name: 'My New Friend' }).click();
+    await expect(page).toHaveURL(/\/reading\/hsk-0\/my-new-friend$/);
     await page.getByRole('link', { name: t.readingHskZero }).click();
     await expect(page).toHaveURL(/\/reading\/hsk-0$/);
     await page.getByRole('link', { name: t.reading, exact: true }).click();
@@ -24,8 +30,40 @@ test.describe('reading', () => {
     await expect(page.locator('.reading-card')).toHaveCount(0);
   });
 
-  test('pinyin and English can be switched on and off', async ({ page }) => {
+  test('a story round keeps a skipped word in the story Mistakes', async ({
+    page,
+  }) => {
     await page.goto('/reading/hsk-0/my-new-friend');
+    await page
+      .getByRole('link', {
+        name: t.classTranslationPart(t.classTranslation['zh-en'], 'I'),
+        exact: true,
+      })
+      .click();
+    await expect(page).toHaveURL(/\/my-new-friend\/practice\/zh-en\/1$/);
+    const prompt =
+      (await page.locator('.quiz-prompt-text').textContent())?.trim() ?? '';
+    await page.getByRole('button', { name: t.classAddToMistakes }).click();
+    await expect(page.getByText(t.classAddedToMistakes)).toBeVisible();
+
+    await page.goto('/reading/hsk-0/my-new-friend');
+    const mistakes = page.getByRole('link', {
+      name: `${t.classMistakes}: ${t.mistakes.pending(1)}`,
+    });
+    await mistakes.click();
+    await expect(page).toHaveURL(/\/my-new-friend\/practice\/mistakes$/);
+    await expect(page.locator('.mistakes-list')).toContainText(prompt);
+
+    await page.goto('/my-classes/1');
+    await expect(
+      page.getByRole('link', {
+        name: `${t.classMistakes}: ${t.classNoMistakes}`,
+      }),
+    ).toBeVisible();
+  });
+
+  test('pinyin and English can be switched on and off', async ({ page }) => {
+    await page.goto('/reading/hsk-0/my-new-friend/read');
     for (const name of [t.readingPinyin, t.readingEnglish]) {
       const toggle = page.getByRole('button', { name, exact: true });
       const before = await toggle.getAttribute('aria-pressed');
@@ -37,7 +75,7 @@ test.describe('reading', () => {
   test('a word opens its card, takes a status and keeps it', async ({
     page,
   }) => {
-    await page.goto('/reading/hsk-0/my-new-friend');
+    await page.goto('/reading/hsk-0/my-new-friend/read');
     const word = page.locator('.story-word').first();
     const text = (await word.textContent())?.trim() ?? '';
     await word.click();
@@ -68,7 +106,7 @@ test.describe('reading', () => {
   });
 
   test('the player steps through the sentences', async ({ page }) => {
-    await page.goto('/reading/hsk-0/my-new-friend');
+    await page.goto('/reading/hsk-0/my-new-friend/read');
     const player = page.getByRole('region', { name: t.readingPlayer });
     const slider = player.getByRole('slider', {
       name: t.readingSelectSentence,

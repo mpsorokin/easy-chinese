@@ -18,6 +18,8 @@ export type ReadingStory = {
   level?: string;
   // The reading folder the story belongs to; HSK-0 when left out.
   folder?: ReadingFolderId;
+  // The story's words to practise, picked by hand (a word may be new in several stories).
+  newWords?: readonly string[];
   lines: readonly ReadingLine[];
 };
 

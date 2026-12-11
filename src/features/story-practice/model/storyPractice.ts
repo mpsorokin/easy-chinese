@@ -1,0 +1,46 @@
+import {
+  canPracticeClass,
+  canPracticeClassPronunciation,
+  classTranslationParts,
+} from '@/entities/class-lesson/index.ts';
+import { STORY_PART_MAX, type ReadingStory } from '@/entities/story/index.ts';
+import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
+import {
+  CLASS_PRONUNCIATION,
+  translationDirections,
+} from '@/shared/config/index.ts';
+import type { HskWord } from '@/shared/content/index.ts';
+
+export const storyModes = [
+  ...translationDirections,
+  CLASS_PRONUNCIATION,
+] as const;
+export type StoryMode = (typeof storyModes)[number];
+
+export const isStoryMode = (mode: unknown): mode is StoryMode =>
+  storyModes.some((item) => item === mode);
+
+// The story's new words with their dictionary readings and glosses, in the order picked.
+export function storyPracticeWords(story: ReadingStory): HskWord[] {
+  return (story.newWords ?? []).flatMap((w) => {
+    const entry = vocabularyEntry(w);
+    return entry ? [{ w, py: entry.py, en: entry.en }] : [];
+  });
+}
+
+// The rounds of a story: its new words in parts of at most STORY_PART_MAX, and the
+// exercises every part has enough distinct answers for.
+export function storyPractice(story: ReadingStory) {
+  const words = storyPracticeWords(story);
+  const parts = words.length
+    ? classTranslationParts(words, STORY_PART_MAX)
+    : [];
+  const modes = storyModes.filter((mode) =>
+    parts.every((part) =>
+      mode === CLASS_PRONUNCIATION
+        ? canPracticeClassPronunciation(part)
+        : canPracticeClass(part, mode),
+    ),
+  );
+  return { words, parts: parts.length && modes.length ? parts : [], modes };
+}

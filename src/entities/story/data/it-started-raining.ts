@@ -7,6 +7,23 @@ export const itStartedRaining: StorySource = {
   titleEn: 'It Started Raining!',
   titlePinyin: 'Xiàyǔ le!',
   lessons: [6, 7],
+  newWords: [
+    '星期天',
+    '妹妹',
+    '公园',
+    '走',
+    '门口',
+    '外面',
+    '下雨',
+    '把',
+    '伞',
+    '笑',
+    '打伞',
+    '雨',
+    '停',
+    '高兴',
+    '玩',
+  ],
   lines: [
     {
       segmented: '星期天|下午|，|我|和|妹妹|想|去|公园|。',
