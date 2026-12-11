@@ -55,7 +55,9 @@ it('opens the HSK-0 folder with every story and counts known words', () => {
     screen.getByRole('heading', { level: 1, name: /^HSK-0/ }),
   ).toBeTruthy();
   expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
-  expect(screen.getByText(t.readingTextNumber(1))).toBeTruthy();
+  expect(document.querySelector('.reading-card-number')?.textContent).toBe(
+    '1.',
+  );
   expect(screen.getAllByRole('listitem')).toHaveLength(
     storiesInFolder('hsk-0').length,
   );

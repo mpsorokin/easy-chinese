@@ -77,7 +77,6 @@ export const t = {
   radicalChars: (n: number) => `Characters (${n})`,
   radicalCharCount: (n: number) => count(n, 'character'),
   readingLines: (n: number) => count(n, 'sentence'),
-  readingTextNumber: (n: number) => `Text ${n}`,
   readingStoryCount: (n: number) => count(n, 'story', 'stories'),
   readingLessons: (first: number, last: number) =>
     `HSK Lessons ${first}–${last}`,

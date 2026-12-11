@@ -186,11 +186,9 @@ function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
           <li key={story.id}>
             <Link to={storyPath(story)} className="reading-card">
               <span className="reading-card-copy">
-                <span className="reading-card-number">
-                  {t.readingTextNumber(index + 1)}
-                </span>
-                <span className="reading-card-title" lang="zh-Hans">
-                  {story.titleZh}
+                <span className="reading-card-title">
+                  <span className="reading-card-number">{index + 1}.</span>{' '}
+                  <span lang="zh-Hans">{story.titleZh}</span>
                 </span>
                 <span className="reading-card-english">{story.titleEn}</span>
                 <span className="reading-card-meta">

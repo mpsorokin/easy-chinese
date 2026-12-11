@@ -259,8 +259,6 @@
 
 .reading-card-number {
   color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
 }
 
 .reading-card-title {
