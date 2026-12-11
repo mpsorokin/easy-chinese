@@ -1,0 +1,55 @@
+---
+description: How to add or change a reading story (text, cover, group, new words for practice)
+globs: src/entities/story/**
+alwaysApply: false
+---
+
+# Reading stories
+
+Each story opens on a menu at `/reading/<folder>/<id>`: **Read text** (`/read`), the rounds
+over its new words and its own **Mistakes**. Everything in a story is in English and Chinese
+only.
+
+## Adding a story
+
+1. Create `src/entities/story/data/<id>.ts` exporting a `StorySource`. The `id` is kebab-case
+   and the same as the file name.
+2. Import it and add it to `STORY_SOURCES` in `src/entities/story/model/storyContent.ts`. The
+   order of that list is the order of the stories.
+3. In `src/pages/reading/ui/ReadingPage.tsx`, add a cover to `covers` (an image in
+   `src/shared/art/reading/<id>.webp`) and the id to a group in `storyGroups`. A story in no
+   group is listed under its own group at the end.
+4. Run `npm run check`.
+
+## Fields
+
+- `titleZh`, `titlePinyin`, `titleEn`.
+- `lines`: each line has `segmented` (the Chinese with words split by `|`, punctuation as its
+  own token), `pinyin` and `en`. Optional `spoken` is what the speech voice reads instead.
+- Write pinyin with the standard readings, including tone sandhi (一 as yí/yì, 不 as bú).
+- `lessons: [first, last]` links the story to HSK 1 lessons, which also link back to it.
+  `level` is an optional label shown on the card.
+- `folder`: `'hsk-0'` (the default when left out) or `'hsk-1'`. It is part of the story's URL.
+
+## New words (`newWords`)
+
+The exercises (Chinese → English, English → Chinese, Audio → English, Hanzi → Pinyin, no
+writing) practise only the words listed in `newWords`, in that order.
+
+- Pick them by hand: the nouns, verbs, adjectives and set phrases that carry the story.
+- Do not list pronouns, particles, numbers and the most basic words (我, 你, 他, 的, 了, 吗,
+  呢, 是, 在, 有, 很, 不, 也, 都, 和…).
+- A word may be new in several stories; do not list every word of the text.
+- Each word must be a token of the story's `segmented` text and appear once in the list.
+- Each word needs a dictionary entry. If one is missing, add it to
+  `src/entities/story/model/storyGlosses.ts` as `{ w, py, en }`.
+- List 10–15 words for one set, or 20 or more for several sets (I / II / III): a set holds at
+  most 15 words (`STORY_PART_MAX`), and 16–19 words would split into sets of 8–9.
+
+`src/entities/story/model/storyNewWords.test.ts` checks these rules.
+
+## Changing a story
+
+- Do not rename an `id`: its stars (`storyPractice`) and mistakes (`story:<id>:…`) are saved
+  under it.
+- Editing `newWords` changes the parts, so the stars of a part may then belong to other words.
