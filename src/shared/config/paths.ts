@@ -140,7 +140,7 @@ export const CLASS_PRONUNCIATION = 'pronunciation';
 export const classPronunciationPath = (lesson: number, part?: number) =>
   `${classPath(lesson)}/practice/${CLASS_PRONUNCIATION}${part === undefined ? '' : `/${part}`}`;
 
-// The copybook of a class keeps its stars beside the rounds' (classPracticeKey) as this.
+// The copybook of a class keeps its stars beside the rounds' (practiceKey) as this.
 export const CLASS_WRITING = 'write';
 
 // The copybook of a class: its characters and words to write, by part like the rounds.

@@ -209,6 +209,17 @@ export const t = {
   myClassesDescription: 'Materials from lessons with your teacher',
   viewClasses: 'View classes',
   noClasses: 'No class materials yet.',
+  classBackup: {
+    export: 'Export progress',
+    import: 'Import progress',
+    description:
+      'Save or transfer your class stars and review queue. Import keeps your best scores and completed repetitions.',
+    exported: 'Progress exported.',
+    exportFailed: 'Could not export progress. Please check browser storage.',
+    imported: 'Progress imported. Best scores and mistakes were combined.',
+    importFailed:
+      'Could not import progress. Check that this is a valid My Classes backup.',
+  },
   classHsk: {
     label: 'Class vocabulary and HSK',
     words: 'words in classes',

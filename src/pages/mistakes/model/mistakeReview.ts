@@ -10,6 +10,8 @@ import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import {
   OPTIONS,
   isMistakeMode,
+  mistakeModes,
+  type Sessions,
   listenQuiz,
   pendingMistakes,
   pickQuiz,
@@ -115,6 +117,26 @@ function groupReviews(mistakes: Mistakes | undefined, scope: string) {
     groups.set(entry.item, group);
   }
   return groups;
+}
+
+// Class reviews keep their old session keys ('mistakes:3:mixed'); stories add theirs.
+export const sessionKey = (mode: MistakeMode, session: string) =>
+  `mistakes:${session}:${mode}`;
+
+// The review rounds to offer, in mode order: those with mistakes to review and those left
+// unfinished (counted by their saved questions).
+export function reviewRounds(
+  counts: ReadonlyMap<MistakeMode, number>,
+  quiz: Sessions['quiz'],
+  session: string,
+) {
+  return mistakeModes.flatMap((mode) => {
+    const saved = quiz[sessionKey(mode, session)];
+    const count = counts.get(mode) ?? 0;
+    return saved || count
+      ? [{ mode, saved, count: saved?.questions.length ?? count }]
+      : [];
+  });
 }
 
 export function reviewSummary(mistakes: Mistakes | undefined, scope: string) {

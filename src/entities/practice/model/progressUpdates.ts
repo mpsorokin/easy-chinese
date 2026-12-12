@@ -9,6 +9,7 @@ import type {
   AttemptResult,
   CharProgress,
   DayActivity,
+  PracticeKind,
   Progress,
 } from '@/entities/practice/model/progress.ts';
 
@@ -110,30 +111,17 @@ export const XP = {
   step: 5, // a journey round passed (two stars or more)
 } as const;
 
-export function recordClassPractice(
+// Keeps the best score of a practice round (see practiceKey).
+export function recordPractice(
   p: Progress,
+  kind: PracticeKind,
   key: string,
   score: number,
 ): Progress {
+  const field = `${kind}Practice` as const;
+  const scores = p[field];
   return {
     ...p,
-    classPractice: {
-      ...p.classPractice,
-      [key]: Math.max(p.classPractice?.[key] ?? 0, score),
-    },
-  };
-}
-
-export function recordStoryPractice(
-  p: Progress,
-  key: string,
-  score: number,
-): Progress {
-  return {
-    ...p,
-    storyPractice: {
-      ...p.storyPractice,
-      [key]: Math.max(p.storyPractice?.[key] ?? 0, score),
-    },
+    [field]: { ...scores, [key]: Math.max(scores?.[key] ?? 0, score) },
   };
 }

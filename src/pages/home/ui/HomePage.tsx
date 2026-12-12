@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { hskSelectionKey, hskStore } from '@/features/worksheet/index.ts';
+import { hskSelectionKey, hskStore } from '@/entities/hanzi/index.ts';
 import { lessonStore } from '@/entities/course/index.ts';
 import { HSK_LEVELS, HSK1_LEVEL } from '@/entities/hanzi/index.ts';
 import { RADICAL_SUMMARY } from '@/entities/radical/index.ts';

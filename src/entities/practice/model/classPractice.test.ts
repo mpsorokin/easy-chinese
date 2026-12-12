@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import {
-  classPracticeKey,
-  emptyProgress,
-  normalizeProgress,
-} from './progress.ts';
+import { practiceKey, emptyProgress, normalizeProgress } from './progress.ts';
 import { classPracticeStars } from './progressQueries.ts';
-import { recordClassPractice } from './progressUpdates.ts';
+import { recordPractice } from './progressUpdates.ts';
 
 describe('class practice ratings', () => {
   it('calculates five-star scores from correct answers', () => {
@@ -15,13 +11,13 @@ describe('class practice ratings', () => {
   });
 
   it('keeps the best result separately for each direction and part after reload', () => {
-    const first = classPracticeKey(4, 'zh-en', 1);
-    const second = classPracticeKey(4, 'zh-en', 2);
-    const audio = classPracticeKey(4, 'listen-en', 1);
-    let progress = recordClassPractice(emptyProgress(), first, 5);
-    progress = recordClassPractice(progress, first, 2);
-    progress = recordClassPractice(progress, second, 3);
-    progress = recordClassPractice(progress, audio, 0);
+    const first = practiceKey(4, 'zh-en', 1);
+    const second = practiceKey(4, 'zh-en', 2);
+    const audio = practiceKey(4, 'listen-en', 1);
+    let progress = recordPractice(emptyProgress(), 'class', first, 5);
+    progress = recordPractice(progress, 'class', first, 2);
+    progress = recordPractice(progress, 'class', second, 3);
+    progress = recordPractice(progress, 'class', audio, 0);
     expect(
       normalizeProgress(JSON.parse(JSON.stringify(progress)))?.classPractice,
     ).toEqual({ [first]: 5, [second]: 3, [audio]: 0 });

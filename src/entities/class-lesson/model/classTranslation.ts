@@ -1,7 +1,11 @@
 import {
   OPTIONS,
+  choice,
+  formatReveal,
+  pick,
   shuffle,
   type ChoiceQuestion,
+  type Rng,
 } from '@/entities/practice/@x/class-lesson.ts';
 import { HSK1_LEVEL } from '@/entities/hanzi/@x/class-lesson.ts';
 import type { HskWord } from '@/shared/content/index.ts';
@@ -112,6 +116,7 @@ export function classTranslationQuestions(
   words: readonly HskWord[],
   direction: TranslationDirection,
   pool: readonly HskWord[] = words,
+  rng: Rng = Math.random,
 ): ChoiceQuestion[] {
   const toChinese = direction === 'en-zh';
   const listening = direction === 'listen-en';
@@ -121,19 +126,21 @@ export function classTranslationQuestions(
   const others: readonly PracticeWord[] = listening
     ? listeningWords(pool)
     : pool;
-  return shuffle(entries).flatMap((word): ChoiceQuestion[] => {
+  return shuffle(entries, rng).flatMap((word): ChoiceQuestion[] => {
     const right = toChinese ? word.w : word.en;
-    const wrong = new Set(
-      others
-        .filter((other) => other.w !== word.w && other.en !== word.en)
-        .map((other) => (toChinese ? other.w : other.en)),
+    const wrong = pick(
+      [
+        others
+          .filter((other) => other.w !== word.w && other.en !== word.en)
+          .map((other) => (toChinese ? other.w : other.en)),
+      ],
+      OPTIONS - 1,
+      new Set([right]),
+      rng,
     );
-    if (wrong.size < OPTIONS - 1) return [];
+    if (wrong.length < OPTIONS - 1) return [];
 
-    const options = shuffle([
-      right,
-      ...shuffle([...wrong]).slice(0, OPTIONS - 1),
-    ]);
+    const { options, answer } = choice(right, wrong, rng);
     // The Chinese options can each be heard before answering, the asked word's too.
     const byWord = new Map([...others, word].map((other) => [other.w, other]));
     return [
@@ -151,8 +158,8 @@ export function classTranslationQuestions(
         ...(listening ? { mode: 'listenOnly', hint: word.py } : {}),
         prompt: toChinese ? word.en : (word.variants ?? word.w),
         options,
-        answer: options.indexOf(right),
-        reveal: `${word.variants ?? word.w} · ${word.py} — ${word.en}`,
+        answer,
+        reveal: formatReveal(word.variants ?? word.w, word.py, word.en),
         audio: { text: word.w, afterAnswer: toChinese },
         item: word.w,
       },

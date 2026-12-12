@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
-import { textImage } from '@/features/worksheet/lib/textImage.ts';
+import { textImage } from '@/pages/hsk-level/lib/textImage.ts';
 
 const ctx = {
   measureText: () => ({ width: 10 }),

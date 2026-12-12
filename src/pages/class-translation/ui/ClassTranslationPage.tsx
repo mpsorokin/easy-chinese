@@ -4,14 +4,12 @@ import { romanNumeral } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import {
   classMistakeSource,
-  classPracticeKey,
-  classPracticeStars,
-  saveClassPractice,
-  saveStoryPractice,
+  practiceKey,
+  savePractice,
   storyMistakeSource,
-  storyPracticeKey,
 } from '@/entities/practice/index.ts';
-import { QuizPage } from '@/widgets/quiz/index.ts';
+import PracticeRound from '@/pages/class-translation/ui/PracticeRound.tsx';
+import { partIndex } from '@/pages/class-translation/model/partIndex.ts';
 import {
   classLesson,
   classPronunciationQuestions,
@@ -42,25 +40,17 @@ import '@/pages/class-translation/ui/classTranslation.css';
 
 type Direction = TranslationDirection | typeof CLASS_PRONUNCIATION;
 
-// One round over a part of the words of a class or a story: mistakes are kept under
-// `session`, the best score under the caller's key.
+// One translation or pronunciation round over a part of the words of a class or a story.
 function TranslationRound({
   direction,
   makeQuestions,
-  session,
-  context,
-  contextLang,
-  part,
-  back,
-  exitLabel,
-  saveScore,
+  ...round
 }: {
   direction: Direction;
   makeQuestions: () => ChoiceQuestion[];
   session: string;
   context: string;
   contextLang?: string;
-  // Roman numeral of the part, when the words are practised in several.
   part?: string;
   back: string;
   exitLabel: string;
@@ -68,19 +58,11 @@ function TranslationRound({
 }) {
   const listening = direction === 'listen-en';
   const pronunciation = direction === CLASS_PRONUNCIATION;
-  const title = pronunciation
-    ? t.classPronunciation
-    : t.classTranslation[direction];
-
   return (
-    <QuizPage
-      session={session}
-      title={title}
-      subtitle={
-        <p className="class-translation-lesson" lang={contextLang}>
-          {context}
-          {part && ` · ${part}`}
-        </p>
+    <PracticeRound
+      {...round}
+      title={
+        pronunciation ? t.classPronunciation : t.classTranslation[direction]
       }
       instructions={
         !listening && (
@@ -91,33 +73,14 @@ function TranslationRound({
           </p>
         )
       }
-      closeIcon={listening ? <WriteIcon name="back" /> : t.quizExit}
+      closeIcon={listening ? <WriteIcon name="back" /> : undefined}
       className={
         'class-translation-page' + (listening ? ' class-listening-page' : '')
       }
-      back={back}
-      exitLabel={exitLabel}
       build={makeQuestions}
       manualNext
-      trackActivity={false}
-      mistakes
-      resultStars={classPracticeStars}
-      onComplete={(answers) =>
-        saveScore(
-          classPracticeStars(
-            answers.filter((answer) => answer.right).length,
-            answers.length,
-          ),
-        )
-      }
     />
   );
-}
-
-// The part from a ':part' parameter (from 1; none is the first), as an index into `parts`.
-function partIndex(part: string | undefined) {
-  const partId = part ?? '1';
-  return /^[1-9]\d*$/.test(partId) ? Number(partId) - 1 : -1;
 }
 
 const roundQuestions =
@@ -140,19 +103,19 @@ export default function ClassTranslationPage() {
     !words
   )
     return <Navigate to={classPath(lesson.id)} replace />;
-  const practiceKey = classPracticeKey(lesson.id, direction, index + 1);
+  const roundKey = practiceKey(lesson.id, direction, index + 1);
   return (
     <TranslationRound
       key={`${lesson.id}:${direction}:${index}`}
       direction={direction}
       makeQuestions={roundQuestions(direction, words, all)}
-      session={classMistakeSource(practiceKey)}
+      session={classMistakeSource(roundKey)}
       context={lesson.label}
       contextLang="ru"
       part={parts.length > 1 ? romanNumeral(index + 1) : undefined}
       back={classPath(lesson.id)}
       exitLabel={t.classBackToLesson}
-      saveScore={(score) => saveClassPractice(practiceKey, score)}
+      saveScore={(score) => savePractice('class', roundKey, score)}
     />
   );
 }
@@ -178,7 +141,7 @@ export function StoryTranslationPage() {
         replace
       />
     );
-  const practiceKey = storyPracticeKey(story.id, direction, index + 1);
+  const roundKey = practiceKey(story.id, direction, index + 1);
   return (
     <TranslationRound
       key={`${story.id}:${direction}:${index}`}
@@ -190,7 +153,7 @@ export function StoryTranslationPage() {
       part={parts.length > 1 ? romanNumeral(index + 1) : undefined}
       back={storyPath(story)}
       exitLabel={t.readingBackToStory}
-      saveScore={(score) => saveStoryPractice(practiceKey, score)}
+      saveScore={(score) => savePractice('story', roundKey, score)}
     />
   );
 }

@@ -15,11 +15,7 @@ export type CharGroup = {
 };
 
 // One character of an HSK level (English meaning, as on the HSK pages).
-export type HskChar = {
-  c: string;
-  py: string;
-  en: string;
-};
+export type HskChar = CharEntry;
 
 // One word of an HSK level; may contain characters from outside the level's list.
 export type HskWord = {

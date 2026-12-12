@@ -4,8 +4,9 @@ import { OPTIONS } from '@/entities/practice/model/types.ts';
 import type { ChoiceQuestion, Rng } from '@/entities/practice/model/types.ts';
 import { choice, pick, shuffle } from '@/entities/practice/model/random.ts';
 import { toneVariants } from '@/entities/practice/model/pinyin.ts';
+import { formatReveal } from '@/entities/practice/model/reveal.ts';
 
-const reveal = (e: HskChar) => `${e.c} · ${e.py} — ${e.en}`;
+const reveal = (e: HskChar) => formatReveal(e.c, e.py, e.en);
 
 // Character → meaning. Distractors come from the lesson first, then from the whole level.
 export function meaningQuiz(

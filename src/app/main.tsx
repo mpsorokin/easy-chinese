@@ -4,6 +4,7 @@ import { RouterProvider } from 'react-router/dom';
 import ThemeProvider from '@/app/theme/ThemeProvider.tsx';
 import '@/app/styles/base.css';
 import { migratePrefix } from '@/shared/lib/index.ts';
+import { STORAGE_PREFIX } from '@/shared/config/index.ts';
 import { reloadOnce } from '@/shared/lib/index.ts';
 import { router } from '@/app/router.tsx';
 import { registerSW } from 'virtual:pwa-register';
@@ -14,7 +15,7 @@ import {
 } from '@/features/install-app/index.ts';
 
 // Storage prefix was renamed from `propis:` to `hanzi:`; carry over existing data.
-migratePrefix('propis:', 'hanzi:');
+migratePrefix('propis:', STORAGE_PREFIX);
 
 // A chunk of an older build is gone after an update: reload into the new version. If it
 // can't (it just did), the error reaches the router's error page instead.

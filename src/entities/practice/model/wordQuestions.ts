@@ -12,8 +12,9 @@ import {
   toneVariants,
   wordSyllables,
 } from '@/entities/practice/model/pinyin.ts';
+import { formatReveal } from '@/entities/practice/model/reveal.ts';
 
-const wordReveal = (w: HskWord) => `${w.w} · ${w.py} — ${w.en}`;
+const wordReveal = (w: HskWord) => formatReveal(w.w, w.py, w.en);
 
 export const PICK_TILES = { min: 5, max: 7 } as const;
 
@@ -234,7 +235,7 @@ export function sentenceQuiz(
         blanks: l.chars.map((_, k) => k),
         tiles: shuffle([...l.chars, ...extra], rng),
         tileLang: 'zh',
-        reveal: `${zh} · ${l.py} — ${l.en}`,
+        reveal: formatReveal(zh, l.py, l.en),
         audio: { text: zh, afterAnswer: true },
       };
     });

@@ -3,7 +3,7 @@ import {
   DEFAULT_PRINT_OPTIONS,
   normalizePrintOptions,
   worksheetFileName,
-} from '@/features/worksheet/model/printOptions.ts';
+} from '@/pages/hsk-level/model/printOptions.ts';
 
 describe('normalizePrintOptions', () => {
   it('keeps valid options', () => {
