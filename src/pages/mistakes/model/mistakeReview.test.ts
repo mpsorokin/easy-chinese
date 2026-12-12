@@ -10,6 +10,7 @@ import {
 } from '@/entities/practice/index.ts';
 import {
   buildMistakesReview,
+  isLiveRound,
   reviewRounds,
   reviewSummary,
   sessionKey,
@@ -184,6 +185,55 @@ describe('reviewRounds', () => {
         .filter((mode) => ['mixed', 'meaning', 'listening'].includes(mode))
         .map((mode) => [mode, mode === 'mixed' ? 3 : 2]),
     );
+  });
+
+  it('drops a saved round whose questions left were all reviewed elsewhere', () => {
+    let mistakes: Mistakes | undefined;
+    for (const [id, word] of [
+      ['a:0', '电脑'],
+      ['a:1', '书'],
+    ] as const)
+      mistakes = recordMistake(
+        mistakes,
+        choice(word),
+        id,
+        'class:1:zh-en:1',
+        'wrong',
+        123,
+      );
+    const round = buildMistakesReview(mistakes, 'mixed', 'class:1');
+    // The first question answered in the mixed round, the second closed in another mode.
+    mistakes = recordMistake(
+      mistakes,
+      round[0]!,
+      'b:0',
+      undefined,
+      'right',
+      124,
+    );
+    const saved = {
+      questions: round,
+      answers: [{ right: true, reveal: '' }],
+      at: 0,
+    };
+    expect(isLiveRound(saved, mistakes)).toBe(true);
+    const closed = recordMistake(
+      mistakes,
+      round[1]!,
+      'c:0',
+      undefined,
+      'right',
+      125,
+    );
+    expect(isLiveRound(saved, closed)).toBe(false);
+    expect(
+      reviewRounds(
+        reviewSummary(closed, 'class:1').counts,
+        { [sessionKey('mixed', '1')]: saved },
+        '1',
+        closed,
+      ),
+    ).toEqual([]);
   });
 
   it('offers nothing without mistakes or saved rounds', () => {

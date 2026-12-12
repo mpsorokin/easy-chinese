@@ -42,6 +42,7 @@ export default function QuizPage({
   manualNext,
   trackActivity = true,
   mistakes = false,
+  canResume,
 }: {
   session: string;
   title: ReactNode;
@@ -60,11 +61,13 @@ export default function QuizPage({
   trackActivity?: boolean;
   // Class lesson rounds only: record mistakes under `session` and offer Add to Mistakes.
   mistakes?: boolean;
+  // Whether a saved round is still worth resuming; otherwise a new one starts.
+  canResume?: (saved: NonNullable<ReturnType<typeof loadQuiz>>) => boolean;
 }) {
   const navigate = useNavigate();
   const [round, setRound] = useState(() => {
     const saved = loadQuiz(session);
-    if (!saved) return startRound(build);
+    if (!saved || (canResume && !canResume(saved))) return startRound(build);
     return { ...saved, roundId: saved.roundId ?? newRoundId() };
   });
   const { questions, roundId, answers, pendingReveal } = round;

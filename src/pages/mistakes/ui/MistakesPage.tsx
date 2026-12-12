@@ -30,6 +30,7 @@ import { WriteIcon } from '@/shared/ui/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 import {
   buildMistakesReview,
+  isLiveRound,
   reviewRounds,
   reviewSummary,
   sessionKey,
@@ -78,6 +79,7 @@ function Mistakes({
         build={() =>
           buildMistakesReview(getProgress().mistakes, format, source)
         }
+        canResume={(saved) => isLiveRound(saved, getProgress().mistakes)}
       />
     );
   }
@@ -142,7 +144,12 @@ function MistakesList({ scope }: { scope: MistakesScope }) {
     () => reviewSummary(progress.mistakes, source),
     [progress.mistakes, source],
   );
-  const rounds = reviewRounds(counts, loadSessions().quiz, session);
+  const rounds = reviewRounds(
+    counts,
+    loadSessions().quiz,
+    session,
+    progress.mistakes,
+  );
   const mixed = rounds.find(({ mode }) => mode === 'mixed');
   const formats = rounds.filter(({ mode }) => mode !== 'mixed');
   const total = rows.reduce((sum, { count }) => sum + count, 0);
