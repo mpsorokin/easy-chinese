@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { yan } from '@/entities/radical/data/yan.ts';
@@ -43,7 +49,7 @@ it('lists the radicals and links to each one', () => {
   expect(link.getAttribute('href')).toBe(radicalPath(yan.id));
   expect(link.textContent).toContain(yan.py);
   expect(link.textContent).toContain(t.radicalCharCount(yan.chars.length));
-  expect(screen.getByText(t.exercisesDone(0, 4))).toBeTruthy();
+  expect(within(link).getByText(t.exercisesDone(0, 4))).toBeTruthy();
   expect(link.className).not.toContain('done');
 });
 
