@@ -6,7 +6,7 @@ import {
 import { classPath } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
-import { classCatalogCopy } from '../model/classCatalogCopy.ts';
+import { classCatalogCopy } from '@/entities/class-catalog/index.ts';
 import ClassCover from './ClassCover.tsx';
 import ClassProgressBackup from './ClassProgressBackup.tsx';
 

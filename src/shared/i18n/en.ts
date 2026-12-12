@@ -53,7 +53,7 @@ export const t = {
     iosEnd: 'Share, then “Add to Home Screen”.',
     dismiss: 'Not now',
   },
-  currentLesson: 'Current lesson',
+  latestClass: 'Latest class',
   openLesson: 'Open lesson',
   viewCourse: 'View course',
   myClasses: 'My Classes',
