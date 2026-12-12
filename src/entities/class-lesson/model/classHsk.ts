@@ -1,4 +1,8 @@
-import { HSK1_LEVEL, HSK2_WORDS } from '@/entities/hanzi/@x/class-lesson.ts';
+import {
+  HSK1_LEVEL,
+  HSK2_WORDS,
+  HSK3_WORDS,
+} from '@/entities/hanzi/@x/class-lesson.ts';
 import {
   classLessons,
   type ClassLesson,
@@ -27,6 +31,7 @@ export function classVocabularyWords(lesson: ClassLesson): string[] {
 const HSK_WORDS = [
   { id: '1', words: HSK1_LEVEL.words.map(({ w }) => w) },
   { id: '2', words: HSK2_WORDS },
+  { id: '3', words: HSK3_WORDS },
 ];
 
 export type ClassHskCoverage = {

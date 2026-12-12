@@ -39,7 +39,11 @@ const first = lesson(
 | **你** | nǐ | ты |
 | 不是 | bú shì | не |`,
 );
-const second = lesson(2, `| **白色** | báisè | белый |`);
+const second = lesson(
+  2,
+  `| **白色** | báisè | белый |
+| **公园** | gōngyuán | парк |`,
+);
 
 describe('classVocabularyWords', () => {
   it('takes the bold words of the vocabulary tables once', () => {
@@ -50,10 +54,11 @@ describe('classVocabularyWords', () => {
 describe('classHskCoverage', () => {
   it('counts the class words found in each HSK list', () => {
     expect(classHskCoverage([first, second])).toEqual({
-      words: 4,
+      words: 5,
       levels: [
         { id: '1', found: 1, total: 300 },
         { id: '2', found: 2, total: 200 },
+        { id: '3', found: 1, total: 500 },
       ],
     });
   });
