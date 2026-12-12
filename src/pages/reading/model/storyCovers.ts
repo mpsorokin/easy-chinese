@@ -11,6 +11,7 @@ import travel from '@/shared/art/lesson/exercises/travel.webp';
 import speaking from '@/shared/art/lesson/level/speaking.webp';
 import leisure from '@/shared/art/lesson/level/leisure.webp';
 import activities from '@/shared/art/lesson/level/activities.webp';
+import thaiTemple from '@/shared/art/lesson/lesson-3/thai-temple.webp';
 import keys from '@/shared/art/reading/where-are-my-keys.webp';
 import umbrella from '@/shared/art/reading/it-started-raining.webp';
 import books from '@/shared/art/reading/at-the-library.webp';
@@ -57,6 +58,7 @@ const covers = new Map([
   ['a-trip-to-thailand', travel],
   ['a-week-in-da-nang', leisure],
   ['a-month-in-phuket', activities],
+  ['a-week-in-pattaya', thaiTemple],
 ]);
 
 export const storyCover = (id: string) => covers.get(id) ?? shopping;
