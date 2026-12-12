@@ -179,13 +179,19 @@ export async function goOn(
 }
 
 // Answers a whole round; `rights[i]` says whether question i is answered rightly
-// (default: all right). The first question is read from the seeded session.
+// (default: all right). The questions are read from the saved session; pass `seeded` for a
+// round seeded with no answers: the page drops such a round from storage as soon as it
+// opens (sessionStore.ts keeps a round once it has an answer), so it cannot be read back.
 export async function answerRound(
   page: Page,
   key: string,
-  { rights, manual = false }: { rights?: boolean[]; manual?: boolean } = {},
+  {
+    rights,
+    manual = false,
+    seeded,
+  }: { rights?: boolean[]; manual?: boolean; seeded?: Question[] } = {},
 ) {
-  let questions = await savedQuestions(page, key);
+  let questions = seeded ?? (await savedQuestions(page, key));
   if (!questions) throw new Error(`no saved round under ${key}`);
   for (let i = 0; i < questions.length; i++) {
     await expect(
