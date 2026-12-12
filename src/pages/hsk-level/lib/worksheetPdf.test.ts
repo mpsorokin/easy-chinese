@@ -4,12 +4,12 @@ import { PDFDocument } from 'pdf-lib';
 import type { CharacterJson } from 'hanzi-writer';
 import { hskEntry, wordsWith } from '@/entities/hanzi/model/hsk.ts';
 import { charPack } from '@/entities/hanzi/lib/charPack.ts';
-import { buildWorksheetPdf } from '@/features/worksheet/lib/worksheetPdf.ts';
+import { buildWorksheetPdf } from '@/pages/hsk-level/lib/worksheetPdf.ts';
 import type {
   RenderText,
   WorksheetRow,
-} from '@/features/worksheet/lib/worksheetPdf.ts';
-import type { PrintOptions } from '@/features/worksheet/model/printOptions.ts';
+} from '@/pages/hsk-level/lib/worksheetPdf.ts';
+import type { PrintOptions } from '@/pages/hsk-level/model/printOptions.ts';
 import { t } from '@/shared/i18n/en.ts';
 
 // renderText runs in the browser (canvas); a 1x1 PNG stands in for it here.

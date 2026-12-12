@@ -11,7 +11,7 @@ import {
 } from '@/shared/config/index.ts';
 import {
   classMistakeSource,
-  classPracticeKey,
+  practiceKey,
   pendingMistakes,
   useProgress,
 } from '@/entities/practice/index.ts';
@@ -98,7 +98,7 @@ export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
         tiles={parts.flatMap((_, index) => {
           const part = index + 1;
           return modes.map((mode, modeIndex) => {
-            const key = classPracticeKey(lesson.id, mode, part);
+            const key = practiceKey(lesson.id, mode, part);
             return {
               key,
               ...exerciseTile(

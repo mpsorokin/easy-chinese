@@ -1,11 +1,12 @@
 import { useLayoutEffect, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { usePersistentState } from '@/shared/lib/index.ts';
+import { STORAGE_PREFIX } from '@/shared/config/index.ts';
 import { createStore } from '@/shared/lib/index.ts';
 import { normalizeTheme, ThemeContext } from '@/shared/lib/index.ts';
 import type { ThemePreference } from '@/shared/lib/index.ts';
 
-const store = createStore<{ theme: ThemePreference }>('hanzi:');
+const store = createStore<{ theme: ThemePreference }>(STORAGE_PREFIX);
 const systemScheme = '(prefers-color-scheme: dark)';
 const prefersDark = () => window.matchMedia(systemScheme).matches;
 

@@ -3,6 +3,7 @@ import {
   exportClassProgress,
   importClassProgress,
 } from '@/pages/my-classes/model/classProgressBackup.ts';
+import { t } from '@/shared/i18n/index.ts';
 import ClassHskCoverage from './ClassHskCoverage.tsx';
 
 export default function ClassProgressBackup() {
@@ -19,9 +20,9 @@ export default function ClassProgressBackup() {
       link.download = `my-classes-progress-${new Date().toISOString().slice(0, 10)}.json`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setMessage('Progress exported.');
+      setMessage(t.classBackup.exported);
     } catch {
-      setMessage('Could not export progress. Please check browser storage.');
+      setMessage(t.classBackup.exportFailed);
     }
   }
 
@@ -29,11 +30,9 @@ export default function ClassProgressBackup() {
     if (!file) return;
     try {
       importClassProgress(await file.text());
-      setMessage('Progress imported. Best scores and mistakes were combined.');
+      setMessage(t.classBackup.imported);
     } catch {
-      setMessage(
-        'Could not import progress. Check that this is a valid My Classes backup.',
-      );
+      setMessage(t.classBackup.importFailed);
     }
     if (input.current) input.current.value = '';
   }
@@ -42,10 +41,10 @@ export default function ClassProgressBackup() {
     <div className="class-backup">
       <div className="class-backup-actions">
         <button type="button" onClick={download}>
-          Export progress
+          {t.classBackup.export}
         </button>
         <button type="button" onClick={() => input.current?.click()}>
-          Import progress
+          {t.classBackup.import}
         </button>
         <input
           ref={input}
@@ -55,10 +54,7 @@ export default function ClassProgressBackup() {
           onChange={(event) => void upload(event.target.files?.[0])}
         />
       </div>
-      <p>
-        Save or transfer your class stars and review queue. Import keeps your
-        best scores and completed repetitions.
-      </p>
+      <p>{t.classBackup.description}</p>
       <ClassHskCoverage />
       {message && <p role="status">{message}</p>}
     </div>

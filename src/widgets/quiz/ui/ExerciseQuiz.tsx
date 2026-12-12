@@ -1,0 +1,38 @@
+import {
+  buildQuiz,
+  saveExercise,
+  type QuizId,
+  type QuizInput,
+} from '@/entities/practice/index.ts';
+import QuizPage from '@/widgets/quiz/ui/QuizPage.tsx';
+
+// One quiz exercise of a topic, a lesson part or a radical. The unfinished round is kept
+// under '<progressKey>:<exercise>', the best grade under progressKey.
+// Give it a key that changes with the route so that back/forward start a new quiz.
+export default function ExerciseQuiz({
+  progressKey,
+  exercise,
+  input,
+  title,
+  back,
+  exitLabel,
+}: {
+  progressKey: string;
+  exercise: QuizId;
+  // Built lazily: only a new round needs it, a resumed one has its questions.
+  input: () => QuizInput;
+  title: string;
+  back: string;
+  exitLabel?: string;
+}) {
+  return (
+    <QuizPage
+      session={`${progressKey}:${exercise}`}
+      title={title}
+      back={back}
+      exitLabel={exitLabel}
+      build={() => buildQuiz(exercise, input())}
+      onFinish={(grade) => saveExercise(progressKey, exercise, grade)}
+    />
+  );
+}

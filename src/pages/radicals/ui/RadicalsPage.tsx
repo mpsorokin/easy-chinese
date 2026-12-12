@@ -21,6 +21,7 @@ import {
 } from '@/widgets/lesson-cards/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
+import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
 import {
   radicalPath,
   radicalQuizPath,
@@ -69,6 +70,8 @@ function RadicalCard({ r }: { r: Radical }) {
     </li>
   );
 }
+
+const speechAvailable = canSpeak();
 
 function RadicalList() {
   return (
@@ -133,6 +136,17 @@ function RadicalView({ r }: { r: Radical }) {
               <span className="radical-parts" lang="zh-Hans">
                 {decomposition(r, e)}
               </span>
+              {speechAvailable && (
+                <button
+                  type="button"
+                  className="radical-audio"
+                  lang="en"
+                  onClick={() => speakChinese(e.c)}
+                  aria-label={t.listenCharacter(e.c)}
+                >
+                  <WriteIcon name="volume" />
+                </button>
+              )}
             </LessonCharCard>
           ))}
         </div>

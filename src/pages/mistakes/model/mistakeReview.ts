@@ -10,6 +10,8 @@ import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import {
   OPTIONS,
   isMistakeMode,
+  mistakeModes,
+  type Sessions,
   listenQuiz,
   pendingMistakes,
   pickQuiz,
@@ -115,6 +117,49 @@ function groupReviews(mistakes: Mistakes | undefined, scope: string) {
     groups.set(entry.item, group);
   }
   return groups;
+}
+
+// Class reviews keep their old session keys ('mistakes:3:mixed'); stories add theirs.
+export const sessionKey = (mode: MistakeMode, session: string) =>
+  `mistakes:${session}:${mode}`;
+
+type SavedRound = Sessions['quiz'][string];
+
+// Whether a saved review round still has something to review: a question left to answer
+// whose mistake is still pending. The others were closed meanwhile in another mode or tab.
+export function isLiveRound(
+  saved: SavedRound,
+  mistakes: Mistakes | undefined,
+): boolean {
+  const left = saved.questions.slice(saved.answers.length);
+  return (
+    !left.length ||
+    left.some(
+      ({ reviewId }) =>
+        reviewId === undefined ||
+        (mistakes?.[reviewId] !== undefined &&
+          mistakes[reviewId].reviewedAt === undefined),
+    )
+  );
+}
+
+// The review rounds to offer, in mode order: those with mistakes to review and those left
+// unfinished (counted by their saved questions). A round with nothing left to review is
+// not offered for resuming.
+export function reviewRounds(
+  counts: ReadonlyMap<MistakeMode, number>,
+  quiz: Sessions['quiz'],
+  session: string,
+  mistakes?: Mistakes,
+) {
+  return mistakeModes.flatMap((mode) => {
+    const stored = quiz[sessionKey(mode, session)];
+    const saved = stored && isLiveRound(stored, mistakes) ? stored : undefined;
+    const count = counts.get(mode) ?? 0;
+    return saved || count
+      ? [{ mode, saved, count: saved?.questions.length ?? count }]
+      : [];
+  });
 }
 
 export function reviewSummary(mistakes: Mistakes | undefined, scope: string) {

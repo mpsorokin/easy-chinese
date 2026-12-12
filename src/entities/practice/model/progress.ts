@@ -10,6 +10,7 @@ import type { SrsEntry } from '@/entities/practice/model/srs.ts';
 import { isDaily } from '@/entities/practice/model/daily.ts';
 import type { Daily } from '@/entities/practice/model/daily.ts';
 
+import { isCount, isRecord } from '@/shared/lib/index.ts';
 import { normalizeMistakes } from '@/entities/practice/model/mistakes.ts';
 import type { Mistakes } from '@/entities/practice/model/mistakes.ts';
 
@@ -89,12 +90,6 @@ const SRS_KEY = /^\p{Script=Han}{1,8}$/u;
 export const isSrsKey = (item: string) => SRS_KEY.test(item);
 
 const SINGLE_CHAR = /^.$/u;
-
-const isCount = (x: unknown): x is number =>
-  typeof x === 'number' && Number.isInteger(x) && x >= 0;
-
-const isRecord = (x: unknown): x is Record<string, unknown> =>
-  x !== null && typeof x === 'object';
 
 // The valid entries of a stored map: keys that pass `keyOk`, values that normalize.
 // Undefined when raw is not an object or nothing in it is valid.
@@ -218,14 +213,12 @@ export function migrateBestGrades(best: BestGrades): Progress {
   return { version: 2, chars, lessons: {} };
 }
 
-export const classPracticeKey = (
-  lesson: number,
-  direction: string,
-  part: number,
-) => `${lesson}:${direction}:${part}`;
+// Word practice rounds belong to a class lesson or to a story; each keeps its best scores
+// in its own map (classPractice / storyPractice), keyed by practiceKey.
+export type PracticeKind = 'class' | 'story';
 
-export const storyPracticeKey = (
-  story: string,
+export const practiceKey = (
+  owner: number | string,
   direction: string,
   part: number,
-) => `${story}:${direction}:${part}`;
+) => `${owner}:${direction}:${part}`;

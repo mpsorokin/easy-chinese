@@ -13,6 +13,7 @@ import {
 } from '@/entities/class-lesson/model/classTranslation.ts';
 import { classWritingQuestions } from '@/entities/class-lesson/model/classWriting.ts';
 import { classPronunciationQuestions } from '@/entities/class-lesson/model/classPronunciation.ts';
+import { seeded } from '@/shared/lib/testRng.ts';
 
 const lesson = parseClassLesson(
   1,
@@ -90,6 +91,12 @@ describe('classTranslationQuestions', () => {
         direction === 'en-zh' ? word.w : word.en,
       );
     }
+  });
+
+  it('builds the same round from the same random source', () => {
+    const round = (seed: number) =>
+      classTranslationQuestions(words, 'zh-en', words, seeded(seed));
+    expect(round(7)).toEqual(round(7));
   });
 
   it('lets every Chinese option be heard in English → Chinese', () => {

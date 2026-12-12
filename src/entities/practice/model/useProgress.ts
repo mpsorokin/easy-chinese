@@ -1,4 +1,5 @@
-import { useMemo, useSyncExternalStore } from 'react';
+import { useMemo } from 'react';
+import { useStoredValue } from '@/shared/lib/index.ts';
 import {
   PASS_GRADE,
   bestGrades,
@@ -7,20 +8,21 @@ import {
   XP,
   recordAnswer,
   recordAttempt,
-  recordClassPractice,
-  recordStoryPractice,
+  recordPractice,
   recordJourney,
   recordLesson,
   reward,
 } from '@/entities/practice/model/progressUpdates.ts';
-import type { AttemptResult } from '@/entities/practice/model/progress.ts';
+import type {
+  AttemptResult,
+  PracticeKind,
+} from '@/entities/practice/model/progress.ts';
 import { recordMistake } from '@/entities/practice/model/mistakes.ts';
 import type { Question } from '@/entities/practice/model/types.ts';
 import type { ExerciseId } from '@/entities/practice/model/types.ts';
 import type { Grade } from '@/entities/practice/model/grading.ts';
 import {
-  getProgress,
-  subscribeProgress,
+  progressValue,
   updateProgress,
 } from '@/entities/practice/model/progressStore.ts';
 
@@ -30,7 +32,7 @@ import {
 // functions below are plain functions, so a page that only saves results does not render
 // again on every answer.
 export function useProgress() {
-  const progress = useSyncExternalStore(subscribeProgress, getProgress);
+  const progress = useStoredValue(progressValue);
   const best = useMemo(() => bestGrades(progress), [progress]);
   return { progress, best };
 }
@@ -103,12 +105,7 @@ export function saveStoryRead(key: string) {
   );
 }
 
-// The best score of a class practice round.
-export function saveClassPractice(key: string, score: number) {
-  updateProgress((p) => recordClassPractice(p, key, score));
-}
-
-// The best score of a story practice round.
-export function saveStoryPractice(key: string, score: number) {
-  updateProgress((p) => recordStoryPractice(p, key, score));
+// The best score of a class or story practice round.
+export function savePractice(kind: PracticeKind, key: string, score: number) {
+  updateProgress((p) => recordPractice(p, kind, key, score));
 }

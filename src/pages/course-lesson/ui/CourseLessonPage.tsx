@@ -1,12 +1,7 @@
 import { Link, Navigate, useNavigate } from 'react-router';
-import {
-  courseParts,
-  courseWords,
-  isExerciseReady,
-  storySteps,
-} from '@/entities/course/index.ts';
+import { isExerciseReady } from '@/entities/course/index.ts';
+import { lessonOverview } from '@/pages/course-lesson/model/lessonOverview.ts';
 import { storiesForLesson, storyPath } from '@/entities/story/index.ts';
-import { availableExercises } from '@/entities/practice/index.ts';
 import type { ExerciseId } from '@/entities/practice/index.ts';
 import {
   courseLessonKey,
@@ -47,21 +42,11 @@ export default function CourseLessonPage() {
   if (!level) return <Navigate to="/" replace />;
   if (!lesson) return <Navigate to={levelLessonsPath(level.id)} replace />;
 
-  // Practice in short parts, each with the exercises of a topic lesson. A part keeps its
-  // number (it is in the links and progress keys) even if an empty part before it is skipped.
-  const parts = courseParts(lesson)
-    .map((p, i) => ({ part: i + 1, chars: p.map((c) => c.c) }))
-    .filter(({ chars }) => chars.length > 0);
-
+  const { parts, total, available, steps, savedStep } = lessonOverview(
+    lesson,
+    storedStep,
+  );
   const levelTitle = t.levelTitle(level.id);
-  const total = lesson.exercises.length;
-  const available = lesson.exercises.filter((exercise) =>
-    isExerciseReady(lesson, exercise),
-  ).length;
-  // A saved step past the end (the dialogues changed since) starts over.
-  const steps = storySteps(lesson).length;
-  const savedStep =
-    storedStep !== undefined && storedStep <= steps ? storedStep : undefined;
   const stories = level.id === COURSE_LEVEL ? storiesForLesson(lesson.id) : [];
 
   return (
@@ -199,13 +184,7 @@ export default function CourseLessonPage() {
 
       {parts.length > 0 && (
         <div id="course-practice" tabIndex={-1}>
-          {parts.map(({ part, chars }) => {
-            // A part's words are all multi-character (see courseWords).
-            const hasWords = courseWords(lesson, part).length > 0;
-            const practice = availableExercises({
-              hasWords,
-              hasMultiWords: hasWords,
-            });
+          {parts.map(({ part, chars, exercises }) => {
             return (
               <LessonExerciseCards
                 key={part}
@@ -217,7 +196,7 @@ export default function CourseLessonPage() {
                     </span>
                   </>
                 }
-                exercises={practice}
+                exercises={exercises}
                 art={coursePracticeArt}
                 results={lessonResults(
                   progress,

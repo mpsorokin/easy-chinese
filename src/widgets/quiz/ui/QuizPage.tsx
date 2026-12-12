@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router';
+import { Navigate, useNavigate } from 'react-router';
 import {
   clearQuiz,
   loadQuiz,
@@ -11,7 +11,7 @@ import {
   type QuizAnswer,
 } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { ThemeControl } from '@/features/toggle-theme/index.ts';
+import QuizHeader from '@/widgets/quiz/ui/QuizHeader.tsx';
 import QuizRunner from '@/widgets/quiz/ui/QuizRunner.tsx';
 
 // getRandomValues is also available on plain HTTP on the local network.
@@ -42,6 +42,7 @@ export default function QuizPage({
   manualNext,
   trackActivity = true,
   mistakes = false,
+  canResume,
 }: {
   session: string;
   title: ReactNode;
@@ -60,11 +61,13 @@ export default function QuizPage({
   trackActivity?: boolean;
   // Class lesson rounds only: record mistakes under `session` and offer Add to Mistakes.
   mistakes?: boolean;
+  // Whether a saved round is still worth resuming; otherwise a new one starts.
+  canResume?: (saved: NonNullable<ReturnType<typeof loadQuiz>>) => boolean;
 }) {
   const navigate = useNavigate();
   const [round, setRound] = useState(() => {
     const saved = loadQuiz(session);
-    if (!saved) return startRound(build);
+    if (!saved || (canResume && !canResume(saved))) return startRound(build);
     return { ...saved, roundId: saved.roundId ?? newRoundId() };
   });
   const { questions, roundId, answers, pendingReveal } = round;
@@ -82,20 +85,13 @@ export default function QuizPage({
         'app page-frame quiz-page' + (className ? ` ${className}` : '')
       }
     >
-      <header className="quiz-head">
-        <Link className="quiz-close" to={back} aria-label={exitLabel}>
-          {closeIcon}
-        </Link>
-        {subtitle ? (
-          <div>
-            {subtitle}
-            <h1>{title}</h1>
-          </div>
-        ) : (
-          <h1>{title}</h1>
-        )}
-        <ThemeControl />
-      </header>
+      <QuizHeader
+        title={title}
+        back={back}
+        exitLabel={exitLabel}
+        subtitle={subtitle}
+        closeIcon={closeIcon}
+      />
       {instructions}
       <QuizRunner
         key={roundId}

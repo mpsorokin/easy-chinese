@@ -1,8 +1,7 @@
-import { Link, Navigate, useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import { wordWriteQuestion } from '@/entities/practice/index.ts';
-import { WriteWordQuestion } from '@/widgets/quiz/index.ts';
-import { ThemeControl } from '@/features/toggle-theme/index.ts';
+import { QuizHeader, WriteWordQuestion } from '@/widgets/quiz/index.ts';
 import { WordWritingHistory } from '@/features/word-writing/index.ts';
 import { useWordWritingJournals } from '@/entities/word-writing/index.ts';
 import { t } from '@/shared/i18n/index.ts';
@@ -18,17 +17,11 @@ export default function VocabularyWritingPage() {
 
   return (
     <main className="app page-frame quiz-page">
-      <header className="quiz-head">
-        <Link
-          className="quiz-close"
-          to={vocabularyPath}
-          aria-label={t.vocabulary}
-        >
-          {t.quizExit}
-        </Link>
-        <h1>{t.quizWriteWord}</h1>
-        <ThemeControl />
-      </header>
+      <QuizHeader
+        title={t.quizWriteWord}
+        back={vocabularyPath}
+        exitLabel={t.vocabulary}
+      />
       <div className="quiz">
         <WriteWordQuestion key={entry.w} q={wordWriteQuestion(entry)} />
         <WordWritingHistory journal={journals[entry.w]} />

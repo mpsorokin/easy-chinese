@@ -1,16 +1,16 @@
-// localStorage keys owned by the HSK character list (same `hanzi:` prefix as the rest of the app).
-import type { PrintOptions } from '@/features/worksheet/model/printOptions.ts';
+// localStorage keys of the characters chosen on an HSK level's list: one selection for
+// printing worksheets, another for the Write tool.
+import { STORAGE_PREFIX } from '@/shared/config/index.ts';
 import { createStore } from '@/shared/lib/index.ts';
 
-type HskStorage = {
+type SelectionStorage = {
   hskSelection: string[]; // characters chosen on the HSK 1 list
-  printOptions: PrintOptions; // worksheet settings of the print dialog
 } & Record<
   `hskSelection:${string}` | `hskWritingSelection:${string}`,
   string[]
 >;
 
-export const hskStore = createStore<HskStorage>('hanzi:');
+export const hskStore = createStore<SelectionStorage>(STORAGE_PREFIX);
 
 // Selection of a level's list: the Write tool keeps its own one, apart from Print.
 export const hskSelectionKey = (level: string, writingOnly: boolean) =>

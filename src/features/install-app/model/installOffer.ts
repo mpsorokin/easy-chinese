@@ -5,6 +5,7 @@
 // caught from the start (src/app/main.tsx) and kept here until the Home card uses it.
 // Safari has no such event: on iPhone and iPad the app is added by hand from the Share menu.
 import { createStore } from '@/shared/lib/index.ts';
+import { STORAGE_PREFIX } from '@/shared/config/index.ts';
 
 export type InstallOfferEvent = Event & {
   prompt: () => Promise<void>;
@@ -92,6 +93,6 @@ export const installMode = ({
 
 // "Not now" on the card is remembered, so it is not offered again.
 export const installStore = createStore<{ installCardDismissed: boolean }>(
-  'hanzi:',
+  STORAGE_PREFIX,
 );
 export const normalizeDismissed = (raw: unknown): boolean => raw === true;

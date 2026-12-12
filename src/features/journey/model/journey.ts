@@ -4,6 +4,9 @@
 import { COURSE_LESSONS } from '@/entities/course/index.ts';
 import { courseParts, storySteps } from '@/entities/course/index.ts';
 import type { CourseLesson } from '@/entities/course/index.ts';
+import { extraEntry, hskEntry } from '@/entities/hanzi/index.ts';
+import type { HskChar, HskWord } from '@/entities/hanzi/index.ts';
+import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import type { Grade } from '@/entities/practice/index.ts';
 import { dueItems } from '@/entities/practice/index.ts';
 import {
@@ -155,8 +158,20 @@ export const isDone = (s: NodeStatus) =>
 export const REVIEW_MIN = 3;
 export const REVIEW_MAX = 12;
 
+// What the review asks about an item: a character with its reading, or a word from the
+// app's vocabulary (level, course, classes and stories). A word met only in a story
+// reaches the schedule through a mistakes review.
+export const reviewChar = (c: string): HskChar | undefined =>
+  hskEntry(c) ?? extraEntry(c);
+export const reviewWord = (w: string): HskWord | undefined =>
+  vocabularyEntry(w);
+
+const canReview = (item: string) =>
+  ([...item].length === 1 ? reviewChar(item) : reviewWord(item)) !== undefined;
+
+// The items due that a review can ask about, longest overdue first.
 export const reviewItems = (p: Progress, now: number) =>
-  dueItems(p.srs ?? {}, now);
+  dueItems(p.srs ?? {}, now).filter(canReview);
 
 export const reviewKey = (level: string) => `${level}:review`;
 

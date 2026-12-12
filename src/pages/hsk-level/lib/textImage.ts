@@ -3,7 +3,7 @@
 import type {
   TextImage,
   TextLine,
-} from '@/features/worksheet/lib/worksheetPdf.ts';
+} from '@/pages/hsk-level/lib/worksheetPdf.ts';
 
 const SCALE = 5; // canvas pixels per pt: sharp in print
 const FONT_FAMILY =

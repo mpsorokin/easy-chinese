@@ -68,7 +68,7 @@ test.describe('quiz with a known round', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       `${t.lessonN(1)} · ${t.partN(1)} · ${t.exercises.meaning.title}`,
     );
-    await answerRound(page, KEY);
+    await answerRound(page, KEY, { seeded: questions });
 
     await expect(
       page.getByRole('heading', { name: t.quizDone(3) }),
@@ -91,7 +91,10 @@ test.describe('quiz with a known round', () => {
     page,
   }) => {
     await page.goto(URL);
-    await answerRound(page, KEY, { rights: [true, false, true] });
+    await answerRound(page, KEY, {
+      rights: [true, false, true],
+      seeded: questions,
+    });
     await expect(page.getByText(t.quizScore(2, 3))).toBeVisible();
     await expect(page.locator('.quiz-mistakes')).toContainText(
       questions[1]?.reveal ?? '',
@@ -112,7 +115,7 @@ test.describe('quiz with a known round', () => {
 
   test('again starts a new round', async ({ page }) => {
     await page.goto(URL);
-    await answerRound(page, KEY);
+    await answerRound(page, KEY, { seeded: questions });
     await page.getByRole('button', { name: t.again }).click();
     await expect(counter(page)).toHaveText(/^1 \/ \d+$/);
   });

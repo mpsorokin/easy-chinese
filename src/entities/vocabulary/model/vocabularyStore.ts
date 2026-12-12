@@ -1,5 +1,5 @@
-import { useSyncExternalStore } from 'react';
-import { createStore } from '@/shared/lib/index.ts';
+import { createStore, useStoredValue } from '@/shared/lib/index.ts';
+import { STORAGE_PREFIX } from '@/shared/config/index.ts';
 
 export const wordStatuses = ['new', 'learning', 'known'] as const;
 export type WordStatus = (typeof wordStatuses)[number];
@@ -18,13 +18,12 @@ function normalize(raw: unknown): WordStatuses {
   );
 }
 
-const statuses = createStore<{ vocabulary: WordStatuses }>('hanzi:').key(
+const statuses = createStore<{ vocabulary: WordStatuses }>(STORAGE_PREFIX).key(
   'vocabulary',
   normalize,
 );
 
-export const useWordStatuses = () =>
-  useSyncExternalStore(statuses.subscribe, statuses.get);
+export const useWordStatuses = () => useStoredValue(statuses);
 
 export function setWordStatus(word: string, status: WordStatus) {
   statuses.update((all) => {

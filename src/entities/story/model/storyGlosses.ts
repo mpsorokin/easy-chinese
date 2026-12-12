@@ -184,4 +184,10 @@ export const storyGlosses: readonly HskWord[] = [
   { w: '气氛', py: 'qìfēn', en: 'atmosphere' },
   { w: '享受', py: 'xiǎngshòu', en: 'to enjoy' },
   { w: '想要', py: 'xiǎng yào', en: 'to want' },
+  { w: '芭提雅', py: 'Bātíyǎ', en: 'Pattaya (city)' },
+  { w: '公寓', py: 'gōngyù', en: 'apartment' },
+  { w: '楼下', py: 'lóuxià', en: 'downstairs' },
+  { w: '游泳池', py: 'yóuyǒngchí', en: 'swimming pool' },
+  { w: '炒饭', py: 'chǎofàn', en: 'fried rice' },
+  { w: '普通话', py: 'Pǔtōnghuà', en: 'Mandarin (standard Chinese)' },
 ];

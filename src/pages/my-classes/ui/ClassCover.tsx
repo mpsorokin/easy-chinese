@@ -1,6 +1,7 @@
 import family from '@/shared/art/lesson/level/family.webp';
 import greetings from '@/shared/art/lesson/level/introductions.webp';
 import hills from '@/shared/art/lesson/level/hills.webp';
+import leisure from '@/shared/art/lesson/level/leisure.webp';
 import library from '@/shared/art/lesson/level/library.webp';
 import people from '@/shared/art/lesson/level/people.webp';
 import politeness from '@/shared/art/lesson/level/politeness.webp';
@@ -16,6 +17,7 @@ const covers = new Map([
   [5, work],
   [6, politeness],
   [7, where],
+  [8, leisure],
 ]);
 
 // The picture of a class, on its catalog card and at the top of its page. Catalog cards

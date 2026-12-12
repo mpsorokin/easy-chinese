@@ -5,11 +5,11 @@ import { t } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
 import {
   classMistakeSource,
-  classPracticeKey,
-  classPracticeStars,
-  saveClassPractice,
+  practiceKey,
+  savePractice,
 } from '@/entities/practice/index.ts';
-import { QuizPage } from '@/widgets/quiz/index.ts';
+import PracticeRound from '@/pages/class-translation/ui/PracticeRound.tsx';
+import { partIndex } from '@/pages/class-translation/model/partIndex.ts';
 import {
   classLesson,
   classTranslationParts,
@@ -37,17 +37,14 @@ function ClassWritingRound({
   // Roman numeral of the part, when the lesson is written in several.
   part?: string;
 }) {
-  const practiceKey = classPracticeKey(lesson.id, CLASS_WRITING, partNumber);
+  const roundKey = practiceKey(lesson.id, CLASS_WRITING, partNumber);
   return (
-    <QuizPage
-      session={classMistakeSource(practiceKey)}
+    <PracticeRound
+      session={classMistakeSource(roundKey)}
       title={t.classWriting}
-      subtitle={
-        <p className="class-translation-lesson" lang="ru">
-          {lesson.label}
-          {part && ` · ${part}`}
-        </p>
-      }
+      context={lesson.label}
+      contextLang="ru"
+      part={part}
       instructions={
         <p className="class-translation-instruction">
           {t.classWritingInstruction}
@@ -57,29 +54,18 @@ function ClassWritingRound({
       back={classPath(lesson.id)}
       exitLabel={t.classBackToLesson}
       build={() => classWritingQuestions(words)}
-      trackActivity={false}
-      mistakes
-      resultStars={classPracticeStars}
-      onComplete={(answers) =>
-        saveClassPractice(
-          practiceKey,
-          classPracticeStars(
-            answers.filter((answer) => answer.right).length,
-            answers.length,
-          ),
-        )
-      }
+      saveScore={(score) => savePractice('class', roundKey, score)}
     />
   );
 }
 
 export default function ClassWritingPage() {
-  const { lesson: id, part = '1' } = useParams();
+  const { lesson: id, part } = useParams();
   const lesson = classLesson(id);
   if (!lesson) return <Navigate to={classesPath} replace />;
   const all = classTranslationWords(lesson);
   const parts = classTranslationParts(all);
-  const index = /^[1-9]\d*$/.test(part) ? Number(part) - 1 : -1;
+  const index = partIndex(part);
   const words = parts[index];
   if (!words?.length) return <Navigate to={classPath(lesson.id)} replace />;
   return (

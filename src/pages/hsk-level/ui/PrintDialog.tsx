@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Seg } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { PRINT_ROWS } from '@/features/worksheet/model/printOptions.ts';
-import type { PrintOptions } from '@/features/worksheet/model/printOptions.ts';
+import { PRINT_ROWS } from '@/pages/hsk-level/model/printOptions.ts';
+import type { PrintOptions } from '@/pages/hsk-level/model/printOptions.ts';
 import type { GridKind } from '@/entities/hanzi/index.ts';
 
 const ROW_OPTIONS = PRINT_ROWS.map((n) => [n, String(n)] as const);

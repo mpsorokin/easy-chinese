@@ -12,10 +12,8 @@ import {
   getProgress,
   isMistakeMode,
   loadSessions,
-  mistakeModes,
   useProgress,
   storyMistakeSource,
-  type MistakeMode,
 } from '@/entities/practice/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
@@ -32,13 +30,12 @@ import { WriteIcon } from '@/shared/ui/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 import {
   buildMistakesReview,
+  isLiveRound,
+  reviewRounds,
   reviewSummary,
+  sessionKey,
 } from '@/pages/mistakes/model/mistakeReview.ts';
 import '@/pages/mistakes/ui/mistakes.css';
-
-// Class reviews keep their old session keys ('mistakes:3:mixed'); stories add theirs.
-const sessionKey = (mode: MistakeMode, session: string) =>
-  `mistakes:${session}:${mode}`;
 
 // Where the mistakes of one class or one story are reviewed.
 type MistakesScope = {
@@ -82,6 +79,7 @@ function Mistakes({
         build={() =>
           buildMistakesReview(getProgress().mistakes, format, source)
         }
+        canResume={(saved) => isLiveRound(saved, getProgress().mistakes)}
       />
     );
   }
@@ -146,14 +144,12 @@ function MistakesList({ scope }: { scope: MistakesScope }) {
     () => reviewSummary(progress.mistakes, source),
     [progress.mistakes, source],
   );
-  const { quiz } = loadSessions();
-  const rounds = mistakeModes.flatMap((mode) => {
-    const saved = quiz[sessionKey(mode, session)];
-    const count = counts.get(mode) ?? 0;
-    return saved || count
-      ? [{ mode, saved, count: saved?.questions.length ?? count }]
-      : [];
-  });
+  const rounds = reviewRounds(
+    counts,
+    loadSessions().quiz,
+    session,
+    progress.mistakes,
+  );
   const mixed = rounds.find(({ mode }) => mode === 'mixed');
   const formats = rounds.filter(({ mode }) => mode !== 'mixed');
   const total = rows.reduce((sum, { count }) => sum + count, 0);

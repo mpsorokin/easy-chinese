@@ -1,6 +1,5 @@
 // The "Write the word" journal of every word, stored under `hanzi:wordWriting` and shared
 // by every reader of the tab (see storage.ts).
-import { useSyncExternalStore } from 'react';
 import {
   openWriting,
   updateWriting,
@@ -11,11 +10,16 @@ import {
   type WritingAction,
   type WritingPosition,
 } from '@/entities/word-writing/model/wordWriting.ts';
-import { createStore, isRecord } from '@/shared/lib/index.ts';
+import {
+  createStore,
+  isCount,
+  isRecord,
+  useStoredValue,
+} from '@/shared/lib/index.ts';
+import { STORAGE_PREFIX } from '@/shared/config/index.ts';
 
 export type WordWritingJournals = Partial<Record<string, WordWritingJournal>>;
 
-const isCount = (x: unknown) => Number.isInteger(x) && (x as number) >= 0;
 const isCounts = (x: unknown): x is number[] =>
   Array.isArray(x) && x.every(isCount);
 const isTime = (x: unknown) => x === undefined || typeof x === 'number';
@@ -57,11 +61,10 @@ function normalize(raw: unknown): WordWritingJournals {
 }
 
 const journals = createStore<{ wordWriting: WordWritingJournals }>(
-  'hanzi:',
+  STORAGE_PREFIX,
 ).key('wordWriting', normalize);
 
-export const useWordWritingJournals = () =>
-  useSyncExternalStore(journals.subscribe, journals.get);
+export const useWordWritingJournals = () => useStoredValue(journals);
 
 export const wordWritingJournals = journals.get;
 

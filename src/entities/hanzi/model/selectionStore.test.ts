@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hskSelectionKey } from '@/features/worksheet/model/hskStore.ts';
+import { hskSelectionKey } from '@/entities/hanzi/model/selectionStore.ts';
 
 describe('hskSelectionKey', () => {
   it('keeps HSK 1 print selection on the original key', () => {

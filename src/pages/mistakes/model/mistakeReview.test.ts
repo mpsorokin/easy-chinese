@@ -1,5 +1,6 @@
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
+  mistakeModes,
   pendingMistakes,
   questionFormat,
   recordMistake,
@@ -7,7 +8,13 @@ import {
   type ChoiceQuestion,
   type Mistakes,
 } from '@/entities/practice/index.ts';
-import { buildMistakesReview, reviewSummary } from './mistakeReview.ts';
+import {
+  buildMistakesReview,
+  isLiveRound,
+  reviewRounds,
+  reviewSummary,
+  sessionKey,
+} from './mistakeReview.ts';
 
 const choice = (word = '电脑'): ChoiceQuestion => ({
   kind: 'choice',
@@ -151,4 +158,85 @@ it('keeps a story review apart from the classes and other stories, without writi
   expect(
     buildMistakesReview(mistakes, 'writing', 'story:my-new-friend'),
   ).toEqual([]);
+});
+
+describe('reviewRounds', () => {
+  const question = {
+    kind: 'choice' as const,
+    prompt: '你',
+    options: ['you', 'good', 'big', 'small'],
+    answer: 0,
+    reveal: '',
+  };
+
+  it('offers rounds with mistakes and unfinished ones, in mode order', () => {
+    const counts = new Map([
+      ['mixed', 3],
+      ['meaning', 2],
+    ] as const);
+    const saved = { questions: [question, question], answers: [], at: 0 };
+    const rounds = reviewRounds(
+      counts,
+      { [sessionKey('listening', 'class:1')]: saved },
+      'class:1',
+    );
+    expect(rounds.map(({ mode, count }) => [mode, count])).toEqual(
+      mistakeModes
+        .filter((mode) => ['mixed', 'meaning', 'listening'].includes(mode))
+        .map((mode) => [mode, mode === 'mixed' ? 3 : 2]),
+    );
+  });
+
+  it('drops a saved round whose questions left were all reviewed elsewhere', () => {
+    let mistakes: Mistakes | undefined;
+    for (const [id, word] of [
+      ['a:0', '电脑'],
+      ['a:1', '书'],
+    ] as const)
+      mistakes = recordMistake(
+        mistakes,
+        choice(word),
+        id,
+        'class:1:zh-en:1',
+        'wrong',
+        123,
+      );
+    const round = buildMistakesReview(mistakes, 'mixed', 'class:1');
+    // The first question answered in the mixed round, the second closed in another mode.
+    mistakes = recordMistake(
+      mistakes,
+      round[0]!,
+      'b:0',
+      undefined,
+      'right',
+      124,
+    );
+    const saved = {
+      questions: round,
+      answers: [{ right: true, reveal: '' }],
+      at: 0,
+    };
+    expect(isLiveRound(saved, mistakes)).toBe(true);
+    const closed = recordMistake(
+      mistakes,
+      round[1]!,
+      'c:0',
+      undefined,
+      'right',
+      125,
+    );
+    expect(isLiveRound(saved, closed)).toBe(false);
+    expect(
+      reviewRounds(
+        reviewSummary(closed, 'class:1').counts,
+        { [sessionKey('mixed', '1')]: saved },
+        '1',
+        closed,
+      ),
+    ).toEqual([]);
+  });
+
+  it('offers nothing without mistakes or saved rounds', () => {
+    expect(reviewRounds(new Map(), {}, 'class:1')).toEqual([]);
+  });
 });

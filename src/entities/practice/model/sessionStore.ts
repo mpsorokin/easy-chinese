@@ -4,6 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Question } from '@/entities/practice/model/types.ts';
 import { createStore, isRecord } from '@/shared/lib/index.ts';
+import { STORAGE_PREFIX } from '@/shared/config/index.ts';
 
 import { isQuestion } from '@/entities/practice/model/questionValidation.ts';
 
@@ -98,8 +99,9 @@ const normalizeSessions =
 
 // One copy per tab (see storage.ts). Entries expire with time, not only with writes, so
 // every read checks them against the current time again.
-const sessions = createStore<SessionStorage>('hanzi:').key('sessions', (raw) =>
-  normalizeSessions(Date.now())(raw),
+const sessions = createStore<SessionStorage>(STORAGE_PREFIX).key(
+  'sessions',
+  (raw) => normalizeSessions(Date.now())(raw),
 );
 
 export const loadSessions = (now = Date.now()): Sessions =>

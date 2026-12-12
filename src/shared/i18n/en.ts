@@ -53,7 +53,7 @@ export const t = {
     iosEnd: 'Share, then “Add to Home Screen”.',
     dismiss: 'Not now',
   },
-  currentLesson: 'Current lesson',
+  latestClass: 'Latest class',
   openLesson: 'Open lesson',
   viewCourse: 'View course',
   myClasses: 'My Classes',
@@ -140,9 +140,6 @@ export const t = {
   wordDetails: 'Word details',
   wordStatusLabel: (word: string) => `Status for ${word}`,
   wordStatus: { new: 'New', learning: 'Learning', known: 'Known' },
-  wordWritten: (stars: number) =>
-    `Written: ${stars} of 3 stars for every character`,
-  wordNotWritten: 'No writing score yet',
   wordMemory: (box: number, top: number) => `Quiz memory: ${box} of ${top}`,
   vocabularyPracticeFilter: 'Filter by writing practice',
   vocabularyPracticeEmptyHint: 'No words here match the writing filter.',
@@ -209,6 +206,17 @@ export const t = {
   myClassesDescription: 'Materials from lessons with your teacher',
   viewClasses: 'View classes',
   noClasses: 'No class materials yet.',
+  classBackup: {
+    export: 'Export progress',
+    import: 'Import progress',
+    description:
+      'Save or transfer your class stars and review queue. Import keeps your best scores and completed repetitions.',
+    exported: 'Progress exported.',
+    exportFailed: 'Could not export progress. Please check browser storage.',
+    imported: 'Progress imported. Best scores and mistakes were combined.',
+    importFailed:
+      'Could not import progress. Check that this is a valid My Classes backup.',
+  },
   classHsk: {
     label: 'Class vocabulary and HSK',
     words: 'words in classes',

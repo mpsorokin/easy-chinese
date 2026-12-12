@@ -7,39 +7,12 @@ import {
   storyTextPath,
   type ReadingStory,
 } from '@/entities/story/index.ts';
-import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
 import StoryMenu from '@/pages/reading/ui/StoryMenu.tsx';
 import { useWordStatuses } from '@/entities/vocabulary/index.ts';
-import classmates from '@/shared/art/lesson/lesson-3/classmates.webp';
-import family from '@/shared/art/lesson/level/family.webp';
-import dinner from '@/shared/art/lesson/exercises/dinner.webp';
-import calligraphy from '@/shared/art/lesson/exercises/calligraphy.webp';
-import phone from '@/shared/art/lesson/exercises/smartphone.webp';
-import groceries from '@/shared/art/lesson/exercises/groceries.webp';
-import shopping from '@/shared/art/lesson/level/shopping.webp';
-import travel from '@/shared/art/lesson/exercises/travel.webp';
-import speaking from '@/shared/art/lesson/level/speaking.webp';
-import leisure from '@/shared/art/lesson/level/leisure.webp';
-import activities from '@/shared/art/lesson/level/activities.webp';
-import keys from '@/shared/art/reading/where-are-my-keys.webp';
-import umbrella from '@/shared/art/reading/it-started-raining.webp';
-import books from '@/shared/art/reading/at-the-library.webp';
-import meetingCover from '@/shared/art/reading/what-time-shall-we-meet.webp';
-import cookingCover from '@/shared/art/reading/can-my-brother-cook.webp';
-import eveningCover from '@/shared/art/reading/evening-after-work.webp';
-import libraryCover from '@/shared/art/reading/finding-the-library.webp';
-import textbookCover from '@/shared/art/reading/whose-textbook.webp';
-import classmateCover from '@/shared/art/reading/my-new-classmate.webp';
-import readingCover1 from '@/shared/art/reading/my-day.webp';
-import readingCover2 from '@/shared/art/reading/my-trip-to-the-supermarket.webp';
-import readingCover3 from '@/shared/art/reading/where-is-my-phone.webp';
-import readingCover4 from '@/shared/art/reading/at-the-coffee-shop.webp';
-import readingCover5 from '@/shared/art/reading/little-kitten.webp';
-import readingCover6 from '@/shared/art/reading/why-i-learn-chinese.webp';
-import readingCover7 from '@/shared/art/reading/a-rainy-morning.webp';
-import readingCover8 from '@/shared/art/reading/first-time-in-beijing.webp';
+import { folderCovers, storyCover } from '@/pages/reading/model/storyCovers.ts';
+import { storyCoverage } from '@/pages/reading/model/storyCoverage.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   readingFolderIds,
@@ -64,56 +37,16 @@ const readingFolders = {
   hskZero: {
     path: readingHskZeroPath,
     title: t.readingHskZero,
-    cover: books,
+    cover: folderCovers.hskZero,
     stories: storiesInFolder('hsk-0'),
   },
   hskOne: {
     path: readingHskOnePath,
     title: t.readingHskOne,
-    cover: calligraphy,
+    cover: folderCovers.hskOne,
     stories: storiesInFolder('hsk-1'),
   },
 } satisfies Record<string, ReadingFolder>;
-
-const covers = new Map([
-  ['what-time-shall-we-meet', meetingCover],
-  ['can-my-brother-cook', cookingCover],
-  ['evening-after-work', eveningCover],
-  ['finding-the-library', libraryCover],
-  ['whose-textbook', textbookCover],
-  ['my-new-classmate', classmateCover],
-  ['my-new-friend', classmates],
-  ['sunday-with-my-family', family],
-  ['dinner-tomorrow', dinner],
-  ['an-expensive-phone', phone],
-  ['today-at-the-supermarket', groceries],
-  ['lets-go-to-the-supermarket', shopping],
-  ['where-are-my-keys', keys],
-  ['it-started-raining', umbrella],
-  ['at-the-library', books],
-  ['my-day', readingCover1],
-  ['my-trip-to-the-supermarket', readingCover2],
-  ['where-is-my-phone', readingCover3],
-  ['at-the-coffee-shop', readingCover4],
-  ['little-kitten', readingCover5],
-  ['why-i-learn-chinese', readingCover6],
-  ['a-rainy-morning', readingCover7],
-  ['first-time-in-beijing', readingCover8],
-  ['a-new-friend-in-shanghai', speaking],
-  ['a-trip-to-thailand', travel],
-  ['a-week-in-da-nang', leisure],
-  ['a-month-in-phuket', activities],
-]);
-
-// The distinct dictionary words of each story; stories are static, so this runs once.
-const storyWords = new Map(
-  readingStories.map((story) => [
-    story.id,
-    [...new Set(story.lines.flatMap((line) => line.tokens))].filter((token) =>
-      vocabularyEntry(token),
-    ),
-  ]),
-);
 
 function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
   return (
@@ -179,9 +112,7 @@ function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
   return (
     <ul className="reading-list" role="list">
       {stories.map((story, index) => {
-        const words = storyWords.get(story.id) ?? [];
-        const known = words.filter((word) => statuses[word] === 'known').length;
-        const fresh = words.filter((word) => !statuses[word]).length;
+        const { knownPercent, fresh } = storyCoverage(story.id, statuses);
         return (
           <li key={story.id}>
             <Link to={storyPath(story)} className="reading-card">
@@ -199,14 +130,11 @@ function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
                   <span>{t.readingLines(story.lines.length)}</span>
                 </span>
                 <span className="reading-card-coverage">
-                  {t.readingCoverage(
-                    words.length ? Math.round((100 * known) / words.length) : 0,
-                    fresh,
-                  )}
+                  {t.readingCoverage(knownPercent, fresh)}
                 </span>
               </span>
               <img
-                src={covers.get(story.id) ?? shopping}
+                src={storyCover(story.id)}
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -273,7 +201,7 @@ export default function ReadingPage() {
     <StoryMenu
       key={story.id}
       story={story}
-      cover={covers.get(story.id) ?? shopping}
+      cover={storyCover(story.id)}
       fromLesson={fromLesson}
     />
   );

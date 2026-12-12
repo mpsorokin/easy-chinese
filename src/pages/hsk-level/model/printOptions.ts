@@ -1,4 +1,4 @@
-// Worksheet settings chosen in the print dialog; persisted in hskStore.ts.
+// Worksheet settings chosen in the print dialog; persisted in worksheetStore.ts.
 import type { GridKind } from '@/entities/hanzi/index.ts';
 
 export type PrintOptions = { rows: number; grid: GridKind };

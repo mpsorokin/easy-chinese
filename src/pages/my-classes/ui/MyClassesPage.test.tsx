@@ -23,7 +23,7 @@ import {
   classTranslationPath,
   classWritingPath,
 } from '@/shared/config/paths.ts';
-import { classPracticeKey } from '@/entities/practice/model/progress.ts';
+import { practiceKey } from '@/entities/practice/model/progress.ts';
 import {
   _resetProgressCache,
   _seedProgress,
@@ -215,7 +215,7 @@ it('shows the saved stars on a practice card', () => {
   )!;
   const parts = classTranslationParts(classTranslationWords(practiced)).length;
   _seedProgress({
-    classPractice: { [classPracticeKey(practiced.id, 'zh-en', 1)]: 5 },
+    classPractice: { [practiceKey(practiced.id, 'zh-en', 1)]: 5 },
   });
   renderClasses(`/my-classes/${practiced.id}`);
   const href = classTranslationPath(

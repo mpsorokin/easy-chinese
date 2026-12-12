@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { HSK1_LEVEL } from '@/entities/hanzi/model/hsk.ts';
+import { latestClassLesson } from '@/entities/class-catalog/model/classCatalog.ts';
 import { dayKey } from '@/entities/practice/model/daily.ts';
 import {
   _resetProgressCache,
@@ -10,8 +10,8 @@ import {
 } from '@/entities/practice/model/progressStore.ts';
 import HomePage from '@/pages/home/ui/HomePage.tsx';
 import {
+  classPath,
   levelCharsPath,
-  lessonPath,
   radicalsPath,
 } from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
@@ -34,15 +34,15 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-it('offers the current lesson, the course and the levels still to come', () => {
-  const lesson = HSK1_LEVEL.lessons[0]!;
+it('offers the latest class, the course and the levels still to come', () => {
+  const lesson = latestClassLesson()!;
   page();
   expect(screen.getByRole('heading', { name: t.appTitle })).toBeTruthy();
   expect(
     screen
       .getByRole('link', { name: new RegExp(lesson.title) })
       .getAttribute('href'),
-  ).toBe(lessonPath('1', lesson.id));
+  ).toBe(classPath(lesson.id));
   expect(
     screen.getByRole('link', { name: new RegExp(t.viewCourse) }),
   ).toBeTruthy();

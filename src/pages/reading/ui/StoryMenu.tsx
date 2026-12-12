@@ -9,7 +9,7 @@ import {
 import {
   pendingMistakes,
   storyMistakeSource,
-  storyPracticeKey,
+  practiceKey,
   useProgress,
 } from '@/entities/practice/index.ts';
 import {
@@ -51,7 +51,7 @@ function practiceTiles(
   return Array.from({ length: parts }, (_, index) => index + 1).flatMap(
     (part) =>
       modes.map((mode, modeIndex) => {
-        const key = storyPracticeKey(story.id, mode, part);
+        const key = practiceKey(story.id, mode, part);
         const title = modeTitles[mode];
         const numeral = several ? romanNumeral(part) : undefined;
         return {

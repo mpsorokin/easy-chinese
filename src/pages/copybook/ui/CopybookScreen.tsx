@@ -16,7 +16,11 @@ import {
   normalizeHskChars,
   selectableEntry,
 } from '@/entities/hanzi/index.ts';
-import { courseLesson, coursePart } from '@/entities/course/index.ts';
+import {
+  coursePart,
+  useCourseParams,
+  useTopicParams,
+} from '@/entities/course/index.ts';
 import { toHskWord } from '@/entities/course/index.ts';
 import { radicalById } from '@/entities/radical/index.ts';
 import type { HskChar } from '@/entities/hanzi/index.ts';
@@ -91,12 +95,7 @@ export default function CopybookScreen() {
 
 // '/hsk/<level>/topics/<n>/write': the characters of a themed topic.
 export function TopicCopybookScreen() {
-  const params = useParams();
-  const level = levelData(params.level);
-  const idx = level
-    ? level.lessons.findIndex((l) => String(l.id) === params.lesson)
-    : -1;
-  const lesson = level?.lessons[idx];
+  const { level, idx, lesson } = useTopicParams();
   if (!level) return <Navigate to="/" replace />;
   if (!lesson) return <Navigate to={levelPath(level.id)} replace />;
   const back = lessonPath(level.id, lesson.id);
@@ -119,11 +118,8 @@ export function TopicCopybookScreen() {
 
 // '/hsk/<level>/lessons/<n>/write/<part>': one part of a lesson of the Lessons tab.
 export function CourseCopybookScreen() {
-  const params = useParams();
+  const { level, lesson, part: partNumber } = useCourseParams();
   const { search } = useLocation();
-  const level = levelData(params.level);
-  const lesson = courseLesson(params.lesson);
-  const partNumber = Number(params.part);
   const part = lesson && coursePart(lesson, partNumber);
   if (!level) return <Navigate to="/" replace />;
   if (!lesson) return <Navigate to={levelLessonsPath(level.id)} replace />;

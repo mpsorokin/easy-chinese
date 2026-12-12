@@ -1,17 +1,15 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { hskSelectionKey, hskStore } from '@/features/worksheet/index.ts';
-import { lessonStore } from '@/entities/course/index.ts';
+import { hskSelectionKey, hskStore } from '@/entities/hanzi/index.ts';
 import { HSK_LEVELS, HSK1_LEVEL } from '@/entities/hanzi/index.ts';
 import { RADICAL_SUMMARY } from '@/entities/radical/index.ts';
 import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 import { currentStreak, useProgress } from '@/entities/practice/index.ts';
-import { usePersistentState } from '@/shared/lib/index.ts';
 import { Meter } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import {
   classesPath,
-  lessonPath,
+  classPath,
   levelCharsPath,
   levelPath,
   radicalsPath,
@@ -19,11 +17,8 @@ import {
   statsPath,
   vocabularyPath,
 } from '@/shared/config/index.ts';
-import {
-  continueIndex,
-  lessonsDone,
-  normalizeLessonKey,
-} from '@/entities/course/index.ts';
+import { lessonsDone } from '@/entities/course/index.ts';
+import { latestClassLesson } from '@/entities/class-catalog/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { ThemeControl } from '@/features/toggle-theme/index.ts';
 import { InstallCard } from '@/features/install-app/index.ts';
@@ -31,11 +26,9 @@ import { JourneyCard } from '@/widgets/journey/index.ts';
 import mistyPavilion from '@/shared/art/home/misty-pavilion.webp';
 import '@/pages/home/ui/home.css';
 
-const HERO_CHARS = 4;
-
 type HomeTool = 'write' | 'print';
 
-// Home: continue the journey or the current topic, open the tools, see HSK level progress.
+// Home: continue the journey or the latest class, open the tools, see HSK level progress.
 export default function HomePage() {
   const levelPicker = useRef<HTMLDialogElement>(null);
   const [tool, setTool] = useState<HomeTool>('write');
@@ -46,15 +39,8 @@ export default function HomePage() {
   const { progress } = useProgress();
   const statuses = useWordStatuses();
   const [now] = useState(() => Date.now());
-  const [lastLesson] = usePersistentState(
-    lessonStore,
-    'lastLesson',
-    normalizeLessonKey,
-  );
-
   const level = HSK1_LEVEL;
-  const idx = continueIndex(level, progress, lastLesson);
-  const lesson = level.lessons[idx];
+  const lesson = latestClassLesson();
 
   const active = HSK_LEVELS.filter((l) => l.data);
   const upcoming = HSK_LEVELS.filter((l) => !l.data);
@@ -74,7 +60,7 @@ export default function HomePage() {
       {lesson && (
         <Link
           className="home-current home-panel"
-          to={lessonPath(level.id, lesson.id)}
+          to={classPath(lesson.id)}
           aria-labelledby="home-current-title home-current-action"
         >
           <img
@@ -84,15 +70,15 @@ export default function HomePage() {
             decoding="async"
           />
           <div className="home-current-copy">
-            <p className="home-kicker">{t.currentLesson}</p>
+            <p className="home-kicker">{t.latestClass}</p>
             <h2 id="home-current-title">{lesson.title}</h2>
             <p className="home-current-meta">
-              HSK {level.id} · {t.lessonN(lesson.id)}
+              {t.myClasses} · {t.lessonN(lesson.id)}
             </p>
           </div>
           <div className="home-current-chars" lang="zh-Hans">
-            {lesson.chars.slice(0, HERO_CHARS).map((c) => (
-              <span key={c}>{c}</span>
+            {[...lesson.hanzi].map((c, i) => (
+              <span key={i}>{c}</span>
             ))}
           </div>
           <span className="home-panel-action" id="home-current-action">

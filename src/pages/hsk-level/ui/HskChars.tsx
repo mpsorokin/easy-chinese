@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { hskSelectionKey, hskStore } from '@/features/worksheet/index.ts';
+import { hskSelectionKey, hskStore } from '@/entities/hanzi/index.ts';
 import {
   HSK_MAX,
   byLetter,
@@ -15,10 +15,10 @@ import type { BestGrades } from '@/entities/practice/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
 import { usePersistentState } from '@/shared/lib/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { SelectionTray } from '@/features/worksheet/index.ts';
-import { PrintDialog } from '@/features/worksheet/index.ts';
+import SelectionTray from '@/pages/hsk-level/ui/SelectionTray.tsx';
+import PrintDialog from '@/pages/hsk-level/ui/PrintDialog.tsx';
 import PresetCard from '@/pages/hsk-level/ui/PresetCard.tsx';
-import { useWorksheetPrint } from '@/features/worksheet/index.ts';
+import { useWorksheetPrint } from '@/pages/hsk-level/model/useWorksheetPrint.ts';
 import { selectionWritePath } from '@/shared/config/index.ts';
 import '@/pages/hsk-level/ui/hsk.css';
 

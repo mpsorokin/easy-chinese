@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { CharacterJson } from 'hanzi-writer';
-import { hskStore } from '@/features/worksheet/model/hskStore.ts';
+import { worksheetStore } from '@/pages/hsk-level/model/worksheetStore.ts';
 import { wordsWith } from '@/entities/hanzi/index.ts';
 import type { LevelData } from '@/entities/hanzi/index.ts';
 import { presetEntry } from '@/entities/hanzi/index.ts';
@@ -10,8 +10,8 @@ import { usePersistentState } from '@/shared/lib/index.ts';
 import {
   normalizePrintOptions,
   worksheetFileName,
-} from '@/features/worksheet/model/printOptions.ts';
-import type { PrintState } from '@/features/worksheet/ui/PrintDialog.tsx';
+} from '@/pages/hsk-level/model/printOptions.ts';
+import type { PrintState } from '@/pages/hsk-level/ui/PrintDialog.tsx';
 
 // What the print dialog is open for: the characters and the level label used in the PDF.
 type PrintJob = { chars: string[]; level: string; meta: string };
@@ -20,9 +20,9 @@ type PrintJob = { chars: string[]; level: string; meta: string };
 // React Compiler cannot compile a hook with an import() expression in it.
 const loadPdfTools = () =>
   Promise.all([
-    import('@/features/worksheet/lib/worksheetPdf.ts'),
-    import('@/features/worksheet/lib/savePdf.ts'),
-    import('@/features/worksheet/lib/textImage.ts'),
+    import('@/pages/hsk-level/lib/worksheetPdf.ts'),
+    import('@/pages/hsk-level/lib/savePdf.ts'),
+    import('@/pages/hsk-level/lib/textImage.ts'),
   ]);
 
 // Print dialog state shared by the selection tray and the ready-made sets: which characters
@@ -31,7 +31,7 @@ export function useWorksheetPrint(level: LevelData) {
   const [job, setJob] = useState<PrintJob | null>(null);
   const [printState, setPrintState] = useState<PrintState>({ status: 'idle' });
   const [printOptions, setPrintOptions] = usePersistentState(
-    hskStore,
+    worksheetStore,
     'printOptions',
     normalizePrintOptions,
   );

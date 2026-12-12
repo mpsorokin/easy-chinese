@@ -73,7 +73,7 @@ export function mixedQuiz(
 
 // What a quiz is built from: the characters and words practised, the level's characters
 // and words for distractors, and the characters already known (tiles of the word quiz).
-type QuizInput = {
+export type QuizInput = {
   chars: readonly HskChar[];
   words: readonly HskWord[];
   pool: { chars: readonly HskChar[]; words: readonly HskWord[] };

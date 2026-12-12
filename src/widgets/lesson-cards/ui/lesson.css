@@ -6,12 +6,12 @@
   --lesson-red: #ad321f;
   --lesson-line: #ead7c3;
   --lesson-surface: #fff9ef;
-  --lesson-shadow: 0 5px 12px rgb(110 57 24 / 13%);
+  --lesson-shadow: 0 6px 12px rgb(110 57 24 / 13%);
   --page-mobile-gutter: clamp(14px, 5.5vw, 52px);
   position: relative;
   isolation: isolate;
   min-height: 100svh;
-  gap: clamp(17px, 2.35vw, 22px);
+  gap: clamp(18px, 2.35vw, 22px);
   padding-block: 0 clamp(38px, 7.7vw, 72px);
   color: var(--lesson-ink);
   container-type: inline-size;
@@ -21,7 +21,7 @@
   position: absolute;
   z-index: -1;
   inset: auto 0 0;
-  height: clamp(45px, 11cqi, 98px);
+  height: clamp(46px, 11cqi, 98px);
   background:
     url('../../../shared/art/lesson/level/hills.webp') left -40px bottom -26px /
       39% auto no-repeat,
@@ -44,10 +44,10 @@
   top: 0;
   right: calc(-1 * var(--page-gutter));
   width: min(100%, 690px);
-  height: clamp(136px, 23cqi, 195px);
+  height: clamp(136px, 23cqi, 196px);
   background:
     url('../../../shared/art/home/plum-blossom.webp') right -12px top -72px /
-      clamp(170px, 39%, 283px) auto no-repeat,
+      clamp(170px, 39%, 284px) auto no-repeat,
     url('../../../shared/art/home/misty-pavilion.webp') right -22px top 20% /
       100% auto no-repeat;
   mask-image: linear-gradient(#000 70%, transparent);
@@ -75,14 +75,14 @@
   width: fit-content;
   min-height: 40px;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   color: var(--lesson-brown);
-  font-size: clamp(15px, 2.5cqi, 21px);
+  font-size: clamp(16px, 2.5cqi, 22px);
   font-weight: 650;
 }
 
 .lesson-kicker {
-  margin: clamp(6px, 1.75cqi, 15px) 0 2px;
+  margin: clamp(6px, 1.75cqi, 16px) 0 2px;
   color: var(--lesson-brown);
   font-size: clamp(12px, 2.1cqi, 18px);
   font-weight: 650;
@@ -92,7 +92,7 @@
 
 .lesson-head h1 {
   margin: 0;
-  font-size: clamp(29px, 5.25cqi, 44px);
+  font-size: clamp(30px, 5.25cqi, 44px);
   font-weight: 750;
   letter-spacing: -0.045em;
   line-height: 1.1;
@@ -113,9 +113,9 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(11px, 4.5cqi, 38px);
+  gap: clamp(12px, 4.5cqi, 38px);
   margin-top: clamp(14px, 2.35cqi, 20px);
-  padding: clamp(9px, 1.4cqi, 12px) clamp(12px, 3.5cqi, 29px);
+  padding: clamp(10px, 1.4cqi, 12px) clamp(12px, 3.5cqi, 30px);
   border: 1px solid #fffaf4;
   border-radius: 26px;
   background: #fff9f0ed;
@@ -129,7 +129,7 @@
 .lesson-summary-progress {
   display: flex;
   align-items: center;
-  gap: clamp(7px, 1.5cqi, 13px);
+  gap: clamp(8px, 1.5cqi, 14px);
 }
 
 .lesson-counts .lesson-icon {
@@ -138,7 +138,7 @@
 
 .lesson-summary-progress {
   min-width: 0;
-  padding-left: clamp(11px, 4.5cqi, 38px);
+  padding-left: clamp(12px, 4.5cqi, 38px);
   border-left: 1px solid var(--lesson-line);
   font-variant-numeric: tabular-nums;
 }
@@ -165,7 +165,7 @@
   gap: clamp(6px, 1.55cqi, 14px);
   margin: 0 0 clamp(8px, 1.1cqi, 10px);
   color: var(--lesson-brown);
-  font-size: clamp(14px, 2.45cqi, 21px);
+  font-size: clamp(14px, 2.45cqi, 22px);
   font-weight: 800;
   letter-spacing: 0.055em;
   text-transform: uppercase;
@@ -187,7 +187,7 @@
     auto-fill,
     minmax(min(100%, max(68px, 12.5cqi)), 1fr)
   );
-  gap: clamp(8px, 1.45cqi, 13px);
+  gap: clamp(8px, 1.45cqi, 14px);
 }
 
 .lesson-card,
@@ -205,11 +205,11 @@
   position: relative;
   display: grid;
   min-width: 0;
-  min-height: clamp(93px, 15.85cqi, 134px);
+  min-height: clamp(94px, 15.85cqi, 134px);
   align-content: start;
   justify-items: center;
-  gap: clamp(1px, 0.35cqi, 3px);
-  padding: clamp(8px, 1.1cqi, 10px) 4px clamp(10px, 1.45cqi, 13px);
+  gap: clamp(2px, 0.35cqi, 4px);
+  padding: clamp(8px, 1.1cqi, 10px) 4px clamp(10px, 1.45cqi, 14px);
   text-align: center;
 }
 
@@ -220,7 +220,7 @@
 }
 
 .lesson-c {
-  font-size: clamp(27px, 5.05cqi, 43px);
+  font-size: clamp(28px, 5.05cqi, 44px);
   font-weight: 500;
   line-height: 1.14;
 }
@@ -232,7 +232,7 @@
 }
 
 .lesson-card .lesson-py {
-  font-size: clamp(13px, 2.35cqi, 20px);
+  font-size: clamp(14px, 2.35cqi, 20px);
   line-height: 1.2;
 }
 
@@ -242,16 +242,16 @@
 }
 
 .lesson-card .lesson-en {
-  font-size: clamp(11px, 1.8cqi, 15px);
+  font-size: clamp(12px, 1.8cqi, 16px);
   line-height: 1.18;
 }
 
 .lesson-stars {
   position: absolute;
-  top: 3px;
-  right: 5px;
+  top: 4px;
+  right: 6px;
   color: #9a5807;
-  font-size: clamp(8px, 1.25cqi, 11px);
+  font-size: clamp(8px, 1.25cqi, 12px);
 }
 
 .lesson-vocabulary {
@@ -274,7 +274,7 @@
 
 .lesson-words {
   margin: 0 clamp(0px, 1.15cqi, 10px);
-  padding: 3px clamp(9px, 2.15cqi, 18px);
+  padding: 4px clamp(10px, 2.15cqi, 18px);
   list-style: none;
   border: 1px solid #fffaf4;
   border-radius: clamp(14px, 2.55cqi, 22px);
@@ -286,7 +286,7 @@
   display: flex;
   align-items: baseline;
   gap: clamp(8px, 2.3cqi, 20px);
-  padding: clamp(5px, 0.75cqi, 7px) clamp(0px, 0.8cqi, 7px);
+  padding: clamp(6px, 0.75cqi, 8px) clamp(0px, 0.8cqi, 8px);
 }
 
 .lesson-words li + li {
@@ -296,19 +296,19 @@
 .lesson-word {
   flex: none;
   min-width: 1.35em;
-  font-size: clamp(17px, 2.85cqi, 24px);
+  font-size: clamp(18px, 2.85cqi, 24px);
   font-weight: 500;
   line-height: 1.12;
 }
 
 .lesson-words .lesson-py {
-  font-size: clamp(13px, 2.5cqi, 21px);
+  font-size: clamp(14px, 2.5cqi, 22px);
   line-height: 1.15;
 }
 
 .lesson-words .lesson-en {
   margin-left: auto;
-  font-size: clamp(12px, 2.2cqi, 19px);
+  font-size: clamp(12px, 2.2cqi, 20px);
   line-height: 1.2;
   text-align: right;
 }
@@ -323,15 +323,15 @@
 .lesson-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(9px, 2.45cqi, 21px);
-  margin-inline: clamp(0px, 0.65cqi, 5px);
+  gap: clamp(10px, 2.45cqi, 22px);
+  margin-inline: clamp(0px, 0.65cqi, 6px);
 }
 
 .lesson-ex {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(7px, 2.35cqi, 20px);
+  gap: clamp(8px, 2.35cqi, 20px);
   min-height: clamp(88px, 14.3cqi, 120px);
   padding: clamp(8px, 1.9cqi, 16px) clamp(8px, 2.35cqi, 20px);
   background-size:
@@ -355,54 +355,54 @@
 
 .lesson-ex-tile {
   display: grid;
-  width: clamp(30px, 7cqi, 59px);
+  width: clamp(30px, 7cqi, 60px);
   aspect-ratio: 1;
   place-items: center;
   border-radius: 29%;
   background: linear-gradient(150deg, #fbefe2, #f4dfca);
   color: var(--lesson-red);
-  font-size: clamp(14px, 3.2cqi, 27px);
+  font-size: clamp(14px, 3.2cqi, 28px);
 }
 
 .lesson-ex-copy {
   display: grid;
   align-content: center;
-  gap: 3px;
+  gap: 4px;
   min-height: 100%;
-  padding-left: clamp(7px, 2.35cqi, 20px);
+  padding-left: clamp(8px, 2.35cqi, 20px);
   border-left: 1px solid var(--lesson-line);
 }
 
 .lesson-ex-copy b {
-  font-size: clamp(13px, 2.65cqi, 22px);
+  font-size: clamp(14px, 2.65cqi, 22px);
   line-height: 1.16;
 }
 
 .lesson-ex-hint {
   color: var(--lesson-brown);
-  font-size: clamp(11px, 2.2cqi, 18px);
+  font-size: clamp(12px, 2.2cqi, 18px);
   line-height: 1.25;
 }
 
 .lesson-ex-stars {
   margin-top: 4px;
   color: #a85409;
-  font-size: clamp(13px, 2.65cqi, 22px);
+  font-size: clamp(14px, 2.65cqi, 22px);
   letter-spacing: 0.07em;
   line-height: 1;
 }
 
 .lesson-nav {
-  margin: clamp(4px, 2.8cqi, 23px) clamp(0px, 1.15cqi, 10px) 0;
+  margin: clamp(4px, 2.8cqi, 24px) clamp(0px, 1.15cqi, 10px) 0;
 }
 
 .lesson-nav .btn {
-  height: clamp(44px, 7.25cqi, 61px);
+  height: clamp(44px, 7.25cqi, 62px);
   border-color: #e7c7af;
   border-radius: var(--radius-pill);
   background: linear-gradient(160deg, #fffaf3, #f9ebdc);
   box-shadow: var(--lesson-shadow);
-  font-size: clamp(15px, 2.85cqi, 24px);
+  font-size: clamp(16px, 2.85cqi, 24px);
   font-weight: 750;
 }
 
@@ -420,17 +420,17 @@
 .lesson-ex:focus-visible,
 .lesson-nav .btn:focus-visible {
   outline: 2px solid var(--lesson-red);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 @container (max-width: 510px) {
   .lesson-overview {
     grid-template-columns: 1fr;
-    gap: 7px;
+    gap: 8px;
   }
 
   .lesson-summary-progress {
-    padding: 7px 0 0;
+    padding: 8px 0 0;
     border-top: 1px solid var(--lesson-line);
     border-left: 0;
   }
@@ -446,7 +446,7 @@
   .lesson-words li {
     flex-wrap: wrap;
     column-gap: 6px;
-    row-gap: 3px;
+    row-gap: 4px;
   }
 
   .lesson-ex-tile {
