@@ -140,9 +140,6 @@ export const t = {
   wordDetails: 'Word details',
   wordStatusLabel: (word: string) => `Status for ${word}`,
   wordStatus: { new: 'New', learning: 'Learning', known: 'Known' },
-  wordWritten: (stars: number) =>
-    `Written: ${stars} of 3 stars for every character`,
-  wordNotWritten: 'No writing score yet',
   wordMemory: (box: number, top: number) => `Quiz memory: ${box} of ${top}`,
   vocabularyPracticeFilter: 'Filter by writing practice',
   vocabularyPracticeEmptyHint: 'No words here match the writing filter.',

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
 import { vocabulary } from '@/entities/vocabulary/model/vocabulary.ts';
 import { _resetWordWritingStore } from '@/entities/word-writing/model/wordWritingStore.ts';
@@ -22,7 +22,41 @@ beforeEach(() => {
   _resetProgressCache();
   _resetWordWritingStore();
 });
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+it('plays each word', () => {
+  const speak = vi.fn<(u: { text: string }) => void>();
+  vi.stubGlobal('speechSynthesis', {
+    speak,
+    cancel: vi.fn(),
+    getVoices: () => [],
+  });
+  vi.stubGlobal(
+    'SpeechSynthesisUtterance',
+    class {
+      lang = '';
+      rate = 1;
+      constructor(public text: string) {}
+    },
+  );
+  page();
+  const w = vocabulary[0]!.w;
+  fireEvent.click(screen.getByRole('button', { name: t.listenCharacter(w) }));
+  expect(speak).toHaveBeenCalledOnce();
+  expect(speak.mock.calls[0]![0].text).toBe(w);
+});
+
+it('shows no play buttons without speech synthesis', () => {
+  page();
+  expect(
+    screen.queryByRole('button', {
+      name: t.listenCharacter(vocabulary[0]!.w),
+    }),
+  ).toBeNull();
+});
 
 it('lists every word and returns from an empty status', () => {
   page();
