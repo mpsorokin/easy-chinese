@@ -67,8 +67,11 @@ Cells keep their size; only the spacing changes.
 - Text block: starts 10 pt to the right of the model cell, vertically centered on it.
   - Pinyin — 13 pt, bold (700), `#1f1a17`.
   - Meaning — 8.8 pt, `#6f6457`.
-  - Words with this character — 7.4 pt, `#9a8f82`, format
-    `Words: 男人 nánrén · …`. Line omitted if there are no words.
+  - HSK 1–2 words with this character — 7.4 pt, `#9a8f82`, format
+    `HSK 1–2 words: 再 · 再见`: hanzi only, no pinyin or meaning. HSK 1 words first, then
+    HSK 2 (app data: `src/entities/hanzi/data/hsk/1/words.json`,
+    `src/entities/hanzi/data/presets/hsk2-words.json`); the character itself is listed if it
+    is an HSK word. At most 6 words, then ` …`. Line omitted if there are no words (园).
 
 ### Stroke order
 
@@ -245,7 +248,7 @@ The app's "Print worksheet (PDF)" (`src/features/hsk/worksheetPdf.ts`) currently
 | --------------- | ------------------------------------- | ------------------------ |
 | Traced copies   | 3 dark + 2 light (cells 1–5)          | 1 at 30 % ink (cell 1)   |
 | Tag             | `HSK {level} · N STROKES`             | none                     |
-| Words line      | `HSK {level} words: …` (max 6, ` …`)  | `Words: 男人 nánrén`      |
+| Words line      | `HSK {level} words: …` (max 6, ` …`)  | `HSK 1–2 words: …` (max 6, ` …`) |
 | Word blocks     | none                                  | yes                      |
 | Extra pages     | none                                  | sentences, radical, story |
 | Sections        | none, one continuous flow             | see Sections             |
