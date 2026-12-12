@@ -53,4 +53,11 @@ export const classCatalogCopy: Partial<Record<number, ClassCatalogCopy>> = {
       zh: '练习问别人在哪儿、怎么去餐厅，说谢谢，为迟到道歉，并练习一到两百的数字。',
     },
   },
+  8: {
+    title: 'Shall we go swimming?',
+    summary: {
+      en: 'Say where you are going and why, suggest doing something together, ask how and when, and talk about the weather.',
+      zh: '练习说去哪儿、去做什么，提出一起做事的建议，问怎么样和什么时候，并谈谈天气。',
+    },
+  },
 };

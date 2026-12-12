@@ -39,7 +39,8 @@ column names. Everything outside this folder (code, glosses, comments) stays in 
 - Fix obvious OCR and typing errors in the PDF; use standard readings and translations
   rather than copying mistakes.
 - Use only characters that have stroke data (see section 8). 〇 has none: write 零
-  (`二零四号`) and describe the slide's circle in words.
+  (`二零四号`) and describe the slide's circle in words. Rare components in writing hints
+  have none either (**𠂉、⺆**): describe them in words.
 - Note the PDF pages each part came from (`с. 25–33`) for the sources section.
 
 ## 3. Document structure
@@ -107,6 +108,12 @@ A table with both `汉字` and `Pinyin` shows as cards on phones. Other headers 
 - Every word appears in the vocabulary tables once across all lessons: never repeat a word
   of an earlier lesson, nor a word of another table of the same lesson. A test fails on any
   repeat. Mention known words in a sentence instead (`Уже знакомые профессии: …`).
+- Take words not only from the slide's word list but also from the PDF's example
+  sentences: every everyday word there (places, actions, adjectives, food, family, time)
+  that no earlier lesson has goes into the vocabulary, grouped by topic. Use the slide
+  sentences as the `Пример` of these words. Leave rare or bookish words (**精彩、传统、
+  艺术**) for reading only and name a few of them in the sentence about known words.
+  List the added words in the sources.
 - Aim for 10–40 practice words. Up to 20 words make one round per exercise; more are split
   evenly into parts I / II / III of at most 20 (25 → 13 + 12, 53 → 18 + 18 + 17).
 
@@ -210,6 +217,9 @@ again).
 2. **Cover.** Import an image from `src/shared/art/lesson/` that fits the topic and add
    `[N, image]` to `covers` in `src/pages/my-classes/ui/ClassCover.tsx` (otherwise it shows
    hills).
+   **Card text.** Add the lesson's English title and English/Chinese summary to
+   `classCatalogCopy` in `src/pages/my-classes/model/classCatalogCopy.ts`; a test fails
+   without it.
 3. **Stroke data.** `npm run data` writes the stroke data for every Han character of the
    lesson files into packs `public/hanzi/pack-<n>.json`, which Writing needs. It prints
    `No data for: …` when a character has none; replace that character in the lesson file,
@@ -218,9 +228,10 @@ again).
    the stroke packs hold exactly the characters used), `npm run typecheck`, `npm run lint` and
    `npm run e2e -- my-classes`.
 5. **HSK counter.** The tiles under the progress backup on My Classes (words in classes,
-   HSK 1 · X / 300, HSK 2 · Y / 200) are counted from the bold words of every `Основная
+   HSK 1 · X / 300, HSK 2 · Y / 200, HSK 3 · Z / 500) are counted from the bold words of every `Основная
    лексика` and update by themselves; nothing to edit. Check that the numbers grew after
-   the new lesson. The HSK 2 list lives in `src/entities/hanzi/data/presets/hsk2-words.json`.
+   the new lesson. The HSK 2 and HSK 3 lists (2025 syllabus) live in
+   `src/entities/hanzi/data/presets/hsk2-words.json` and `hsk3-words.json`.
 6. **Look at the page.** Open My Classes, check the card title and cover, the part buttons,
    the section nav, the tables on a narrow screen and that answers appear under their
    exercises.
@@ -232,7 +243,7 @@ again).
 - [ ] Special section titles and column headers spelled exactly
 - [ ] Every PDF page read; the review of the previous lesson kept apart
 - [ ] Vocabulary `汉字` cells hold one bold word each, none repeated in this or earlier lessons
-- [ ] HSK 1 / HSK 2 tiles on My Classes show the new words
+- [ ] HSK 1 / HSK 2 / HSK 3 tiles on My Classes show the new words
 - [ ] `Пример` cells use ` · `, not ` — `
 - [ ] Blank line between blocks, no mixed lines inside a block
 - [ ] Exercise answers: header `Задание`, labels match, counts match the lists
