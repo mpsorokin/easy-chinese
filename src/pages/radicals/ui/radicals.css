@@ -6,7 +6,7 @@
 
 .radicals-list {
   display: grid;
-  gap: clamp(9px, 2.45cqi, 21px);
+  gap: clamp(10px, 2.45cqi, 22px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -29,7 +29,7 @@
   align-items: center;
   gap: 8px;
   color: var(--lesson-brown);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .radical-card-progress .meter {
@@ -39,6 +39,43 @@
 
 .radical-parts {
   color: var(--lesson-brown);
-  font-size: clamp(11px, 1.8cqi, 15px);
+  font-size: clamp(12px, 1.8cqi, 16px);
   white-space: nowrap;
+}
+
+/* Wider character cards than a topic lesson's: the parts line (讠 + 兑 → 说) and longer
+   meanings fit without crowding. */
+.radicals-page .lesson-grid {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(96px, 17cqi)), 1fr)
+  );
+}
+
+/* Play button in the card's top-left corner (the copybook stars sit top-right). */
+.radical-audio {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--lesson-brown);
+  cursor: pointer;
+}
+
+.radical-audio:hover,
+.radical-audio:focus-visible {
+  border-color: currentColor;
+  color: var(--lesson-red);
+}
+
+.radical-audio svg {
+  width: 18px;
+  height: 18px;
 }
