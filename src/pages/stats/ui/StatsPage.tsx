@@ -4,7 +4,6 @@ import { vocabulary, useWordStatuses } from '@/entities/vocabulary/index.ts';
 import {
   DAILY_GOAL,
   currentStreak,
-  dueItems,
   todayXp,
   useProgress,
 } from '@/entities/practice/index.ts';
@@ -12,6 +11,7 @@ import {
   useWordWritingJournals,
   writingSummary,
 } from '@/entities/word-writing/index.ts';
+import { reviewItems } from '@/features/journey/index.ts';
 import { StudyPageHeader } from '@/widgets/study-header/index.ts';
 import {
   activityCalendar,
@@ -46,7 +46,8 @@ export default function StatsPage() {
   const words = wordStats(progress, statuses, vocabulary);
   const hsk1 = wordStats(progress, statuses, HSK1_LEVEL.words);
   const chars = charStats(progress, hsk1Chars);
-  const due = dueItems(progress.srs ?? {}, now).length;
+  // The same items the review asks about, so "Review now" always has a question.
+  const due = reviewItems(progress, now).length;
   const writing = writingSummary(
     Object.values(journals).filter((journal) => journal !== undefined),
   );

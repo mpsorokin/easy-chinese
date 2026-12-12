@@ -1,8 +1,8 @@
 // Question sets of the journey's own rounds: a part's practice, a lesson's checkpoint and
 // the review of due characters and words. Built from course data with the pure
 // generators of entities/exercise.
-import { hskEntry } from '@/entities/hanzi/index.ts';
 import type { LevelData } from '@/entities/hanzi/index.ts';
+import { reviewChar, reviewWord } from '@/features/journey/index.ts';
 import { COURSE_LESSONS } from '@/entities/course/index.ts';
 import {
   courseParts,
@@ -95,11 +95,12 @@ export function reviewQuiz(
   const known = new Map<string, HskWord>();
   for (const w of [...level.words, ...COURSE_LESSONS.flatMap(lessonWords)])
     known.set(w.w, w);
+  // Characters and words outside the level and the course come from the app's vocabulary.
   const chars = items.flatMap((i) =>
-    [...i].length === 1 ? (hskEntry(i) ?? []) : [],
+    [...i].length === 1 ? (reviewChar(i) ?? []) : [],
   );
   const words = items.flatMap((i) =>
-    [...i].length > 1 ? (known.get(i) ?? []) : [],
+    [...i].length > 1 ? (known.get(i) ?? reviewWord(i) ?? []) : [],
   );
   return mixedQuiz(chars, words, level.chars, level.words, rng);
 }

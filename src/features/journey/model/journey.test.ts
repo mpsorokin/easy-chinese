@@ -26,6 +26,7 @@ import {
   buildJourney,
   nodeStatus,
   placeJourney,
+  reviewItems,
 } from '@/features/journey/model/journey.ts';
 
 // Deterministic rng.
@@ -261,5 +262,16 @@ describe('unfinished rounds on the map', () => {
     const placed = placeJourney('1', p, 0);
     expect(placed.done).toBe(1);
     expect(placed.total).toBe(regions.flatMap((r) => r.nodes).length);
+  });
+});
+
+describe('reviewItems', () => {
+  it('keeps only items a review can ask about, story words included', () => {
+    let p = emptyProgress();
+    // Unknown words due first, then a story word met in a mistakes review.
+    for (let k = 0; k < REVIEW_MAX; k++)
+      p = recordAnswer(p, `龘${String.fromCodePoint(0x4e00 + k)}龘`, false, k);
+    p = recordAnswer(p, '以后', false, 100);
+    expect(reviewItems(p, DAY_MS * 10)).toEqual(['以后']);
   });
 });
