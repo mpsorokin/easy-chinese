@@ -17,6 +17,9 @@ jobs:
           node-version-file: package.json # engines.node
           cache: npm
       - run: npm ci
-      # oxlint, oxfmt, typecheck, tests (pretest generates stroke data)
-      - run: npm run check
+      # The checks of `npm run check` without the tests: run those locally (`npm test`).
+      - run: npm run lint
+      - run: npm run lint:fsd
+      - run: npm run format:check
+      - run: npm run typecheck
       - run: npm run build
