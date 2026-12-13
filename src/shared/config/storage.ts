@@ -1,2 +1,35 @@
 // Prefix of every localStorage key the app owns. Never rename it: saved progress lives there.
 export const STORAGE_PREFIX = 'hanzi:';
+
+// Every localStorage key the app owns (after the prefix), in one list, so two modules can't
+// claim the same key by accident: the first normalizer given for a key is the one it keeps
+// (see shared/lib/storage.ts). Each key's type and normalizer stay with the slice that owns
+// it; appStore (shared/lib/appStore.ts) refuses at compile time a key missing here.
+export const STORAGE_KEYS = [
+  'theme', // app/theme
+  'last', // entities/copybook: open character of the deck copybook
+  'settings', // entities/copybook
+  'strokeOrderShown', // entities/copybook
+  'lastLesson', // entities/course
+  'hskSelection', // entities/hanzi: characters chosen on the HSK 1 list
+  'progress', // entities/practice
+  'classMistakes', // entities/practice: legacy, read for migration only
+  'best', // entities/practice: legacy, read for migration only
+  'sessions', // entities/practice
+  'vocabulary', // entities/vocabulary
+  'wordWriting', // entities/word-writing
+  'installCardDismissed', // features/install-app
+  'printOptions', // pages/hsk-level
+  'migrated:propis', // app: the `propis:` → `hanzi:` copy is done
+] as const;
+
+// Families of keys with a variable part, such as 'last:t1:3'.
+export const STORAGE_KEY_FAMILIES = [
+  'last:', // entities/copybook: open character of every other set
+  'hskSelection:', // entities/hanzi
+  'hskWritingSelection:', // entities/hanzi
+] as const;
+
+export type StorageKey =
+  | (typeof STORAGE_KEYS)[number]
+  | `${(typeof STORAGE_KEY_FAMILIES)[number]}${string}`;

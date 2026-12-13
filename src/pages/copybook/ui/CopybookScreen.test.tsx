@@ -153,6 +153,27 @@ describe('course copybook', () => {
     expect(glyph(c)).toBe(chars.at(-1));
   });
 
+  it('reopens the stored character and stores every move', () => {
+    const key = 'hanzi:last:c1:1:1';
+    localStorage.setItem(key, JSON.stringify(chars[1]));
+    const c = renderPart();
+    expect(glyph(c)).toBe(chars[1]);
+    fireEvent.click(arrow(t.prev));
+    expect(glyph(c)).toBe(chars[0]);
+    expect(localStorage.getItem(key)).toBe(JSON.stringify(chars[0]));
+  });
+
+  it('keeps its own open character when another tab moves on', () => {
+    const key = 'hanzi:last:c1:1:1';
+    const c = renderPart();
+    expect(glyph(c)).toBe(chars[0]);
+    act(() => {
+      localStorage.setItem(key, JSON.stringify(chars[1]));
+      window.dispatchEvent(new StorageEvent('storage', { key }));
+    });
+    expect(glyph(c)).toBe(chars[0]);
+  });
+
   it('returns to the journey map when the part was opened from it', () => {
     renderPartFrom('/hsk/1/lessons/1/write/1?from=journey');
     expect(screen.getByRole('link', { name: t.journey.toMap })).toBeTruthy();

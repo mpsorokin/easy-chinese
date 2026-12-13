@@ -1,8 +1,7 @@
 // localStorage keys owned by the progress feature (same `hanzi:` prefix as the rest of the app).
 import { normalizeBest } from '@/entities/practice/model/grading.ts';
 import type { BestGrades } from '@/entities/practice/model/grading.ts';
-import { createStore } from '@/shared/lib/index.ts';
-import { STORAGE_PREFIX } from '@/shared/config/index.ts';
+import { appStore } from '@/shared/lib/index.ts';
 import {
   emptyProgress,
   migrateBestGrades,
@@ -21,7 +20,7 @@ type ProgressStorage = {
   best: BestGrades; // legacy (pre-v1): read once for migration, never written or deleted
 };
 
-const progressStore = createStore<ProgressStorage>(STORAGE_PREFIX);
+const progressStore = appStore<ProgressStorage>();
 
 // Normalizer for the `progress` key: valid v1 data, otherwise migrated legacy best grades.
 export const loadProgress = (raw: unknown): Progress => {

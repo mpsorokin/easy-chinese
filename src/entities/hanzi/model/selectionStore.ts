@@ -1,7 +1,6 @@
 // localStorage keys of the characters chosen on an HSK level's list: one selection for
 // printing worksheets, another for the Write tool.
-import { STORAGE_PREFIX } from '@/shared/config/index.ts';
-import { createStore } from '@/shared/lib/index.ts';
+import { appStore } from '@/shared/lib/index.ts';
 
 type SelectionStorage = {
   hskSelection: string[]; // characters chosen on the HSK 1 list
@@ -10,7 +9,7 @@ type SelectionStorage = {
   string[]
 >;
 
-export const hskStore = createStore<SelectionStorage>(STORAGE_PREFIX);
+export const hskStore = appStore<SelectionStorage>();
 
 // Selection of a level's list: the Write tool keeps its own one, apart from Print.
 export const hskSelectionKey = (level: string, writingOnly: boolean) =>

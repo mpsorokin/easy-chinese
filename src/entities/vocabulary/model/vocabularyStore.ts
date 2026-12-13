@@ -1,5 +1,4 @@
-import { createStore, useStoredValue } from '@/shared/lib/index.ts';
-import { STORAGE_PREFIX } from '@/shared/config/index.ts';
+import { appStore, useStoredValue } from '@/shared/lib/index.ts';
 
 export const wordStatuses = ['new', 'learning', 'known'] as const;
 export type WordStatus = (typeof wordStatuses)[number];
@@ -18,7 +17,7 @@ function normalize(raw: unknown): WordStatuses {
   );
 }
 
-const statuses = createStore<{ vocabulary: WordStatuses }>(STORAGE_PREFIX).key(
+const statuses = appStore<{ vocabulary: WordStatuses }>().key(
   'vocabulary',
   normalize,
 );

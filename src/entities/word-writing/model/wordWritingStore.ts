@@ -11,12 +11,11 @@ import {
   type WritingPosition,
 } from '@/entities/word-writing/model/wordWriting.ts';
 import {
-  createStore,
+  appStore,
   isCount,
   isRecord,
   useStoredValue,
 } from '@/shared/lib/index.ts';
-import { STORAGE_PREFIX } from '@/shared/config/index.ts';
 
 export type WordWritingJournals = Partial<Record<string, WordWritingJournal>>;
 
@@ -60,9 +59,10 @@ function normalize(raw: unknown): WordWritingJournals {
   ) as WordWritingJournals;
 }
 
-const journals = createStore<{ wordWriting: WordWritingJournals }>(
-  STORAGE_PREFIX,
-).key('wordWriting', normalize);
+const journals = appStore<{ wordWriting: WordWritingJournals }>().key(
+  'wordWriting',
+  normalize,
+);
 
 export const useWordWritingJournals = () => useStoredValue(journals);
 

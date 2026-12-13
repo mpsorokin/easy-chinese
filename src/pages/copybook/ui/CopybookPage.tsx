@@ -70,12 +70,15 @@ function CopybookPage({ set }: { set: CopybookSet }) {
   const navigate = useNavigate();
   const start = startChar(location.state, list);
   const wrap = set.wrap ?? false;
-  const [lastChar, setLastChar] = usePersistentState(
-    copybookStore,
+  // Each tab keeps its own open character: read once, then only written back.
+  const lastStored = copybookStore.key(
     set.lastKey,
     wrap ? normalizeLastChar : normalizeSetChar,
-    { sync: false, initial: start }, // each tab keeps its own open character
   );
+  const [lastChar, setLastChar] = useState(() => start ?? lastStored.get());
+  useEffect(() => {
+    lastStored.set(lastChar);
+  }, [lastStored, lastChar]);
   // Every character of a finite set has been written: its summary replaces the cell.
   const [complete, setComplete] = useState(false);
   // The start character is used once: drop it, so a reload keeps the current one.

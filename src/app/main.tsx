@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
 import ThemeProvider from '@/app/theme/ThemeProvider.tsx';
 import '@/app/styles/base.css';
-import { migratePrefix } from '@/shared/lib/index.ts';
+import { appStore, migratePrefix } from '@/shared/lib/index.ts';
 import { STORAGE_PREFIX } from '@/shared/config/index.ts';
 import { reloadOnce } from '@/shared/lib/index.ts';
 import { router } from '@/app/router.tsx';
@@ -14,8 +14,14 @@ import {
   listenForInstallOffer,
 } from '@/features/install-app/index.ts';
 
-// Storage prefix was renamed from `propis:` to `hanzi:`; carry over existing data.
-migratePrefix('propis:', STORAGE_PREFIX);
+// Storage prefix was renamed from `propis:` to `hanzi:`; carry over existing data once,
+// instead of scanning every key on each start.
+const migrations = appStore<{ 'migrated:propis': boolean }>();
+if (
+  !migrations.get('migrated:propis', (raw) => raw === true) &&
+  migratePrefix('propis:', STORAGE_PREFIX)
+)
+  migrations.set('migrated:propis', true);
 
 // A chunk of an older build is gone after an update: reload into the new version. If it
 // can't (it just did), the error reaches the router's error page instead.

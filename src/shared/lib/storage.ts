@@ -139,8 +139,9 @@ export function createStore<Schema extends Record<string, unknown>>(
 }
 
 // Copies every `from<key>` entry to `to<key>` unless the target already exists.
-// Old keys are kept, so a rollback still finds its data. Never throws.
-export function migratePrefix(from: string, to: string): void {
+// Old keys are kept, so a rollback still finds its data. Never throws: returns false when
+// storage could not be read or written.
+export function migratePrefix(from: string, to: string): boolean {
   try {
     // Collect first: adding keys while iterating would shift the indices.
     const keys: string[] = [];
@@ -154,7 +155,8 @@ export function migratePrefix(from: string, to: string): void {
       if (value != null && localStorage.getItem(target) == null)
         localStorage.setItem(target, value);
     }
+    return true;
   } catch {
-    /* ignore */
+    return false;
   }
 }

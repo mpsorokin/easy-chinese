@@ -10,3 +10,4 @@ export * from './storage.ts';
 export * from './usePersistentState.ts';
 export * from './useStoredValue.ts';
 export * from './useTheme.ts';
+export * from './appStore.ts';
