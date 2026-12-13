@@ -9,17 +9,18 @@ import {
 type Progress = { lessons: Record<string, Record<string, { best: number }>> };
 
 test.describe('topics', () => {
-  test('a topic becomes the current lesson on the home page', async ({
-    page,
-  }) => {
+  // The home page shows the latest class; the opened topic is marked on its level instead.
+  test('an opened topic is up next on the level page', async ({ page }) => {
     await page.goto('/hsk/1/topics/2');
-    const title = await page.getByRole('heading', { level: 1 }).textContent();
+    // The page stores the topic once it has rendered.
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     expect(await readStorage(page, 'lastLesson')).toBe('1:2');
 
-    await page.goto('/');
-    await expect(
-      page.locator('.home-current').getByRole('heading', { level: 2 }),
-    ).toHaveText(title ?? '');
+    await page.goto('/hsk/1');
+    const next = page.locator('.level-card--next');
+    await expect(next).toHaveCount(1);
+    await expect(next).toHaveAttribute('href', /\/hsk\/1\/topics\/2$/);
+    await expect(next).toContainText(t.nextUp);
   });
 
   test('previous and next move between topics', async ({ page }) => {

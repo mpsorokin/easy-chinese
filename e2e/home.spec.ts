@@ -1,3 +1,4 @@
+import { latestClassLesson } from '@/entities/class-catalog/model/classCatalog.ts';
 import { expect, readStorage, t, test } from './fixtures.ts';
 
 test.describe('home', () => {
@@ -27,10 +28,12 @@ test.describe('home', () => {
     }
   });
 
-  test('opens the current lesson', async ({ page }) => {
+  test('opens the latest class', async ({ page }) => {
+    const latest = latestClassLesson();
+    expect(latest).toBeTruthy();
     await page.goto('/');
     await page.getByRole('link', { name: new RegExp(t.openLesson) }).click();
-    await expect(page).toHaveURL(/\/hsk\/1\/topics\/1$/);
+    await expect(page).toHaveURL(new RegExp(`/my-classes/${latest?.id}$`));
   });
 
   test('free writing asks for a level and opens its characters', async ({

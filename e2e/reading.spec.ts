@@ -22,7 +22,14 @@ test.describe('reading', () => {
     await expect(page).toHaveURL(/\/reading\/hsk-1$/);
     await page.reload();
     await expect(page.getByRole('heading', { name: /^HSK-1/ })).toBeVisible();
-    await expect(page.locator('.reading-card')).toHaveCount(4);
+    // The reload keeps the folder: only HSK-1 stories are listed. No fixed count, so a new
+    // story does not break the test.
+    const cards = page.locator('a.reading-card');
+    await expect(cards.first()).toBeVisible();
+    for (const href of await cards.evaluateAll((links) =>
+      links.map((a) => a.getAttribute('href') ?? ''),
+    ))
+      expect(href).toMatch(/\/reading\/hsk-1\/[a-z0-9-]+$/);
     await page
       .locator('a[href$="/reading/hsk-1/a-new-friend-in-shanghai"]')
       .click();
