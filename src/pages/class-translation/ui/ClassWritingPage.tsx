@@ -54,7 +54,9 @@ function ClassWritingRound({
       back={classPath(lesson.id)}
       exitLabel={t.classBackToLesson}
       build={() => classWritingQuestions(words)}
-      saveScore={(score) => savePractice('class', roundKey, score)}
+      saveScore={(score, result) =>
+        savePractice('class', roundKey, score, result)
+      }
     />
   );
 }

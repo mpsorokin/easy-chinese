@@ -132,7 +132,9 @@ src/
     styles/base.css       — CSS variables, reset, .label/.status/.btn
   pages/                  — one slice per route screen
     home/                 — home page
-    hsk-level/            — level tabs: lessons, topics, journey, all characters
+    hsk-level/            — level tabs: lessons, topics, journey, all characters; character
+                            selection, PrintDialog and worksheet PDF (lib/worksheetPdf,
+                            loaded on demand)
     topic-lesson/         — a topic and its exercises
     topic-exercise/       — one topic exercise
     course-lesson/        — a course lesson and its exercises
@@ -146,7 +148,8 @@ src/
     vocabulary/           — My Vocabulary
     vocabulary-writing/   — "Write the word" for one vocabulary word
     stats/                — practice statistics
-    my-classes/           — teacher's lessons
+    my-classes/           — teacher's lessons, class journey, progress backup and printed
+                            lesson results (lib/resultsPdf, loaded on demand)
     class-translation/    — practice rounds and the copybook of a class
   widgets/                — composite blocks used by several pages
     quiz/                 — QuizPage, QuizRunner and the question types
@@ -157,10 +160,9 @@ src/
     stats/                — practice statistics (stats.ts) and their panels
     study-header/         — header of the Vocabulary and Stats pages
   features/               — user actions
-    journey/              — journey map model (steps, checkpoints) over course and practice
+    journey/              — journey map model (steps, checkpoints) over course and practice,
+                            and the printed lesson report of a class (classReport)
     word-writing/         — writing a word by hand (WordWritingPractice, history)
-    worksheet/            — character selection (hskStore), print options, PrintDialog and
-                            worksheet PDF (lib/worksheetPdf, loaded on demand)
     read-aloud/           — sentence player and word pronunciation (speech synthesis),
                             reader toggles; shared by stories and course dialogues
     word-status/          — mark a word as new / learning / known, and the status legend
@@ -178,7 +180,9 @@ src/
     practice/             — the learning loop: exercise ids, question generators, grading;
                             progress (v2 schema in progress.ts, changes in progressUpdates.ts,
                             views in progressQueries.ts), SRS (Leitner boxes), daily XP and
-                            streak, unfinished rounds (sessionStore); save* functions write
+                            streak, unfinished rounds (sessionStore), the last 20 tries of
+                            each class practice round (classPracticeStats, for the printed
+                            results); save* functions write
                             progress, useProgress() reads it
     vocabulary/           — vocabulary list and word statuses
     word-writing/         — handwriting attempts and their store
@@ -187,7 +191,10 @@ src/
     copybook/             — copybook settings and the open character per set
   shared/                 — reusable, knows nothing about the business
     ui/                   — CanvasCell, Seg, Meter, BackLink, WriteIcon, iconPaths (line icons,
-                            also used by scripts/); page.css, quiz.css, journey.css
+                            also used by scripts/), useModalDialog; page.css, quiz.css,
+                            journey.css
+    pdf/                  — A4 PDF helpers: system-font text as images (textImage,
+                            pdfImages), savePdf, the status of a PDF made on request (pdfJob)
     lib/                  — draw, storage (createStore: one shared value per key, in step
                             across components and tabs), appStore (the app's `hanzi:`
                             store; refuses keys missing from STORAGE_KEYS), guards,
@@ -255,6 +262,10 @@ Audio → English (homophones share one question), Writing (each word written fo
 its characters in turn) and Hanzi → Pinyin. Choice options are drawn anew every round, with
 the right answer at a random place. Tests in `src/entities/class-lesson/model/` check this
 for every lesson.
+
+Each lesson on the class journey has **Print results**: an A4 PDF with the status, best score,
+grade, last attempt and tries of every exercise, and the words missed in each. The class
+progress backup (export/import) carries these tries too.
 
 ### Add a course lesson or exercise
 

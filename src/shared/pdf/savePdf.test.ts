@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from 'vitest';
-import { savePdf } from '@/pages/hsk-level/lib/savePdf.ts';
+import { savePdf } from '@/shared/pdf/savePdf.ts';
 
 it('downloads the bytes and replaces the previous file', () => {
   const created: string[] = [];

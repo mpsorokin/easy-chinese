@@ -35,6 +35,18 @@ export type CharProgress = {
 export type ExerciseProgress = { best: Grade; at: number; stars?: number };
 export type LessonProgress = Partial<Record<ExerciseId, ExerciseProgress>>;
 
+// Right answers out of all questions of a finished round.
+export type RoundResult = { right: number; total: number };
+// One finished round of a class practice round key.
+export type PracticeTry = RoundResult & {
+  stars: number; // 0 to 5
+  at: number;
+};
+// Finished rounds of one class practice round key, oldest first, for the printed results.
+// Only the latest PRACTICE_TRIES are kept; rounds finished before it existed have none.
+export type PracticeStats = { tries: PracticeTry[] };
+export const PRACTICE_TRIES = 20;
+
 // v2 added `lessons`; v1 data is read as v2 with no lessons. The journey fields are optional
 // additions to v2 (older app versions simply ignore them), present once used.
 export type Progress = {
@@ -43,6 +55,7 @@ export type Progress = {
   lessons: Record<string, LessonProgress>; // by lessonKey
   lastClassPractice?: string; // last completed round, for continuing within its lesson
   classPractice?: Record<string, number>; // best score, 0 to 5, per class/direction/part
+  classPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys
   storyPractice?: Record<string, number>; // best score, 0 to 5, per story/direction/part
   journey?: Record<string, ExerciseProgress>; // by journeyKey
   srs?: Record<string, SrsEntry>; // by character or word
@@ -155,6 +168,62 @@ const normalizeHistory = (raw: unknown) =>
     };
   });
 
+export const CLASS_PRACTICE_KEY =
+  /^\d+:(zh-en|en-zh|listen-en|pronunciation|write):\d+$/;
+
+function normalizePracticeTry(raw: unknown): PracticeTry | undefined {
+  if (!isRecord(raw)) return undefined;
+  const { stars, right, total, at } = raw;
+  if (
+    !isCount(stars) ||
+    stars > 5 ||
+    !isCount(right) ||
+    !isCount(total) ||
+    right > total ||
+    !isCount(at)
+  )
+    return undefined;
+  return { stars, right, total, at };
+}
+
+// The latest PRACTICE_TRIES tries, oldest first.
+export const latestTries = (tries: PracticeTry[]): PracticeTry[] =>
+  [...tries].sort((a, b) => a.at - b.at).slice(-PRACTICE_TRIES);
+
+// Valid tries in time order, the latest PRACTICE_TRIES of them; undefined when none.
+function normalizePracticeStats(raw: unknown): PracticeStats | undefined {
+  if (!isRecord(raw) || !Array.isArray(raw.tries)) return undefined;
+  const tries = latestTries(
+    raw.tries
+      .map(normalizePracticeTry)
+      .filter((entry): entry is PracticeTry => entry !== undefined),
+  );
+  return tries.length ? { tries } : undefined;
+}
+
+// The tries of every class practice round key; undefined when none.
+export const normalizeClassPracticeStats = (raw: unknown) =>
+  normalizeMap(raw, keyMatches(CLASS_PRACTICE_KEY), normalizePracticeStats);
+
+// The tries of both devices, each once (the same finish time means the same try).
+export function mergePracticeStats(
+  current: Record<string, PracticeStats> | undefined,
+  incoming: Record<string, PracticeStats>,
+): Record<string, PracticeStats> {
+  const merged = { ...current };
+  for (const [key, { tries }] of Object.entries(incoming)) {
+    const saved = merged[key]?.tries ?? [];
+    const known = new Set(saved.map((entry) => entry.at));
+    merged[key] = {
+      tries: latestTries([
+        ...saved,
+        ...tries.filter((entry) => !known.has(entry.at)),
+      ]),
+    };
+  }
+  return merged;
+}
+
 const normalizeSrs = (raw: unknown) =>
   normalizeMap(raw, keyMatches(SRS_KEY), (v): SrsEntry | undefined =>
     isSrsEntry(v) ? { box: v.box, due: v.due } : undefined,
@@ -183,8 +252,11 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
       : undefined;
   const classPractice = normalizeMap(
     raw.classPractice,
-    keyMatches(/^\d+:(zh-en|en-zh|listen-en|pronunciation|write):\d+$/),
+    keyMatches(CLASS_PRACTICE_KEY),
     stars,
+  );
+  const classPracticeStats = normalizeClassPracticeStats(
+    raw.classPracticeStats,
   );
   const storyPractice = normalizeMap(
     raw.storyPractice,
@@ -205,6 +277,7 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     Object.hasOwn(classPractice, raw.lastClassPractice)
       ? { lastClassPractice: raw.lastClassPractice }
       : {}),
+    ...(classPracticeStats ? { classPracticeStats } : {}),
     ...(storyPractice ? { storyPractice } : {}),
     ...(journey ? { journey } : {}),
     ...(Object.keys(mistakes).length ? { mistakes } : {}),

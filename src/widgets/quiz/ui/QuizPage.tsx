@@ -9,6 +9,7 @@ import {
   type Grade,
   type Question,
   type QuizAnswer,
+  type RoundResult,
 } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import QuizHeader from '@/widgets/quiz/ui/QuizHeader.tsx';
@@ -47,7 +48,7 @@ export default function QuizPage({
   back: string;
   build: () => Question[];
   // The grade (1 to 3) and stars (0 to 5) of the finished round.
-  onFinish?: (grade: Grade, stars: number) => void;
+  onFinish?: (grade: Grade, stars: number, result: RoundResult) => void;
   exitLabel?: string;
   resultNote?: (right: number, total: number, grade: Grade) => ReactNode;
   className?: string;

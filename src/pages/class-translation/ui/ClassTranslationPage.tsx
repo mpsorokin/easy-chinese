@@ -7,6 +7,7 @@ import {
   practiceKey,
   savePractice,
   storyMistakeSource,
+  type RoundResult,
 } from '@/entities/practice/index.ts';
 import PracticeRound from '@/pages/class-translation/ui/PracticeRound.tsx';
 import { partIndex } from '@/pages/class-translation/model/partIndex.ts';
@@ -54,7 +55,7 @@ function TranslationRound({
   part?: string;
   back: string;
   exitLabel: string;
-  saveScore: (score: number) => void;
+  saveScore: (score: number, result: RoundResult) => void;
 }) {
   const listening = direction === 'listen-en';
   const pronunciation = direction === CLASS_PRONUNCIATION;
@@ -115,7 +116,9 @@ export default function ClassTranslationPage() {
       part={parts.length > 1 ? romanNumeral(index + 1) : undefined}
       back={classPath(lesson.id)}
       exitLabel={t.classBackToLesson}
-      saveScore={(score) => savePractice('class', roundKey, score)}
+      saveScore={(score, result) =>
+        savePractice('class', roundKey, score, result)
+      }
     />
   );
 }

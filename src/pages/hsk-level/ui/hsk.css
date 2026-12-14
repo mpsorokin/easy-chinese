@@ -329,39 +329,10 @@
 .hsk-preset-print {
   position: relative;
   flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   height: 44px;
   padding: 0 18px 0 14px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--accent-fill);
-  color: var(--on-accent);
-  font: inherit;
   font-size: 15px;
   font-weight: 600;
-  cursor: pointer;
-  box-shadow: var(--shadow-accent);
-  transition:
-    transform 0.12s ease,
-    box-shadow 0.12s ease,
-    background 0.12s ease;
-}
-.hsk-preset-print svg {
-  width: 20px;
-  height: 20px;
-}
-.hsk-preset-print:hover {
-  background: var(--accent-fill-hover);
-  box-shadow: var(--shadow-accent-lift);
-}
-.hsk-preset-print:active {
-  transform: scale(0.96);
-}
-.hsk-preset-print:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
 }
 
 [data-theme='dark'] :is(.hsk-tray, .hsk-preset) {

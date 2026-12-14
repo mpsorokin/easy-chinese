@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Question } from '@/entities/practice/index.ts';
 import { OPTIONS, quizGrade, quizStars } from '@/entities/practice/index.ts';
-import type { Grade } from '@/entities/practice/index.ts';
+import type { Grade, RoundResult } from '@/entities/practice/index.ts';
 import { Meter } from '@/shared/ui/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
 import type { QuizAnswer } from '@/entities/practice/index.ts';
@@ -19,7 +19,7 @@ type Answer = QuizAnswer;
 
 // Runs a list of questions one by one, then shows the score as 0 to 5 stars.
 // onAnswer is called for every answer; onFinish once, when the last question is answered,
-// with the grade (1 to 3) and the stars.
+// with the grade (1 to 3), the stars and the right answers out of all.
 // `resultNote` adds a line to the result screen (e.g. the XP earned). A saved round resumes
 // from `initialAnswers`; `onProgress` gets all answers so far after each one.
 export default function QuizRunner({
@@ -43,7 +43,7 @@ export default function QuizRunner({
   initialAnswers?: Answer[];
   pendingReveal?: true;
   onProgress?: (answers: Answer[]) => void;
-  onFinish?: (grade: Grade, stars: number) => void;
+  onFinish?: (grade: Grade, stars: number, result: RoundResult) => void;
   onAnswer?: (
     q: Question,
     outcome: 'right' | 'wrong' | 'skipped',
@@ -81,7 +81,10 @@ export default function QuizRunner({
     onProgress?.(next);
     if (next.length === questions.length) {
       const right = next.filter((a) => a.right).length;
-      onFinish?.(quizGrade(right, next.length), quizStars(right, next.length));
+      onFinish?.(quizGrade(right, next.length), quizStars(right, next.length), {
+        right,
+        total: next.length,
+      });
     }
     // A write question has its own Next button: skip the feedback row.
     if (q.kind === 'write') setI(next.length);

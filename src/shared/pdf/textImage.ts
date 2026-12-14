@@ -1,9 +1,19 @@
-// Renders worksheet text with the browser's system fonts into a PNG (as in the original
+// Renders PDF text with the browser's system fonts into a PNG (as in the original
 // single-file worksheet): pinyin tone marks and Chinese words need no embedded font.
-import type {
-  TextImage,
-  TextLine,
-} from '@/pages/hsk-level/lib/worksheetPdf.ts';
+
+export type TextLine = {
+  text: string;
+  size: number; // pt
+  weight?: number;
+  color?: string; // CSS color
+  spacing?: number; // extra space after each character, pt
+};
+// A PNG of the lines (stacked, line height 1.3) and its size in pt.
+export type TextImage = { png: Uint8Array; width: number; height: number };
+export type RenderText = (
+  lines: TextLine[],
+  align: 'left' | 'right',
+) => Promise<TextImage>;
 
 const SCALE = 5; // canvas pixels per pt: sharp in print
 const FONT_FAMILY =
@@ -56,7 +66,7 @@ export async function textImage(
   const blob = await new Promise<Blob | null>((resolve) =>
     canvas.toBlob(resolve, 'image/png'),
   );
-  if (!blob) throw new Error('Could not render worksheet text');
+  if (!blob) throw new Error('Could not render PDF text');
   return {
     png: new Uint8Array(await blob.arrayBuffer()),
     width: W / SCALE,

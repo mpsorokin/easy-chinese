@@ -1,4 +1,4 @@
-// Browser side of the worksheet: saves the PDF bytes as a downloaded file.
+// Browser side of a generated PDF: saves the PDF bytes as a downloaded file.
 let lastUrl: string | undefined;
 
 export function savePdf(bytes: Uint8Array, fileName: string) {

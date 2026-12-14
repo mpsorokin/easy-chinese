@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
-import { Seg } from '@/shared/ui/index.ts';
+import { Seg, useModalDialog } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { PRINT_ROWS } from '@/pages/hsk-level/model/printOptions.ts';
 import type { PrintOptions } from '@/pages/hsk-level/model/printOptions.ts';
 import type { GridKind } from '@/entities/hanzi/index.ts';
+import type { PdfJobState } from '@/shared/pdf/index.ts';
 
 const ROW_OPTIONS = PRINT_ROWS.map((n) => [n, String(n)] as const);
 const GRID_OPTIONS = [
@@ -11,13 +11,8 @@ const GRID_OPTIONS = [
   ['mi', '米'],
 ] as const satisfies readonly (readonly [GridKind, string])[];
 
-export type PrintState =
-  | { status: 'idle' | 'loading' | 'error' }
-  | { status: 'done'; pages: number };
-
 // Bottom sheet shown before printing: chosen characters, rows per character and grid type.
-// A native modal <dialog>: Esc closes it, focus stays inside, the page behind is inert;
-// a click on the backdrop (outside the panel) closes it too.
+// A native modal <dialog> (see useModalDialog).
 export default function PrintDialog({
   selection,
   meta,
@@ -30,27 +25,15 @@ export default function PrintDialog({
   selection: string[];
   meta: string;
   options: PrintOptions;
-  printState: PrintState;
+  printState: PdfJobState;
   onChange: (options: PrintOptions) => void;
   onPrint: () => void;
   onClose: () => void;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  // Open as a modal on mount; unmounting removes it (no close() here: under StrictMode the
-  // effect re-runs, and close() would fire a 'close' event that unmounts the dialog).
-  useEffect(() => {
-    const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
-  }, []);
+  const modal = useModalDialog(onClose);
 
   return (
-    <dialog
-      ref={ref}
-      className="print-dialog"
-      aria-label={t.printTitle}
-      onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
+    <dialog {...modal} className="print-dialog" aria-label={t.printTitle}>
       <div className="print-dialog-panel">
         <div className="print-dialog-top">
           <div className="print-dialog-head">

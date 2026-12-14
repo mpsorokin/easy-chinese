@@ -8,11 +8,14 @@ import { stars, t } from '@/shared/i18n/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { practiceIcons } from '@/widgets/exercise-grid/index.ts';
 import ClassCover from './ClassCover.tsx';
+import PrintResultsDialog from './PrintResultsDialog.tsx';
+import { useResultsPrint } from '@/pages/my-classes/model/useResultsPrint.ts';
 import './classJourney.css';
 
 export default function ClassJourneyPage() {
   const { progress } = useProgress();
   const { next, regions, done, total } = useClassJourney(progress);
+  const results = useResultsPrint();
   return (
     <main className="app page-frame my-classes class-journey">
       <PageToolbar
@@ -122,6 +125,16 @@ export default function ClassJourneyPage() {
                 </li>
               ))}
             </ol>
+            <div className="cj-print-row">
+              <button
+                className="accent-pill cj-print"
+                onClick={() => results.ask(lesson.id)}
+                aria-label={`${t.results.print} · ${t.lessonN(lesson.id)}`}
+              >
+                <WriteIcon name="printer" />
+                {t.results.print}
+              </button>
+            </div>
             <footer>
               <Link to={classPath(lesson.id)}>
                 <WriteIcon name="book" />
@@ -143,6 +156,14 @@ export default function ClassJourneyPage() {
             </footer>
           </details>
         ),
+      )}
+      {results.lesson !== undefined && (
+        <PrintResultsDialog
+          lesson={results.lesson}
+          state={results.state}
+          onConfirm={() => void results.print()}
+          onClose={results.close}
+        />
       )}
     </main>
   );

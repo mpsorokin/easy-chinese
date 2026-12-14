@@ -2,7 +2,11 @@ import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { classJourneyPath, fromJourney } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { isClassSource, type Question } from '@/entities/practice/index.ts';
+import {
+  isClassSource,
+  type Question,
+  type RoundResult,
+} from '@/entities/practice/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 
 // One practice round over a part of the words of a class or a story: mistakes are kept
@@ -36,7 +40,7 @@ export default function PracticeRound({
   exitLabel: string;
   build: () => Question[];
   manualNext?: boolean;
-  saveScore: (score: number) => void;
+  saveScore: (score: number, result: RoundResult) => void;
 }) {
   const { search } = useLocation();
   const isClass = isClassSource(session);
@@ -60,7 +64,7 @@ export default function PracticeRound({
       manualNext={manualNext}
       trackActivity={isClass ? 'daily' : false}
       mistakes
-      onFinish={(_grade, stars) => saveScore(stars)}
+      onFinish={(_grade, stars, result) => saveScore(stars, result)}
     />
   );
 }

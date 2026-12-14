@@ -8,10 +8,16 @@
 // practice rows fit one page. With one or two practice rows the spacing tightens
 // (cells keep their size), so five or four characters fit a page.
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
-import type { PDFFont, PDFImage, PDFPage, RGB } from 'pdf-lib';
+import type { PDFFont, PDFPage, RGB } from 'pdf-lib';
 import type { GridKind, HskChar } from '@/entities/hanzi/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import type { PrintOptions } from '@/pages/hsk-level/model/printOptions.ts';
+import {
+  A4,
+  pdfTextImages,
+  type PlacedImage,
+  type RenderText,
+} from '@/shared/pdf/index.ts';
 
 // words: HSK words with the character, printed under its meaning.
 export type WorksheetRow = {
@@ -20,23 +26,9 @@ export type WorksheetRow = {
   strokes: string[];
 };
 
-export type TextLine = {
-  text: string;
-  size: number; // pt
-  weight?: number;
-  color?: string; // CSS color
-  spacing?: number; // extra space after each character, pt
-};
-// A PNG of the lines (stacked, line height 1.3) and its size in pt.
-export type TextImage = { png: Uint8Array; width: number; height: number };
-export type RenderText = (
-  lines: TextLine[],
-  align: 'left' | 'right',
-) => Promise<TextImage>;
-
 // Geometry in pt (A4), distances measured from the top of the page.
-const PW = 595.28;
-const PH = 841.89;
+const PW = A4.width;
+const PH = A4.height;
 const ML = 40;
 const MR = 40;
 const MT = 30;
@@ -115,20 +107,7 @@ export async function buildWorksheetPdf(
   pdf.setLanguage('en');
 
   // Same text -> same embedded image (the label and the stroke-count tags repeat).
-  const images = new Map<string, Promise<PlacedImage>>();
-  const image = (lines: TextLine[], align: 'left' | 'right' = 'left') => {
-    const key = JSON.stringify([lines, align]);
-    let img = images.get(key);
-    if (!img) {
-      img = renderText(lines, align).then(async (t) => ({
-        img: await pdf.embedPng(t.png),
-        width: t.width,
-        height: t.height,
-      }));
-      images.set(key, img);
-    }
-    return img;
-  };
+  const image = pdfTextImages(pdf, renderText);
   const label = await image([
     {
       text: t.printStrokeOrder.toUpperCase(),
@@ -192,8 +171,6 @@ export async function buildWorksheetPdf(
 
   return { bytes: await pdf.save(), pages: pages.length };
 }
-
-type PlacedImage = { img: PDFImage; width: number; height: number };
 
 function drawBlock(
   page: PDFPage,

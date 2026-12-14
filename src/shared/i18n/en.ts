@@ -244,6 +244,69 @@ export const t = {
   classJourneyDone: 'All classes complete',
   classJourneyPart: (part: string) => `Part ${part}`,
   classJourneyStars: (score: number) => `${score} of 5 stars`,
+  // Printed lesson results (pages/my-classes/lib/resultsPdf.ts).
+  results: {
+    print: 'Print results',
+    dialogTitle: 'Print lesson results?',
+    question: 'Do you want to print the lesson results?',
+    hint: (n: number) =>
+      `A PDF of lesson ${n}: exercises done, scores, mistakes and what is left to review.`,
+    yes: 'Yes',
+    cancel: 'Cancel',
+    done: 'The PDF is ready.',
+    pdfTitle: 'Easy Chinese · Class results',
+    lessonHeading: (n: number) => `Lesson ${n} results`,
+    brand: 'Easy Chinese',
+    generated: (date: string) => `Generated ${date}`,
+    footer: (page: number, pages: number) =>
+      `Easy Chinese · Class results · page ${page} of ${pages}`,
+    tiles: {
+      exercises: 'Exercises complete',
+      average: 'Average score',
+      review: 'Mistakes to review',
+    },
+    columns: {
+      exercise: 'Exercise',
+      status: 'Status',
+      score: 'Score',
+      grade: 'Grade',
+      date: 'Date',
+      mistakes: 'Mistakes',
+    },
+    status: {
+      complete: 'Complete',
+      needsWork: 'Needs work',
+      inProgress: (done: number, total: number) =>
+        `In progress ${done}/${total}`,
+      notStarted: 'Not started',
+    },
+    grades: [
+      'Not passed',
+      'Needs work',
+      'Needs work',
+      'Fair',
+      'Good',
+      'Excellent',
+    ],
+    noGrade: '—',
+    mistakesTitle: 'Mistakes by exercise',
+    words: (n: number) => `Words in this lesson (${n})`,
+    word: (hanzi: string, pinyin: string, last: boolean) =>
+      `${hanzi} (${pinyin})${last ? '' : ','}`,
+    noMistakes: 'No mistakes in this lesson.',
+    toReview: (n: number) => `Still to review (${n})`,
+    earlier: 'Earlier mistakes',
+    lessonStatus: {
+      complete: 'Complete',
+      inProgress: 'In progress',
+      notStarted: 'Not started',
+    },
+    stepsLine: (done: number, total: number) =>
+      `${done} of ${total} exercises complete`,
+    // savePdf adds the .pdf extension.
+    lessonFileName: (n: number, date: string) =>
+      `easy-chinese-lesson-${n}-results-${date}`,
+  },
   classTranslation: {
     'zh-en': 'Chinese → English',
     'en-zh': 'English → Chinese',

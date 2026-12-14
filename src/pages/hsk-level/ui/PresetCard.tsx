@@ -32,7 +32,7 @@ export default function PresetCard({
         </span>
       </div>
       <button
-        className="hsk-preset-print"
+        className="accent-pill hsk-preset-print"
         type="button"
         aria-haspopup="dialog"
         onClick={onPrint}

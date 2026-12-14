@@ -1,10 +1,13 @@
 // Transfers class scores and the review queue. Older backups hold one word per lesson.
 import { isRecord } from '@/shared/lib/index.ts';
 import {
+  CLASS_PRACTICE_KEY,
   getProgress,
   isMistakeEntry,
   legacyClassMistakes,
   mergeMistakes,
+  mergePracticeStats,
+  normalizeClassPracticeStats,
   normalizeMistakes,
   updateProgress,
 } from '@/entities/practice/index.ts';
@@ -30,10 +33,11 @@ function parseBackup(text: string) {
   const scores = Object.entries(raw.classPractice);
   const classPractice = scores.filter(
     (entry): entry is [string, number] =>
-      /^\d+:(zh-en|en-zh|listen-en|pronunciation|write):\d+$/.test(entry[0]) &&
-      isScore(entry[1]),
+      CLASS_PRACTICE_KEY.test(entry[0]) && isScore(entry[1]),
   );
   if (classPractice.length !== scores.length) throw new Error('Invalid backup');
+  // Optional: backups made before attempts were counted have none.
+  const stats = normalizeClassPracticeStats(raw.classPracticeStats) ?? {};
 
   if (
     raw.version === 1 &&
@@ -42,7 +46,11 @@ function parseBackup(text: string) {
       ([key, words]) => /^\d+$/.test(key) && isWords(words),
     )
   )
-    return { classPractice, mistakes: legacyClassMistakes(raw.classMistakes) };
+    return {
+      classPractice,
+      stats,
+      mistakes: legacyClassMistakes(raw.classMistakes),
+    };
 
   if (
     raw.version === 2 &&
@@ -51,7 +59,11 @@ function parseBackup(text: string) {
       isMistakeEntry(id, entry),
     )
   )
-    return { classPractice, mistakes: normalizeMistakes(raw.mistakes) };
+    return {
+      classPractice,
+      stats,
+      mistakes: normalizeMistakes(raw.mistakes),
+    };
 
   throw new Error('Invalid backup');
 }
@@ -64,6 +76,7 @@ export function exportClassProgress(): string {
       version: 2,
       exportedAt: new Date().toISOString(),
       classPractice: progress.classPractice ?? {},
+      classPracticeStats: progress.classPracticeStats ?? {},
       mistakes: progress.mistakes ?? {},
     },
     null,
@@ -77,8 +90,19 @@ export function importClassProgress(text: string): void {
   const classPractice = { ...before.classPractice };
   for (const [key, score] of backup.classPractice)
     classPractice[key] = Math.max(classPractice[key] ?? 0, score);
+  const classPracticeStats = mergePracticeStats(
+    before.classPracticeStats,
+    backup.stats,
+  );
   const mistakes = mergeMistakes(before.mistakes, backup.mistakes);
-  if (!updateProgress(() => ({ ...before, classPractice, mistakes }))) {
+  if (
+    !updateProgress(() => ({
+      ...before,
+      classPractice,
+      ...(Object.keys(classPracticeStats).length ? { classPracticeStats } : {}),
+      mistakes,
+    }))
+  ) {
     updateProgress(() => before);
     throw new Error('Could not save the imported progress');
   }

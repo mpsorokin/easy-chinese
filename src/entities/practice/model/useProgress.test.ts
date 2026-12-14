@@ -5,6 +5,7 @@ import {
   saveQuizAnswer,
   saveAttempt,
   saveExercise,
+  savePractice,
   saveStep,
   saveStoryRead,
   useProgress,
@@ -145,5 +146,33 @@ describe('useProgress rewards', () => {
     expect(result.current.progress.daily?.xp).toBe(XP.story);
     act(() => saveStoryRead('1:c1:story'));
     expect(result.current.progress.daily?.xp).toBe(XP.story);
+  });
+});
+
+describe('class practice dates', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    _resetProgressCache();
+    vi.useFakeTimers({ toFake: ['Date'] });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('dates each finished round with the moment it ends, and keeps it after a reload', () => {
+    const first = new Date(2026, 11, 12, 18, 30).getTime();
+    const second = new Date(2026, 11, 14, 9, 5).getTime();
+    vi.setSystemTime(first);
+    savePractice('class', '1:zh-en:1', 3, { right: 10, total: 16 });
+    vi.setSystemTime(second);
+    savePractice('class', '1:zh-en:1', 5, { right: 16, total: 16 });
+
+    // Read back from storage, as a new visit would.
+    _resetProgressCache();
+    const { result } = renderHook(() => useProgress());
+    expect(result.current.progress.classPracticeStats?.['1:zh-en:1']).toEqual({
+      tries: [
+        { stars: 3, right: 10, total: 16, at: first },
+        { stars: 5, right: 16, total: 16, at: second },
+      ],
+    });
   });
 });

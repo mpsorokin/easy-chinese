@@ -153,3 +153,35 @@ it('imports legacy backups once and keeps completed repetitions closed across im
   expect(getProgress().mistakes?.[id]?.reviewedAt).toBe(123);
   expect(pendingMistakes(getProgress().mistakes)).toEqual([]);
 });
+
+it('carries the tries of every exercise and merges both devices', () => {
+  const at = (time: number, stars: number) => ({
+    stars,
+    right: stars * 2,
+    total: 10,
+    at: time,
+  });
+  updateProgress(() => ({
+    version: 2,
+    chars: {},
+    lessons: {},
+    classPractice: { '1:zh-en:1': 4 },
+    classPracticeStats: { '1:zh-en:1': { tries: [at(10, 2), at(30, 4)] } },
+  }));
+  const backup = exportClassProgress();
+  expect(JSON.parse(backup)).toMatchObject({
+    classPracticeStats: { '1:zh-en:1': { tries: [at(10, 2), at(30, 4)] } },
+  });
+
+  updateProgress(() => ({
+    version: 2,
+    chars: {},
+    lessons: {},
+    classPractice: { '1:zh-en:1': 3 },
+    classPracticeStats: { '1:zh-en:1': { tries: [at(10, 2), at(20, 3)] } },
+  }));
+  importClassProgress(backup);
+  expect(getProgress().classPracticeStats?.['1:zh-en:1']).toEqual({
+    tries: [at(10, 2), at(20, 3), at(30, 4)],
+  });
+});

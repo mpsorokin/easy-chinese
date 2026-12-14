@@ -301,6 +301,39 @@ button {
   border-color: var(--ink);
 }
 
+/* The red pill of the print buttons (worksheets, lesson results); size set by each page. */
+.accent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-accent);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease;
+}
+.accent-pill svg {
+  width: 20px;
+  height: 20px;
+}
+.accent-pill:hover {
+  background: var(--accent-fill-hover);
+  box-shadow: var(--shadow-accent-lift);
+}
+.accent-pill:active {
+  transform: scale(0.96);
+}
+.accent-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* links styled as buttons */
 a.btn {
   color: inherit;

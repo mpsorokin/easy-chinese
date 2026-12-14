@@ -15,6 +15,7 @@ import {
 } from '@/entities/practice/model/progressUpdates.ts';
 import type {
   AttemptResult,
+  RoundResult,
   PracticeKind,
 } from '@/entities/practice/model/progress.ts';
 import { recordMistake } from '@/entities/practice/model/mistakes.ts';
@@ -114,6 +115,12 @@ export function saveStoryRead(key: string) {
 }
 
 // The best score of a class or story practice round.
-export function savePractice(kind: PracticeKind, key: string, score: number) {
-  updateProgress((p) => recordPractice(p, kind, key, score));
+export function savePractice(
+  kind: PracticeKind,
+  key: string,
+  score: number,
+  result?: RoundResult,
+) {
+  const now = Date.now();
+  updateProgress((p) => recordPractice(p, kind, key, score, result, now));
 }

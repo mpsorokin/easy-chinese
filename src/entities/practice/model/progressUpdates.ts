@@ -4,13 +4,18 @@ import type { Grade } from '@/entities/practice/model/grading.ts';
 import type { ExerciseId } from '@/entities/practice/model/types.ts';
 import { DAY_MS, srsAnswer } from '@/entities/practice/model/srs.ts';
 import { addXp, dayKey } from '@/entities/practice/model/daily.ts';
-import { HISTORY_DAYS, isSrsKey } from '@/entities/practice/model/progress.ts';
+import {
+  HISTORY_DAYS,
+  isSrsKey,
+  latestTries,
+} from '@/entities/practice/model/progress.ts';
 import type {
   AttemptResult,
   CharProgress,
   DayActivity,
   PracticeKind,
   Progress,
+  RoundResult,
 } from '@/entities/practice/model/progress.ts';
 
 export function recordAttempt(p: Progress, r: AttemptResult): Progress {
@@ -115,17 +120,31 @@ export const XP = {
 } as const;
 
 // Keeps the best score of a practice round (see practiceKey).
+// Class rounds also keep each finished attempt (`result`, at `at`).
 export function recordPractice(
   p: Progress,
   kind: PracticeKind,
   key: string,
   score: number,
+  result?: RoundResult,
+  at = Date.now(),
 ): Progress {
   const field = `${kind}Practice` as const;
   const scores = p[field];
-  return {
+  const next: Progress = {
     ...p,
     ...(kind === 'class' ? { lastClassPractice: key } : {}),
     [field]: { ...scores, [key]: Math.max(scores?.[key] ?? 0, score) },
+  };
+  if (kind !== 'class' || !result) return next;
+  const tries = p.classPracticeStats?.[key]?.tries ?? [];
+  return {
+    ...next,
+    classPracticeStats: {
+      ...p.classPracticeStats,
+      [key]: {
+        tries: latestTries([...tries, { stars: score, ...result, at }]),
+      },
+    },
   };
 }
