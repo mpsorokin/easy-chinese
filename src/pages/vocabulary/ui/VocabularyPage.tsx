@@ -13,7 +13,6 @@ import { useWordWritingJournals } from '@/entities/word-writing/index.ts';
 import VocabularyRow from '@/pages/vocabulary/ui/VocabularyRow.tsx';
 import { wordPractice } from '@/widgets/stats/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { readingPath } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/vocabulary/ui/vocabulary.css';
 
@@ -93,7 +92,6 @@ export default function VocabularyPage() {
         description={t.vocabularyDescription}
         icon="book"
         iconStrokeWidth={2.3}
-        link={{ to: readingPath, label: t.reading }}
       />
       <div className="study-card vocabulary-controls">
         <div className="vocabulary-search" role="search">

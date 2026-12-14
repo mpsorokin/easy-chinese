@@ -1,5 +1,4 @@
 import type { ComponentProps } from 'react';
-import { Link } from 'react-router';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -10,22 +9,15 @@ export default function StudyPageHeader({
   description,
   icon,
   iconStrokeWidth,
-  link,
 }: {
   title: string;
   description: string;
   icon: ComponentProps<typeof WriteIcon>['name'];
   iconStrokeWidth?: number;
-  link: { to: string; label: string };
 }) {
   return (
     <header className="page-header study-hero">
-      <PageToolbar back={{ to: '/', children: t.homeLabel }}>
-        <WriteIcon name="chevron" className="study-breadcrumb" />
-        <Link className="toolbar-link" to={link.to}>
-          {link.label}
-        </Link>
-      </PageToolbar>
+      <PageToolbar back={{ to: '/', children: t.homeLabel }} />
       <h1>
         <span className="study-hero-icon">
           <WriteIcon name={icon} strokeWidth={iconStrokeWidth} />

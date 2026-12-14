@@ -12,11 +12,7 @@ import StoryWordDialog from '@/pages/reading/ui/StoryWordDialog.tsx';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { useWordStatuses, wordStatuses } from '@/entities/vocabulary/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import {
-  COURSE_LEVEL,
-  courseLessonPath,
-  vocabularyPath,
-} from '@/shared/config/index.ts';
+import { COURSE_LEVEL, courseLessonPath } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 
 export default function StoryReader({
@@ -55,11 +51,7 @@ export default function StoryReader({
             to: storyPath(story, fromLesson),
             children: story.titleEn,
           }}
-        >
-          <Link className="toolbar-link" to={vocabularyPath}>
-            {t.vocabulary}
-          </Link>
-        </PageToolbar>
+        />
         <h1 lang="zh-Hans">{story.titleZh}</h1>
         {showPinyin && (
           <p className="story-pinyin" lang="zh-Latn-pinyin">

@@ -59,7 +59,6 @@ export default function StatsPage() {
         description={t.stats.description}
         icon="chart"
         iconStrokeWidth={3.4}
-        link={{ to: vocabularyPath, label: t.vocabulary }}
       />
 
       <dl className="stats-tiles stats-summary">

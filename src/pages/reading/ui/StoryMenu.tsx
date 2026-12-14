@@ -17,7 +17,6 @@ import {
   COURSE_LEVEL,
   courseLessonPath,
   readingFolderPath,
-  vocabularyPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -54,11 +53,7 @@ export default function StoryMenu({
                   children: t.lessonN(fromLesson),
                 }
           }
-        >
-          <Link className="toolbar-link" to={vocabularyPath}>
-            {t.vocabulary}
-          </Link>
-        </PageToolbar>
+        />
         <h1 lang="zh-Hans">{story.titleZh}</h1>
         <p className="story-pinyin" lang="zh-Latn-pinyin">
           {story.titlePinyin}

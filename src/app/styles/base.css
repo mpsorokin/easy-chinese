@@ -307,14 +307,6 @@ a.btn {
   --word-mark: #c2a1f2;
 }
 
-/* A link in the page toolbar, next to the back link. */
-.toolbar-link {
-  color: var(--accent-strong);
-  font-size: 0.875rem;
-  font-weight: 650;
-  text-underline-offset: 3px;
-}
-
 /* Heading of a simple page: title and one line of description. */
 .page-header h1 {
   margin: 12px 0 6px;

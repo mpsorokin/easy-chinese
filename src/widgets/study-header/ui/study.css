@@ -71,19 +71,13 @@
   gap: 9px;
 }
 
-.study-hero .back-link,
-.study-hero .toolbar-link {
+.study-hero .back-link {
   color: var(--study-ink);
   font-size: 0.94rem;
 }
 
-.study-hero .back-link svg,
-.study-breadcrumb {
+.study-hero .back-link svg {
   color: var(--study-action);
-}
-
-.study-breadcrumb {
-  width: 0.875rem;
 }
 
 .study-hero .theme-control {
