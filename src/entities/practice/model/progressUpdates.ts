@@ -125,6 +125,7 @@ export function recordPractice(
   const scores = p[field];
   return {
     ...p,
+    ...(kind === 'class' ? { lastClassPractice: key } : {}),
     [field]: { ...scores, [key]: Math.max(scores?.[key] ?? 0, score) },
   };
 }

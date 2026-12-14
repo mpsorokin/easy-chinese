@@ -2,7 +2,7 @@
 export { default as ExerciseGrid, MistakesLink } from './ui/ExerciseGrid.tsx';
 export {
   lessonTiles,
+  practiceIcons,
   practiceTiles,
   type ExerciseTile,
-  type PracticeMode,
 } from './model/tiles.ts';

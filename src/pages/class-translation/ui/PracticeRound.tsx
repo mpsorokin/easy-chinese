@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
-import type { Question } from '@/entities/practice/index.ts';
+import { useLocation } from 'react-router';
+import { classJourneyPath, fromJourney } from '@/shared/config/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { isClassSource, type Question } from '@/entities/practice/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 
 // One practice round over a part of the words of a class or a story: mistakes are kept
-// under `session`, the best score (0 to 5 stars) goes to `saveScore`. The round earns no
-// XP: class and story practice is apart from the daily activity.
+// under `session`, the best score (0 to 5 stars) goes to `saveScore`.
 export default function PracticeRound({
   session,
   title,
@@ -36,6 +38,9 @@ export default function PracticeRound({
   manualNext?: boolean;
   saveScore: (score: number) => void;
 }) {
+  const { search } = useLocation();
+  const isClass = isClassSource(session);
+  const journey = isClass && fromJourney(search);
   return (
     <QuizPage
       session={session}
@@ -49,11 +54,11 @@ export default function PracticeRound({
       instructions={instructions}
       closeIcon={closeIcon}
       className={className}
-      back={back}
-      exitLabel={exitLabel}
+      back={journey ? classJourneyPath : back}
+      exitLabel={journey ? t.classJourneyBack : exitLabel}
       build={build}
       manualNext={manualNext}
-      trackActivity={false}
+      trackActivity={isClass ? 'daily' : false}
       mistakes
       onFinish={(_grade, stars) => saveScore(stars)}
     />

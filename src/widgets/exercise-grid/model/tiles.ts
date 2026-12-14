@@ -11,9 +11,9 @@ import {
 import {
   CLASS_PRONUNCIATION,
   CLASS_WRITING,
-  type TranslationDirection,
+  type PracticeMode,
 } from '@/shared/config/index.ts';
-import { t } from '@/shared/i18n/index.ts';
+import { practiceTitles, t } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
 import type { WriteIcon } from '@/shared/ui/index.ts';
 
@@ -38,19 +38,7 @@ export type ExerciseTile = {
   label: string;
 };
 
-// Rounds over the words of a class or a story.
-export type PracticeMode =
-  | TranslationDirection
-  | typeof CLASS_WRITING
-  | typeof CLASS_PRONUNCIATION;
-
-const practiceTitles: Record<PracticeMode, string> = {
-  ...t.classTranslation,
-  [CLASS_WRITING]: t.classWriting,
-  [CLASS_PRONUNCIATION]: t.classPronunciation,
-};
-
-const practiceIcons: Record<PracticeMode, IconName> = {
+export const practiceIcons: Record<PracticeMode, IconName> = {
   'zh-en': 'book',
   'en-zh': 'book',
   'listen-en': 'volume',

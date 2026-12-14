@@ -60,7 +60,7 @@ export function saveQuizAnswer(
   id: string,
   source: string | undefined,
   outcome: 'right' | 'wrong' | 'skipped',
-  trackActivity: boolean,
+  trackActivity: boolean | 'daily',
 ) {
   const now = Date.now();
   updateProgress((progress) => {
@@ -83,7 +83,10 @@ export function saveQuizAnswer(
       return next;
     const right = outcome === 'right';
     return reward(
-      question.item ? recordAnswer(next, question.item, right, now) : next,
+      // Class practice counts towards the daily goal without scheduling HSK reviews.
+      trackActivity === true && question.item
+        ? recordAnswer(next, question.item, right, now)
+        : next,
       now,
       { answers: 1, xp: right ? XP.answer : 0 },
     );

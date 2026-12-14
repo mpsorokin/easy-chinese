@@ -2,7 +2,6 @@ import { expect, t, test } from './fixtures.ts';
 
 test.describe('navigation', () => {
   for (const [from, to] of [
-    ['/hsk', /\/hsk\/1$/],
     ['/hsk/1/topics', /\/hsk\/1$/],
     ['/hsk/1/lessons', /\/hsk\/1\?tab=lessons$/],
     ['/hsk/1/journey', /\/hsk\/1\?tab=journey$/],
@@ -46,8 +45,10 @@ test.describe('navigation', () => {
     await expect(page).toHaveURL(/\/hsk\/1$/);
   });
 
-  test('back link returns home', async ({ page }) => {
+  test('back links return through the level list', async ({ page }) => {
     await page.goto('/hsk/1');
+    await page.getByRole('link', { name: t.allLevels, exact: true }).click();
+    await expect(page).toHaveURL(/\/hsk$/);
     await page.getByRole('link', { name: t.homeLabel, exact: true }).click();
     await expect(page).toHaveURL(/\/$/);
   });

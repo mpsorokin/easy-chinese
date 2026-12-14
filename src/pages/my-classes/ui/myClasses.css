@@ -728,3 +728,20 @@
   border-radius: inherit;
   background: var(--accent);
 }
+
+.class-journey-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 18px;
+  background: var(--accent-fill);
+  border-radius: var(--radius-pill);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.class-journey-entry:hover {
+  background: var(--accent-fill-hover);
+}

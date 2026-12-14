@@ -33,10 +33,6 @@ test('counts pick the singular or the plural', () => {
   expect(t.readingCoverage(80, 1)).toBe('80% known · 1 new word');
   expect(t.readingCoverage(0, 2)).toBe('0% known · 2 new words');
 
-  expect(t.stats.homeMeta(0, 1, 2)).toBe('1 known word · 2 characters written');
-  expect(t.stats.homeMeta(3, 4, 1)).toBe(
-    '3-day streak · 4 known words · 1 character written',
-  );
   expect(t.stats.streakValue(1)).toBe('1 day');
   expect(t.stats.dayTitle('Mon', 10, 1, 2)).toContain('1 character');
   expect(t.stats.reviewCount(2)).toBe('2 items ready to review');
@@ -88,8 +84,6 @@ test('the remaining formatters keep their wording', () => {
     t.stats.coverageValue(3, 10),
     t.levelMeta(5, 2),
     t.topicsDone(1, 4),
-    t.lessonsProgress(2, 7),
-    t.chooseHskLevel('Write'),
     t.levelTitle('1'),
     t.lessonN(3),
     t.exercisesDone(1, 6),
@@ -152,8 +146,6 @@ test('the remaining formatters keep their wording', () => {
       "3 / 10",
       "5 characters · 2 words",
       "1 of 4 topics",
-      "2 / 7 lessons",
-      "Write · Choose HSK level",
       "HSK 1",
       "Lesson 3",
       "1/6",

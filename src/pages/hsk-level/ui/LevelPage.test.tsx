@@ -168,3 +168,22 @@ it('hides printing when the tab is opened to write', () => {
   expect(screen.queryByRole('button', { name: t.presetPrint })).toBeNull();
   expect(screen.queryByRole('button', { name: t.print })).toBeNull();
 });
+
+it('starts free writing with a fresh selection for this level', () => {
+  localStorage.setItem('hanzi:hskWritingSelection:1', JSON.stringify(['人']));
+  const { router } = renderLevel('/hsk/1?tab=lessons');
+  fireEvent.click(screen.getByRole('link', { name: t.freeWrite }));
+  expect(router.state.location.search).toBe('?tab=chars&mode=write');
+  expect(screen.getByText(t.hintWritingChars(HSK_MAX))).toBeTruthy();
+  expectSelected(0);
+  expect(localStorage.getItem('hanzi:hskWritingSelection:1')).toBe('[]');
+});
+
+it('keeps the previous print selection when opening Print PDF', () => {
+  localStorage.setItem('hanzi:hskSelection', JSON.stringify(['人']));
+  const { router } = renderLevel('/hsk/1');
+  fireEvent.click(screen.getByRole('link', { name: t.printPdf }));
+  expect(router.state.location.search).toBe('?tab=chars');
+  expectSelected(1);
+  expect(screen.getByRole('button', { name: t.remove('人') })).toBeTruthy();
+});

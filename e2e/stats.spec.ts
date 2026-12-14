@@ -52,10 +52,10 @@ test.describe('stats', () => {
       await expect(page).toHaveURL(/\/hsk\/1\/journey\/review$/);
     });
 
-    test('the home card sums it up', async ({ page }) => {
+    test('the home header shows the streak', async ({ page }) => {
       await page.clock.setFixedTime(NOW);
       await page.goto('/');
-      await expect(page.getByText(t.stats.homeMeta(3, 1, 2))).toBeVisible();
+      await expect(page.getByText(t.journey.streakDays(3))).toBeVisible();
     });
   });
 });

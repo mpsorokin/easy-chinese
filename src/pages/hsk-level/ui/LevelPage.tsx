@@ -1,15 +1,25 @@
-import { Navigate, useSearchParams } from 'react-router';
-import { lessonStore } from '@/entities/course/index.ts';
+import { Link, Navigate, useSearchParams } from 'react-router';
 import HskChars from '@/pages/hsk-level/ui/HskChars.tsx';
 import { useProgress } from '@/entities/practice/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { usePersistentState } from '@/shared/lib/index.ts';
 import { Seg } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { COURSE_LESSONS } from '@/entities/course/index.ts';
 import { JourneyMap } from '@/widgets/journey/index.ts';
-import { courseLessonPath, lessonPath } from '@/shared/config/index.ts';
+import { hskSelectionKey, hskStore } from '@/entities/hanzi/index.ts';
+import writingArt from '@/shared/art/home/writing.webp';
+import printerArt from '@/shared/art/home/printer.webp';
+import LevelSummary from '@/pages/hsk-level/ui/LevelSummary.tsx';
 import {
+  courseLessonPath,
+  lessonPath,
+  hskPath,
+  levelCharsPath,
+} from '@/shared/config/index.ts';
+import {
+  COURSE_LESSONS,
+  lessonStore,
+  useLevelParam,
   continueIndex,
   lessonsDone,
   normalizeLessonKey,
@@ -21,7 +31,6 @@ import {
 } from '@/pages/hsk-level/model/levelCards.ts';
 import { art } from '@/shared/art/index.ts';
 import LevelCard from '@/pages/hsk-level/ui/LevelCard.tsx';
-import { useLevelParam } from '@/entities/course/index.ts';
 import '@/shared/ui/page.css';
 import '@/pages/hsk-level/ui/level.css';
 
@@ -59,23 +68,44 @@ export default function LevelPage() {
   return (
     <main className="app page-frame hsk-level">
       <div className="hsk-screen">
-        <header className="level-header">
-          <PageToolbar
-            back={{
-              to: '/',
-              icon: 'chevron',
-              className: 'hsk-back',
-              children: t.homeLabel,
-            }}
-          />
-          <div className="hsk-title">
-            <h1>{t.levelTitle(level.id)}</h1>
-            <span>
-              {t.levelMeta(level.chars.length, level.words.length)} ·{' '}
-              {t.topicsDone(done, level.lessons.length)}
-            </span>
-          </div>
-        </header>
+        <PageToolbar
+          back={{ to: hskPath, icon: 'chevron', children: t.allLevels }}
+        >
+          <h1 className="level-name">{t.levelTitle(level.id)}</h1>
+        </PageToolbar>
+        {tab !== 'chars' && (
+          <>
+            <LevelSummary level={level} done={done} />
+            <section className="level-tools">
+              <h2>{t.writingTools}</h2>
+              <Link
+                to={levelCharsPath(level.id, 'write')}
+                onClick={() =>
+                  hskStore.set(hskSelectionKey(level.id, true), [])
+                }
+              >
+                <img
+                  src={writingArt}
+                  alt=""
+                  width={272}
+                  height={272}
+                  decoding="async"
+                />
+                {t.freeWrite}
+              </Link>
+              <Link to={levelCharsPath(level.id)}>
+                <img
+                  src={printerArt}
+                  alt=""
+                  width={272}
+                  height={272}
+                  decoding="async"
+                />
+                {t.printPdf}
+              </Link>
+            </section>
+          </>
+        )}
 
         <div className="hsk-tabs">
           <Seg

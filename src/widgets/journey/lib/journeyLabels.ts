@@ -1,4 +1,4 @@
-// Names and glyphs of journey steps, shared by the map and the home page card.
+// Names and glyphs of journey steps, used on the HSK level page.
 import { t } from '@/shared/i18n/index.ts';
 import type { NodeKind, PlacedNode } from '@/features/journey/index.ts';
 

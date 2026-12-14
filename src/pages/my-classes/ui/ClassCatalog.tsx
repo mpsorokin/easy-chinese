@@ -3,7 +3,7 @@ import {
   classLessons,
   type ClassLesson,
 } from '@/entities/class-lesson/index.ts';
-import { classPath } from '@/shared/config/index.ts';
+import { classJourneyPath, classPath } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { classCatalogCopy } from '@/entities/class-catalog/index.ts';
@@ -62,6 +62,10 @@ export default function ClassCatalog() {
       <header className="classes-banner">
         <h1>{t.myClasses}</h1>
         <p>{t.myClassesDescription}</p>
+        <Link className="class-journey-entry" to={classJourneyPath}>
+          <WriteIcon name="layers" /> {t.journey.viewJourney}{' '}
+          <WriteIcon name="arrow" />
+        </Link>
         <ClassProgressBackup />
       </header>
       {classLessons.length ? (

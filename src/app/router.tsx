@@ -1,8 +1,7 @@
 import type { ComponentType } from 'react';
 import { Navigate, createBrowserRouter } from 'react-router';
 import {
-  COURSE_LEVEL,
-  levelPath,
+  hskPath,
   readingHskOnePath,
   readingHskZeroPath,
 } from '@/shared/config/index.ts';
@@ -42,8 +41,8 @@ const myClasses = () => import('@/pages/my-classes/index.ts');
 const reading = () => import('@/pages/reading/index.ts');
 const mistakes = () => import('@/pages/mistakes/index.ts');
 const classTranslation = () => import('@/pages/class-translation/index.ts');
-// '/' home; '/write[/<level>]' the copybook; '/hsk/<level>' a level ('/hsk' alone opens
-// HSK 1) with the tabs Lessons, Topics and All characters;
+// '/' home; '/write[/<level>]' the copybook; '/hsk' the level list;
+// '/hsk/<level>' a level with Journey, Lessons, Topics and All characters;
 // '/hsk/<level>/topics/<n>[/<exercise>|/write]' a themed topic;
 // '/hsk/<level>/lessons/<n>[/…]' a lesson of the Lessons tab;
 // '/hsk/<level>/journey[/…]' the journey map (a tab) and its rounds; unknown paths go home.
@@ -62,6 +61,10 @@ export const router = createBrowserRouter(
         {
           path: 'my-classes',
           lazy: page(myClasses),
+        },
+        {
+          path: 'my-classes/journey',
+          lazy: page(myClasses, 'ClassJourneyPage'),
         },
         {
           path: 'my-classes/:lesson',
@@ -131,8 +134,8 @@ export const router = createBrowserRouter(
         },
         { path: 'write/:level?', lazy: page(copybook) },
         {
-          path: 'hsk',
-          element: <Navigate to={levelPath(COURSE_LEVEL)} replace />,
+          path: hskPath,
+          lazy: page(() => import('@/pages/hsk-level/index.ts'), 'LevelsPage'),
         },
         {
           path: 'hsk/:level',

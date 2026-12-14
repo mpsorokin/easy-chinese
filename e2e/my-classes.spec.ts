@@ -66,6 +66,51 @@ test.describe('my classes', () => {
     await expect(page).toHaveURL(/\/my-classes$/);
   });
 
+  test.describe('class journey with a due HSK review', () => {
+    test.use({
+      storage: {
+        progress: {
+          version: 2,
+          chars: {},
+          lessons: {},
+          srs: {
+            好: { box: 1, due: 1 },
+            你: { box: 1, due: 1 },
+            我: { box: 1, due: 1 },
+          },
+        },
+      },
+    });
+
+    test('resumes the same class question from home and returns to the class journey', async ({
+      page,
+    }) => {
+      await page.goto('/my-classes');
+      await page.getByRole('link', { name: t.journey.viewJourney }).click();
+      await expect(page).toHaveURL('/my-classes/journey');
+      const current = page.locator('a[aria-current="step"]');
+      await expect(current).toHaveAttribute(
+        'href',
+        '/my-classes/1/practice/zh-en?from=journey',
+      );
+      await page.goto('/my-classes/1/practice/zh-en');
+      await page.locator('.quiz-option').first().click();
+      await expect(page.getByRole('status')).toBeVisible();
+      await page.goto('/');
+      await page.getByRole('link', { name: t.journey.resume }).click();
+      await expect(page).toHaveURL('/my-classes/1/practice/zh-en?from=journey');
+      const counter = page.locator('.quiz-top > span:not(.meter)');
+      await expect(counter).toHaveText(/^2 \/ \d+$/);
+      const prompt = await page.locator('.quiz-prompt-text').innerText();
+      await page.getByRole('link', { name: t.classJourneyBack }).click();
+      await expect(page).toHaveURL('/my-classes/journey');
+      await expect(current).toContainText(t.journey.resume);
+      await current.click();
+      await expect(page.locator('.quiz-prompt-text')).toHaveText(prompt);
+      await expect(counter).toHaveText(/^2 \/ \d+$/);
+    });
+  });
+
   test('translation practice runs to the result', async ({ page }) => {
     const gloss = await zhEnGlosses();
 
@@ -78,8 +123,7 @@ test.describe('my classes', () => {
     await expect(page).toHaveURL(/\/practice\/zh-en$/);
     await expect(page.getByText(t.classChooseTranslation)).toBeVisible();
 
-    // The round is not saved. The character on screen is the prompt, so the
-    // gloss from the lesson is the right English option.
+    // The character on screen is the prompt, so use its gloss from the lesson.
     const counter = page.locator('.quiz-top > span:not(.meter)');
     await expect(counter).toHaveText(/^1 \/ \d+$/);
     const total = Number((await counter.textContent())?.split('/')[1]);
@@ -99,8 +143,12 @@ test.describe('my classes', () => {
       /\/my-classes\/(\d+)\/practice\/zh-en$/,
     )?.[1];
     const progress = await readStorage<{
+      daily?: { xp: number };
+      srs?: Record<string, unknown>;
       classPractice?: Record<string, number>;
     }>(page, 'progress');
+    expect(progress?.daily?.xp).toBe(total);
+    expect(progress?.srs ?? {}).toEqual({});
     expect(progress?.classPractice?.[`${lesson}:zh-en:1`]).toBe(5);
     await page.getByRole('button', { name: t.classBackToLesson }).click();
     await expect(page).toHaveURL(`/my-classes/${lesson}`);

@@ -3,7 +3,8 @@
 // Exercise ids are plain strings here: shared code knows nothing about the course entities.
 type CourseExercise = `exercise${number}` | 'words';
 
-export const levelPath = (level: string) => `/hsk/${level}`;
+export const hskPath = '/hsk';
+export const levelPath = (level: string) => `${hskPath}/${level}`;
 export const levelCharsPath = (level: string, mode?: 'write') =>
   `${levelPath(level)}?tab=chars${mode === 'write' ? '&mode=write' : ''}`;
 // Themed topics of a level (the Topics tab); words are grouped by theme there.
@@ -50,6 +51,8 @@ export const journeyPath = (level: string) => `${levelPath(level)}?tab=journey`;
 export const FROM_JOURNEY = 'from=journey';
 export const fromJourney = (search: string) =>
   new URLSearchParams(search).get('from') === 'journey';
+export const withJourney = (path: string, journey = true) =>
+  journey ? `${path}?${FROM_JOURNEY}` : path;
 export const journeyPracticePath = (
   level: string,
   lesson: number,
@@ -116,6 +119,7 @@ export const radicalMistakesPath = (radical: string) =>
 
 // My Classes: notes from classes with a teacher, and translation rounds over their words.
 export const classesPath = '/my-classes';
+export const classJourneyPath = `${classesPath}/journey`;
 export const classPath = (lesson: number) => `${classesPath}/${lesson}`;
 
 export const translationDirections = ['zh-en', 'en-zh', 'listen-en'] as const;
@@ -148,3 +152,9 @@ export const CLASS_WRITING = 'write';
 // The copybook of a class: its characters and words to write, by part like the rounds.
 export const classWritingPath = (lesson: number, part?: number) =>
   `${classPath(lesson)}/write${part === undefined ? '' : `/${part}`}`;
+
+// Rounds over the words of a class or a story.
+export type PracticeMode =
+  | TranslationDirection
+  | typeof CLASS_WRITING
+  | typeof CLASS_PRONUNCIATION;

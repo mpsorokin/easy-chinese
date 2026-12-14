@@ -9,6 +9,8 @@ import { HSK1_LEVEL, hskEntry, extraEntry } from '@/entities/hanzi/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import {
   OPTIONS,
+  isLiveRound,
+  sessionKey,
   isMistakeMode,
   mistakeModes,
   type Sessions,
@@ -117,30 +119,6 @@ function groupReviews(mistakes: Mistakes | undefined, scope: string) {
     groups.set(entry.item, group);
   }
   return groups;
-}
-
-// Class reviews keep their old session keys ('mistakes:3:mixed'); stories add theirs.
-export const sessionKey = (mode: MistakeMode, session: string) =>
-  `mistakes:${session}:${mode}`;
-
-type SavedRound = Sessions['quiz'][string];
-
-// Whether a saved review round still has something to review: a question left to answer
-// whose mistake is still pending. The others were closed meanwhile in another mode or tab.
-export function isLiveRound(
-  saved: SavedRound,
-  mistakes: Mistakes | undefined,
-): boolean {
-  const left = saved.questions.slice(saved.answers.length);
-  return (
-    !left.length ||
-    left.some(
-      ({ reviewId }) =>
-        reviewId === undefined ||
-        (mistakes?.[reviewId] !== undefined &&
-          mistakes[reviewId].reviewedAt === undefined),
-    )
-  );
 }
 
 // The review rounds to offer, in mode order: those with mistakes to review and those left

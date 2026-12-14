@@ -55,7 +55,7 @@ export default function QuizPage({
   instructions?: ReactNode;
   closeIcon?: ReactNode;
   manualNext?: boolean;
-  trackActivity?: boolean;
+  trackActivity?: boolean | 'daily';
   // Class lesson rounds only: record mistakes under `session` and offer Add to Mistakes.
   mistakes?: boolean;
   // Whether a saved round is still worth resuming; otherwise a new one starts.

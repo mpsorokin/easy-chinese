@@ -1,6 +1,11 @@
 // All user-facing strings (English). Keep UI text here rather than in components.
 import { plural } from '@/shared/lib/index.ts';
 import type { CharEntry, Grade } from '@/shared/content/index.ts';
+import {
+  CLASS_PRONUNCIATION,
+  CLASS_WRITING,
+  type PracticeMode,
+} from '@/shared/config/index.ts';
 
 // Structural copy of an entity type (shared must not import entities).
 type CourseExercise = `exercise${number}` | 'words';
@@ -43,6 +48,15 @@ export const t = {
 
   // Home
   appTitle: 'Easy Chinese',
+  hsk: 'HSK',
+  allLevels: 'All levels',
+  writingTools: 'Writing tools',
+  homePractice: 'Practice',
+  homeVocabulary: 'Vocabulary',
+  homeStats: 'Stats',
+  homeReadingHint: 'Stories & audio',
+  homeVocabularyHint: 'Review words',
+  homeRadicalsHint: 'Character parts',
   appVersion: (version: string) => `Version ${version}`,
   // Home card that offers to install the app (features/install-app).
   install: {
@@ -65,11 +79,7 @@ export const t = {
   readingEmpty: 'No stories yet',
   readingDescription:
     'Read short Chinese stories and listen sentence by sentence.',
-  viewStories: 'View stories',
   radicals: 'Radicals',
-  radicalsDescription: (radicals: number, chars: number) =>
-    `${count(radicals, 'radical')} · ${count(chars, 'character')}`,
-  viewRadicals: 'View radicals',
   radicalsIntro:
     'Parts that many characters share. Learn one and a whole family of characters gets easier.',
   radicalLabel: 'Radical',
@@ -153,8 +163,6 @@ export const t = {
   stats: {
     title: 'Statistics',
     description: 'Your words, characters and practice across the app.',
-    homeMeta: (streak: number, known: number, written: number) =>
-      `${streak ? `${streak}-day streak · ` : ''}${count(known, 'known word')} · ${count(written, 'character')} written`,
     view: 'View statistics',
     streak: 'Streak',
     streakValue: (n: number) => count(n, 'day'),
@@ -205,7 +213,6 @@ export const t = {
       `${char}: ${stars} of 3 stars, ${count(attempts, 'attempt')}`,
   },
   myClassesDescription: 'Materials from lessons with your teacher',
-  viewClasses: 'View classes',
   noClasses: 'No class materials yet.',
   classBackup: {
     export: 'Export progress',
@@ -227,6 +234,13 @@ export const t = {
   },
   classOpenLesson: 'Open lesson',
   classBackToLesson: 'Back to lesson',
+  classJourney: 'My Classes · Journey',
+  classJourneyBack: 'Back to journey',
+  classJourneyHint: (pass: number) =>
+    `Earn ${pass} of 5 stars to complete a step.`,
+  classJourneyDone: 'All classes complete',
+  classJourneyPart: (part: string) => `Part ${part}`,
+  classJourneyStars: (score: number) => `${score} of 5 stars`,
   classTranslation: {
     'zh-en': 'Chinese → English',
     'en-zh': 'English → Chinese',
@@ -277,12 +291,9 @@ export const t = {
   levelMeta: (chars: number, words: number) =>
     `${count(chars, 'character')} · ${count(words, 'word')}`,
   topicsDone: (done: number, total: number) => `${done} of ${total} topics`,
-  lessonsProgress: (done: number, total: number) =>
-    `${done} / ${total} lessons`,
   soon: 'soon',
   freeWrite: 'Free writing',
   printPdf: 'Print PDF',
-  chooseHskLevel: (tool: string) => `${tool} · Choose HSK level`,
   otherLevels: 'Coming soon',
 
   // Level page
@@ -435,8 +446,6 @@ export const t = {
     resume: 'Resume',
     partial: (done: number, total: number) => `${done}/${total}`,
     viewJourney: 'View journey',
-    storyHeading: 'Read the story',
-    startStory: 'Start story',
     streakDays: (n: number) => `${n}-day streak`,
     stepsDone: (done: number, total: number) => `${done} / ${total} steps`,
     kinds: {
@@ -581,6 +590,12 @@ export const t = {
     `${count(n, 'character')} · stroke order · practice grid`,
   presetPrint: 'Print',
   presetPrintMeta: (n: number) => `${count(n, 'character')}, in list order`,
+};
+
+export const practiceTitles: Record<PracticeMode, string> = {
+  ...t.classTranslation,
+  [CLASS_WRITING]: t.classWriting,
+  [CLASS_PRONUNCIATION]: t.classPronunciation,
 };
 
 export const stars = (n: number, max = 3) =>

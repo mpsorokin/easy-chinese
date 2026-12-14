@@ -1,3 +1,4 @@
+import type { Sessions } from './sessionStore.ts';
 import { isRecord } from '@/shared/lib/index.ts';
 import { isQuestion } from '@/entities/practice/model/questionValidation.ts';
 import type { Question } from '@/entities/practice/model/types.ts';
@@ -37,6 +38,8 @@ export type Mistakes = Record<string, Mistake>;
 // 'radical:<radical>[:…]'. A scope is such a prefix, e.g. 'class:3' or 'radical:yan'.
 export const classMistakeSource = (lesson: number | string) =>
   `class:${lesson}`;
+export const isClassSource = (source: string) =>
+  source.startsWith(classMistakeSource(''));
 export const storyMistakeSource = (story: string) => `story:${story}`;
 // The same as entities/radical's radicalKey: radical quiz rounds are kept under it.
 export const radicalMistakeSource = (radical: string) => `radical:${radical}`;
@@ -187,4 +190,28 @@ export function mergeMistakes(
       };
   }
   return merged;
+}
+
+// Class reviews keep their old session keys ('mistakes:3:mixed'); stories add theirs.
+export const sessionKey = (mode: MistakeMode, session: string) =>
+  `mistakes:${session}:${mode}`;
+
+type SavedRound = Sessions['quiz'][string];
+
+// Whether a saved review round still has something to review: a question left to answer
+// whose mistake is still pending. The others were closed meanwhile in another mode or tab.
+export function isLiveRound(
+  saved: SavedRound,
+  mistakes: Mistakes | undefined,
+): boolean {
+  const left = saved.questions.slice(saved.answers.length);
+  return (
+    !left.length ||
+    left.some(
+      ({ reviewId }) =>
+        reviewId === undefined ||
+        (mistakes?.[reviewId] !== undefined &&
+          mistakes[reviewId].reviewedAt === undefined),
+    )
+  );
 }

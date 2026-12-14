@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Link, Navigate, useParams } from 'react-router';
+import { Link, Navigate, useLocation, useParams } from 'react-router';
 import { classLesson } from '@/entities/class-lesson/index.ts';
 import {
   readingStory,
@@ -9,6 +9,9 @@ import {
 } from '@/entities/story/index.ts';
 import {
   classMistakeSource,
+  isClassSource,
+  isLiveRound,
+  sessionKey,
   getProgress,
   isMistakeMode,
   loadSessions,
@@ -20,6 +23,9 @@ import { radicalById } from '@/entities/radical/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   classesPath,
+  classJourneyPath,
+  fromJourney,
+  withJourney,
   classMistakesPath,
   classPath,
   radicalMistakesPath,
@@ -35,10 +41,8 @@ import { WriteIcon } from '@/shared/ui/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 import {
   buildMistakesReview,
-  isLiveRound,
   reviewRounds,
   reviewSummary,
-  sessionKey,
 } from '@/pages/mistakes/model/mistakeReview.ts';
 import '@/pages/mistakes/ui/mistakes.css';
 
@@ -47,6 +51,7 @@ type MistakesScope = {
   source: string; // the mistakes' source prefix
   session: string;
   path: string;
+  journey?: boolean;
   back: { to: string; children: string };
   context: string;
   contextLang?: string;
@@ -67,7 +72,8 @@ function Mistakes({
   scope: MistakesScope;
   format: string | undefined;
 }) {
-  const { path, session, source } = scope;
+  const { session, source } = scope;
+  const path = withJourney(scope.path, scope.journey);
   if (format !== undefined) {
     if (!isMistakeMode(format)) return <Navigate to={path} replace />;
     return (
@@ -84,6 +90,7 @@ function Mistakes({
         build={() =>
           buildMistakesReview(getProgress().mistakes, format, source)
         }
+        trackActivity={isClassSource(source) ? 'daily' : true}
         canResume={(saved) => isLiveRound(saved, getProgress().mistakes)}
       />
     );
@@ -92,6 +99,7 @@ function Mistakes({
 }
 
 export default function MistakesPage() {
+  const journey = fromJourney(useLocation().search);
   const { lesson: lessonParam, format } = useParams();
   const lesson = classLesson(lessonParam);
   if (!lesson) return <Navigate to={classesPath} replace />;
@@ -103,7 +111,10 @@ export default function MistakesPage() {
         source: classMistakeSource(id),
         session: String(id),
         path: classMistakesPath(id),
-        back: { to: classPath(id), children: t.classBackToLesson },
+        journey,
+        back: journey
+          ? { to: classJourneyPath, children: t.classJourneyBack }
+          : { to: classPath(id), children: t.classBackToLesson },
         context: t.lessonN(id),
       }}
     />
@@ -192,7 +203,10 @@ function MistakesList({ scope }: { scope: MistakesScope }) {
       </header>
 
       {mixed && (
-        <Link className="mistakes-mixed" to={`${path}/mixed`}>
+        <Link
+          className="mistakes-mixed"
+          to={withJourney(`${path}/mixed`, scope.journey)}
+        >
           <span className="mistakes-mixed-title">
             <span className="mistakes-icon">
               <WriteIcon name={formatIcons.mixed} />
@@ -219,7 +233,11 @@ function MistakesList({ scope }: { scope: MistakesScope }) {
           <h2 id="mistakes-formats-title">{t.mistakes.formats}</h2>
           <div className="mistakes-modes">
             {formats.map(({ mode, count, saved }) => (
-              <Link key={mode} className="mistakes-mode" to={`${path}/${mode}`}>
+              <Link
+                key={mode}
+                className="mistakes-mode"
+                to={withJourney(`${path}/${mode}`, scope.journey)}
+              >
                 <span className="mistakes-icon">
                   <WriteIcon name={formatIcons[mode]} />
                 </span>

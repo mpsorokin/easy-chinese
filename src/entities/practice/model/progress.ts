@@ -41,6 +41,7 @@ export type Progress = {
   version: 2;
   chars: Record<string, CharProgress>;
   lessons: Record<string, LessonProgress>; // by lessonKey
+  lastClassPractice?: string; // last completed round, for continuing within its lesson
   classPractice?: Record<string, number>; // best score, 0 to 5, per class/direction/part
   storyPractice?: Record<string, number>; // best score, 0 to 5, per story/direction/part
   journey?: Record<string, ExerciseProgress>; // by journeyKey
@@ -199,6 +200,11 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     chars,
     lessons: raw.version === 2 ? normalizeLessons(raw.lessons) : {},
     ...(classPractice ? { classPractice } : {}),
+    ...(typeof raw.lastClassPractice === 'string' &&
+    classPractice &&
+    Object.hasOwn(classPractice, raw.lastClassPractice)
+      ? { lastClassPractice: raw.lastClassPractice }
+      : {}),
     ...(storyPractice ? { storyPractice } : {}),
     ...(journey ? { journey } : {}),
     ...(Object.keys(mistakes).length ? { mistakes } : {}),

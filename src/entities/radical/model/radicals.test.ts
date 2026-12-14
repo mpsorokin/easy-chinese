@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  RADICALS,
-  RADICAL_SUMMARY,
-  radicalById,
-  radicalKey,
-} from '@/entities/radical/index.ts';
+import { RADICALS, radicalById, radicalKey } from '@/entities/radical/index.ts';
 import { normalizeProgress } from '@/entities/practice/index.ts';
 
 describe('radicals', () => {
@@ -33,12 +28,5 @@ describe('radicals', () => {
     );
     const raw = { version: 2, chars: {}, lessons };
     expect(normalizeProgress(raw)?.lessons).toEqual(lessons);
-  });
-
-  it('match the counts the home page shows', () => {
-    expect(RADICAL_SUMMARY).toEqual({
-      radicals: RADICALS.length,
-      chars: RADICALS.reduce((n, r) => n + r.chars.length, 0),
-    });
   });
 });
