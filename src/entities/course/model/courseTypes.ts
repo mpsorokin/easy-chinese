@@ -7,9 +7,9 @@ import type {
 
 // One piece of a dialogue line: a character with its pinyin, or text without a reading
 // (punctuation, Latin letters such as "AI").
-type Segment = { t: string; py?: string };
+export type DialogueSegment = { t: string; py?: string };
 
-export type DialogueLine = { segments: readonly Segment[]; en: string };
+export type DialogueLine = { segments: readonly DialogueSegment[]; en: string };
 
 // A vocabulary entry of the "Words" exercise.
 export type CourseWord = { zh: string; py: string; en: string };

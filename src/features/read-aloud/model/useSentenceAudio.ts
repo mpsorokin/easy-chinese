@@ -13,16 +13,16 @@ export const readingSpeeds = [
   0.5, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 1, 1.1,
 ] as const;
 
-// The chosen speed is kept app-wide, so every story starts at the last one picked.
+// The chosen speed is kept app-wide, so every story and exercise starts at the last one picked.
 const readingStore = appStore<{ readingSpeed: number }>();
 const normalizeSpeed = (raw: unknown): number =>
   readingSpeeds.find((speed) => speed === raw) ?? 1;
 
-// Reads a story aloud sentence by sentence with the browser's speech synthesis.
+// Reads lines aloud one by one with the browser's speech synthesis.
 // There are no audio files: the voice and the speed come from the browser alone.
 // Pause stops the sentence; Play starts it again from its beginning (speechSynthesis.pause
 // is unreliable across browsers).
-export function useStoryAudio(
+export function useSentenceAudio(
   sentences: readonly string[],
   scrollTo: (index: number) => void,
 ) {
@@ -117,3 +117,5 @@ export function useStoryAudio(
     },
   };
 }
+
+export type SentenceAudio = ReturnType<typeof useSentenceAudio>;

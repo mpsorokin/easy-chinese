@@ -11,10 +11,9 @@ test.describe('course lesson', () => {
     await page.locator('.course-lesson-start-button').click();
     await expect(page).toHaveURL(/\/hsk\/1\/lessons\/1\/play\/1$/);
 
-    await page.getByRole('button', { name: t.showPinyinEnglish }).click();
-    await expect(
-      page.getByRole('button', { name: t.hidePinyinEnglish }),
-    ).toHaveAttribute('aria-expanded', 'true');
+    const pinyin = page.getByRole('button', { name: t.readingPinyin });
+    await pinyin.click();
+    await expect(pinyin).toHaveAttribute('aria-pressed', 'true');
 
     const bar = page.getByRole('progressbar', { name: t.lessonProgressLabel });
     const total = Number(await bar.getAttribute('aria-valuemax'));

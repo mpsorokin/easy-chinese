@@ -361,8 +361,6 @@ export const t = {
   courseExercisesAvailable: (available: number, total: number) =>
     `${available} of ${total} exercises available`,
   listenDialogueLine: (line: number) => `Listen to line ${line}`,
-  showPinyinEnglish: 'Show pinyin & English',
-  hidePinyinEnglish: 'Hide pinyin & English',
   exercises: {
     write: { title: 'Writing', hint: 'write each character' },
     wordWrite: {

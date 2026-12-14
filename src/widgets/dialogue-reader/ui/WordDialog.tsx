@@ -2,17 +2,18 @@ import { useId, useRef, useState } from 'react';
 import type { Ref } from 'react';
 import { flushSync } from 'react-dom';
 import type { HskWord } from '@/entities/hanzi/index.ts';
-import { useWordPronunciation } from '@/pages/reading/model/useWordPronunciation.ts';
+import { useWordPronunciation } from '@/features/read-aloud/index.ts';
 import { WordStatusControl } from '@/features/word-status/index.ts';
 import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 import { WordWritingPractice } from '@/features/word-writing/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { canSpeak } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
+import '@/widgets/dialogue-reader/ui/wordDialog.css';
 
-// A word opened from a story: its reading and meaning, learning status, pronunciation and
+// A word opened from a text: its reading and meaning, learning status, pronunciation and
 // a short writing practice.
-function StoryWordCard({
+function WordCard({
   word,
   titleId,
   onWriting,
@@ -127,10 +128,10 @@ function StoryWordCard({
   );
 }
 
-// The modal for a word of the story. The page opens it with showModal() after setting
+// The modal for a word of a text. The page opens it with showModal() after setting
 // `word`; a new `word.id` starts a fresh card, and closing it calls onClose, which should
 // clear `word` so speech and writing stop with the card.
-export default function StoryWordDialog({
+export default function WordDialog({
   ref,
   word,
   onClose,
@@ -169,7 +170,7 @@ export default function StoryWordDialog({
       }}
     >
       {word && (
-        <StoryWordCard
+        <WordCard
           key={word.id}
           word={word.entry}
           titleId={titleId}

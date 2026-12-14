@@ -142,7 +142,7 @@ src/
     journey/              — practice, checkpoint and review rounds
     copybook/             — copybook mode: useCopybook, steps, CopybookSteps,
                             SummaryOverlay, Controls, SettingsPanel
-    reading/              — StoryReader and story audio
+    reading/              — story list and StoryReader
     vocabulary/           — My Vocabulary
     vocabulary-writing/   — "Write the word" for one vocabulary word
     stats/                — practice statistics
@@ -152,7 +152,8 @@ src/
     quiz/                 — QuizPage, QuizRunner and the question types
     journey/              — journey map and the home-page journey card
     lesson-cards/         — exercise cards of a topic or lesson
-    dialogue-reader/      — dialogue of a course exercise
+    dialogue-reader/      — reader of course dialogues: tappable words (TappableText),
+                            WordDialog, separate pinyin and English toggles
     stats/                — practice statistics (stats.ts) and their panels
     study-header/         — header of the Vocabulary and Stats pages
   features/               — user actions
@@ -160,7 +161,9 @@ src/
     word-writing/         — writing a word by hand (WordWritingPractice, history)
     worksheet/            — character selection (hskStore), print options, PrintDialog and
                             worksheet PDF (lib/worksheetPdf, loaded on demand)
-    word-status/          — mark a word as new / learning / known
+    read-aloud/           — sentence player and word pronunciation (speech synthesis),
+                            reader toggles; shared by stories and course dialogues
+    word-status/          — mark a word as new / learning / known, and the status legend
     install-app/          — install offer (beforeinstallprompt, iOS Share-menu steps)
     toggle-theme/         — ThemeControl and PageToolbar (back link + theme control)
   entities/               — business data and its stores
@@ -170,7 +173,8 @@ src/
                             contract in model/writer.ts), StrokeOrder
     course/               — Lessons tab: lessons (data/lesson<N>.ts), COURSE_LESSONS
                             (model/courseContent.ts), helpers (model/courseLessons.ts),
-                            exercise ids (model/courseExercise.ts), lesson routing
+                            exercise ids (model/courseExercise.ts), splitting a dialogue
+                            line into words (model/dialogueWords.ts), lesson routing
     practice/             — the learning loop: exercise ids, question generators, grading;
                             progress (v2 schema in progress.ts, changes in progressUpdates.ts,
                             views in progressQueries.ts), SRS (Leitner boxes), daily XP and
@@ -297,7 +301,8 @@ If a story uses words that aren't in the HSK or course lists, add them to
 `src/entities/vocabulary/model/vocabulary.ts`.
 
 Stories don't come with audio files. The player reads each sentence aloud with the browser's
-own speech synthesis (`speechSynthesis`, via `src/shared/lib/speech.ts`), and the speed menu
+own speech synthesis (`speechSynthesis`, via `src/shared/lib/speech.ts`; the player is in
+`src/features/read-aloud/`, and course dialogues use it too), and the speed menu
 sets the speech rate. So the voice depends on the browser and the OS. Without a Chinese voice
 it may sound off, and without speech synthesis at all the player is disabled.
 

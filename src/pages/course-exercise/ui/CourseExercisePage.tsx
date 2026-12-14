@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Navigate, useParams } from 'react-router';
 import { exerciseLines, isLinesExercise } from '@/entities/course/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
@@ -12,7 +11,6 @@ import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 export default function CourseExercisePage() {
   const { level, lesson } = useCourseParams();
   const exercise = useParams().exercise;
-  const [shown, setShown] = useState(false); // pinyin and English start hidden
   const statuses = useWordStatuses();
 
   const lines =
@@ -29,8 +27,6 @@ export default function CourseExercisePage() {
       lines={lines}
       backTo={courseLessonPath(level.id, lesson.id)}
       backLabel={t.lessonN(lesson.id)}
-      shown={shown}
-      onToggle={() => setShown((v) => !v)}
       afterLine={
         exercise === 'words'
           ? (word) =>

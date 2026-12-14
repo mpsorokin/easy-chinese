@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { useStoryAudio } from '@/pages/reading/model/useStoryAudio.ts';
+import { useSentenceAudio } from '@/features/read-aloud/model/useSentenceAudio.ts';
 
 type Utterance = {
   text: string;
@@ -59,7 +59,7 @@ function installSpeech() {
 const sentences = ['一。', '二。', '三。'];
 let speech: ReturnType<typeof installSpeech>;
 const scrollTo = vi.fn<(index: number) => void>();
-const render = () => renderHook(() => useStoryAudio(sentences, scrollTo));
+const render = () => renderHook(() => useSentenceAudio(sentences, scrollTo));
 
 beforeEach(() => {
   localStorage.clear();

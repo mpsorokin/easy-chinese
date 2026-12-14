@@ -26,10 +26,9 @@ it('shows a dialogue and the word list, and leaves an unknown exercise', () => {
   expect(
     screen.getByRole('heading', { name: t.courseExercises('exercise1') }),
   ).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: t.showPinyinEnglish }));
-  expect(
-    screen.getByRole('button', { name: t.hidePinyinEnglish }),
-  ).toBeTruthy();
+  const pinyin = screen.getByRole('button', { name: t.readingPinyin });
+  fireEvent.click(pinyin);
+  expect(pinyin.getAttribute('aria-pressed')).toBe('true');
   cleanup();
 
   renderExercise('/hsk/1/lessons/1/words');

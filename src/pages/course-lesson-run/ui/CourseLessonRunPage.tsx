@@ -16,7 +16,10 @@ import {
   saveStory,
   saveStoryRead,
 } from '@/entities/practice/index.ts';
-import { DialogueReader } from '@/widgets/dialogue-reader/index.ts';
+import {
+  DialogueReader,
+  type ReaderView,
+} from '@/widgets/dialogue-reader/index.ts';
 
 // "Start lesson": every dialogue exercise of the lesson (not the word list) in a row, one
 // per page with a progress bar; each step has its own link
@@ -26,8 +29,11 @@ export default function CourseLessonRunPage() {
   const step = Number(useParams().step);
   const { search } = useLocation();
   const toMap = fromJourney(search);
-  // Pinyin and English start hidden; the choice carries over to the next steps.
-  const [shown, setShown] = useState(false);
+  // Pinyin and English start hidden; the choices carry over to the next steps.
+  const [view, setView] = useState<ReaderView>({
+    pinyin: false,
+    english: false,
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -58,6 +64,8 @@ export default function CourseLessonRunPage() {
 
   return (
     <DialogueReader
+      // A new step starts its player at the first line.
+      key={step}
       title={t.courseExercises(current.ex)}
       subtitle={
         <span lang="zh-Hans">{t.courseExerciseChinese(current.ex)}</span>
@@ -65,8 +73,8 @@ export default function CourseLessonRunPage() {
       lines={current.lines}
       backTo={backTo}
       backLabel={toMap ? t.journey.toMap : t.lessonN(lesson.id)}
-      shown={shown}
-      onToggle={() => setShown((v) => !v)}
+      view={view}
+      onView={setView}
       progress={
         <div className="course-run-progress">
           <div

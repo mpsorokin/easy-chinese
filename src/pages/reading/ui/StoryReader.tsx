@@ -1,16 +1,19 @@
 import { useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
 import { Link } from 'react-router';
-import { storyPath, type ReadingStory } from '@/entities/story/index.ts';
-import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
+import { storyPath, type ReadingStory } from '@/entities/story/index.ts';
 import {
-  readingSpeeds,
-  useStoryAudio,
-} from '@/pages/reading/model/useStoryAudio.ts';
-import StoryWordDialog from '@/pages/reading/ui/StoryWordDialog.tsx';
+  ReaderToggles,
+  SentencePlayer,
+  useSentenceAudio,
+} from '@/features/read-aloud/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
-import { useWordStatuses, wordStatuses } from '@/entities/vocabulary/index.ts';
+import { WordStatusLegend } from '@/features/word-status/index.ts';
+import {
+  TappableText,
+  WordDialog,
+  useWordDialog,
+} from '@/widgets/dialogue-reader/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { COURSE_LEVEL, courseLessonPath } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -24,23 +27,18 @@ export default function StoryReader({
 }) {
   const [showPinyin, setPinyin] = useState(false);
   const [showEnglish, setEnglish] = useState(false);
-  // A new id per opening, so the dialog starts a fresh card each time.
-  const [word, setWord] = useState<{ entry: HskWord; id: number }>();
-  const dialog = useRef<HTMLDialogElement>(null);
   const rows = useRef<HTMLLIElement[]>([]);
-  const statuses = useWordStatuses();
   const count = story.lines.length;
-  const audio = useStoryAudio(
+  const audio = useSentenceAudio(
     story.lines.map((line) => line.spoken ?? line.zh),
     (index) => rows.current[index]?.scrollIntoView({ block: 'nearest' }),
   );
   const lessons = story.lessons;
+  const word = useWordDialog();
 
   function openWord(entry: HskWord) {
     if (audio.playing) audio.pause();
-    // Render the new word before the dialog opens, so it never shows the previous one.
-    flushSync(() => setWord((open) => ({ entry, id: (open?.id ?? 0) + 1 })));
-    dialog.current?.showModal();
+    word.open(entry);
   }
 
   return (
@@ -78,33 +76,13 @@ export default function StoryReader({
       </header>
 
       <div className="story-controls">
-        <ul className="story-legend" role="list">
-          {wordStatuses.map((status) => (
-            <li
-              key={status}
-              id={`story-status-${status}`}
-              data-word-status={status}
-            >
-              {t.wordStatus[status]}
-            </li>
-          ))}
-        </ul>
-        <div className="story-toggles">
-          <button
-            type="button"
-            aria-pressed={showPinyin}
-            onClick={() => setPinyin(!showPinyin)}
-          >
-            {t.readingPinyin}
-          </button>
-          <button
-            type="button"
-            aria-pressed={showEnglish}
-            onClick={() => setEnglish(!showEnglish)}
-          >
-            {t.readingEnglish}
-          </button>
-        </div>
+        <WordStatusLegend />
+        <ReaderToggles
+          pinyin={showPinyin}
+          english={showEnglish}
+          onPinyin={() => setPinyin(!showPinyin)}
+          onEnglish={() => setEnglish(!showEnglish)}
+        />
       </div>
 
       <ol className="story-sentences" role="list">
@@ -133,24 +111,7 @@ export default function StoryReader({
                 </p>
               )}
               <p className="story-line-zh" lang="zh-Hans">
-                {line.tokens.map((token, position) => {
-                  const entry = vocabularyEntry(token);
-                  return entry ? (
-                    <button
-                      type="button"
-                      key={position}
-                      className="story-word"
-                      data-word-status={statuses[token] ?? 'new'}
-                      aria-describedby={`story-status-${statuses[token] ?? 'new'}`}
-                      aria-haspopup="dialog"
-                      onClick={() => openWord(entry)}
-                    >
-                      {token}
-                    </button>
-                  ) : (
-                    <span key={position}>{token}</span>
-                  );
-                })}
+                <TappableText tokens={line.tokens} onWord={openWord} />
               </p>
               {showEnglish && (
                 <p className="story-line-en" lang="en">
@@ -162,85 +123,9 @@ export default function StoryReader({
         ))}
       </ol>
 
-      <section className="story-player" aria-label={t.readingPlayer}>
-        <span className="story-player-position">
-          {t.readingSentence(audio.index + 1, count)}
-        </span>
-        <input
-          className="story-player-scrubber"
-          type="range"
-          min={1}
-          max={count}
-          value={audio.index + 1}
-          aria-label={t.readingSelectSentence}
-          aria-valuetext={t.readingSentence(audio.index + 1, count)}
-          onChange={(event) => audio.goTo(event.target.valueAsNumber - 1)}
-        />
-        <div className="story-player-controls">
-          <button
-            type="button"
-            aria-label={t.readingRepeat}
-            title={t.readingRepeat}
-            aria-pressed={audio.repeat}
-            onClick={audio.toggleRepeat}
-          >
-            <WriteIcon name="restart" />
-          </button>
-          <button
-            type="button"
-            aria-label={t.readingPrevious}
-            disabled={audio.index === 0}
-            onClick={() => audio.goTo(audio.index - 1)}
-          >
-            <WriteIcon name="skip-back" />
-          </button>
-          <button
-            type="button"
-            className="story-play"
-            aria-label={audio.playing ? t.readingPause : t.readingPlay}
-            disabled={!audio.supported}
-            onClick={audio.toggle}
-          >
-            <WriteIcon name={audio.playing ? 'pause' : 'play'} />
-          </button>
-          <button
-            type="button"
-            aria-label={t.readingNext}
-            disabled={audio.index === count - 1}
-            onClick={() => audio.goTo(audio.index + 1)}
-          >
-            <WriteIcon name="skip-next" />
-          </button>
-          <select
-            aria-label={t.readingSpeed}
-            value={audio.speed}
-            onChange={(event) => audio.changeSpeed(Number(event.target.value))}
-          >
-            {readingSpeeds.map((speed) => (
-              <option key={speed} value={speed}>
-                {speed}×
-              </option>
-            ))}
-          </select>
-        </div>
-        {!audio.supported ? (
-          <p role="status">{t.readingNoSpeech}</p>
-        ) : (
-          audio.error && (
-            <p role="status">
-              {audio.error === 'no-voice'
-                ? t.readingNoChineseVoice
-                : t.readingAudioError}
-            </p>
-          )
-        )}
-      </section>
+      <SentencePlayer audio={audio} count={count} />
 
-      <StoryWordDialog
-        ref={dialog}
-        word={word}
-        onClose={() => setWord(undefined)}
-      />
+      <WordDialog {...word.dialog} />
     </main>
   );
 }

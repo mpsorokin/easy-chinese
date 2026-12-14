@@ -48,10 +48,9 @@ it('walks the dialogues and finishes back on the lesson', () => {
   );
   const next = screen.getByRole('link', { name: t.nextExercise });
   expect(next.getAttribute('href')).toBe('/hsk/1/lessons/1/play/2');
-  fireEvent.click(screen.getByRole('button', { name: t.showPinyinEnglish }));
-  expect(
-    screen.getByRole('button', { name: t.hidePinyinEnglish }),
-  ).toBeTruthy();
+  const pinyin = screen.getByRole('button', { name: t.readingPinyin });
+  fireEvent.click(pinyin);
+  expect(pinyin.getAttribute('aria-pressed')).toBe('true');
 
   cleanup();
   const done = renderRun(`/hsk/1/lessons/1/play/${total}`);

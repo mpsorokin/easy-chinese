@@ -71,8 +71,7 @@
   line-height: 1.25;
 }
 
-.course-dialogue,
-.course-exercise-toggle {
+.course-dialogue {
   border: 1px solid #fffaf7;
   background-color: #fff9f4;
   box-shadow: var(--exercise-shadow);
@@ -91,8 +90,22 @@
   display: flex;
   align-items: center;
   gap: clamp(8px, 3.4cqi, 18px);
-  padding-top: clamp(18px, 5.65cqi, 30px);
-  padding-bottom: clamp(12px, 4.2cqi, 22px);
+  margin-inline: calc(-1 * clamp(6px, 2.4cqi, 12px));
+  padding: clamp(18px, 5.65cqi, 30px) clamp(6px, 2.4cqi, 12px)
+    clamp(12px, 4.2cqi, 22px);
+  border: 1px solid transparent;
+  border-radius: clamp(12px, 4cqi, 20px);
+  scroll-margin-block-end: 170px;
+}
+
+/* The line the player is on. */
+.course-dialogue-row[aria-current='true'] {
+  border-color: #f3c6b4;
+  background-color: rgb(255 222 209 / 45%);
+}
+
+.course-dialogue-row[aria-current='true'] + .course-dialogue-row {
+  border-top-color: transparent;
 }
 
 .course-dialogue-row + .course-dialogue-row {
@@ -123,6 +136,11 @@
   content: '';
 }
 
+.course-dialogue-audio:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
 .course-dialogue-audio .write-icon {
   width: 60%;
   height: auto;
@@ -140,9 +158,10 @@
 
 .course-dialogue-zh {
   margin: 0;
-  font-size: clamp(24px, calc(11.1cqi - 4px), 50px);
+  font-size: clamp(22px, calc(9.4cqi - 3px), 42px);
   font-weight: 700;
-  line-height: 1.5;
+  /* Room between a word's underline and the pinyin of the wrapped line below it. */
+  line-height: 1.8;
 }
 
 .course-dialogue-zh ruby {
@@ -150,8 +169,20 @@
   ruby-align: center;
 }
 
-.course-dialogue-zh > span {
+.course-dialogue-zh span {
   white-space: pre;
+}
+
+/* An HSK word: underlined in its status colour, sized by the line, not as a button. */
+.course-dialogue-zh .story-word {
+  min-height: 0;
+  margin: 0 0 0.22em;
+  padding: 0;
+  border-bottom: max(2px, 0.07em) solid var(--word-mark);
+  border-radius: 0;
+  line-height: inherit;
+  /* A border, not an underline: an underline would run under the pinyin too. */
+  text-decoration: none;
 }
 
 .course-dialogue-zh rt {
@@ -170,36 +201,59 @@
   line-height: 1.4;
 }
 
-/* Keep the characters and toggle in place when switching to reading practice. */
-.course-dialogue[data-shown='false'] rt,
-.course-dialogue[data-shown='false'] .course-dialogue-en {
+/* Hidden pinyin and English keep their space, so the characters stay in place. */
+.course-dialogue[data-pinyin='false'] rt,
+.course-dialogue[data-english='false'] .course-dialogue-en {
   visibility: hidden;
 }
 
-.course-exercise-toggle {
+/* Legend and the pinyin / English switches, in the exercise's warm colours. */
+.course-exercise-controls {
   display: flex;
-  width: 100%;
-  min-height: clamp(46px, 12.8cqi, 64px);
   align-items: center;
-  justify-content: center;
-  gap: clamp(9px, 3.8cqi, 19px);
-  margin-top: clamp(14px, 4.6cqi, 24px);
-  padding: 8px 12px;
-  border-radius: clamp(16px, 4.9cqi, 28px);
-  color: #662f20;
-  font-size: clamp(13px, 3.6cqi, 18px);
-  font-weight: 600;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: clamp(10px, 3cqi, 16px);
+  color: var(--exercise-brown);
 }
 
-.course-exercise-toggle .write-icon {
-  width: clamp(20px, 5.6cqi, 29px);
-  height: clamp(20px, 5.6cqi, 29px);
-  color: #875e4e;
+.course-exercise .story-toggles button,
+.course-exercise .story-player :is(button, select) {
+  border-color: #efd9cc;
+  background-color: #fff9f4;
+  color: #662f20;
+}
+
+.course-exercise .story-toggles button[aria-pressed='true'],
+.course-exercise .story-player button[aria-pressed='true'] {
+  border-color: #f3c6b4;
+  background-color: #ffded1;
+  color: var(--exercise-red);
+}
+
+.course-exercise .story-player {
+  margin-top: clamp(14px, 4.6cqi, 24px);
+  border-color: #fffaf7;
+  background-color: #fff9f4;
+}
+
+.course-exercise .story-player-scrubber {
+  accent-color: var(--exercise-red);
+}
+
+.course-exercise .story-player-controls .story-play {
+  border-color: var(--exercise-red);
+  background-color: var(--exercise-red);
+  color: var(--on-accent);
+}
+
+.course-exercise .story-player p {
+  color: var(--exercise-red);
 }
 
 .course-exercise-back:focus-visible,
-.course-dialogue-audio:focus-visible,
-.course-exercise-toggle:focus-visible {
+.course-dialogue-audio:focus-visible {
   outline: 2px solid var(--exercise-red);
   outline-offset: 3px;
 }
@@ -209,18 +263,12 @@
     text-decoration: underline;
   }
 
-  .course-dialogue-audio:hover {
+  .course-dialogue-audio:not(:disabled):hover {
     background-color: #ffcbb8;
-  }
-
-  .course-exercise-toggle:hover {
-    border-color: #efc9b8;
-    background-color: #fff3e9;
   }
 }
 
-.course-dialogue-audio:active,
-.course-exercise-toggle:active {
+.course-dialogue-audio:active {
   background-color: #fbe4d8;
 }
 
@@ -308,19 +356,52 @@
   opacity: 0.5;
 }
 
-[data-theme='dark'] :is(.course-exercise-back, .course-exercise-toggle) {
+[data-theme='dark'] .course-exercise-back {
   color: var(--muted);
 }
 
 [data-theme='dark']
-  :is(.course-exercise-back, .course-exercise-toggle, .course-dialogue-audio)
+  :is(.course-exercise-back, .course-dialogue-audio)
   .write-icon {
   color: var(--icon-dark);
 }
 
-[data-theme='dark'] :is(.course-dialogue, .course-exercise-toggle) {
+[data-theme='dark'] .course-dialogue {
   border-color: var(--line);
   background-color: var(--card);
+}
+
+[data-theme='dark'] .course-dialogue-row[aria-current='true'] {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background-color: var(--accent-soft);
+}
+
+/* In the dark theme the player and switches use the app's own colours. */
+[data-theme='dark']
+  .course-exercise
+  :is(.story-toggles button, .story-player :is(button, select)) {
+  border-color: var(--line);
+  background-color: var(--card);
+  color: var(--ink);
+}
+
+[data-theme='dark']
+  .course-exercise
+  :is(.story-toggles, .story-player)
+  button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+[data-theme='dark'] .course-exercise .story-player {
+  border-color: var(--line);
+  background-color: var(--card);
+}
+
+[data-theme='dark'] .course-exercise .story-player-controls .story-play {
+  border-color: var(--accent-fill);
+  background-color: var(--accent-fill);
 }
 
 [data-theme='dark'] .course-dialogue {
@@ -351,12 +432,7 @@
 }
 
 @media (hover: hover) {
-  [data-theme='dark'] .course-exercise-toggle:hover {
-    border-color: var(--line-strong);
-    background-color: var(--surface-raised);
-  }
-
-  [data-theme='dark'] .course-dialogue-audio:hover {
+  [data-theme='dark'] .course-dialogue-audio:not(:disabled):hover {
     background-color: #57362d;
   }
 
@@ -365,7 +441,6 @@
   }
 }
 
-[data-theme='dark']
-  :is(.course-dialogue-audio, .course-exercise-toggle):active {
+[data-theme='dark'] .course-dialogue-audio:active {
   background-color: var(--surface-inset);
 }

@@ -1,0 +1,99 @@
+/* Pinyin / English switches and the sticky sentence player. */
+.story-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.story-toggles button,
+.story-player :is(button, select) {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.story-toggles button {
+  padding: 5px 12px;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.story-toggles button[aria-pressed='true'],
+.story-player button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.story-player {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: grid;
+  gap: 5px;
+  margin-top: auto;
+  padding: 10px clamp(8px, 3vw, 20px) max(10px, env(safe-area-inset-bottom));
+  border: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--card);
+  box-shadow: 0 -4px 22px var(--backdrop);
+}
+
+.story-player-position {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.story-player-scrubber {
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+  accent-color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.story-player-controls {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  align-items: center;
+  gap: clamp(4px, 1.4vw, 10px);
+}
+
+.story-player-controls button {
+  display: grid;
+  width: 44px;
+  place-items: center;
+  padding: 0;
+}
+
+.story-player-controls button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.story-player-controls .story-play {
+  width: clamp(48px, 11vw, 62px);
+  min-height: 48px;
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.story-player-controls select {
+  justify-self: end;
+  max-width: 100%;
+  padding: 2px 3px;
+  font: inherit;
+  font-size: 0.8125rem;
+}
+
+.story-player p {
+  margin: 2px 0 0;
+  color: var(--accent-strong);
+  font-size: 0.8125rem;
+}

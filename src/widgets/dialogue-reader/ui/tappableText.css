@@ -1,0 +1,17 @@
+.story-word {
+  display: inline-block;
+  min-height: 37px;
+  margin-inline: 0.06em;
+  padding: 0 0.04em;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  line-height: 1.23;
+  text-decoration: underline solid var(--word-mark) 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: none;
+}
+
+.story-word:hover {
+  background: color-mix(in srgb, var(--word-mark) 16%, transparent);
+}
