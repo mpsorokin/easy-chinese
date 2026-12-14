@@ -80,20 +80,6 @@
   color: var(--study-action);
 }
 
-.study-hero .theme-control {
-  border-color: var(--study-panel-edge);
-  background: color-mix(in srgb, var(--study-panel) 90%, transparent);
-  color: var(--study-ink);
-}
-
-.study-hero .theme-control::before {
-  background: color-mix(in srgb, var(--study-rose) 19%, var(--study-panel));
-}
-
-.study-hero .theme-control .is-active {
-  color: var(--study-rose);
-}
-
 .study-hero h1 {
   display: flex;
   align-items: center;

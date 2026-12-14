@@ -151,7 +151,7 @@ button {
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: var(--card);
-  color: var(--muted);
+  color: var(--ink);
 }
 
 .theme-control:hover {
@@ -177,6 +177,27 @@ button {
 
 .theme-control .is-active {
   color: var(--accent);
+}
+
+/* On phones: one bare icon, the theme a tap switches to. */
+@media (width < 760px) {
+  .theme-control {
+    display: flex;
+    width: 44px;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+  }
+
+  .theme-control::before,
+  .theme-control .is-active {
+    display: none;
+  }
+
+  .theme-control svg {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
