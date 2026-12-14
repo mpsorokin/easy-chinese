@@ -758,12 +758,6 @@
   font-size: 0.8125rem;
 }
 
-@media (width <= 460px) {
-  .story-word-dialog {
-    margin-bottom: max(12px, env(safe-area-inset-bottom));
-  }
-}
-
 /* A story's menu: Read text, then the rounds over its new words. */
 .story-menu .story-heading .story-pinyin {
   color: var(--muted);
