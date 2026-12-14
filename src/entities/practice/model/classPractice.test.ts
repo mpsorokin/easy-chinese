@@ -8,6 +8,7 @@ describe('class practice ratings', () => {
     expect(classPracticeStars(0, 10)).toBe(0);
     expect(classPracticeStars(6, 10)).toBe(3);
     expect(classPracticeStars(10, 10)).toBe(5);
+    expect(classPracticeStars(0, 0)).toBe(0);
   });
 
   it('keeps the best result separately for each direction and part after reload', () => {

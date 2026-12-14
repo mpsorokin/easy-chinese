@@ -38,6 +38,16 @@ export function finalGrade(
   return { grade, total };
 }
 
+// Stars, 0 to 5, for a quiz round from the share of right answers: what every quiz
+// result screen and exercise card shows.
+export const quizStars = (right: number, total: number) =>
+  total > 0 ? Math.ceil((Math.max(0, Math.min(right, total)) / total) * 5) : 0;
+
+// Stars for a result stored only as a grade (before stars were kept): the fewest stars
+// a round with that grade can have.
+export const gradeToStars = (grade: Grade) =>
+  grade === 3 ? 5 : grade === 2 ? 4 : 1;
+
 // Grade for a quiz exercise from the share of right answers.
 export function quizGrade(right: number, total: number): Grade {
   if (total <= 0) throw new Error('quizGrade: no questions');

@@ -319,7 +319,6 @@
   font-size: 14px;
 }
 
-.lesson-exercises,
 .lesson-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -382,14 +381,6 @@
   color: var(--lesson-brown);
   font-size: clamp(12px, 2.2cqi, 18px);
   line-height: 1.25;
-}
-
-.lesson-ex-stars {
-  margin-top: 4px;
-  color: #a85409;
-  font-size: clamp(14px, 2.65cqi, 22px);
-  letter-spacing: 0.07em;
-  line-height: 1;
 }
 
 .lesson-nav {
@@ -502,7 +493,7 @@
   border-color: #598672;
 }
 
-[data-theme='dark'] :is(.lesson-stars, .lesson-ex-stars) {
+[data-theme='dark'] .lesson-stars {
   color: var(--warn);
 }
 

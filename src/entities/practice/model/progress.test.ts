@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   bestGrades,
+  exerciseStars,
   exerciseSummary,
   lessonStatus,
   writeResult,
@@ -151,6 +152,21 @@ describe('lesson progress', () => {
       meaning: { best: 3, at: 20 },
       pinyin: { best: 2, at: 30 },
     });
+  });
+
+  it('keeps the best stars of an exercise and shows old results by their grade', () => {
+    let p = recordLesson(emptyProgress(), '1:1', 'meaning', 2, 10, 4);
+    p = recordLesson(p, '1:1', 'meaning', 3, 20, 3);
+    p = recordLesson(p, '1:1', 'pinyin', 2, 30);
+    expect(p.lessons['1:1']?.meaning).toEqual({ best: 3, at: 20, stars: 4 });
+    expect(
+      normalizeProgress(JSON.parse(JSON.stringify(p)))?.lessons['1:1'],
+    ).toEqual(p.lessons['1:1']);
+    expect(exerciseStars(p.lessons['1:1']?.meaning)).toBe(4);
+    expect(exerciseStars(p.lessons['1:1']?.pinyin)).toBe(4);
+    expect(exerciseStars({ best: 3, at: 0 })).toBe(5);
+    expect(exerciseStars({ best: 1, at: 0 })).toBe(1);
+    expect(exerciseStars(undefined)).toBe(0);
   });
 
   it('counts a lesson complete when every exercise has two stars or more', () => {

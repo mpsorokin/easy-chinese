@@ -1,6 +1,8 @@
 // Public API of widgets/exercise-grid.
+export { default as ExerciseGrid, MistakesLink } from './ui/ExerciseGrid.tsx';
 export {
-  default as ExerciseGrid,
-  MistakesLink,
+  lessonTiles,
+  practiceTiles,
   type ExerciseTile,
-} from './ui/ExerciseGrid.tsx';
+  type PracticeMode,
+} from './model/tiles.ts';

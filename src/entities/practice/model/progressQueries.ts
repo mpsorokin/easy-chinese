@@ -1,5 +1,6 @@
 // Views derived from learning progress: best grades, lesson results and statuses.
 // Pure data, no React or storage.
+import { gradeToStars, quizStars } from '@/entities/practice/model/grading.ts';
 import type { BestGrades, Grade } from '@/entities/practice/model/grading.ts';
 import { EXERCISES } from '@/entities/practice/model/types.ts';
 import type { ExerciseId } from '@/entities/practice/model/types.ts';
@@ -99,5 +100,9 @@ export function lessonStatus(
   };
 }
 
-export const classPracticeStars = (right: number, total: number) =>
-  total > 0 ? Math.ceil((Math.max(0, Math.min(right, total)) / total) * 5) : 0;
+// Class and story rounds score like every other quiz.
+export const classPracticeStars = quizStars;
+
+// The stars an exercise card shows: the best quiz score, or the one its grade stands for.
+export const exerciseStars = (r?: ExerciseProgress) =>
+  r ? (r.stars ?? gradeToStars(r.best)) : 0;

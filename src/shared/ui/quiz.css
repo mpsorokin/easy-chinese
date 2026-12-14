@@ -242,16 +242,17 @@
   opacity: 0.75;
 }
 
+/* Right and wrong answers look the same in every quiz: green and red from the theme. */
 .quiz-option.right {
-  border-color: #e36746;
-  background: #ffe3d4;
-  color: #8a2818;
+  border-color: var(--good);
+  background: var(--good-soft);
+  color: var(--ink);
 }
 
 .quiz-option.wrong {
-  border-color: #ab4b38;
-  background: #f3d2c7;
-  color: #7c2e23;
+  border-color: var(--error);
+  background: var(--error-soft);
+  color: var(--ink);
 }
 
 .quiz-audio-option {
@@ -311,13 +312,13 @@
 }
 
 .quiz-built.right span {
-  border-color: var(--quiz-accent);
-  color: var(--quiz-accent);
+  border-color: var(--good);
+  color: var(--good);
 }
 
 .quiz-built.wrong span {
-  border-color: #ab4b38;
-  color: #7c2e23;
+  border-color: var(--error);
+  color: var(--error);
 }
 
 .quiz-undo,
@@ -356,13 +357,13 @@
 }
 
 .quiz-feedback.ok {
-  background: #f0eddf;
-  color: #44583c;
+  background: var(--good-soft);
+  color: var(--ink);
 }
 
 .quiz-feedback.err {
-  background: #f8ded3;
-  color: #7c2e23;
+  background: var(--error-soft);
+  color: var(--ink);
 }
 
 .quiz-result {

@@ -42,7 +42,7 @@ it('shows a topic, its neighbours and both ways into practice', () => {
   expect(screen.getByRole('link', { name: t.prev })).toBeTruthy();
   expect(screen.getByRole('link', { name: t.next })).toBeTruthy();
   fireEvent.click(
-    screen.getByRole('button', { name: new RegExp(t.exercises.write.title) }),
+    screen.getByRole('link', { name: new RegExp(t.exercises.write.title) }),
   );
   expect(router.state.location.pathname).toBe(
     `/hsk/1/topics/${middle.id}/write`,
@@ -51,7 +51,7 @@ it('shows a topic, its neighbours and both ways into practice', () => {
 
   const again = renderLesson(`/hsk/1/topics/${middle.id}`);
   fireEvent.click(
-    screen.getByRole('button', { name: new RegExp(t.exercises.meaning.title) }),
+    screen.getByRole('link', { name: new RegExp(t.exercises.meaning.title) }),
   );
   expect(again.router.state.location.pathname).toBe(
     `/hsk/1/topics/${middle.id}/meaning`,

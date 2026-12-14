@@ -76,11 +76,11 @@ it('shows a radical, its characters and its exercises', () => {
     'listenMeaning',
   ] as const)
     expect(
-      screen.getByRole('button', { name: new RegExp(t.exercises[ex].title) }),
+      screen.getByRole('link', { name: new RegExp(t.exercises[ex].title) }),
     ).toBeTruthy();
   expect(screen.getByText(t.writeProgress(0, yan.chars.length))).toBeTruthy();
   expect(
-    screen.queryByRole('button', {
+    screen.queryByRole('link', {
       name: new RegExp(t.exercises.pinyin.title),
     }),
   ).toBeNull();
@@ -103,10 +103,11 @@ it('opens the copybook on the first character not written yet', () => {
     chars: { 说: { best: 1, attempts: 1, mistakes: 0, lastAt: 1 } },
   });
   const { router } = renderRadicals(radicalPath(yan.id));
-  expect(screen.getByText('★')).toBeTruthy();
-  fireEvent.click(
-    screen.getByRole('button', { name: new RegExp(t.exercises.write.title) }),
-  );
+  const write = screen.getByRole('link', {
+    name: new RegExp(t.exercises.write.title),
+  });
+  expect(write.getAttribute('aria-description')).toBe('0 out of 5 stars');
+  fireEvent.click(write);
   expect(router.state.location.pathname).toBe(radicalWritePath(yan.id));
   expect(router.state.location.state).toEqual({ start: '话' });
 });
@@ -114,7 +115,7 @@ it('opens the copybook on the first character not written yet', () => {
 it('opens a quiz for the other exercises', () => {
   const { router } = renderRadicals(radicalPath(yan.id));
   fireEvent.click(
-    screen.getByRole('button', {
+    screen.getByRole('link', {
       name: new RegExp(t.exercises.meaning.title),
     }),
   );

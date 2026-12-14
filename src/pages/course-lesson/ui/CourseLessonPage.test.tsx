@@ -26,7 +26,7 @@ it.each(COURSE_LESSONS)('illustrates every card in lesson $id', (lesson) => {
   expect(
     container.querySelectorAll('#course-practice .course-lesson-art img'),
   ).toHaveLength(
-    container.querySelectorAll('#course-practice .lesson-ex').length,
+    container.querySelectorAll('#course-practice .class-action').length,
   );
 });
 

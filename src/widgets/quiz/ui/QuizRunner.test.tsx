@@ -102,7 +102,7 @@ it('picks every character of the word from the tiles', () => {
   expect(document.querySelector('.quiz-built .given')).toBeNull();
   tap('学');
   tap('习');
-  expect(onFinish).toHaveBeenCalledWith(3);
+  expect(onFinish).toHaveBeenCalledWith(3, 5);
 });
 
 it('builds the reading from syllable tiles', () => {
@@ -119,7 +119,7 @@ it('builds the reading from syllable tiles', () => {
   });
   tap('xué');
   tap('xì');
-  expect(onFinish).toHaveBeenCalledWith(1);
+  expect(onFinish).toHaveBeenCalledWith(1, 0);
   expect(document.querySelector('.quiz-built.wrong')).toBeTruthy();
 });
 
@@ -135,7 +135,7 @@ it('chooses the Chinese word for a meaning', () => {
   });
   expect(screen.getByText('Choose the word')).toBeTruthy();
   tap('同学');
-  expect(onFinish).toHaveBeenCalledWith(3);
+  expect(onFinish).toHaveBeenCalledWith(3, 5);
 });
 
 const listeningQuestion: ChoiceQuestion = {
@@ -181,7 +181,7 @@ it('waits for playback before accepting an English answer and revealing the text
   expect(screen.getByRole('button', { name: 'Replay' })).toBeTruthy();
   tap('hello');
 
-  expect(onFinish).toHaveBeenCalledWith(3);
+  expect(onFinish).toHaveBeenCalledWith(3, 5);
   const feedback = within(screen.getByRole('status'));
   expect(feedback.getByText('你好').getAttribute('lang')).toBe('zh-Hans');
   expect(feedback.getByText('nǐ hǎo')).toBeTruthy();
@@ -229,7 +229,7 @@ it('plays each pronunciation only on demand and grades only the pinyin choice', 
   const answer = screen.getByRole('button', { name: 'hǎo' });
   expect(answer.getAttribute('lang')).toBe('zh-Latn-pinyin');
   fireEvent.click(answer);
-  expect(onFinish).toHaveBeenCalledWith(3);
+  expect(onFinish).toHaveBeenCalledWith(3, 5);
   expect(answer.classList.contains('right')).toBe(true);
 });
 
@@ -241,7 +241,7 @@ it('accepts a pinyin answer even when audio is unavailable', () => {
       .disabled,
   ).toBe(true);
   tap('hào');
-  expect(onFinish).toHaveBeenCalledWith(1);
+  expect(onFinish).toHaveBeenCalledWith(1, 0);
   expect(screen.getByText('Not quite')).toBeTruthy();
 });
 
@@ -264,8 +264,8 @@ it('resumes a saved round at the first unanswered question', () => {
     { right: false, reveal: '人' },
     { right: true, reveal: '大' },
   ]);
-  // One of two right → one star.
-  expect(onFinish).toHaveBeenCalledWith(1);
+  // One of two right → grade 1, three of five stars.
+  expect(onFinish).toHaveBeenCalledWith(1, 3);
 });
 
 it('moves on after a right answer and waits after a wrong one', () => {
@@ -437,7 +437,7 @@ it('keeps the given characters of a sentence and undoes a tile', () => {
   expect(onFinish).not.toHaveBeenCalled();
   tap('好');
   tap('吗');
-  expect(onFinish).toHaveBeenCalledWith(3);
+  expect(onFinish).toHaveBeenCalledWith(3, 5);
   expect(document.querySelector('.quiz-built.right')).toBeTruthy();
 });
 
@@ -459,7 +459,7 @@ it('reveals the last listening answer after a skip and moves to results automati
   ).toBe(true);
   expect(screen.getByRole('button', { name: 'Replay' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Next ›' })).toBeTruthy();
-  expect(onFinish).toHaveBeenCalledWith(1);
+  expect(onFinish).toHaveBeenCalledWith(1, 0);
 
   act(() => {
     vi.advanceTimersByTime(SKIP_REVEAL_MS);

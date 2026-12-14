@@ -24,20 +24,23 @@ export function recordAttempt(p: Progress, r: AttemptResult): Progress {
   return { ...p, chars: { ...p.chars, [r.char]: next } };
 }
 
-// Keeps the best grade of a lesson exercise.
+// Keeps the best grade and the best stars (0 to 5) of a lesson exercise.
 export function recordLesson(
   p: Progress,
   key: string,
   ex: ExerciseId,
   grade: Grade,
   at: number,
+  stars?: number,
 ): Progress {
   const lesson = p.lessons[key] ?? {};
   const prev = lesson[ex];
   const best = prev && prev.best > grade ? prev.best : grade;
+  const bestStars = Math.max(prev?.stars ?? -1, stars ?? -1);
+  const next = bestStars >= 0 ? { best, at, stars: bestStars } : { best, at };
   return {
     ...p,
-    lessons: { ...p.lessons, [key]: { ...lesson, [ex]: { best, at } } },
+    lessons: { ...p.lessons, [key]: { ...lesson, [ex]: next } },
   };
 }
 

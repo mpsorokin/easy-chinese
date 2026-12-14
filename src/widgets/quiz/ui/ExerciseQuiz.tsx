@@ -7,7 +7,7 @@ import {
 import QuizPage from '@/widgets/quiz/ui/QuizPage.tsx';
 
 // One quiz exercise of a topic, a lesson part or a radical. The unfinished round is kept
-// under '<progressKey>:<exercise>', the best grade under progressKey.
+// under '<progressKey>:<exercise>', the best grade and stars under progressKey.
 // Give it a key that changes with the route so that back/forward start a new quiz.
 export default function ExerciseQuiz({
   progressKey,
@@ -36,7 +36,9 @@ export default function ExerciseQuiz({
       exitLabel={exitLabel}
       mistakes={mistakes}
       build={() => buildQuiz(exercise, input())}
-      onFinish={(grade) => saveExercise(progressKey, exercise, grade)}
+      onFinish={(grade, stars) =>
+        saveExercise(progressKey, exercise, grade, stars)
+      }
     />
   );
 }

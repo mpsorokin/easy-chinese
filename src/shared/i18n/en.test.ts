@@ -44,9 +44,10 @@ test('counts pick the singular or the plural', () => {
 });
 
 test('grades choose the summary wording', () => {
-  expect(t.quizDone(3)).toBe('Excellent!');
-  expect(t.quizDone(2)).toBe('Good job!');
-  expect(t.quizDone(1)).toBe('Worth repeating');
+  expect(t.quizDone(5)).toBe('Excellent!');
+  expect(t.quizDone(4)).toBe('Good job!');
+  expect(t.quizDone(3)).toBe('Worth repeating');
+  expect(t.quizDone(0)).toBe('Worth repeating');
   expect(t.summaryTitle(3)).toContain('Excellent');
   expect(t.summaryTitle(2)).toBe('Nicely done!');
   expect(t.summaryTitle(1)).toBe('Copybook complete');

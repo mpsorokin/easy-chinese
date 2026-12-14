@@ -90,9 +90,10 @@ it('runs the meaning quiz under the radical session and saves the grade', () => 
   ).toEqual([session]);
   for (let i = 1; i < yan.chars.length; i++) answerWrong();
 
-  expect(screen.getByRole('heading', { name: t.quizDone(1) })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: t.quizDone(0) })).toBeTruthy();
   expect(getProgress().lessons[radicalKey(yan.id)]?.meaning).toMatchObject({
     best: 1,
+    stars: 0,
   });
   expect(loadQuiz(session)).toBeUndefined();
 

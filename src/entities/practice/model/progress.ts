@@ -31,7 +31,8 @@ export type CharProgress = {
 };
 
 // Best result of each exercise of one lesson.
-export type ExerciseProgress = { best: Grade; at: number };
+// `stars` (0 to 5) is the best quiz score; results saved before it existed have none.
+export type ExerciseProgress = { best: Grade; at: number; stars?: number };
 export type LessonProgress = Partial<Record<ExerciseId, ExerciseProgress>>;
 
 // v2 added `lessons`; v1 data is read as v2 with no lessons. The journey fields are optional
@@ -128,7 +129,9 @@ function normalizeCharProgress(raw: unknown): CharProgress | undefined {
 function normalizeExerciseProgress(raw: unknown): ExerciseProgress | undefined {
   if (!isRecord(raw) || !isGrade(raw.best)) return undefined;
   const at = typeof raw.at === 'number' && raw.at >= 0 ? raw.at : 0;
-  return { best: raw.best, at };
+  const stars =
+    isCount(raw.stars) && raw.stars <= 5 ? { stars: raw.stars } : {};
+  return { best: raw.best, at, ...stars };
 }
 
 const normalizeLessonProgress = (raw: unknown): LessonProgress | undefined =>

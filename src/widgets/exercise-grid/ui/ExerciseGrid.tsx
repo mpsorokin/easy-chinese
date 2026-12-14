@@ -1,22 +1,8 @@
-import type { ComponentProps } from 'react';
 import { Link } from 'react-router';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
+import type { ExerciseTile } from '@/widgets/exercise-grid/model/tiles.ts';
 import '@/widgets/exercise-grid/ui/exerciseGrid.css';
-
-type IconName = ComponentProps<typeof WriteIcon>['name'];
-
-export type ExerciseTile = {
-  to: string;
-  title: string;
-  icon: IconName;
-  score: number; // best result, 0 to 5 stars
-  // Roman numeral of the part, when the words are practised in several.
-  numeral?: string;
-  // The first tile of a part after the first: it starts a new row.
-  partStart?: boolean;
-  label: string;
-};
 
 function Stars({ score }: { score: number }) {
   return (
@@ -31,22 +17,39 @@ function Stars({ score }: { score: number }) {
 }
 
 function ExerciseLink({ tile }: { tile: ExerciseTile }) {
-  const { to, title, icon, score, numeral, partStart, label } = tile;
+  const {
+    to,
+    state,
+    title,
+    icon,
+    score,
+    hint,
+    art,
+    numeral,
+    partStart,
+    label,
+  } = tile;
   return (
     <Link
       className={
-        partStart ? 'class-action class-action-part-start' : 'class-action'
+        'class-action' +
+        (partStart ? ' class-action-part-start' : '') +
+        (art ? ' class-action-art' : '')
       }
       to={to}
+      state={state}
+      data-exercise={tile.key}
       aria-description={`${score} out of 5 stars`}
       aria-label={label}
     >
+      {art}
       <span className="class-action-icon">
         <WriteIcon name={icon} />
       </span>
       <span className="class-action-title">
         {title}
         {numeral && <span className="class-action-part"> {numeral}</span>}
+        {hint && <span className="class-action-hint">{hint}</span>}
       </span>
       <Stars score={score} />
     </Link>
@@ -72,16 +75,17 @@ export function MistakesLink({ to, count }: { to: string; count: number }) {
   );
 }
 
-// The exercise tiles part by part (4 or 5 to a row on a wide screen), then the link to
-// the mistakes still to review.
+// The exercise cards of every lesson (classes, stories, topics, course parts, radicals):
+// part by part (up to 4 or 5 to a row on a wide screen), then the link to the mistakes
+// still to review, when the lesson keeps them.
 export default function ExerciseGrid({
   tiles,
   columns,
   mistakes,
 }: {
-  tiles: readonly (ExerciseTile & { key: string })[];
+  tiles: readonly ExerciseTile[];
   columns: number;
-  mistakes: { to: string; count: number };
+  mistakes?: { to: string; count: number };
 }) {
   return (
     <div className="exercise-grid">
@@ -96,7 +100,7 @@ export default function ExerciseGrid({
           <ExerciseLink key={tile.key} tile={tile} />
         ))}
       </div>
-      <MistakesLink to={mistakes.to} count={mistakes.count} />
+      {mistakes && <MistakesLink to={mistakes.to} count={mistakes.count} />}
     </div>
   );
 }

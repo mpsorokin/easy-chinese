@@ -1,8 +1,5 @@
 import type { ReactNode } from 'react';
-import {
-  classPracticeStars,
-  type Question,
-} from '@/entities/practice/index.ts';
+import type { Question } from '@/entities/practice/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 
 // One practice round over a part of the words of a class or a story: mistakes are kept
@@ -58,15 +55,7 @@ export default function PracticeRound({
       manualNext={manualNext}
       trackActivity={false}
       mistakes
-      resultStars={classPracticeStars}
-      onComplete={(answers) =>
-        saveScore(
-          classPracticeStars(
-            answers.filter((answer) => answer.right).length,
-            answers.length,
-          ),
-        )
-      }
+      onFinish={(_grade, stars) => saveScore(stars)}
     />
   );
 }

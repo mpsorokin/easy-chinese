@@ -1,20 +1,16 @@
 import { useEffect } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router';
+import { Link, Navigate } from 'react-router';
 import { lessonStore } from '@/entities/course/index.ts';
 import { lessonChars, lessonWords } from '@/entities/hanzi/index.ts';
 import { availableExercises } from '@/entities/practice/index.ts';
-import type { ExerciseId } from '@/entities/practice/index.ts';
 import { exerciseSummary, lessonKey } from '@/entities/practice/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { Meter } from '@/shared/ui/index.ts';
-import {
-  LessonCharCard,
-  LessonExerciseCards,
-  LessonToolbar,
-} from '@/widgets/lesson-cards/index.ts';
-import { useOpenCopybook, useTopicParams } from '@/entities/course/index.ts';
+import { LessonCharCard, LessonToolbar } from '@/widgets/lesson-cards/index.ts';
+import { ExerciseGrid, lessonTiles } from '@/widgets/exercise-grid/index.ts';
+import { copybookStart, useTopicParams } from '@/entities/course/index.ts';
 import {
   exercisePath,
   lessonPath,
@@ -28,8 +24,6 @@ import '@/widgets/lesson-cards/ui/lesson.css';
 export default function LessonPage() {
   const { level, idx, lesson } = useTopicParams();
   const { progress, best } = useProgress();
-  const navigate = useNavigate();
-  const openCopybook = useOpenCopybook();
 
   const key = level && lesson ? lessonKey(level.id, lesson.id) : '';
   useEffect(() => {
@@ -53,12 +47,6 @@ export default function LessonPage() {
   );
   const prev = level.lessons[idx - 1];
   const next = level.lessons[idx + 1];
-
-  // The topic's copybook has its own link; it starts at the first character not written yet.
-  const open = (ex: ExerciseId) =>
-    ex === 'write'
-      ? openCopybook(topicWritePath(level.id, lesson.id), lesson.chars)
-      : void navigate(exercisePath(level.id, lesson.id, ex));
 
   return (
     <main className="app page-frame lesson-page">
@@ -111,13 +99,24 @@ export default function LessonPage() {
         )}
       </section>
 
-      <LessonExerciseCards
-        exercises={exercises}
-        results={results}
-        written={written}
-        totalChars={lesson.chars.length}
-        onOpen={open}
-      />
+      <section className="lesson-section">
+        <h2>{t.exercisesLabel}</h2>
+        <ExerciseGrid
+          columns={exercises.length}
+          tiles={lessonTiles({
+            exercises,
+            results,
+            written,
+            totalChars: lesson.chars.length,
+            // The topic's copybook starts at the first character not written yet.
+            writeStart: copybookStart(progress, lesson.chars),
+            path: (ex) =>
+              ex === 'write'
+                ? topicWritePath(level.id, lesson.id)
+                : exercisePath(level.id, lesson.id, ex),
+          })}
+        />
+      </section>
 
       <nav className="lesson-nav">
         {prev ? (

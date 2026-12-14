@@ -1,8 +1,7 @@
-import { Link, Navigate, useNavigate } from 'react-router';
+import { Link, Navigate } from 'react-router';
 import { isExerciseReady } from '@/entities/course/index.ts';
 import { lessonOverview } from '@/pages/course-lesson/model/lessonOverview.ts';
 import { storiesForLesson, storyPath } from '@/entities/story/index.ts';
-import type { ExerciseId } from '@/entities/practice/index.ts';
 import {
   courseLessonKey,
   journeyKey,
@@ -21,8 +20,8 @@ import {
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { CourseCardArt } from '@/widgets/lesson-cards/index.ts';
-import { LessonExerciseCards } from '@/widgets/lesson-cards/index.ts';
-import { useCourseParams, useOpenCopybook } from '@/entities/course/index.ts';
+import { ExerciseGrid, lessonTiles } from '@/widgets/exercise-grid/index.ts';
+import { copybookStart, useCourseParams } from '@/entities/course/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import {
   courseExerciseArt,
@@ -33,8 +32,6 @@ import '@/pages/course-lesson/ui/courseLesson.css';
 export default function CourseLessonPage() {
   const { level, lesson } = useCourseParams();
   const { progress } = useProgress();
-  const navigate = useNavigate();
-  const openCopybook = useOpenCopybook();
   // The dialogues left mid-way (here or on the journey map) resume at the step reached.
   const storedStep = useSavedStoryStep(
     level && lesson ? journeyKey(level.id, lesson.id, 'story') : '',
@@ -186,38 +183,40 @@ export default function CourseLessonPage() {
         <div id="course-practice" tabIndex={-1}>
           {parts.map(({ part, chars, exercises }) => {
             return (
-              <LessonExerciseCards
-                key={part}
-                title={
-                  <>
-                    {parts.length > 1 ? t.partN(part) : t.exercisesLabel}
-                    <span className="course-part-chars" lang="zh">
-                      {chars.join('')}
-                    </span>
-                  </>
-                }
-                exercises={exercises}
-                art={coursePracticeArt}
-                results={lessonResults(
-                  progress,
-                  courseLessonKey(level.id, lesson.id, part),
-                  chars,
-                )}
-                written={chars.filter((c) => progress.chars[c]).length}
-                totalChars={chars.length}
-                onOpen={(ex: ExerciseId) =>
-                  // Each part's copybook has its own link; it opens at the
-                  // first character not written yet.
-                  ex === 'write'
-                    ? openCopybook(
-                        courseWritePath(level.id, lesson.id, part),
-                        chars,
-                      )
-                    : void navigate(
-                        courseQuizPath(level.id, lesson.id, part, ex),
-                      )
-                }
-              />
+              <section className="lesson-section" key={part}>
+                <h2>
+                  {parts.length > 1 ? t.partN(part) : t.exercisesLabel}
+                  <span className="course-part-chars" lang="zh">
+                    {chars.join('')}
+                  </span>
+                </h2>
+                <ExerciseGrid
+                  columns={exercises.length}
+                  tiles={lessonTiles({
+                    exercises,
+                    results: lessonResults(
+                      progress,
+                      courseLessonKey(level.id, lesson.id, part),
+                      chars,
+                    ),
+                    written: chars.filter((c) => progress.chars[c]).length,
+                    totalChars: chars.length,
+                    // Each part's copybook has its own link; it opens at the
+                    // first character not written yet.
+                    writeStart: copybookStart(progress, chars),
+                    path: (ex) =>
+                      ex === 'write'
+                        ? courseWritePath(level.id, lesson.id, part)
+                        : courseQuizPath(level.id, lesson.id, part, ex),
+                    art: (ex) => (
+                      <CourseCardArt
+                        key={coursePracticeArt[ex]}
+                        src={coursePracticeArt[ex]}
+                      />
+                    ),
+                  })}
+                />
+              </section>
             );
           })}
         </div>

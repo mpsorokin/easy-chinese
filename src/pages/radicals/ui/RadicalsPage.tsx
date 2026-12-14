@@ -1,4 +1,4 @@
-import { Link, Navigate, useNavigate, useParams } from 'react-router';
+import { Link, Navigate, useParams } from 'react-router';
 import {
   RADICALS,
   decomposition,
@@ -14,14 +14,9 @@ import {
   radicalMistakeSource,
   useProgress,
 } from '@/entities/practice/index.ts';
-import type { ExerciseId } from '@/entities/practice/index.ts';
-import { useOpenCopybook } from '@/entities/course/index.ts';
-import {
-  LessonCharCard,
-  LessonExerciseCards,
-  LessonToolbar,
-} from '@/widgets/lesson-cards/index.ts';
-import { MistakesLink } from '@/widgets/exercise-grid/index.ts';
+import { copybookStart } from '@/entities/course/index.ts';
+import { LessonCharCard, LessonToolbar } from '@/widgets/lesson-cards/index.ts';
+import { ExerciseGrid, lessonTiles } from '@/widgets/exercise-grid/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
@@ -100,15 +95,8 @@ function RadicalList() {
 }
 
 function RadicalView({ r }: { r: Radical }) {
-  const navigate = useNavigate();
-  const openCopybook = useOpenCopybook();
   const { best, progress } = useProgress();
   const { chars, results, passed, total, written } = useRadicalSummary(r);
-
-  const open = (ex: ExerciseId) =>
-    ex === 'write'
-      ? openCopybook(radicalWritePath(r.id), chars)
-      : void navigate(radicalQuizPath(r.id, ex));
 
   return (
     <main className="app page-frame lesson-page radicals-page">
@@ -156,19 +144,30 @@ function RadicalView({ r }: { r: Radical }) {
         </div>
       </section>
 
-      <LessonExerciseCards
-        exercises={RADICAL_EXERCISES}
-        results={results}
-        written={written}
-        totalChars={chars.length}
-        onOpen={open}
-      />
-      <MistakesLink
-        to={radicalMistakesPath(r.id)}
-        count={
-          pendingMistakes(progress.mistakes, radicalMistakeSource(r.id)).length
-        }
-      />
+      <section className="lesson-section">
+        <h2>{t.exercisesLabel}</h2>
+        <ExerciseGrid
+          columns={RADICAL_EXERCISES.length}
+          tiles={lessonTiles({
+            exercises: RADICAL_EXERCISES,
+            results,
+            written,
+            totalChars: chars.length,
+            writeStart: copybookStart(progress, chars),
+            path: (ex) =>
+              ex === 'write'
+                ? radicalWritePath(r.id)
+                : radicalQuizPath(r.id, ex),
+          })}
+          mistakes={{
+            to: radicalMistakesPath(r.id),
+            count: pendingMistakes(
+              progress.mistakes,
+              radicalMistakeSource(r.id),
+            ).length,
+          }}
+        />
+      </section>
     </main>
   );
 }

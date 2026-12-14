@@ -31,10 +31,8 @@ export default function QuizPage({
   back,
   build,
   onFinish,
-  onComplete,
   exitLabel = t.quizToLesson,
   resultNote,
-  resultStars,
   className,
   subtitle,
   instructions,
@@ -48,11 +46,10 @@ export default function QuizPage({
   title: ReactNode;
   back: string;
   build: () => Question[];
-  onFinish?: (grade: Grade) => void;
-  onComplete?: (answers: QuizAnswer[]) => void;
+  // The grade (1 to 3) and stars (0 to 5) of the finished round.
+  onFinish?: (grade: Grade, stars: number) => void;
   exitLabel?: string;
   resultNote?: (right: number, total: number, grade: Grade) => ReactNode;
-  resultStars?: (right: number, total: number) => number;
   className?: string;
   subtitle?: ReactNode;
   instructions?: ReactNode;
@@ -112,7 +109,6 @@ export default function QuizPage({
           const reveal = next.at(-1)?.skipped;
           saveQuiz(session, questions, next, roundId, reveal);
           setRound((r) => ({ ...r, answers: next, pendingReveal: reveal }));
-          if (next.length === questions.length) onComplete?.(next);
         }}
         onRevealComplete={(next) => {
           saveQuiz(session, questions, next, roundId);
@@ -130,7 +126,6 @@ export default function QuizPage({
         }
         exitLabel={exitLabel}
         resultNote={resultNote}
-        resultStars={resultStars}
         manualNext={manualNext}
         canAddToMistakes={mistakes}
         onAgain={restart}

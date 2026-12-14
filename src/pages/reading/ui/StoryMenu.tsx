@@ -9,64 +9,19 @@ import {
 import {
   pendingMistakes,
   storyMistakeSource,
-  practiceKey,
   useProgress,
 } from '@/entities/practice/index.ts';
-import {
-  storyPractice,
-  type StoryMode,
-} from '@/features/story-practice/index.ts';
+import { storyPractice } from '@/features/story-practice/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
-  CLASS_PRONUNCIATION,
   COURSE_LEVEL,
   courseLessonPath,
   readingFolderPath,
   vocabularyPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { romanNumeral } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
-import { ExerciseGrid } from '@/widgets/exercise-grid/index.ts';
-
-const modeTitles = {
-  ...t.classTranslation,
-  [CLASS_PRONUNCIATION]: t.classPronunciation,
-};
-
-const modeIcons = {
-  'zh-en': 'book',
-  'en-zh': 'book',
-  'listen-en': 'volume',
-  [CLASS_PRONUNCIATION]: 'volume',
-} as const;
-
-function practiceTiles(
-  story: ReadingStory,
-  parts: number,
-  modes: readonly StoryMode[],
-  results: Record<string, number>,
-) {
-  const several = parts > 1;
-  return Array.from({ length: parts }, (_, index) => index + 1).flatMap(
-    (part) =>
-      modes.map((mode, modeIndex) => {
-        const key = practiceKey(story.id, mode, part);
-        const title = modeTitles[mode];
-        const numeral = several ? romanNumeral(part) : undefined;
-        return {
-          key,
-          to: storyPracticePath(story, mode, several ? part : undefined),
-          title,
-          icon: modeIcons[mode],
-          score: results[key] ?? 0,
-          numeral,
-          partStart: several && modeIndex === 0,
-          label: numeral ? t.classTranslationPart(title, numeral) : title,
-        };
-      }),
-  );
-}
+import { ExerciseGrid, practiceTiles } from '@/widgets/exercise-grid/index.ts';
 
 // What a story opens on: its text to read, then the rounds over its new words and the
 // mistakes made in them.
@@ -138,12 +93,13 @@ export default function StoryMenu({
           </header>
           <ExerciseGrid
             columns={modes.length}
-            tiles={practiceTiles(
-              story,
-              parts.length,
+            tiles={practiceTiles({
+              owner: story.id,
+              parts: parts.length,
               modes,
-              progress.storyPractice ?? {},
-            )}
+              results: progress.storyPractice ?? {},
+              path: (mode, part) => storyPracticePath(story, mode, part),
+            })}
             mistakes={{
               to: storyMistakesPath(story),
               count: pendingMistakes(

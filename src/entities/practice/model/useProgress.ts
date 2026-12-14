@@ -44,9 +44,14 @@ export function saveAttempt(r: AttemptResult) {
   );
 }
 
-// The grade of a topic lesson's exercise.
-export function saveExercise(key: string, ex: ExerciseId, grade: Grade) {
-  updateProgress((p) => recordLesson(p, key, ex, grade, Date.now()));
+// The grade and stars (0 to 5) of a lesson, course part or radical exercise.
+export function saveExercise(
+  key: string,
+  ex: ExerciseId,
+  grade: Grade,
+  stars?: number,
+) {
+  updateProgress((p) => recordLesson(p, key, ex, grade, Date.now(), stars));
 }
 
 // Review answers can clear an existing mistake. Only regular class rounds supply a source for new mistakes.

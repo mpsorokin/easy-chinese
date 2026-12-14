@@ -274,55 +274,9 @@
   display: none;
 }
 
-.course-lesson .lesson-exercises {
-  gap: 10px;
-  margin-inline: 0;
-}
-
-.course-lesson .lesson-ex {
-  position: relative;
-  isolation: isolate;
-  gap: clamp(7px, 1.4cqi, 12px);
-  min-height: 88px;
-  padding: 10px;
-  border-color: var(--lesson-line);
-  border-radius: 16px;
-}
-
-.course-lesson .lesson-ex .course-lesson-art {
+.course-lesson .class-action-art .course-lesson-art {
   --exercise-art-inset: 8px;
   width: min(38%, 144px);
-}
-
-.course-lesson .lesson-ex:hover {
-  border-color: #c47863;
-}
-
-.course-lesson .lesson-ex.done {
-  border-color: #d59b7d;
-}
-
-.course-lesson .lesson-ex-tile {
-  width: clamp(28px, 8.5cqi, 38px);
-  font-size: clamp(15px, 4.5cqi, 21px);
-}
-
-.course-lesson .lesson-ex-copy {
-  gap: 3px;
-  padding-left: 0;
-  border-left: 0;
-}
-
-.course-lesson .lesson-ex-copy b {
-  font-size: clamp(13px, 3.5cqi, 16px);
-}
-
-.course-lesson .lesson-ex-hint {
-  font-size: clamp(11px, 3cqi, 13px);
-}
-
-.course-lesson .lesson-ex-stars {
-  font-size: 15px;
 }
 
 @container (width < 600px) {
@@ -446,16 +400,8 @@
 }
 
 [data-theme='dark']
-  :is(
-    .course-lesson-card.is-ready,
-    .course-lesson-jump,
-    .course-lesson .lesson-ex
-  ):hover {
+  :is(.course-lesson-card.is-ready, .course-lesson-jump):hover {
   border-color: var(--accent);
-}
-
-[data-theme='dark'] .course-lesson .lesson-ex.done {
-  border-color: #598672;
 }
 
 [data-theme='dark'] .course-lesson-start-button {

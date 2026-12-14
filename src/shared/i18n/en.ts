@@ -403,8 +403,9 @@ export const t = {
   quizPlayingAudio: 'Playing…',
   quizReplayAudio: 'Replay',
   quizChooseEnglish: 'Choose the English meaning',
-  quizDone: (grade: Grade) =>
-    grade === 3 ? 'Excellent!' : grade === 2 ? 'Good job!' : 'Worth repeating',
+  // The heading of a quiz result, from its stars (0 to 5).
+  quizDone: (stars: number) =>
+    stars >= 5 ? 'Excellent!' : stars >= 4 ? 'Good job!' : 'Worth repeating',
   quizScore: (right: number, total: number) =>
     `Correct answers: ${right} of ${total}`,
   quizToLesson: 'To lesson',

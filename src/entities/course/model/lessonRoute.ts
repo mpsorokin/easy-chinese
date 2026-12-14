@@ -1,9 +1,9 @@
 // Hooks shared by the HSK pages: reading the level, topic or course lesson from the URL,
-// and opening a copybook. Pages redirect themselves when a value is missing.
-import { useNavigate, useParams } from 'react-router';
+// and where a copybook opens. Pages redirect themselves when a value is missing.
+import { useParams } from 'react-router';
 import { levelData } from '@/entities/hanzi/@x/course.ts';
 import { courseLesson } from '@/entities/course/model/courseLessons.ts';
-import { useProgress } from '@/entities/practice/@x/course.ts';
+import type { Progress } from '@/entities/practice/@x/course.ts';
 
 // '/hsk/:level/…': the level, undefined for an unknown id.
 export const useLevelParam = () => levelData(useParams().level);
@@ -29,12 +29,8 @@ export function useCourseParams() {
   };
 }
 
-// Opens a copybook at the first of `chars` not written yet (the first one when all are).
-export function useOpenCopybook() {
-  const navigate = useNavigate();
-  const { progress } = useProgress();
-  return (path: string, chars: readonly string[]) => {
-    const start = chars.find((c) => !progress.chars[c]) ?? chars[0];
-    void navigate(path, { state: start ? { start } : null });
-  };
-}
+// The character a lesson's copybook opens at: the first one not written yet.
+export const copybookStart = (
+  progress: Progress,
+  chars: readonly string[],
+): string | undefined => chars.find((c) => !progress.chars[c]) ?? chars[0];

@@ -39,12 +39,6 @@
   font-size: clamp(23px, 6vw, 32px);
 }
 
-.class-translation-page .quiz-option.right {
-  border-color: var(--good);
-  background: var(--good-soft);
-  color: var(--ink);
-}
-
 .app.class-listening-page {
   --listening-player: #f9ecdc;
   --listening-speaker-ink: var(--on-accent);
@@ -225,11 +219,6 @@
   background: var(--accent-soft);
 }
 
-.class-listening-page .quiz-option.right {
-  border-color: var(--good);
-  background: var(--good-soft);
-}
-
 .class-listening-page .quiz-option.right svg {
   width: 20px;
   height: 20px;
@@ -237,19 +226,8 @@
   color: var(--good);
 }
 
-.class-listening-page .quiz-option.wrong {
-  border-color: var(--error, #ab4b38);
-  background: var(--error-soft, #f8ded3);
-  color: var(--ink);
-}
-
 .class-listening-page .quiz-feedback {
   text-align: start;
-}
-
-.class-listening-page .quiz-feedback.ok {
-  background: var(--good-soft);
-  color: var(--ink);
 }
 
 .quiz-listening-reveal {
