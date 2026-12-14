@@ -10,9 +10,9 @@ import {
 import { t } from '@/shared/i18n/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
 import StoryMenu from '@/pages/reading/ui/StoryMenu.tsx';
+import StoryCard from '@/pages/reading/ui/StoryCard.tsx';
 import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 import { folderCovers, storyCover } from '@/pages/reading/model/storyCovers.ts';
-import { storyCoverage } from '@/pages/reading/model/storyCoverage.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   readingFolderIds,
@@ -48,26 +48,24 @@ const readingFolders = {
 } satisfies Record<string, ReadingFolder>;
 
 function ReadingBanner({ folder }: { folder?: ReadingFolder }) {
-  const compact = folder === readingFolders.hskZero;
   const sentences = folder?.stories.reduce(
     (sum, story) => sum + story.lines.length,
     0,
   );
-  const banner = folder
-    ? 'reading-banner'
-    : 'reading-banner reading-banner-library';
   return (
-    <div className={compact ? undefined : banner}>
-      {!compact && (
-        <span className="reading-kicker">
-          {folder ? t.reading : t.readingStoryCount(readingStories.length)}
-        </span>
-      )}
+    <div
+      className={
+        folder ? 'reading-banner' : 'reading-banner reading-banner-library'
+      }
+    >
+      <span className="reading-kicker">
+        {folder ? t.reading : t.readingStoryCount(readingStories.length)}
+      </span>
       <h1>
         {folder?.title ?? t.reading} <span lang="zh-Hans">阅读</span>
       </h1>
       <p>
-        {folder && !compact
+        {folder
           ? `${t.readingStoryCount(folder.stories.length)} · ${t.readingLines(sentences ?? 0)}`
           : t.readingDescription}
       </p>
@@ -76,12 +74,9 @@ function ReadingBanner({ folder }: { folder?: ReadingFolder }) {
 }
 
 function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
-  const compact = folder === readingFolders.hskZero;
   return (
-    <main
-      className={`app page-frame reading-library${compact ? '' : ' reading-catalog'}`}
-    >
-      <header className={compact ? 'reading-header' : 'reading-catalog-header'}>
+    <main className="app page-frame reading-library reading-catalog">
+      <header className="reading-catalog-header">
         <PageToolbar
           back={
             folder
@@ -114,7 +109,7 @@ function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
           )}
         </nav>
       ) : folder.stories.length ? (
-        <StoryList stories={folder.stories} compact={compact} />
+        <StoryList stories={folder.stories} />
       ) : (
         <section className="reading-empty">
           <span className="reading-folder-icon">
@@ -127,67 +122,15 @@ function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
   );
 }
 
-function StoryList({
-  stories,
-  compact,
-}: {
-  stories: readonly ReadingStory[];
-  compact: boolean;
-}) {
+function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
   const statuses = useWordStatuses();
   return (
     <ul className="reading-list" role="list">
-      {stories.map((story, index) => {
-        const { knownPercent, fresh } = storyCoverage(story.id, statuses);
-        return (
-          <li key={story.id}>
-            <Link to={storyPath(story)} className="reading-card">
-              <span className="reading-card-copy">
-                <span className="reading-card-title">
-                  <span className="reading-card-number">
-                    {compact
-                      ? `${index + 1}.`
-                      : String(index + 1).padStart(2, '0')}
-                  </span>{' '}
-                  <span lang="zh-Hans">{story.titleZh}</span>
-                </span>
-                <span className="reading-card-english">{story.titleEn}</span>
-                <span className="reading-card-meta">
-                  {!compact && <WriteIcon name="book" strokeWidth={1.6} />}
-                  {story.level && <span>{story.level}</span>}
-                  {story.lessons && (
-                    <span>{t.readingLessons(...story.lessons)}</span>
-                  )}
-                  <span>{t.readingLines(story.lines.length)}</span>
-                </span>
-                {compact && (
-                  <span className="reading-card-coverage">
-                    {t.readingCoverage(knownPercent, fresh)}
-                  </span>
-                )}
-              </span>
-              <img
-                src={storyCover(story.id)}
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-              {!compact && (
-                <>
-                  <span className="reading-progress">
-                    <span>{t.readingKnown(knownPercent)}</span>
-                    <span className="reading-track" aria-hidden="true">
-                      <span style={{ width: `${knownPercent}%` }} />
-                    </span>
-                    <span>{t.readingFresh(fresh)}</span>
-                  </span>
-                  <WriteIcon name="chevron" />
-                </>
-              )}
-            </Link>
-          </li>
-        );
-      })}
+      {stories.map((story, index) => (
+        <li key={story.id}>
+          <StoryCard story={story} index={index} statuses={statuses} />
+        </li>
+      ))}
     </ul>
   );
 }

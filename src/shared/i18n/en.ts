@@ -122,8 +122,6 @@ export const t = {
   readingNoSpeech: 'This browser cannot read text aloud.',
   readingNoChineseVoice:
     'This browser has no Chinese voice. Add the Chinese (Simplified) voice in your system speech settings, then restart the browser.',
-  readingCoverage: (known: number, fresh: number) =>
-    `${known}% known · ${count(fresh, 'new word')}`,
   vocabulary: 'My Vocabulary',
   vocabularyDescription: 'Track words as you read stories and study HSK.',
   vocabularySearch: 'Search Chinese, pinyin, or English',

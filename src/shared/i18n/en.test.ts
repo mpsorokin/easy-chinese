@@ -30,8 +30,6 @@ test('counts pick the singular or the plural', () => {
   expect(t.lessonWords(1)).toBe('1 word');
   expect(t.vocabularyResultCount(1, true)).toBe('1 result');
   expect(t.vocabularyResultCount(3, false)).toBe('3 words');
-  expect(t.readingCoverage(80, 1)).toBe('80% known · 1 new word');
-  expect(t.readingCoverage(0, 2)).toBe('0% known · 2 new words');
 
   expect(t.stats.streakValue(1)).toBe('1 day');
   expect(t.stats.dayTitle('Mon', 10, 1, 2)).toContain('1 character');
