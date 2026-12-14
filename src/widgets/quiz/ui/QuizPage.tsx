@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import {
@@ -69,11 +69,32 @@ export default function QuizPage({
     return { ...saved, roundId: saved.roundId ?? newRoundId() };
   });
   const { questions, roundId, answers, pendingReveal } = round;
+  // The round last written to storage. Answers are saved in the event handler itself (a
+  // finished round may navigate away before any effect runs); the effect then only saves a
+  // round no handler has: a new or resumed one.
+  const savedRound = useRef<typeof round | undefined>(undefined);
+  const persist = (next: typeof round) => {
+    saveQuiz(
+      session,
+      next.questions,
+      next.answers,
+      next.roundId,
+      next.pendingReveal,
+    );
+    savedRound.current = next;
+  };
 
   useEffect(() => {
-    if (questions.length)
-      saveQuiz(session, questions, answers, roundId, pendingReveal);
-  }, [session, questions, answers, roundId, pendingReveal]);
+    if (!round.questions.length || savedRound.current === round) return;
+    saveQuiz(
+      session,
+      round.questions,
+      round.answers,
+      round.roundId,
+      round.pendingReveal,
+    );
+    savedRound.current = round;
+  }, [session, round]);
 
   if (!questions.length) return <Navigate to={back} replace />;
 
@@ -107,13 +128,18 @@ export default function QuizPage({
         initialAnswers={answers}
         pendingReveal={pendingReveal}
         onProgress={(next) => {
-          const reveal = next.at(-1)?.skipped;
-          saveQuiz(session, questions, next, roundId, reveal);
-          setRound((r) => ({ ...r, answers: next, pendingReveal: reveal }));
+          const updated = {
+            ...round,
+            answers: next,
+            pendingReveal: next.at(-1)?.skipped,
+          };
+          persist(updated);
+          setRound(updated);
         }}
         onRevealComplete={(next) => {
-          saveQuiz(session, questions, next, roundId);
-          setRound((r) => ({ ...r, answers: next, pendingReveal: undefined }));
+          const updated = { ...round, answers: next, pendingReveal: undefined };
+          persist(updated);
+          setRound(updated);
         }}
         onFinish={onFinish}
         onAnswer={(question, outcome, index) =>

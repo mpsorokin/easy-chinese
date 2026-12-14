@@ -25,7 +25,7 @@ const sectionArt: Partial<Record<SectionKind, string>> = {
 // The notes of one class: intro, section links, the sections and the neighbouring classes.
 export default function ClassLessonView({ lesson }: { lesson: ClassLesson }) {
   const { hash } = useLocation();
-  const index = classLessons.indexOf(lesson);
+  const index = classLessons.findIndex(({ id }) => id === lesson.id);
   const previous = classLessons[index - 1];
   const next = classLessons[index + 1];
 

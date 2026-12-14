@@ -59,7 +59,7 @@ test.describe('course lesson', () => {
     await page.goto('/hsk/1/lessons/1');
     const practice = page.locator('#course-practice');
     await practice
-      .locator('.lesson-ex')
+      .locator('.class-action')
       .filter({ hasText: t.exercises.meaning.title })
       .first()
       .click();
@@ -67,7 +67,7 @@ test.describe('course lesson', () => {
     await page.getByRole('link', { name: t.quizToLesson }).click();
 
     await practice
-      .locator('.lesson-ex')
+      .locator('.class-action')
       .filter({ hasText: t.exercises.write.title })
       .first()
       .click();

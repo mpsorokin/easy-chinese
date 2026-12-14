@@ -15,12 +15,10 @@ import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 import { folderCovers, storyCover } from '@/pages/reading/model/storyCovers.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
-  readingFolderIds,
+  missingStoryPath,
   readingHskOnePath,
   readingHskZeroPath,
-  readingFolderPath,
   readingPath,
-  type ReadingFolderId,
 } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/reading/ui/reading.css';
@@ -143,10 +141,6 @@ export function ReadingHskOnePage() {
   return <ReadingLibrary folder={readingFolders.hskOne} />;
 }
 
-function isFolder(folder: string | undefined): folder is ReadingFolderId {
-  return readingFolderIds.some((id) => id === folder);
-}
-
 // The story of a '/reading/<folder>/<story>' route and the HSK lesson it was opened from,
 // or where to go instead: an unknown story goes to its folder (or the library), and an
 // old '/reading/<story>' link or a story under the wrong folder moves to its own folder.
@@ -158,10 +152,7 @@ function useStoryRoute(
   const { folder, story: id } = useParams();
   const [params] = useSearchParams();
   const story = readingStories.find((item) => item.id === id);
-  if (!story)
-    return {
-      redirect: isFolder(folder) ? readingFolderPath(folder) : readingPath,
-    };
+  if (!story) return { redirect: missingStoryPath(folder) };
   const lesson = Number(params.get('lesson'));
   if (folder !== storyFolder(story))
     return {

@@ -4,13 +4,16 @@ import {
   useImperativeHandle,
   useLayoutEffect,
   useRef,
-  useState,
 } from 'react';
 import type { ReactNode, Ref } from 'react';
-import HanziWriter from 'hanzi-writer';
-import { CanvasCell } from '@/shared/ui/index.ts';
+import type HanziWriter from 'hanzi-writer';
+import { CanvasCell, useElementSize } from '@/shared/ui/index.ts';
 import { drawGrid } from '@/shared/lib/index.ts';
 import { loadCharData } from '@/entities/hanzi/api/charData.ts';
+import {
+  createWriter,
+  setWriterOptions,
+} from '@/entities/hanzi/lib/hanziWriterAdapter.ts';
 import type { GridKind, StrokePaths } from '@/entities/hanzi/model/types.ts';
 import { rgba, writingColors } from '@/shared/config/index.ts';
 import type { WritingColors } from '@/shared/config/index.ts';
@@ -30,37 +33,6 @@ const writerColors = (colors: WritingColors, outline: number) => ({
     outline >= 1 ? colors.outlineSolid : rgba(colors.outlineRgb, outline),
 });
 const padFor = (size: number) => Math.round(size * 0.06);
-
-type DocumentListener = Parameters<Document['addEventListener']>;
-
-// HanziWriter adds `mouseup` and `touchend` listeners to `document` in its constructor and
-// has no way to remove them, so every unmounted cell would stay reachable from `document`
-// (with its SVG) and keep answering every touch. Record what `create` adds there, and
-// return a function that removes it.
-function trackDocumentListeners<T>(create: () => T): [T, () => void] {
-  const added: DocumentListener[] = [];
-  const own = Object.getOwnPropertyDescriptor(document, 'addEventListener');
-  // An own property shadows Document.prototype's method; deleting it restores the original.
-  Object.defineProperty(document, 'addEventListener', {
-    configurable: true,
-    value: (...args: DocumentListener) => {
-      added.push(args);
-      Document.prototype.addEventListener.apply(document, args);
-    },
-  });
-  try {
-    const value = create();
-    return [
-      value,
-      () => {
-        for (const args of added) document.removeEventListener(...args);
-      },
-    ];
-  } finally {
-    if (own) Object.defineProperty(document, 'addEventListener', own);
-    else Reflect.deleteProperty(document, 'addEventListener');
-  }
-}
 
 type WritingCellProps = QuizCallbacks & {
   ref?: Ref<WriterHandle>;
@@ -122,7 +94,7 @@ export default function WritingCell(props: WritingCellProps) {
   const cellRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
   const paletteRef = useRef({ colors, outline });
-  const [{ width, height }, setDimensions] = useState({ width: 1, height: 1 });
+  const { width, height } = useElementSize(cellRef);
   // Character whose data is loaded into the writer; null until setCharacter() succeeds.
   const loadedRef = useRef<string | null>(null);
   // Set by onLoadCharDataError during setCharacter().
@@ -147,9 +119,9 @@ export default function WritingCell(props: WritingCellProps) {
     if (!writer) return;
 
     const options = writerColors(colors, outline);
-    writer._options.highlightCompleteColor = colors.good;
+    setWriterOptions(writer, { highlightCompleteColor: colors.good });
     if (!loadedRef.current) {
-      Object.assign(writer._options, options);
+      setWriterOptions(writer, options);
       return;
     }
 
@@ -167,25 +139,6 @@ export default function WritingCell(props: WritingCellProps) {
     });
   }, [colors, outline]);
 
-  useLayoutEffect(() => {
-    const cell = cellRef.current;
-    if (!cell) return;
-    const measure = () => {
-      const { clientWidth: width, clientHeight: height } = cell;
-      if (width && height) {
-        setDimensions((previous) =>
-          previous.width === width && previous.height === height
-            ? previous
-            : { width, height },
-        );
-      }
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(cell);
-    return () => observer.disconnect();
-  }, []);
-
   // create the writer once; the character is loaded by the quiz effect below
   useEffect(() => {
     const host = hostRef.current;
@@ -193,45 +146,37 @@ export default function WritingCell(props: WritingCellProps) {
     if (!host || !cell) return;
     const { clientWidth: width, clientHeight: height } = cell;
     const { colors, outline } = paletteRef.current;
-    const [w, removeDocumentListeners] = trackDocumentListeners(
-      () =>
-        new HanziWriter(host, {
-          width,
-          height,
-          padding: padFor(height),
-          renderer: 'svg',
-          showCharacter: false,
-          showOutline: true,
-          radicalColor: null,
-          ...writerColors(colors, outline),
-          drawingWidth: Math.max(14, Math.round(height / 22)),
-          highlightCompleteColor: colors.good,
-          ...animationSpeeds(1),
-          charDataLoader: (c) => loadCharData(c),
-          // Without this handler HanziWriter rethrows, and its later calls throw synchronously.
-          onLoadCharDataError: (err) => {
-            loadFailedRef.current = true;
-            console.error(err);
-          },
-        }),
-    );
+    const [w, dispose] = createWriter(host, {
+      width,
+      height,
+      padding: padFor(height),
+      renderer: 'svg',
+      showCharacter: false,
+      showOutline: true,
+      radicalColor: null,
+      ...writerColors(colors, outline),
+      drawingWidth: Math.max(14, Math.round(height / 22)),
+      highlightCompleteColor: colors.good,
+      ...animationSpeeds(1),
+      charDataLoader: (c) => loadCharData(c),
+      // Without this handler HanziWriter rethrows, and its later calls throw synchronously.
+      onLoadCharDataError: (err) => {
+        loadFailedRef.current = true;
+        console.error(err);
+      },
+    });
     writerRef.current = w;
     return () => {
-      w.cancelQuiz();
-      // Stops a running Show or Hint animation, which would otherwise keep its frames going.
-      w._renderState?.cancelAll();
-      removeDocumentListeners();
-      host.innerHTML = '';
+      dispose();
       writerRef.current = null;
       loadedRef.current = null;
     };
   }, []);
 
-  // HanziWriter reads these options on every animation and highlight, so changing them
-  // in place takes effect at once without restarting the quiz.
+  // Takes effect at once, without restarting the quiz.
   useEffect(() => {
-    const options = writerRef.current?._options;
-    if (options) Object.assign(options, animationSpeeds(speed));
+    const writer = writerRef.current;
+    if (writer) setWriterOptions(writer, animationSpeeds(speed));
   }, [speed]);
 
   useLayoutEffect(() => {

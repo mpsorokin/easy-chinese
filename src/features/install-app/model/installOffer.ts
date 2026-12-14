@@ -42,8 +42,13 @@ export async function promptInstall(): Promise<boolean> {
   if (!event) return false;
   offer = undefined;
   emit();
-  await event.prompt();
-  return (await event.userChoice).outcome === 'accepted';
+  // prompt() rejects when the browser no longer allows it (already shown, page hidden).
+  try {
+    await event.prompt();
+    return (await event.userChoice).outcome === 'accepted';
+  } catch {
+    return false;
+  }
 }
 
 // Tests only: forget the offer.

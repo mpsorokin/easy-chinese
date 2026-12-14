@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { classTranslationWords } from '@/entities/class-lesson/model/classTranslation.ts';
+import { classSummary } from '@/entities/class-lesson/lib/classSummary.ts';
 import {
   classLessons,
+  loadClassLesson,
   parseClassContent,
   parseClassLesson,
   type ClassBlock,
@@ -147,5 +150,35 @@ describe('classLessons', () => {
     const lists = blocks.filter((block) => block.type === 'numbered');
 
     expect(lists.map(({ answers }) => answers?.rows.length)).toEqual([2, 2]);
+  });
+});
+
+describe('class summaries', () => {
+  it('keep the heading, topic and vocabulary of the notes only', () => {
+    const full = parseClassLesson(1, NOTES)!;
+    const summary = parseClassLesson(1, classSummary(NOTES))!;
+    expect(summary).toMatchObject({
+      hanzi: full.hanzi,
+      pinyin: full.pinyin,
+      label: full.label,
+      title: full.title,
+    });
+    expect(summary.sections.map(({ kind }) => kind)).toEqual(['vocabulary']);
+  });
+
+  it('give every lesson the same words as its full notes', async () => {
+    for (const lesson of classLessons) {
+      const full = await loadClassLesson(lesson.id);
+      expect(full?.title).toBe(lesson.title);
+      expect(classTranslationWords(lesson)).toEqual(
+        classTranslationWords(full!),
+      );
+    }
+  });
+
+  it('loads a lesson once and nothing for an unknown one', async () => {
+    const id = classLessons[0]!.id;
+    expect(loadClassLesson(id)).toBe(loadClassLesson(id));
+    expect(await loadClassLesson(99_999)).toBeUndefined();
   });
 });

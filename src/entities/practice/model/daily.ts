@@ -1,6 +1,8 @@
 // Daily XP and the streak of days in a row with practice. Pure TypeScript; days are local
 // calendar dates.
 
+import { isRecord, localDate } from '@/shared/lib/index.ts';
+
 export type Daily = {
   day: string; // last day with XP, "YYYY-MM-DD"
   xp: number; // XP earned that day
@@ -9,15 +11,11 @@ export type Daily = {
 
 export const DAILY_GOAL = 30;
 
-const pad = (n: number) => String(n).padStart(2, '0');
-const fmt = (d: Date) =>
-  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-
-export const dayKey = (now: number) => fmt(new Date(now));
+export const dayKey = (now: number) => localDate(now);
 
 function yesterdayKey(now: number): string {
   const d = new Date(now);
-  return fmt(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+  return localDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
 }
 
 export function addXp(prev: Daily | undefined, xp: number, now: number): Daily {
@@ -35,15 +33,14 @@ export const todayXp = (d: Daily | undefined, now: number) =>
   d?.day === dayKey(now) ? d.xp : 0;
 
 export const isDaily = (x: unknown): x is Daily => {
-  if (x === null || typeof x !== 'object') return false;
-  const r = x as Record<string, unknown>;
+  if (!isRecord(x)) return false;
   return (
-    typeof r.day === 'string' &&
-    /^\d{4}-\d{2}-\d{2}$/.test(r.day) &&
-    typeof r.xp === 'number' &&
-    r.xp >= 0 &&
-    typeof r.streak === 'number' &&
-    Number.isInteger(r.streak) &&
-    r.streak >= 1
+    typeof x.day === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(x.day) &&
+    typeof x.xp === 'number' &&
+    x.xp >= 0 &&
+    typeof x.streak === 'number' &&
+    Number.isInteger(x.streak) &&
+    x.streak >= 1
   );
 };

@@ -25,9 +25,10 @@ listenForInstallOffer();
 keepStorageWhenInstalled();
 
 // Installed app: look for a new version on every return to it (see appUpdates.ts).
+// Registered on the window's `load` event (no `immediate`), so the precache downloads
+// after the first page's own chunks and images, not alongside them.
 let updated = false;
 registerSW({
-  immediate: true,
   onRegisteredSW: (_url, registration) => {
     if (registration) checkForUpdates(registration);
   },

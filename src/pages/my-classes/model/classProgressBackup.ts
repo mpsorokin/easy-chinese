@@ -4,6 +4,7 @@ import {
   CLASS_PRACTICE_KEY,
   getProgress,
   isMistakeEntry,
+  isStars,
   legacyClassMistakes,
   mergeMistakes,
   mergePracticeStats,
@@ -11,12 +12,6 @@ import {
   normalizeMistakes,
   updateProgress,
 } from '@/entities/practice/index.ts';
-
-const isScore = (score: unknown): score is number =>
-  typeof score === 'number' &&
-  Number.isInteger(score) &&
-  score >= 0 &&
-  score <= 5;
 
 const isWords = (words: unknown): words is string[] =>
   Array.isArray(words) && words.every((word) => typeof word === 'string');
@@ -33,7 +28,7 @@ function parseBackup(text: string) {
   const scores = Object.entries(raw.classPractice);
   const classPractice = scores.filter(
     (entry): entry is [string, number] =>
-      CLASS_PRACTICE_KEY.test(entry[0]) && isScore(entry[1]),
+      CLASS_PRACTICE_KEY.test(entry[0]) && isStars(entry[1]),
   );
   if (classPractice.length !== scores.length) throw new Error('Invalid backup');
   // Optional: backups made before attempts were counted have none.

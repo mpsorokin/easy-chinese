@@ -31,6 +31,8 @@ type SessionStorage = { sessions: Sessions };
 export const SESSION_TTL_MS = 14 * 86_400_000;
 export const WRITING_SESSION_TTL_MS = 90 * 86_400_000;
 const MAX_QUIZZES = 30;
+// Longer keys are not stored (nor read back).
+const MAX_KEY_LENGTH = 64;
 
 const isAnswer = (x: unknown): x is QuizAnswer =>
   isRecord(x) &&
@@ -51,19 +53,22 @@ function normalizeQuiz(raw: unknown, now: number): SavedQuiz | undefined {
   )
     return undefined;
   const roundId = typeof raw.roundId === 'string' ? raw.roundId : undefined;
-  const ttl =
-    roundId && questions.some((q) => q.kind === 'write')
-      ? WRITING_SESSION_TTL_MS
-      : SESSION_TTL_MS;
-  if (now - raw.at > ttl) return undefined;
-  return {
+  const quiz: SavedQuiz = {
     questions,
     answers,
     at: raw.at,
     ...(roundId && { roundId }),
     ...(pendingReveal && { pendingReveal }),
   };
+  return isFresh(quiz, now) ? quiz : undefined;
 }
+
+// Whether a valid saved round is still young enough to resume.
+const isFresh = (quiz: SavedQuiz, now: number) =>
+  now - quiz.at <=
+  (quiz.roundId && quiz.questions.some((q) => q.kind === 'write')
+    ? WRITING_SESSION_TTL_MS
+    : SESSION_TTL_MS);
 
 function normalizeStory(raw: unknown, now: number): SavedStory | undefined {
   if (!isRecord(raw) || typeof raw.at !== 'number') return undefined;
@@ -84,7 +89,7 @@ const pick = <T>(
   const out: [string, T][] = [];
   for (const [k, v] of Object.entries(raw)) {
     const n = norm(v, now);
-    if (n !== undefined && k.length <= 64) out.push([k, n]);
+    if (n !== undefined && k.length <= MAX_KEY_LENGTH) out.push([k, n]);
   }
   return Object.fromEntries(out);
 };
@@ -102,8 +107,21 @@ const sessions = appStore<SessionStorage>().key('sessions', (raw) =>
   normalizeSessions(Date.now())(raw),
 );
 
-export const loadSessions = (now = Date.now()): Sessions =>
-  normalizeSessions(now)(sessions.get());
+const filterValues = <T>(
+  record: Record<string, T>,
+  keep: (value: T) => boolean,
+): Record<string, T> =>
+  Object.fromEntries(Object.entries(record).filter(([, value]) => keep(value)));
+
+// The stored value is already valid; only the age of its entries changes with time, so a
+// read drops what has expired since without checking every question again.
+export function loadSessions(now = Date.now()): Sessions {
+  const { quiz, story } = sessions.get();
+  return {
+    quiz: filterValues(quiz, (entry) => isFresh(entry, now)),
+    story: filterValues(story, (entry) => now - entry.at <= SESSION_TTL_MS),
+  };
+}
 
 function update(change: (s: Sessions) => Sessions) {
   sessions.set(change(loadSessions()));
@@ -133,6 +151,7 @@ export function saveQuiz(
     const quiz = { ...s.quiz };
     delete quiz[key];
     if (
+      key.length <= MAX_KEY_LENGTH &&
       questions.length &&
       (answers.length > 0 ||
         (roundId && questions.some((q) => q.kind === 'write'))) &&
@@ -160,7 +179,8 @@ export function saveStory(key: string, step: number, total: number): void {
   update((s) => {
     const story = { ...s.story };
     delete story[key];
-    if (step > 1 && step <= total) story[key] = { step, total, at: Date.now() };
+    if (key.length <= MAX_KEY_LENGTH && step > 1 && step <= total)
+      story[key] = { step, total, at: Date.now() };
     return { ...s, story };
   });
 }

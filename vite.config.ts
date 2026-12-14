@@ -11,6 +11,7 @@ import {
   levelCharsPath,
   vocabularyPath,
 } from './src/shared/config/paths.ts';
+import { classLessonSummary } from './scripts/vite-class-summary.ts';
 
 // Shown on the home page (src/shared/config/appVersion.ts); bumped by the post-commit hook.
 const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as {
@@ -61,6 +62,7 @@ const iconPreset = {
 
 export default defineConfig({
   plugins: [
+    classLessonSummary(),
     react(),
     // React Compiler memoizes components and hooks at build time, so the code needs no
     // hand-written memo/useMemo/useCallback for render performance.
@@ -119,9 +121,15 @@ export default defineConfig({
         // No `webmanifest` here: the plugin adds manifest.webmanifest itself, and a second entry
         // with another revision makes Workbox throw while the SW loads, so nothing is cached.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
-        // The art (~2.3 MB) and the worksheet PDF code (pdf-lib, ~420 KB) would triple the
-        // install; they are cached the first time they are used instead (runtimeCaching).
-        globIgnores: ['**/*.webp', '**/worksheetPdf-*.js'],
+        // The art (~2.3 MB) and the PDF code (pdf-lib, ~420 KB, and the worksheet and lesson
+        // results builders) would triple the install; they are cached the first time they
+        // are used instead (runtimeCaching).
+        globIgnores: [
+          '**/*.webp',
+          '**/pdf-lib-*.js',
+          '**/worksheetPdf-*.js',
+          '**/resultsPdf-*.js',
+        ],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.endsWith('.webp'),
@@ -133,11 +141,13 @@ export default defineConfig({
           },
           {
             urlPattern: ({ url }) =>
-              /\/worksheetPdf-[^/]+\.js$/.test(url.pathname),
+              /\/(pdf-lib|worksheetPdf|resultsPdf)-[^/]+\.js$/.test(
+                url.pathname,
+              ),
             handler: 'CacheFirst',
             options: {
               cacheName: 'pdf',
-              expiration: { maxEntries: 4 },
+              expiration: { maxEntries: 8 },
             },
           },
         ],
@@ -158,12 +168,23 @@ export default defineConfig({
         // React and the router change only with a dependency update. In their own chunk
         // they keep their hash across content releases, so an installed app's service
         // worker does not download them again with every new lesson.
-        manualChunks: (id) =>
-          /[\\/]node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/.test(
-            id,
+        // pdf-lib and its dependencies get one named chunk: the worksheet and the lesson
+        // results both load it, and the service worker leaves it out of the precache by name.
+        manualChunks: (id) => {
+          if (
+            /[\\/]node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/.test(
+              id,
+            )
           )
-            ? 'vendor'
-            : undefined,
+            return 'vendor';
+          if (
+            /[\\/]node_modules[\\/](pdf-lib|@pdf-lib[\\/][^\\/]+|pako)[\\/]/.test(
+              id,
+            )
+          )
+            return 'pdf-lib';
+          return undefined;
+        },
       },
     },
   },

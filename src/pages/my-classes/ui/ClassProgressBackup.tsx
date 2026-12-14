@@ -3,6 +3,7 @@ import {
   exportClassProgress,
   importClassProgress,
 } from '@/pages/my-classes/model/classProgressBackup.ts';
+import { localDate } from '@/shared/lib/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import ClassHskCoverage from './ClassHskCoverage.tsx';
 
@@ -17,7 +18,7 @@ export default function ClassProgressBackup() {
       );
       const link = document.createElement('a');
       link.href = url;
-      link.download = `my-classes-progress-${new Date().toISOString().slice(0, 10)}.json`;
+      link.download = `my-classes-progress-${localDate()}.json`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       setMessage(t.classBackup.exported);

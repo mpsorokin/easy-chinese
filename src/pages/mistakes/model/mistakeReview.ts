@@ -34,6 +34,25 @@ const tiles = HSK1_LEVEL.chars.map(({ c }) => c);
 const han = /^\p{Script=Han}+$/u;
 const revealParts = /^(.*?) · (.*?) — (.+)$/u;
 
+type ClassWord = ReturnType<typeof classTranslationWords>[number];
+// A lesson's words by hanzi, built once per lesson: a review looks up every mistake.
+const lessonWords = new WeakMap<object, Map<string, ClassWord>>();
+function classWord(source: string, item: string): ClassWord | undefined {
+  const lesson = classLesson(/^class:(\d+)/u.exec(source)?.[1]);
+  if (!lesson) return undefined;
+  let words = lessonWords.get(lesson);
+  if (!words) {
+    words = new Map(
+      // Reversed, so the first row with a word wins, as a find() over the rows would.
+      [...classTranslationWords(lesson)]
+        .reverse()
+        .map((word) => [word.w, word]),
+    );
+    lessonWords.set(lesson, words);
+  }
+  return words.get(item);
+}
+
 function entryWord(entry: Mistake) {
   if (!han.test(entry.item) || entry.format === 'sentence') return undefined;
   const { item, question, source } = entry;
@@ -41,9 +60,7 @@ function entryWord(entry: Mistake) {
   if (gloss?.[1] === item && gloss[2] && gloss[3])
     return { w: item, py: gloss[2], en: gloss[3] };
 
-  const lesson = classLesson(/^class:(\d+)/u.exec(source)?.[1]);
-  const word =
-    lesson && classTranslationWords(lesson).find(({ w }) => w === item);
+  const word = classWord(source, item);
   if (word) return word;
   const char = hskEntry(item) ?? extraEntry(item);
   return (

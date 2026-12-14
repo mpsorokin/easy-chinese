@@ -45,6 +45,9 @@ export const t = {
   errorText:
     'This page could not be loaded. The app may have just been updated, or the connection dropped.',
   reload: 'Reload',
+  // The browser refused to save (storage full or blocked)
+  storageNotSaved:
+    "Progress isn't being saved: this browser's storage is full or blocked. It is kept only until this page is closed.",
 
   // Home
   appTitle: 'Easy Chinese',

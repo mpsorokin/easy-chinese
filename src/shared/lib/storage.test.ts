@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createStore } from '@/shared/lib/storage.ts';
+import { createStore, storageHealth } from '@/shared/lib/storage.ts';
 
 function memoryStorage() {
   const data = new Map<string, string>();
@@ -65,5 +65,25 @@ describe('createStore', () => {
       throw new Error('QuotaExceededError');
     });
     expect(() => store.set('n', 1)).not.toThrow();
+  });
+  it('reports a refused write until the same key is saved again', () => {
+    store.set('n', 1); // the quota test above left this key unsaved
+    const value = store.key('s', str);
+    value.set('ok');
+    expect(storageHealth.saved()).toBe(true);
+    const onChange = vi.fn();
+    const unsubscribe = storageHealth.subscribe(onChange);
+
+    ls.setItem.mockImplementationOnce(() => {
+      throw new Error('QuotaExceededError');
+    });
+    expect(value.set('lost')).toBe(false);
+    expect(storageHealth.saved()).toBe(false);
+    expect(onChange).toHaveBeenCalledTimes(1);
+
+    expect(value.set('back')).toBe(true);
+    expect(storageHealth.saved()).toBe(true);
+    expect(onChange).toHaveBeenCalledTimes(2);
+    unsubscribe();
   });
 });

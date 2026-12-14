@@ -62,6 +62,28 @@ function parse(text: string | null): unknown {
   }
 }
 
+// Keys whose last write the browser refused (quota, private mode, storage blocked). While
+// any is left, progress lives in this tab's memory only, and the app says so.
+const failedKeys = new Set<string>();
+const healthListeners = new Set<() => void>();
+
+function recordWrite(key: string, saved: boolean) {
+  const before = failedKeys.size === 0;
+  if (saved) failedKeys.delete(key);
+  else failedKeys.add(key);
+  if (before !== (failedKeys.size === 0))
+    for (const onChange of healthListeners) onChange();
+}
+
+// Whether every write so far has reached storage (for useSyncExternalStore).
+export const storageHealth = {
+  saved: (): boolean => failedKeys.size === 0,
+  subscribe: (onChange: () => void): (() => void) => {
+    healthListeners.add(onChange);
+    return () => healthListeners.delete(onChange);
+  },
+};
+
 const registry = new Map<string, StoredValue<unknown>>();
 
 function storedValue<T>(
@@ -99,8 +121,10 @@ function storedValue<T>(
     const json = JSON.stringify(next);
     value = next;
     text = writeText(storageKey, json);
+    const saved = text === json;
+    recordWrite(storageKey, saved);
     notify();
-    return text === json;
+    return saved;
   };
   const entry: StoredValue<T> = {
     get,
@@ -133,7 +157,10 @@ export function createStore<Schema extends Record<string, unknown>>(
       // A key nobody has read yet has no entry; its first reader reads the stored text.
       const entry = registry.get(prefix + key);
       if (entry) entry.set(value);
-      else writeText(prefix + key, JSON.stringify(value));
+      else {
+        const json = JSON.stringify(value);
+        recordWrite(prefix + key, writeText(prefix + key, json) === json);
+      }
     },
   };
 }

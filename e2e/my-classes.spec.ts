@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
+import { classLessonSummary } from '../scripts/vite-class-summary.ts';
 import { expect, goOn, readStorage, t, test } from './fixtures.ts';
 
 type ClassLessonApi = typeof import('@/entities/class-lesson/index.ts');
@@ -24,6 +25,7 @@ async function withFirstClass<T>(
     configFile: false,
     root: fileURLToPath(new URL('..', import.meta.url)),
     appType: 'custom',
+    plugins: [classLessonSummary()],
     logLevel: 'error',
     optimizeDeps: { noDiscovery: true },
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },

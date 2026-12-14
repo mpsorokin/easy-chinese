@@ -302,6 +302,8 @@ export async function answerGeneratedRound(page: Page, key: string) {
 export async function writeWord(page: Page, word: string) {
   const chars = [...word];
   const writer = page.locator('.quiz-write .writer-host svg');
+  // The writing cell's code loads on demand, so the cell appears just after the question.
+  await expect(writer).toBeVisible();
   for (let i = 0; i < chars.length * 10; i++) {
     if (!(await writer.isVisible())) return;
     await drawCharacter(page, chars[i % chars.length] ?? '');

@@ -14,6 +14,7 @@ import type {
 } from '@/features/journey/index.ts';
 import type { PracticeTry } from '@/entities/practice/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
+import { localDate } from '@/shared/lib/index.ts';
 import {
   A4,
   pdfTextImages,
@@ -567,4 +568,4 @@ export async function buildResultsPdf(
 }
 
 export const resultsFileName = (report: LessonReport) =>
-  r.lessonFileName(report.id, new Date(report.at).toISOString().slice(0, 10));
+  r.lessonFileName(report.id, localDate(report.at));

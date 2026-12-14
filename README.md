@@ -36,8 +36,8 @@ shortcuts (Continue, Free writing, My Vocabulary) and screenshots for Chrome's i
 
 **Offline.** The service worker precaches the app shell, every page and the stroke-data
 packs in `public/hanzi/`, so an installed app works offline from the very first visit. The bigger
-things are cached the first time they're used: the artwork (`*.webp`) and the worksheet PDF
-code (pdf-lib).
+things are cached the first time they're used: the artwork (`*.webp`) and the PDF code
+(the `pdf-lib` chunk and the worksheet and lesson-results builders).
 
 **Updates.** Updates are silent, with no "new version available" popup.
 `src/app/appUpdates.ts` checks for a new service worker every time the app comes back to the
@@ -172,33 +172,44 @@ src/
     hanzi/                — characters: types, decks (data/decks/*.json, edit these), HSK
                             levels (data/hsk/<level>/), presets, on-demand stroke data
                             (api/charData.ts, useCharData), WritingCell (HanziWriter wrapper,
-                            contract in model/writer.ts), StrokeOrder
+                            contract in model/writer.ts; every use of HanziWriter's private
+                            API is in lib/hanziWriterAdapter.ts), StrokeOrder
     course/               — Lessons tab: lessons (data/lesson<N>.ts), COURSE_LESSONS
                             (model/courseContent.ts), helpers (model/courseLessons.ts),
                             exercise ids (model/courseExercise.ts), splitting a dialogue
                             line into words (model/dialogueWords.ts), lesson routing
+                            (model/lessonRoute.ts; model/courseRoute.ts, which needs the
+                            lesson data, only for the course pages)
     practice/             — the learning loop: exercise ids, question generators, grading;
-                            progress (v2 schema in progress.ts, changes in progressUpdates.ts,
-                            views in progressQueries.ts), SRS (Leitner boxes), daily XP and
+                            progress (v2 shape in progressTypes.ts, storage keys in
+                            progressKeys.ts, loading in progress.ts, changes in
+                            progressUpdates.ts, views in progressQueries.ts), SRS (Leitner
+                            boxes), daily XP and
                             streak, unfinished rounds (sessionStore), the last 20 tries of
-                            each class practice round (classPracticeStats, for the printed
+                            each class practice round (practiceStats.ts, for the printed
                             results); save* functions write
                             progress, useProgress() reads it
     vocabulary/           — vocabulary list and word statuses
     word-writing/         — handwriting attempts and their store
     story/                — Reading stories and their glosses
-    class-lesson/         — teacher's notes from private-lesson-content/, class practice
+    class-lesson/         — teacher's notes from private-lesson-content/ (every page gets
+                            only each lesson's heading and vocabulary, lib/classSummary.ts;
+                            the lesson page loads the full notes, loadClassLesson), class
+                            practice
     copybook/             — copybook settings and the open character per set
   shared/                 — reusable, knows nothing about the business
     ui/                   — CanvasCell, Seg, Meter, BackLink, WriteIcon, iconPaths (line icons,
-                            also used by scripts/), useModalDialog; page.css, quiz.css,
-                            journey.css
+                            also used by scripts/), useModalDialog, useElementSize; page.css,
+                            quiz.css, journey.css
     pdf/                  — A4 PDF helpers: system-font text as images (textImage,
-                            pdfImages), savePdf, the status of a PDF made on request (pdfJob)
+                            pdfImages), savePdf, the status of a PDF made on request (pdfJob,
+                            usePdfJob for its dialog)
     lib/                  — draw, storage (createStore: one shared value per key, in step
                             across components and tabs), appStore (the app's `hanzi:`
-                            store; refuses keys missing from STORAGE_KEYS), guards,
-                            haptics, plural, speech, staleBuild, usePersistentState, useTheme
+                            store; refuses keys missing from STORAGE_KEYS; storageHealth and
+                            useStorageSaved report a write the browser refused), guards,
+                            format/ (local dates, plurals, Roman numerals), haptics, speech,
+                            staleBuild, usePersistentState, useTheme
     config/               — paths.ts (every app URL, safe to import from the entry chunk),
                             storage.ts (the `hanzi:` prefix and the list of every key),
                             theme.ts (canvas/HanziWriter colors, layout width)
@@ -250,7 +261,9 @@ My Classes sorts the files by number. The lesson card is built from:
 
 Every other second-level heading becomes a section. Write the material as paragraphs, lists
 and pipe tables. A `### Ответы` heading folds the answer key away. These notes are bundled
-into static builds.
+into static builds: each lesson's full notes as a chunk of their own, loaded by its page,
+and only their heading and vocabulary (`?class-summary`, a plugin in `vite.config.ts`) for
+the rest of the app.
 
 Practice uses the words and pinyin from the `Основная лексика` section. A new word only
 shows up there once it has an English gloss. Add precise glosses in

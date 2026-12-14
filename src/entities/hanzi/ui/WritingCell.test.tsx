@@ -15,7 +15,10 @@ vi.mock('hanzi-writer', () => ({
     updateDimensions() {}
   },
 }));
-vi.mock('@/shared/ui/index.ts', () => ({ CanvasCell: () => null }));
+vi.mock('@/shared/ui/index.ts', () => ({
+  CanvasCell: () => null,
+  useElementSize: () => ({ width: 100, height: 100 }),
+}));
 
 const onPointerEnd = vi.fn();
 

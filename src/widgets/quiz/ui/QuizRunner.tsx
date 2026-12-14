@@ -1,15 +1,27 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import type { ReactNode } from 'react';
 import type { Question } from '@/entities/practice/index.ts';
 import { OPTIONS, quizGrade, quizStars } from '@/entities/practice/index.ts';
 import type { Grade, RoundResult } from '@/entities/practice/index.ts';
 import { Meter } from '@/shared/ui/index.ts';
-import { stars, t } from '@/shared/i18n/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import type { QuizAnswer } from '@/entities/practice/index.ts';
 import ChoiceQuestion from '@/widgets/quiz/ui/ChoiceQuestion.tsx';
 import BuildQuestion from '@/widgets/quiz/ui/BuildQuestion.tsx';
-import WriteWordQuestion from '@/widgets/quiz/ui/WriteWordQuestion.tsx';
+import QuizResult from '@/widgets/quiz/ui/QuizResult.tsx';
 import '@/shared/ui/quiz.css';
+
+// Handwriting (hanzi-writer) loads only when a round has a word to write.
+const WriteWordQuestion = lazy(
+  () => import('@/widgets/quiz/ui/WriteWordQuestion.tsx'),
+);
 
 // By default a right answer moves on after this delay.
 export const AUTO_NEXT_MS = 700;
@@ -96,6 +108,17 @@ export default function QuizRunner({
     setI(i + 1);
   }, [i, current, onRevealComplete, answers]);
 
+  // A new question replaces the controls that had focus (the answered option is gone),
+  // which would drop keyboard and screen-reader focus to the page: keep it in the quiz.
+  const root = useRef<HTMLDivElement>(null);
+  const firstStep = useRef(i);
+  useEffect(() => {
+    if (i === firstStep.current) return;
+    const focused = document.activeElement;
+    if (!focused || focused === document.body)
+      root.current?.focus({ preventScroll: true });
+  }, [i]);
+
   useEffect(() => {
     if (!current?.skipped && (manualNext || !current?.right)) return;
     const id = setTimeout(
@@ -105,51 +128,21 @@ export default function QuizRunner({
     return () => clearTimeout(id);
   }, [current, manualNext, goNext]);
 
-  if (!q) {
-    const right = answers.filter((a) => a.right).length;
-    const grade = quizGrade(right, Math.max(1, answers.length));
-    const score = quizStars(right, answers.length);
-    const mistakes = answers.filter((a) => !a.right);
+  if (!q)
     return (
-      <div className="quiz-result">
-        <div className="quiz-result-stars">{stars(score, 5)}</div>
-        <h2>{t.quizDone(score)}</h2>
-        <p>{t.quizScore(right, answers.length)}</p>
-        {resultNote && (
-          <p className="quiz-result-note">
-            {resultNote(right, answers.length, grade)}
-          </p>
-        )}
-        {mistakes.length > 0 && (
-          <div className="quiz-mistakes">
-            <h3 className="label">{t.quizMistakes}</h3>
-            <ul>
-              {mistakes.map((a, k) => (
-                <li key={k}>
-                  {a.skipped ? `${t.quizSkipped} · ` : ''}
-                  {a.reveal}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <div className="quiz-result-actions">
-          <button className="btn" onClick={onAgain}>
-            {t.again}
-          </button>
-          <button className="btn primary" onClick={onExit}>
-            {exitLabel}
-          </button>
-        </div>
-      </div>
+      <QuizResult
+        answers={answers}
+        resultNote={resultNote}
+        exitLabel={exitLabel}
+        onAgain={onAgain}
+        onExit={onExit}
+      />
     );
-  }
-
   const listening =
     q.kind === 'choice' && q.mode === 'listenOnly' ? q : undefined;
 
   return (
-    <div className="quiz">
+    <div className="quiz" ref={root} tabIndex={-1}>
       <div className="quiz-top">
         <Meter value={i + 1} max={questions.length} />
         <span>{t.stepOfTotal(i + 1, questions.length)}</span>
@@ -160,13 +153,15 @@ export default function QuizRunner({
       ) : q.kind === 'build' ? (
         <BuildQuestion key={i} q={q} onAnswer={answer} />
       ) : (
-        <WriteWordQuestion
-          key={i}
-          q={q}
-          round={roundId ? `${roundId}:${i}` : undefined}
-          mode={q.mode}
-          onAnswer={answer}
-        />
+        <Suspense fallback={null}>
+          <WriteWordQuestion
+            key={i}
+            q={q}
+            round={roundId ? `${roundId}:${i}` : undefined}
+            mode={q.mode}
+            onAnswer={answer}
+          />
+        </Suspense>
       )}
 
       {canAddToMistakes &&

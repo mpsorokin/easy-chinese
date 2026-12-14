@@ -9,7 +9,11 @@ import {
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import type { ClassBlock } from '@/entities/class-lesson/model/classLessons.ts';
-import { classLessons } from '@/entities/class-lesson/model/classLessons.ts';
+import {
+  classLessons,
+  loadClassLesson,
+  type ClassLesson,
+} from '@/entities/class-lesson/model/classLessons.ts';
 import { classHskCoverage } from '@/entities/class-lesson/model/classHsk.ts';
 import {
   canPracticeClass,
@@ -28,7 +32,7 @@ import {
   _resetProgressCache,
   _seedProgress,
 } from '@/entities/practice/model/progressStore.ts';
-import { romanNumeral } from '@/shared/lib/roman.ts';
+import { romanNumeral } from '@/shared/lib/format/roman.ts';
 import MyClassesPage, {
   ClassLessonPage,
 } from '@/pages/my-classes/ui/MyClassesPage.tsx';
@@ -38,6 +42,12 @@ import {
   stubRect,
   stubScrollIntoView,
 } from '@/shared/lib/testDom.ts';
+
+// The lesson page shows the full notes, loaded per lesson: load them all before rendering,
+// so the page renders at once.
+const fullLessons = (
+  await Promise.all(classLessons.map(({ id }) => loadClassLesson(id)))
+).filter((lesson): lesson is ClassLesson => lesson !== undefined);
 
 function renderClasses(entry: string) {
   const router = createMemoryRouter(
@@ -105,7 +115,7 @@ it('sends an unknown class back to the catalog', () => {
 });
 
 it('shows a lesson and scrolls to the section in the address', async () => {
-  const first = classLessons[0]!;
+  const first = fullLessons[0]!;
   const target = first.sections[0]!.anchor;
   renderClasses(`/my-classes/${first.id}#${target}`);
   expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
@@ -122,7 +132,7 @@ it('shows a lesson and scrolls to the section in the address', async () => {
 });
 
 it('marks the section in the address once the page is scrolled', async () => {
-  const lesson = classLessons.find((l) => l.sections.length > 1)!;
+  const lesson = fullLessons.find((l) => l.sections.length > 1)!;
   const [first, second] = lesson.sections;
   renderClasses(`/my-classes/${lesson.id}`);
   const menuLink = (anchor: string) =>
@@ -159,7 +169,7 @@ it('closes the section menu on Escape and after picking a section', () => {
 });
 
 it('reveals the answers of an exercise', () => {
-  const lesson = classLessons.find((l) =>
+  const lesson = fullLessons.find((l) =>
     l.sections.some((section) => hasAnswers(section.blocks)),
   )!;
   renderClasses(`/my-classes/${lesson.id}`);

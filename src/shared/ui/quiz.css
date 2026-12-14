@@ -102,6 +102,12 @@
   margin-inline-start: 0;
 }
 
+/* Focused by script only (QuizRunner, QuizResult), to keep the reading position. */
+.quiz:focus,
+.quiz-result h2:focus {
+  outline: none;
+}
+
 .quiz,
 .quiz-result {
   display: flex;

@@ -71,7 +71,7 @@ test.describe('quiz with a known round', () => {
     await answerRound(page, KEY, { seeded: questions });
 
     await expect(
-      page.getByRole('heading', { name: t.quizDone(3) }),
+      page.getByRole('heading', { name: t.quizDone(5) }),
     ).toBeVisible();
     await expect(page.getByText(t.quizScore(3, 3))).toBeVisible();
     const progress = await readStorage<Progress>(page, 'progress');
@@ -81,10 +81,10 @@ test.describe('quiz with a known round', () => {
     await expect(page).toHaveURL(/\/hsk\/1\/lessons\/1$/);
     await expect(
       page
-        .locator('#course-practice .lesson-ex')
+        .locator('#course-practice .class-action')
         .filter({ hasText: t.exercises.meaning.title })
         .first(),
-    ).toHaveClass(/\bdone\b/);
+    ).toHaveAttribute('aria-description', '5 out of 5 stars');
   });
 
   test('a wrong answer shows the mistake and waits for Next', async ({

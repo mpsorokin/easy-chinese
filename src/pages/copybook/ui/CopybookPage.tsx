@@ -1,7 +1,7 @@
 // The copybook page: one character set to write character by character. The routes that
 // build a set from the URL are in CopybookScreen.tsx.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import Header from '@/pages/copybook/ui/Header.tsx';
 import { StrokeOrder } from '@/entities/hanzi/index.ts';
 import CopybookSteps from '@/pages/copybook/ui/CopybookSteps.tsx';
@@ -23,6 +23,10 @@ import { normalizeSettings } from '@/entities/copybook/index.ts';
 import { usePersistentState } from '@/shared/lib/index.ts';
 import { useCharData } from '@/entities/hanzi/index.ts';
 import { useCopybook } from '@/pages/copybook/model/useCopybook.ts';
+import {
+  firstOpenIndex,
+  nextInSet,
+} from '@/pages/copybook/model/setNavigation.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/copybook/ui/write.css';
@@ -59,8 +63,10 @@ function startChar(state: unknown, list: readonly CharEntry[]) {
     : undefined;
 }
 
-// Remounts the page when the set changes.
+// Remounts the page when the set changes. A set with no characters (nothing chosen, or a
+// lesson without practice) has nothing to write: go back to where it was opened from.
 export default function Copybook({ set }: { set: CopybookSet }) {
+  if (!set.list.length) return <Navigate to={set.back.to} replace />;
   return <CopybookPage key={set.id} set={set} />;
 }
 
@@ -104,12 +110,7 @@ function CopybookPage({ set }: { set: CopybookSet }) {
   const writerRef = useRef<WriterHandle>(null);
   // Without a stored character a set opens at its first character not written yet
   // (chosen once: writing it must not move the page on by itself).
-  const [firstOpen] = useState(() =>
-    Math.max(
-      0,
-      list.findIndex((x) => !best[x.c]),
-    ),
-  );
+  const [firstOpen] = useState(() => firstOpenIndex(list, best));
   const stored = list.findIndex((x) => x.c === lastChar);
   const idx = stored >= 0 ? stored : firstOpen;
   const item = wrapAt(list, idx);
@@ -156,21 +157,15 @@ function CopybookPage({ set }: { set: CopybookSet }) {
     if (!wrap && (i < 0 || i >= list.length)) return;
     show(wrapAt(list, i).c);
   };
-  // A character skipped earlier, to come back to after the last one.
-  const skipped = wrap
-    ? undefined
-    : list.find((x, i) => i !== idx && !best[x.c]);
-  // "Next" after a finished character: the next one, then any skipped one; after the
-  // last of a finite set the set is done (and opens at its start next time).
+  const next = nextInSet(list, idx, wrap, best);
   const advance = () => {
-    if (wrap || !isLast) return go(idx + 1);
-    if (skipped) return show(skipped.c);
-    setLastChar(list[0]!.c);
+    if ('char' in next) return show(next.char);
+    setLastChar(next.restart);
     copybook.reset();
     setComplete(true);
   };
   const writeAgain = () => {
-    setLastChar(list[0]!.c);
+    setLastChar(wrapAt(list, 0).c);
     copybook.reset();
     setComplete(false);
   };
@@ -246,7 +241,7 @@ function CopybookPage({ set }: { set: CopybookSet }) {
               summary={copybook.summary}
               onAgain={copybook.reset}
               onNext={advance}
-              nextLabel={!wrap && isLast && !skipped ? t.finishSet : undefined}
+              nextLabel={'complete' in next ? t.finishSet : undefined}
             />
           </WritingCell>
 

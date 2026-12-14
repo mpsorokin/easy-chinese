@@ -66,6 +66,9 @@ export const journeyReviewPath = (level: string) =>
 export const exercisePath = (level: string, lesson: number, ex: string) =>
   `${lessonPath(level, lesson)}/${ex}`;
 
+// The optional '/<part>' at the end of a round's address (parts count from 1).
+const partSuffix = (part?: number) => (part === undefined ? '' : `/${part}`);
+
 // Reading: short stories.
 export const readingPath = '/reading';
 // Stories live in HSK folders: '/reading/<folder>' lists them, '/reading/<folder>/<story>' reads one.
@@ -73,6 +76,13 @@ export const readingFolderIds = ['hsk-0', 'hsk-1'] as const;
 export type ReadingFolderId = (typeof readingFolderIds)[number];
 export const readingFolderPath = (folder: ReadingFolderId) =>
   `${readingPath}/${folder}`;
+export const isReadingFolderId = (
+  folder: string | undefined,
+): folder is ReadingFolderId => readingFolderIds.some((id) => id === folder);
+// Where a link to a story that does not exist (any more) goes: its folder, when that
+// exists, or else the library.
+export const missingStoryPath = (folder: string | undefined) =>
+  isReadingFolderId(folder) ? readingFolderPath(folder) : readingPath;
 export const readingHskZeroPath = readingFolderPath('hsk-0');
 export const readingHskOnePath = readingFolderPath('hsk-1');
 // A story opens on its menu; '/read' is its text, '/practice/…' the rounds over its new words.
@@ -97,7 +107,7 @@ export const readingStoryPracticePath = (
   direction: TranslationDirection | typeof CLASS_PRONUNCIATION,
   part?: number,
 ) =>
-  `${readingFolderPath(folder)}/${story}/practice/${direction}${part === undefined ? '' : `/${part}`}`;
+  `${readingFolderPath(folder)}/${story}/practice/${direction}${partSuffix(part)}`;
 export const readingStoryMistakesPath = (
   folder: ReadingFolderId,
   story: string,
@@ -126,6 +136,15 @@ export type ClassesScrollState = { lesson: number };
 export const classesScrollState = (lesson: number): ClassesScrollState => ({
   lesson,
 });
+// The lesson of a history entry's state, when it is a ClassesScrollState: history state
+// survives reloads and app versions, so it is checked rather than cast.
+export const classesScrollLesson = (state: unknown): number | undefined =>
+  typeof state === 'object' &&
+  state !== null &&
+  'lesson' in state &&
+  Number.isInteger(state.lesson)
+    ? (state.lesson as number)
+    : undefined;
 export const classCardId = (lesson: number) => `class-${lesson}`;
 
 export const translationDirections = ['zh-en', 'en-zh', 'listen-en'] as const;
@@ -141,8 +160,7 @@ export const classTranslationPath = (
   lesson: number,
   direction: TranslationDirection,
   part?: number,
-) =>
-  `${classPath(lesson)}/practice/${direction}${part === undefined ? '' : `/${part}`}`;
+) => `${classPath(lesson)}/practice/${direction}${partSuffix(part)}`;
 
 // A review of the pending repetitions recorded in one class.
 export const classMistakesPath = (lesson: number) =>
@@ -150,14 +168,14 @@ export const classMistakesPath = (lesson: number) =>
 
 export const CLASS_PRONUNCIATION = 'pronunciation';
 export const classPronunciationPath = (lesson: number, part?: number) =>
-  `${classPath(lesson)}/practice/${CLASS_PRONUNCIATION}${part === undefined ? '' : `/${part}`}`;
+  `${classPath(lesson)}/practice/${CLASS_PRONUNCIATION}${partSuffix(part)}`;
 
 // The copybook of a class keeps its stars beside the rounds' (practiceKey) as this.
 export const CLASS_WRITING = 'write';
 
 // The copybook of a class: its characters and words to write, by part like the rounds.
 export const classWritingPath = (lesson: number, part?: number) =>
-  `${classPath(lesson)}/write${part === undefined ? '' : `/${part}`}`;
+  `${classPath(lesson)}/write${partSuffix(part)}`;
 
 // Rounds over the words of a class or a story.
 export type PracticeMode =

@@ -1,5 +1,7 @@
 // Spaced repetition (Leitner boxes) for characters and words seen in quizzes. Pure TypeScript.
 
+import { isRecord } from '@/shared/lib/index.ts';
+
 export type SrsEntry = {
   box: number; // 0..SRS_DAYS.length - 1
   due: number; // time it should be reviewed again (Date.now() scale)
@@ -35,14 +37,13 @@ export function dueItems(
 }
 
 export const isSrsEntry = (x: unknown): x is SrsEntry => {
-  if (x === null || typeof x !== 'object') return false;
-  const r = x as Record<string, unknown>;
+  if (!isRecord(x)) return false;
   return (
-    typeof r.box === 'number' &&
-    Number.isInteger(r.box) &&
-    r.box >= 0 &&
-    r.box <= TOP_BOX &&
-    typeof r.due === 'number' &&
-    r.due >= 0
+    typeof x.box === 'number' &&
+    Number.isInteger(x.box) &&
+    x.box >= 0 &&
+    x.box <= TOP_BOX &&
+    typeof x.due === 'number' &&
+    x.due >= 0
   );
 };

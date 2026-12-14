@@ -1,9 +1,16 @@
-// Notes from classes with a teacher: /private-lesson-content/lessonNN.md, parsed once when the
-// module loads into blocks the pages only render. The notes are written in Russian, so their
-// headings and column names are matched here and nowhere else.
+// Notes from classes with a teacher: /private-lesson-content/lessonNN.md, parsed into blocks
+// the pages only render. The notes are written in Russian, so their headings and column
+// names are matched here (and in lib/classSummary.ts) and nowhere else.
+import { VOCABULARY_SECTION } from '@/entities/class-lesson/lib/classSummary.ts';
 
-const sources = import.meta.glob<string>('/private-lesson-content/lesson*.md', {
-  eager: true,
+// Every page that practises or lists class words needs only each lesson's heading and
+// vocabulary (lib/classSummary.ts, served by vite.config.ts): parsed once when the module
+// loads. The full notes are a chunk per lesson, loaded by the lesson page (loadClassLesson).
+const summaries = import.meta.glob<string>(
+  '/private-lesson-content/lesson*.md',
+  { eager: true, import: 'default', query: '?class-summary' },
+);
+const notes = import.meta.glob<string>('/private-lesson-content/lesson*.md', {
   import: 'default',
   query: '?raw',
 });
@@ -16,7 +23,7 @@ export type SectionKind =
   | 'other';
 
 const SECTION_KINDS = new Map<string, SectionKind>([
-  ['Основная лексика', 'vocabulary'],
+  [VOCABULARY_SECTION, 'vocabulary'],
   ['Грамматика', 'grammar'],
   ['Диалоги', 'dialogues'],
   ['Иероглифы и письмо', 'writing'],
@@ -246,13 +253,48 @@ export function parseClassLesson(
   };
 }
 
-export const classLessons: readonly ClassLesson[] = Object.entries(sources)
+const lessonNumber = (path: string) =>
+  Number(/\/lesson(\d+)\.md$/.exec(path)?.[1] ?? Number.NaN);
+
+// Every lesson with its heading and vocabulary section only: `sections` holds just the
+// vocabulary, and `intro` is empty. Enough for the words, practice, journey and catalog;
+// the lesson page shows the full notes (loadClassLesson).
+export const classLessons: readonly ClassLesson[] = Object.entries(summaries)
   .flatMap(([path, source]) => {
-    const number = /\/lesson(\d+)\.md$/.exec(path)?.[1];
-    const lesson = number && parseClassLesson(Number(number), source);
-    return lesson ? [lesson] : [];
+    const lesson = parseClassLesson(lessonNumber(path), source);
+    return lesson && Number.isInteger(lesson.id) ? [lesson] : [];
   })
   .sort((a, b) => a.id - b.id);
 
 export const classLesson = (id: string | undefined) =>
   classLessons.find((lesson) => String(lesson.id) === id);
+
+// A promise that records its value once settled, the way React's use() reads it: a lesson
+// loaded before renders at once, without suspending again.
+type TrackedPromise<T> = Promise<T> & { status?: 'fulfilled'; value?: T };
+
+const loaded = new Map<number, TrackedPromise<ClassLesson | undefined>>();
+
+// The full notes of a lesson (all sections), parsed once. The same promise for the same
+// lesson, so React's use() can wait on it.
+export function loadClassLesson(id: number): Promise<ClassLesson | undefined> {
+  let lesson = loaded.get(id);
+  if (!lesson) {
+    const entry = Object.entries(notes).find(
+      ([path]) => lessonNumber(path) === id,
+    );
+    const promise: TrackedPromise<ClassLesson | undefined> = entry
+      ? entry[1]().then((source) => parseClassLesson(id, source))
+      : Promise.resolve(undefined);
+    promise.then(
+      (value) => {
+        promise.status = 'fulfilled';
+        promise.value = value;
+      },
+      () => {}, // use() rethrows it to the route's error page
+    );
+    lesson = promise;
+    loaded.set(id, lesson);
+  }
+  return lesson;
+}

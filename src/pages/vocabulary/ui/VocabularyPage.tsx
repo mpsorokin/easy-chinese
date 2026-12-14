@@ -3,9 +3,16 @@ import { vocabulary } from '@/entities/vocabulary/index.ts';
 import { searchVocabulary } from '@/pages/vocabulary/model/searchVocabulary.ts';
 import {
   useWordStatuses,
-  wordStatuses,
   type WordStatus,
 } from '@/entities/vocabulary/index.ts';
+import {
+  filterVocabulary,
+  practiceFilters,
+  statusCounts,
+  statusFilters as filters,
+  type PracticeFilter,
+  type StatusFilter as Filter,
+} from '@/pages/vocabulary/model/filterVocabulary.ts';
 import { StudyPageHeader } from '@/widgets/study-header/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
 import { writingStatus } from '@/entities/word-writing/index.ts';
@@ -16,16 +23,12 @@ import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/vocabulary/ui/vocabulary.css';
 
-const filters = ['all', ...wordStatuses] as const;
-type Filter = (typeof filters)[number];
 const filterIcons = {
   all: 'layers',
   new: 'sparkles',
   learning: 'graduation-cap',
   known: 'circle-check',
 } as const satisfies Record<Filter, string>;
-const practiceFilters = ['any', 'written', 'unwritten'] as const;
-type PracticeFilter = (typeof practiceFilters)[number];
 
 export default function VocabularyPage() {
   const statuses = useWordStatuses();
@@ -38,8 +41,7 @@ export default function VocabularyPage() {
   );
   const searchField = useRef<HTMLInputElement>(null);
   const filterGroup = useRef<HTMLDivElement>(null);
-  const counts = { all: vocabulary.length, new: 0, learning: 0, known: 0 };
-  for (const { w } of vocabulary) counts[statuses[w] ?? 'new']++;
+  const counts = statusCounts(vocabulary, statuses);
   // Practice of every word, worked out once per progress change rather than per keystroke;
   // the same object per word also lets an unchanged row skip rendering.
   const practiceOf = useMemo(
@@ -51,19 +53,18 @@ export default function VocabularyPage() {
   const search = useDeferredValue(query);
   const searching = search.trim() !== '';
   const matches = searchVocabulary(search);
-  const written = (w: string) =>
-    writingStatus(journals[w]) !== 'new' ||
-    practiceOf.get(w)?.written !== undefined;
-  const pool =
-    practice === 'any'
-      ? matches
-      : matches.filter(({ w }) => written(w) === (practice === 'written'));
-  const results =
-    filter === 'all'
-      ? pool
-      : pool.filter(({ w }) => (statuses[w] ?? 'new') === filter);
-  const hasMatchesInOtherFilters = searching && pool.length > 0;
-  const hiddenByPractice = pool.length === 0 && matches.length > 0;
+  const { results, inOtherStatuses, hiddenByPractice } = filterVocabulary(
+    matches,
+    {
+      statuses,
+      status: filter,
+      practice,
+      written: (w) =>
+        writingStatus(journals[w]) !== 'new' ||
+        practiceOf.get(w)?.written !== undefined,
+    },
+  );
+  const hasMatchesInOtherFilters = searching && inOtherStatuses;
 
   function showAll() {
     setFilter('all');

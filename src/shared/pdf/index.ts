@@ -4,3 +4,4 @@ export * from './pdfImages.ts';
 export * from './pdfJob.ts';
 export * from './savePdf.ts';
 export * from './textImage.ts';
+export * from './usePdfJob.ts';

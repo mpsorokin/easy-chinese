@@ -1,15 +1,21 @@
-import { useId, useRef, useState } from 'react';
+import { lazy, Suspense, useId, useRef, useState } from 'react';
 import type { Ref } from 'react';
 import { flushSync } from 'react-dom';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 import { useWordPronunciation } from '@/features/read-aloud/index.ts';
 import { WordStatusControl } from '@/features/word-status/index.ts';
 import { useWordStatuses } from '@/entities/vocabulary/index.ts';
-import { WordWritingPractice } from '@/features/word-writing/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { canSpeak } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/widgets/dialogue-reader/ui/wordDialog.css';
+
+// Handwriting (hanzi-writer) loads only when a word is opened for writing.
+const WordWritingPractice = lazy(() =>
+  import('@/features/word-writing/index.ts').then((module) => ({
+    default: module.WordWritingPractice,
+  })),
+);
 
 // A word opened from a text: its reading and meaning, learning status, pronunciation and
 // a short writing practice.
@@ -80,7 +86,9 @@ function WordCard({
             <WriteIcon name="back" />
             {t.readingBackToWord}
           </button>
-          <WordWritingPractice word={word.w} mode="reading" />
+          <Suspense fallback={null}>
+            <WordWritingPractice word={word.w} mode="reading" />
+          </Suspense>
         </div>
       ) : (
         <>

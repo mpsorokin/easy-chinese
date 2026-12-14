@@ -1,6 +1,7 @@
 // User settings: defaults, allowed options and normalization of stored values.
 // Option labels live in i18n (t.options).
 import type { GridKind } from '@/shared/strokes/index.ts';
+import { isRecord } from '@/shared/lib/index.ts';
 
 export type Settings = {
   grid: GridKind;
@@ -29,10 +30,7 @@ export const SETTING_OPTIONS = {
 // Merges stored settings over defaults and drops invalid values.
 // Older versions stored numbers as strings, so values are compared loosely by String().
 export function normalizeSettings(stored: unknown): Settings {
-  const src =
-    stored !== null && typeof stored === 'object'
-      ? (stored as Record<string, unknown>)
-      : undefined;
+  const src = isRecord(stored) ? stored : undefined;
   // Mapped-type view of SETTING_OPTIONS so OPTIONS[key] is typed per key.
   const OPTIONS: { readonly [K in keyof Settings]: readonly Settings[K][] } =
     SETTING_OPTIONS;

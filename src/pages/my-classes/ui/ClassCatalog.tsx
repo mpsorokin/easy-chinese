@@ -13,7 +13,7 @@ import {
   classCardId,
   classJourneyPath,
   classPath,
-  type ClassesScrollState,
+  classesScrollLesson,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -71,9 +71,8 @@ function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
 // A link from the home page names a lesson: the list opens scrolled to its card. Back and
 // forward keep the scroll position the router restores instead.
 function useScrollToLesson() {
-  const state = useLocation().state as ClassesScrollState | null;
+  const lesson = classesScrollLesson(useLocation().state);
   const navigation = useNavigationType();
-  const lesson = state?.lesson;
   useEffect(() => {
     if (lesson === undefined || navigation === NavigationType.Pop) return;
     document

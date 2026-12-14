@@ -36,7 +36,7 @@ test.describe('topics', () => {
   }) => {
     await page.goto('/hsk/1/topics/1');
     await page
-      .locator('.lesson-ex')
+      .locator('.class-action')
       .filter({ hasText: t.exercises.meaning.title })
       .click();
     await expect(page).toHaveURL(/\/hsk\/1\/topics\/1\/meaning$/);
@@ -52,7 +52,7 @@ test.describe('topics', () => {
   test('the topic copybook opens on its characters', async ({ page }) => {
     await page.goto('/hsk/1/topics/1');
     await page
-      .locator('.lesson-ex')
+      .locator('.class-action')
       .filter({ hasText: t.exercises.write.title })
       .click();
     await expect(page).toHaveURL(/\/hsk\/1\/topics\/1\/write/);

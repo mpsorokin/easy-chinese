@@ -27,7 +27,7 @@ import {
   CLASS_PRONUNCIATION,
   classPath,
   isTranslationDirection,
-  readingPath,
+  missingStoryPath,
   type TranslationDirection,
 } from '@/shared/config/index.ts';
 import {
@@ -127,7 +127,7 @@ export default function ClassTranslationPage() {
 export function StoryTranslationPage() {
   const { folder, story: id, direction, part } = useParams();
   const story = readingStory(id);
-  if (!story) return <Navigate to={readingPath} replace />;
+  if (!story) return <Navigate to={missingStoryPath(folder)} replace />;
   const { words: all, parts, modes } = storyPractice(story);
   const index = partIndex(part);
   const words = parts[index];
