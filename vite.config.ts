@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import babel from '@rolldown/plugin-babel';
@@ -10,6 +11,11 @@ import {
   levelCharsPath,
   vocabularyPath,
 } from './src/shared/config/paths.ts';
+
+// Shown on the home page (src/shared/config/appVersion.ts); bumped by the post-commit hook.
+const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as {
+  version: string;
+};
 
 const PAPER = '#f7f2e8'; // --paper in src/styles/base.css
 
@@ -138,6 +144,7 @@ export default defineConfig({
       },
     }),
   ],
+  define: { __APP_VERSION__: JSON.stringify(version) },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

@@ -8,6 +8,7 @@ import { currentStreak, useProgress } from '@/entities/practice/index.ts';
 import { Meter } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import {
+  APP_VERSION,
   classesPath,
   classPath,
   levelCharsPath,
@@ -230,6 +231,8 @@ export default function HomePage() {
       </section>
 
       <InstallCard className="home-panel" />
+
+      <p className="home-version">{t.appVersion(APP_VERSION)}</p>
 
       <dialog
         ref={levelPicker}

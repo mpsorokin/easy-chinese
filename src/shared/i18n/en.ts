@@ -43,6 +43,7 @@ export const t = {
 
   // Home
   appTitle: 'Easy Chinese',
+  appVersion: (version: string) => `Version ${version}`,
   // Home card that offers to install the app (features/install-app).
   install: {
     title: 'Install Easy Chinese',
