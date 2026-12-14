@@ -121,6 +121,12 @@ export const radicalMistakesPath = (radical: string) =>
 export const classesPath = '/my-classes';
 export const classJourneyPath = `${classesPath}/journey`;
 export const classPath = (lesson: number) => `${classesPath}/${lesson}`;
+// Router state for a link to the class list that scrolls it to one lesson's card.
+export type ClassesScrollState = { lesson: number };
+export const classesScrollState = (lesson: number): ClassesScrollState => ({
+  lesson,
+});
+export const classCardId = (lesson: number) => `class-${lesson}`;
 
 export const translationDirections = ['zh-en', 'en-zh', 'listen-en'] as const;
 export type TranslationDirection = (typeof translationDirections)[number];

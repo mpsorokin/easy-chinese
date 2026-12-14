@@ -20,7 +20,6 @@ import {
   readingHskZeroPath,
   readingFolderPath,
   readingPath,
-  vocabularyPath,
   type ReadingFolderId,
 } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -48,53 +47,74 @@ const readingFolders = {
   },
 } satisfies Record<string, ReadingFolder>;
 
-function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
+function ReadingBanner({ folder }: { folder?: ReadingFolder }) {
+  const compact = folder === readingFolders.hskZero;
+  const sentences = folder?.stories.reduce(
+    (sum, story) => sum + story.lines.length,
+    0,
+  );
+  const banner = folder
+    ? 'reading-banner'
+    : 'reading-banner reading-banner-library';
   return (
-    <main className="app page-frame reading-library">
-      <header className={folder ? 'reading-header' : 'reading-catalog-header'}>
+    <div className={compact ? undefined : banner}>
+      {!compact && (
+        <span className="reading-kicker">
+          {folder ? t.reading : t.readingStoryCount(readingStories.length)}
+        </span>
+      )}
+      <h1>
+        {folder?.title ?? t.reading} <span lang="zh-Hans">阅读</span>
+      </h1>
+      <p>
+        {folder && !compact
+          ? `${t.readingStoryCount(folder.stories.length)} · ${t.readingLines(sentences ?? 0)}`
+          : t.readingDescription}
+      </p>
+    </div>
+  );
+}
+
+function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
+  const compact = folder === readingFolders.hskZero;
+  return (
+    <main
+      className={`app page-frame reading-library${compact ? '' : ' reading-catalog'}`}
+    >
+      <header className={compact ? 'reading-header' : 'reading-catalog-header'}>
         <PageToolbar
           back={
             folder
               ? { to: readingPath, children: t.reading }
               : { to: '/', children: t.homeLabel }
           }
-        >
-          <Link className="toolbar-link" to={vocabularyPath}>
-            {t.vocabulary}
-          </Link>
-        </PageToolbar>
-        <div className={folder ? undefined : 'reading-banner'}>
-          <h1>
-            {folder?.title ?? t.reading} <span lang="zh-Hans">阅读</span>
-          </h1>
-          <p>{t.readingDescription}</p>
-        </div>
+        />
+        <ReadingBanner folder={folder} />
       </header>
       {!folder ? (
         <nav className="reading-folders" aria-label={t.readingFolders}>
+          <h2>{t.readingChooseLevel}</h2>
           {Object.values(readingFolders).map(
             ({ path, title, cover, stories }) => (
-              <Link className="reading-folder" key={path} to={path}>
-                <span className="reading-folder-art">
-                  <img src={cover} alt="" decoding="async" />
-                </span>
-                <span className="reading-folder-copy">
+              <Link className="reading-level" key={path} to={path}>
+                <span>
                   <strong>{title}</strong>
                   <span>
                     {stories.length
                       ? t.readingStoryCount(stories.length)
                       : t.readingEmpty}
                   </span>
+                  <b>
+                    {t.readingViewStories} <WriteIcon name="arrow" />
+                  </b>
                 </span>
-                <span className="reading-folder-arrow">
-                  <WriteIcon name="chevron" />
-                </span>
+                <img src={cover} alt="" decoding="async" />
               </Link>
             ),
           )}
         </nav>
       ) : folder.stories.length ? (
-        <StoryList stories={folder.stories} />
+        <StoryList stories={folder.stories} compact={compact} />
       ) : (
         <section className="reading-empty">
           <span className="reading-folder-icon">
@@ -107,7 +127,13 @@ function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
   );
 }
 
-function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
+function StoryList({
+  stories,
+  compact,
+}: {
+  stories: readonly ReadingStory[];
+  compact: boolean;
+}) {
   const statuses = useWordStatuses();
   return (
     <ul className="reading-list" role="list">
@@ -118,20 +144,27 @@ function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
             <Link to={storyPath(story)} className="reading-card">
               <span className="reading-card-copy">
                 <span className="reading-card-title">
-                  <span className="reading-card-number">{index + 1}.</span>{' '}
+                  <span className="reading-card-number">
+                    {compact
+                      ? `${index + 1}.`
+                      : String(index + 1).padStart(2, '0')}
+                  </span>{' '}
                   <span lang="zh-Hans">{story.titleZh}</span>
                 </span>
                 <span className="reading-card-english">{story.titleEn}</span>
                 <span className="reading-card-meta">
+                  {!compact && <WriteIcon name="book" strokeWidth={1.6} />}
                   {story.level && <span>{story.level}</span>}
                   {story.lessons && (
                     <span>{t.readingLessons(...story.lessons)}</span>
                   )}
                   <span>{t.readingLines(story.lines.length)}</span>
                 </span>
-                <span className="reading-card-coverage">
-                  {t.readingCoverage(knownPercent, fresh)}
-                </span>
+                {compact && (
+                  <span className="reading-card-coverage">
+                    {t.readingCoverage(knownPercent, fresh)}
+                  </span>
+                )}
               </span>
               <img
                 src={storyCover(story.id)}
@@ -139,6 +172,18 @@ function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
                 loading="lazy"
                 decoding="async"
               />
+              {!compact && (
+                <>
+                  <span className="reading-progress">
+                    <span>{t.readingKnown(knownPercent)}</span>
+                    <span className="reading-track" aria-hidden="true">
+                      <span style={{ width: `${knownPercent}%` }} />
+                    </span>
+                    <span>{t.readingFresh(fresh)}</span>
+                  </span>
+                  <WriteIcon name="chevron" />
+                </>
+              )}
             </Link>
           </li>
         );

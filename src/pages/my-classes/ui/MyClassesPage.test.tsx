@@ -72,7 +72,7 @@ afterEach(() => {
 it('lists every class with English and Chinese summaries and a link to its lesson', () => {
   renderClasses('/my-classes');
   expect(screen.getByRole('heading', { name: t.myClasses })).toBeTruthy();
-  expect(screen.getByRole('link', { name: /阅读/ })).toBeTruthy();
+  expect(screen.queryByRole('link', { name: /阅读/ })).toBeNull();
   const first = classLessons[0]!;
   expect(screen.getByText(t.lessonN(first.id))).toBeTruthy();
   expect(screen.queryByText(first.label)).toBeNull();

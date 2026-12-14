@@ -48,7 +48,7 @@ it('opens the HSK-0 folder with every story and counts known words', () => {
   localStorage.setItem('hanzi:vocabulary', JSON.stringify({ [word]: 'known' }));
   renderReading('/reading');
   expect(screen.getByRole('heading', { name: /阅读/ })).toBeTruthy();
-  expect(screen.getByRole('link', { name: t.vocabulary })).toBeTruthy();
+  expect(screen.queryByRole('link', { name: t.vocabulary })).toBeNull();
   expect(screen.queryByRole('listitem')).toBeNull();
   fireEvent.click(screen.getByRole('link', { name: /^HSK-0/ }));
   expect(

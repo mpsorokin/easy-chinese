@@ -29,12 +29,13 @@ test.describe('home', () => {
     }
   });
 
-  test('opens the latest class', async ({ page }) => {
+  test('opens My Classes scrolled to the latest class', async ({ page }) => {
     const latest = latestClassLesson();
     expect(latest).toBeTruthy();
     await page.goto('/');
     await page.getByRole('link', { name: latest!.title }).click();
-    await expect(page).toHaveURL(new RegExp(`/my-classes/${latest?.id}$`));
+    await expect(page).toHaveURL(/\/my-classes$/);
+    await expect(page.locator(`#class-${latest!.id}`)).toBeInViewport();
   });
 
   test('writing tools open the selected level without another prompt', async ({

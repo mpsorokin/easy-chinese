@@ -10,7 +10,6 @@ import {
 } from '@/entities/practice/model/progressStore.ts';
 import HomePage from '@/pages/home/ui/HomePage.tsx';
 import {
-  classPath,
   hskPath,
   classesPath,
   readingPath,
@@ -35,12 +34,12 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-it('links to both class destinations, HSK and practice without a level picker', () => {
+it('links to My Classes, HSK and practice without a level picker', () => {
   const lesson = latestClassLesson()!;
   page();
   expect(screen.getByRole('heading', { name: t.appTitle })).toBeTruthy();
   for (const [label, href] of [
-    [lesson.title, classPath(lesson.id)],
+    [lesson.title, classesPath],
     [t.myClasses, classesPath],
     [t.hsk, hskPath],
     [t.reading, readingPath],

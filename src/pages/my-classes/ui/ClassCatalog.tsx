@@ -1,9 +1,20 @@
-import { Link } from 'react-router';
+import { useEffect } from 'react';
+import {
+  Link,
+  NavigationType,
+  useLocation,
+  useNavigationType,
+} from 'react-router';
 import {
   classLessons,
   type ClassLesson,
 } from '@/entities/class-lesson/index.ts';
-import { classJourneyPath, classPath } from '@/shared/config/index.ts';
+import {
+  classCardId,
+  classJourneyPath,
+  classPath,
+  type ClassesScrollState,
+} from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { classCatalogCopy } from '@/entities/class-catalog/index.ts';
@@ -19,6 +30,7 @@ function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
 
   return (
     <Link
+      id={classCardId(lesson.id)}
       className="class-card"
       to={classPath(lesson.id)}
       aria-labelledby={`${linkId} ${titleId}`}
@@ -56,7 +68,22 @@ function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
   );
 }
 
+// A link from the home page names a lesson: the list opens scrolled to its card. Back and
+// forward keep the scroll position the router restores instead.
+function useScrollToLesson() {
+  const state = useLocation().state as ClassesScrollState | null;
+  const navigation = useNavigationType();
+  const lesson = state?.lesson;
+  useEffect(() => {
+    if (lesson === undefined || navigation === NavigationType.Pop) return;
+    document
+      .getElementById(classCardId(lesson))
+      ?.scrollIntoView({ block: 'center' });
+  }, [lesson, navigation]);
+}
+
 export default function ClassCatalog() {
+  useScrollToLesson();
   return (
     <>
       <header className="classes-banner">

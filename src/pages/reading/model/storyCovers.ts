@@ -3,15 +3,16 @@
 import classmates from '@/shared/art/lesson/lesson-3/classmates.webp';
 import family from '@/shared/art/lesson/level/family.webp';
 import dinner from '@/shared/art/lesson/exercises/dinner.webp';
-import calligraphy from '@/shared/art/lesson/exercises/calligraphy.webp';
 import phone from '@/shared/art/lesson/exercises/smartphone.webp';
 import groceries from '@/shared/art/lesson/exercises/groceries.webp';
 import shopping from '@/shared/art/lesson/level/shopping.webp';
-import travel from '@/shared/art/lesson/exercises/travel.webp';
-import speaking from '@/shared/art/lesson/level/speaking.webp';
-import leisure from '@/shared/art/lesson/level/leisure.webp';
-import activities from '@/shared/art/lesson/level/activities.webp';
-import thaiTemple from '@/shared/art/lesson/lesson-3/thai-temple.webp';
+import hskZero from '@/shared/art/reading/hsk-0.webp';
+import hskOne from '@/shared/art/reading/hsk-1.webp';
+import shanghai from '@/shared/art/reading/a-new-friend-in-shanghai.webp';
+import thailand from '@/shared/art/reading/a-trip-to-thailand.webp';
+import daNang from '@/shared/art/reading/a-week-in-da-nang.webp';
+import phuket from '@/shared/art/reading/a-month-in-phuket.webp';
+import pattaya from '@/shared/art/reading/a-week-in-pattaya.webp';
 import keys from '@/shared/art/reading/where-are-my-keys.webp';
 import umbrella from '@/shared/art/reading/it-started-raining.webp';
 import books from '@/shared/art/reading/at-the-library.webp';
@@ -54,13 +55,13 @@ const covers = new Map([
   ['why-i-learn-chinese', readingCover6],
   ['a-rainy-morning', readingCover7],
   ['first-time-in-beijing', readingCover8],
-  ['a-new-friend-in-shanghai', speaking],
-  ['a-trip-to-thailand', travel],
-  ['a-week-in-da-nang', leisure],
-  ['a-month-in-phuket', activities],
-  ['a-week-in-pattaya', thaiTemple],
+  ['a-new-friend-in-shanghai', shanghai],
+  ['a-trip-to-thailand', thailand],
+  ['a-week-in-da-nang', daNang],
+  ['a-month-in-phuket', phuket],
+  ['a-week-in-pattaya', pattaya],
 ]);
 
 export const storyCover = (id: string) => covers.get(id) ?? shopping;
 
-export const folderCovers = { hskZero: books, hskOne: calligraphy };
+export const folderCovers = { hskZero, hskOne };

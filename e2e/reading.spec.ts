@@ -1,6 +1,43 @@
 import { expect, readStorage, t, test } from './fixtures.ts';
 
 test.describe('reading', () => {
+  test('shows illustrated levels and story coverage in both themes', async ({
+    page,
+  }) => {
+    await page.goto('/reading');
+    await expect(
+      page.getByRole('heading', { name: t.readingChooseLevel }),
+    ).toBeVisible();
+    const theme = page.getByRole('switch', { name: t.darkTheme });
+    await theme.click();
+    await expect(theme).toHaveAttribute('aria-checked', 'true');
+    await page.getByRole('link', { name: /^HSK-1/ }).click();
+    await expect(theme).toHaveAttribute('aria-checked', 'true');
+    const stories = page.locator('.reading-card');
+    await expect(stories.first()).toContainText(t.readingKnown(0));
+    const covers = await page.evaluate(() =>
+      Promise.all(
+        Array.from(
+          document.querySelectorAll<HTMLImageElement>('.reading-card img'),
+          async (image) => {
+            await image.decode();
+            return image.currentSrc;
+          },
+        ),
+      ),
+    );
+    expect(new Set(covers).size).toBe(await stories.count());
+    await theme.click();
+    await expect(theme).toHaveAttribute('aria-checked', 'false');
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+    ).toBe(true);
+  });
+
   test('opens a story from HSK-0 and the HSK-1 folder', async ({ page }) => {
     await page.goto('/reading');
     await page.getByRole('link', { name: /^HSK-0/ }).click();

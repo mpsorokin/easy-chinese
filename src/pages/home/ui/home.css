@@ -6,7 +6,9 @@
   --home-secondary: #704e3a;
   --home-gap: clamp(11px, 1.65vw, 20px);
   gap: var(--home-gap);
-  padding-block: 10px max(20px, env(safe-area-inset-bottom));
+  /* At least the screen's height, so the version line sits at the bottom. */
+  min-height: 100dvh;
+  padding-block: 10px calc(16px + env(safe-area-inset-bottom));
 }
 
 html:has(.home):not([data-theme='dark']) {
@@ -68,8 +70,7 @@ html:has(.home):not([data-theme='dark']) {
   font-size: 21px;
 }
 
-.home-stats:hover,
-.home-latest:hover {
+.home-stats:hover {
   color: var(--accent-strong);
 }
 
@@ -160,35 +161,11 @@ html:has(.home):not([data-theme='dark']) {
   height: clamp(78px, 22vw, 112px);
 }
 
-.home-classes,
-.home-latest {
-  display: block;
-  width: fit-content;
-  text-decoration: none;
-  color: inherit;
-}
-
-.home-classes::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.home-course b,
-.home-classes {
+.home-course b {
   font-size: clamp(20px, 5.7vw, 26px);
   line-height: 1.2;
   font-weight: 800;
   letter-spacing: -0.035em;
-}
-
-.home-latest {
-  position: relative;
-  text-decoration: underline;
-  text-decoration-color: var(--home-edge);
-  text-underline-offset: 3px;
-  padding-block: 6px;
 }
 
 .home-course span,
@@ -239,7 +216,8 @@ html:has(.home):not([data-theme='dark']) {
   padding: 14px;
 }
 .home-version {
-  margin: 0;
+  margin: auto 0 0;
+  padding-top: 8px;
   text-align: center;
   color: var(--home-secondary);
   font-size: 12px;
@@ -318,16 +296,12 @@ html:has(.home):not([data-theme='dark']) {
     display: none;
   }
 
-  .home-course b,
-  .home-classes {
+  .home-course b {
     font:
       bold clamp(28px, 3.3vw, 40px)/1.1 Georgia,
       serif;
   }
 
-  .home-latest {
-    text-decoration: none;
-  }
   .home-course strong {
     display: flex;
     align-items: center;

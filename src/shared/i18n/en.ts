@@ -50,6 +50,7 @@ export const t = {
   appTitle: 'Easy Chinese',
   hsk: 'HSK',
   allLevels: 'All levels',
+  allClasses: 'All classes',
   writingTools: 'Writing tools',
   homePractice: 'Practice',
   homeVocabulary: 'Vocabulary',
@@ -76,6 +77,10 @@ export const t = {
   readingHskZero: 'HSK-0',
   readingHskOne: 'HSK-1',
   readingFolders: 'Reading folders',
+  readingChooseLevel: 'Choose a level',
+  readingViewStories: 'View stories',
+  readingKnown: (percent: number) => `${percent}% known`,
+  readingFresh: (n: number) => count(n, 'new word'),
   readingEmpty: 'No stories yet',
   readingDescription:
     'Read short Chinese stories and listen sentence by sentence.',

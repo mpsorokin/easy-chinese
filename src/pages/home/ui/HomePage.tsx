@@ -19,7 +19,7 @@ import radicals from '@/shared/art/home/radicals.webp';
 import {
   APP_VERSION,
   classesPath,
-  classPath,
+  classesScrollState,
   hskPath,
   radicalsPath,
   readingPath,
@@ -123,7 +123,11 @@ export default function HomePage() {
           </div>
           <WriteIcon name="chevron" />
         </Link>
-        <div className="home-panel home-course">
+        <Link
+          className="home-panel home-course"
+          to={classesPath}
+          state={lesson && classesScrollState(lesson.id)}
+        >
           <img
             src={classesArt}
             alt=""
@@ -132,22 +136,18 @@ export default function HomePage() {
             decoding="async"
           />
           <div>
-            <Link className="home-classes" to={classesPath}>
-              {t.myClasses}
-            </Link>
+            <b>{t.myClasses}</b>
             {lesson && (
-              <Link className="home-latest" to={classPath(lesson.id)}>
-                <span>
-                  {t.lessonN(lesson.id)} · {lesson.title}
-                </span>
-                <strong>
-                  {t.openLesson} <WriteIcon name="arrow" />
-                </strong>
-              </Link>
+              <span>
+                {t.lessonN(lesson.id)} · {lesson.title}
+              </span>
             )}
+            <strong>
+              {t.allClasses} <WriteIcon name="arrow" />
+            </strong>
           </div>
           <WriteIcon name="chevron" />
-        </div>
+        </Link>
       </div>
 
       <section className="home-practice">
