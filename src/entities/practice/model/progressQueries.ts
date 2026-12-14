@@ -71,9 +71,15 @@ type LessonStatus = {
 };
 
 // Exercises a lesson's status counts. Writing and picking whole words are extra practice, so adding it
-// did not take "complete" away from lessons finished before it existed; lessons do not offer listening.
+// did not take "complete" away from lessons finished before it existed; lessons do not offer
+// the Radicals-only exercises (listening, meaning → character, audio → meaning).
 const COUNTED = EXERCISES.filter(
-  (ex) => ex !== 'wordWrite' && ex !== 'pick' && ex !== 'listen',
+  (ex) =>
+    ex !== 'wordWrite' &&
+    ex !== 'pick' &&
+    ex !== 'listen' &&
+    ex !== 'toChar' &&
+    ex !== 'listenMeaning',
 );
 
 export function lessonStatus(

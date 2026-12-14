@@ -3,20 +3,22 @@ import { Link } from 'react-router';
 import { t } from '@/shared/i18n/index.ts';
 import { ThemeControl } from '@/features/toggle-theme/index.ts';
 
-// The head of a quiz page: the close link, the title (with an optional line above it) and
-// the theme switch.
+// The head of a quiz page: the close link, the title (with an optional line above it),
+// the reset button (once the round has answers) and the theme switch.
 export default function QuizHeader({
   title,
   back,
   exitLabel,
   subtitle,
   closeIcon = t.quizExit,
+  onReset,
 }: {
   title: ReactNode;
   back: string;
   exitLabel: string;
   subtitle?: ReactNode;
   closeIcon?: ReactNode;
+  onReset?: () => void;
 }) {
   return (
     <header className="quiz-head">
@@ -30,6 +32,19 @@ export default function QuizHeader({
         </div>
       ) : (
         <h1>{title}</h1>
+      )}
+      {onReset && (
+        <button
+          type="button"
+          className="quiz-reset"
+          aria-label={t.quizReset}
+          title={t.quizReset}
+          onClick={() => {
+            if (window.confirm(t.quizResetConfirm)) onReset();
+          }}
+        >
+          ↺
+        </button>
       )}
       <ThemeControl />
     </header>

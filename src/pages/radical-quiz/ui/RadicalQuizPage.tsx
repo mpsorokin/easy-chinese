@@ -24,6 +24,7 @@ export default function RadicalQuizPage() {
       title={`${t.radicalLabel} ${r.form} · ${t.exercises[ex].title}`}
       back={radicalPath(r.id)}
       exitLabel={t.radicalBack}
+      mistakes
       // Distractors: the radical's characters first, then HSK 1.
       input={() => ({ chars: r.chars, words: [], pool: HSK1_LEVEL, known: [] })}
     />

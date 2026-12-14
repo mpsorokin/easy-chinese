@@ -12,14 +12,19 @@ import {
   getProgress,
   isMistakeMode,
   loadSessions,
+  radicalMistakeSource,
   useProgress,
   storyMistakeSource,
 } from '@/entities/practice/index.ts';
+import { radicalById } from '@/entities/radical/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   classesPath,
   classMistakesPath,
   classPath,
+  radicalMistakesPath,
+  radicalPath,
+  radicalsPath,
   readingFolderIds,
   readingFolderPath,
   readingPath,
@@ -132,6 +137,25 @@ export function StoryMistakesPage() {
         back: { to: storyPath(story), children: t.readingBackToStory },
         context: story.titleZh,
         contextLang: 'zh-Hans',
+      }}
+    />
+  );
+}
+
+// The review of the mistakes made in one radical's quizzes.
+export function RadicalMistakesPage() {
+  const { radical: id, format } = useParams();
+  const r = radicalById(id);
+  if (!r) return <Navigate to={radicalsPath} replace />;
+  return (
+    <Mistakes
+      format={format}
+      scope={{
+        source: radicalMistakeSource(r.id),
+        session: `radical-${r.id}`,
+        path: radicalMistakesPath(r.id),
+        back: { to: radicalPath(r.id), children: t.radicalBack },
+        context: `${t.radicalLabel} ${r.form}`,
       }}
     />
   );

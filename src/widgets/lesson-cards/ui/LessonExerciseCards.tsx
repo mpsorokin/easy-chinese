@@ -18,6 +18,8 @@ const EXERCISE_ICONS: Record<
   pinyin: 'volume',
   words: 'book',
   listen: 'play',
+  toChar: 'book',
+  listenMeaning: 'volume',
 };
 
 // The "Exercises" section: Writing, 字 → meaning, 字 → pinyin and 词 Words cards with

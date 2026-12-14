@@ -20,7 +20,7 @@ export const STORAGE_KEYS = [
   'wordWriting', // entities/word-writing
   'installCardDismissed', // features/install-app
   'printOptions', // pages/hsk-level
-  'migrated:propis', // app: the `propis:` → `hanzi:` copy is done
+  'readingSpeed', // pages/reading: story playback speed
 ] as const;
 
 // Families of keys with a variable part, such as 'last:t1:3'.

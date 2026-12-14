@@ -218,7 +218,7 @@ again).
    `[N, image]` to `covers` in `src/pages/my-classes/ui/ClassCover.tsx` (otherwise it shows
    hills).
    **Card text.** Add the lesson's English title and English/Chinese summary to
-   `classCatalogCopy` in `src/pages/my-classes/model/classCatalogCopy.ts`; a test fails
+   `classCatalogCopy` in `src/entities/class-catalog/model/classCatalogCopy.ts`; a test fails
    without it.
 3. **Stroke data.** `npm run data` writes the stroke data for every Han character of the
    lesson files into packs `public/hanzi/pack-<n>.json`, which Writing needs. It prints

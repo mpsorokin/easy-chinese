@@ -110,6 +110,10 @@ export const router = createBrowserRouter(
           lazy: page(() => import('@/pages/radical-quiz/index.ts')),
         },
         {
+          path: 'radicals/:radical/mistakes/:format?',
+          lazy: page(mistakes, 'RadicalMistakesPage'),
+        },
+        {
           path: 'stats',
           lazy: page(() => import('@/pages/stats/index.ts')),
         },

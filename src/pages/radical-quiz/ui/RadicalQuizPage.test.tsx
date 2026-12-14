@@ -58,6 +58,19 @@ it('sends writing and an unknown exercise back to the radical', () => {
   cleanup();
   const junk = renderQuiz(`/radicals/${yan.id}/quiz/nope`);
   expect(junk.router.state.location.pathname).toBe(radicalPath(yan.id));
+  cleanup();
+  const pinyin = renderQuiz(`/radicals/${yan.id}/quiz/pinyin`);
+  expect(pinyin.router.state.location.pathname).toBe(radicalPath(yan.id));
+});
+
+it('opens the meaning → character and audio → meaning quizzes', () => {
+  for (const ex of ['toChar', 'listenMeaning'] as const) {
+    renderQuiz(`/radicals/${yan.id}/quiz/${ex}`);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+      `${t.radicalLabel} ${yan.form} · ${t.exercises[ex].title}`,
+    );
+    cleanup();
+  }
 });
 
 it('runs the meaning quiz under the radical session and saves the grade', () => {
@@ -72,6 +85,9 @@ it('runs the meaning quiz under the radical session and saves the grade', () => 
 
   answerWrong();
   expect(loadQuiz(session)?.answers).toHaveLength(1);
+  expect(
+    Object.values(getProgress().mistakes ?? {}).map(({ source }) => source),
+  ).toEqual([session]);
   for (let i = 1; i < yan.chars.length; i++) answerWrong();
 
   expect(screen.getByRole('heading', { name: t.quizDone(1) })).toBeTruthy();

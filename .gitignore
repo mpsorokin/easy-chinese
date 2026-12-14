@@ -7,3 +7,6 @@ test-results/
 playwright-report/
 blob-report/
 *.log
+
+# Local AI-generated proposals (not tracked)
+ai-proposals/

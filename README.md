@@ -53,8 +53,8 @@ explains how to add the app from the Share menu.
 
 Pushing to `main` deploys to GitHub Pages (`.github/workflows/pages.yml`). The site is built
 with `--base /<repo>/`, and `404.html` serves as the router fallback.
-`.github/workflows/ci.yml` runs `npm run check` and `npm run build` on every push and pull
-request.
+`.github/workflows/ci.yml` runs lint, lint:fsd, format:check, typecheck and build on every
+push and pull request. It runs no tests: run `npm test` (and `npm run e2e`) locally.
 
 ### Versioning
 
@@ -77,8 +77,8 @@ too.
 
 ## Checks and tests
 
-`npm run check` runs everything CI runs. The individual commands are below if you only need
-one:
+`npm run check` runs everything CI runs, plus the unit tests. The individual commands are
+below if you only need one:
 
 ```bash
 npm run check         # lint, lint:fsd, format:check, typecheck and test
@@ -185,9 +185,11 @@ src/
     ui/                   — CanvasCell, Seg, Meter, BackLink, WriteIcon, iconPaths (line icons,
                             also used by scripts/); page.css, quiz.css, journey.css
     lib/                  — draw, storage (createStore: one shared value per key, in step
-                            across components and tabs), guards, haptics, plural, speech,
-                            staleBuild, usePersistentState, useTheme
+                            across components and tabs), appStore (the app's `hanzi:`
+                            store; refuses keys missing from STORAGE_KEYS), guards,
+                            haptics, plural, speech, staleBuild, usePersistentState, useTheme
     config/               — paths.ts (every app URL, safe to import from the entry chunk),
+                            storage.ts (the `hanzi:` prefix and the list of every key),
                             theme.ts (canvas/HanziWriter colors, layout width)
     i18n/en.ts            — all interface strings (English only)
     art/                  — pictures (*.webp by folder; art('name') → URL)

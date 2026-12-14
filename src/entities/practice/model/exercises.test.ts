@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { seeded } from '@/shared/lib/testRng.ts';
 import {
   OPTIONS,
+  listenMeaningQuiz,
   listenQuiz,
   meaningQuiz,
   pinyinQuiz,
+  toCharQuiz,
   WORD_WRITE_MAX,
   shuffle,
   splitPinyin,
@@ -20,6 +22,7 @@ import {
   mixedQuiz,
   sentenceQuiz,
 } from '@/entities/practice/model/exercises.ts';
+import { questionFormat } from '@/entities/practice/model/mistakes.ts';
 import type {
   BuildQuestion,
   ChoiceQuestion,
@@ -131,6 +134,50 @@ describe('listenQuiz', () => {
     ];
     const [q] = listenQuiz(shi, [...same, ...pool], seeded(4));
     expect(q?.options.some((o) => o === '十' || o === '时')).toBe(false);
+  });
+});
+
+describe('toCharQuiz', () => {
+  it('shows the meaning and offers the character among others to hear', () => {
+    for (let i = 0; i < lessonCount; i++) {
+      const chars = lessonChars(HSK1_LEVEL, i);
+      const qs = toCharQuiz(chars, pool, seeded(i));
+      expect(qs).toHaveLength(chars.length);
+      for (const q of qs) {
+        checkChoice(q);
+        const e = chars.find((c) => c.c === q.item)!;
+        expect(q.prompt).toBe(e.en);
+        expect(q.options[q.answer]).toBe(e.c);
+        expect(q.optionAudio).toEqual(q.options);
+        expect(questionFormat(q)).toBe('meaning');
+      }
+    }
+  });
+});
+
+describe('listenMeaningQuiz', () => {
+  it('plays the character and offers its meaning', () => {
+    for (let i = 0; i < lessonCount; i++) {
+      const chars = lessonChars(HSK1_LEVEL, i);
+      for (const q of listenMeaningQuiz(chars, pool, seeded(i))) {
+        checkChoice(q);
+        const e = chars.find((c) => c.c === q.item)!;
+        expect(q.mode).toBe('listenOnly');
+        expect(q.audio).toEqual({ text: e.c });
+        expect(q.options[q.answer]).toBe(e.en);
+        expect(questionFormat(q)).toBe('listening');
+      }
+    }
+  });
+
+  it('leaves out meanings of characters that sound exactly the same', () => {
+    const shi = [{ c: '识', py: 'shí', en: 'to know' }];
+    const same = [
+      { c: '十', py: 'shí', en: 'ten' },
+      { c: '时', py: 'shí', en: 'time' },
+    ];
+    const [q] = listenMeaningQuiz(shi, [...same, ...pool], seeded(4));
+    expect(q?.options.some((o) => o === 'ten' || o === 'time')).toBe(false);
   });
 });
 
@@ -341,7 +388,9 @@ describe('buildQuiz', () => {
 describe('availableExercises', () => {
   it('offers every lesson exercise when there are multi-character words', () => {
     expect(availableExercises({ hasWords: true, hasMultiWords: true })).toEqual(
-      EXERCISES.filter((ex) => ex !== 'listen'),
+      EXERCISES.filter(
+        (ex) => ex !== 'listen' && ex !== 'toChar' && ex !== 'listenMeaning',
+      ),
     );
   });
 

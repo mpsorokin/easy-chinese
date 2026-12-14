@@ -21,7 +21,7 @@ const startRound = (build: () => Question[]) => ({
   questions: build(),
   answers: [] as QuizAnswer[],
   roundId: newRoundId(),
-  pendingReveal: undefined,
+  pendingReveal: undefined as true | undefined,
 });
 
 // Give this page a key that changes with the exercise so that route changes start a new round.
@@ -79,6 +79,14 @@ export default function QuizPage({
 
   if (!questions.length) return <Navigate to={back} replace />;
 
+  const restart = () => {
+    clearQuiz(session);
+    setRound(startRound(build));
+  };
+  // Mid-round only: before the first answer there is nothing to reset, and the result
+  // screen has its own Again button.
+  const canReset = answers.length > 0 && answers.length < questions.length;
+
   return (
     <main
       className={
@@ -91,6 +99,7 @@ export default function QuizPage({
         exitLabel={exitLabel}
         subtitle={subtitle}
         closeIcon={closeIcon}
+        onReset={canReset ? restart : undefined}
       />
       {instructions}
       <QuizRunner
@@ -100,10 +109,15 @@ export default function QuizPage({
         initialAnswers={answers}
         pendingReveal={pendingReveal}
         onProgress={(next) => {
-          saveQuiz(session, questions, next, roundId, next.at(-1)?.skipped);
+          const reveal = next.at(-1)?.skipped;
+          saveQuiz(session, questions, next, roundId, reveal);
+          setRound((r) => ({ ...r, answers: next, pendingReveal: reveal }));
           if (next.length === questions.length) onComplete?.(next);
         }}
-        onRevealComplete={(next) => saveQuiz(session, questions, next, roundId)}
+        onRevealComplete={(next) => {
+          saveQuiz(session, questions, next, roundId);
+          setRound((r) => ({ ...r, answers: next, pendingReveal: undefined }));
+        }}
         onFinish={onFinish}
         onAnswer={(question, outcome, index) =>
           saveQuizAnswer(
@@ -119,10 +133,7 @@ export default function QuizPage({
         resultStars={resultStars}
         manualNext={manualNext}
         canAddToMistakes={mistakes}
-        onAgain={() => {
-          clearQuiz(session);
-          setRound(startRound(build));
-        }}
+        onAgain={restart}
         onExit={() => void navigate(back)}
       />
     </main>

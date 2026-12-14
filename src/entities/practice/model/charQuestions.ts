@@ -90,3 +90,64 @@ export function listenQuiz(
     };
   });
 }
+
+// Meaning → character: the English is shown, pick the character; each option can be heard.
+// Characters that share the asked meaning are left out of the options.
+export function toCharQuiz(
+  chars: readonly HskChar[],
+  pool: readonly HskChar[],
+  rng: Rng = Math.random,
+): ChoiceQuestion[] {
+  const all = [...chars, ...pool];
+  return shuffle(chars, rng).map((e) => {
+    const sameMeaning = all.filter((x) => x.en === e.en).map((x) => x.c);
+    const wrong = pick(
+      [chars.map((x) => x.c), pool.map((x) => x.c)],
+      OPTIONS - 1,
+      new Set([e.c, ...sameMeaning]),
+      rng,
+    );
+    const { options, answer } = choice(e.c, wrong, rng);
+    return {
+      kind: 'choice',
+      mode: 'toWord',
+      optionLang: 'zh',
+      optionAudio: options,
+      prompt: e.en,
+      options,
+      answer,
+      reveal: reveal(e),
+      audio: { text: e.c, afterAnswer: true },
+      item: e.c,
+    };
+  });
+}
+
+// Sound → meaning: the character is only heard (it shows once answered); pick its meaning.
+// Meanings of characters read exactly the same way are left out: the ear cannot tell them.
+export function listenMeaningQuiz(
+  chars: readonly HskChar[],
+  pool: readonly HskChar[],
+  rng: Rng = Math.random,
+): ChoiceQuestion[] {
+  const all = [...chars, ...pool];
+  return shuffle(chars, rng).map((e) => {
+    const sameSound = all.filter((x) => x.py === e.py).map((x) => x.en);
+    const wrong = pick(
+      [chars.map((x) => x.en), pool.map((x) => x.en)],
+      OPTIONS - 1,
+      new Set([e.en, ...sameSound]),
+      rng,
+    );
+    return {
+      kind: 'choice',
+      mode: 'listenOnly',
+      prompt: e.c,
+      hint: e.py,
+      ...choice(e.en, wrong, rng),
+      reveal: reveal(e),
+      audio: { text: e.c },
+      item: e.c,
+    };
+  });
+}

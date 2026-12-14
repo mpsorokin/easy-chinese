@@ -16,6 +16,7 @@ export default function ExerciseQuiz({
   title,
   back,
   exitLabel,
+  mistakes,
 }: {
   progressKey: string;
   exercise: QuizId;
@@ -24,6 +25,8 @@ export default function ExerciseQuiz({
   title: string;
   back: string;
   exitLabel?: string;
+  // Record wrong answers under the round's session and offer Add to Mistakes.
+  mistakes?: boolean;
 }) {
   return (
     <QuizPage
@@ -31,6 +34,7 @@ export default function ExerciseQuiz({
       title={title}
       back={back}
       exitLabel={exitLabel}
+      mistakes={mistakes}
       build={() => buildQuiz(exercise, input())}
       onFinish={(grade) => saveExercise(progressKey, exercise, grade)}
     />

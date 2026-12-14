@@ -362,6 +362,11 @@ export const t = {
     pinyin: { title: '字 → pinyin', hint: 'reading and tone' },
     words: { title: '词 Words', hint: 'words of the lesson' },
     listen: { title: '听 Listen', hint: 'hear it, pick the character' },
+    toChar: {
+      title: 'English → 字',
+      hint: 'see the meaning, pick the character',
+    },
+    listenMeaning: { title: '听 → English', hint: 'hear it, pick the meaning' },
   },
   writeProgress: (done: number, total: number) => `${done}/${total} characters`,
   partOfWord: 'Part of the word',
@@ -404,6 +409,9 @@ export const t = {
   quizToLesson: 'To lesson',
   quizMistakes: 'Mistakes',
   quizExit: '✕',
+  quizReset: 'Reset lesson',
+  quizResetConfirm:
+    'Start this lesson over? Your answers in this round will be lost.',
   quizSentence: 'Build the sentence',
 
   // Journey map (widgets/journey)

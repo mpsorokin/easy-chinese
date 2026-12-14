@@ -53,7 +53,8 @@ function ExerciseLink({ tile }: { tile: ExerciseTile }) {
   );
 }
 
-function MistakesLink({ to, count }: { to: string; count: number }) {
+// The link to the mistakes still to review; also used on its own by the radical pages.
+export function MistakesLink({ to, count }: { to: string; count: number }) {
   const status = count ? t.mistakes.pending(count) : t.classNoMistakes;
   return (
     <Link

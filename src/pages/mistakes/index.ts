@@ -1,1 +1,5 @@
-export { default, StoryMistakesPage } from './ui/MistakesPage.tsx';
+export {
+  default,
+  StoryMistakesPage,
+  RadicalMistakesPage,
+} from './ui/MistakesPage.tsx';

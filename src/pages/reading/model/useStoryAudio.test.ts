@@ -62,6 +62,7 @@ const scrollTo = vi.fn<(index: number) => void>();
 const render = () => renderHook(() => useStoryAudio(sentences, scrollTo));
 
 beforeEach(() => {
+  localStorage.clear();
   speech = installSpeech();
   scrollTo.mockClear();
 });
@@ -116,6 +117,22 @@ it('restarts the sentence at the new rate when the speed changes', () => {
   ]);
   speech.finish();
   expect(speech.spoken.at(-1)!.rate).toBe(0.65);
+});
+
+it('remembers the chosen speed for the next story', () => {
+  const first = render();
+  act(() => first.result.current.changeSpeed(0.8));
+  first.unmount();
+  const { result } = render();
+  expect(result.current.speed).toBe(0.8);
+  act(() => result.current.toggle());
+  expect(speech.spoken.at(-1)!.rate).toBe(0.8);
+});
+
+it('falls back to 1× when the stored speed is not offered', () => {
+  localStorage.setItem('hanzi:readingSpeed', '3');
+  const { result } = render();
+  expect(result.current.speed).toBe(1);
 });
 
 it('moves without speaking while paused', () => {

@@ -9,9 +9,11 @@ import type {
 } from '@/entities/practice/model/types.ts';
 import { shuffle } from '@/entities/practice/model/random.ts';
 import {
+  listenMeaningQuiz,
   listenQuiz,
   meaningQuiz,
   pinyinQuiz,
+  toCharQuiz,
 } from '@/entities/practice/model/charQuestions.ts';
 import {
   pickQuiz,
@@ -27,9 +29,11 @@ export {
   wordSyllables,
 } from '@/entities/practice/model/pinyin.ts';
 export {
+  listenMeaningQuiz,
   listenQuiz,
   meaningQuiz,
   pinyinQuiz,
+  toCharQuiz,
 } from '@/entities/practice/model/charQuestions.ts';
 export {
   PICK_TILES,
@@ -93,6 +97,10 @@ export function buildQuiz(
       return pinyinQuiz(chars, pool.chars, rng);
     case 'listen':
       return listenQuiz(chars, pool.chars, rng);
+    case 'toChar':
+      return toCharQuiz(chars, pool.chars, rng);
+    case 'listenMeaning':
+      return listenMeaningQuiz(chars, pool.chars, rng);
     case 'pick':
       return pickQuiz(
         words,

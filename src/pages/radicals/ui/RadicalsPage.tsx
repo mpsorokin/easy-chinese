@@ -10,6 +10,8 @@ import type { Radical } from '@/entities/radical/index.ts';
 import {
   RADICAL_EXERCISES,
   exerciseSummary,
+  pendingMistakes,
+  radicalMistakeSource,
   useProgress,
 } from '@/entities/practice/index.ts';
 import type { ExerciseId } from '@/entities/practice/index.ts';
@@ -19,10 +21,12 @@ import {
   LessonExerciseCards,
   LessonToolbar,
 } from '@/widgets/lesson-cards/index.ts';
+import { MistakesLink } from '@/widgets/exercise-grid/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
 import {
+  radicalMistakesPath,
   radicalPath,
   radicalQuizPath,
   radicalWritePath,
@@ -98,7 +102,7 @@ function RadicalList() {
 function RadicalView({ r }: { r: Radical }) {
   const navigate = useNavigate();
   const openCopybook = useOpenCopybook();
-  const { best } = useProgress();
+  const { best, progress } = useProgress();
   const { chars, results, passed, total, written } = useRadicalSummary(r);
 
   const open = (ex: ExerciseId) =>
@@ -158,6 +162,12 @@ function RadicalView({ r }: { r: Radical }) {
         written={written}
         totalChars={chars.length}
         onOpen={open}
+      />
+      <MistakesLink
+        to={radicalMistakesPath(r.id)}
+        count={
+          pendingMistakes(progress.mistakes, radicalMistakeSource(r.id)).length
+        }
       />
     </main>
   );

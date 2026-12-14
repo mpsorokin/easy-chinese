@@ -33,11 +33,13 @@ export type Mistake = {
 
 export type Mistakes = Record<string, Mistake>;
 
-// A mistake's source names where it was made: 'class:<lesson>[:…]' or 'story:<story>[:…]'.
-// A scope is such a prefix, e.g. 'class:3' or 'story:my-new-friend'.
+// A mistake's source names where it was made: 'class:<lesson>[:…]', 'story:<story>[:…]' or
+// 'radical:<radical>[:…]'. A scope is such a prefix, e.g. 'class:3' or 'radical:yan'.
 export const classMistakeSource = (lesson: number | string) =>
   `class:${lesson}`;
 export const storyMistakeSource = (story: string) => `story:${story}`;
+// The same as entities/radical's radicalKey: radical quiz rounds are kept under it.
+export const radicalMistakeSource = (radical: string) => `radical:${radical}`;
 export const inScope = (source: string, scope: string) =>
   source === scope || source.startsWith(`${scope}:`);
 export const fromClass = (source: string, lesson: number | string) =>
@@ -139,7 +141,8 @@ export const normalizeMistakes = (raw: unknown): Mistakes =>
           (entry): entry is [string, Mistake] =>
             isMistakeEntry(entry[0], entry[1]) &&
             (entry[1].source.startsWith(classMistakeSource('')) ||
-              entry[1].source.startsWith(storyMistakeSource(''))),
+              entry[1].source.startsWith(storyMistakeSource('')) ||
+              entry[1].source.startsWith(radicalMistakeSource(''))),
         ),
       )
     : {};

@@ -1,8 +1,9 @@
 # Worksheet PDF: layout rules
 
 How the "Print worksheet (PDF)" feature builds its document. Source of truth:
-`src/features/hsk/worksheetPdf.ts` (layout), `textImage.ts` (text rendering),
-`printOptions.ts` (options, file name), `useWorksheetPrint.ts` (flow), `savePdf.ts` (download).
+`src/pages/hsk-level/lib/worksheetPdf.ts` (layout), `lib/textImage.ts` (text rendering),
+`model/printOptions.ts` (options, file name), `model/useWorksheetPrint.ts` (flow),
+`lib/savePdf.ts` (download).
 
 The worksheets in this folder follow these rules. They differ from the app in several ways:
 one traced copy instead of five, word blocks, extra exercise pages (sentences, radical,
@@ -242,7 +243,7 @@ height = head + headGap + lbl
 
 ## Differences from the app
 
-The app's "Print worksheet (PDF)" (`src/features/hsk/worksheetPdf.ts`) currently differs:
+The app's "Print worksheet (PDF)" (`src/pages/hsk-level/lib/worksheetPdf.ts`) currently differs:
 
 | Rule            | App                                   | This folder              |
 | --------------- | ------------------------------------- | ------------------------ |
