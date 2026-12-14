@@ -622,8 +622,13 @@
     font-weight: 700;
   }
 
-  .class-table-phrases .class-phrase {
-    font-size: 1.3rem;
+  .class-section {
+    font-size: 1.125rem;
+  }
+
+  /* Chinese reads small next to Latin text on a phone: the 汉字 column, examples and notes. */
+  .class-section [lang='zh-Hans'] {
+    font-size: 1.35em;
   }
 
   .class-table-phrases [data-column='example'] {
