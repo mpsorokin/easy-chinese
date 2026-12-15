@@ -60,4 +60,11 @@ export const classCatalogCopy: Partial<Record<number, ClassCatalogCopy>> = {
       zh: '练习说去哪儿、去做什么，提出一起做事的建议，问怎么样和什么时候，并谈谈天气。',
     },
   },
+  9: {
+    title: 'What do you want to do?',
+    summary: {
+      en: 'Say what you are doing, want, can and need to do, ask someone to give you something, and ask how many, why and when.',
+      zh: '练习说自己在做什么、想做什么、会做什么、需要做什么，请别人给你东西，并问多少、为什么和什么时候。',
+    },
+  },
 };
