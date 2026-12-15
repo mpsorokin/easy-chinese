@@ -10,3 +10,6 @@ blob-report/
 
 # Local AI-generated proposals (not tracked)
 ai-proposals/
+
+# Local UX research captures (not tracked)
+_ux_research/
