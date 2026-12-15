@@ -486,6 +486,7 @@ export const t = {
   quizReading: 'Build the reading',
   quizGap: 'Pick the characters',
   quizListenChoose: 'Listen and choose',
+  quizToChar: 'Choose the character',
   quizToWord: 'Choose the word',
   quizWriteWord: 'Write the word',
   wordWritingProgress: (i: number, n: number) => `${i}/${n} repetitions`,

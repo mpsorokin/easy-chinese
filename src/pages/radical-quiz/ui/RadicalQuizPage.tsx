@@ -21,7 +21,8 @@ export default function RadicalQuizPage() {
       key={`${key}:${ex}`}
       progressKey={key}
       exercise={ex}
-      title={`${t.radicalLabel} ${r.form} · ${t.exercises[ex].title}`}
+      backLabel={`${t.radicalLabel} ${r.form}`}
+      title={t.exercises[ex].title}
       back={radicalPath(r.id)}
       exitLabel={t.radicalBack}
       mistakes

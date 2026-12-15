@@ -1,6 +1,7 @@
 // Line icons on a 24 × 24 grid. Most are Tabler icons (MIT, see ./icons-LICENSE).
 // Plain data, so build scripts can draw them too (scripts/shortcut-icons.ts).
 export const iconPaths = {
+  'bookmark-plus': 'M6 3h12v18l-6-4-6 4zM9 10h6m-3-3v6',
   back: 'M5 12h14M5 12l7 7m-7-7 7-7',
   arrow: 'M5 12h14m-7-7 7 7-7 7',
   chevron: 'M9 6l6 6-6 6',

@@ -123,6 +123,43 @@ it('builds the reading from syllable tiles', () => {
   expect(document.querySelector('.quiz-built.wrong')).toBeTruthy();
 });
 
+it('previews each character without answering and marks both choices after a mistake', () => {
+  vi.spyOn(speech, 'canSpeak').mockReturnValue(true);
+  const speak = vi
+    .spyOn(speech, 'speakChinese')
+    .mockImplementation(() => undefined);
+  const options = ['河', '海', '洗', '汉'];
+  const finish = run({
+    kind: 'choice',
+    mode: 'toWord',
+    optionLang: 'zh',
+    prompt: 'sea',
+    options,
+    optionAudio: options,
+    answer: 1,
+    reveal: '海 · hǎi — sea',
+  });
+
+  expect(screen.getByText('Choose the character')).toBeTruthy();
+  for (const option of options) {
+    tap('Play ' + option);
+    expect(speak.mock.lastCall?.[0]).toBe(option);
+  }
+  expect(finish).not.toHaveBeenCalled();
+  tap('河');
+  expect(
+    screen
+      .getByRole('button', { name: '河' })
+      .querySelector('.write-icon-close'),
+  ).toBeTruthy();
+  expect(
+    screen
+      .getByRole('button', { name: '海' })
+      .querySelector('.write-icon-check'),
+  ).toBeTruthy();
+  expect(screen.getByRole('status').textContent).toContain('海 · hǎi — sea');
+});
+
 it('chooses the Chinese word for a meaning', () => {
   const onFinish = run({
     kind: 'choice',

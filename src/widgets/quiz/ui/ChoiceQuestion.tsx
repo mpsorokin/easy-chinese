@@ -8,6 +8,7 @@ import { canSpeak, speakChinese, stopSpeaking } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import Prompt, { SpeakerIcon } from '@/widgets/quiz/ui/Prompt.tsx';
 import { useAutoplay } from '@/widgets/quiz/ui/useAutoplay.ts';
+import '@/widgets/quiz/ui/choice.css';
 
 const CHOICE_LABEL = {
   show: undefined,
@@ -30,6 +31,9 @@ export default function ChoiceQuestion({
   const stopOption = useRef<(() => void) | undefined>(undefined);
   const mode = q.mode ?? 'show';
   const audioOnly = mode === 'listenOnly';
+  const singleChars =
+    q.optionLang === 'zh' &&
+    q.options.every((option) => [...option].length === 1);
   const optionSpeechAvailable = !!q.optionAudio && canSpeak();
   const optionLang =
     q.optionLang === 'zh'
@@ -55,28 +59,36 @@ export default function ChoiceQuestion({
   useAutoplay(mode === 'listen' && !answered ? q.audio?.text : undefined);
   return (
     <>
-      {audioOnly ? (
-        <>
-          <ListeningPrompt
+      <div className="quiz-question">
+        {audioOnly ? (
+          <>
+            <ListeningPrompt
+              audio={q.audio}
+              heard={heard || answered}
+              onPlayed={() => setHeard(true)}
+            />
+            <p className="quiz-listening-instruction">{t.quizChooseEnglish}</p>
+          </>
+        ) : (
+          <Prompt
+            text={q.prompt}
+            hint={q.hint}
+            small={mode === 'toWord'}
+            label={
+              mode === 'toWord' && singleChars
+                ? t.quizToChar
+                : CHOICE_LABEL[mode]
+            }
             audio={q.audio}
-            heard={heard || answered}
-            onPlayed={() => setHeard(true)}
+            answered={answered}
+            listen={mode === 'listen'}
           />
-          <p className="quiz-listening-instruction">{t.quizChooseEnglish}</p>
-        </>
-      ) : (
-        <Prompt
-          text={q.prompt}
-          hint={q.hint}
-          small={mode === 'toWord'}
-          label={CHOICE_LABEL[mode]}
-          audio={q.audio}
-          answered={answered}
-          listen={mode === 'listen'}
-        />
-      )}
+        )}
+      </div>
       <div
-        className="quiz-options"
+        className={
+          singleChars ? 'quiz-options quiz-characters' : 'quiz-options'
+        }
         role={audioOnly ? 'group' : undefined}
         aria-label={audioOnly ? t.quizChooseEnglish : undefined}
       >
@@ -99,7 +111,8 @@ export default function ChoiceQuestion({
               onClick={() => pick(k)}
             >
               {option}
-              {audioOnly && right && <WriteIcon name="check" />}
+              {right && <WriteIcon name="check" />}
+              {wrong && <WriteIcon name="close" />}
             </button>
           );
           return speech ? (

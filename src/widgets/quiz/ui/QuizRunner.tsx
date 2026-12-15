@@ -10,7 +10,7 @@ import type { ReactNode } from 'react';
 import type { Question } from '@/entities/practice/index.ts';
 import { OPTIONS, quizGrade, quizStars } from '@/entities/practice/index.ts';
 import type { Grade, RoundResult } from '@/entities/practice/index.ts';
-import { Meter } from '@/shared/ui/index.ts';
+import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import type { QuizAnswer } from '@/entities/practice/index.ts';
 import ChoiceQuestion from '@/widgets/quiz/ui/ChoiceQuestion.tsx';
@@ -36,6 +36,7 @@ type Answer = QuizAnswer;
 // from `initialAnswers`; `onProgress` gets all answers so far after each one.
 export default function QuizRunner({
   questions,
+  heading,
   roundId,
   initialAnswers = [],
   pendingReveal,
@@ -52,6 +53,7 @@ export default function QuizRunner({
   onComplete,
 }: {
   questions: Question[];
+  heading?: ReactNode;
   roundId?: string;
   initialAnswers?: Answer[];
   pendingReveal?: true;
@@ -142,20 +144,28 @@ export default function QuizRunner({
   if (!q && onComplete) return null;
   if (!q)
     return (
-      <QuizResult
-        answers={answers}
-        resultNote={resultNote}
-        exitLabel={exitLabel}
-        onAgain={onAgain}
-        onExit={onExit}
-      />
+      <>
+        {heading}
+        <QuizResult
+          answers={answers}
+          resultNote={resultNote}
+          exitLabel={exitLabel}
+          onAgain={onAgain}
+          onExit={onExit}
+        />
+      </>
     );
   const listening =
     q.kind === 'choice' && q.mode === 'listenOnly' ? q : undefined;
 
   return (
-    <div className="quiz" ref={root} tabIndex={-1}>
+    <div
+      className={q.kind === 'choice' ? 'quiz quiz-choice' : 'quiz'}
+      ref={root}
+      tabIndex={-1}
+    >
       <div className="quiz-top">
+        {heading}
         <Meter value={i + 1} max={questions.length} />
         <span>{t.stepOfTotal(i + 1, questions.length)}</span>
       </div>
@@ -185,6 +195,7 @@ export default function QuizRunner({
             className="btn quiz-add-mistakes"
             onClick={() => answer(false, true)}
           >
+            <WriteIcon name="bookmark-plus" />
             {t.classAddToMistakes}
           </button>
         )}

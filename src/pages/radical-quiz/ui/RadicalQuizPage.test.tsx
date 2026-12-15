@@ -80,7 +80,11 @@ it('runs the meaning quiz under the radical session and saves the grade', () => 
     `${t.radicalLabel} ${yan.form} · ${t.exercises.meaning.title}`,
   );
   expect(
-    screen.getByRole('link', { name: t.radicalBack }).getAttribute('href'),
+    screen
+      .getByRole('link', {
+        name: `${t.radicalBack}: ${t.radicalLabel} ${yan.form}`,
+      })
+      .getAttribute('href'),
   ).toBe(radicalPath(yan.id));
 
   answerWrong();
@@ -99,6 +103,10 @@ it('runs the meaning quiz under the radical session and saves the grade', () => 
 
   fireEvent.click(screen.getByRole('button', { name: t.again }));
   expect(document.querySelector('.quiz-prompt-text')).toBeTruthy();
-  fireEvent.click(screen.getByRole('link', { name: t.radicalBack }));
+  fireEvent.click(
+    screen.getByRole('link', {
+      name: `${t.radicalBack}: ${t.radicalLabel} ${yan.form}`,
+    }),
+  );
   expect(router.state.location.pathname).toBe(radicalPath(yan.id));
 });

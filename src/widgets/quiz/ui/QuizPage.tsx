@@ -11,6 +11,7 @@ import {
   type QuizAnswer,
   type RoundResult,
 } from '@/entities/practice/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import QuizHeader from '@/widgets/quiz/ui/QuizHeader.tsx';
 import QuizRunner from '@/widgets/quiz/ui/QuizRunner.tsx';
@@ -37,7 +38,8 @@ export default function QuizPage({
   className,
   subtitle,
   instructions,
-  closeIcon = t.quizExit,
+  closeIcon,
+  backLabel,
   manualNext,
   trackActivity = true,
   mistakes = false,
@@ -55,6 +57,7 @@ export default function QuizPage({
   subtitle?: ReactNode;
   instructions?: ReactNode;
   closeIcon?: ReactNode;
+  backLabel?: string;
   manualNext?: boolean;
   trackActivity?: boolean | 'daily';
   // Class lesson rounds only: record mistakes under `session` and offer Add to Mistakes.
@@ -102,6 +105,8 @@ export default function QuizPage({
     clearQuiz(session);
     setRound(startRound(build));
   };
+  const choiceRound = questions.every((question) => question.kind === 'choice');
+  const context = choiceRound ? backLabel : undefined;
   // Mid-round only: before the first answer there is nothing to reset, and the result
   // screen has its own Again button.
   const canReset = answers.length > 0 && answers.length < questions.length;
@@ -109,21 +114,40 @@ export default function QuizPage({
   return (
     <main
       className={
-        'app page-frame quiz-page' + (className ? ` ${className}` : '')
+        'app page-frame quiz-page' +
+        (choiceRound ? ' choice-page' : '') +
+        (className ? ` ${className}` : '')
       }
     >
       <QuizHeader
-        title={title}
+        title={context ? undefined : title}
         back={back}
-        exitLabel={exitLabel}
+        // The link shows the context, so its accessible name must contain it too.
+        exitLabel={context ? `${exitLabel}: ${context}` : exitLabel}
         subtitle={subtitle}
-        closeIcon={closeIcon}
+        closeIcon={
+          closeIcon ??
+          (choiceRound ? (
+            <>
+              <WriteIcon name="back" />
+              {context}
+            </>
+          ) : undefined)
+        }
         onReset={canReset ? restart : undefined}
       />
       {instructions}
       <QuizRunner
         key={roundId}
         roundId={roundId}
+        heading={
+          context && (
+            <h1 className="quiz-heading">
+              <span className="visually-hidden">{context} · </span>
+              {title}
+            </h1>
+          )
+        }
         questions={questions}
         initialAnswers={answers}
         pendingReveal={pendingReveal}

@@ -140,7 +140,6 @@
 
 .quiz-prompt,
 .quiz-speak,
-.quiz-option,
 .quiz-tile,
 .quiz-undo,
 .quiz-result,
@@ -222,81 +221,9 @@
   height: auto;
 }
 
-.quiz-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 3.1vw, 18px);
-}
-
-.quiz-option {
-  min-height: clamp(56px, 16.3vw, 94px);
-  padding: 9px 12px;
-  border-radius: clamp(16px, 4vw, 26px);
-  font-size: clamp(16px, 4.8vw, 28px);
-  font-weight: 600;
-  line-height: 1.18;
-  overflow-wrap: anywhere;
-}
-
-.quiz-option:disabled,
 .quiz-undo:disabled,
 .quiz-tile:disabled {
   cursor: default;
-}
-
-.quiz-option:disabled:not(.right, .wrong) {
-  opacity: 0.75;
-}
-
-/* Right and wrong answers look the same in every quiz: green and red from the theme. */
-.quiz-option.right {
-  border-color: var(--good);
-  background: var(--good-soft);
-  color: var(--ink);
-}
-
-.quiz-option.wrong {
-  border-color: var(--error);
-  background: var(--error-soft);
-  color: var(--ink);
-}
-
-.quiz-audio-option {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(44px, 11vw, 58px);
-  gap: 5px;
-  min-width: 0;
-}
-
-.quiz-audio-option .quiz-option {
-  padding-inline: 5px;
-}
-
-.quiz-option-speaker {
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 1px solid var(--quiz-edge);
-  border-radius: var(--radius-sm);
-  background: var(--quiz-surface);
-  color: var(--quiz-accent);
-}
-
-.quiz-option-speaker:enabled:is(:hover, :active) {
-  border-color: var(--quiz-accent);
-  background: var(--accent-soft);
-}
-
-.quiz-option-speaker:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.quiz-option-audio-error {
-  margin: 0;
-  color: var(--quiz-muted);
-  font-size: 0.875rem;
-  text-align: center;
 }
 
 .quiz-built,
@@ -430,13 +357,6 @@
   color: var(--on-accent);
 }
 
-/* Chinese words as answer options ("Choose the word"). */
-.quiz-option-zh {
-  font-family:
-    'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
-  font-size: clamp(24px, 7vw, 38px);
-}
-
 /* A cell already given (fill the gap) and the cell the next tile goes into. */
 .quiz-built span.given {
   border-bottom-style: dotted;
@@ -554,7 +474,6 @@
   }
 
   .quiz-speak:hover,
-  .quiz-option:enabled:hover,
   .quiz-tile:enabled:hover,
   .quiz-undo:enabled:hover,
   .quiz-page .btn:hover {

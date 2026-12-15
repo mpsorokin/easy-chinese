@@ -19,7 +19,6 @@ export default function PracticeRound({
   part,
   instructions,
   className,
-  closeIcon,
   back,
   exitLabel,
   build,
@@ -35,7 +34,6 @@ export default function PracticeRound({
   part?: string;
   instructions?: ReactNode;
   className: string;
-  closeIcon?: ReactNode;
   back: string;
   exitLabel: string;
   build: () => Question[];
@@ -56,7 +54,6 @@ export default function PracticeRound({
         </p>
       }
       instructions={instructions}
-      closeIcon={closeIcon}
       className={className}
       back={journey ? classJourneyPath : back}
       exitLabel={journey ? t.classJourneyBack : exitLabel}

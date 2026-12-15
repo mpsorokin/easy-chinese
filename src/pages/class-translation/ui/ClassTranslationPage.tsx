@@ -1,7 +1,6 @@
 import { Navigate, useParams } from 'react-router';
 import { t } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
-import { WriteIcon } from '@/shared/ui/index.ts';
 import {
   classMistakeSource,
   practiceKey,
@@ -74,10 +73,7 @@ function TranslationRound({
           </p>
         )
       }
-      closeIcon={listening ? <WriteIcon name="back" /> : undefined}
-      className={
-        'class-translation-page' + (listening ? ' class-listening-page' : '')
-      }
+      className="class-translation-page"
       build={makeQuestions}
       manualNext
     />

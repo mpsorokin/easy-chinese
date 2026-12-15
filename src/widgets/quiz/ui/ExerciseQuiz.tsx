@@ -14,6 +14,7 @@ export default function ExerciseQuiz({
   exercise,
   input,
   title,
+  backLabel,
   back,
   exitLabel,
   mistakes,
@@ -23,6 +24,7 @@ export default function ExerciseQuiz({
   // Built lazily: only a new round needs it, a resumed one has its questions.
   input: () => QuizInput;
   title: string;
+  backLabel?: string;
   back: string;
   exitLabel?: string;
   // Record wrong answers under the round's session and offer Add to Mistakes.
@@ -31,6 +33,7 @@ export default function ExerciseQuiz({
   return (
     <QuizPage
       session={`${progressKey}:${exercise}`}
+      backLabel={backLabel}
       title={title}
       back={back}
       exitLabel={exitLabel}

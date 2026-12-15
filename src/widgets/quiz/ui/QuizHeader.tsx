@@ -13,7 +13,7 @@ export default function QuizHeader({
   closeIcon = t.quizExit,
   onReset,
 }: {
-  title: ReactNode;
+  title?: ReactNode;
   back: string;
   exitLabel: string;
   subtitle?: ReactNode;
@@ -28,10 +28,10 @@ export default function QuizHeader({
       {subtitle ? (
         <div>
           {subtitle}
-          <h1>{title}</h1>
+          {title && <h1>{title}</h1>}
         </div>
       ) : (
-        <h1>{title}</h1>
+        title && <h1>{title}</h1>
       )}
       {onReset && (
         <button
