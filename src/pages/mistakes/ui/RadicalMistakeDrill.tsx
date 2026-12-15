@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import {
   getProgress,
-  pendingItems,
+  pendingEntries,
   radicalMistakeSource,
   saveItemReviewed,
   saveQuizAnswer,
@@ -21,10 +21,11 @@ import '@/pages/mistakes/ui/mistakes.css';
 
 // The first character of the radical's pile, with its questions, or none left.
 function nextWord(r: Radical) {
-  const chars = pendingItems(
+  const chars = pendingEntries(
     getProgress().mistakes,
     radicalMistakeSource(r.id),
-  ).flatMap((item) => r.chars.filter(({ c }) => c === item));
+    r.chars,
+  );
   const entry = chars[0];
   return (
     entry && { entry, left: chars.length, questions: wordQuestions(entry, r) }

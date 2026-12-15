@@ -85,6 +85,20 @@ export function pendingItems(mistakes: Mistakes | undefined, scope: string) {
   return [...first].sort((a, b) => a[1] - b[1]).map(([item]) => item);
 }
 
+// The entries of a lesson waiting in its mistakes, the longest waiting first. Items no
+// longer among the entries (the lesson's data changed) are left out, so every count and
+// list of the lesson agrees.
+export function pendingEntries<T extends { c: string }>(
+  mistakes: Mistakes | undefined,
+  scope: string,
+  entries: readonly T[],
+): T[] {
+  const byItem = new Map(entries.map((e) => [e.c, e]));
+  return pendingItems(mistakes, scope).flatMap(
+    (item) => byItem.get(item) ?? [],
+  );
+}
+
 // Closes every pending entry of one item in a scope.
 export function markItemReviewed(
   mistakes: Mistakes | undefined,

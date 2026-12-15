@@ -75,17 +75,20 @@ it('shows a radical, its characters and its exercises', () => {
     'toChar',
     'listen',
     'listenMeaning',
-  ] as const)
-    expect(
-      screen.getByRole('link', { name: new RegExp(t.exercises[ex].title) }),
-    ).toBeTruthy();
+  ] as const) {
+    const tile = screen.getByRole('link', {
+      name: new RegExp(t.exercises[ex].title),
+    });
+    // Every tile has its picture.
+    expect(tile.querySelector('img')?.getAttribute('src')).toBeTruthy();
+  }
   expect(screen.getByText(t.writeProgress(0, yan.chars.length))).toBeTruthy();
   expect(
     screen.queryByRole('link', {
       name: new RegExp(t.exercises.pinyin.title),
     }),
   ).toBeNull();
-  expect(screen.getByText(t.exercisesDone(0, 5))).toBeTruthy();
+  expect(screen.getByText(t.radicalExercisesDone(0, 5))).toBeTruthy();
   expect(
     screen
       .getByRole('link', { name: t.radicalCards.title })

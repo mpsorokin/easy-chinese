@@ -4,6 +4,7 @@ import type { Radical } from '@/entities/radical/model/types.ts';
 export const shui: Radical = {
   id: 'shui',
   form: '氵',
+  leadingStrokes: 3,
   full: '水',
   name: '三点水',
   py: 'sāndiǎnshuǐ',

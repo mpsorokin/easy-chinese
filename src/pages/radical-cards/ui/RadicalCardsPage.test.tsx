@@ -137,6 +137,17 @@ it('shows three sentences with only the character underlined once turned', () =>
     }),
   );
   expect(speak.mock.calls.at(-1)![0].text).toBe(sentence);
+  next();
+  expect(
+    screen.queryByRole('region', { name: t.radicalCards.examples }),
+  ).toBeNull();
+  fireEvent.click(card());
+  const nextExamples = screen.getByRole('region', {
+    name: t.radicalCards.examples,
+  });
+  expect(nextExamples.querySelector('rt')).toBeNull();
+  for (const ex of current().examples)
+    expect(screen.queryByText(ex.en)).toBeNull();
 });
 
 it('goes through every character once, face up, then starts again', () => {

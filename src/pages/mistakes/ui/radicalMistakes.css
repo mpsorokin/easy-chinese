@@ -1,0 +1,223 @@
+/* A radical's mistakes: how many wait (in the hero), the drill and the flashcards, then
+   the queue and the characters already worked through. */
+.radical-hero-mistakes > span {
+  font-size: clamp(15px, 1.9vw, 23px);
+}
+
+/* The drill, wider and first, and the flashcards beside it. */
+.radical-review-actions {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: var(--r-gap);
+}
+
+.radical-review-actions a {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+  padding: clamp(14px, 1.65vw, 24px);
+  text-decoration: none;
+  color: inherit;
+  font-size: clamp(14px, 1.4vw, 17px);
+}
+
+.radical-review-actions a > svg:first-child {
+  width: 2.9em;
+  height: 2.9em;
+  padding: 0.6em;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--r-red);
+}
+
+.radical-review-actions a:last-child > svg:first-child {
+  background: var(--paper);
+  color: inherit;
+}
+
+.radical-review-actions a > :last-child {
+  margin-inline-start: auto;
+}
+
+.radical-review-actions strong {
+  display: block;
+  font-size: clamp(18px, 1.85vw, 24px);
+  line-height: 1.2;
+  margin-bottom: 4px;
+  letter-spacing: -0.025em;
+}
+
+/* The list's heading with its count; the worked list's heading folds it away. */
+.radical-review h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    700 clamp(21px, 2.2vw, 29px)/1.2 system-ui,
+    sans-serif;
+}
+
+.radical-review h2 button {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: inherit;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.radical-review h2 span {
+  font-size: 0.77em;
+  font-weight: 500;
+  color: var(--r-sub);
+}
+
+.radical-review h2 svg {
+  width: 0.75em;
+  transform: rotate(90deg);
+}
+
+.radical-review [aria-expanded='true'] svg {
+  transform: rotate(-90deg);
+}
+
+.radical-review ul {
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+}
+
+/* A row: character, pinyin, meaning, (worked) check, play. */
+.radical-review li {
+  display: grid;
+  grid-template-columns: clamp(64px, 9vw, 114px) clamp(
+      70px,
+      13vw,
+      178px
+    ) 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px clamp(14px, 2.3vw, 32px);
+  font-size: clamp(16px, 1.75vw, 22px);
+}
+
+.radical-review li + li {
+  border-top: 1px solid var(--r-edge);
+}
+
+.radical-review li strong {
+  font: clamp(32px, 3vw, 40px)/1.3 var(--r-hanzi);
+  background: var(--paper);
+  border-radius: 12px;
+  text-align: center;
+  width: 1.65em;
+}
+
+.radical-review li b {
+  color: var(--r-red);
+}
+
+.radical-review li .radical-audio {
+  grid-column: 5;
+  color: var(--r-sub);
+}
+
+.radical-review .write-icon-circle-check,
+.radical-review-empty > svg {
+  color: var(--good);
+}
+
+.radical-review-empty {
+  text-align: center;
+  padding: clamp(24px, 5vw, 56px) 16px;
+}
+
+.radical-review-empty > svg {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.radical-review-empty p {
+  margin: 10px 0 0;
+  color: var(--r-sub);
+}
+
+.radical-review-empty a {
+  margin-top: 22px;
+}
+
+@media (max-width: 849px) {
+  .radical-review-actions {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+}
+
+/* Phones: the meaning under the pinyin, beside the character. */
+@media (max-width: 620px) {
+  .radical-review-actions a {
+    padding: 12px 10px;
+    gap: 9px;
+    font-size: 13px;
+  }
+
+  .radical-review-actions strong {
+    font-size: 16px;
+  }
+
+  .radical-review-actions a > svg:first-child {
+    width: 36px;
+    height: 36px;
+  }
+
+  .radical-review-actions .radical-btn {
+    padding: 6px 12px;
+  }
+
+  .radical-review li {
+    grid-template-columns: 52px 1fr auto auto;
+    gap: 2px 9px;
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .radical-review li strong {
+    grid-row: 1/3;
+    font-size: 30px;
+  }
+
+  .radical-review li b {
+    font-size: 17px;
+  }
+
+  .radical-review li span {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  .radical-review li .write-icon-circle-check {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+
+  .radical-review li .radical-audio {
+    grid-column: 4;
+    grid-row: 1/3;
+  }
+}
+
+@media (max-width: 420px) {
+  .radical-review-actions a:first-child > svg:first-child {
+    display: none;
+  }
+
+  .radical-review-actions .radical-btn svg {
+    display: none;
+  }
+
+  .radical-hero-mistakes > span {
+    font-size: 14px;
+  }
+}

@@ -10,7 +10,6 @@ import {
 } from '@/entities/story/index.ts';
 import {
   classMistakeSource,
-  radicalMistakeSource,
   storyMistakeSource,
 } from '@/entities/practice/index.ts';
 import { radicalById } from '@/entities/radical/index.ts';
@@ -21,16 +20,13 @@ import {
   classPath,
   fromJourney,
   missingStoryPath,
-  radicalMistakeCardsPath,
-  radicalMistakeDrillPath,
   radicalMistakesPath,
-  radicalPath,
   radicalsPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import Mistakes from '@/pages/mistakes/ui/Mistakes.tsx';
 import RadicalMistakeDrill from '@/pages/mistakes/ui/RadicalMistakeDrill.tsx';
-import MistakesList from '@/pages/mistakes/ui/MistakesList.tsx';
+import RadicalMistakesList from './RadicalMistakesList.tsx';
 
 export default function MistakesPage() {
   const journey = fromJourney(useLocation().search);
@@ -83,23 +79,8 @@ export function RadicalMistakesPage() {
   const { radical: id, format } = useParams();
   const r = radicalById(id);
   if (!r) return <Navigate to={radicalsPath} replace />;
-  const path = radicalMistakesPath(r.id);
   if (format === 'drill') return <RadicalMistakeDrill key={r.id} r={r} />;
-  if (format !== undefined) return <Navigate to={path} replace />;
-  return (
-    <MistakesList
-      key={path}
-      scope={{
-        source: radicalMistakeSource(r.id),
-        session: `radical-${r.id}`,
-        path,
-        back: { to: radicalPath(r.id), children: t.radicalBack },
-        context: `${t.radicalLabel} ${r.form}`,
-        drill: {
-          to: radicalMistakeDrillPath(r.id),
-          cards: radicalMistakeCardsPath(r.id),
-        },
-      }}
-    />
-  );
+  if (format !== undefined)
+    return <Navigate to={radicalMistakesPath(r.id)} replace />;
+  return <RadicalMistakesList key={r.id} r={r} />;
 }

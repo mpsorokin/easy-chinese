@@ -179,10 +179,25 @@ it('offers the drill and the flashcards over the pile, and lists what was worked
   expect(screen.queryByText(t.mistakes.modes.mixed)).toBeNull();
   expect(screen.queryByText(t.mistakes.formats)).toBeNull();
 
-  const queue = screen.getByRole('region', { name: t.mistakes.queue });
+  const queue = screen.getByRole('region', {
+    name: `${t.mistakes.queue} 1`,
+  });
   expect(queue.querySelectorAll('li')).toHaveLength(1);
   expect(queue.textContent).toContain('说');
-  const worked = screen.getByRole('region', { name: t.mistakes.worked });
+  const worked = screen.getByRole('region', {
+    name: `${t.mistakes.worked} 1`,
+  });
   expect(worked.textContent).toContain('话');
   expect(worked.textContent).not.toContain('说');
+  expect(queue.textContent).toContain('shuō');
+  expect(queue.textContent).toContain('to speak, to say');
+  const toggle = screen.getByRole('button', {
+    name: `${t.mistakes.worked} 1`,
+  });
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  expect(worked.querySelector('li')).toBeNull();
+  expect(queue.querySelectorAll('li')).toHaveLength(1);
+  fireEvent.click(toggle);
+  expect(worked.textContent).toContain('话');
 });

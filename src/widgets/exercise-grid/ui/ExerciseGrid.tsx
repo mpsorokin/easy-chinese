@@ -2,6 +2,10 @@ import { Link } from 'react-router';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import type { ExerciseTile } from '@/widgets/exercise-grid/model/tiles.ts';
+import {
+  mistakesLinkLabel,
+  mistakesStatus,
+} from '@/widgets/exercise-grid/model/mistakesLabel.ts';
 import '@/widgets/exercise-grid/ui/exerciseGrid.css';
 
 function Stars({ score }: { score: number }) {
@@ -58,20 +62,19 @@ function ExerciseLink({ tile }: { tile: ExerciseTile }) {
   );
 }
 
-// The link to the mistakes still to review; also used on its own by the radical pages.
+// The link to the mistakes still to review.
 export function MistakesLink({ to, count }: { to: string; count: number }) {
-  const status = count ? t.mistakes.pending(count) : t.classNoMistakes;
   return (
     <Link
       className="class-action class-action-mistakes"
       to={to}
-      aria-label={`${t.classMistakes}: ${status}`}
+      aria-label={mistakesLinkLabel(count)}
     >
       <span className="class-action-icon">
         <WriteIcon name="target" />
       </span>
       <span className="class-action-title">{t.classMistakes}</span>
-      <span className="class-mistakes-count">{status}</span>
+      <span className="class-mistakes-count">{mistakesStatus(count)}</span>
       <WriteIcon name="chevron" />
     </Link>
   );
@@ -83,18 +86,23 @@ const ROW_LAYOUTS: Partial<Record<number, string>> = { 5: 'five', 6: 'three' };
 
 // The exercise cards of every lesson (classes, stories, topics, course parts, radicals):
 // part by part (3, 4 or 5 to a row on a wide screen), then the link to the mistakes
-// still to review, when the lesson keeps them.
+// still to review, when the lesson keeps them. With `pictures`, each tile shows its `art`
+// above the title in place of the icon (radicals).
 export default function ExerciseGrid({
   tiles,
   columns,
   mistakes,
+  pictures = false,
 }: {
   tiles: readonly ExerciseTile[];
   columns: number;
   mistakes?: { to: string; count: number };
+  pictures?: boolean;
 }) {
   return (
-    <div className="exercise-grid">
+    <div
+      className={'exercise-grid' + (pictures ? ' exercise-grid-pictures' : '')}
+    >
       <div
         className={
           columns in ROW_LAYOUTS

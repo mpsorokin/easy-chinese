@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import {
   markItemReviewed,
   normalizeMistakes,
+  pendingEntries,
   pendingItems,
   radicalMistakeSource,
   recordMistake,
@@ -114,4 +115,35 @@ it('lists the pending items once, the longest waiting first, and closes all of a
   expect(closed?.['a:0']?.reviewedAt).toBeUndefined();
   expect(pendingItems(closed, scope)).toEqual(['话']);
   expect(markItemReviewed(closed, scope, '说', 10)).toBe(closed);
+});
+
+it('lists only the pending items that are still entries of the lesson', () => {
+  let mistakes = recordMistake(
+    undefined,
+    { ...question, prompt: '话', item: '话' },
+    'a:0',
+    yanSource('meaning'),
+    'wrong',
+    1,
+  );
+  mistakes = recordMistake(
+    mistakes,
+    question,
+    'b:0',
+    yanSource('meaning'),
+    'wrong',
+    2,
+  );
+  mistakes = recordMistake(
+    mistakes,
+    { ...question, prompt: '谁', item: '谁' },
+    'c:0',
+    yanSource('meaning'),
+    'wrong',
+    3,
+  );
+  const entries = [{ c: '说' }, { c: '话' }];
+  expect(
+    pendingEntries(mistakes, radicalMistakeSource('yan'), entries),
+  ).toEqual([{ c: '话' }, { c: '说' }]);
 });

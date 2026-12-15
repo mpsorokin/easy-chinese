@@ -4,6 +4,7 @@ import type { Radical } from '@/entities/radical/model/types.ts';
 export const yan: Radical = {
   id: 'yan',
   form: '讠',
+  leadingStrokes: 2,
   full: '言',
   name: '言字旁',
   py: 'yánzìpáng',

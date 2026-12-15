@@ -293,23 +293,3 @@
     display: none;
   }
 }
-
-/* Radicals: the flashcards over the pile, as wide as the drill above it but quieter. */
-.mistakes-cards {
-  background-image: none;
-}
-
-.mistakes-cards::before {
-  content: none;
-}
-
-.mistakes-cards .mistakes-mode-chevron {
-  display: block;
-}
-
-.mistakes-worked-check {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  color: var(--good);
-}

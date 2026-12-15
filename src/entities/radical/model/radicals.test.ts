@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   RADICALS,
@@ -56,5 +59,32 @@ describe('radicals', () => {
     );
     const raw = { version: 2, chars: {}, lessons };
     expect(normalizeProgress(raw)?.lessons).toEqual(lessons);
+  });
+
+  // The flashcards colour a character's first `leadingStrokes` strokes as the radical, so
+  // it must be written first in every character it teaches. hanzi-writer-data marks each
+  // character's dictionary radical (radStrokes).
+  it('are written first in their characters', () => {
+    const dir = path.dirname(
+      createRequire(import.meta.url).resolve('hanzi-writer-data/package.json'),
+    );
+    const read = (c: string) =>
+      JSON.parse(fs.readFileSync(path.join(dir, `${c}.json`), 'utf8')) as {
+        strokes: string[];
+        radStrokes?: number[];
+      };
+    // Characters whose dictionary radical is another part, with the radical still first.
+    const otherRadical = new Set(['酒']); // 酉
+    for (const r of RADICALS) {
+      expect(read(r.form).strokes).toHaveLength(r.leadingStrokes);
+      const first = Array.from({ length: r.leadingStrokes }, (_, i) => i);
+      for (const { c } of r.chars) {
+        if (otherRadical.has(c)) continue;
+        expect({ c, radical: read(c).radStrokes }).toEqual({
+          c,
+          radical: first,
+        });
+      }
+    }
   });
 });

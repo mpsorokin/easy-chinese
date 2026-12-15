@@ -10,16 +10,25 @@ import type { Radical } from '@/entities/radical/index.ts';
 import {
   RADICAL_EXERCISES,
   exerciseSummary,
-  pendingItems,
+  pendingEntries,
   radicalMistakeSource,
   useProgress,
 } from '@/entities/practice/index.ts';
 import { copybookStart } from '@/entities/course/index.ts';
 import { LessonCharCard, LessonToolbar } from '@/widgets/lesson-cards/index.ts';
-import { ExerciseGrid, lessonTiles } from '@/widgets/exercise-grid/index.ts';
-import { Meter, WriteIcon } from '@/shared/ui/index.ts';
+import {
+  ExerciseGrid,
+  lessonTiles,
+  mistakesLinkLabel,
+} from '@/widgets/exercise-grid/index.ts';
+import { RadicalHeader } from '@/widgets/radical-header/index.ts';
+import { Meter, SpeakButton, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
+import write from '@/shared/art/radicals/write.webp';
+import meaning from '@/shared/art/radicals/meaning.webp';
+import toChar from '@/shared/art/radicals/toChar.webp';
+import listen from '@/shared/art/radicals/listen.webp';
+import listenMeaning from '@/shared/art/radicals/listenMeaning.webp';
 import {
   radicalCardsPath,
   radicalMistakesPath,
@@ -71,7 +80,15 @@ function RadicalCard({ r }: { r: Radical }) {
   );
 }
 
-const speechAvailable = canSpeak();
+// A picture on each exercise tile; a new radical exercise without one fails to compile.
+type RadicalExercise = (typeof RADICAL_EXERCISES)[number];
+const illustrations: Record<RadicalExercise, string> = {
+  write,
+  meaning,
+  toChar,
+  listen,
+  listenMeaning,
+};
 
 function RadicalList() {
   return (
@@ -98,85 +115,80 @@ function RadicalList() {
 function RadicalView({ r }: { r: Radical }) {
   const { best, progress } = useProgress();
   const { chars, results, passed, total, written } = useRadicalSummary(r);
+  // Characters, each once however often it was missed.
+  const count = pendingEntries(
+    progress.mistakes,
+    radicalMistakeSource(r.id),
+    r.chars,
+  ).length;
 
   return (
-    <main className="app page-frame lesson-page radicals-page">
-      <header className="lesson-head">
-        <LessonToolbar to={radicalsPath}>{t.radicals}</LessonToolbar>
-        <p className="lesson-kicker">{t.radicalLabel}</p>
-        <h1>
-          <span lang="zh-Hans">{r.form}</span> ·{' '}
-          <span lang="zh-Latn">{r.py}</span>
-        </h1>
-        <div className="lesson-overview">
-          <span className="lesson-counts">
-            <WriteIcon name="book" className="lesson-icon" />
-            <span lang="zh-Hans">{r.name}</span>&nbsp;·&nbsp;{r.en}
-          </span>
-          <div className="lesson-summary-progress">
-            <span>{t.radicalProgress}</span>
+    <main className="app page-frame radical-screen radical-overview">
+      <RadicalHeader
+        view="overview"
+        radical={r}
+        back={{ to: radicalsPath, children: t.radicals }}
+      >
+        <div className="radical-study">
+          <Link
+            className="radical-btn radical-primary"
+            to={radicalCardsPath(r.id)}
+          >
+            <WriteIcon name="layers" />
+            {t.radicalCards.title}
+            <WriteIcon name="arrow" />
+          </Link>
+          <div className="radical-progress">
             <Meter value={passed} max={total} />
-            <span>{t.exercisesDone(passed, total)}</span>
+            {t.radicalExercisesDone(passed, total)}
           </div>
         </div>
-      </header>
-
-      <section className="lesson-section">
-        <h2>{t.radicalChars(r.chars.length)}</h2>
-        <div className="lesson-grid">
+      </RadicalHeader>
+      <section>
+        <div className="radical-section-head">
+          <h2>{t.radicalChars(chars.length)}</h2>
+          <Link
+            className="radical-btn radical-misses"
+            to={radicalMistakesPath(r.id)}
+            aria-label={mistakesLinkLabel(count)}
+          >
+            <WriteIcon name="restart" />
+            {t.classMistakes}
+            <span>{count}</span>
+            <WriteIcon name="chevron" />
+          </Link>
+        </div>
+        <div className="radical-grid">
           {r.chars.map((e) => (
             <LessonCharCard key={e.c} entry={e} best={best[e.c]}>
               <span className="radical-parts" lang="zh-Hans">
                 {decomposition(r, e)}
               </span>
-              {speechAvailable && (
-                <button
-                  type="button"
-                  className="radical-audio"
-                  lang="en"
-                  onClick={() => speakChinese(e.c)}
-                  aria-label={t.listenCharacter(e.c)}
-                >
-                  <WriteIcon name="volume" />
-                </button>
-              )}
+              <SpeakButton className="radical-audio" text={e.c} />
             </LessonCharCard>
           ))}
         </div>
       </section>
-
-      <section className="lesson-section">
+      <section>
         <h2>{t.exercisesLabel}</h2>
         <ExerciseGrid
-          columns={RADICAL_EXERCISES.length + 1}
-          tiles={[
-            // Flashcards first: practice only, so no stars.
-            {
-              key: 'cards',
-              to: radicalCardsPath(r.id),
-              title: t.radicalCards.title,
-              icon: 'layers',
-              hint: t.radicalCards.hint,
-              label: t.radicalCards.title,
-            },
-            ...lessonTiles({
-              exercises: RADICAL_EXERCISES,
-              results,
-              written,
-              totalChars: chars.length,
-              writeStart: copybookStart(progress, chars),
-              path: (ex) =>
-                ex === 'write'
-                  ? radicalWritePath(r.id)
-                  : radicalQuizPath(r.id, ex),
-            }),
-          ]}
-          mistakes={{
-            to: radicalMistakesPath(r.id),
-            // Characters, each once however often it was missed.
-            count: pendingItems(progress.mistakes, radicalMistakeSource(r.id))
-              .length,
-          }}
+          pictures
+          columns={RADICAL_EXERCISES.length}
+          tiles={lessonTiles({
+            exercises: RADICAL_EXERCISES,
+            results,
+            written,
+            totalChars: chars.length,
+            writeStart: copybookStart(progress, chars),
+            path: (ex) =>
+              ex === 'write'
+                ? radicalWritePath(r.id)
+                : radicalQuizPath(r.id, ex),
+            // The tiles are RADICAL_EXERCISES, so every one has a picture.
+            art: (ex) => (
+              <img alt="" src={illustrations[ex as RadicalExercise]} />
+            ),
+          })}
         />
       </section>
     </main>

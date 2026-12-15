@@ -37,45 +37,254 @@
   max-width: 220px;
 }
 
+/* The overview's title: the radical large on the left, its pinyin, name and meaning. */
+.radical-name {
+  position: relative;
+  padding-left: clamp(54px, 7vw, 86px);
+  font-family: var(--r-font);
+  font-size: clamp(16px, 1.8vw, 22px);
+}
+
+.radical-name h1 {
+  margin-bottom: 4px;
+  font-family: var(--r-pinyin);
+  font-size: clamp(34px, 4.4vw, 54px);
+}
+
+.radical-name h1 [lang='zh-Hans'] {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  border-right: 1px solid var(--r-edge);
+  color: var(--r-red);
+  font: 1.35em/1 var(--r-hanzi);
+}
+
+.radical-study,
+.radical-section-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 24px);
+}
+
+.radical-study {
+  margin-top: 8px;
+}
+
+.radical-progress {
+  width: clamp(132px, 16vw, 208px);
+  font-size: 15px;
+}
+
+.radical-progress .meter {
+  margin-bottom: 4px;
+}
+
+.radical-section-head {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.radical-overview .radical-misses {
+  padding-inline: 14px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+
+/* The number of characters waiting, as a badge. */
+.radical-misses span {
+  min-width: 1.65em;
+  border-radius: 20px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  line-height: 1.65;
+  text-align: center;
+}
+
+/* The character cards: lesson cards (widgets/lesson-cards) in the radical's colours, seven
+   to a row on a wide screen, with the parts line (讠 + 兑 → 说) at the bottom. */
+.radical-grid {
+  --lesson-line: var(--r-edge);
+  --lesson-brown: var(--r-sub);
+  --lesson-red: var(--r-red);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 12px);
+  container-type: inline-size;
+}
+
+.radical-grid .lesson-card {
+  grid-template-rows: auto auto 1fr auto;
+  gap: 3px;
+  min-height: 0;
+  padding: 10px 5px;
+  border-color: var(--r-edge);
+  border-radius: var(--r-radius);
+  background: var(--r-paper);
+  box-shadow: none;
+}
+
+.radical-grid .lesson-c {
+  font: clamp(36px, 4vw, 48px)/1.07 var(--r-hanzi);
+}
+
+.radical-grid .lesson-card .lesson-py {
+  font-size: clamp(16px, 1.7vw, 20px);
+}
+
+.radical-grid .lesson-card .lesson-en {
+  font-size: clamp(13px, 1.3vw, 16px);
+  text-wrap: balance;
+}
+
+/* Copybook stars top-left; the play button takes the top-right corner. */
+.radical-grid .lesson-stars {
+  right: auto;
+  left: 5px;
+  font-size: 10px;
+}
+
 .radical-parts {
-  color: var(--lesson-brown);
-  font-size: clamp(12px, 1.8cqi, 16px);
+  grid-row: 4;
+  color: var(--r-sub);
+  font: clamp(14px, 1.45vw, 18px)/1.25 var(--r-hanzi);
   white-space: nowrap;
 }
 
-/* Wider character cards than a topic lesson's: the parts line (讠 + 兑 → 说) and longer
-   meanings fit without crowding. */
-.radicals-page .lesson-grid {
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(100%, max(96px, 17cqi)), 1fr)
-  );
+/* The radical itself, first in the line, in red. */
+.radical-parts::first-letter {
+  color: var(--r-red);
+  font-weight: bold;
 }
 
-/* Play button in the card's top-left corner (the copybook stars sit top-right). */
-.radical-audio {
+.radical-grid .radical-audio {
   position: absolute;
-  top: 6px;
-  left: 6px;
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--lesson-brown);
-  cursor: pointer;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border-color: transparent;
+  color: var(--r-sub);
+  font-size: 16px;
 }
 
-.radical-audio:hover,
-.radical-audio:focus-visible {
-  border-color: currentColor;
-  color: var(--lesson-red);
+/* Exercise tiles (widgets/exercise-grid, with pictures) in the radical's colours. */
+.radical-overview .class-action {
+  --class-muted: var(--r-sub);
+  border-color: var(--r-edge);
+  border-radius: var(--r-radius);
+  background: var(--r-paper);
+  font-size: clamp(15px, 1.6vw, 19px);
 }
 
-.radical-audio svg {
-  width: 18px;
-  height: 18px;
+.radical-overview .class-action:hover {
+  border-color: var(--r-red);
+}
+
+@media (max-width: 1000px) {
+  .radical-grid {
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  }
+
+  .radical-hero-overview::before {
+    left: 44%;
+  }
+}
+
+@media (max-width: 759px) {
+  .radical-hero-overview::before {
+    left: 46%;
+    background-position: 92% center;
+  }
+
+  .radical-study {
+    width: 100%;
+    gap: 12px;
+  }
+
+  /* Over the hero picture now, so it gets a backing of the hero colour. */
+  .radical-progress {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: 160px;
+    padding: 6px 9px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--r-hero) 92%, transparent);
+    font-size: 13px;
+  }
+
+  .radical-name {
+    padding-left: 45px;
+    font-size: 15px;
+  }
+
+  .radical-name h1 {
+    font-size: clamp(23px, 6.6vw, 33px);
+  }
+
+  .radical-section-head {
+    margin-bottom: 8px;
+  }
+
+  .radical-overview .radical-misses {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+
+  .radical-grid {
+    grid-template-columns: repeat(auto-fit, minmax(103px, 1fr));
+    gap: 7px;
+  }
+
+  .radical-grid .lesson-card {
+    padding: 9px 3px;
+  }
+
+  .radical-grid .radical-audio {
+    height: 40px;
+    font-size: 15px;
+  }
+
+  .radical-overview .class-action-hint {
+    font-size: 12px;
+  }
+}
+
+/* Small phones: the buttons drop their decorative icons to keep to one line. */
+@media (max-width: 420px) {
+  .radical-misses .write-icon-chevron,
+  .radical-study .write-icon-arrow {
+    display: none;
+  }
+
+  .radical-grid .lesson-stars {
+    top: 2px;
+    left: 4px;
+    font-size: 8px;
+  }
+
+  .radical-hero-overview::before {
+    left: 54%;
+  }
+}
+
+@media (max-width: 370px) {
+  .radical-misses .write-icon-restart {
+    display: none;
+  }
+
+  .radical-study {
+    gap: 4px;
+  }
+
+  .radical-progress {
+    padding: 5px;
+    font-size: 12px;
+  }
+
+  .radical-screen .radical-section-head h2 {
+    font-size: 19px;
+  }
 }

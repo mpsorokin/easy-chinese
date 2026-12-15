@@ -15,6 +15,7 @@ export type RadicalChar = HskChar & {
 export type Radical = {
   id: string; // ASCII id used in URLs and storage keys: 'yan'
   form: string; // the radical as written inside characters: 讠
+  leadingStrokes: number; // strokes of the component at the start of each character
   full: string; // the full character it comes from: 言
   name: string; // its Chinese name: 言字旁
   py: string; // pinyin of the name

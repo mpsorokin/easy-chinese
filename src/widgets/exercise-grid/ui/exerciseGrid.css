@@ -151,6 +151,45 @@ a.class-action-mistakes {
   white-space: nowrap;
 }
 
+/* Pictures: the tile's art on top, the title and stars centred under it (radicals). */
+.exercise-grid-pictures .class-action {
+  grid-template:
+    'art' auto
+    'title' 1fr
+    'stars' auto / 1fr;
+  gap: 6px;
+  padding: 10px 6px 12px;
+  text-align: center;
+}
+
+.exercise-grid-pictures .class-action-icon {
+  display: none;
+}
+
+.exercise-grid-pictures .class-action img {
+  grid-area: art;
+  width: 100%;
+  height: clamp(54px, 6.2vw, 76px);
+  object-fit: contain;
+}
+
+.exercise-grid-pictures .class-action-title {
+  align-self: start;
+}
+
+.exercise-grid-pictures .class-action-stars {
+  justify-content: center;
+  gap: 4px;
+  font-size: 17px;
+}
+
+/* Empty stars as outlines, so a row of them stays light under a picture. */
+.exercise-grid-pictures .class-action-stars span:not(.is-filled) {
+  -webkit-text-stroke: 1px var(--class-muted, var(--muted));
+  color: transparent;
+  opacity: 0.8;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .class-action {
     transition: none;
@@ -168,5 +207,28 @@ a.class-action-mistakes {
 
   .class-exercise-grid-three {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Two to a row: with an odd number of tiles the last row would have a gap, so the first
+   tile (for radicals, writing) takes the whole row, its picture beside the title. */
+@container exercise-grid (max-width: 589px) {
+  .exercise-grid-pictures .class-action:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    grid-template:
+      'art title' auto
+      'art stars' auto / 36% 1fr;
+    column-gap: 16px;
+    text-align: left;
+  }
+
+  .exercise-grid-pictures
+    .class-action:first-child:nth-last-child(odd)
+    .class-action-stars {
+    justify-content: flex-start;
+  }
+
+  .exercise-grid-pictures .class-action:first-child:nth-last-child(odd) img {
+    object-position: right;
   }
 }

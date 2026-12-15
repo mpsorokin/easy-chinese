@@ -13,12 +13,12 @@ import {
   radicalById,
 } from '@/entities/radical/index.ts';
 import type { Radical, RadicalChar } from '@/entities/radical/index.ts';
-import { QuizHeader } from '@/widgets/quiz/index.ts';
-import { Meter, WriteIcon } from '@/shared/ui/index.ts';
+import { RadicalHeader } from '@/widgets/radical-header/index.ts';
+import { Meter, SpeakButton } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { canSpeak, shuffle, speakChinese } from '@/shared/lib/index.ts';
+import { shuffle } from '@/shared/lib/index.ts';
 import {
-  pendingItems,
+  pendingEntries,
   radicalMistakeSource,
   useProgress,
 } from '@/entities/practice/index.ts';
@@ -29,7 +29,7 @@ import {
   radicalsPath,
 } from '@/shared/config/index.ts';
 import { reshuffled } from '@/pages/radical-cards/model/order.ts';
-import '@/shared/ui/quiz.css';
+import CharacterGrid from '@/pages/radical-cards/ui/CharacterGrid.tsx';
 import '@/pages/radical-cards/ui/radicalCards.css';
 
 // A horizontal swipe on the card longer than this moves to the next or previous card.
@@ -103,16 +103,11 @@ function Examples({ entry }: { entry: RadicalChar }) {
               </span>
               {english && <span className="radical-example-en">{ex.en}</span>}
             </span>
-            {canSpeak() && (
-              <button
-                type="button"
-                className="quiz-option-speaker radical-example-play"
-                onClick={() => speakChinese(ex.zh)}
-                aria-label={t.radicalCards.listenSentence(ex.zh)}
-              >
-                <WriteIcon name="volume" />
-              </button>
-            )}
+            <SpeakButton
+              className="radical-audio"
+              text={ex.zh}
+              label={t.radicalCards.listenSentence(ex.zh)}
+            />
           </li>
         ))}
       </ul>
@@ -174,15 +169,19 @@ function RadicalCards({
   }, [go, index, flipped]);
 
   return (
-    <main className="app page-frame quiz-page radical-cards-page">
-      <QuizHeader title={title} back={back} exitLabel={exitLabel} />
-
-      <div className="radical-cards">
-        <div className="quiz-top">
+    <main className="app page-frame radical-screen radical-cards-page">
+      <RadicalHeader
+        view="cards"
+        radical={r}
+        title={title}
+        back={{ to: back, children: exitLabel }}
+      >
+        <div className="radical-deck-progress">
           <Meter value={index + 1} max={total} />
           <span>{t.stepOfTotal(index + 1, total)}</span>
         </div>
-
+      </RadicalHeader>
+      <div className={'radical-cards' + (flipped ? ' is-open' : '')}>
         <div className={'radical-flashcard' + (flipped ? ' is-flipped' : '')}>
           <button
             type="button"
@@ -253,12 +252,7 @@ function RadicalCards({
                 {/* Filled only when turned, so the meaning never shows through. */}
                 {flipped && (
                   <>
-                    <span
-                      className="radical-flashcard-char-small"
-                      lang="zh-Hans"
-                    >
-                      {entry.c}
-                    </span>
+                    <CharacterGrid c={entry.c} leading={r.leadingStrokes} />
                     <span className="radical-flashcard-py" lang="zh-Latn">
                       {entry.py}
                     </span>
@@ -271,22 +265,11 @@ function RadicalCards({
               </span>
             </span>
           </button>
-          {canSpeak() && (
-            <button
-              type="button"
-              className="quiz-speak"
-              onClick={() => speakChinese(entry.c)}
-              aria-label={t.listenCharacter(entry.c)}
-            >
-              <WriteIcon name="volume" />
-            </button>
-          )}
-        </div>
 
-        <div className="radical-cards-actions">
+          <SpeakButton className="radical-audio" text={entry.c} />
           <button
             type="button"
-            className="btn"
+            className="radical-hint"
             aria-pressed={pinyinShown}
             disabled={flipped}
             onClick={() => setPinyinShown((s) => !s)}
@@ -295,19 +278,12 @@ function RadicalCards({
               ? t.radicalCards.hidePinyin
               : t.radicalCards.showPinyin}
           </button>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => setFlipped((f) => !f)}
-          >
-            {t.radicalCards.flipButton}
-          </button>
         </div>
-
+        {flipped && <Examples key={entry.c} entry={entry} />}
         <div className="radical-cards-actions">
           <button
             type="button"
-            className="btn"
+            className="radical-btn"
             onClick={() => go(index - 1)}
             disabled={index === 0}
           >
@@ -315,28 +291,29 @@ function RadicalCards({
           </button>
           <button
             type="button"
-            className="btn primary"
+            className="radical-btn"
+            onClick={() => setFlipped((f) => !f)}
+          >
+            {t.radicalCards.flipButton}
+          </button>
+          <button
+            type="button"
+            className="radical-btn radical-primary"
             onClick={last ? again : () => go(index + 1)}
           >
             {last ? t.again : t.nextArrow}
           </button>
         </div>
-
-        {/* Below the buttons, so they stay put when the card turns. */}
-        {flipped && <Examples key={entry.c} entry={entry} />}
       </div>
     </main>
   );
 }
 
-// The radical's characters waiting in its mistakes, in card order.
+// The radical's characters waiting in its mistakes (the cards shuffle them anyway).
 function useMistakeChars(r: Radical | undefined) {
   const { progress } = useProgress();
   if (!r) return [];
-  const pending = new Set(
-    pendingItems(progress.mistakes, radicalMistakeSource(r.id)),
-  );
-  return r.chars.filter(({ c }) => pending.has(c));
+  return pendingEntries(progress.mistakes, radicalMistakeSource(r.id), r.chars);
 }
 
 // '/radicals/<id>/cards': flashcards over a radical's characters in a random order;
@@ -353,7 +330,7 @@ export default function RadicalCardsPage() {
         key={r.id}
         r={r}
         chars={r.chars}
-        title={`${t.radicalLabel} ${r.form} · ${t.radicalCards.title}`}
+        title={t.radicalCards.title}
         back={radicalPath(r.id)}
         exitLabel={t.radicalBack}
       />
@@ -365,7 +342,7 @@ export default function RadicalCardsPage() {
       key={`${r.id}:${MISTAKES_ONLY}`}
       r={r}
       chars={mistakeChars}
-      title={`${t.radicalLabel} ${r.form} · ${t.mistakes.cardsTitle}`}
+      title={t.mistakes.cardsTitle}
       back={back}
       exitLabel={t.classMistakes}
     />

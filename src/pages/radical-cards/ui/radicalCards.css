@@ -1,34 +1,58 @@
-.radical-cards {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(12px, 3.2vw, 20px);
+/* The flashcards of a radical: the hero with the deck's progress, the card (and once it is
+   turned, the example sentences beside it on a wide screen), then Previous, Flip, Next. */
+.radical-hero-cards h1 {
+  max-width: max(175px, 52%);
+  text-wrap: balance;
 }
 
-/* The card: a flip button the size of the card, and the quiz's play button in its corner. */
+.radical-deck-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  width: min(38%, 390px);
+  font-size: clamp(15px, 1.7vw, 20px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.radical-deck-progress .meter {
+  flex: 1;
+}
+
+.radical-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--r-gap);
+}
+
+/* The card: a flip button the size of the card, both faces in one grid cell so the card
+   is as tall as the taller face. */
 .radical-flashcard {
   position: relative;
   perspective: 1400px;
+  width: 100%;
+  max-width: 680px;
+  justify-self: center;
 }
 
 .radical-flashcard-flip {
-  display: block;
+  display: grid;
   width: 100%;
+  height: 100%;
   padding: 0;
   border: 0;
-  border-radius: clamp(18px, 4.6vw, 30px);
+  border-radius: var(--r-radius);
   background: none;
-  color: inherit;
-  font: inherit;
   cursor: pointer;
   touch-action: pan-y;
-  -webkit-tap-highlight-color: transparent;
 }
 
-/* Both faces share one grid cell, so the card is as tall as the taller face. */
 .radical-flashcard-inner {
   display: grid;
+  width: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
 }
 
 .radical-flashcard.is-flipped .radical-flashcard-inner {
@@ -36,54 +60,75 @@
 }
 
 .radical-flashcard-face {
+  position: relative;
   display: grid;
-  grid-area: 1 / 1;
-  min-height: clamp(240px, 66vw, 360px);
+  grid-area: 1/1;
+  min-height: clamp(392px, 38vw, 480px);
   align-content: center;
   justify-items: center;
-  gap: clamp(4px, 1.2vw, 8px);
-  padding: clamp(20px, 5vw, 32px) max(53px, 12%) clamp(36px, 9vw, 48px);
-  border: 1px solid var(--quiz-edge);
-  border-radius: clamp(18px, 4.6vw, 30px);
-  background:
-    url('../../../shared/art/lesson/level/hills.webp') left bottom 10% / 35%
-      auto no-repeat,
-    var(--quiz-surface);
-  box-shadow: var(--quiz-shadow);
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--r-edge);
+  border-radius: var(--r-radius);
+  background: var(--r-paper);
   backface-visibility: hidden;
   text-align: center;
 }
 
+/* Hills in the bottom-left corner, faint in the dark. */
+.radical-flashcard-face::before {
+  content: '';
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 38%;
+  height: 26%;
+  border-bottom-left-radius: inherit;
+  pointer-events: none;
+  background: url('../../../shared/art/lesson/level/hills.webp') left
+    bottom/contain no-repeat;
+  opacity: 0.7;
+}
+
+[data-theme='dark'] .radical-flashcard-face::before {
+  opacity: 0.18;
+}
+
 .radical-flashcard-back {
-  border-color: color-mix(in srgb, var(--quiz-accent) 35%, var(--quiz-edge));
   transform: rotateY(180deg);
 }
 
 .radical-flashcard-char,
 .radical-flashcard-char-small,
 .radical-flashcard-parts {
-  font-family:
-    'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  font-family: var(--r-hanzi);
 }
 
 .radical-flashcard-char {
-  font-size: clamp(84px, 28vw, 150px);
-  font-weight: 650;
+  font-size: clamp(128px, 16vw, 196px);
   line-height: 1.1;
 }
 
+/* The turned card's character in its practice square (CharacterGrid.tsx). */
 .radical-flashcard-char-small {
-  color: var(--quiz-muted);
-  font-size: clamp(34px, 10vw, 52px);
-  font-weight: 600;
-  line-height: 1.1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1em;
+  aspect-ratio: 1;
+  border: 1px solid var(--r-edge);
+  font-size: clamp(174px, 18vw, 232px);
+}
+
+.radical-flashcard-char-small svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .radical-flashcard-py {
-  color: var(--quiz-accent);
-  font-size: clamp(20px, 5.6vw, 30px);
-  font-weight: 560;
-  line-height: 1.25;
+  font: bold clamp(28px, 3vw, 40px)/1.1 var(--r-pinyin);
+  color: var(--r-red);
 }
 
 .radical-flashcard-py.is-hidden {
@@ -91,105 +136,180 @@
 }
 
 .radical-flashcard-en {
-  max-width: 100%;
-  font-size: clamp(20px, 5.6vw, 32px);
-  font-weight: 600;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  font: bold clamp(22px, 2.4vw, 32px)/1.15 var(--r-font);
+  text-wrap: balance;
 }
 
 .radical-flashcard-parts {
-  margin-top: 6px;
-  padding: 4px 12px;
+  background: color-mix(in srgb, var(--r-edge) 34%, var(--r-paper));
+  font-size: clamp(18px, 2vw, 24px);
+  padding: 4px 16px;
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-  font-size: clamp(14px, 3.6vw, 18px);
-  white-space: nowrap;
+  z-index: 1;
 }
 
 .radical-flashcard-tap {
   position: absolute;
-  bottom: clamp(12px, 3vw, 18px);
-  left: 0;
-  right: 0;
-  color: var(--quiz-muted);
-  font-size: clamp(12px, 3vw, 14px);
-  opacity: 0.8;
+  bottom: 18px;
+  color: var(--r-sub);
 }
 
-/* The face is positioned for the hint above; the play button sits over both faces. */
-.radical-flashcard-front {
-  position: relative;
-}
-
-.radical-flashcard .quiz-speak {
+/* The play button top-right and the pinyin hint top-left, over both faces. */
+.radical-flashcard .radical-audio,
+.radical-hint {
+  position: absolute;
+  top: 14px;
+  right: 14px;
   z-index: 1;
 }
 
-.radical-cards-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 3.1vw, 18px);
-}
-
-.radical-cards-actions .btn {
-  min-height: clamp(48px, 13vw, 60px);
-  border-radius: clamp(14px, 3.6vw, 20px);
-  font-size: clamp(15px, 4vw, 19px);
+.radical-hint {
+  left: 14px;
+  right: auto;
+  min-height: 44px;
+  background: transparent;
+  color: var(--r-red);
+  border: 1px solid var(--r-edge);
+  border-radius: 24px;
+  padding: 6px 14px;
   font-weight: 600;
 }
 
-.radical-cards-actions .btn[aria-pressed='true'] {
-  border-color: var(--quiz-accent);
-  color: var(--quiz-accent);
+.radical-hint[aria-pressed='true'] {
+  background: var(--accent-soft);
 }
 
-.radical-cards-actions .btn:disabled {
-  cursor: default;
-  opacity: 0.45;
+/* Turned, the back shows the pinyin anyway. */
+.radical-hint:disabled {
+  visibility: hidden;
 }
 
-/* Example sentences under the turned card: one row each, with its play button. */
-/* The heading, then the Pinyin and English switches on the right. */
+/* Previous at the start, Flip in the middle and Next at the end of the row. */
+.radical-cards-actions {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.radical-cards-actions .radical-btn {
+  min-width: min(100%, 184px);
+  min-height: 50px;
+}
+
+.radical-cards-actions button:first-child {
+  justify-self: start;
+}
+
+.radical-cards-actions button:nth-child(2) {
+  justify-self: center;
+}
+
+.radical-cards-actions button:last-child {
+  justify-self: end;
+}
+
+/* Example sentences: a heading with the Pinyin and English switches, then a row each. */
+.radical-examples {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--r-edge);
+  border-radius: var(--r-radius);
+  background: var(--r-paper);
+  padding: 0 clamp(16px, 2vw, 26px);
+}
+
 .radical-examples-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 4px 4px 10px;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 10px 0;
 }
 
-.radical-examples h2 {
-  margin: 0 auto 0 0;
-  color: var(--quiz-muted);
-  font-size: clamp(14px, 3.4vw, 17px);
-  font-weight: 600;
+.radical-examples-head h2 {
+  margin-right: auto;
 }
 
 .radical-examples-toggle {
-  min-height: 36px;
-  padding: 0 14px;
-  border: 1px solid var(--quiz-edge);
-  border-radius: var(--radius-pill);
-  background: var(--quiz-surface);
-  box-shadow: var(--quiz-shadow);
-  color: var(--quiz-muted);
-  font: inherit;
-  font-size: clamp(13px, 3.4vw, 15px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   font-weight: 600;
-  cursor: pointer;
+  font-size: clamp(14px, 1.4vw, 17px);
 }
 
-.radical-examples-toggle[aria-pressed='true'] {
-  border-color: var(--quiz-accent);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+/* The switch itself, drawn after the label: a knob on a track. */
+.radical-examples-toggle::after {
+  content: '';
+  width: 42px;
+  height: 24px;
+  border-radius: 20px;
+  background: radial-gradient(
+      circle at 12px 50%,
+      var(--r-switch-knob) 8px,
+      transparent 9px
+    )
+    var(--r-switch);
 }
 
-@media (hover: hover) {
-  .radical-examples-toggle:hover {
-    border-color: var(--quiz-accent);
-  }
+.radical-examples-toggle[aria-pressed='true']::after {
+  background: radial-gradient(
+      circle at 30px 50%,
+      var(--r-switch-knob) 8px,
+      transparent 9px
+    )
+    var(--accent-fill);
+}
+
+.radical-examples ul {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.radical-examples li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--r-edge);
+  padding: 14px 0;
+}
+
+.radical-example-text {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.radical-examples .radical-audio {
+  flex: none;
+}
+
+.radical-example-zh {
+  font: clamp(27px, 3vw, 38px)/1.3 var(--r-hanzi);
+  overflow-wrap: anywhere;
+}
+
+/* Only the card's character is underlined, in red. */
+.radical-example-word {
+  color: var(--r-red);
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+.radical-example-en {
+  font-size: clamp(16px, 1.6vw, 20px);
+  overflow-wrap: anywhere;
+  color: var(--r-sub);
 }
 
 /* Pinyin above each character, as in the course dialogues. The room for it is added
@@ -212,7 +332,7 @@
 }
 
 .radical-example-zh rt {
-  color: var(--quiz-accent);
+  color: var(--r-red);
   font-family: system-ui, sans-serif;
   font-size: max(12px, 0.48em);
   font-weight: 600;
@@ -221,75 +341,196 @@
   padding-inline: 0.12em;
 }
 
-.radical-examples ul {
-  display: grid;
-  gap: clamp(8px, 2.4vw, 12px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Wide: the turned card and its examples side by side. */
+@media (min-width: 850px) {
+  .radical-cards.is-open {
+    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+  }
 }
 
-.radical-examples li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(44px, 11vw, 52px);
-  align-items: center;
-  gap: 10px;
-  padding: 10px 10px 10px clamp(14px, 3.6vw, 20px);
-  border: 1px solid var(--quiz-edge);
-  border-radius: clamp(14px, 3.6vw, 20px);
-  background: var(--quiz-surface);
-  box-shadow: var(--quiz-shadow);
+/* Narrow: everything in one column, the buttons stuck to the bottom of the screen. */
+@media (max-width: 849px) {
+  .radical-deck-progress {
+    width: 46%;
+    min-width: 140px;
+    margin-top: 4px;
+  }
+
+  .radical-flashcard {
+    max-width: none;
+  }
+
+  .radical-flashcard-face {
+    min-height: clamp(270px, 48vw, 340px);
+    gap: 6px;
+    padding: 14px;
+  }
+
+  .radical-flashcard-char-small {
+    font-size: clamp(116px, 23vw, 158px);
+  }
+
+  .radical-flashcard-py {
+    font-size: 26px;
+  }
+
+  .radical-flashcard-en {
+    font-size: 22px;
+  }
+
+  .radical-flashcard .radical-audio,
+  .radical-hint {
+    top: 9px;
+    right: 9px;
+  }
+
+  .radical-hint {
+    left: 9px;
+    right: auto;
+    font-size: 14px;
+  }
+
+  .radical-examples-head {
+    gap: 4px 12px;
+    padding: 4px 0;
+  }
+
+  .radical-examples li {
+    padding: 10px 0;
+    gap: 6px;
+  }
+
+  .radical-examples ul {
+    grid-auto-rows: auto;
+  }
+
+  .radical-examples {
+    padding-inline: 12px;
+  }
+
+  .radical-cards {
+    flex: 1;
+    grid-template-rows: 1fr auto;
+  }
+
+  .radical-cards.is-open {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .radical-cards:not(.is-open) .radical-flashcard-char {
+    font-size: clamp(128px, 38vw, 192px);
+  }
+
+  .radical-cards-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding: 6px 0 calc(8px + env(safe-area-inset-bottom));
+    background: var(--page-background);
+  }
+
+  .radical-cards-actions .radical-btn {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 2px;
+    min-height: 44px;
+  }
+
+  .radical-cards-page {
+    min-height: 100dvh;
+    padding-bottom: 0;
+  }
 }
 
-.radical-example-text {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
+@media (max-width: 620px) {
+  .radical-examples-head {
+    gap: 3px 9px;
+  }
+
+  .radical-examples-toggle {
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  .radical-examples-toggle::after {
+    width: 36px;
+    height: 22px;
+    background-position: -1px 0;
+  }
+
+  .radical-examples-toggle[aria-pressed='true']::after {
+    background-position: -5px 0;
+  }
+
+  .radical-examples-head h2 {
+    font-size: 20px;
+  }
+
+  .radical-example-zh {
+    font-size: 24px;
+  }
+
+  .radical-example-en {
+    font-size: 15px;
+  }
+
+  .radical-flashcard-face {
+    min-height: 248px;
+  }
+
+  .radical-cards-actions {
+    gap: 5px;
+  }
 }
 
-.radical-example-zh {
-  font-family:
-    'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
-  font-size: clamp(24px, 6.4vw, 32px);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
+@media (max-width: 370px) {
+  .radical-examples-head h2 {
+    width: 100%;
+    margin-top: 5px;
+  }
+
+  .radical-examples-head {
+    justify-content: space-between;
+  }
 }
 
-/* Only the card's character is underlined, in the accent colour. */
-.radical-example-word {
-  color: var(--quiz-accent);
-  font-weight: 650;
-  text-decoration: underline 2px var(--quiz-accent);
-  text-underline-offset: 5px;
-}
+/* A short laptop screen: tighter, so the card, the examples and the buttons fit. */
+@media (min-width: 850px) and (max-height: 820px) {
+  .radical-cards-page {
+    --r-gap: 12px;
+    padding-bottom: 12px;
+  }
 
-.radical-example-en {
-  color: var(--quiz-muted);
-  font-size: clamp(15px, 4vw, 18px);
-  overflow-wrap: anywhere;
-}
+  .radical-hero-cards {
+    min-height: 124px;
+    padding-block: 12px;
+    gap: 3px;
+  }
 
-.radical-example-play {
-  aspect-ratio: 1;
-  cursor: pointer;
-}
+  .radical-hero-cards h1 {
+    font-size: 42px;
+  }
 
-.radical-example-play svg {
-  width: 55%;
-  height: auto;
-}
+  .radical-flashcard-face {
+    min-height: 408px;
+    gap: 6px;
+    padding-block: 16px;
+  }
 
-[data-theme='dark'] .radical-flashcard-face {
-  background:
-    linear-gradient(270deg, transparent, var(--art-veil) 52%),
-    url('../../../shared/art/lesson/level/hills.webp') left bottom 10% / 35%
-      auto no-repeat,
-    var(--quiz-surface);
-}
+  .radical-flashcard-char-small {
+    font-size: 190px;
+  }
 
-@media (hover: hover) {
-  .radical-flashcard-flip:hover .radical-flashcard-face {
-    border-color: color-mix(in srgb, var(--quiz-accent) 55%, var(--quiz-edge));
+  .radical-examples li {
+    padding-block: 8px;
+  }
+
+  .radical-example-zh {
+    font-size: 30px;
+  }
+
+  .radical-example-en {
+    font-size: 17px;
   }
 }
 

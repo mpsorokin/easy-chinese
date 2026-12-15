@@ -91,14 +91,14 @@ export const t = {
   radicalsIntro:
     'Parts that many characters share. Learn one and a whole family of characters gets easier.',
   radicalLabel: 'Radical',
-  radicalProgress: 'Progress',
   radicalBack: 'Back to the radical',
   radicalChars: (n: number) => `Characters (${n})`,
   radicalCharCount: (n: number) => count(n, 'character'),
+  radicalExercisesDone: (done: number, total: number) =>
+    `${done}/${total} exercises`,
   radicalCards: {
     title: 'Flashcards',
-    hint: 'Flip through the characters',
-    flipButton: '↻ Flip',
+    flipButton: '↻ Flip card',
     tapToFlip: 'Tap to flip',
     showPinyin: 'Show pinyin',
     hidePinyin: 'Hide pinyin',
@@ -350,14 +350,18 @@ export const t = {
     emptyHint: 'Missed questions from lesson exercises will appear here.',
     rule: 'A correct answer clears one repetition. Missed items stay in your review queue.',
     drill: 'Work through mistakes',
-    drillChars: (n: number) => count(n, 'character'),
+    drillChars: (n: number) => count(n, 'character') + ' to review',
+    drillHint: 'Get every exercise right to clear a character.',
+    drillStart: 'Start',
+    drillEmpty:
+      'Characters you miss in the radical exercises will appear here.',
     drillRule:
       'Answer every exercise about a character to clear it. A wrong answer comes back until it is right.',
     drillProgress: (k: number, n: number) => `character ${k} of ${n}`,
     wordDone: (item: string) => `${item} worked through`,
     allDone: 'All mistakes worked through',
     cards: 'Flashcards',
-    cardsHint: 'Only the characters you missed',
+    cardsHint: 'Practice without clearing mistakes.',
     cardsTitle: 'Mistakes · Flashcards',
     worked: 'Worked through',
     modes: {
