@@ -129,6 +129,13 @@ export const radicalMistakesPath = (radical: string) =>
 // Flashcards over the radical's characters: practice only, no stars.
 export const radicalCardsPath = (radical: string) =>
   `${radicalPath(radical)}/cards`;
+// The same flashcards over only the characters waiting in the radical's mistakes.
+export const MISTAKES_ONLY = 'mistakes';
+export const radicalMistakeCardsPath = (radical: string) =>
+  `${radicalCardsPath(radical)}?${MISTAKES_ONLY}`;
+// Working through a radical's mistakes, one character at a time.
+export const radicalMistakeDrillPath = (radical: string) =>
+  `${radicalMistakesPath(radical)}/drill`;
 
 // My Classes: notes from classes with a teacher, and translation rounds over their words.
 export const classesPath = '/my-classes';

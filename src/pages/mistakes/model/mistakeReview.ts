@@ -15,6 +15,8 @@ import {
   mistakeModes,
   type Sessions,
   listenQuiz,
+  inScope,
+  pendingItems,
   pendingMistakes,
   pickQuiz,
   pinyinQuiz,
@@ -210,4 +212,28 @@ export function buildMistakesReview(
     }
   }
   return rounds.flat();
+}
+
+// The items of a scope already worked through and not waiting again, the latest first,
+// with their reading and meaning.
+export function reviewedItems(mistakes: Mistakes | undefined, scope: string) {
+  const pending = new Set(pendingItems(mistakes, scope));
+  const latest = new Map<string, Mistake>();
+  for (const entry of Object.values(mistakes ?? {})) {
+    const { item, reviewedAt, source } = entry;
+    if (
+      reviewedAt === undefined ||
+      pending.has(item) ||
+      !inScope(source, scope)
+    )
+      continue;
+    const saved = latest.get(item);
+    if (!saved || reviewedAt > saved.reviewedAt!) latest.set(item, entry);
+  }
+  return [...latest.values()]
+    .sort((a, b) => b.reviewedAt! - a.reviewedAt!)
+    .map((entry) => {
+      const word = entryWord(entry);
+      return { item: entry.item, pinyin: word?.py, meaning: word?.en };
+    });
 }

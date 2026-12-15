@@ -10,7 +10,7 @@ import type { Radical } from '@/entities/radical/index.ts';
 import {
   RADICAL_EXERCISES,
   exerciseSummary,
-  pendingMistakes,
+  pendingItems,
   radicalMistakeSource,
   useProgress,
 } from '@/entities/practice/index.ts';
@@ -173,10 +173,9 @@ function RadicalView({ r }: { r: Radical }) {
           ]}
           mistakes={{
             to: radicalMistakesPath(r.id),
-            count: pendingMistakes(
-              progress.mistakes,
-              radicalMistakeSource(r.id),
-            ).length,
+            // Characters, each once however often it was missed.
+            count: pendingItems(progress.mistakes, radicalMistakeSource(r.id))
+              .length,
           }}
         />
       </section>

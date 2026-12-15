@@ -12,6 +12,7 @@ import {
 } from '@/entities/practice/index.ts';
 import {
   buildMistakesReview,
+  reviewedItems,
   reviewRounds,
   reviewSummary,
 } from './mistakeReview.ts';
@@ -239,4 +240,28 @@ describe('reviewRounds', () => {
   it('offers nothing without mistakes or saved rounds', () => {
     expect(reviewRounds(new Map(), {}, 'class:1')).toEqual([]);
   });
+});
+
+it('lists the items worked through, the latest first, unless they wait again', () => {
+  const scope = 'radical:yan';
+  const at = (item: string, time: number, reviewedAt?: number) => ({
+    source: `${scope}:meaning`,
+    item,
+    reason: 'wrong' as const,
+    format: 'meaning' as const,
+    question: { ...choice(item), reveal: `${item} · py-${item} — en-${item}` },
+    at: time,
+    ...(reviewedAt !== undefined && { reviewedAt }),
+  });
+  const mistakes: Mistakes = {
+    'a:0': at('说', 1, 10),
+    'a:1': at('话', 2, 20),
+    'a:2': at('语', 3, 5),
+    'a:3': at('语', 4),
+    'a:4': { ...at('请', 1, 30), source: 'radical:shui:meaning' },
+  };
+  expect(reviewedItems(mistakes, scope)).toEqual([
+    { item: '话', pinyin: 'py-话', meaning: 'en-话' },
+    { item: '说', pinyin: 'py-说', meaning: 'en-说' },
+  ]);
 });

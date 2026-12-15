@@ -5,7 +5,15 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { yan } from '@/entities/radical/data/yan.ts';
 import { exampleSyllables } from '@/entities/radical/index.ts';
 import { seeded } from '@/shared/lib/testRng.ts';
-import { radicalCardsPath } from '@/shared/config/paths.ts';
+import {
+  radicalCardsPath,
+  radicalMistakeCardsPath,
+  radicalMistakesPath,
+} from '@/shared/config/paths.ts';
+import {
+  _resetProgressCache,
+  _seedProgress,
+} from '@/entities/practice/model/progressStore.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { reshuffled } from '@/pages/radical-cards/model/order.ts';
 import RadicalCardsPage from './RadicalCardsPage.tsx';
@@ -195,4 +203,60 @@ it('never starts a new round with the card the last one ended on', () => {
     expect(next[0]).not.toBe(order.at(-1));
     expect([...next].sort()).toEqual(order);
   }
+});
+
+function renderMistakeCards() {
+  const router = createMemoryRouter(
+    [
+      { path: '/radicals/:radical/cards', element: <RadicalCardsPage /> },
+      { path: '/radicals/:radical/mistakes', element: <p>mistakes</p> },
+    ],
+    { initialEntries: [radicalMistakeCardsPath(yan.id)] },
+  );
+  return { router, ...render(<RouterProvider router={router} />) };
+}
+
+const pending = (item: string, at: number) => ({
+  source: `radical:${yan.id}:meaning`,
+  item,
+  reason: 'wrong' as const,
+  format: 'meaning' as const,
+  question: {
+    kind: 'choice' as const,
+    prompt: item,
+    options: ['a', 'b', 'c', 'd'],
+    answer: 0,
+    reveal: item,
+    item,
+  },
+  at,
+});
+
+it('flips through only the characters waiting in the mistakes', () => {
+  localStorage.clear();
+  _resetProgressCache();
+  const [first, second] = yan.chars;
+  _seedProgress({
+    mistakes: {
+      'a:0': pending(first!.c, 1),
+      'a:1': pending(second!.c, 2),
+      'a:2': { ...pending(yan.chars[2]!.c, 3), reviewedAt: 4 },
+    },
+  });
+  renderMistakeCards();
+  expect(screen.getByText(t.stepOfTotal(1, 2))).toBeTruthy();
+  const seen = [current().c];
+  next();
+  seen.push(current().c);
+  expect(seen.sort()).toEqual([first!.c, second!.c].sort());
+  expect(
+    screen.getByRole('link', { name: t.classMistakes }).getAttribute('href'),
+  ).toBe(radicalMistakesPath(yan.id));
+});
+
+it('sends an empty mistakes deck back to the mistakes page', () => {
+  localStorage.clear();
+  _resetProgressCache();
+  const { router } = renderMistakeCards();
+  expect(router.state.location.pathname).toBe(radicalMistakesPath(yan.id));
 });

@@ -73,6 +73,37 @@ export function pendingMistakes(mistakes?: Mistakes, scope?: string) {
   );
 }
 
+// The radical a source belongs to: 'radical:yan' out of 'radical:yan:meaning'.
+const radicalScope = (source: string) =>
+  new RegExp(`^${radicalMistakeSource('')}[^:]+`).exec(source)?.[0];
+
+// The items still to review in a scope, each once, the longest waiting first.
+export function pendingItems(mistakes: Mistakes | undefined, scope: string) {
+  const first = new Map<string, number>();
+  for (const [, { item, at }] of pendingMistakes(mistakes, scope))
+    first.set(item, Math.min(first.get(item) ?? at, at));
+  return [...first].sort((a, b) => a[1] - b[1]).map(([item]) => item);
+}
+
+// Closes every pending entry of one item in a scope.
+export function markItemReviewed(
+  mistakes: Mistakes | undefined,
+  scope: string,
+  item: string,
+  at: number,
+): Mistakes | undefined {
+  const open = pendingMistakes(mistakes, scope).filter(
+    ([, entry]) => entry.item === item,
+  );
+  if (!open.length) return mistakes;
+  return {
+    ...mistakes,
+    ...Object.fromEntries(
+      open.map(([id, entry]) => [id, { ...entry, reviewedAt: at }]),
+    ),
+  };
+}
+
 export function recordMistake(
   mistakes: Mistakes | undefined,
   q: Question,
@@ -96,6 +127,13 @@ export function recordMistake(
       ? q.cells.join('')
       : undefined);
   if (!isTarget(item)) return mistakes;
+  // A radical's character waits in its pile once: a new miss of it adds nothing.
+  const radical = radicalScope(source);
+  if (
+    radical &&
+    pendingMistakes(mistakes, radical).some(([, entry]) => entry.item === item)
+  )
+    return mistakes;
   return {
     ...mistakes,
     [id]: {

@@ -3,6 +3,7 @@ export { default as BackLink } from './BackLink.tsx';
 export { default as CanvasCell } from './CanvasCell.tsx';
 export { default as Meter } from './Meter.tsx';
 export { default as Seg } from './Seg.tsx';
+export { default as Toast } from './Toast.tsx';
 export { default as WriteIcon } from './WriteIcon.tsx';
 export * from './useElementSize.ts';
 export * from './useModalDialog.ts';

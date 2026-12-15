@@ -49,6 +49,7 @@ export default function QuizRunner({
   manualNext = false,
   canAddToMistakes = false,
   onRevealComplete,
+  onComplete,
 }: {
   questions: Question[];
   roundId?: string;
@@ -68,6 +69,9 @@ export default function QuizRunner({
   manualNext?: boolean;
   canAddToMistakes?: boolean;
   onRevealComplete?: (answers: Answer[]) => void;
+  // Called once past the last question, in place of the result screen. The parent may
+  // insert questions after the current one from onAnswer (a retry): answers stay aligned.
+  onComplete?: () => void;
 }) {
   const [i, setI] = useState(initialAnswers.length - (pendingReveal ? 1 : 0));
   const submitted = useRef(initialAnswers.length);
@@ -128,6 +132,14 @@ export default function QuizRunner({
     return () => clearTimeout(id);
   }, [current, manualNext, goNext]);
 
+  const completed = useRef(false);
+  useEffect(() => {
+    if (q || !onComplete || completed.current) return;
+    completed.current = true;
+    onComplete();
+  }, [q, onComplete]);
+
+  if (!q && onComplete) return null;
   if (!q)
     return (
       <QuizResult

@@ -349,6 +349,17 @@ export const t = {
     empty: 'Nothing to review',
     emptyHint: 'Missed questions from lesson exercises will appear here.',
     rule: 'A correct answer clears one repetition. Missed items stay in your review queue.',
+    drill: 'Work through mistakes',
+    drillChars: (n: number) => count(n, 'character'),
+    drillRule:
+      'Answer every exercise about a character to clear it. A wrong answer comes back until it is right.',
+    drillProgress: (k: number, n: number) => `character ${k} of ${n}`,
+    wordDone: (item: string) => `${item} worked through`,
+    allDone: 'All mistakes worked through',
+    cards: 'Flashcards',
+    cardsHint: 'Only the characters you missed',
+    cardsTitle: 'Mistakes · Flashcards',
+    worked: 'Worked through',
     modes: {
       mixed: 'Mixed review',
       meaning: 'Meaning and translation',

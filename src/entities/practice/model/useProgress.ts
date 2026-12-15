@@ -18,7 +18,10 @@ import type {
   RoundResult,
   PracticeKind,
 } from '@/entities/practice/model/progress.ts';
-import { recordMistake } from '@/entities/practice/model/mistakes.ts';
+import {
+  markItemReviewed,
+  recordMistake,
+} from '@/entities/practice/model/mistakes.ts';
 import type { Question } from '@/entities/practice/model/types.ts';
 import type { ExerciseId } from '@/entities/practice/model/types.ts';
 import type { Grade } from '@/entities/practice/model/grading.ts';
@@ -112,6 +115,17 @@ export function saveStoryRead(key: string) {
       xp: p.journey?.[key] ? 0 : XP.story,
     }),
   );
+}
+
+// One item of a mistakes pile worked through: all its pending entries close.
+export function saveItemReviewed(scope: string, item: string) {
+  const now = Date.now();
+  updateProgress((progress) => {
+    const mistakes = markItemReviewed(progress.mistakes, scope, item, now);
+    return mistakes === progress.mistakes
+      ? progress
+      : { ...progress, mistakes };
+  });
 }
 
 // The best score of a class or story practice round.

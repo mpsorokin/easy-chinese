@@ -152,3 +152,34 @@ it('marks the card done when every exercise has passed', () => {
   expect(link.className).toContain('done');
   expect(screen.getByText(t.exercisesDone(5, 5))).toBeTruthy();
 });
+
+it('counts the characters waiting in the mistakes, each once', () => {
+  const entry = (item: string, at: number) => ({
+    source: `radical:${yan.id}:meaning`,
+    item,
+    reason: 'wrong' as const,
+    format: 'meaning' as const,
+    question: {
+      kind: 'choice' as const,
+      prompt: item,
+      options: ['a', 'b', 'c', 'd'],
+      answer: 0,
+      reveal: item,
+      item,
+    },
+    at,
+  });
+  _seedProgress({
+    mistakes: {
+      'a:0': entry('说', 1),
+      'b:0': entry('说', 2),
+      'b:1': entry('话', 3),
+    },
+  });
+  renderRadicals(radicalPath(yan.id));
+  expect(
+    screen.getByRole('link', {
+      name: `${t.classMistakes}: ${t.mistakes.pending(2)}`,
+    }),
+  ).toBeTruthy();
+});

@@ -21,12 +21,16 @@ import {
   classPath,
   fromJourney,
   missingStoryPath,
+  radicalMistakeCardsPath,
+  radicalMistakeDrillPath,
   radicalMistakesPath,
   radicalPath,
   radicalsPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import Mistakes from '@/pages/mistakes/ui/Mistakes.tsx';
+import RadicalMistakeDrill from '@/pages/mistakes/ui/RadicalMistakeDrill.tsx';
+import MistakesList from '@/pages/mistakes/ui/MistakesList.tsx';
 
 export default function MistakesPage() {
   const journey = fromJourney(useLocation().search);
@@ -73,20 +77,28 @@ export function StoryMistakesPage() {
   );
 }
 
-// The review of the mistakes made in one radical's quizzes.
+// The mistakes made in one radical's quizzes: the pile, worked through one character at
+// a time ('drill'). The review modes of classes and stories are not offered here.
 export function RadicalMistakesPage() {
   const { radical: id, format } = useParams();
   const r = radicalById(id);
   if (!r) return <Navigate to={radicalsPath} replace />;
+  const path = radicalMistakesPath(r.id);
+  if (format === 'drill') return <RadicalMistakeDrill key={r.id} r={r} />;
+  if (format !== undefined) return <Navigate to={path} replace />;
   return (
-    <Mistakes
-      format={format}
+    <MistakesList
+      key={path}
       scope={{
         source: radicalMistakeSource(r.id),
         session: `radical-${r.id}`,
-        path: radicalMistakesPath(r.id),
+        path,
         back: { to: radicalPath(r.id), children: t.radicalBack },
         context: `${t.radicalLabel} ${r.form}`,
+        drill: {
+          to: radicalMistakeDrillPath(r.id),
+          cards: radicalMistakeCardsPath(r.id),
+        },
       }}
     />
   );

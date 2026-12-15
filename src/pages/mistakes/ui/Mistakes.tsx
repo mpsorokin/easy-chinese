@@ -23,6 +23,9 @@ export type MistakesScope = {
   back: { to: string; children: string };
   context: string;
   contextLang?: string;
+  // Radicals: the pile is worked through one item at a time, with flashcards over it,
+  // in place of the review modes.
+  drill?: { to: string; cards: string };
 };
 
 // The list of one scope's mistakes, or with a format in the address, its review round.

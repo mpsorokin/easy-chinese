@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Navigate, useParams } from 'react-router';
+import { Navigate, useParams, useSearchParams } from 'react-router';
 import {
   decomposition,
   exampleRuby,
@@ -17,7 +17,17 @@ import { QuizHeader } from '@/widgets/quiz/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { canSpeak, shuffle, speakChinese } from '@/shared/lib/index.ts';
-import { radicalPath, radicalsPath } from '@/shared/config/index.ts';
+import {
+  pendingItems,
+  radicalMistakeSource,
+  useProgress,
+} from '@/entities/practice/index.ts';
+import {
+  MISTAKES_ONLY,
+  radicalMistakesPath,
+  radicalPath,
+  radicalsPath,
+} from '@/shared/config/index.ts';
 import { reshuffled } from '@/pages/radical-cards/model/order.ts';
 import '@/shared/ui/quiz.css';
 import '@/pages/radical-cards/ui/radicalCards.css';
@@ -110,9 +120,21 @@ function Examples({ entry }: { entry: RadicalChar }) {
   );
 }
 
-function RadicalCards({ r }: { r: Radical }) {
+function RadicalCards({
+  r,
+  chars,
+  title,
+  back,
+  exitLabel,
+}: {
+  r: Radical;
+  chars: readonly RadicalChar[];
+  title: string;
+  back: string;
+  exitLabel: string;
+}) {
   // A new random order on every visit, and again after the last card.
-  const [order, setOrder] = useState(() => shuffle(r.chars.map((_, i) => i)));
+  const [order, setOrder] = useState(() => shuffle(chars.map((_, i) => i)));
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [pinyinShown, setPinyinShown] = useState(false);
@@ -121,7 +143,7 @@ function RadicalCards({ r }: { r: Radical }) {
   const hintId = useId();
   const total = order.length;
   const last = index === total - 1;
-  const entry = r.chars[order[index]!]!;
+  const entry = chars[order[index]!]!;
 
   const go = useCallback(
     (next: number) => {
@@ -153,11 +175,7 @@ function RadicalCards({ r }: { r: Radical }) {
 
   return (
     <main className="app page-frame quiz-page radical-cards-page">
-      <QuizHeader
-        title={`${t.radicalLabel} ${r.form} · ${t.radicalCards.title}`}
-        back={radicalPath(r.id)}
-        exitLabel={t.radicalBack}
-      />
+      <QuizHeader title={title} back={back} exitLabel={exitLabel} />
 
       <div className="radical-cards">
         <div className="quiz-top">
@@ -311,10 +329,45 @@ function RadicalCards({ r }: { r: Radical }) {
   );
 }
 
-// '/radicals/<id>/cards': flashcards over a radical's characters in a random order.
-// Practice only: nothing is written to progress.
+// The radical's characters waiting in its mistakes, in card order.
+function useMistakeChars(r: Radical | undefined) {
+  const { progress } = useProgress();
+  if (!r) return [];
+  const pending = new Set(
+    pendingItems(progress.mistakes, radicalMistakeSource(r.id)),
+  );
+  return r.chars.filter(({ c }) => pending.has(c));
+}
+
+// '/radicals/<id>/cards': flashcards over a radical's characters in a random order;
+// with '?mistakes', over only those waiting in its mistakes. Practice only: nothing is
+// written to progress.
 export default function RadicalCardsPage() {
   const r = radicalById(useParams().radical);
+  const mistakesOnly = useSearchParams()[0].has(MISTAKES_ONLY);
+  const mistakeChars = useMistakeChars(r);
   if (!r) return <Navigate to={radicalsPath} replace />;
-  return <RadicalCards key={r.id} r={r} />;
+  if (!mistakesOnly)
+    return (
+      <RadicalCards
+        key={r.id}
+        r={r}
+        chars={r.chars}
+        title={`${t.radicalLabel} ${r.form} · ${t.radicalCards.title}`}
+        back={radicalPath(r.id)}
+        exitLabel={t.radicalBack}
+      />
+    );
+  const back = radicalMistakesPath(r.id);
+  if (!mistakeChars.length) return <Navigate to={back} replace />;
+  return (
+    <RadicalCards
+      key={`${r.id}:${MISTAKES_ONLY}`}
+      r={r}
+      chars={mistakeChars}
+      title={`${t.radicalLabel} ${r.form} · ${t.mistakes.cardsTitle}`}
+      back={back}
+      exitLabel={t.classMistakes}
+    />
+  );
 }

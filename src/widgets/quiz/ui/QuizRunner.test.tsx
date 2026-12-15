@@ -467,3 +467,23 @@ it('reveals the last listening answer after a skip and moves to results automati
   expect(screen.getByText('Correct answers: 0 of 1')).toBeTruthy();
   expect(screen.getByText(/Skipped · 你好/)).toBeTruthy();
 });
+
+it('hands the end of the round to onComplete instead of the result screen', () => {
+  vi.useFakeTimers();
+  const onComplete = vi.fn();
+  render(
+    <QuizRunner
+      questions={[choice('一')]}
+      onComplete={onComplete}
+      onAgain={() => {}}
+      onExit={() => {}}
+    />,
+  );
+  tap('one');
+  expect(onComplete).not.toHaveBeenCalled();
+  act(() => {
+    vi.advanceTimersByTime(AUTO_NEXT_MS);
+  });
+  expect(onComplete).toHaveBeenCalledTimes(1);
+  expect(screen.queryByRole('button', { name: 'Again' })).toBeNull();
+});
