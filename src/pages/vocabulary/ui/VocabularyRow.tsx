@@ -50,7 +50,11 @@ export default function VocabularyRow({
   const writing = writingStatus(journal);
   const chars = [...w];
   return (
-    <li className="study-card" data-word-status={status ?? 'new'}>
+    <li
+      className="study-card"
+      data-word-status={status ?? 'new'}
+      data-writing-active={active ? '' : undefined}
+    >
       <span className="vocabulary-entry">
         {/* One character in a 米-grid tile; a longer word gets one grid cell per character. */}
         {chars.length === 1 ? (

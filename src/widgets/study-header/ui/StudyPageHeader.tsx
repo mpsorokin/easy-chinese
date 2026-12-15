@@ -6,11 +6,13 @@ import '@/widgets/study-header/ui/study.css';
 
 export default function StudyPageHeader({
   title,
+  kicker,
   description,
   icon,
   iconStrokeWidth,
 }: {
   title: string;
+  kicker?: string;
   description: string;
   icon: ComponentProps<typeof WriteIcon>['name'];
   iconStrokeWidth?: number;
@@ -19,6 +21,11 @@ export default function StudyPageHeader({
     <header className="page-header study-hero">
       <PageToolbar back={{ to: '/', children: t.homeLabel }} />
       <h1>
+        {kicker && (
+          <span className="study-kicker" lang="zh-Hans" aria-hidden="true">
+            {kicker}
+          </span>
+        )}
         <span className="study-hero-icon">
           <WriteIcon name={icon} strokeWidth={iconStrokeWidth} />
         </span>

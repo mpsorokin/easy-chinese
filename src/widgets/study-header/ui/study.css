@@ -92,6 +92,10 @@
   letter-spacing: -0.025em;
 }
 
+.study-kicker {
+  display: none;
+}
+
 .study-hero-icon {
   display: grid;
   width: 0.94em;

@@ -1,29 +1,3 @@
-.vocabulary-page {
-  --study-hero-art: url('../../../shared/art/stats/day-calligraphy.webp');
-}
-
-:root[data-theme='dark'] .vocabulary-page {
-  --study-hero-art: url('../../../shared/art/stats/calligraphy-desk.webp');
-}
-
-.vocabulary-page .study-hero::before {
-  inset-inline-start: auto;
-  inline-size: min(56%, 510px);
-  background-position: right 57%;
-  mask-image:
-    linear-gradient(90deg, transparent, #000 48%),
-    linear-gradient(transparent, #000 17%, #000 76%, transparent);
-  opacity: 0.96;
-}
-
-.vocabulary-page .study-hero h1 {
-  font-size: clamp(1.88rem, 6.3vw, 3.65rem);
-}
-
-.vocabulary-page .study-hero p {
-  max-width: 30rem;
-}
-
 .vocabulary-controls {
   display: grid;
   gap: clamp(9px, 1.65vw, 15px);
@@ -123,12 +97,6 @@
   gap: clamp(4px, 1vw, 9px);
   font-size: clamp(0.75rem, 1.8vw, 0.94rem);
   line-height: 1.25;
-}
-
-.vocabulary-filter-label .write-icon {
-  width: clamp(14px, 2.5vw, 24px);
-  height: auto;
-  color: var(--filter-color);
 }
 
 .vocabulary-filter-count {
@@ -493,48 +461,314 @@
   border-color: var(--study-action);
 }
 
-@media (width <= 600px) {
-  .vocabulary-page .study-hero::before {
-    inline-size: min(45%, 290px);
-    mask-image:
-      linear-gradient(90deg, transparent 20%, #000 94%),
-      linear-gradient(transparent, #000 18%, #000 64%, transparent);
-    opacity: 0.76;
-  }
-
-  .vocabulary-list > li {
-    grid-template-areas: 'entry entry' 'write status';
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .vocabulary-writing-link {
-    justify-items: start;
-    text-align: start;
-  }
-
-  .vocabulary-status {
-    align-self: start;
-  }
+/* The page's look at every width: warm paper, a banner with the cards, compact rows. */
+:root:has(.vocabulary-page):not([data-theme='dark']) {
+  --page-background: #fcf6ed;
 }
 
-@media (width <= 440px) {
-  .vocabulary-status-filters button {
-    padding-inline: 6px;
+.vocabulary-page {
+  --page-mobile-gutter: clamp(10px, 3.2vw, 18px);
+  --vocabulary-banner: url('../../../shared/art/vocabulary/cards-day.webp');
+  --study-panel-edge: #dfcbb6;
+  --study-action: var(--accent-strong);
+  --study-rose: var(--accent);
+  --study-ink: var(--ink);
+  --study-gold: #90520f;
+  --study-violet: #7d4387;
+  --study-jade: #31653c;
+  --study-radius: 14px;
+  --study-shadow: 0 2px 5px rgb(87 49 24 / 9%);
+  gap: 10px;
+}
+
+:root[data-theme='dark']:has(.vocabulary-page) {
+  --page-background: var(--paper);
+}
+
+:root[data-theme='dark'] .vocabulary-page {
+  --vocabulary-banner: url('../../../shared/art/vocabulary/cards-night.webp');
+  --study-panel: #28211d;
+  --study-panel-edge: #5d483a;
+  --study-action: var(--accent);
+  --study-ink: var(--ink);
+  --study-shadow: var(--shadow-card);
+}
+
+.vocabulary-page .study-hero {
+  min-height: 0;
+}
+
+.vocabulary-page .study-hero::before {
+  content: none;
+}
+
+.vocabulary-page .theme-toolbar {
+  min-height: 50px;
+  border-bottom: 1px solid var(--study-panel-edge);
+}
+
+.vocabulary-page .back-link {
+  font-size: 16px;
+}
+
+.vocabulary-page .back-link svg {
+  color: inherit;
+}
+
+.vocabulary-page .study-hero h1 {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  margin: 12px 0 0;
+  min-height: clamp(96px, 27vw, 150px);
+  padding: 12px clamp(12px, 4vw, 20px);
+  border-radius: var(--study-radius);
+  border: 1px solid var(--study-panel-edge);
+  background: var(--vocabulary-banner) center / 100% 100% no-repeat;
+  font-size: clamp(20px, 6.25vw, 48px);
+  letter-spacing: -0.035em;
+}
+
+.vocabulary-page .study-kicker {
+  display: block;
+  font:
+    bold 18px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.12em;
+  color: var(--study-action);
+}
+
+.vocabulary-page .study-hero h1::after {
+  content: '';
+  margin-top: 4px;
+  width: 42px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--study-action);
+}
+
+.vocabulary-page .study-hero-icon,
+.vocabulary-page .study-hero p {
+  display: none;
+}
+
+.vocabulary-controls {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  gap: 10px;
+}
+
+.vocabulary-search input {
+  min-height: 46px;
+  border-radius: 11px;
+  background: var(--study-panel);
+}
+
+.vocabulary-status-filters button {
+  justify-items: center;
+  padding: 6px 2px;
+  gap: 2px;
+  color: var(--filter-color);
+  background: color-mix(in srgb, var(--filter-color) 10%, var(--study-panel));
+}
+
+.vocabulary-status-filters button[aria-pressed='true'] {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  border-color: var(--accent-fill);
+  box-shadow: none;
+}
+
+.vocabulary-filter-label {
+  font-size: clamp(0.75rem, 3.45vw, 0.9375rem);
+  font-weight: 650;
+}
+
+.vocabulary-filter-footer {
+  display: grid;
+  justify-content: stretch;
+  gap: 10px;
+}
+
+.vocabulary-practice-filters {
+  gap: 0;
+  padding: 2px;
+  border: 1px solid var(--study-panel-edge);
+  border-radius: var(--radius-pill);
+  background: var(--study-panel);
+  box-shadow: var(--study-shadow);
+}
+
+.vocabulary-practice-filters button {
+  font-size: clamp(0.8rem, 3.6vw, 0.9375rem);
+  border: none;
+  padding-inline: 2px;
+  min-height: 40px;
+}
+
+.vocabulary-result-count {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--study-ink);
+}
+
+/* The character column spans the reading, definition and actions. */
+.vocabulary-list > li {
+  grid-template-areas:
+    'hanzi pinyin pinyin'
+    'hanzi meaning meaning'
+    'hanzi practice practice'
+    'hanzi write status';
+  grid-template-columns: auto minmax(0, 1fr) minmax(106px, 1.25fr);
+  gap: 0 clamp(7px, 2.5vw, 14px);
+  padding: 8px clamp(9px, 3vw, 16px) 9px;
+  background: var(--study-panel);
+  contain-intrinsic-size: auto 124px;
+  overflow-wrap: anywhere;
+}
+
+.vocabulary-entry {
+  display: contents;
+}
+
+/* Leave room for the repetition count when resuming an unfinished word. */
+.vocabulary-list > li[data-writing-active] {
+  grid-template-areas:
+    'hanzi pinyin pinyin'
+    'hanzi meaning meaning'
+    'hanzi practice practice'
+    'write write status';
+}
+
+.vocabulary-hanzi {
+  --tile-tone: var(--grid);
+  --tile-size: clamp(64px, 21vw, 96px);
+  --tile-font: clamp(40px, 12.5vw, 56px);
+  font-family:
+    'Kaiti SC', KaiTi, STKaiti, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.vocabulary-hanzi[data-cells] {
+  --tile-size: clamp(38px, 13vw, 66px);
+  --tile-font: calc(var(--tile-size) * 0.68);
+  flex-wrap: wrap;
+  max-width: calc(2 * var(--tile-size) + 4px);
+}
+
+.vocabulary-hanzi[data-single],
+.vocabulary-cell {
+  background-image:
+    repeating-linear-gradient(var(--guide) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(90deg, var(--guide) 0 4px, transparent 4px 8px);
+  background-size:
+    1px 100%,
+    100% 1px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.vocabulary-hanzi[data-single]::before,
+.vocabulary-cell::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -21%;
+  background: inherit;
+  background-color: transparent;
+  transform: rotate(45deg);
+}
+
+.vocabulary-pinyin {
+  font-size: 1.17rem;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.vocabulary-audio {
+  margin-block: -5px;
+  color: var(--study-ink);
+}
+
+.vocabulary-meaning {
+  font-size: 0.94rem;
+  line-height: 1.25;
+}
+
+.vocabulary-writing-link,
+.vocabulary-status {
+  align-self: start;
+  margin-top: 6px;
+}
+
+.vocabulary-writing-link {
+  justify-items: stretch;
+}
+
+.vocabulary-writing-link a,
+.vocabulary-status .word-status-control {
+  border-radius: 9px;
+  font-size: 0.91rem;
+}
+
+.vocabulary-writing-link a {
+  padding-inline: 4px;
+  gap: 4px;
+  color: var(--study-ink);
+  flex-wrap: wrap;
+}
+
+.vocabulary-status {
+  justify-self: stretch;
+  color: var(--vocabulary-tone);
+}
+
+.vocabulary-status .word-status-control {
+  width: 100%;
+  padding-inline: 9px 24px;
+}
+
+/* A wide screen: the same rows, two to a line when they fit, and the practice filters
+   beside the count. */
+@media (width >= 760px) {
+  /* Cropped rather than stretched: the banner is far wider than the art. */
+  .vocabulary-page .study-hero h1 {
+    background-position: right center;
+    background-size: cover;
+  }
+
+  /* Two to a line once each row has room for both actions beside a two-character word. */
+  .vocabulary-list {
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
   }
 
   .vocabulary-filter-footer {
-    align-items: start;
-    flex-direction: column;
-    gap: 9px;
+    display: flex;
+    justify-content: space-between;
   }
 
   .vocabulary-practice-filters {
-    width: 100%;
+    flex: 0 1 30rem;
   }
 }
 
-@media (width <= 365px) {
-  .vocabulary-filter-label .write-icon {
-    display: none;
+/* Keep the actions side by side even when two characters take most of the row. */
+@media (width < 360px) {
+  .vocabulary-list > li {
+    grid-template-areas:
+      'hanzi pinyin pinyin'
+      'hanzi meaning meaning'
+      'hanzi practice practice'
+      'write write status';
+    grid-template-columns: auto minmax(0, 1fr) minmax(110px, 1.3fr);
+  }
+
+  .vocabulary-hanzi[data-cells] {
+    --tile-size: 38px;
   }
 }

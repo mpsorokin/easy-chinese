@@ -23,13 +23,6 @@ import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/vocabulary/ui/vocabulary.css';
 
-const filterIcons = {
-  all: 'layers',
-  new: 'sparkles',
-  learning: 'graduation-cap',
-  known: 'circle-check',
-} as const satisfies Record<Filter, string>;
-
 export default function VocabularyPage() {
   const statuses = useWordStatuses();
   const { progress } = useProgress();
@@ -90,6 +83,7 @@ export default function VocabularyPage() {
     <main className="app page-frame study-page vocabulary-page">
       <StudyPageHeader
         title={t.vocabulary}
+        kicker="词汇"
         description={t.vocabularyDescription}
         icon="book"
         iconStrokeWidth={2.3}
@@ -122,7 +116,6 @@ export default function VocabularyPage() {
               onClick={() => setFilter(item)}
             >
               <span className="vocabulary-filter-label">
-                <WriteIcon name={filterIcons[item]} />
                 {item === 'all' ? t.vocabularyAllFilter : t.wordStatus[item]}
               </span>
               <span className="vocabulary-filter-count">{counts[item]}</span>
