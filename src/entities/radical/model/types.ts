@@ -1,8 +1,16 @@
 // Shapes of the Radicals section. Types only, so the data and the build script can use them.
 import type { HskChar } from '@/shared/content/index.ts';
 
-// A character built on the radical: `part` is the other component (讠 + 兑 → 说).
-export type RadicalChar = HskChar & { part: string };
+// A short sentence with the character, shown on the back of its flashcard.
+// Pinyin by syllable, with the spoken readings of 一 and 不 and neutral tones.
+export type RadicalExample = { zh: string; py: string; en: string };
+
+// A character built on the radical: `part` is the other component (讠 + 兑 → 说);
+// `examples`: three sentences that use it.
+export type RadicalChar = HskChar & {
+  part: string;
+  examples: readonly RadicalExample[];
+};
 
 export type Radical = {
   id: string; // ASCII id used in URLs and storage keys: 'yan'

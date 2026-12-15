@@ -21,6 +21,7 @@ import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
 import {
+  radicalCardsPath,
   radicalMistakesPath,
   radicalPath,
   radicalQuizPath,
@@ -147,18 +148,29 @@ function RadicalView({ r }: { r: Radical }) {
       <section className="lesson-section">
         <h2>{t.exercisesLabel}</h2>
         <ExerciseGrid
-          columns={RADICAL_EXERCISES.length}
-          tiles={lessonTiles({
-            exercises: RADICAL_EXERCISES,
-            results,
-            written,
-            totalChars: chars.length,
-            writeStart: copybookStart(progress, chars),
-            path: (ex) =>
-              ex === 'write'
-                ? radicalWritePath(r.id)
-                : radicalQuizPath(r.id, ex),
-          })}
+          columns={RADICAL_EXERCISES.length + 1}
+          tiles={[
+            // Flashcards first: practice only, so no stars.
+            {
+              key: 'cards',
+              to: radicalCardsPath(r.id),
+              title: t.radicalCards.title,
+              icon: 'layers',
+              hint: t.radicalCards.hint,
+              label: t.radicalCards.title,
+            },
+            ...lessonTiles({
+              exercises: RADICAL_EXERCISES,
+              results,
+              written,
+              totalChars: chars.length,
+              writeStart: copybookStart(progress, chars),
+              path: (ex) =>
+                ex === 'write'
+                  ? radicalWritePath(r.id)
+                  : radicalQuizPath(r.id, ex),
+            }),
+          ]}
           mistakes={{
             to: radicalMistakesPath(r.id),
             count: pendingMistakes(

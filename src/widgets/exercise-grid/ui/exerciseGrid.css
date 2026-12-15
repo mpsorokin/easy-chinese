@@ -165,4 +165,8 @@ a.class-action-mistakes {
   .class-exercise-grid-five {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
+
+  .class-exercise-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

@@ -126,6 +126,9 @@ export const radicalQuizPath = (radical: string, ex: string) =>
   `${radicalPath(radical)}/quiz/${ex}`;
 export const radicalMistakesPath = (radical: string) =>
   `${radicalPath(radical)}/mistakes`;
+// Flashcards over the radical's characters: practice only, no stars.
+export const radicalCardsPath = (radical: string) =>
+  `${radicalPath(radical)}/cards`;
 
 // My Classes: notes from classes with a teacher, and translation rounds over their words.
 export const classesPath = '/my-classes';

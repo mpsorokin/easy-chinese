@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { RADICALS, radicalById, radicalKey } from '@/entities/radical/index.ts';
+import {
+  RADICALS,
+  exampleRuby,
+  exampleSyllables,
+  radicalById,
+  radicalKey,
+} from '@/entities/radical/index.ts';
 import { normalizeProgress } from '@/entities/practice/index.ts';
 
 describe('radicals', () => {
@@ -12,8 +18,30 @@ describe('radicals', () => {
       for (const c of r.chars) {
         expect([...c.c]).toHaveLength(1);
         expect(c.part && c.py && c.en).toBeTruthy();
+        // Three different sentences with the character, each translated.
+        expect(c.examples).toHaveLength(3);
+        expect(new Set(c.examples.map((e) => e.zh)).size).toBe(3);
+        for (const e of c.examples) {
+          expect(e.zh).toContain(c.c);
+          expect(e.en && e.py).toBeTruthy();
+          // One syllable per character, so the pinyin sits above the right one.
+          const ruby = exampleRuby(e.zh, e.py);
+          const han = ruby.filter(({ ch }) => /\p{Script=Han}/u.test(ch));
+          expect(han.every(({ py }) => py)).toBe(true);
+          expect(exampleSyllables(e.py)).toHaveLength(han.length);
+        }
       }
     }
+  });
+
+  it('pair each character of an example with its syllable', () => {
+    expect(exampleRuby('你说什么？', 'nǐ shuō shén me?')).toEqual([
+      { ch: '你', py: 'nǐ' },
+      { ch: '说', py: 'shuō' },
+      { ch: '什', py: 'shén' },
+      { ch: '么', py: 'me' },
+      { ch: '？', py: undefined },
+    ]);
   });
 
   it('are found by id', () => {

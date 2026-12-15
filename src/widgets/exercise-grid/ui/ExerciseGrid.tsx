@@ -39,7 +39,9 @@ function ExerciseLink({ tile }: { tile: ExerciseTile }) {
       to={to}
       state={state}
       data-exercise={tile.key}
-      aria-description={`${score} out of 5 stars`}
+      aria-description={
+        score === undefined ? undefined : `${score} out of 5 stars`
+      }
       aria-label={label}
     >
       {art}
@@ -51,7 +53,7 @@ function ExerciseLink({ tile }: { tile: ExerciseTile }) {
         {numeral && <span className="class-action-part"> {numeral}</span>}
         {hint && <span className="class-action-hint">{hint}</span>}
       </span>
-      <Stars score={score} />
+      {score !== undefined && <Stars score={score} />}
     </Link>
   );
 }
@@ -75,8 +77,12 @@ export function MistakesLink({ to, count }: { to: string; count: number }) {
   );
 }
 
+// Tiles to a row on a wide screen, by how many there are: 5 in one row, 6 as two rows of 3.
+// Any other count goes 4 to a row.
+const ROW_LAYOUTS: Partial<Record<number, string>> = { 5: 'five', 6: 'three' };
+
 // The exercise cards of every lesson (classes, stories, topics, course parts, radicals):
-// part by part (up to 4 or 5 to a row on a wide screen), then the link to the mistakes
+// part by part (3, 4 or 5 to a row on a wide screen), then the link to the mistakes
 // still to review, when the lesson keeps them.
 export default function ExerciseGrid({
   tiles,
@@ -91,8 +97,8 @@ export default function ExerciseGrid({
     <div className="exercise-grid">
       <div
         className={
-          columns === 5
-            ? 'class-exercise-grid class-exercise-grid-five'
+          columns in ROW_LAYOUTS
+            ? `class-exercise-grid class-exercise-grid-${ROW_LAYOUTS[columns]}`
             : 'class-exercise-grid'
         }
       >

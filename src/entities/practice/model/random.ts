@@ -1,15 +1,9 @@
 // Random picks for building questions. Randomness comes in as `rng` (Math.random by
 // default) so tests can fix it.
 import type { Rng } from '@/entities/practice/model/types.ts';
+import { shuffle } from '@/shared/lib/index.ts';
 
-export function shuffle<T>(list: readonly T[], rng: Rng = Math.random): T[] {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
-  return a;
-}
+export { shuffle } from '@/shared/lib/index.ts';
 
 // `n` distinct values from `pool` (in priority order: earlier sources first, each shuffled),
 // skipping `exclude` and duplicates.

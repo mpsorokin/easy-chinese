@@ -15,6 +15,7 @@ import {
   _seedProgress,
 } from '@/entities/practice/model/progressStore.ts';
 import {
+  radicalCardsPath,
   radicalMistakesPath,
   radicalPath,
   radicalQuizPath,
@@ -85,6 +86,11 @@ it('shows a radical, its characters and its exercises', () => {
     }),
   ).toBeNull();
   expect(screen.getByText(t.exercisesDone(0, 5))).toBeTruthy();
+  expect(
+    screen
+      .getByRole('link', { name: t.radicalCards.title })
+      .getAttribute('href'),
+  ).toBe(radicalCardsPath(yan.id));
   expect(
     screen
       .getByRole('link', { name: `${t.classMistakes}: ${t.classNoMistakes}` })

@@ -15,6 +15,26 @@ export const radicalById = (id: string | undefined) =>
 // Storage key of a radical's exercise results, beside the lessons' ("radical:yan").
 export const radicalKey = (id: string) => `radical:${id}`;
 
+// An example's pinyin as syllables, punctuation dropped: one per Han character of its sentence.
+export const exampleSyllables = (py: string) =>
+  py
+    .replace(/[?.!,;:]/g, '')
+    .split(' ')
+    .filter(Boolean);
+
+const HAN = /\p{Script=Han}/u;
+
+// An example's sentence split for pinyin above each character: every character with its
+// syllable (`py` undefined for punctuation).
+export function exampleRuby(zh: string, py: string) {
+  const syllables = exampleSyllables(py);
+  let next = 0;
+  return [...zh].map((ch) => ({
+    ch,
+    py: HAN.test(ch) ? syllables[next++] : undefined,
+  }));
+}
+
 // "讠 + 兑 → 说" (entities/practice's radical questions reveal the same).
 export const decomposition = (r: Radical, c: Radical['chars'][number]) =>
   `${r.form} + ${c.part} → ${c.c}`;

@@ -26,7 +26,8 @@ export type ExerciseTile = {
   state?: { start: string };
   title: string;
   icon: IconName;
-  score: number; // best result, 0 to 5 stars
+  // Best result, 0 to 5 stars; left out for practice that keeps no score.
+  score?: number;
   // A line under the title: what the exercise asks, or how far it has got.
   hint?: ReactNode;
   // Picture behind the card (course lessons).
