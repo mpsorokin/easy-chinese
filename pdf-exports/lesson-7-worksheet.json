@@ -1,0 +1,205 @@
+{
+  "rows": 2,
+  "grid": "mi",
+  "chars": [
+    {
+      "c": "言",
+      "py": "yán",
+      "en": "speech, words"
+    },
+    {
+      "c": "院",
+      "py": "yuàn",
+      "en": "courtyard; institution"
+    },
+    {
+      "c": "美",
+      "py": "měi",
+      "en": "beautiful"
+    },
+    {
+      "c": "加",
+      "py": "jiā",
+      "en": "to add, plus"
+    },
+    {
+      "c": "拿",
+      "py": "ná",
+      "en": "to take, to hold"
+    },
+    {
+      "c": "坐",
+      "py": "zuò",
+      "en": "to sit"
+    },
+    {
+      "c": "再",
+      "py": "zài",
+      "en": "again, once more"
+    },
+    {
+      "c": "见",
+      "py": "jiàn",
+      "en": "to see, to meet"
+    },
+    {
+      "c": "餐",
+      "py": "cān",
+      "en": "meal"
+    },
+    {
+      "c": "厅",
+      "py": "tīng",
+      "en": "hall"
+    },
+    {
+      "c": "姐",
+      "py": "jiě",
+      "en": "older sister; miss"
+    },
+    {
+      "c": "层",
+      "py": "céng",
+      "en": "floor, storey"
+    },
+    {
+      "c": "号",
+      "py": "hào",
+      "en": "number"
+    },
+    {
+      "c": "晚",
+      "py": "wǎn",
+      "en": "late, evening"
+    },
+    {
+      "c": "百",
+      "py": "bǎi",
+      "en": "hundred"
+    }
+  ],
+  "words": [
+    {
+      "w": "语言",
+      "py": "yǔyán",
+      "en": "language"
+    },
+    {
+      "w": "学院",
+      "py": "xuéyuàn",
+      "en": "institute, college"
+    },
+    {
+      "w": "英国",
+      "py": "Yīngguó",
+      "en": "United Kingdom"
+    },
+    {
+      "w": "美国",
+      "py": "Měiguó",
+      "en": "United States"
+    },
+    {
+      "w": "再见",
+      "py": "zàijiàn",
+      "en": "goodbye"
+    }
+  ],
+  "sentences": {
+    "en": "Write five sentences with 的 (de).",
+    "zh": "用“的（de）”写五个句子。",
+    "words": [
+      {
+        "c": "的",
+        "py": "de",
+        "en": "possessive particle",
+        "count": 5
+      }
+    ]
+  },
+  "radical": {
+    "char": "讠",
+    "title": "Radical 讠 · yánzìpáng (言字旁) · speech, words",
+    "rows": [
+      {
+        "part": "兑",
+        "c": "说",
+        "py": "shuō",
+        "en": "to speak, to say"
+      },
+      {
+        "part": "舌",
+        "c": "话",
+        "py": "huà",
+        "en": "speech, words"
+      },
+      {
+        "part": "吾",
+        "c": "语",
+        "py": "yǔ",
+        "en": "language"
+      },
+      {
+        "part": "青",
+        "c": "请",
+        "py": "qǐng",
+        "en": "please; to invite"
+      },
+      {
+        "part": "射",
+        "c": "谢",
+        "py": "xiè",
+        "en": "to thank"
+      },
+      {
+        "part": "人",
+        "c": "认",
+        "py": "rèn",
+        "en": "to recognize"
+      },
+      {
+        "part": "只",
+        "c": "识",
+        "py": "shí",
+        "en": "to know"
+      },
+      {
+        "part": "卖",
+        "c": "读",
+        "py": "dú",
+        "en": "to read"
+      },
+      {
+        "part": "果",
+        "c": "课",
+        "py": "kè",
+        "en": "lesson, class"
+      },
+      {
+        "part": "隹",
+        "c": "谁",
+        "py": "shéi",
+        "en": "who"
+      },
+      {
+        "part": "司",
+        "c": "词",
+        "py": "cí",
+        "en": "word"
+      },
+      {
+        "part": "己",
+        "c": "记",
+        "py": "jì",
+        "en": "to remember; to write down"
+      },
+      {
+        "part": "上",
+        "c": "让",
+        "py": "ràng",
+        "en": "to let, to allow"
+      }
+    ]
+  },
+  "story": true
+}

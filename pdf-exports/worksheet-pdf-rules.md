@@ -3,13 +3,70 @@
 How the "Print worksheet (PDF)" feature builds its document. Source of truth:
 `src/pages/hsk-level/lib/worksheetPdf.ts` (layout), `lib/textImage.ts` (text rendering),
 `model/printOptions.ts` (options, file name), `model/useWorksheetPrint.ts` (flow),
-`lib/savePdf.ts` (download).
+`lib/savePdf.ts` (download). The sheets in this folder are built by
+`scripts/build-worksheet.ts` (see Building a worksheet).
 
 The worksheets in this folder follow these rules. They differ from the app in several ways:
 one traced copy instead of five, word blocks, extra exercise pages (sentences, radical,
 story), no level/lesson labels, and section breaks (see the last section).
 
 All text printed on a worksheet is in English or Chinese — never Russian.
+
+## Building a worksheet
+
+Every sheet here is built by `scripts/build-worksheet.ts` from a JSON description next to
+it: `lesson-9-worksheet.json` → `lesson-9-worksheet.pdf`. Don't write a one-off generator.
+
+1. Write `pdf-exports/lesson-N-worksheet.json` (copy the previous lesson's file):
+
+   ```json
+   {
+     "rows": 2,
+     "grid": "mi",
+     "chars": ["开", { "c": "关", "py": "guān", "en": "to close, shut" }],
+     "words": [{ "w": "开车", "py": "kāichē", "en": "to drive a car" }],
+     "sentences": {
+       "en": "Write five sentences with 的 (de).",
+       "zh": "用“的（de）”写五个句子。",
+       "words": [{ "c": "的", "py": "de", "en": "possessive particle", "count": 5 }]
+     },
+     "radical": {
+       "char": "口",
+       "title": "Radical 口 · kǒuzìpáng (口字旁) · mouth",
+       "rows": [{ "part": "乞", "c": "吃", "py": "chī", "en": "to eat" }]
+     },
+     "story": true
+   }
+   ```
+
+   - `chars`: a bare character takes pinyin and meaning from the HSK data
+     (`src/entities/hanzi/data/hsk/1/chars.json`, `presets/extra-chars.json`); other
+     characters, or a meaning that is too vague, need `{ c, py, en }`. The script stops and
+     names the character that has no entry.
+   - Words, the radical rows and the sentence words always give `py` and `en` (take them from
+     the lesson's glosses, `src/entities/class-lesson/model/classGlosses.ts`).
+   - `sentences`, `radical` and `story` are optional (sections 3–5); leave out what was not
+     asked for. The lesson 7 file shows a sentence page.
+2. Run `npm run worksheet -- pdf-exports/lesson-N-worksheet.json`. It needs Chromium from
+   Playwright (`npx playwright install chromium` once), as the e2e tests do.
+   - Before building, it fails if a character, word or radical-page character is already in
+     another `*-worksheet.json` here (`Already on lesson-8-worksheet.json: …`). Drop those
+     items. A character that only appears inside an earlier word may stay.
+   - It also fails if the radical page has more rows than fit (max 13).
+3. Look at the PDF (render the pages to PNG) and commit the `.json` and the `.pdf` together.
+   The `.json` files of the sheets are the history for the repeat check: never delete one,
+   even when its PDF is removed.
+
+How to choose the content of a lesson's sheet (as in lessons 8 and 9):
+
+- Characters: the new characters of the lesson's main slide words (15–20), in lesson order.
+  Characters with a block on an earlier sheet are left out.
+- Words: 7–10 main words of two or more characters, including those whose characters have
+  their own blocks.
+- Radical page: a radical that several of the lesson's characters share, 10–13 characters,
+  mostly HSK 1–3, the lesson's characters first. Left-side forms only (口字旁: 吃、喝、听…,
+  not 号).
+- Practice rows 2, grid 米, story page last.
 
 All sizes are in PDF points (1 pt = 1/72 in ≈ 0.353 mm). Vertical positions are measured
 from the top of the page.
@@ -108,7 +165,10 @@ Words are practiced in their own blocks, after the characters:
   the rest empty.
 - Block height: `head + headGap + rows × (40.19 + 3) − 3`
   (rows per the rule above).
-- All word blocks form one section and flow continuously, so a page holds as many as fit:
+- All word blocks form one section and flow continuously, so a page holds as many as fit.
+- Gap filling: when the next character block does not fit on a page, the next word blocks
+  that fit go into the space left at the bottom first (lesson 8: 怎么样 after 怎, 有意思
+  after 日); the remaining words follow the characters as usual.
 
 | Word rows | Block height | Per page |
 | --------- | ------------ | -------- |
@@ -144,6 +204,21 @@ always on its own page, after the character and word sections.
   names its role (`possessive particle`).
 - The page holds only the task: no word blocks or other exercises on it.
 - Pinyin follows the standard readings (谁 = shéi).
+
+### Fill in the blanks
+
+Word-bank exercises (选词填空), JSON `blanks: [{ words, sentences }]`. They follow the word
+blocks right away, on the same page if they fit (no page break), before the radical page.
+
+- Task at the left margin, above the first exercise only:
+  `Fill in the blanks with the words above each exercise.` (13 pt, bold) and `选词填空。`
+  (10 pt, `#6f6457`). Gap 12.
+- Per exercise: the word bank centered in a full-width box (border as cell border, light
+  fill), words 13 pt bold, gap 10; then the sentences, 14 pt, 8 pt apart, numbered 1… per
+  exercise, each gap `（__）` printed as a solid line `（ ______________ ）`. 16 pt between
+  exercises.
+- Each exercise is one block (the task goes with the first one): it never splits across
+  pages and moves to a new page if it does not fit.
 
 ### Radical page
 
@@ -232,10 +307,12 @@ height = head + headGap + lbl
   2. Words (all lessons together) — follow the characters right away, on the same page if
      they fit (no page break).
   3. Sentence exercise — new page.
-  4. Radical page — new page.
-  5. Story page — new page, always last.
-- Sections 3–5 are added only when asked for.
-- Characters and words already on an earlier worksheet in this folder are not repeated.
+  4. Fill in the blanks — follow the words right away (no page break).
+  5. Radical page — new page.
+  6. Story page — new page, always last.
+- Sections 3–6 are added only when asked for.
+- Characters and words already on an earlier worksheet in this folder are not repeated;
+  `npm run worksheet` checks this against the other `*-worksheet.json` files.
 
 ## Document metadata
 

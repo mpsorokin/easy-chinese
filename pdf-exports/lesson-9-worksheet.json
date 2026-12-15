@@ -1,0 +1,187 @@
+{
+  "rows": 2,
+  "grid": "mi",
+  "chars": [
+    "开",
+    {
+      "c": "车",
+      "py": "chē",
+      "en": "car, vehicle"
+    },
+    {
+      "c": "睡",
+      "py": "shuì",
+      "en": "to sleep"
+    },
+    {
+      "c": "写",
+      "py": "xiě",
+      "en": "to write"
+    },
+    {
+      "c": "找",
+      "py": "zhǎo",
+      "en": "to look for"
+    },
+    {
+      "c": "给",
+      "py": "gěi",
+      "en": "to give; for"
+    },
+    {
+      "c": "想",
+      "py": "xiǎng",
+      "en": "to want to; to miss; to think"
+    },
+    {
+      "c": "能",
+      "py": "néng",
+      "en": "can, be able to"
+    },
+    "多",
+    "少",
+    {
+      "c": "点",
+      "py": "diǎn",
+      "en": "dot; a little; o’clock"
+    }
+  ],
+  "words": [
+    {
+      "w": "睡觉",
+      "py": "shuìjiào",
+      "en": "to sleep"
+    },
+    {
+      "w": "需要",
+      "py": "xūyào",
+      "en": "to need"
+    },
+    {
+      "w": "电影",
+      "py": "diànyǐng",
+      "en": "film, movie"
+    },
+    {
+      "w": "多少",
+      "py": "duōshao",
+      "en": "how many, how much"
+    },
+    {
+      "w": "一点",
+      "py": "yìdiǎn",
+      "en": "a little, a bit"
+    },
+    {
+      "w": "为什么",
+      "py": "wèi shénme",
+      "en": "why"
+    },
+    {
+      "w": "下雨",
+      "py": "xià yǔ",
+      "en": "to rain"
+    }
+  ],
+  "blanks": [
+    {
+      "words": ["游泳", "京剧", "昨天", "怎么样", "去"],
+      "sentences": [
+        "我们今天（__）公园玩吧。",
+        "夏天很热，我喜欢（__）。",
+        "（__）的天气不好，一直在下雨。",
+        "爷爷喜欢看（__），觉得很精彩。",
+        "这个电影（__）？你觉得好看吗？"
+      ]
+    },
+    {
+      "words": ["今天", "有意思", "太", "什么", "天气"],
+      "sentences": [
+        "这本书很（__），我读了好几遍。",
+        "（__）的太阳很大，出门要戴帽子。",
+        "今天的（__）很冷，要穿厚衣服。",
+        "这个蛋糕（__）甜了，我不太爱吃。",
+        "你在找（__）？我可以帮你。"
+      ]
+    }
+  ],
+  "radical": {
+    "char": "口",
+    "title": "Radical 口 · kǒuzìpáng (口字旁) · mouth",
+    "rows": [
+      {
+        "part": "乞",
+        "c": "吃",
+        "py": "chī",
+        "en": "to eat"
+      },
+      {
+        "part": "曷",
+        "c": "喝",
+        "py": "hē",
+        "en": "to drink"
+      },
+      {
+        "part": "斤",
+        "c": "听",
+        "py": "tīng",
+        "en": "to listen"
+      },
+      {
+        "part": "昌",
+        "c": "唱",
+        "py": "chàng",
+        "en": "to sing"
+      },
+      {
+        "part": "马",
+        "c": "吗",
+        "py": "ma",
+        "en": "question particle"
+      },
+      {
+        "part": "尼",
+        "c": "呢",
+        "py": "ne",
+        "en": "particle for follow-up questions"
+      },
+      {
+        "part": "那",
+        "c": "哪",
+        "py": "nǎ",
+        "en": "which"
+      },
+      {
+        "part": "巴",
+        "c": "吧",
+        "py": "ba",
+        "en": "suggestion particle"
+      },
+      {
+        "part": "丩",
+        "c": "叫",
+        "py": "jiào",
+        "en": "to call; to be called"
+      },
+      {
+        "part": "加",
+        "c": "咖",
+        "py": "kā",
+        "en": "coffee (in 咖啡)"
+      },
+      {
+        "part": "非",
+        "c": "啡",
+        "py": "fēi",
+        "en": "coffee (in 咖啡)"
+      },
+      {
+        "part": "阿",
+        "c": "啊",
+        "py": "a",
+        "en": "exclamation particle"
+      }
+    ]
+  },
+  "story": true
+}

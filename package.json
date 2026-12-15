@@ -1,7 +1,7 @@
 {
   "name": "hanzi",
   "private": true,
-  "version": "1.39.0",
+  "version": "1.40.0",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -19,6 +19,7 @@
     "data": "node scripts/build-data.ts",
     "screenshots": "node scripts/screenshots.ts",
     "shortcut-icons": "node scripts/shortcut-icons.ts",
+    "worksheet": "node scripts/build-worksheet.ts",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",

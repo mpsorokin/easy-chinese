@@ -1,0 +1,213 @@
+{
+  "rows": 2,
+  "grid": "mi",
+  "chars": [
+    {
+      "c": "游",
+      "py": "yóu",
+      "en": "to swim; to travel"
+    },
+    {
+      "c": "泳",
+      "py": "yǒng",
+      "en": "to swim"
+    },
+    {
+      "c": "怎",
+      "py": "zěn",
+      "en": "how, why"
+    },
+    {
+      "c": "意",
+      "py": "yì",
+      "en": "meaning, idea"
+    },
+    {
+      "c": "思",
+      "py": "sī",
+      "en": "to think"
+    },
+    {
+      "c": "气",
+      "py": "qì",
+      "en": "air, gas"
+    },
+    {
+      "c": "时",
+      "py": "shí",
+      "en": "time"
+    },
+    {
+      "c": "候",
+      "py": "hòu",
+      "en": "time, season; to wait"
+    },
+    {
+      "c": "现",
+      "py": "xiàn",
+      "en": "now; to appear"
+    },
+    {
+      "c": "公",
+      "py": "gōng",
+      "en": "public"
+    },
+    {
+      "c": "园",
+      "py": "yuán",
+      "en": "garden, park"
+    },
+    {
+      "c": "商",
+      "py": "shāng",
+      "en": "trade, commerce"
+    },
+    {
+      "c": "店",
+      "py": "diàn",
+      "en": "shop, store"
+    },
+    {
+      "c": "笑",
+      "py": "xiào",
+      "en": "to laugh, to smile"
+    },
+    {
+      "c": "热",
+      "py": "rè",
+      "en": "hot"
+    },
+    {
+      "c": "冷",
+      "py": "lěng",
+      "en": "cold"
+    },
+    {
+      "c": "日",
+      "py": "rì",
+      "en": "sun; day"
+    }
+  ],
+  "words": [
+    {
+      "w": "怎么样",
+      "py": "zěnmeyàng",
+      "en": "how; how about"
+    },
+    {
+      "w": "有意思",
+      "py": "yǒu yìsi",
+      "en": "interesting"
+    },
+    {
+      "w": "天气",
+      "py": "tiānqì",
+      "en": "weather"
+    },
+    {
+      "w": "时候",
+      "py": "shíhou",
+      "en": "time, moment"
+    },
+    {
+      "w": "现在",
+      "py": "xiànzài",
+      "en": "now"
+    },
+    {
+      "w": "公园",
+      "py": "gōngyuán",
+      "en": "park"
+    },
+    {
+      "w": "商店",
+      "py": "shāngdiàn",
+      "en": "shop, store"
+    }
+  ],
+  "radical": {
+    "char": "氵",
+    "title": "Radical 氵 · sāndiǎnshuǐ (三点水) · water",
+    "rows": [
+      {
+        "part": "殳",
+        "c": "没",
+        "py": "méi",
+        "en": "not; have not"
+      },
+      {
+        "part": "又",
+        "c": "汉",
+        "py": "hàn",
+        "en": "Chinese (Han)"
+      },
+      {
+        "part": "先",
+        "c": "洗",
+        "py": "xǐ",
+        "en": "to wash"
+      },
+      {
+        "part": "每",
+        "c": "海",
+        "py": "hǎi",
+        "en": "sea"
+      },
+      {
+        "part": "可",
+        "c": "河",
+        "py": "hé",
+        "en": "river"
+      },
+      {
+        "part": "酉",
+        "c": "酒",
+        "py": "jiǔ",
+        "en": "alcohol, wine"
+      },
+      {
+        "part": "曷",
+        "c": "渴",
+        "py": "kě",
+        "en": "thirsty"
+      },
+      {
+        "part": "去",
+        "c": "法",
+        "py": "fǎ",
+        "en": "method; law"
+      },
+      {
+        "part": "青",
+        "c": "清",
+        "py": "qīng",
+        "en": "clear"
+      },
+      {
+        "part": "舌",
+        "c": "活",
+        "py": "huó",
+        "en": "to live; alive"
+      },
+      {
+        "part": "主",
+        "c": "注",
+        "py": "zhù",
+        "en": "to pour; to pay attention"
+      },
+      {
+        "part": "斿",
+        "c": "游",
+        "py": "yóu",
+        "en": "to swim; to travel"
+      },
+      {
+        "part": "永",
+        "c": "泳",
+        "py": "yǒng",
+        "en": "to swim"
+      }
+    ]
+  },
+  "story": true
+}
