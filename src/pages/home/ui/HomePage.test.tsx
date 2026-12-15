@@ -39,7 +39,6 @@ it('links to My Classes, HSK and practice without a level picker', () => {
   page();
   expect(screen.getByRole('heading', { name: t.appTitle })).toBeTruthy();
   for (const [label, href] of [
-    [lesson.title, classesPath],
     [t.myClasses, classesPath],
     [t.hsk, hskPath],
     [t.reading, readingPath],
@@ -54,6 +53,8 @@ it('links to My Classes, HSK and practice without a level picker', () => {
         .getAttribute('href'),
     ).toBe(href);
   }
+  // The journey card names the current lesson; My Classes stays a catalog.
+  expect(screen.queryByText(lesson.title, { exact: false })).toBeNull();
   expect(screen.queryByText(t.freeWrite)).toBeNull();
   expect(screen.queryByText(t.printPdf)).toBeNull();
   expect(screen.queryByText(t.otherLevels)).toBeNull();

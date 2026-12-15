@@ -137,11 +137,6 @@ export default function HomePage() {
           />
           <div>
             <b>{t.myClasses}</b>
-            {lesson && (
-              <span>
-                {t.lessonN(lesson.id)} · {lesson.title}
-              </span>
-            )}
             <strong>
               {t.allClasses} <WriteIcon name="arrow" />
             </strong>

@@ -33,7 +33,7 @@ test.describe('home', () => {
     const latest = latestClassLesson();
     expect(latest).toBeTruthy();
     await page.goto('/');
-    await page.getByRole('link', { name: latest!.title }).click();
+    await page.getByRole('link', { name: t.myClasses }).click();
     await expect(page).toHaveURL(/\/my-classes$/);
     await expect(page.locator(`#class-${latest!.id}`)).toBeInViewport();
   });
