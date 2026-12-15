@@ -88,8 +88,7 @@ export const t = {
   readingDescription:
     'Read short Chinese stories and listen sentence by sentence.',
   radicals: 'Radicals',
-  radicalsIntro:
-    'Parts that many characters share. Learn one and a whole family of characters gets easier.',
+  radicalsIntro: 'Learn how one radical connects a whole family of characters.',
   radicalLabel: 'Radical',
   radicalBack: 'Back to the radical',
   radicalChars: (n: number) => `Characters (${n})`,

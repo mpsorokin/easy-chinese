@@ -5,9 +5,8 @@ html:has(.radical-screen):not([data-theme='dark']) {
 }
 
 /* Their shared look: paper, edge, ink and red, the fonts and the spacing. */
-.radical-screen {
-  --page-width: 1220px;
-  --page-mobile-gutter: clamp(10px, 3.2vw, 18px);
+.radical-screen,
+.radical-palette {
   --r-paper: #fffaf2;
   --r-edge: #dfcbb6;
   --r-sub: #694c38;
@@ -23,11 +22,16 @@ html:has(.radical-screen):not([data-theme='dark']) {
   /* The examples' Pinyin and English switches, when off. */
   --r-switch: #897e73;
   --r-switch-knob: #fff;
+}
+
+.radical-screen {
+  --page-width: 1220px;
+  --page-mobile-gutter: clamp(10px, 3.2vw, 18px);
   gap: var(--r-gap);
   padding-block: 6px calc(24px + env(safe-area-inset-bottom));
 }
 
-[data-theme='dark'] .radical-screen {
+[data-theme='dark'] :is(.radical-screen, .radical-palette) {
   --r-paper: #28211d;
   --r-edge: #5d483a;
   --r-sub: #dbc5b3;

@@ -1,40 +1,248 @@
+/* The radicals list: on warm paper like the radical screens, at every width. */
+html:has(.radicals-page):not([data-theme='dark']) {
+  --page-background: #fcf6ed;
+}
+
+.radicals-page {
+  --page-mobile-gutter: clamp(10px, 3.2vw, 18px);
+  gap: var(--r-gap);
+  color: var(--ink);
+  padding-block: 0 calc(24px + env(safe-area-inset-bottom));
+}
+
+.lesson-page.radicals-page::after,
+.radicals-page .lesson-head::before {
+  content: none;
+}
+
+.radicals-page .lesson-head {
+  display: grid;
+  gap: var(--r-gap);
+  padding: 0;
+}
+
+.radicals-page .theme-toolbar {
+  min-height: 50px;
+  border-bottom: 1px solid var(--r-edge);
+}
+
+.radicals-page .lesson-back {
+  min-height: 44px;
+  color: inherit;
+  font-size: 16px;
+}
+
+.radicals-page .lesson-back .write-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* The banner borrows the flashcards' scene. */
+.radicals-page .radicals-banner {
+  --scene: url('../../../shared/art/radicals/cards-day.webp');
+  min-height: clamp(96px, 27vw, 150px);
+  padding: 12px clamp(16px, 3vw, 32px);
+}
+
+[data-theme='dark'] .radicals-page .radicals-banner {
+  --scene: url('../../../shared/art/radicals/cards-night.webp');
+}
+
+.radicals-page .radicals-banner::before {
+  left: 37%;
+  background-position: 80% center;
+  mask-image: linear-gradient(to right, transparent, #000 40%);
+}
+
+.radicals-banner .lesson-kicker {
+  margin: 0;
+  color: var(--r-red);
+  font: bold 18px var(--r-hanzi);
+  letter-spacing: 0.12em;
+}
+
+.radicals-banner h1 {
+  font: bold clamp(32px, 9.5vw, 52px) / 1.08 var(--r-font);
+  letter-spacing: -0.035em;
+}
+
+.radicals-banner h1::after {
+  height: 3px;
+  width: 42px;
+  background: var(--r-red);
+}
+
 .radicals-intro {
-  max-width: 46ch;
-  margin: 6px 0 0;
-  color: var(--lesson-brown);
+  margin: 0 3px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .radicals-list {
   display: grid;
-  gap: clamp(10px, 2.45cqi, 22px);
+  gap: var(--r-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.radical-card {
+/* A card: the radical in a 米-grid tile, its name and meaning beside it, then a preview
+   of its characters and the exercises' progress across the card. */
+.radicals-page .radicals-list .radical-card {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px clamp(10px, 4.5vw, 24px);
+  margin: 0;
+  padding: 12px clamp(10px, 3.6vw, 20px);
   color: inherit;
   text-decoration: none;
+  background: var(--r-paper);
+  border: 1px solid var(--r-edge);
+  border-radius: var(--r-radius);
+  box-shadow: var(--shadow-card);
 }
 
-.radical-tile {
-  font-family:
-    'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
-  font-size: clamp(20px, 4.6cqi, 38px);
-  line-height: 1;
+.radicals-page .radicals-list .radical-card.done {
+  border-color: var(--good);
+}
+
+@media (hover: hover) {
+  .radicals-page .radicals-list .radical-card:hover {
+    border-color: var(--r-red);
+  }
+}
+
+.radical-card .lesson-ex-copy,
+.radical-card .lesson-ex-hint {
+  display: contents;
+}
+
+/* Specific enough to beat lesson.css's tile, light and dark. */
+.radical-card .lesson-ex-tile.radical-tile {
+  position: relative;
+  grid-row: 1 / 3;
+  width: clamp(72px, 23vw, 100px);
+  border: 1px solid var(--grid-soft);
+  border-radius: 12px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+  color: var(--r-red);
+  font: clamp(54px, 17vw, 78px) / 1 var(--r-hanzi);
+}
+
+.radical-card .lesson-ex-tile[data-radical='shui'] {
+  --grid-soft: color-mix(in srgb, var(--good) 44%, transparent);
+  background: color-mix(in srgb, var(--good-soft) 70%, var(--r-paper));
+  color: color-mix(in srgb, var(--good) 72%, var(--ink));
+}
+
+/* These two left components occupy the left half of a full-width glyph. */
+.radical-tile:is([data-radical='yan'], [data-radical='shui']) span {
+  transform: translateX(24%);
+}
+
+.radical-tile svg {
+  position: absolute;
+  inset: 0;
+  stroke: var(--grid-soft);
+  stroke-dasharray: 4 3;
+}
+
+.radical-card .lesson-ex-copy b {
+  align-self: end;
+  font-size: clamp(20px, 5.85vw, 28px);
+  overflow-wrap: anywhere;
+}
+
+.radical-card b [lang='zh-Hans'] {
+  display: block;
+  margin-top: 5px;
+  font: 19px/1.2 var(--r-hanzi);
+}
+
+.radical-meaning {
+  align-self: start;
+  color: var(--r-sub);
+  font-size: 16px;
+}
+
+.radical-separator {
+  display: none;
+}
+
+.radical-card .write-icon-chevron {
+  grid-area: 1 / 3 / 3;
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.radical-card-chars,
+.radical-card-progress {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--r-sub);
+  font-size: 14px;
+}
+
+.radical-card-chars {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  padding-block: 8px;
+  border-block: 1px solid var(--r-edge);
+  font-size: clamp(13px, 3.6vw, 16px);
+}
+
+.radical-preview {
+  display: flex;
+  gap: clamp(4px, 1.5vw, 10px);
+  color: var(--ink);
+  font: clamp(20px, 5.9vw, 26px) / 1.2 var(--r-hanzi);
+}
+
+.radical-preview span {
+  width: clamp(35px, 12vw, 60px);
+  padding-block: 4px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid var(--r-edge);
+  background: var(--page-background);
 }
 
 .radical-card-progress {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--lesson-brown);
-  font-size: 14px;
+  margin-top: 6px;
+  gap: 12px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .radical-card-progress .meter {
   flex: 1;
-  max-width: 220px;
+  height: 8px;
+  background: var(--r-edge);
+}
+
+.radical-card:not(.done) .meter span {
+  background: var(--r-red);
+}
+
+/* A wide screen: the same cards, two to a row. */
+@media (width >= 760px) {
+  /* As wide as the vocabulary page, so a card has room for a long pinyin name. */
+  .radicals-page {
+    --page-width: 960px;
+  }
+
+  .radicals-list {
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  }
+
+  .radicals-intro {
+    font-size: 17px;
+  }
 }
 
 /* The overview's title: the radical large on the left, its pinyin, name and meaning. */

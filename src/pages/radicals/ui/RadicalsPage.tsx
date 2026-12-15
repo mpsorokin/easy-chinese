@@ -15,7 +15,8 @@ import {
   useProgress,
 } from '@/entities/practice/index.ts';
 import { copybookStart } from '@/entities/course/index.ts';
-import { LessonCharCard, LessonToolbar } from '@/widgets/lesson-cards/index.ts';
+import { LessonCharCard } from '@/widgets/lesson-cards/index.ts';
+import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   ExerciseGrid,
   lessonTiles,
@@ -52,25 +53,47 @@ function useRadicalSummary(r: Radical) {
 }
 
 function RadicalCard({ r }: { r: Radical }) {
-  const { passed, total } = useRadicalSummary(r);
+  const { chars, passed, total } = useRadicalSummary(r);
   return (
     <li>
       <Link
         className={'lesson-ex radical-card' + (passed === total ? ' done' : '')}
         to={radicalPath(r.id)}
       >
-        <span className="lesson-ex-tile radical-tile" lang="zh-Hans">
-          {r.form}
+        <span
+          className="lesson-ex-tile radical-tile"
+          data-radical={r.id}
+          lang="zh-Hans"
+        >
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M0 0L80 80M80 0L0 80M40 0V80M0 40H80" />
+          </svg>
+          <span>{r.form}</span>
         </span>
         <span className="lesson-ex-copy">
           <b>
             <span lang="zh-Latn">{r.py}</span>{' '}
-            <span lang="zh-Hans">({r.name})</span>
+            <span lang="zh-Hans">{r.name}</span>
           </b>
+          <WriteIcon name="chevron" />
           <span className="lesson-ex-hint">
-            {r.en} · {t.radicalCharCount(r.chars.length)}
+            <span className="radical-meaning">{r.en}</span>
+            <span className="radical-separator"> · </span>
+            <span className="radical-card-chars">
+              <span
+                className="radical-preview"
+                lang="zh-Hans"
+                aria-hidden="true"
+              >
+                {chars.slice(0, 4).map((char) => (
+                  <span key={char}>{char}</span>
+                ))}
+              </span>
+              {t.radicalCharCount(chars.length)}
+            </span>
           </span>
           <span className="radical-card-progress">
+            <span className="radical-card-label">{t.exercisesLabel}</span>
             <Meter value={passed} max={total} />
             <span>{t.exercisesDone(passed, total)}</span>
           </span>
@@ -92,13 +115,17 @@ const illustrations: Record<RadicalExercise, string> = {
 
 function RadicalList() {
   return (
-    <main className="app page-frame lesson-page radicals-page">
+    <main className="app page-frame lesson-page radicals-page radical-palette">
       <header className="lesson-head">
-        <LessonToolbar to="/">{t.homeLabel}</LessonToolbar>
-        <p className="lesson-kicker" lang="zh-Hans">
-          部首
-        </p>
-        <h1>{t.radicals}</h1>
+        <PageToolbar
+          back={{ to: '/', className: 'lesson-back', children: t.homeLabel }}
+        />
+        <div className="radical-hero radicals-banner">
+          <p className="lesson-kicker" lang="zh-Hans">
+            部首
+          </p>
+          <h1>{t.radicals}</h1>
+        </div>
         <p className="radicals-intro">{t.radicalsIntro}</p>
       </header>
       <section className="lesson-section">
