@@ -26,6 +26,17 @@ it('shows empty statistics for a new learner', () => {
   expect(screen.getByText(t.stats.historyNote)).toBeTruthy();
   expect(screen.getByText(t.stats.reviewEmpty)).toBeTruthy();
   expect(screen.getAllByText(t.stats.recentEmpty)).toHaveLength(2);
+  for (const title of [
+    t.stats.trend,
+    t.stats.memory,
+    t.stats.accuracy,
+    t.stats.lessons,
+  ])
+    expect(screen.getByRole('heading', { name: title })).toBeTruthy();
+  expect(screen.getByText(t.stats.trendEmpty)).toBeTruthy();
+  expect(screen.getByText(t.stats.memoryEmpty)).toBeTruthy();
+  expect(screen.getByText(t.stats.accuracyEmpty)).toBeTruthy();
+  expect(screen.getByText(t.stats.mistakesEmpty)).toBeTruthy();
 });
 
 it('uses the selected activity period in both the calendar and the summary', () => {
@@ -83,4 +94,7 @@ it('shows written characters, word statuses and the review link', () => {
       .getAttribute('href'),
   ).toBe('/hsk/1/journey/review');
   expect(screen.queryByText(t.stats.historyNote)).toBeNull();
+  expect(
+    screen.getByRole('img', { name: t.stats.memoryLabel(1, 0) }),
+  ).toBeTruthy();
 });

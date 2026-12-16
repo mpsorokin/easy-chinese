@@ -17,15 +17,25 @@ import {
   activityCalendar,
   activityTotals,
   charStats,
+  historyRecords,
+  mistakesByFormat,
+  practiceAccuracy,
+  reviewForecast,
   SectionHeading,
+  srsBoxes,
   Stat,
+  weeklyXp,
   wordStats,
 } from '@/widgets/stats/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { journeyReviewPath, vocabularyPath } from '@/shared/config/index.ts';
 import ActivityCard from '@/pages/stats/ui/ActivityCard.tsx';
 import CharactersCard from '@/pages/stats/ui/CharactersCard.tsx';
+import AccuracyCard from '@/pages/stats/ui/AccuracyCard.tsx';
 import CoverageCard from '@/pages/stats/ui/CoverageCard.tsx';
+import LessonsCard from '@/pages/stats/ui/LessonsCard.tsx';
+import MemoryCard from '@/pages/stats/ui/MemoryCard.tsx';
+import TrendCard from '@/pages/stats/ui/TrendCard.tsx';
 import '@/pages/stats/ui/stats.css';
 
 const ACTIVITY_WEEKS = [12, 8, 4] as const;
@@ -48,6 +58,7 @@ export default function StatsPage() {
   const chars = charStats(progress, hsk1Chars);
   // The same items the review asks about, so "Review now" always has a question.
   const due = reviewItems(progress, now).length;
+  const records = historyRecords(progress, now);
   const writing = writingSummary(
     Object.values(journals).filter((journal) => journal !== undefined),
   );
@@ -91,6 +102,8 @@ export default function StatsPage() {
         onWeeksChange={setWeeks}
         hasHistory={Boolean(progress.history)}
       />
+
+      <TrendCard weeks={weeklyXp(calendar)} records={records} />
 
       <section
         className="study-card stats-card stats-words"
@@ -138,6 +151,11 @@ export default function StatsPage() {
         </dl>
       </section>
 
+      <MemoryCard
+        boxes={srsBoxes(progress)}
+        forecast={reviewForecast(progress, now)}
+      />
+
       <section
         className="study-card stats-card stats-writing"
         aria-labelledby="stats-word-writing"
@@ -170,7 +188,14 @@ export default function StatsPage() {
         </dl>
       </section>
 
+      <AccuracyCard
+        accuracy={practiceAccuracy(progress)}
+        mistakes={mistakesByFormat(progress)}
+      />
+
       <CoverageCard words={hsk1} chars={chars} />
+
+      <LessonsCard progress={progress} />
 
       <CharactersCard progress={progress} chars={chars} />
 

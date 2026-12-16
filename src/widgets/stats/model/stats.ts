@@ -1,7 +1,12 @@
 // Cross-app statistics, derived from stored progress and word statuses. Pure TypeScript:
 // nothing here is stored, so it never gets out of step with the data it reads.
-import { dayKey } from '@/entities/practice/index.ts';
-import type { Grade } from '@/entities/practice/index.ts';
+import {
+  DAILY_GOAL,
+  TOP_BOX,
+  dayKey,
+  pendingMistakes,
+} from '@/entities/practice/index.ts';
+import type { Grade, MistakeFormat } from '@/entities/practice/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 import type { DayActivity, Progress } from '@/entities/practice/index.ts';
 import type { WordStatuses } from '@/entities/vocabulary/index.ts';
@@ -158,4 +163,116 @@ export function activityLevel(a: DayActivity | undefined, goal: number) {
   if (xp < goal) return 2;
   if (xp < goal * 2) return 3;
   return 4;
+}
+
+// Items in each spaced repetition box, 0..TOP_BOX, characters and words apart.
+export function srsBoxes(p: Progress) {
+  const boxes = Array.from({ length: TOP_BOX + 1 }, () => ({
+    chars: 0,
+    words: 0,
+  }));
+  for (const [item, { box }] of Object.entries(p.srs ?? {})) {
+    const slot = boxes[box];
+    if (!slot) continue;
+    if ([...item].length === 1) slot.chars++;
+    else slot.words++;
+  }
+  return boxes;
+}
+
+// Items falling due on each of the next `days` local days; overdue ones count for today.
+export function reviewForecast(p: Progress, now: number, days = 7) {
+  const today = new Date(now);
+  const forecast = Array.from({ length: days }, (_, i) => ({
+    day: dayKey(
+      new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate() + i,
+      ).getTime(),
+    ),
+    count: 0,
+  }));
+  const index = new Map(forecast.map((f, i) => [f.day, i]));
+  for (const { due } of Object.values(p.srs ?? {})) {
+    const i = due <= now ? 0 : index.get(dayKey(due));
+    if (i !== undefined) forecast[i]!.count++;
+  }
+  return forecast;
+}
+
+// XP of each week of a calendar, oldest first, from the same days the calendar draws.
+export const weeklyXp = (calendar: readonly CalendarDay[][]) =>
+  calendar.map((week) => ({
+    start: week[0]?.day ?? '',
+    xp: week.reduce((sum, { activity }) => sum + (activity?.xp ?? 0), 0),
+  }));
+
+const nextDay = (day: string) => {
+  const [y, m, d] = day.split('-').map(Number);
+  return dayKey(new Date(y!, m! - 1, d! + 1).getTime());
+};
+
+// Records over the kept history: the longest run of days with XP, days at the daily goal,
+// and XP this calendar week against the week before.
+export function historyRecords(p: Progress, now: number) {
+  const days = Object.entries(p.history ?? {})
+    .filter(([, a]) => a.xp > 0)
+    .map(([day]) => day)
+    .sort();
+  let best = 0;
+  let run = 0;
+  let prev: string | undefined;
+  for (const day of days) {
+    run = prev !== undefined && nextDay(prev) === day ? run + 1 : 1;
+    best = Math.max(best, run);
+    prev = day;
+  }
+  const [lastWeek, thisWeek] = weeklyXp(activityCalendar(p, now, 2));
+  return {
+    // History keeps a year only; the stored streak may be longer.
+    bestStreak: Math.max(best, p.daily?.streak ?? 0),
+    goalDays: Object.values(p.history ?? {}).filter((a) => a.xp >= DAILY_GOAL)
+      .length,
+    thisWeekXp: thisWeek?.xp ?? 0,
+    lastWeekXp: lastWeek?.xp ?? 0,
+  };
+}
+
+// Rounds compared for the accuracy trend: the first ones kept against the latest ones.
+export const TREND_ROUNDS = 5;
+
+const ratio = (tries: readonly { right: number; total: number }[]) => {
+  const total = tries.reduce((sum, t) => sum + t.total, 0);
+  return total ? tries.reduce((sum, t) => sum + t.right, 0) / total : undefined;
+};
+
+// Right answers out of all questions in the class practice rounds kept, and how the latest
+// rounds compare with the first ones (undefined until there are enough rounds to compare).
+export function practiceAccuracy(p: Progress) {
+  const tries = Object.values(p.classPracticeStats ?? {})
+    .flatMap((s) => s.tries)
+    .sort((a, b) => a.at - b.at);
+  const first = ratio(tries.slice(0, TREND_ROUNDS));
+  const latest = ratio(tries.slice(-TREND_ROUNDS));
+  return {
+    rounds: tries.length,
+    accuracy: ratio(tries),
+    trend:
+      tries.length >= 2 * TREND_ROUNDS &&
+      first !== undefined &&
+      latest !== undefined
+        ? latest - first
+        : undefined,
+  };
+}
+
+// Mistakes still to review, by kind of question, the most first.
+export function mistakesByFormat(p: Progress) {
+  const counts = new Map<MistakeFormat, number>();
+  for (const [, { format }] of pendingMistakes(p.mistakes))
+    counts.set(format, (counts.get(format) ?? 0) + 1);
+  return [...counts]
+    .map(([format, count]) => ({ format, count }))
+    .sort((a, b) => b.count - a.count);
 }
