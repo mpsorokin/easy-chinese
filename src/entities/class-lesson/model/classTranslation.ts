@@ -40,16 +40,20 @@ export function classTranslationWords(lesson: ClassLesson): HskWord[] {
   return [...words.values()];
 }
 
-// A round covers at most this many words; a longer lesson is split into parts of even size.
-export const PART_MAX = 20;
+// A round covers PART_MIN to PART_MAX words; a longer lesson is split into parts of even size.
+export const PART_MAX = 15;
+export const PART_MIN = 10;
 
 // The words of a lesson cut, in lesson order, into parts of at most `max` words whose
-// sizes differ by at most one.
+// sizes differ by at most one. Splitting never makes parts under `min` words: a list too
+// short for that (16 to 19 words with the defaults) stays one part.
 export function classTranslationParts(
   words: readonly HskWord[],
   max: number = PART_MAX,
+  min: number = PART_MIN,
 ): HskWord[][] {
-  const count = Math.max(1, Math.ceil(words.length / max));
+  let count = Math.max(1, Math.ceil(words.length / max));
+  while (count > 1 && Math.floor(words.length / count) < min) count--;
   const parts: HskWord[][] = [];
   let start = 0;
   for (let index = 0; index < count; index++) {

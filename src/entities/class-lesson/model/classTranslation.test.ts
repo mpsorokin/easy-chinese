@@ -7,6 +7,7 @@ import {
 import {
   canPracticeClass,
   PART_MAX,
+  PART_MIN,
   classTranslationParts,
   classTranslationQuestions,
   classTranslationWords,
@@ -198,6 +199,30 @@ it('lists every vocabulary word once, in one lesson only', () => {
     }
 });
 
+it('practises every bold word of the vocabulary tables', () => {
+  for (const lesson of classLessons) {
+    const practised = new Set(classTranslationWords(lesson).map(({ w }) => w));
+    for (const section of lesson.sections) {
+      if (section.kind !== 'vocabulary') continue;
+      for (const block of section.blocks) {
+        if (block.type !== 'table') continue;
+        const { columns, rows } = block.table;
+        const hanzi = columns.indexOf('hanzi');
+        if (hanzi < 0 || !columns.includes('pinyin')) continue;
+        for (const row of rows) {
+          const word = /^\*\*(\p{Script=Han}+)\*\*$/u.exec(
+            row[hanzi] ?? '',
+          )?.[1];
+          if (word)
+            expect(practised.has(word), `${word} of lesson ${lesson.id}`).toBe(
+              true,
+            );
+        }
+      }
+    }
+  }
+});
+
 it.each(['zh-en', 'en-zh', 'listen-en'] as const)(
   'draws new options and a new place for the answer from round to round (%s)',
   (direction) => {
@@ -238,17 +263,22 @@ describe('classTranslationParts', () => {
   const sizes = (count: number) =>
     classTranslationParts(make(count)).map((part) => part.length);
 
-  it('keeps up to twenty words in one part', () => {
+  it('keeps up to fifteen words in one part', () => {
     expect(sizes(5)).toEqual([5]);
-    expect(sizes(18)).toEqual([18]);
-    expect(sizes(20)).toEqual([20]);
+    expect(sizes(15)).toEqual([15]);
     expect(sizes(0)).toEqual([0]);
   });
 
-  it('splits a longer list evenly into parts of at most twenty words', () => {
-    expect(sizes(21)).toEqual([11, 10]);
-    expect(sizes(40)).toEqual([20, 20]);
-    expect(sizes(53)).toEqual([18, 18, 17]);
+  it('keeps 16 to 19 words in one part rather than parts under ten', () => {
+    expect(sizes(16)).toEqual([16]);
+    expect(sizes(19)).toEqual([19]);
+  });
+
+  it('splits a longer list evenly into parts of ten to fifteen words', () => {
+    expect(sizes(20)).toEqual([10, 10]);
+    expect(sizes(31)).toEqual([11, 10, 10]);
+    expect(sizes(40)).toEqual([14, 13, 13]);
+    expect(sizes(53)).toEqual([14, 13, 13, 13]);
   });
 
   it('keeps every word once, in lesson order', () => {
@@ -270,7 +300,10 @@ describe('classTranslationParts', () => {
     expect(Math.max(...partSizes) - Math.min(...partSizes)).toBeLessThanOrEqual(
       1,
     );
-    expect(Math.max(...partSizes)).toBeLessThanOrEqual(PART_MAX);
+    if (parts.length > 1) {
+      expect(Math.max(...partSizes)).toBeLessThanOrEqual(PART_MAX);
+      expect(Math.min(...partSizes)).toBeGreaterThanOrEqual(PART_MIN);
+    } else expect(words.length).toBeLessThan(2 * PART_MIN);
     expect(parts.flat()).toEqual(words);
     // ...and ask every word of a part once (listening merges homophones on purpose).
     for (const part of parts) {
