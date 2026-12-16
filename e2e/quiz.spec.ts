@@ -1,4 +1,4 @@
-import type { Question } from '@/entities/practice/model/exercises.ts';
+import type { Question } from '@/entities/exercise/model/exercises.ts';
 import {
   answer,
   answerGeneratedRound,

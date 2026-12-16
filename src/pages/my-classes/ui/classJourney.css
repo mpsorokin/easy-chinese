@@ -6,7 +6,7 @@
 }
 
 html:has(.class-journey):not([data-theme='dark']) {
-  --page-background: #fcf6ed;
+  --page-background: var(--warm-page);
 }
 
 [data-theme='dark'] .class-journey {

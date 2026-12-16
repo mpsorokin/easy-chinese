@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { yan } from '@/entities/radical/data/yan.ts';
-import { seeded } from '@/shared/lib/testRng.ts';
+import { seeded } from '@/shared/lib/test/rng.ts';
 import { DRILL_STEPS, stepQuestion, wordQuestions } from './radicalDrill.ts';
 
 it('asks every quiz exercise of the radical about one character, writing aside', () => {

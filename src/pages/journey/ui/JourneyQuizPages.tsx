@@ -18,7 +18,7 @@ import {
   practiceQuiz,
   reviewQuiz,
 } from '@/pages/journey/model/journeyQuiz.ts';
-import '@/shared/ui/journey.css';
+import '@/pages/journey/ui/journeyQuiz.css';
 
 // XP of a finished round: one per right answer, plus the bonus for passing.
 const roundXp = (right: number, grade: Grade) =>

@@ -1,7 +1,7 @@
 // Changes to learning progress: each takes progress and returns a new copy. Pure data,
 // no React or storage (see useProgress.ts for the saved versions).
 import type { Grade } from '@/entities/practice/model/grading.ts';
-import type { ExerciseId } from '@/entities/practice/model/types.ts';
+import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import { DAY_MS, srsAnswer } from '@/entities/practice/model/srs.ts';
 import { addXp, dayKey } from '@/entities/practice/model/daily.ts';
 import {

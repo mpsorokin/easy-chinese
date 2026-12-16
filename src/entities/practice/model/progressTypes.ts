@@ -1,7 +1,7 @@
 // The stored shape of learning progress. Normalization is in progress.ts, changes in
 // progressUpdates.ts, derived views in progressQueries.ts.
 import type { Grade } from '@/entities/practice/model/grading.ts';
-import type { ExerciseId } from '@/entities/practice/model/types.ts';
+import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import type { SrsEntry } from '@/entities/practice/model/srs.ts';
 import type { Daily } from '@/entities/practice/model/daily.ts';
 import type { Mistakes } from '@/entities/practice/model/mistakes.ts';

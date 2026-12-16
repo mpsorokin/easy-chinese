@@ -1,11 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { _resetProgressCache } from '@/entities/practice/index.ts';
+import { fireEvent, screen } from '@testing-library/react';
+import { beforeEach, expect, it, vi } from 'vitest';
 import { t } from '@/shared/i18n/en.ts';
-import { stubDialog } from '@/shared/lib/testDom.ts';
+import { stubDialog } from '@/shared/lib/test/dom.ts';
 import ClassJourneyPage from './ClassJourneyPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 const print = vi.fn();
 vi.mock('@/pages/my-classes/lib/resultsPdf.ts', () => ({
@@ -18,21 +17,14 @@ vi.mock('@/pages/my-classes/lib/resultsPdf.ts', () => ({
 vi.mock('@/shared/pdf/savePdf.ts', () => ({ savePdf: vi.fn() }));
 
 beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
   stubDialog();
   print.mockClear();
 });
-afterEach(cleanup);
 
 const renderPage = () =>
-  render(
-    <RouterProvider
-      router={createMemoryRouter(
-        [{ path: '/my-classes/journey', element: <ClassJourneyPage /> }],
-        { initialEntries: ['/my-classes/journey'] },
-      )}
-    />,
+  renderRoute(
+    [{ path: '/my-classes/journey', element: <ClassJourneyPage /> }],
+    '/my-classes/journey',
   );
 
 it('puts Print results in every lesson, under its last exercise', () => {

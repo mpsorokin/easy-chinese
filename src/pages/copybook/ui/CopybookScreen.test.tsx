@@ -1,13 +1,7 @@
 // @vitest-environment jsdom
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-} from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
+import type { InitialEntry } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   coursePart,
@@ -16,13 +10,13 @@ import {
 import { STEPS } from '@/pages/copybook/model/steps.ts';
 import { NEXT_STEP_DELAY } from '@/pages/copybook/model/useCopybook.ts';
 import type { AttemptComplete } from '@/entities/hanzi/model/writer.ts';
-import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
 import { t } from '@/shared/i18n/en.ts';
 import CopybookScreen, {
   CourseCopybookScreen,
   RadicalCopybookScreen,
   TopicCopybookScreen,
 } from '@/pages/copybook/ui/CopybookScreen.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 // The writing cell is replaced by a button that reports a clean attempt.
 vi.mock('@/entities/hanzi/ui/WritingCell.tsx', () => ({
@@ -61,16 +55,15 @@ vi.mock('@/entities/hanzi/model/useCharData.ts', () => ({
 const chars = coursePart(courseLesson('1')!, 1)!.map((e) => e.c);
 
 function renderPart() {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       {
         path: '/hsk/:level/lessons/:lesson/write/:part',
         element: <CourseCopybookScreen />,
       },
     ],
-    { initialEntries: ['/hsk/1/lessons/1/write/1'] },
-  );
-  return render(<RouterProvider router={router} />).container;
+    '/hsk/1/lessons/1/write/1',
+  ).container;
 }
 
 // The header arrows (the word strip has arrows with the same labels).
@@ -93,8 +86,6 @@ function writeChar() {
 describe('course copybook', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    localStorage.clear();
-    _resetProgressCache();
   });
   afterEach(() => {
     cleanup();
@@ -196,7 +187,7 @@ describe('course copybook', () => {
 });
 
 function renderPartFrom(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       {
         path: '/hsk/:level/lessons/:lesson/write/:part',
@@ -207,17 +198,12 @@ function renderPartFrom(entry: string) {
       { path: '/hsk/:level/lessons', element: <p>lessons</p> },
       { path: '/hsk/:level/lessons/:lesson', element: <p>lesson</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
 
-function renderRoute(
-  entry: string | { pathname: string; state?: unknown },
-  path: string,
-  element: ReactNode,
-) {
-  const router = createMemoryRouter(
+function renderScreen(entry: InitialEntry, path: string, element: ReactNode) {
+  return renderRoute(
     [
       { path, element },
       { path: '/', element: <p>home</p> },
@@ -225,20 +211,13 @@ function renderRoute(
       { path: '/hsk/:level/topics/:lesson', element: <p>topic</p> },
       { path: '/radicals', element: <p>radicals</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
 
 describe('other copybooks', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    _resetProgressCache();
-  });
-  afterEach(cleanup);
-
   it('opens the whole deck and wraps around it', () => {
-    const { container } = renderRoute(
+    const { container } = renderScreen(
       '/write',
       '/write/:level?',
       <CopybookScreen />,
@@ -261,11 +240,11 @@ describe('other copybooks', () => {
   });
 
   it('opens one level, a chosen set, or leaves when the set is empty', () => {
-    renderRoute('/write/1', '/write/:level?', <CopybookScreen />);
+    renderScreen('/write/1', '/write/:level?', <CopybookScreen />);
     expect(screen.getByRole('link', { name: t.levelTitle('1') })).toBeTruthy();
     cleanup();
 
-    renderRoute(
+    renderScreen(
       '/write/1?set=人&from=write',
       '/write/:level?',
       <CopybookScreen />,
@@ -274,11 +253,11 @@ describe('other copybooks', () => {
     expect(screen.getByRole('link', { name: t.freeWrite })).toBeTruthy();
     cleanup();
 
-    renderRoute('/write/1?set=人', '/write/:level?', <CopybookScreen />);
+    renderScreen('/write/1?set=人', '/write/:level?', <CopybookScreen />);
     expect(screen.getByRole('link', { name: t.tabAllChars })).toBeTruthy();
     cleanup();
 
-    const empty = renderRoute(
+    const empty = renderScreen(
       '/write/1?set=',
       '/write/:level?',
       <CopybookScreen />,
@@ -286,7 +265,7 @@ describe('other copybooks', () => {
     expect(empty.router.state.location.pathname).toBe('/hsk/1');
     cleanup();
 
-    const unknown = renderRoute(
+    const unknown = renderScreen(
       '/write/2',
       '/write/:level?',
       <CopybookScreen />,
@@ -295,7 +274,7 @@ describe('other copybooks', () => {
   });
 
   it('opens a topic and a radical, including a requested start character', () => {
-    const topic = renderRoute(
+    const topic = renderScreen(
       '/hsk/1/topics/1/write',
       '/hsk/:level/topics/:lesson/write',
       <TopicCopybookScreen />,
@@ -304,7 +283,7 @@ describe('other copybooks', () => {
     expect(screen.getByRole('link', { name: t.lessonN(1) })).toBeTruthy();
     cleanup();
 
-    const missing = renderRoute(
+    const missing = renderScreen(
       '/hsk/1/topics/999/write',
       '/hsk/:level/topics/:lesson/write',
       <TopicCopybookScreen />,
@@ -312,7 +291,7 @@ describe('other copybooks', () => {
     expect(missing.router.state.location.pathname).toBe('/hsk/1');
     cleanup();
 
-    const badStart = renderRoute(
+    const badStart = renderScreen(
       { pathname: '/radicals/yan/write', state: { start: 'nope' } },
       '/radicals/:radical/write',
       <RadicalCopybookScreen />,
@@ -320,7 +299,7 @@ describe('other copybooks', () => {
     expect(glyph(badStart.container)).toBe('说');
     cleanup();
 
-    const radical = renderRoute(
+    const radical = renderScreen(
       { pathname: '/radicals/yan/write', state: { start: '话' } },
       '/radicals/:radical/write',
       <RadicalCopybookScreen />,
@@ -328,7 +307,7 @@ describe('other copybooks', () => {
     expect(glyph(radical.container)).toBe('话');
     cleanup();
 
-    const gone = renderRoute(
+    const gone = renderScreen(
       '/radicals/nope/write',
       '/radicals/:radical/write',
       <RadicalCopybookScreen />,

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { CharacterJson } from 'hanzi-writer';
-import { afterEach, expect, it, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { STEPS } from '@/pages/copybook/model/steps.ts';
 import { t } from '@/shared/i18n/en.ts';
 import CopybookSteps from '@/pages/copybook/ui/CopybookSteps.tsx';
@@ -55,8 +55,6 @@ const drawn = {
     ],
   ],
 };
-
-afterEach(cleanup);
 
 it('shows the grid while strokes load and the finished steps afterwards', () => {
   const { rerender } = render(

@@ -1,9 +1,9 @@
+import { saveExercise } from '@/entities/practice/index.ts';
 import {
   buildQuiz,
-  saveExercise,
   type QuizId,
   type QuizInput,
-} from '@/entities/practice/index.ts';
+} from '@/entities/exercise/index.ts';
 import QuizPage from '@/widgets/quiz/ui/QuizPage.tsx';
 
 // One quiz exercise of a topic, a lesson part or a radical. The unfinished round is kept

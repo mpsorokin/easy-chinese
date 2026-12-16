@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OPTIONS } from '@/entities/practice/model/exercises.ts';
+import { OPTIONS } from '@/entities/exercise/model/exercises.ts';
 import {
   classLessons,
   parseClassLesson,
@@ -13,7 +13,7 @@ import {
 } from '@/entities/class-lesson/model/classTranslation.ts';
 import { classWritingQuestions } from '@/entities/class-lesson/model/classWriting.ts';
 import { classPronunciationQuestions } from '@/entities/class-lesson/model/classPronunciation.ts';
-import { seeded } from '@/shared/lib/testRng.ts';
+import { seeded } from '@/shared/lib/test/rng.ts';
 
 const lesson = parseClassLesson(
   1,

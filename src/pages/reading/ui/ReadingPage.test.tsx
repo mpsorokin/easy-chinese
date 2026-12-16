@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { beforeEach, expect, it } from 'vitest';
 import {
   readingStories,
   storiesInFolder,
@@ -14,10 +13,11 @@ import ReadingPage, {
 } from '@/pages/reading/ui/ReadingPage.tsx';
 import { courseLessonPath, readingHskZeroPath } from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
-import { stubDialog } from '@/shared/lib/testDom.ts';
+import { stubDialog } from '@/shared/lib/test/dom.ts';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 function renderReading(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       { path: readingHskZeroPath, element: <ReadingHskZeroPage /> },
       { path: '/reading/:folder/:story', element: <ReadingPage /> },
@@ -29,16 +29,13 @@ function renderReading(entry: string) {
       { path: '/reading/:story?', element: <ReadingPage /> },
       { path: '/hsk/:level/lessons/:lesson', element: <h1>lesson</h1> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return render(<RouterProvider router={router} />);
 }
 
 beforeEach(() => {
-  localStorage.clear();
   stubDialog();
 });
-afterEach(cleanup);
 
 it('opens the HSK-0 folder with every story and counts known words', () => {
   const withLessons = readingStories.find((story) => story.lessons)!;

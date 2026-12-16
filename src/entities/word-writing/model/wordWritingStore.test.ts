@@ -17,7 +17,6 @@ const attempt = {
 };
 
 beforeEach(() => {
-  localStorage.clear();
   _resetWordWritingStore();
 });
 

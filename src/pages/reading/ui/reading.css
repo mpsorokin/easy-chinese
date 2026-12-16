@@ -45,15 +45,15 @@
 }
 
 html:has(.reading-catalog):not([data-theme='dark']) {
-  --page-background: #fcf6ed;
+  --page-background: var(--warm-page);
 }
 
 .reading-catalog {
   --page-width: 1160px;
   --page-mobile-gutter: clamp(10px, 3.5vw, 18px);
-  --line: #dfcbb6;
-  --card: #fffaf2;
-  --muted: #704e3a;
+  --line: var(--warm-edge);
+  --card: var(--warm-surface);
+  --muted: var(--warm-secondary);
   --banner-paper: #fff6ea;
   --banner-ink: #351d12;
   --canal: url('../../../shared/art/home/canal-day.webp');
@@ -64,9 +64,6 @@ html:has(.reading-catalog):not([data-theme='dark']) {
 }
 
 [data-theme='dark'] .reading-catalog {
-  --line: #5d483a;
-  --card: #28211d;
-  --muted: #dbc5b3;
   --banner-paper: #1d2329;
   --banner-ink: #fff1de;
   --canal: url('../../../shared/art/home/canal-night.webp');

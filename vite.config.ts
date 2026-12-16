@@ -191,12 +191,13 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}'],
+    setupFiles: ['src/shared/lib/test/setup.ts'],
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/**/*.test.{ts,tsx}',
-        'src/shared/lib/testDom.ts',
+        'src/shared/lib/test/**',
         'src/**/*.css',
         'src/**/index.ts',
         'src/**/@x/**',

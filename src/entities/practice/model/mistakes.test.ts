@@ -7,7 +7,7 @@ import {
   radicalMistakeSource,
   recordMistake,
 } from '@/entities/practice/model/mistakes.ts';
-import type { Question } from '@/entities/practice/model/types.ts';
+import type { Question } from '@/entities/exercise/model/types.ts';
 
 const question: Question = {
   kind: 'choice',

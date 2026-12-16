@@ -1,6 +1,6 @@
 // Random picks for building questions. Randomness comes in as `rng` (Math.random by
 // default) so tests can fix it.
-import type { Rng } from '@/entities/practice/model/types.ts';
+import type { Rng } from '@/entities/exercise/model/types.ts';
 import { shuffle } from '@/shared/lib/index.ts';
 
 export { shuffle } from '@/shared/lib/index.ts';

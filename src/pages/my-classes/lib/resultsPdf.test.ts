@@ -4,9 +4,9 @@ import {
   emptyProgress,
   recordMistake,
   recordPractice,
-  type ChoiceQuestion,
   type Progress,
 } from '@/entities/practice/index.ts';
+import { type ChoiceQuestion } from '@/entities/exercise/index.ts';
 import {
   buildLessonReport,
   placeClassJourney,

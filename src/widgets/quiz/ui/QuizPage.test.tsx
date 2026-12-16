@@ -1,19 +1,12 @@
 // @vitest-environment jsdom
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-} from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { loadQuiz } from '@/entities/practice/index.ts';
-import type { Question } from '@/entities/practice/model/exercises.ts';
-import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
+import type { Question } from '@/entities/exercise/model/exercises.ts';
 import { t } from '@/shared/i18n/en.ts';
 import QuizPage from '@/widgets/quiz/ui/QuizPage.tsx';
 import { AUTO_NEXT_MS } from '@/widgets/quiz/ui/QuizRunner.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 const choice = (prompt: string): Question => ({
   kind: 'choice',
@@ -26,7 +19,7 @@ const choice = (prompt: string): Question => ({
 const build = () => [choice('a'), choice('b'), choice('c')];
 
 function renderQuiz() {
-  const router = createMemoryRouter(
+  renderRoute(
     [
       {
         path: '/quiz',
@@ -36,17 +29,14 @@ function renderQuiz() {
       },
       { path: '/', element: <p>home</p> },
     ],
-    { initialEntries: ['/quiz'] },
+    '/quiz',
   );
-  render(<RouterProvider router={router} />);
 }
 
 const resetButton = () => screen.queryByRole('button', { name: t.quizReset });
 const step = () => screen.getByText(/\d+ \/ \d+|\d+ of \d+/).textContent;
 
 beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
   vi.useFakeTimers();
 });
 afterEach(() => {

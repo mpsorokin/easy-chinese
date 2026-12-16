@@ -8,12 +8,12 @@ import {
 } from '@/entities/radical/index.ts';
 import type { Radical } from '@/entities/radical/index.ts';
 import {
-  RADICAL_EXERCISES,
   exerciseSummary,
   pendingEntries,
   radicalMistakeSource,
   useProgress,
 } from '@/entities/practice/index.ts';
+import { RADICAL_EXERCISES } from '@/entities/exercise/index.ts';
 import { copybookStart } from '@/entities/course/index.ts';
 import { LessonCharCard } from '@/widgets/lesson-cards/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
@@ -39,7 +39,6 @@ import {
   radicalsPath,
 } from '@/shared/config/index.ts';
 import '@/shared/ui/page.css';
-import '@/widgets/lesson-cards/ui/lesson.css';
 import '@/pages/radicals/ui/radicals.css';
 
 // A radical's exercise cards: results, how many passed, characters written.

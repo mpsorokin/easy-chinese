@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { seeded } from '@/shared/lib/testRng.ts';
+import { shuffle } from '@/shared/lib/random.ts';
+import { seeded } from '@/shared/lib/test/rng.ts';
 import {
   OPTIONS,
   listenMeaningQuiz,
@@ -8,7 +9,6 @@ import {
   pinyinQuiz,
   toCharQuiz,
   WORD_WRITE_MAX,
-  shuffle,
   splitPinyin,
   wordSyllables,
   toneVariants,
@@ -21,13 +21,13 @@ import {
   buildQuiz,
   mixedQuiz,
   sentenceQuiz,
-} from '@/entities/practice/model/exercises.ts';
+} from '@/entities/exercise/model/exercises.ts';
 import { questionFormat } from '@/entities/practice/model/mistakes.ts';
 import type {
   BuildQuestion,
   ChoiceQuestion,
   QuizId,
-} from '@/entities/practice/model/exercises.ts';
+} from '@/entities/exercise/model/exercises.ts';
 import {
   HSK1_LEVEL,
   lessonChars,

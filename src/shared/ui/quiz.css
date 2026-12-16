@@ -597,3 +597,9 @@
   border: 1px solid var(--quiz-edge, var(--line));
   color: var(--quiz-ink, var(--text));
 }
+
+/* An extra line on the result screen, such as the XP earned (resultNote). */
+.quiz-result-note {
+  color: var(--accent);
+  font-weight: 600;
+}

@@ -1,14 +1,10 @@
 // @vitest-environment jsdom
 import type { ReactNode } from 'react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { expect, it, vi } from 'vitest';
 import type { Grade } from '@/entities/practice/model/grading.ts';
-import type { Question } from '@/entities/practice/model/exercises.ts';
-import {
-  getProgress,
-  _resetProgressCache,
-} from '@/entities/practice/model/progressStore.ts';
+import type { Question } from '@/entities/exercise/model/exercises.ts';
+import { getProgress } from '@/entities/practice/model/progressStore.ts';
 import { journeyKey } from '@/entities/practice/model/progress.ts';
 import { t } from '@/shared/i18n/en.ts';
 import {
@@ -16,6 +12,7 @@ import {
   JourneyPracticePage,
   JourneyReviewPage,
 } from '@/pages/journey/ui/JourneyQuizPages.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 vi.mock('@/widgets/quiz/index.ts', () => ({
   QuizPage: ({
@@ -44,22 +41,15 @@ vi.mock('@/widgets/quiz/index.ts', () => ({
 }));
 
 function renderPage(entry: string, path: string, element: ReactNode) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       { path, element },
       { path: '/', element: <p>home</p> },
       { path: '/hsk/:level', element: <p>map</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
-
-beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
-});
-afterEach(cleanup);
 
 it('runs a part practice and remembers a passing grade', () => {
   renderPage(

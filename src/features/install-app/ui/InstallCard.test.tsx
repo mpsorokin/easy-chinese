@@ -49,7 +49,6 @@ const IPHONE =
 
 beforeAll(() => listenForInstallOffer());
 beforeEach(() => {
-  localStorage.clear();
   _resetInstallOffer();
   window.matchMedia = vi.fn(() => ({ matches: false }) as MediaQueryList);
 });

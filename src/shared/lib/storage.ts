@@ -147,6 +147,14 @@ function storedValue<T>(
   return entry;
 }
 
+// Tests only: forget every in-memory copy and every refused write, as in a fresh tab.
+export function _resetStoredValues(): void {
+  for (const entry of registry.values()) entry.reset();
+  if (failedKeys.size === 0) return;
+  failedKeys.clear();
+  for (const onChange of healthListeners) onChange();
+}
+
 export function createStore<Schema extends Record<string, unknown>>(
   prefix: string,
 ): Store<Schema> {

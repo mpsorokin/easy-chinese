@@ -11,7 +11,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { RadicalChar } from '@/entities/radical/index.ts';
 import type { Mistake } from '@/entities/practice/index.ts';
 import {
-  _resetProgressCache,
   _seedProgress,
   getProgress,
 } from '@/entities/practice/model/progressStore.ts';
@@ -23,6 +22,7 @@ import {
 import { t } from '@/shared/i18n/en.ts';
 import { AUTO_NEXT_MS } from '@/widgets/quiz/ui/QuizRunner.tsx';
 import { RadicalMistakesPage } from './MistakesPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 // Plain questions named by character and step, so the order can be followed.
 vi.mock('@/pages/mistakes/model/radicalDrill.ts', () => {
@@ -61,16 +61,15 @@ const mistake = (item: string, at: number): Mistake => ({
 });
 
 function renderDrill() {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       {
         path: '/radicals/:radical/mistakes/:format?',
         element: <RadicalMistakesPage />,
       },
     ],
-    { initialEntries: [radicalMistakeDrillPath('yan')] },
+    radicalMistakeDrillPath('yan'),
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
 
 const progressLine = () =>
@@ -88,8 +87,6 @@ const answer = (option: 'right' | 'wrong') => {
 
 beforeEach(() => {
   vi.useFakeTimers();
-  localStorage.clear();
-  _resetProgressCache();
 });
 afterEach(() => {
   cleanup();

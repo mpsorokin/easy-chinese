@@ -1,6 +1,7 @@
 import { Navigate, useParams } from 'react-router';
 import { lessonChars, lessonWords } from '@/entities/hanzi/index.ts';
-import { isExercise, lessonKey } from '@/entities/practice/index.ts';
+import { lessonKey } from '@/entities/practice/index.ts';
+import { isExercise } from '@/entities/exercise/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { useTopicParams } from '@/entities/course/index.ts';
 import { lessonPath, levelPath } from '@/shared/config/index.ts';

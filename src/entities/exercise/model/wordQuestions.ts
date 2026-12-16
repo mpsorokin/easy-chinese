@@ -1,18 +1,18 @@
 // Questions about words and dialogue lines: tiles, dictation, readings and writing.
 import type { HskWord } from '@/shared/content/index.ts';
-import { OPTIONS } from '@/entities/practice/model/types.ts';
+import { OPTIONS } from '@/entities/exercise/model/types.ts';
 import type {
   BuildQuestion,
   Question,
   Rng,
   WriteQuestion,
-} from '@/entities/practice/model/types.ts';
-import { choice, pick, shuffle } from '@/entities/practice/model/random.ts';
+} from '@/entities/exercise/model/types.ts';
+import { choice, pick, shuffle } from '@/entities/exercise/model/random.ts';
 import {
   toneVariants,
   wordSyllables,
-} from '@/entities/practice/model/pinyin.ts';
-import { formatReveal } from '@/entities/practice/model/reveal.ts';
+} from '@/entities/exercise/model/pinyin.ts';
+import { formatReveal } from '@/entities/exercise/model/reveal.ts';
 
 const wordReveal = (w: HskWord) => formatReveal(w.w, w.py, w.en);
 

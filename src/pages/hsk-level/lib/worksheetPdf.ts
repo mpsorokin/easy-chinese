@@ -7,17 +7,37 @@
 // Layout follows the original single-file worksheet: three characters with three
 // practice rows fit one page. With one or two practice rows the spacing tightens
 // (cells keep their size), so five or four characters fit a page.
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
-import type { PDFFont, PDFPage, RGB } from 'pdf-lib';
-import type { GridKind, HskChar } from '@/entities/hanzi/index.ts';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
+import type { PDFFont, PDFPage } from 'pdf-lib';
+import type { HskChar } from '@/entities/hanzi/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import type { PrintOptions } from '@/pages/hsk-level/model/printOptions.ts';
 import {
-  A4,
   pdfTextImages,
   type PlacedImage,
   type RenderText,
 } from '@/shared/pdf/index.ts';
+import {
+  COLORS,
+  MB,
+  ML,
+  MR,
+  MT,
+  PH,
+  PW,
+  TEXT,
+  charBlockHeight,
+  drawCell,
+  drawGlyph,
+  drawImage,
+  drawPageNumbers,
+  drawPracticeRows,
+  drawStrokeStrip,
+  headerLines,
+  labelLines,
+  spacingFor,
+  type Spacing,
+} from '@/pages/hsk-level/lib/worksheetDraw.ts';
 
 // words: HSK words with the character, printed under its meaning.
 export type WorksheetRow = {
@@ -25,75 +45,6 @@ export type WorksheetRow = {
   words: string[];
   strokes: string[];
 };
-
-// Geometry in pt (A4), distances measured from the top of the page.
-const PW = A4.width;
-const PH = A4.height;
-const ML = 40;
-const MR = 40;
-const MT = 30;
-const MB = 32;
-const CW = PW - ML - MR;
-const COLS = 12;
-const GAP = 3;
-const CELL = (CW - GAP * (COLS - 1)) / COLS;
-const SB = 36; // stroke-order cell
-const SGAP = 4;
-const SCOLS = Math.floor((CW + SGAP) / (SB + SGAP));
-// Vertical spacing of a character block.
-type Spacing = {
-  head: number; // model cell in the header
-  headGap: number; // header -> stroke-order label
-  lbl: number; // "STROKE ORDER" label
-  stripGap: number; // stroke order -> practice rows
-  blockGap: number; // between character blocks
-};
-const REGULAR: Spacing = {
-  head: 42,
-  headGap: 8,
-  lbl: 13,
-  stripGap: 6,
-  blockGap: 16,
-};
-// 4 x 2 rows: 4 * 183.4 + 3 * 10 = 763.5 <= 779.9 available (strokes on one strip row).
-const COMPACT: Spacing = {
-  head: 38,
-  headGap: 6,
-  lbl: 11,
-  stripGap: 5,
-  blockGap: 10,
-};
-const spacingFor = (rows: number) => (rows <= 2 ? COMPACT : REGULAR);
-const GLYPH_PAD = 0.085; // glyph inset, share of the cell size
-
-const C = {
-  border: rgb(0.85, 0.64, 0.59),
-  dash: rgb(0.9, 0.74, 0.7),
-  ink: rgb(0.12, 0.1, 0.09),
-  prev: rgb(0.86, 0.8, 0.69),
-  cur: rgb(0.76, 0.16, 0.12),
-  trace1: rgb(0.66, 0.66, 0.66),
-  trace2: rgb(0.84, 0.84, 0.84),
-  num: rgb(0.69, 0.6, 0.54),
-};
-
-// Stroke data is y-up (em box -124..900); pdf-lib's drawSvgPath flips y, so negate it back.
-// The data only uses absolute M/L/Q/C/Z, i.e. numbers come in x,y pairs.
-const flipY = (d: string) => {
-  let i = 0;
-  return d.replace(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi, (n) =>
-    i++ % 2 ? String(-Number(n)) : n,
-  );
-};
-
-const blockHeight = (strokes: number, rows: number, s: Spacing) =>
-  s.head +
-  s.headGap +
-  s.lbl +
-  Math.ceil(strokes / SCOLS) * (SB + SGAP) +
-  s.stripGap +
-  rows * (CELL + GAP) -
-  GAP;
 
 export async function buildWorksheetPdf(
   rows: WorksheetRow[],
@@ -108,40 +59,31 @@ export async function buildWorksheetPdf(
 
   // Same text -> same embedded image (the label and the stroke-count tags repeat).
   const image = pdfTextImages(pdf, renderText);
-  const label = await image([
-    {
-      text: t.printStrokeOrder.toUpperCase(),
-      size: 6.6,
-      weight: 700,
-      color: '#5a4a3e',
-      spacing: 1.1,
-    },
-  ]);
+  const label = await image(labelLines(t.printStrokeOrder));
 
   const spacing = spacingFor(options.rows);
   let page = pdf.addPage([PW, PH]);
   let top = MT;
   for (const row of rows) {
-    const height = blockHeight(row.strokes.length, options.rows, spacing);
+    const height = charBlockHeight(row.strokes.length, options.rows, spacing);
     if (top > MT && top + height > PH - MB) {
       page = pdf.addPage([PW, PH]);
       top = MT;
     }
     const { entry, words, strokes } = row;
-    const n = strokes.length;
-    const header = await image([
-      { text: entry.py, size: 13, weight: 700 },
-      { text: entry.en, size: 8.8, color: '#6f6457' },
-      ...(words.length
-        ? [{ text: t.printWords(words, level), size: 7.4, color: '#9a8f82' }]
-        : []),
-    ]);
+    const header = await image(
+      headerLines(
+        entry.py,
+        entry.en,
+        words.length ? t.printWords(words, level) : undefined,
+      ),
+    );
     const tag = await image(
       [
         {
-          text: t.printTag(n, level).toUpperCase(),
+          text: t.printTag(strokes.length, level).toUpperCase(),
           size: 7,
-          color: '#857a6c',
+          color: TEXT.tag,
           spacing: 0.9,
         },
       ],
@@ -156,20 +98,8 @@ export async function buildWorksheetPdf(
     top += height + spacing.blockGap;
   }
 
-  // Page numbers "p / N" at the bottom right.
-  const pages = pdf.getPages();
-  pages.forEach((p, i) => {
-    const text = `${i + 1} / ${pages.length}`;
-    p.drawText(text, {
-      x: PW - MR - helvetica.widthOfTextAtSize(text, 7),
-      y: 16,
-      size: 7,
-      font: helvetica,
-      color: C.num,
-    });
-  });
-
-  return { bytes: await pdf.save(), pages: pages.length };
+  const pages = drawPageNumbers(pdf, helvetica);
+  return { bytes: await pdf.save(), pages };
 }
 
 function drawBlock(
@@ -185,115 +115,32 @@ function drawBlock(
     helvetica: PDFFont;
   },
 ) {
-  const n = strokes.length;
-  const placeImage = (im: PlacedImage, x: number, t: number) =>
-    page.drawImage(im.img, {
-      x,
-      y: PH - t - im.height,
-      width: im.width,
-      height: im.height,
-    });
-
   // Header: model, text block centered on it, stroke-count tag on the right.
   let t = top;
   drawCell(page, grid, ML, t, s.head);
-  drawGlyph(page, strokes, () => C.ink, ML, t, s.head);
-  placeImage(r.header, ML + s.head + 10, t + s.head / 2 - r.header.height / 2);
-  placeImage(r.tag, PW - MR - r.tag.width, t + s.head / 2 - r.tag.height / 2);
+  drawGlyph(page, strokes, () => COLORS.ink, ML, t, s.head);
+  drawImage(
+    page,
+    r.header,
+    ML + s.head + 10,
+    t + s.head / 2 - r.header.height / 2,
+  );
+  drawImage(
+    page,
+    r.tag,
+    PW - MR - r.tag.width,
+    t + s.head / 2 - r.tag.height / 2,
+  );
   t += s.head + s.headGap;
 
-  // Stroke order: earlier strokes in beige, the current one in red, number in the corner.
-  placeImage(r.label, ML, t);
+  drawImage(page, r.label, ML, t);
   t += s.lbl;
-  for (let i = 0; i < n; i++) {
-    const x = ML + (i % SCOLS) * (SB + SGAP);
-    const tt = t + Math.floor(i / SCOLS) * (SB + SGAP);
-    drawCell(page, grid, x, tt, SB);
-    drawGlyph(
-      page,
-      strokes.slice(0, i + 1),
-      (j) => (j === i ? C.cur : C.prev),
-      x,
-      tt,
-      SB,
-    );
-    page.drawText(String(i + 1), {
-      x: x + 1.8,
-      y: PH - tt - 6.4,
-      size: 5.2,
-      font: r.helvetica,
-      color: C.num,
-    });
-  }
-  t += Math.ceil(n / SCOLS) * (SB + SGAP) + s.stripGap;
+  t += drawStrokeStrip(page, grid, r.helvetica, strokes, t) + s.stripGap;
 
   // Practice rows; the first starts with three dark and two light traced copies.
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < COLS; col++) {
-      const x = ML + col * (CELL + GAP);
-      const tt = t + row * (CELL + GAP);
-      drawCell(page, grid, x, tt, CELL);
-      if (row === 0 && col < 5) {
-        const color = col < 3 ? C.trace1 : C.trace2;
-        drawGlyph(page, strokes, () => color, x, tt, CELL);
-      }
-    }
-  }
-}
-
-// Writing cell with its top-left corner at (x, t from the top): solid border and dashed
-// guides (田: cross, 米: cross + diagonals).
-function drawCell(
-  page: PDFPage,
-  grid: GridKind,
-  x: number,
-  t: number,
-  size: number,
-) {
-  const y = PH - t - size; // bottom edge
-  const guide = (sx: number, sy: number, ex: number, ey: number) =>
-    page.drawLine({
-      start: { x: sx, y: sy },
-      end: { x: ex, y: ey },
-      thickness: 0.45,
-      color: C.dash,
-      dashArray: [1.6, 1.6],
-    });
-  const h = size / 2;
-  guide(x + h, y, x + h, y + size);
-  guide(x, y + h, x + size, y + h);
-  if (grid === 'mi') {
-    guide(x, y, x + size, y + size);
-    guide(x, y + size, x + size, y);
-  }
-  page.drawRectangle({
-    x,
-    y,
-    width: size,
-    height: size,
-    borderColor: C.border,
-    borderWidth: 0.8,
-  });
-}
-
-// Strokes inside the cell at (x, t from the top), inset by GLYPH_PAD.
-function drawGlyph(
-  page: PDFPage,
-  strokes: string[],
-  color: (i: number) => RGB,
-  x: number,
-  t: number,
-  size: number,
-) {
-  const pad = size * GLYPH_PAD;
-  const k = (size - 2 * pad) / 1024;
-  const baseline = PH - t - pad - 900 * k;
-  strokes.forEach((d, i) =>
-    page.drawSvgPath(flipY(d), {
-      x: x + pad,
-      y: baseline,
-      scale: k,
-      color: color(i),
-    }),
+  drawPracticeRows(page, grid, rows, t, (col) =>
+    col < 5
+      ? { strokes, color: col < 3 ? COLORS.trace1 : COLORS.trace2 }
+      : undefined,
   );
 }

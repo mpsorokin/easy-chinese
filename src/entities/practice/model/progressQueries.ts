@@ -2,8 +2,8 @@
 // Pure data, no React or storage.
 import { gradeToStars, quizStars } from '@/entities/practice/model/grading.ts';
 import type { BestGrades, Grade } from '@/entities/practice/model/grading.ts';
-import { EXERCISES } from '@/entities/practice/model/types.ts';
-import type { ExerciseId } from '@/entities/practice/model/types.ts';
+import { EXERCISES } from '@/entities/exercise/@x/practice.ts';
+import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import type {
   CharProgress,
   ExerciseProgress,

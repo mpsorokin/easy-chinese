@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, Navigate } from 'react-router';
 import { lessonStore } from '@/entities/course/index.ts';
 import { lessonChars, lessonWords } from '@/entities/hanzi/index.ts';
-import { availableExercises } from '@/entities/practice/index.ts';
+import { availableExercises } from '@/entities/exercise/index.ts';
 import { exerciseSummary, lessonKey } from '@/entities/practice/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
@@ -18,7 +18,6 @@ import {
   topicWritePath,
 } from '@/shared/config/index.ts';
 import '@/shared/ui/page.css';
-import '@/widgets/lesson-cards/ui/lesson.css';
 
 // One lesson: its characters and words, and the four exercises with their best results.
 export default function LessonPage() {

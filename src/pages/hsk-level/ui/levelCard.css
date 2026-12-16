@@ -199,7 +199,7 @@
   background: var(--level-card-fill);
 }
 
-@container (max-width: 420px) {
+@container (width <= 420px) {
   :where(.level-card--topic) .level-card-art {
     opacity: 0.85;
     mask-image: linear-gradient(to right, transparent, #000 43%);
@@ -348,7 +348,7 @@
   filter: brightness(0.8) saturate(0.8);
 }
 
-@container (max-width: 460px) {
+@container (width <= 460px) {
   .level-card--lesson {
     --level-card-art-width: 24%;
     min-height: 72px;
@@ -367,7 +367,7 @@
   }
 }
 
-@container (max-width: 335px) {
+@container (width <= 335px) {
   .level-card--lesson {
     grid-template-columns: minmax(0, 1fr) var(--level-card-art-width) 16px;
   }

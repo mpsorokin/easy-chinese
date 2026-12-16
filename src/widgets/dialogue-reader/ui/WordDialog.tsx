@@ -7,7 +7,7 @@ import { WordStatusControl } from '@/features/word-status/index.ts';
 import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { canSpeak } from '@/shared/lib/index.ts';
-import { WriteIcon } from '@/shared/ui/index.ts';
+import { isBackdropClick, WriteIcon } from '@/shared/ui/index.ts';
 import '@/widgets/dialogue-reader/ui/wordDialog.css';
 
 // Handwriting (hanzi-writer) loads only when a word is opened for writing.
@@ -158,18 +158,9 @@ export default function WordDialog({
       aria-label={word ? undefined : t.wordDetails}
       aria-labelledby={word ? titleId : undefined}
       aria-describedby={word ? `${titleId}-meaning` : undefined}
-      // A tap on the backdrop closes the card. The backdrop belongs to the dialog element,
-      // so a click on the dialog itself counts only outside its box (not on its padding).
+      // A tap on the backdrop closes the card.
       onClick={(event) => {
-        const dialog = event.currentTarget;
-        if (event.target !== dialog) return;
-        const box = dialog.getBoundingClientRect();
-        const inside =
-          event.clientX >= box.left &&
-          event.clientX <= box.right &&
-          event.clientY >= box.top &&
-          event.clientY <= box.bottom;
-        if (!inside) dialog.close();
+        if (isBackdropClick(event)) event.currentTarget.close();
       }}
       onClose={(event) => {
         if (event.currentTarget.open) return;

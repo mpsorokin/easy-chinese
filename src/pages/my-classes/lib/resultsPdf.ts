@@ -14,7 +14,7 @@ import type {
 } from '@/features/journey/index.ts';
 import type { PracticeTry } from '@/entities/practice/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
-import { localDate } from '@/shared/lib/index.ts';
+import { formatDate, localDate } from '@/shared/lib/index.ts';
 import {
   A4,
   pdfTextImages,
@@ -82,13 +82,6 @@ const HEAD_ROW = 18;
 const CHIP_H = 19;
 const WORD_LINE = 16;
 const CHIP_GAP = 5;
-
-const formatDate = (at: number) =>
-  new Date(at).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
 
 const stepStatus = (step: ReportStep) =>
   step.status !== 'inProgress'

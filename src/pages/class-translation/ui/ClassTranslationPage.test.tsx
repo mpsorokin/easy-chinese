@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
-import { createMemoryRouter, RouterProvider } from 'react-router';
 import {
   classLessons,
   classTranslationWords,
@@ -13,11 +12,12 @@ import {
 } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/en.ts';
 import ClassTranslationPage from './ClassTranslationPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 const lesson = classLessons.find(({ id }) => id === 1)!;
 
 function renderPractice(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       {
         path: '/my-classes/:lesson/practice/:direction/:part?',
@@ -25,9 +25,8 @@ function renderPractice(entry: string) {
       },
       { path: '/my-classes/:lesson?', element: <p>catalog</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
 
 function askedWord() {

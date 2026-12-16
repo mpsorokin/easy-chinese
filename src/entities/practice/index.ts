@@ -1,8 +1,7 @@
-// Public API of entities/practice: the learning loop in one place. Exercises make
-// questions and grade answers; progress keeps results, review boxes (SRS), daily XP and
-// unfinished rounds.
+// Public API of entities/practice: what the learner has done. Grades, progress (results,
+// review boxes (SRS), daily XP, mistakes) and unfinished rounds. The questions themselves
+// come from entities/exercise.
 export * from './model/daily.ts';
-export * from './model/exercises.ts';
 export * from './model/grading.ts';
 export * from './model/progress.ts';
 export * from './model/progressQueries.ts';

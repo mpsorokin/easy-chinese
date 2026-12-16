@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
 import type { CourseLesson } from '@/entities/course/model/courseTypes.ts';
 import { HSK1_LEVEL } from '@/entities/hanzi/model/hsk.ts';
-import type { Question } from '@/entities/practice/model/exercises.ts';
+import type { Question } from '@/entities/exercise/model/exercises.ts';
 import {
   CHECKPOINT,
   PRACTICE_SIZE,

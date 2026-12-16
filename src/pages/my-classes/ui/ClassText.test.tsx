@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { afterEach, expect, it } from 'vitest';
+import { expect, it } from 'vitest';
 import {
   COURSE_LEVEL,
   courseLessonPath,
@@ -14,8 +14,6 @@ const notes = import.meta.glob<string>('/private-lesson-content/lesson*.md', {
   import: 'default',
   query: '?raw',
 });
-
-afterEach(cleanup);
 
 const renderText = (text: string) =>
   render(

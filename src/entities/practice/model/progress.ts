@@ -4,7 +4,7 @@
 // progressQueries.ts.
 import { isGrade } from '@/entities/practice/model/grading.ts';
 import type { BestGrades } from '@/entities/practice/model/grading.ts';
-import { isExercise } from '@/entities/practice/model/types.ts';
+import { isExercise } from '@/entities/exercise/@x/practice.ts';
 import { isSrsEntry } from '@/entities/practice/model/srs.ts';
 import type { SrsEntry } from '@/entities/practice/model/srs.ts';
 import { isDaily } from '@/entities/practice/model/daily.ts';

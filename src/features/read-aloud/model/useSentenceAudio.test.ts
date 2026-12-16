@@ -62,7 +62,6 @@ const scrollTo = vi.fn<(index: number) => void>();
 const render = () => renderHook(() => useSentenceAudio(sentences, scrollTo));
 
 beforeEach(() => {
-  localStorage.clear();
   speech = installSpeech();
   scrollTo.mockClear();
 });

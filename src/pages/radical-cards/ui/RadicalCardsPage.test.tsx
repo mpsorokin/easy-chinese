@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { yan } from '@/entities/radical/data/yan.ts';
 import { exampleSyllables } from '@/entities/radical/index.ts';
-import { seeded } from '@/shared/lib/testRng.ts';
+import { seeded } from '@/shared/lib/test/rng.ts';
 import {
   radicalCardsPath,
   radicalMistakeCardsPath,
@@ -17,16 +16,16 @@ import {
 import { t } from '@/shared/i18n/en.ts';
 import { reshuffled } from '@/pages/radical-cards/model/order.ts';
 import RadicalCardsPage from './RadicalCardsPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 function renderCards(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       { path: '/radicals/:radical/cards', element: <RadicalCardsPage /> },
       { path: '/radicals/:radical?', element: <p>radicals</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
 
 afterEach(() => {
@@ -217,14 +216,13 @@ it('never starts a new round with the card the last one ended on', () => {
 });
 
 function renderMistakeCards() {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       { path: '/radicals/:radical/cards', element: <RadicalCardsPage /> },
       { path: '/radicals/:radical/mistakes', element: <p>mistakes</p> },
     ],
-    { initialEntries: [radicalMistakeCardsPath(yan.id)] },
+    radicalMistakeCardsPath(yan.id),
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
 
 const pending = (item: string, at: number) => ({

@@ -9,9 +9,36 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
-import type { PDFFont, PDFImage, PDFPage, RGB } from 'pdf-lib';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
+import type { PDFPage } from 'pdf-lib';
 import { chromium } from 'playwright';
+import {
+  CELL,
+  COLORS,
+  CW,
+  GAP,
+  MB,
+  ML,
+  MT,
+  PH,
+  PW,
+  TEXT,
+  charBlockHeight,
+  drawBox,
+  drawCell,
+  drawCellNumber,
+  drawGlyph,
+  drawImage,
+  drawPageNumbers,
+  drawPracticeRows,
+  drawStrokeStrip,
+  headerLines,
+  labelLines,
+  spacingFor,
+} from '../src/pages/hsk-level/lib/worksheetDraw.ts';
+import type { Placed } from '../src/pages/hsk-level/lib/worksheetDraw.ts';
+import { drawTextLines } from '../src/shared/pdf/textImage.ts';
+import type { TextLine } from '../src/shared/pdf/textImage.ts';
 
 type CharItem = string | { c: string; py: string; en: string };
 type WordItem = { w: string; py: string; en: string };
@@ -34,14 +61,6 @@ type Worksheet = {
   };
   story?: boolean;
 };
-type TextLine = {
-  text: string;
-  size: number;
-  weight?: number;
-  color?: string;
-  spacing?: number;
-};
-type Placed = { img: PDFImage; width: number; height: number };
 
 const EXPORTS = 'pdf-exports';
 const require = createRequire(import.meta.url);
@@ -112,76 +131,15 @@ for (const file of fs.readdirSync(EXPORTS)) {
     throw new Error(`Already on ${file}: ${[...new Set(repeats)].join(' ')}`);
 }
 
-// ---- geometry (see worksheet-pdf-rules.md) ----
-const PW = 595.28;
-const PH = 841.89;
-const ML = 40;
-const MR = 40;
-const MT = 30;
-const MB = 32;
-const CW = PW - ML - MR;
-const COLS = 12;
-const GAP = 3;
-const CELL = (CW - GAP * (COLS - 1)) / COLS;
-const SB = 36;
-const SGAP = 4;
-const SCOLS = Math.floor((CW + SGAP) / (SB + SGAP));
+// ---- geometry (see worksheet-pdf-rules.md; shared with the app in worksheetDraw.ts) ----
+// Field rows (sentences, radical and story pages): 16 smaller cells.
 const FCOLS = 16;
 const FGAP = 2;
 const FCELL = (CW - FGAP * (FCOLS - 1)) / FCOLS;
 const FROW_GAP = 7;
 const ROWS = sheet.rows ?? 2;
 const GRID = sheet.grid ?? 'mi';
-const S =
-  ROWS <= 2
-    ? { head: 38, headGap: 6, lbl: 11, stripGap: 5, blockGap: 10 }
-    : { head: 42, headGap: 8, lbl: 13, stripGap: 6, blockGap: 16 };
-const C = {
-  border: rgb(0.85, 0.64, 0.59),
-  dash: rgb(0.9, 0.74, 0.7),
-  ink: rgb(0.12, 0.1, 0.09),
-  prev: rgb(0.86, 0.8, 0.69),
-  cur: rgb(0.76, 0.16, 0.12),
-  trace: rgb(0.736, 0.73, 0.727),
-  num: rgb(0.69, 0.6, 0.54),
-};
-
-// ---- text images, rendered in Chromium like src/shared/pdf/textImage.ts ----
-const RENDER = `async ([lines, align]) => {
-  const SCALE = 5;
-  const FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
-  const font = (l) => (l.weight ?? 400) + ' ' + l.size * SCALE + 'px ' + FAMILY;
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d');
-  const widthOf = (l) => {
-    ctx.font = font(l);
-    if (!l.spacing) return ctx.measureText(l.text).width;
-    let w = 0;
-    for (const ch of l.text) w += ctx.measureText(ch).width + l.spacing * SCALE;
-    return w;
-  };
-  const widths = lines.map(widthOf);
-  const W = Math.ceil(Math.max(0, ...widths) + 4);
-  const H = Math.ceil(lines.reduce((h, l) => h + l.size * 1.3 * SCALE, 0) + 2);
-  canvas.width = W;
-  canvas.height = H;
-  ctx.textBaseline = 'alphabetic';
-  let y = 0;
-  lines.forEach((l, i) => {
-    ctx.font = font(l);
-    ctx.fillStyle = l.color ?? '#1f1a17';
-    let x = align === 'right' ? W - 2 - widths[i] : 1;
-    const base = y + l.size * SCALE * 1.02;
-    if (l.spacing) {
-      for (const ch of l.text) {
-        ctx.fillText(ch, x, base);
-        x += ctx.measureText(ch).width + l.spacing * SCALE;
-      }
-    } else ctx.fillText(l.text, x, base);
-    y += l.size * 1.3 * SCALE;
-  });
-  return { url: canvas.toDataURL('image/png'), width: W / SCALE, height: H / SCALE };
-}`;
+const S = spacingFor(ROWS);
 
 const browser = await chromium.launch();
 try {
@@ -199,11 +157,16 @@ try {
     let img = images.get(key);
     if (!img) {
       img = (async () => {
+        // The app's own text drawing (shared/pdf/textImage.ts), run in the browser.
         const r = await tab.evaluate<{
           url: string;
           width: number;
           height: number;
-        }>(`(${RENDER})(${JSON.stringify([lines, 'left'])})`);
+        }>(`(() => {
+          const canvas = document.createElement('canvas');
+          const size = (${drawTextLines.toString()})(canvas, ...${JSON.stringify([lines, 'left'])});
+          return { url: canvas.toDataURL('image/png'), ...size };
+        })()`);
         const png = Buffer.from(r.url.split(',')[1] ?? '', 'base64');
         return {
           img: await pdf.embedPng(png),
@@ -228,35 +191,24 @@ try {
     if (!fits(height)) newPage();
   };
 
-  const draw = drawing(helvetica);
   const header = (lines: TextLine[], x: number, t: number, size: number) =>
     image(lines).then((im) =>
-      draw.image(page, im, x, t + size / 2 - im.height / 2),
+      drawImage(page, im, x, t + size / 2 - im.height / 2),
     );
-  const practice = (rows: number, t: number, traces: string[][]) => {
-    for (let r = 0; r < rows; r++)
-      for (let col = 0; col < COLS; col++) {
-        const x = ML + col * (CELL + GAP);
-        const tt = t + r * (CELL + GAP);
-        draw.cell(page, x, tt, CELL);
-        const trace = r === 0 ? traces[col] : undefined;
-        if (trace) draw.glyph(page, trace, () => C.trace, x, tt, CELL);
-      }
-  };
+  const practice = (rows: number, t: number, traces: string[][]) =>
+    drawPracticeRows(page, GRID, rows, t, (col) => {
+      const strokes = traces[col];
+      return strokes && { strokes, color: COLORS.trace };
+    });
   const fieldRow = (t: number, trace?: string[], n?: number) => {
     for (let col = 0; col < FCOLS; col++) {
       const x = ML + col * (FCELL + FGAP);
-      draw.cell(page, x, t, FCELL);
+      drawCell(page, GRID, x, t, FCELL);
       if (col === 0 && trace)
-        draw.glyph(page, trace, () => C.trace, x, t, FCELL);
-      if (col === 0 && n) draw.number(page, n, x, t);
+        drawGlyph(page, trace, () => COLORS.trace, x, t, FCELL);
+      if (col === 0 && n) drawCellNumber(page, helvetica, n, x, t);
     }
   };
-  const textLines = (py: string, en: string, words?: string): TextLine[] => [
-    { text: py, size: 13, weight: 700 },
-    { text: en, size: 8.8, color: '#6f6457' },
-    ...(words ? [{ text: words, size: 7.4, color: '#9a8f82' }] : []),
-  ];
 
   // Word blocks, in order; they also fill the space a character block leaves at the
   // bottom of a page.
@@ -276,11 +228,11 @@ try {
     const strokes = chars.map(strokesOf);
     strokes.forEach((s, i) => {
       const x = ML + i * (S.head + 3);
-      draw.cell(page, x, top, S.head);
-      draw.glyph(page, s, () => C.ink, x, top, S.head);
+      drawCell(page, GRID, x, top, S.head);
+      drawGlyph(page, s, () => COLORS.ink, x, top, S.head);
     });
     await header(
-      textLines(py, en),
+      headerLines(py, en),
       ML + chars.length * (S.head + 3) - 3 + 10,
       top,
       S.head,
@@ -290,60 +242,29 @@ try {
   };
 
   // 1. Characters
-  const label = await image([
-    {
-      text: 'STROKE ORDER',
-      size: 6.6,
-      weight: 700,
-      color: '#5a4a3e',
-      spacing: 1.1,
-    },
-  ]);
+  const label = await image(labelLines('Stroke order'));
   for (const item of sheet.chars) {
     const { c, py, en } = charEntry(item);
     const strokes = strokesOf(c);
-    const n = strokes.length;
-    const strip = Math.ceil(n / SCOLS) * (SB + SGAP);
-    const height =
-      S.head +
-      S.headGap +
-      S.lbl +
-      strip +
-      S.stripGap +
-      ROWS * (CELL + GAP) -
-      GAP;
+    const height = charBlockHeight(strokes.length, ROWS, S);
     if (!fits(height)) {
       // Fill the rest of the page with the next words before starting a new one.
       while (words[0] && fits(wordHeight(words[0]))) await placeWord();
       newPage();
     }
     let t = top;
-    draw.cell(page, ML, t, S.head);
-    draw.glyph(page, strokes, () => C.ink, ML, t, S.head);
+    drawCell(page, GRID, ML, t, S.head);
+    drawGlyph(page, strokes, () => COLORS.ink, ML, t, S.head);
     await header(
-      textLines(py, en, hskWordsLine(c)),
+      headerLines(py, en, hskWordsLine(c)),
       ML + S.head + 10,
       t,
       S.head,
     );
     t += S.head + S.headGap;
-    draw.image(page, label, ML, t);
+    drawImage(page, label, ML, t);
     t += S.lbl;
-    for (let i = 0; i < n; i++) {
-      const x = ML + (i % SCOLS) * (SB + SGAP);
-      const tt = t + Math.floor(i / SCOLS) * (SB + SGAP);
-      draw.cell(page, x, tt, SB);
-      draw.glyph(
-        page,
-        strokes.slice(0, i + 1),
-        (j) => (j === i ? C.cur : C.prev),
-        x,
-        tt,
-        SB,
-      );
-      draw.number(page, i + 1, x, tt);
-    }
-    t += strip + S.stripGap;
+    t += drawStrokeStrip(page, GRID, helvetica, strokes, t) + S.stripGap;
     practice(ROWS, t, [strokes]);
     top = t + ROWS * (CELL + GAP) - GAP + S.blockGap;
   }
@@ -356,15 +277,15 @@ try {
     newPage();
     const task = await image([
       { text: sheet.sentences.en, size: 13, weight: 700 },
-      { text: sheet.sentences.zh, size: 10, color: '#6f6457' },
+      { text: sheet.sentences.zh, size: 10, color: TEXT.meaning },
     ]);
-    draw.image(page, task, ML, top);
+    drawImage(page, task, ML, top);
     top += task.height + 12;
     let n = 0;
     for (const { c, py, en, count } of sheet.sentences.words) {
-      draw.cell(page, ML, top, S.head);
-      draw.glyph(page, strokesOf(c), () => C.ink, ML, top, S.head);
-      await header(textLines(py, en), ML + S.head + 10, top, S.head);
+      drawCell(page, GRID, ML, top, S.head);
+      drawGlyph(page, strokesOf(c), () => COLORS.ink, ML, top, S.head);
+      await header(headerLines(py, en), ML + S.head + 10, top, S.head);
       top += S.head + S.headGap;
       for (let i = 0; i < count; i++) {
         fieldRow(top, undefined, ++n);
@@ -383,7 +304,7 @@ try {
         size: 13,
         weight: 700,
       },
-      { text: '选词填空。', size: 10, color: '#6f6457' },
+      { text: '选词填空。', size: 10, color: TEXT.meaning },
     ]);
     for (const [k, { words: bank, sentences }] of sheet.blanks.entries()) {
       const bankImg = await image([
@@ -405,14 +326,14 @@ try {
         head + boxH + 10 + lines.reduce((h, l) => h + l.height + 8, 0) - 8;
       fit(height);
       if (k === 0) {
-        draw.image(page, task, ML, top);
+        drawImage(page, task, ML, top);
         top += head;
       }
-      draw.box(page, ML, top, CW, boxH);
-      draw.image(page, bankImg, ML + (CW - bankImg.width) / 2, top + 6);
+      drawBox(page, ML, top, CW, boxH);
+      drawImage(page, bankImg, ML + (CW - bankImg.width) / 2, top + 6);
       top += boxH + 10;
       for (const line of lines) {
-        draw.image(page, line, ML + 6, top);
+        drawImage(page, line, ML + 6, top);
         top += line.height + 8;
       }
       top += 16 - 8;
@@ -423,8 +344,8 @@ try {
   if (sheet.radical) {
     newPage();
     const { char, title, rows } = sheet.radical;
-    draw.cell(page, ML, top, S.head);
-    draw.glyph(page, strokesOf(char), () => C.ink, ML, top, S.head);
+    drawCell(page, GRID, ML, top, S.head);
+    drawGlyph(page, strokesOf(char), () => COLORS.ink, ML, top, S.head);
     await header(
       [{ text: title, size: 13, weight: 700 }],
       ML + S.head + 10,
@@ -440,7 +361,7 @@ try {
           weight: 600,
         },
       ]);
-      draw.image(page, line, ML, top);
+      drawImage(page, line, ML, top);
       top += 13 + 3;
       fieldRow(top, strokesOf(c));
       top += FCELL + FROW_GAP;
@@ -456,106 +377,9 @@ try {
     for (let r = 0; r < rows; r++) fieldRow(MT + r * (FCELL + FROW_GAP));
   }
 
-  const pages = pdf.getPages();
-  pages.forEach((p, i) => {
-    const text = `${i + 1} / ${pages.length}`;
-    p.drawText(text, {
-      x: PW - MR - helvetica.widthOfTextAtSize(text, 7),
-      y: 16,
-      size: 7,
-      font: helvetica,
-      color: C.num,
-    });
-  });
+  const pages = drawPageNumbers(pdf, helvetica);
   fs.writeFileSync(outFile, await pdf.save());
-  console.log(`${outFile}: ${pages.length} pages`);
+  console.log(`${outFile}: ${pages} pages`);
 } finally {
   await browser.close();
-}
-
-// Cells, glyphs, numbers and images, positioned from the top-left corner (t from the top).
-function drawing(helvetica: PDFFont) {
-  // Stroke data is y-up; pdf-lib's drawSvgPath flips y, so negate every y back.
-  const flipY = (d: string) => {
-    let i = 0;
-    return d.replace(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi, (n) =>
-      i++ % 2 ? String(-Number(n)) : n,
-    );
-  };
-  return {
-    cell(page: PDFPage, x: number, t: number, size: number) {
-      const y = PH - t - size;
-      const guide = (sx: number, sy: number, ex: number, ey: number) =>
-        page.drawLine({
-          start: { x: sx, y: sy },
-          end: { x: ex, y: ey },
-          thickness: 0.45,
-          color: C.dash,
-          dashArray: [1.6, 1.6],
-        });
-      const h = size / 2;
-      guide(x + h, y, x + h, y + size);
-      guide(x, y + h, x + size, y + h);
-      if (GRID === 'mi') {
-        guide(x, y, x + size, y + size);
-        guide(x, y + size, x + size, y);
-      }
-      page.drawRectangle({
-        x,
-        y,
-        width: size,
-        height: size,
-        borderColor: C.border,
-        borderWidth: 0.8,
-      });
-    },
-    glyph(
-      page: PDFPage,
-      strokes: string[],
-      color: (i: number) => RGB,
-      x: number,
-      t: number,
-      size: number,
-    ) {
-      const pad = size * 0.085;
-      const k = (size - 2 * pad) / 1024;
-      const baseline = PH - t - pad - 900 * k;
-      strokes.forEach((d, i) =>
-        page.drawSvgPath(flipY(d), {
-          x: x + pad,
-          y: baseline,
-          scale: k,
-          color: color(i),
-        }),
-      );
-    },
-    box(page: PDFPage, x: number, t: number, width: number, height: number) {
-      page.drawRectangle({
-        x,
-        y: PH - t - height,
-        width,
-        height,
-        borderColor: C.border,
-        borderWidth: 0.8,
-        color: rgb(0.995, 0.97, 0.95),
-      });
-    },
-    number(page: PDFPage, n: number, x: number, t: number) {
-      page.drawText(String(n), {
-        x: x + 1.8,
-        y: PH - t - 6.4,
-        size: 5.2,
-        font: helvetica,
-        color: C.num,
-      });
-    },
-    image(page: PDFPage, im: Placed, x: number, t: number) {
-      page.drawImage(im.img, {
-        x,
-        y: PH - t - im.height,
-        width: im.width,
-        height: im.height,
-      });
-    },
-  };
 }

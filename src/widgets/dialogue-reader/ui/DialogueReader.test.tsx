@@ -1,17 +1,9 @@
 // @vitest-environment jsdom
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { afterEach, expect, it } from 'vitest';
+import { expect, it } from 'vitest';
 import { t } from '@/shared/i18n/en.ts';
 import DialogueReader from '@/widgets/dialogue-reader/ui/DialogueReader.tsx';
-
-afterEach(cleanup);
 
 const hello = {
   segments: [{ t: '你', py: 'nǐ' }, { t: '好', py: 'hǎo' }, { t: '！' }],

@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi, afterEach } from 'vitest';
-import type { ChoiceQuestion } from '@/entities/practice/model/exercises.ts';
+import type { ChoiceQuestion } from '@/entities/exercise/model/exercises.ts';
+import { isQuestion } from '@/entities/exercise/model/questionValidation.ts';
 import {
   SESSION_TTL_MS,
   WRITING_SESSION_TTL_MS,
   clearQuiz,
   clearStory,
-  isQuestion,
   loadQuiz,
   loadSessions,
   saveQuiz,
@@ -24,7 +24,6 @@ const right = { right: true, reveal: 'x' };
 
 describe('sessionStore', () => {
   beforeEach(() => {
-    localStorage.clear();
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(1_000_000);
   });

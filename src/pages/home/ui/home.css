@@ -1,9 +1,9 @@
 .home {
   --page-width: 1160px;
   --page-mobile-gutter: clamp(10px, 3.5vw, 18px);
-  --home-edge: #dfcbb6;
-  --home-surface: #fffaf2;
-  --home-secondary: #704e3a;
+  --home-edge: var(--warm-edge);
+  --home-surface: var(--warm-surface);
+  --home-secondary: var(--warm-secondary);
   --home-gap: clamp(11px, 1.65vw, 20px);
   gap: var(--home-gap);
   /* At least the screen's height, so the version line sits at the bottom. */
@@ -12,13 +12,7 @@
 }
 
 html:has(.home):not([data-theme='dark']) {
-  --page-background: #fcf6ed;
-}
-
-[data-theme='dark'] .home {
-  --home-edge: #5d483a;
-  --home-surface: #28211d;
-  --home-secondary: #dbc5b3;
+  --page-background: var(--warm-page);
 }
 
 .home-head,

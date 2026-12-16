@@ -2,11 +2,8 @@ import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { classJourneyPath, fromJourney } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import {
-  isClassSource,
-  type Question,
-  type RoundResult,
-} from '@/entities/practice/index.ts';
+import { isClassSource, type RoundResult } from '@/entities/practice/index.ts';
+import { type Question } from '@/entities/exercise/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 
 // One practice round over a part of the words of a class or a story: mistakes are kept

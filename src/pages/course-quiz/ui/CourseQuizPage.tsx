@@ -1,6 +1,7 @@
 import { Navigate, useParams } from 'react-router';
 import { coursePart, courseWords } from '@/entities/course/index.ts';
-import { courseLessonKey, isExercise } from '@/entities/practice/index.ts';
+import { courseLessonKey } from '@/entities/practice/index.ts';
+import { isExercise } from '@/entities/exercise/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { useCourseParams } from '@/entities/course/index.ts';
 import { courseLessonPath, levelLessonsPath } from '@/shared/config/index.ts';

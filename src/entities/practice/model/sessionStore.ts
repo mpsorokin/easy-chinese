@@ -2,12 +2,10 @@
 // answers of a quiz round, and the step reached in a lesson's dialogues. Stored under one
 // key, `hanzi:sessions`; old entries are dropped.
 import { useSyncExternalStore } from 'react';
-import type { Question } from '@/entities/practice/model/types.ts';
+import { isQuestion } from '@/entities/exercise/@x/practice.ts';
+import type { Question } from '@/entities/exercise/@x/practice.ts';
 import { appStore, isRecord } from '@/shared/lib/index.ts';
 
-import { isQuestion } from '@/entities/practice/model/questionValidation.ts';
-
-export { isQuestion };
 export type QuizAnswer = { right: boolean; reveal: string; skipped?: true };
 
 type SavedQuiz = {

@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
+import { fireEvent } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
 import { storySteps } from '@/entities/course/model/courseLessons.ts';
@@ -9,13 +8,13 @@ import { t } from '@/shared/i18n/en.ts';
 import { journeyKey } from '@/entities/practice/model/progress.ts';
 import { saveStory } from '@/entities/practice/model/sessionStore.ts';
 import CourseLessonPage from '@/pages/course-lesson/ui/CourseLessonPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 function renderLesson(id: number) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [{ path: '/hsk/:level/lessons/:lesson', element: <CourseLessonPage /> }],
-    { initialEntries: [`/hsk/1/lessons/${id}`] },
-  );
-  return render(<RouterProvider router={router} />).container;
+    `/hsk/1/lessons/${id}`,
+  ).container;
 }
 
 it.each(COURSE_LESSONS)('illustrates every card in lesson $id', (lesson) => {

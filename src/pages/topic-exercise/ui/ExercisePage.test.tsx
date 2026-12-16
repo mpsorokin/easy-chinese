@@ -1,17 +1,16 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
+import { cleanup, screen } from '@testing-library/react';
+import { expect, it, vi } from 'vitest';
 import { t } from '@/shared/i18n/en.ts';
 import ExercisePage from '@/pages/topic-exercise/ui/ExercisePage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 vi.mock('@/entities/hanzi/ui/WritingCell.tsx', () => ({
   default: () => <div className="writer-host" />,
 }));
 
 function renderExercise(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       {
         path: '/hsk/:level/topics/:lesson/:exercise',
@@ -21,16 +20,9 @@ function renderExercise(entry: string) {
       { path: '/hsk/:level', element: <p>level</p> },
       { path: '/hsk/:level/topics/:lesson', element: <p>topic</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
-
-beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
-});
-afterEach(cleanup);
 
 it('opens a topic quiz and sends writing or a bad address back', () => {
   renderExercise('/hsk/1/topics/2/meaning');

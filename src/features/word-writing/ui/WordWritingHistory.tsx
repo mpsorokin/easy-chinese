@@ -1,11 +1,7 @@
 import { writingOutlines } from '@/entities/word-writing/index.ts';
 import type { WordWritingJournal } from '@/entities/word-writing/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
-
-const dateFormat = new Intl.DateTimeFormat(undefined, {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-});
+import { formatDateTime } from '@/shared/lib/index.ts';
 
 // Past series of a word, newest first: their stars, or how far an unfinished one got.
 export default function WordWritingHistory({
@@ -29,7 +25,7 @@ export default function WordWritingHistory({
           return (
             <li key={attempt.id}>
               <time dateTime={new Date(at).toISOString()}>
-                {dateFormat.format(at)}
+                {formatDateTime(at)}
               </time>
               {attempt.grade ? (
                 <span aria-label={t.wordWritingStars(attempt.grade)}>

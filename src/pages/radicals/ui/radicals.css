@@ -1,6 +1,6 @@
 /* The radicals list: on warm paper like the radical screens, at every width. */
 html:has(.radicals-page):not([data-theme='dark']) {
-  --page-background: #fcf6ed;
+  --page-background: var(--warm-page);
 }
 
 .radicals-page {
@@ -379,7 +379,7 @@ html:has(.radicals-page):not([data-theme='dark']) {
 
 /* Exercise tiles (widgets/exercise-grid, with pictures) in the radical's colours. */
 .radical-overview .class-action {
-  --class-muted: var(--r-sub);
+  --exercise-muted: var(--r-sub);
   border-color: var(--r-edge);
   border-radius: var(--r-radius);
   background: var(--r-paper);
@@ -390,7 +390,7 @@ html:has(.radicals-page):not([data-theme='dark']) {
   border-color: var(--r-red);
 }
 
-@media (max-width: 1000px) {
+@media (width <= 1000px) {
   .radical-grid {
     grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
   }
@@ -400,7 +400,7 @@ html:has(.radicals-page):not([data-theme='dark']) {
   }
 }
 
-@media (max-width: 759px) {
+@media (width < 760px) {
   .radical-hero-overview::before {
     left: 46%;
     background-position: 92% center;
@@ -461,7 +461,7 @@ html:has(.radicals-page):not([data-theme='dark']) {
 }
 
 /* Small phones: the buttons drop their decorative icons to keep to one line. */
-@media (max-width: 420px) {
+@media (width <= 420px) {
   .radical-misses .write-icon-chevron,
   .radical-study .write-icon-arrow {
     display: none;
@@ -478,7 +478,7 @@ html:has(.radicals-page):not([data-theme='dark']) {
   }
 }
 
-@media (max-width: 370px) {
+@media (width <= 370px) {
   .radical-misses .write-icon-restart {
     display: none;
   }

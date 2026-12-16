@@ -1,13 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { latestClassLesson } from '@/entities/class-catalog/model/classCatalog.ts';
 import { DAILY_GOAL, dayKey } from '@/entities/practice/model/daily.ts';
-import {
-  _resetProgressCache,
-  _seedProgress,
-} from '@/entities/practice/model/progressStore.ts';
+import { _seedProgress } from '@/entities/practice/model/progressStore.ts';
 import HomePage from '@/pages/home/ui/HomePage.tsx';
 import {
   hskPath,
@@ -27,12 +24,6 @@ const page = () =>
       <HomePage />
     </MemoryRouter>,
   );
-
-beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
-});
-afterEach(cleanup);
 
 it('links to My Classes, HSK and practice without a level picker', () => {
   const lesson = latestClassLesson()!;

@@ -8,7 +8,6 @@ const load = () => import('@/entities/vocabulary/model/vocabularyStore.ts');
 const saved = (): unknown => JSON.parse(localStorage.getItem(KEY) ?? 'null');
 
 beforeEach(() => {
-  localStorage.clear();
   vi.resetModules();
 });
 

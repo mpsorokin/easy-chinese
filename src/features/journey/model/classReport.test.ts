@@ -5,10 +5,10 @@ import {
   PRACTICE_TRIES,
   recordMistake,
   recordPractice,
-  type ChoiceQuestion,
   type Progress,
   type Sessions,
 } from '@/entities/practice/index.ts';
+import { type ChoiceQuestion } from '@/entities/exercise/index.ts';
 import { placeClassJourney } from './classJourney.ts';
 import { buildLessonReport } from './classReport.ts';
 

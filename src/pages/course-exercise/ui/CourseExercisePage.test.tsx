@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, expect, it } from 'vitest';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { expect, it } from 'vitest';
 import { t } from '@/shared/i18n/en.ts';
 import CourseExercisePage from '@/pages/course-exercise/ui/CourseExercisePage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 function renderExercise(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       {
         path: '/hsk/:level/lessons/:lesson/:exercise',
@@ -14,12 +14,9 @@ function renderExercise(entry: string) {
       },
       { path: '/', element: <p>home</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
-
-afterEach(cleanup);
 
 it('shows a dialogue and the word list, and leaves an unknown exercise', () => {
   renderExercise('/hsk/1/lessons/1/exercise1');

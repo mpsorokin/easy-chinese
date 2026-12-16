@@ -6,10 +6,12 @@ import {
   pendingMistakes,
   questionFormat,
   recordMistake,
-  sentenceQuiz,
-  type ChoiceQuestion,
   type Mistakes,
 } from '@/entities/practice/index.ts';
+import {
+  sentenceQuiz,
+  type ChoiceQuestion,
+} from '@/entities/exercise/index.ts';
 import {
   buildMistakesReview,
   reviewedItems,

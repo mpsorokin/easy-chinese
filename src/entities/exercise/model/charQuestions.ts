@@ -1,10 +1,10 @@
 // Questions about single characters: meaning, pinyin and listening.
 import type { HskChar } from '@/shared/content/index.ts';
-import { OPTIONS } from '@/entities/practice/model/types.ts';
-import type { ChoiceQuestion, Rng } from '@/entities/practice/model/types.ts';
-import { choice, pick, shuffle } from '@/entities/practice/model/random.ts';
-import { toneVariants } from '@/entities/practice/model/pinyin.ts';
-import { formatReveal } from '@/entities/practice/model/reveal.ts';
+import { OPTIONS } from '@/entities/exercise/model/types.ts';
+import type { ChoiceQuestion, Rng } from '@/entities/exercise/model/types.ts';
+import { choice, pick, shuffle } from '@/entities/exercise/model/random.ts';
+import { toneVariants } from '@/entities/exercise/model/pinyin.ts';
+import { formatReveal } from '@/entities/exercise/model/reveal.ts';
 
 const reveal = (e: HskChar) => formatReveal(e.c, e.py, e.en);
 

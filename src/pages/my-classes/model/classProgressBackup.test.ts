@@ -15,8 +15,6 @@ import {
 } from '@/pages/my-classes/model/classProgressBackup.ts';
 
 beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
   vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:progress');
   vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});

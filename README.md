@@ -134,7 +134,8 @@ src/
     home/                 — home page
     hsk-level/            — level tabs: lessons, topics, journey, all characters; character
                             selection, PrintDialog and worksheet PDF (lib/worksheetPdf,
-                            loaded on demand)
+                            loaded on demand; lib/worksheetDraw is shared with
+                            scripts/build-worksheet.ts)
     topic-lesson/         — a topic and its exercises
     topic-exercise/       — one topic exercise
     course-lesson/        — a course lesson and its exercises
@@ -180,8 +181,10 @@ src/
                             line into words (model/dialogueWords.ts), lesson routing
                             (model/lessonRoute.ts; model/courseRoute.ts, which needs the
                             lesson data, only for the course pages)
-    practice/             — the learning loop: exercise ids, question generators, grading;
-                            progress (v2 shape in progressTypes.ts, storage keys in
+    exercise/             — exercise ids and question generators (character, word,
+                            pinyin and sentence quizzes, mixed rounds), question validation;
+                            pure TypeScript, no storage
+    practice/             — what the learner has done: grading; progress (v2 shape in progressTypes.ts, storage keys in
                             progressKeys.ts, loading in progress.ts, changes in
                             progressUpdates.ts, views in progressQueries.ts), SRS (Leitner
                             boxes), daily XP and
@@ -199,8 +202,9 @@ src/
     copybook/             — copybook settings and the open character per set
   shared/                 — reusable, knows nothing about the business
     ui/                   — CanvasCell, Seg, Meter, BackLink, WriteIcon, iconPaths (line icons,
-                            also used by scripts/), useModalDialog, useElementSize; page.css,
-                            quiz.css, journey.css
+                            also used by scripts/), useModalDialog (isBackdropClick),
+                            useElementSize, useFocusOnMount; page.css,
+                            quiz.css
     pdf/                  — A4 PDF helpers: system-font text as images (textImage,
                             pdfImages), savePdf, the status of a PDF made on request (pdfJob,
                             usePdfJob for its dialog)

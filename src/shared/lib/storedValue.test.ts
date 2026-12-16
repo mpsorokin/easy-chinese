@@ -14,7 +14,6 @@ describe('stored values', () => {
   };
 
   beforeEach(() => {
-    localStorage.clear();
     value.reset();
     normalize.mockClear();
   });

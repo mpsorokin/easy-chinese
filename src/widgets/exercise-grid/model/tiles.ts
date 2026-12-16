@@ -5,9 +5,9 @@ import type { ComponentProps, ReactNode } from 'react';
 import {
   exerciseStars,
   practiceKey,
-  type ExerciseId,
   type LessonProgress,
 } from '@/entities/practice/index.ts';
+import { type ExerciseId } from '@/entities/exercise/index.ts';
 import {
   CLASS_PRONUNCIATION,
   CLASS_WRITING,

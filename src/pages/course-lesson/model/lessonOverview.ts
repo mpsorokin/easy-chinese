@@ -5,7 +5,7 @@ import {
   storySteps,
   type CourseLesson,
 } from '@/entities/course/index.ts';
-import { availableExercises } from '@/entities/practice/index.ts';
+import { availableExercises } from '@/entities/exercise/index.ts';
 
 // What a course lesson's page shows, apart from progress: its practice parts with their
 // exercises, how many dialogue exercises are ready, and the dialogue step to resume.

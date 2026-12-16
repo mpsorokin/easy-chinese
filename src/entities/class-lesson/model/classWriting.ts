@@ -2,11 +2,11 @@
 // the word's characters in turn, four times with the outline fading (see WriteQuestion's
 // modes).
 import {
-  shuffle,
   wordWriteQuestion,
   type Rng,
   type WriteQuestion,
-} from '@/entities/practice/@x/class-lesson.ts';
+} from '@/entities/exercise/@x/class-lesson.ts';
+import { shuffle } from '@/shared/lib/index.ts';
 import type { HskWord } from '@/entities/hanzi/@x/class-lesson.ts';
 
 export const classWritingQuestions = (

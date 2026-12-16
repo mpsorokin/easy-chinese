@@ -3,10 +3,10 @@ import {
   choice,
   formatReveal,
   pick,
-  shuffle,
   type ChoiceQuestion,
   type Rng,
-} from '@/entities/practice/@x/class-lesson.ts';
+} from '@/entities/exercise/@x/class-lesson.ts';
+import { shuffle } from '@/shared/lib/index.ts';
 import { HSK1_LEVEL } from '@/entities/hanzi/@x/class-lesson.ts';
 import type { HskWord } from '@/shared/content/index.ts';
 import type { ClassLesson } from '@/entities/class-lesson/model/classLessons.ts';

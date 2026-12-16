@@ -6,7 +6,7 @@ import {
   coursePart,
 } from '@/entities/course/model/courseLessons.ts';
 import { HSK1_LEVEL } from '@/entities/hanzi/model/hsk.ts';
-import { meaningQuiz } from '@/entities/practice/model/charQuestions.ts';
+import { meaningQuiz } from '@/entities/exercise/model/charQuestions.ts';
 import { DAY_MS } from '@/entities/practice/model/srs.ts';
 import {
   courseLessonKey,

@@ -3,12 +3,12 @@ html:has(.hsk-level) {
 }
 
 html:has(.hsk-level):not([data-theme='dark']) {
-  --page-background: #fcf6ed;
+  --page-background: var(--warm-page);
 }
 
 .hsk-level {
   --page-mobile-gutter: clamp(10px, 3.5vw, 18px);
-  --level-edge: #dfcbb6;
+  --level-edge: var(--warm-edge);
   --level-surface: #fff9f0;
   --level-ink: #2b1410;
   --level-brown: #784431;
@@ -222,8 +222,7 @@ html:has(.hsk-level):not([data-theme='dark']) {
 }
 
 [data-theme='dark'] .hsk-level {
-  --level-edge: #5d483a;
-  --level-surface: #28211d;
+  --level-surface: var(--warm-surface);
   --level-ink: var(--ink);
   --level-brown: var(--muted);
   --level-red: var(--accent);

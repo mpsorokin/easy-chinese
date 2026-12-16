@@ -1,16 +1,16 @@
 /* The radical screens (overview, flashcards, mistakes) sit on warm paper. The whole page
    takes it, not just <main>, so the overscroll and the area around the frame match. */
 html:has(.radical-screen):not([data-theme='dark']) {
-  --page-background: #fcf6ed;
+  --page-background: var(--warm-page);
 }
 
 /* Their shared look: paper, edge, ink and red, the fonts and the spacing. */
 .radical-screen,
 .radical-palette {
-  --r-paper: #fffaf2;
-  --r-edge: #dfcbb6;
-  --r-sub: #694c38;
-  --r-red: #ac321e;
+  --r-paper: var(--warm-surface);
+  --r-edge: var(--warm-edge);
+  --r-sub: var(--warm-muted);
+  --r-red: var(--warm-red);
   --r-font: Georgia, 'Times New Roman', serif;
   /* Pinyin set large: the flashcard's reading and the overview's title. */
   --r-pinyin: 'Times New Roman', serif;
@@ -32,10 +32,6 @@ html:has(.radical-screen):not([data-theme='dark']) {
 }
 
 [data-theme='dark'] :is(.radical-screen, .radical-palette) {
-  --r-paper: #28211d;
-  --r-edge: #5d483a;
-  --r-sub: #dbc5b3;
-  --r-red: var(--accent);
   --r-hero: #1a222e;
   --r-switch: #75695f;
 }
@@ -208,7 +204,7 @@ html:has(.radical-screen):not([data-theme='dark']) {
   }
 }
 
-@media (max-width: 759px) {
+@media (width < 760px) {
   .radical-screen .theme-toolbar {
     display: flex;
     min-height: 44px;
@@ -251,7 +247,7 @@ html:has(.radical-screen):not([data-theme='dark']) {
   }
 }
 
-@media (max-width: 370px) {
+@media (width <= 370px) {
   .radical-hero::before {
     left: 52%;
   }

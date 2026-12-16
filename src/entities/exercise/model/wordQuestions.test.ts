@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { HSK1_LEVEL } from '@/entities/hanzi/model/hsk.ts';
-import { isQuestion } from '@/entities/practice/model/questionValidation.ts';
-import type { Question } from '@/entities/practice/model/types.ts';
-import { OPTIONS } from '@/entities/practice/model/types.ts';
+import { isQuestion } from '@/entities/exercise/model/questionValidation.ts';
+import type { Question } from '@/entities/exercise/model/types.ts';
+import { OPTIONS } from '@/entities/exercise/model/types.ts';
 import {
   PICK_TILES,
   WORD_WRITE_MAX,
@@ -10,8 +10,8 @@ import {
   sentenceQuiz,
   wordQuiz,
   wordWriteQuiz,
-} from '@/entities/practice/model/wordQuestions.ts';
-import { seeded } from '@/shared/lib/testRng.ts';
+} from '@/entities/exercise/model/wordQuestions.ts';
+import { seeded } from '@/shared/lib/test/rng.ts';
 
 const pool = HSK1_LEVEL.words;
 const tiles = HSK1_LEVEL.chars.map(({ c }) => c);

@@ -8,28 +8,30 @@ import {
 import { HSK1_LEVEL, hskEntry, extraEntry } from '@/entities/hanzi/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import {
-  OPTIONS,
   isLiveRound,
   sessionKey,
   isMistakeMode,
   mistakeModes,
   type Sessions,
-  listenQuiz,
   inScope,
   pendingItems,
   pendingMistakes,
-  pickQuiz,
-  pinyinQuiz,
   questionFormat,
-  shuffle,
   storyMistakeSource,
-  wordQuiz,
   type Mistake,
   type MistakeFormat,
   type MistakeMode,
   type Mistakes,
-  type Question,
 } from '@/entities/practice/index.ts';
+import {
+  OPTIONS,
+  listenQuiz,
+  pickQuiz,
+  pinyinQuiz,
+  wordQuiz,
+  type Question,
+} from '@/entities/exercise/index.ts';
+import { shuffle } from '@/shared/lib/index.ts';
 
 const pool = HSK1_LEVEL.words;
 const tiles = HSK1_LEVEL.chars.map(({ c }) => c);

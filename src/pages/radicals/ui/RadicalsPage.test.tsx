@@ -1,19 +1,9 @@
 // @vitest-environment jsdom
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { fireEvent, screen, within } from '@testing-library/react';
+import { expect, it } from 'vitest';
 import { yan } from '@/entities/radical/data/yan.ts';
 import { decomposition } from '@/entities/radical/model/radicals.ts';
-import {
-  _resetProgressCache,
-  _seedProgress,
-} from '@/entities/practice/model/progressStore.ts';
+import { _seedProgress } from '@/entities/practice/model/progressStore.ts';
 import {
   radicalCardsPath,
   radicalMistakesPath,
@@ -23,25 +13,19 @@ import {
 } from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
 import RadicalsPage from './RadicalsPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 function renderRadicals(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       { path: '/radicals/:radical/write', element: <p>copybook</p> },
       { path: '/radicals/:radical/quiz/:exercise', element: <p>quiz</p> },
       { path: '/radicals/:radical?', element: <RadicalsPage /> },
       { path: '/', element: <p>home</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
-
-beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
-});
-afterEach(cleanup);
 
 it('lists the radicals and links to each one', () => {
   renderRadicals('/radicals');

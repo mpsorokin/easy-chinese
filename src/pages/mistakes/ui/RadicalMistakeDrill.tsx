@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import {
   getProgress,
@@ -10,7 +10,7 @@ import {
 import type { Radical } from '@/entities/radical/index.ts';
 import { radicalMistakesPath } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { Toast, WriteIcon } from '@/shared/ui/index.ts';
+import { Toast, useFocusOnMount, WriteIcon } from '@/shared/ui/index.ts';
 import { QuizHeader, QuizRunner } from '@/widgets/quiz/index.ts';
 import {
   stepQuestion,
@@ -33,8 +33,7 @@ function nextWord(r: Radical) {
 }
 
 function AllDone({ back }: { back: string }) {
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
+  const heading = useFocusOnMount<HTMLHeadingElement>();
   return (
     <div className="quiz-result">
       <span className="mistakes-icon">

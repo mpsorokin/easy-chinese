@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { afterEach, expect, it, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { expect, it, vi } from 'vitest';
+import { render } from '@testing-library/react';
 
 // Stands in for HanziWriter's constructor, which adds document listeners it never removes.
 vi.mock('hanzi-writer', () => ({
@@ -30,8 +30,6 @@ globalThis.ResizeObserver ??= class {
 
 const { default: WritingCell } =
   await import('@/entities/hanzi/ui/WritingCell.tsx');
-
-afterEach(cleanup);
 
 const cell = (
   <WritingCell

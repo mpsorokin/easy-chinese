@@ -8,7 +8,7 @@ import {
   type Question,
   type RadicalQuizKind,
   type Rng,
-} from '@/entities/practice/index.ts';
+} from '@/entities/exercise/index.ts';
 import type { Radical, RadicalChar } from '@/entities/radical/index.ts';
 
 export const DRILL_STEPS: readonly RadicalQuizKind[] =

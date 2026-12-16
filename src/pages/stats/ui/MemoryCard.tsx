@@ -7,10 +7,8 @@ import {
 } from '@/widgets/stats/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { journeyReviewPath } from '@/shared/config/index.ts';
+import { formatWeekday } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
-
-const weekday = (day: string) =>
-  new Date(`${day}T12:00`).toLocaleDateString('en', { weekday: 'short' });
 
 // How far each quiz item has climbed the review boxes, and the reviews of the coming days.
 export default function MemoryCard({
@@ -95,7 +93,7 @@ export default function MemoryCard({
                     />
                   </span>
                   <small aria-hidden>
-                    {i === 0 ? t.stats.todayShort : weekday(day)}
+                    {i === 0 ? t.stats.todayShort : formatWeekday(day)}
                   </small>
                 </li>
               ))}

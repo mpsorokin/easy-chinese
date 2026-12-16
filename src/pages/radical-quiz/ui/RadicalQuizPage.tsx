@@ -1,6 +1,6 @@
 import { Navigate, useParams } from 'react-router';
 import { radicalById, radicalKey } from '@/entities/radical/index.ts';
-import { isRadicalQuizKind } from '@/entities/practice/index.ts';
+import { isRadicalQuizKind } from '@/entities/exercise/index.ts';
 import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { radicalPath, radicalsPath } from '@/shared/config/index.ts';

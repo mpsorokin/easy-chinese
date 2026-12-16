@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { quizGrade, quizStars } from '@/entities/practice/index.ts';
 import type { Grade, QuizAnswer } from '@/entities/practice/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
+import { useFocusOnMount } from '@/shared/ui/index.ts';
 
 // The end of a round: stars, score, the questions missed, and Again / exit.
 // Its heading takes focus, so keyboard and screen-reader users land on the result.
@@ -19,8 +19,7 @@ export default function QuizResult({
   onAgain: () => void;
   onExit: () => void;
 }) {
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
+  const heading = useFocusOnMount<HTMLHeadingElement>();
 
   const right = answers.filter((a) => a.right).length;
   const grade = quizGrade(right, Math.max(1, answers.length));

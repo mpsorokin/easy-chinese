@@ -1,11 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { expect, it } from 'vitest';
 import { HSK1_LEVEL, lessonWords } from '@/entities/hanzi/model/hsk.ts';
-import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
 import { t } from '@/shared/i18n/en.ts';
 import LessonPage from '@/pages/topic-lesson/ui/LessonPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 const lessons = HSK1_LEVEL.lessons;
 const withWords = lessons.findIndex(
@@ -16,7 +15,7 @@ const withoutWords = lessons.findIndex(
 );
 
 function renderLesson(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       { path: '/hsk/:level/topics/:lesson', element: <LessonPage /> },
       { path: '/', element: <p>home</p> },
@@ -24,16 +23,9 @@ function renderLesson(entry: string) {
       { path: '/hsk/:level/topics/:lesson/write', element: <p>write</p> },
       { path: '/hsk/:level/topics/:lesson/:exercise', element: <p>quiz</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
-
-beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
-});
-afterEach(cleanup);
 
 it('shows a topic, its neighbours and both ways into practice', () => {
   const middle = lessons[1]!;

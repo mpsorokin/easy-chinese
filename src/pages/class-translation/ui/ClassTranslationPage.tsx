@@ -34,7 +34,7 @@ import {
   classTranslationQuestions,
   classTranslationWords,
 } from '@/entities/class-lesson/index.ts';
-import type { ChoiceQuestion } from '@/entities/practice/index.ts';
+import type { ChoiceQuestion } from '@/entities/exercise/index.ts';
 import type { HskWord } from '@/shared/content/index.ts';
 import '@/pages/class-translation/ui/classTranslation.css';
 

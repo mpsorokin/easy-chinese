@@ -12,7 +12,7 @@ import { loadSessions } from '@/entities/practice/index.ts';
 import { placeJourney } from '@/features/journey/index.ts';
 import { continueLabel } from '@/widgets/journey/lib/journeyLabels.ts';
 import JourneyRegion from '@/widgets/journey/ui/JourneyRegion.tsx';
-import '@/shared/ui/journey.css';
+import '@/widgets/journey/ui/journey.css';
 
 const reducedMotion = () =>
   typeof window !== 'undefined' &&

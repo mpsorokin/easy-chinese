@@ -7,10 +7,10 @@ import {
   saveQuiz,
   saveQuizAnswer,
   type Grade,
-  type Question,
   type QuizAnswer,
   type RoundResult,
 } from '@/entities/practice/index.ts';
+import { type Question } from '@/entities/exercise/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import QuizHeader from '@/widgets/quiz/ui/QuizHeader.tsx';

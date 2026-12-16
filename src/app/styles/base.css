@@ -29,6 +29,14 @@
   --shadow-accent: 0 4px 12px rgb(194 65 45 / 25%);
   --shadow-accent-lift: 0 6px 16px rgb(194 65 45 / 28%);
   --shadow-card: 0 4px 14px rgb(110 57 24 / 8%);
+  /* Warm paper: the look shared by home, levels, reading, vocabulary, radicals and choice
+     rounds. --warm-page is the light page background only (dark pages keep --paper). */
+  --warm-page: #fcf6ed;
+  --warm-surface: #fffaf2;
+  --warm-edge: #dfcbb6;
+  --warm-secondary: #704e3a;
+  --warm-muted: #694c38;
+  --warm-red: #ac321e;
 }
 
 :root[data-theme='dark'] {
@@ -59,6 +67,11 @@
   --shadow-accent: 0 4px 12px rgb(0 0 0 / 24%);
   --shadow-accent-lift: 0 6px 16px rgb(0 0 0 / 34%);
   --shadow-card: 0 4px 14px rgb(0 0 0 / 20%);
+  --warm-surface: #28211d;
+  --warm-edge: #5d483a;
+  --warm-secondary: #dbc5b3;
+  --warm-muted: #dbc5b3;
+  --warm-red: var(--accent);
   --art-filter: brightness(0.66) saturate(0.8);
   --art-veil: rgb(35 31 29 / 80%);
   --night-blossoms: url('../../shared/art/home/plum-blossom.webp');

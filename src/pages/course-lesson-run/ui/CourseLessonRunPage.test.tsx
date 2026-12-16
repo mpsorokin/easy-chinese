@@ -1,22 +1,19 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { beforeEach, expect, it } from 'vitest';
 import { courseLesson } from '@/entities/course/model/courseLessons.ts';
 import { storySteps } from '@/entities/course/model/courseLessons.ts';
-import {
-  getProgress,
-  _resetProgressCache,
-} from '@/entities/practice/model/progressStore.ts';
+import { getProgress } from '@/entities/practice/model/progressStore.ts';
 import { journeyKey } from '@/entities/practice/model/progress.ts';
 import { t } from '@/shared/i18n/en.ts';
 import CourseLessonRunPage from '@/pages/course-lesson-run/ui/CourseLessonRunPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 const lesson = courseLesson('1')!;
 const total = storySteps(lesson).length;
 
 function renderRun(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       {
         path: '/hsk/:level/lessons/:lesson/play/:step',
@@ -26,17 +23,13 @@ function renderRun(entry: string) {
       { path: '/hsk/:level', element: <p>map</p> },
       { path: '/hsk/:level/lessons/:lesson', element: <p>lesson</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
 
 beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
   window.scrollTo = () => {};
 });
-afterEach(cleanup);
 
 it('walks the dialogues and finishes back on the lesson', () => {
   renderRun('/hsk/1/lessons/1/play/1');

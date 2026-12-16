@@ -6,3 +6,26 @@ export const localDate = (time: number | Date = Date.now()): string => {
   const d = new Date(time);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
+
+// Dates shown to the user, in the app's one language (English, day before month).
+const LOCALE = 'en-GB';
+const dateFormat = new Intl.DateTimeFormat(LOCALE, {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+const dateTimeFormat = new Intl.DateTimeFormat(LOCALE, {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+});
+const weekdayFormat = new Intl.DateTimeFormat(LOCALE, { weekday: 'short' });
+
+// "16 Dec 2026".
+export const formatDate = (time: number | Date): string =>
+  dateFormat.format(time);
+// "16 Dec 2026, 14:05".
+export const formatDateTime = (time: number | Date): string =>
+  dateTimeFormat.format(time);
+// "Wed" for a "YYYY-MM-DD" day key (read at local noon, safe across DST changes).
+export const formatWeekday = (day: string): string =>
+  weekdayFormat.format(new Date(`${day}T12:00`));

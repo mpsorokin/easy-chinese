@@ -4,9 +4,9 @@ import {
   normalizeProgress,
   recordPractice,
   recordMistake,
-  type ChoiceQuestion,
   type Sessions,
 } from '@/entities/practice/index.ts';
+import { type ChoiceQuestion } from '@/entities/exercise/index.ts';
 import { placeClassJourney } from './classJourney.ts';
 
 const question: ChoiceQuestion = {

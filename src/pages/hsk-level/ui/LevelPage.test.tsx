@@ -1,37 +1,23 @@
 // @vitest-environment jsdom
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-  within,
-} from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { beforeEach, expect, it } from 'vitest';
 import { HSK1_LEVEL, HSK_MAX } from '@/entities/hanzi/model/hsk.ts';
 import { DAILY_GOAL, dayKey } from '@/entities/practice/model/daily.ts';
-import {
-  _resetProgressCache,
-  _seedProgress,
-} from '@/entities/practice/model/progressStore.ts';
+import { _seedProgress } from '@/entities/practice/model/progressStore.ts';
 import LevelPage from '@/pages/hsk-level/ui/LevelPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
-import { stubDialog } from '@/shared/lib/testDom.ts';
+import { stubDialog, stubRect } from '@/shared/lib/test/dom.ts';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 function renderLevel(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       { path: '/hsk/:level', element: <LevelPage /> },
       { path: '/', element: <h1>home</h1> },
       { path: '/write/:level', element: <h1>copybook</h1> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return {
-    router,
-    ...render(<RouterProvider router={router} />),
-  };
 }
 
 // The selection tray's counter, e.g. "2 / 12".
@@ -39,11 +25,8 @@ const expectSelected = (n: number) =>
   expect(screen.getByText(t.selected(n, HSK_MAX))).toBeTruthy();
 
 beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
   stubDialog();
 });
-afterEach(cleanup);
 
 it('sends an unknown level home', () => {
   renderLevel('/hsk/9');
@@ -158,7 +141,11 @@ it('opens the print dialog for a preset and for the selection', async () => {
         within(dialog).queryByRole('status'),
     ).toBeTruthy();
   });
-  fireEvent.click(dialog);
+  // A click on the dialog's own box (its padding) keeps it; one on the backdrop closes it.
+  stubRect(dialog, 100, 300);
+  fireEvent.click(dialog, { clientX: 0, clientY: 150 });
+  expect(screen.getByRole('dialog', { name: t.printTitle })).toBeTruthy();
+  fireEvent.click(dialog, { clientX: 0, clientY: 50 });
   expect(screen.queryByRole('dialog', { name: t.printTitle })).toBeNull();
 });
 

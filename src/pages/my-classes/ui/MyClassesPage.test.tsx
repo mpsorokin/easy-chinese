@@ -1,12 +1,5 @@
 // @vitest-environment jsdom
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-} from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import type { ClassBlock } from '@/entities/class-lesson/model/classLessons.ts';
 import {
@@ -19,7 +12,6 @@ import {
   canPracticeClass,
   classTranslationParts,
   classTranslationWords,
-  PART_MAX,
 } from '@/entities/class-lesson/model/classTranslation.ts';
 import { legacyClassMistakes } from '@/entities/practice/index.ts';
 import {
@@ -37,7 +29,8 @@ import MyClassesPage, {
   ClassLessonPage,
 } from '@/pages/my-classes/ui/MyClassesPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
-import { nextFrame, stubScrollIntoView } from '@/shared/lib/testDom.ts';
+import { nextFrame, stubScrollIntoView } from '@/shared/lib/test/dom.ts';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 // The lesson page shows the full notes, loaded per lesson: load them all before rendering,
 // so the page renders at once.
@@ -46,14 +39,13 @@ const fullLessons = (
 ).filter((lesson): lesson is ClassLesson => lesson !== undefined);
 
 function renderClasses(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       { path: '/my-classes', element: <MyClassesPage /> },
       { path: '/my-classes/:lesson', element: <ClassLessonPage /> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
 
 const hasAnswers = (blocks: ClassBlock[]): boolean =>
@@ -66,7 +58,6 @@ const hasAnswers = (blocks: ClassBlock[]): boolean =>
 let scrolled: ReturnType<typeof stubScrollIntoView>;
 
 beforeEach(() => {
-  localStorage.clear();
   scrolled = stubScrollIntoView();
 });
 afterEach(() => {
@@ -212,7 +203,7 @@ it('links the last class back to the previous one only', () => {
 
 it('splits the practice of a long class into numbered parts', () => {
   const long = classLessons.find(
-    (lesson) => classTranslationWords(lesson).length > PART_MAX,
+    (lesson) => classTranslationParts(classTranslationWords(lesson)).length > 1,
   );
   if (!long) return;
   renderClasses(`/my-classes/${long.id}`);

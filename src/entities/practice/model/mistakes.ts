@@ -1,7 +1,7 @@
 import type { Sessions } from './sessionStore.ts';
 import { isRecord } from '@/shared/lib/index.ts';
-import { isQuestion } from '@/entities/practice/model/questionValidation.ts';
-import type { Question } from '@/entities/practice/model/types.ts';
+import { isQuestion } from '@/entities/exercise/@x/practice.ts';
+import type { Question } from '@/entities/exercise/@x/practice.ts';
 
 const mistakeFormats = [
   'meaning',

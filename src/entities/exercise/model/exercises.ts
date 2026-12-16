@@ -6,35 +6,34 @@ import type {
   Question,
   QuizId,
   Rng,
-} from '@/entities/practice/model/types.ts';
-import { shuffle } from '@/entities/practice/model/random.ts';
+} from '@/entities/exercise/model/types.ts';
+import { shuffle } from '@/entities/exercise/model/random.ts';
 import {
   listenMeaningQuiz,
   listenQuiz,
   meaningQuiz,
   pinyinQuiz,
   toCharQuiz,
-} from '@/entities/practice/model/charQuestions.ts';
+} from '@/entities/exercise/model/charQuestions.ts';
 import {
   pickQuiz,
   wordQuiz,
   wordWriteQuiz,
-} from '@/entities/practice/model/wordQuestions.ts';
+} from '@/entities/exercise/model/wordQuestions.ts';
 
-export * from '@/entities/practice/model/types.ts';
-export { shuffle } from '@/entities/practice/model/random.ts';
+export * from '@/entities/exercise/model/types.ts';
 export {
   splitPinyin,
   toneVariants,
   wordSyllables,
-} from '@/entities/practice/model/pinyin.ts';
+} from '@/entities/exercise/model/pinyin.ts';
 export {
   listenMeaningQuiz,
   listenQuiz,
   meaningQuiz,
   pinyinQuiz,
   toCharQuiz,
-} from '@/entities/practice/model/charQuestions.ts';
+} from '@/entities/exercise/model/charQuestions.ts';
 export {
   PICK_TILES,
   wordWriteQuestion,
@@ -44,7 +43,7 @@ export {
   wordQuiz,
   wordWriteQuiz,
   type SentenceLine,
-} from '@/entities/practice/model/wordQuestions.ts';
+} from '@/entities/exercise/model/wordQuestions.ts';
 
 // A mixed round: each character once, as meaning or pinyin in turn, plus the words in
 // their rotating modes, all shuffled together. Distractors come from the round first,

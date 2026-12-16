@@ -148,7 +148,7 @@
   margin-top: 22px;
 }
 
-@media (max-width: 849px) {
+@media (width < 850px) {
   .radical-review-actions {
     grid-template-columns: 1fr;
     gap: 9px;
@@ -156,7 +156,7 @@
 }
 
 /* Phones: the meaning under the pinyin, beside the character. */
-@media (max-width: 620px) {
+@media (width <= 620px) {
   .radical-review-actions a {
     padding: 12px 10px;
     gap: 9px;
@@ -208,7 +208,7 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (width <= 420px) {
   .radical-review-actions a:first-child > svg:first-child {
     display: none;
   }

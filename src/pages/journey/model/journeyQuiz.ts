@@ -14,10 +14,10 @@ import type { CourseLesson } from '@/entities/course/index.ts';
 import {
   mixedQuiz,
   sentenceQuiz,
-  shuffle,
   wordWriteQuiz,
-} from '@/entities/practice/index.ts';
-import type { Question, Rng, SentenceLine } from '@/entities/practice/index.ts';
+} from '@/entities/exercise/index.ts';
+import { shuffle } from '@/shared/lib/index.ts';
+import type { Question, Rng, SentenceLine } from '@/entities/exercise/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 
 export const PRACTICE_SIZE = 14;

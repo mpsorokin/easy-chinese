@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { CharacterJson } from 'hanzi-writer';
-import { afterEach, expect, it, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { t } from '@/shared/i18n/en.ts';
 import StrokeOrder from '@/entities/hanzi/ui/StrokeOrder.tsx';
 
@@ -48,8 +48,6 @@ const box = (el: Element, left: number, right: number) => {
     toJSON: () => ({}),
   });
 };
-
-afterEach(cleanup);
 
 it('lists the strokes, scrolls the current one into view and hides the strip', () => {
   const onPick = vi.fn();

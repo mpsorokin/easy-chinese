@@ -7,8 +7,9 @@ import {
   useState,
 } from 'react';
 import type { ReactNode } from 'react';
-import type { Question } from '@/entities/practice/index.ts';
-import { OPTIONS, quizGrade, quizStars } from '@/entities/practice/index.ts';
+import type { Question } from '@/entities/exercise/index.ts';
+import { quizGrade, quizStars } from '@/entities/practice/index.ts';
+import { OPTIONS } from '@/entities/exercise/index.ts';
 import type { Grade, RoundResult } from '@/entities/practice/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';

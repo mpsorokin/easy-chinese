@@ -1,17 +1,16 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
+import { cleanup, screen } from '@testing-library/react';
+import { expect, it, vi } from 'vitest';
 import { t } from '@/shared/i18n/en.ts';
 import CourseQuizPage from '@/pages/course-quiz/ui/CourseQuizPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 vi.mock('@/entities/hanzi/ui/WritingCell.tsx', () => ({
   default: () => <div className="writer-host" />,
 }));
 
 function renderQuiz(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       {
         path: '/hsk/:level/lessons/:lesson/quiz/:part/:exercise',
@@ -22,16 +21,9 @@ function renderQuiz(entry: string) {
       { path: '/hsk/:level/lessons', element: <p>lessons</p> },
       { path: '/hsk/:level/lessons/:lesson', element: <p>lesson</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
-
-beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
-});
-afterEach(cleanup);
 
 it('opens a part quiz and sends a bad address back', () => {
   renderQuiz('/hsk/1/lessons/1/quiz/1/meaning');

@@ -1,3 +1,5 @@
+/* The --study-* properties are this widget's theme: a page may set them to recolour the
+   header and its panels (vocabulary does). */
 .study-page {
   --study-ink: #382a24;
   --study-muted: #64534a;

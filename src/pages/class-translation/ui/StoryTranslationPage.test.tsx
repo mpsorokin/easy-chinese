@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { cleanup, fireEvent } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
-import { createMemoryRouter, RouterProvider } from 'react-router';
 import { readingStory } from '@/entities/story/index.ts';
 import {
   _resetProgressCache,
@@ -10,11 +9,12 @@ import {
 } from '@/entities/practice/index.ts';
 import { storyPractice } from '@/features/story-practice/index.ts';
 import { StoryTranslationPage } from './ClassTranslationPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 const story = readingStory('my-new-friend')!;
 
 function renderPractice(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       {
         path: '/reading/:folder/:story/practice/:direction/:part?',
@@ -23,9 +23,8 @@ function renderPractice(entry: string) {
       { path: '/reading/:folder/:story', element: <p>menu</p> },
       { path: '/reading/:story?', element: <p>library</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
 
 afterEach(() => {

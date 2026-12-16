@@ -1,4 +1,4 @@
-import type { Question } from '@/entities/practice/model/types.ts';
+import type { Question } from '@/entities/exercise/model/types.ts';
 import { isRecord } from '@/shared/lib/index.ts';
 
 const isStr = (x: unknown): x is string => typeof x === 'string';

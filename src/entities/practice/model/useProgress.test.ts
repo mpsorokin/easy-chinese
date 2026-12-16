@@ -23,11 +23,6 @@ const attempt = (char: string) => ({
 });
 
 describe('useProgress', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    _resetProgressCache();
-  });
-
   it('shares one copy between callers in the same tab', () => {
     renderHook(() => useProgress());
     const b = renderHook(() => useProgress());
@@ -67,8 +62,6 @@ describe('useProgress', () => {
 
 describe('useProgress rewards', () => {
   beforeEach(() => {
-    localStorage.clear();
-    _resetProgressCache();
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 0, 2));
   });
@@ -151,8 +144,6 @@ describe('useProgress rewards', () => {
 
 describe('class practice dates', () => {
   beforeEach(() => {
-    localStorage.clear();
-    _resetProgressCache();
     vi.useFakeTimers({ toFake: ['Date'] });
   });
   afterEach(() => vi.useRealTimers());

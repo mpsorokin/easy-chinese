@@ -17,7 +17,6 @@ function writeFromOtherTab(key: string, value: string | null) {
 
 describe('usePersistentState', () => {
   beforeEach(() => {
-    localStorage.clear();
     store.key('n', num).reset();
   });
 

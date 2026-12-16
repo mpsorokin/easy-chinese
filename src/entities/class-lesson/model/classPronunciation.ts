@@ -5,10 +5,10 @@ import {
   choice,
   OPTIONS,
   pick,
-  shuffle,
   type ChoiceQuestion,
   type Rng,
-} from '@/entities/practice/@x/class-lesson.ts';
+} from '@/entities/exercise/@x/class-lesson.ts';
+import { shuffle } from '@/shared/lib/index.ts';
 import type { HskWord } from '@/shared/content/index.ts';
 
 // A Mandarin voice reads these characters alone in another tone: speak a homophone instead.

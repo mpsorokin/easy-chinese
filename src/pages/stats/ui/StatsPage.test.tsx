@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { expect, it } from 'vitest';
 import { dayKey } from '@/entities/practice/model/daily.ts';
-import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
 import StatsPage from '@/pages/stats/ui/StatsPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
 
@@ -13,12 +12,6 @@ const page = () =>
       <StatsPage />
     </MemoryRouter>,
   );
-
-beforeEach(() => {
-  localStorage.clear();
-  _resetProgressCache();
-});
-afterEach(cleanup);
 
 it('shows empty statistics for a new learner', () => {
   page();

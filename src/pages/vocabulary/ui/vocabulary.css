@@ -463,13 +463,13 @@
 
 /* The page's look at every width: warm paper, a banner with the cards, compact rows. */
 :root:has(.vocabulary-page):not([data-theme='dark']) {
-  --page-background: #fcf6ed;
+  --page-background: var(--warm-page);
 }
 
 .vocabulary-page {
   --page-mobile-gutter: clamp(10px, 3.2vw, 18px);
   --vocabulary-banner: url('../../../shared/art/vocabulary/cards-day.webp');
-  --study-panel-edge: #dfcbb6;
+  --study-panel-edge: var(--warm-edge);
   --study-action: var(--accent-strong);
   --study-rose: var(--accent);
   --study-ink: var(--ink);
@@ -485,10 +485,11 @@
   --page-background: var(--paper);
 }
 
+/* The study-header widget has its own dark theme; these win over it. */
 :root[data-theme='dark'] .vocabulary-page {
   --vocabulary-banner: url('../../../shared/art/vocabulary/cards-night.webp');
-  --study-panel: #28211d;
-  --study-panel-edge: #5d483a;
+  --study-panel: var(--warm-surface);
+  --study-panel-edge: var(--warm-edge);
   --study-action: var(--accent);
   --study-ink: var(--ink);
   --study-shadow: var(--shadow-card);

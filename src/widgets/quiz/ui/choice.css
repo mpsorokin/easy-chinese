@@ -1,14 +1,14 @@
 /* Choice rounds share one layout across radicals, lessons, stories and review. */
 html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
-  --page-background: #fcf6ed;
+  --page-background: var(--warm-page);
 }
 
 .app.quiz-page:is(.choice-page, :has(.quiz-choice)) {
   --quiz-ink: var(--ink);
-  --quiz-edge: #dfcbb6;
-  --quiz-surface: #fffaf2;
-  --quiz-accent: #ac321e;
-  --quiz-muted: #694c38;
+  --quiz-edge: var(--warm-edge);
+  --quiz-surface: var(--warm-surface);
+  --quiz-accent: var(--warm-red);
+  --quiz-muted: var(--warm-muted);
   --quiz-shadow: 0 3px 9px rgb(92 55 27 / 5%);
   --scene: url('../../../shared/art/home/canal-day.webp');
   --display: Georgia, 'Times New Roman', serif;
@@ -18,11 +18,12 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
   padding-block: 4px calc(18px + env(safe-area-inset-bottom));
 }
 
+/* Restated for dark: quiz.css's dark rule would win over the light one above. */
 [data-theme='dark'] .app.quiz-page:is(.choice-page, :has(.quiz-choice)) {
   --quiz-edge: #614d40;
+  --quiz-muted: var(--warm-muted);
+  --quiz-accent: var(--warm-red);
   --quiz-surface: #28221e;
-  --quiz-muted: #dbc5b3;
-  --quiz-accent: var(--accent);
   --scene: url('../../../shared/art/home/canal-night.webp');
   --quiz-shadow: var(--shadow-card);
 }

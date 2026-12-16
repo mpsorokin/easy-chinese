@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { createMemoryRouter, RouterProvider } from 'react-router';
 import { t } from '@/shared/i18n/en.ts';
 import ClassWritingPage from './ClassWritingPage.tsx';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 vi.mock('@/entities/hanzi/model/useCharData.ts', () => ({
   useCharData: () => ({ status: 'ready', retry: () => {} }),
@@ -14,7 +14,7 @@ vi.mock('@/entities/hanzi/ui/WritingCell.tsx', () => ({
 }));
 
 function renderWriting(entry: string) {
-  const router = createMemoryRouter(
+  return renderRoute(
     [
       {
         path: '/my-classes/:lesson/write/:part?',
@@ -22,9 +22,8 @@ function renderWriting(entry: string) {
       },
       { path: '/my-classes/:lesson?', element: <p>catalog</p> },
     ],
-    { initialEntries: [entry] },
+    entry,
   );
-  return { router, ...render(<RouterProvider router={router} />) };
 }
 
 afterEach(() => {

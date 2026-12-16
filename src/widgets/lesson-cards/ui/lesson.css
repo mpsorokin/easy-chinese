@@ -1,4 +1,5 @@
-/* Topic lesson page. */
+/* Topic lesson page and its cards (also the radicals list). The --lesson-* properties are
+   this stylesheet's theme: a page may set them to recolour the cards (radicals does). */
 
 .lesson-page {
   --lesson-ink: #301a11;
@@ -414,7 +415,7 @@
   outline-offset: 4px;
 }
 
-@container (max-width: 510px) {
+@container (width <= 510px) {
   .lesson-overview {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -433,7 +434,7 @@
   }
 }
 
-@container (max-width: 300px) {
+@container (width <= 300px) {
   .lesson-words li {
     flex-wrap: wrap;
     column-gap: 6px;
