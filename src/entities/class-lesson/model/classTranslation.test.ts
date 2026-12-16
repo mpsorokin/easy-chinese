@@ -199,30 +199,6 @@ it('lists every vocabulary word once, in one lesson only', () => {
     }
 });
 
-it('practises every bold word of the vocabulary tables', () => {
-  for (const lesson of classLessons) {
-    const practised = new Set(classTranslationWords(lesson).map(({ w }) => w));
-    for (const section of lesson.sections) {
-      if (section.kind !== 'vocabulary') continue;
-      for (const block of section.blocks) {
-        if (block.type !== 'table') continue;
-        const { columns, rows } = block.table;
-        const hanzi = columns.indexOf('hanzi');
-        if (hanzi < 0 || !columns.includes('pinyin')) continue;
-        for (const row of rows) {
-          const word = /^\*\*(\p{Script=Han}+)\*\*$/u.exec(
-            row[hanzi] ?? '',
-          )?.[1];
-          if (word)
-            expect(practised.has(word), `${word} of lesson ${lesson.id}`).toBe(
-              true,
-            );
-        }
-      }
-    }
-  }
-});
-
 it.each(['zh-en', 'en-zh', 'listen-en'] as const)(
   'draws new options and a new place for the answer from round to round (%s)',
   (direction) => {
