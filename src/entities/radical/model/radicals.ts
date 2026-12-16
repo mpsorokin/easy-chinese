@@ -1,10 +1,11 @@
 // The radicals of the Radicals section, in the order they are listed.
 // Kept free of app modules (relative value imports), so scripts/build-data.ts can read it.
+import { kou } from '../data/kou.ts';
 import { shui } from '../data/shui.ts';
 import { yan } from '../data/yan.ts';
 import type { Radical } from '@/entities/radical/model/types.ts';
 
-export const RADICALS: readonly Radical[] = [yan, shui];
+export const RADICALS: readonly Radical[] = [yan, shui, kou];
 
 // A radical's characters as plain strings, in its order.
 export const radicalChars = (r: Radical) => r.chars.map((c) => c.c);
