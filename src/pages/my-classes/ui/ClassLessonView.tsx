@@ -5,6 +5,7 @@ import grammar from '@/shared/art/lesson/level/function-words.webp';
 import speaking from '@/shared/art/lesson/level/speaking.webp';
 import writing from '@/shared/art/lesson/exercises/calligraphy.webp';
 import { classPath } from '@/shared/config/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
 import {
   classLessons,
   type ClassLesson,
@@ -22,12 +23,21 @@ const sectionArt: Partial<Record<SectionKind, string>> = {
   writing,
 };
 
-// The notes of one class: intro, section links, the sections and the neighbouring classes.
+// The notes of one class: intro, section links, one section at a time with links to the
+// sections around it, and the neighbouring classes. The address fragment names the section.
 export default function ClassLessonView({ lesson }: { lesson: ClassLesson }) {
   const { hash } = useLocation();
   const index = classLessons.findIndex(({ id }) => id === lesson.id);
   const previous = classLessons[index - 1];
   const next = classLessons[index + 1];
+  const { sections } = lesson;
+  const page = Math.max(
+    0,
+    sections.findIndex(({ anchor }) => `#${anchor}` === hash),
+  );
+  const section = sections[page];
+  const previousSection = sections[page - 1];
+  const nextSection = sections[page + 1];
 
   useEffect(() => {
     const target = lesson.sections.find(({ anchor }) => `#${anchor}` === hash);
@@ -63,31 +73,77 @@ export default function ClassLessonView({ lesson }: { lesson: ClassLesson }) {
         <ClassBlocks blocks={lesson.intro} />
       </header>
 
-      <ClassSectionNav lesson={lesson} />
+      <ClassSectionNav lesson={lesson} current={section} />
 
       <ClassExercises lesson={lesson} />
 
-      {lesson.sections.map(({ anchor, title, kind, blocks }) => {
-        const art = sectionArt[kind];
-        return (
-          <section
-            key={anchor}
-            id={anchor}
-            tabIndex={-1}
-            className="class-section"
-            lang="ru"
-            aria-labelledby={`${anchor}-title`}
-          >
-            <header className="class-section-head">
-              <h2 id={`${anchor}-title`}>
-                <ClassText text={title} />
-              </h2>
-              {art && <img src={art} alt="" loading="lazy" decoding="async" />}
-            </header>
-            <ClassBlocks blocks={blocks} />
-          </section>
-        );
-      })}
+      {section && (
+        <section
+          key={section.anchor}
+          id={section.anchor}
+          tabIndex={-1}
+          className="class-section"
+          lang="ru"
+          aria-labelledby={`${section.anchor}-title`}
+        >
+          <header className="class-section-head">
+            <h2 id={`${section.anchor}-title`}>
+              <ClassText text={section.title} />
+            </h2>
+            {sectionArt[section.kind] && (
+              <img
+                src={sectionArt[section.kind]}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </header>
+          <ClassBlocks blocks={section.blocks} />
+        </section>
+      )}
+
+      {sections.length > 1 && (
+        <nav className="class-pager" aria-label={t.classSectionPages}>
+          {previousSection ? (
+            <Link
+              className="class-pager-previous"
+              to={{ hash: previousSection.anchor }}
+              rel="prev"
+            >
+              <WriteIcon name="back" />
+              <span>
+                <small>{t.classSectionPrevious}</small>
+                <span lang="ru">
+                  <ClassText text={previousSection.title} />
+                </span>
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          <span className="class-pager-position">
+            {t.classSectionPage(page + 1, sections.length)}
+          </span>
+          {nextSection ? (
+            <Link
+              className="class-pager-next"
+              to={{ hash: nextSection.anchor }}
+              rel="next"
+            >
+              <span>
+                <small>{t.classSectionNext}</small>
+                <span lang="ru">
+                  <ClassText text={nextSection.title} />
+                </span>
+              </span>
+              <WriteIcon name="arrow" />
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )}
 
       {(previous || next) && (
         <nav className="class-neighbors" aria-label={t.classNeighbors}>

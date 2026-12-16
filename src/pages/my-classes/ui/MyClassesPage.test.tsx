@@ -37,11 +37,7 @@ import MyClassesPage, {
   ClassLessonPage,
 } from '@/pages/my-classes/ui/MyClassesPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
-import {
-  nextFrame,
-  stubRect,
-  stubScrollIntoView,
-} from '@/shared/lib/testDom.ts';
+import { nextFrame, stubScrollIntoView } from '@/shared/lib/testDom.ts';
 
 // The lesson page shows the full notes, loaded per lesson: load them all before rendering,
 // so the page renders at once.
@@ -131,25 +127,45 @@ it('shows a lesson and scrolls to the section in the address', async () => {
   expect(scrolled.mock.contexts[0]).toBe(document.getElementById(target));
 });
 
-it('marks the section in the address once the page is scrolled', async () => {
-  const lesson = fullLessons.find((l) => l.sections.length > 1)!;
-  const [first, second] = lesson.sections;
-  renderClasses(`/my-classes/${lesson.id}`);
+it('shows one section at a time, with previous and next links', async () => {
+  const lesson = fullLessons.find((l) => l.sections.length > 2)!;
+  const [first, second, third] = lesson.sections;
+  const { router } = renderClasses(`/my-classes/${lesson.id}`);
+  const shown = () =>
+    [...document.querySelectorAll('section.class-section[id]')].map(
+      (s) => s.id,
+    );
   const menuLink = (anchor: string) =>
-    document.querySelector(`.class-section-menu a[href="#${anchor}"]`)!;
+    document.querySelector(
+      `.class-section-menu a[href="/my-classes/${lesson.id}#${anchor}"]`,
+    )!;
+  const pager = () =>
+    screen.getByRole('navigation', { name: t.classSectionPages });
 
-  // jsdom has no layout, so the page always counts as scrolled to the bottom: the last
-  // section is current unless the address points at one still below the bar.
-  window.location.hash = `#${second!.anchor}`;
-  stubRect(document.getElementById(second!.anchor)!, 400);
-  await act(async () => {
-    fireEvent.scroll(window);
-    await nextFrame();
-  });
-  expect(menuLink(second!.anchor).getAttribute('aria-current')).toBe(
-    'location',
+  expect(shown()).toEqual([first!.anchor]);
+  expect(menuLink(first!.anchor).getAttribute('aria-current')).toBe('page');
+  expect(pager().textContent).toContain(
+    t.classSectionPage(1, lesson.sections.length),
   );
+  expect(pager().querySelector('a[rel="prev"]')).toBeNull();
+
+  act(() => {
+    fireEvent.click(pager().querySelector('a[rel="next"]')!);
+  });
+  await act(nextFrame);
+  expect(router.state.location.hash).toBe(`#${second!.anchor}`);
+  expect(shown()).toEqual([second!.anchor]);
+  expect(menuLink(second!.anchor).getAttribute('aria-current')).toBe('page');
   expect(menuLink(first!.anchor).getAttribute('aria-current')).toBeNull();
+  expect(scrolled.mock.contexts.at(-1)).toBe(
+    document.getElementById(second!.anchor),
+  );
+  expect(pager().querySelector('a[rel="prev"]')!.getAttribute('href')).toBe(
+    `/my-classes/${lesson.id}#${first!.anchor}`,
+  );
+  expect(pager().querySelector('a[rel="next"]')!.getAttribute('href')).toBe(
+    `/my-classes/${lesson.id}#${third!.anchor}`,
+  );
 });
 
 it('closes the section menu on Escape and after picking a section', () => {
@@ -172,7 +188,8 @@ it('reveals the answers of an exercise', () => {
   const lesson = fullLessons.find((l) =>
     l.sections.some((section) => hasAnswers(section.blocks)),
   )!;
-  renderClasses(`/my-classes/${lesson.id}`);
+  const section = lesson.sections.find((s) => hasAnswers(s.blocks))!;
+  renderClasses(`/my-classes/${lesson.id}#${section.anchor}`);
   const show = screen.getAllByText(t.classShowAnswers)[0]!;
   const answers = show.closest('details')!;
   expect(answers.open).toBe(false);

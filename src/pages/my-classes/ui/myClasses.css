@@ -586,6 +586,85 @@
   background: var(--card);
 }
 
+/* One section a page: previous and next at the bottom, the position between them. */
+.class-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+.class-pager a {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--accent-strong);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.class-pager a:hover {
+  border-color: var(--accent-strong);
+}
+
+.class-pager a > span {
+  display: grid;
+  min-width: 0;
+}
+
+.class-pager a > span > span {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.class-pager small {
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.class-pager .write-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.class-pager-next {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.class-pager-position {
+  align-self: center;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (width < 620px) {
+  .class-pager {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .class-pager-position {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .class-pager a > span > span {
+    display: none;
+  }
+}
+
 @media (width < 620px) {
   .class-table-phrases table,
   .class-table-phrases tbody,
