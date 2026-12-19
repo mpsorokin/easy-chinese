@@ -30,6 +30,7 @@ import { aTripToThailand } from '../data/a-trip-to-thailand.ts';
 import { aWeekInDaNang } from '../data/a-week-in-da-nang.ts';
 import { aMonthInPhuket } from '../data/a-month-in-phuket.ts';
 import { aWeekInPattaya } from '../data/a-week-in-pattaya.ts';
+import { myNewHomeInBangkok } from '../data/my-new-home-in-bangkok.ts';
 
 export const STORY_SOURCES: readonly StorySource[] = [
   whatTimeShallWeMeet,
@@ -60,4 +61,5 @@ export const STORY_SOURCES: readonly StorySource[] = [
   aWeekInDaNang,
   aMonthInPhuket,
   aWeekInPattaya,
+  myNewHomeInBangkok,
 ];

@@ -6,6 +6,7 @@ import dinner from '@/shared/art/lesson/exercises/dinner.webp';
 import phone from '@/shared/art/lesson/exercises/smartphone.webp';
 import groceries from '@/shared/art/lesson/exercises/groceries.webp';
 import shopping from '@/shared/art/lesson/level/shopping.webp';
+import home from '@/shared/art/lesson/level/home.webp';
 import hskZero from '@/shared/art/reading/hsk-0.webp';
 import hskOne from '@/shared/art/reading/hsk-1.webp';
 import shanghai from '@/shared/art/reading/a-new-friend-in-shanghai.webp';
@@ -60,6 +61,7 @@ const covers = new Map([
   ['a-week-in-da-nang', daNang],
   ['a-month-in-phuket', phuket],
   ['a-week-in-pattaya', pattaya],
+  ['my-new-home-in-bangkok', home],
 ]);
 
 export const storyCover = (id: string) => covers.get(id) ?? shopping;
