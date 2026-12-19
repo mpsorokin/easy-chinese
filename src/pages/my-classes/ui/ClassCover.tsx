@@ -1,4 +1,5 @@
 import activities from '@/shared/art/lesson/level/activities.webp';
+import dates from '@/shared/art/lesson/level/dates.webp';
 import family from '@/shared/art/lesson/level/family.webp';
 import greetings from '@/shared/art/lesson/level/introductions.webp';
 import hills from '@/shared/art/lesson/level/hills.webp';
@@ -20,6 +21,7 @@ const covers = new Map([
   [7, where],
   [8, leisure],
   [9, activities],
+  [10, dates],
 ]);
 
 // The picture of a class, on its catalog card and at the top of its page. Catalog cards

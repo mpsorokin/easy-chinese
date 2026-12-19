@@ -67,4 +67,11 @@ export const classCatalogCopy: Partial<Record<number, ClassCatalogCopy>> = {
       zh: '练习说自己在做什么、想做什么、会做什么、需要做什么，请别人给你东西，并问多少、为什么和什么时候。',
     },
   },
+  10: {
+    title: 'Happy New Year!',
+    summary: {
+      en: 'Wish someone a happy New Year, talk about gifts, wishes and winter fun, ask someone to choose with “or,” and remind them not to forget something.',
+      zh: '练习祝别人新年快乐，谈谈礼物、愿望和冬天的活动，用“还是”提问，并用“别忘了”提醒别人。',
+    },
+  },
 };
