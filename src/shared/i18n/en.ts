@@ -61,6 +61,25 @@ export const t = {
   homeReadingHint: 'Stories & audio',
   homeVocabularyHint: 'Review words',
   homeRadicalsHint: 'Character parts',
+  reminders: {
+    title: 'Practice reminders',
+    schedule: 'Every day · 08:00–20:00 · Every 2 hours',
+    test: 'notify in 5m',
+    calendar: 'Add to calendar',
+    calendarHint: 'Save the event in your calendar with alerts on.',
+    calendarTitle: '复习一下吧！ · Easy Chinese',
+    calendarBody: 'Time for a quick review of your exercises.',
+    calendarDaily: 'Save all 7 daily events once. Manage alerts in Calendar.',
+    calendarTest:
+      'Save this one-time event with its alert to test in 5 minutes.',
+    pending: (time: string) => `Test scheduled for ${time}`,
+    denied: 'Allow notifications in your device settings, then try again.',
+    dismissed: 'Allow notifications to schedule a reminder.',
+    install:
+      'On iPhone, add Easy Chinese to your Home Screen and open it there.',
+    unsupported: 'Open the installed app over HTTPS to enable notifications.',
+    offline: 'Could not reach the reminder service. Please try again.',
+  },
   appVersion: (version: string) => `Version ${version}`,
   // Home card that offers to install the app (features/install-app).
   install: {

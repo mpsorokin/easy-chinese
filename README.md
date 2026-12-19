@@ -49,6 +49,49 @@ deploy. In that case the page reloads once (`src/shared/lib/staleBuild.ts`).
 that have an install dialog get that dialog. On iPhone and iPad, where there isn't one, the card
 explains how to add the app from the Share menu.
 
+### Practice reminders
+
+Home offers a daily schedule at 08:00, 10:00, 12:00, 14:00, 16:00, 18:00 and
+20:00 in the phone's time zone. **notify in 5m** schedules one independent test.
+
+**Static build.** With no `VITE_REMINDER_URL`, the buttons create calendar files.
+Open the file and save all seven recurring events once, or save the single test
+event before it starts. Check that the calendar app keeps the alert at the start
+of each event. Manage or remove those events in Calendar. Importing the same
+schedule twice can create duplicates.
+
+**Web Push.** Run one persistent sender with `npm run reminders`. It listens on
+`127.0.0.1:8787` by default. For local testing, keep it running and use another
+PowerShell terminal for the PWA build.
+
+```powershell
+$env:VITE_REMINDER_URL = 'http://127.0.0.1:8787/reminders'
+npm run build
+npm run preview -- --port 4173 --strictPort
+```
+
+Open `http://localhost:4173`. Use the production preview for the service worker.
+On a phone use HTTPS for both the app and sender. The LAN HTTP dev URL only
+supports the calendar version.
+
+1. Set `APP_ORIGIN` on the sender to the app origin, e.g. `https://example.github.io`
+   without the repository path. Restart the sender. Proxy `POST` and `OPTIONS` on
+   an HTTPS endpoint to its `/reminders` route. Limit requests at the proxy.
+   This is a small personal service with no account authentication.
+2. Set `VITE_REMINDER_URL` to the full public HTTPS endpoint before building.
+   For Pages, the workflow reads the repository variable of that name. Pages
+   hosts the frontend only. Keep the sender online, including when the app is closed.
+3. On iPhone, add the app to the Home Screen, open it from there, tap the
+   daily switch or the test button and allow notifications. The switch is
+   per device. Open Home after changing time zones to update the schedule.
+   Turning off daily reminders leaves a pending test intact.
+
+The sender stores its private signing key and device endpoints in
+`~/.easy-chinese/reminders.sqlite`. Keep this directory private and persistent.
+`REMINDER_DIR` and `PORT` override the defaults. No lesson data is transmitted.
+Delivery can be delayed by connectivity and device settings. Run
+`npm run test:reminders` to check the schedule without sending live pushes.
+
 ### Deploying
 
 Pushing to `main` deploys to GitHub Pages (`.github/workflows/pages.yml`). The site is built

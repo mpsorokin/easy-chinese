@@ -1,7 +1,7 @@
 {
   "name": "hanzi",
   "private": true,
-  "version": "2.3.0",
+  "version": "2.4.0",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -16,6 +16,8 @@
     "prebuild": "npm run data",
     "build": "vite build",
     "preview": "vite preview --host",
+    "reminders": "node scripts/reminders.ts",
+    "test:reminders": "node --test scripts/reminders.test.ts",
     "data": "node scripts/build-data.ts",
     "screenshots": "node scripts/screenshots.ts",
     "shortcut-icons": "node scripts/shortcut-icons.ts",

@@ -39,6 +39,7 @@ jobs:
       - name: Build for GitHub Pages
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          VITE_REMINDER_URL: ${{ vars.VITE_REMINDER_URL }}
         run: |
           # configure-pages returns "/easy-chinese" (no trailing slash).
           # Vite preserves that exact base in import.meta.env.BASE_URL.

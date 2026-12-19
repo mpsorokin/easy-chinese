@@ -58,6 +58,15 @@ it('shows daily practice in the header', () => {
   expect(screen.getByText(t.stats.todayValue(20, DAILY_GOAL))).toBeTruthy();
 });
 
+it('offers a five-minute test at the bottom of Home', () => {
+  page();
+  const test = screen.getByRole('button', { name: 'notify in 5m' });
+  expect(test.closest('section')?.nextElementSibling?.className).toBe(
+    'home-version',
+  );
+  expect(screen.getByText(t.reminders.schedule)).toBeTruthy();
+});
+
 it('asks the theme provider for the other theme', () => {
   const setPreference = vi.fn();
   render(

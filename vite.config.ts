@@ -112,6 +112,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: ['reminders.js'],
         // Take control of the page on the very first visit, not only after a reload, so
         // lazy pages load offline right away (e2e/offline.spec.ts). autoUpdate only sets
         // skipWaiting; the page and the precache come from the same build, so it is safe.
