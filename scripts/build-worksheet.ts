@@ -1,6 +1,6 @@
 // Builds a writing worksheet PDF for pdf-exports/ from its JSON description, following
 // pdf-exports/worksheet-pdf-rules.md: character blocks, word blocks, and optional sentence,
-// radical and story pages. Text is rendered by headless Chromium (system fonts, as in the
+// fill-in, question, radical and story exercises. Text is rendered by headless Chromium (system fonts, as in the
 // app's src/shared/pdf/textImage.ts); glyphs are vector paths from hanzi-writer-data.
 // Before building it checks that no character or word repeats one of another sheet's
 // descriptions (pdf-exports/*-worksheet.json).
@@ -54,6 +54,12 @@ type Worksheet = {
   };
   // Fill-in-the-blank exercises: a word bank and sentences with a （__） gap each.
   blanks?: { words: string[]; sentences: string[] }[];
+  // The teacher's questions, each with one row of cells for the answer.
+  questions?: {
+    en: string;
+    zh: string;
+    items: { n: number; text: string }[]; // n: the number on the teacher's slide
+  };
   radical?: {
     char: string;
     title: string; // e.g. "Radical 口 · kǒuzìpáng (口字旁) · mouth"
@@ -340,7 +346,34 @@ try {
     }
   }
 
-  // 5. Radical page
+  // 5. Teacher's questions: right after the words, as one block that never splits
+  if (sheet.questions) {
+    const { en, zh, items } = sheet.questions;
+    const task = await image([
+      { text: en, size: 13, weight: 700 },
+      { text: zh, size: 10, color: TEXT.meaning },
+    ]);
+    const lines = await Promise.all(
+      items.map(({ n, text }) => image([{ text: `${n}.  ${text}`, size: 14 }])),
+    );
+    const height =
+      task.height +
+      12 +
+      lines.reduce((h, l) => h + l.height + 4 + FCELL + 10, 0) -
+      10;
+    fit(height);
+    drawImage(page, task, ML, top);
+    top += task.height + 12;
+    for (const line of lines) {
+      drawImage(page, line, ML, top);
+      top += line.height + 4;
+      fieldRow(top);
+      top += FCELL + 10;
+    }
+    top += S.blockGap - 10;
+  }
+
+  // 6. Radical page
   if (sheet.radical) {
     newPage();
     const { char, title, rows } = sheet.radical;
@@ -370,7 +403,7 @@ try {
       throw new Error('Radical page: too many rows');
   }
 
-  // 6. Story page: a blank grid, always last
+  // 7. Story page: a blank grid, always last
   if (sheet.story) {
     newPage();
     const rows = Math.floor((PH - MT - MB + FROW_GAP) / (FCELL + FROW_GAP));

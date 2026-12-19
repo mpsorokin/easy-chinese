@@ -8,8 +8,8 @@ cells and glyphs, shared with the script), `shared/pdf/textImage.ts` (text rende
 `scripts/build-worksheet.ts` (see Building a worksheet).
 
 The worksheets in this folder follow these rules. They differ from the app in several ways:
-one traced copy instead of five, word blocks, extra exercise pages (sentences, radical,
-story), no level/lesson labels, and section breaks (see the last section).
+one traced copy instead of five, word blocks, extra exercises (sentences, blanks,
+questions, radical, story), no level/lesson labels, and section breaks (see the last section).
 
 All text printed on a worksheet is in English or Chinese — never Russian.
 
@@ -31,6 +31,11 @@ it: `lesson-9-worksheet.json` → `lesson-9-worksheet.pdf`. Don't write a one-of
        "zh": "用“的（de）”写五个句子。",
        "words": [{ "c": "的", "py": "de", "en": "possessive particle", "count": 5 }]
      },
+     "questions": {
+       "en": "Answer your teacher's questions.",
+       "zh": "回答老师的问题。",
+       "items": [{ "n": 2, "text": "元旦你一般做什么？" }]
+     },
      "radical": {
        "char": "口",
        "title": "Radical 口 · kǒuzìpáng (口字旁) · mouth",
@@ -46,7 +51,7 @@ it: `lesson-9-worksheet.json` → `lesson-9-worksheet.pdf`. Don't write a one-of
      names the character that has no entry.
    - Words, the radical rows and the sentence words always give `py` and `en` (take them from
      the lesson's glosses, `src/entities/class-lesson/model/classGlosses.ts`).
-   - `sentences`, `radical` and `story` are optional (sections 3–5); leave out what was not
+   - `sentences`, `blanks`, `questions`, `radical` and `story` are optional (sections 3–7); leave out what was not
      asked for. The lesson 7 file shows a sentence page.
 2. Run `npm run worksheet -- pdf-exports/lesson-N-worksheet.json`. It needs Chromium from
    Playwright (`npx playwright install chromium` once), as the e2e tests do.
@@ -221,6 +226,17 @@ blocks right away, on the same page if they fit (no page break), before the radi
 - Each exercise is one block (the task goes with the first one): it never splits across
   pages and moves to a new page if it does not fit.
 
+### Teacher's questions
+
+Questions from the teacher's homework, JSON `questions: { en, zh, items: [{ n, text }] }`.
+They follow the word blocks (and blanks) right away, on the same page if they fit.
+
+- Task at the left margin: English 13 pt bold, Chinese 10 pt `#6f6457`. Gap 12.
+- Per question: the text exactly as the teacher wrote it, 14 pt, with its number on the
+  teacher's slide (`n`); gap 4; one row of empty sentence-field cells (≈ 30.33, gap 2,
+  16 per row) for the answer. 10 pt between questions.
+- The whole exercise is one block: it moves to a new page if it does not fit.
+
 ### Radical page
 
 Characters that share one radical (部首). One page, its own section.
@@ -309,9 +325,10 @@ height = head + headGap + lbl
      they fit (no page break).
   3. Sentence exercise — new page.
   4. Fill in the blanks — follow the words right away (no page break).
-  5. Radical page — new page.
-  6. Story page — new page, always last.
-- Sections 3–6 are added only when asked for.
+  5. Teacher's questions — follow the words right away (no page break).
+  6. Radical page — new page.
+  7. Story page — new page, always last.
+- Sections 3–7 are added only when asked for.
 - Characters and words already on an earlier worksheet in this folder are not repeated;
   `npm run worksheet` checks this against the other `*-worksheet.json` files.
 
@@ -329,7 +346,7 @@ The app's "Print worksheet (PDF)" (`src/pages/hsk-level/lib/worksheetPdf.ts`) cu
 | Tag             | `HSK {level} · N STROKES`             | none                     |
 | Words line      | `HSK {level} words: …` (max 6, ` …`)  | `HSK 1–2 words: …` (max 6, ` …`) |
 | Word blocks     | none                                  | yes                      |
-| Extra pages     | none                                  | sentences, radical, story |
+| Extra pages     | none                                  | sentences, blanks, questions, radical, story |
 | Sections        | none, one continuous flow             | see Sections             |
 | Title           | `HSK {level} Writing Worksheet`       | `Writing Worksheet`      |
 | File name       | `hsk{level}-worksheet-{chars}.pdf`    | chosen per export        |

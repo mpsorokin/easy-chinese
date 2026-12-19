@@ -1,0 +1,204 @@
+{
+  "rows": 2,
+  "grid": "mi",
+  "chars": [
+    {
+      "c": "元",
+      "py": "yuán",
+      "en": "first; yuan"
+    },
+    {
+      "c": "旦",
+      "py": "dàn",
+      "en": "dawn"
+    },
+    {
+      "c": "新",
+      "py": "xīn",
+      "en": "new"
+    },
+    {
+      "c": "年",
+      "py": "nián",
+      "en": "year"
+    },
+    {
+      "c": "快",
+      "py": "kuài",
+      "en": "fast; happy"
+    },
+    {
+      "c": "礼",
+      "py": "lǐ",
+      "en": "gift; ceremony"
+    },
+    {
+      "c": "物",
+      "py": "wù",
+      "en": "thing, object"
+    },
+    {
+      "c": "愿",
+      "py": "yuàn",
+      "en": "wish; to be willing"
+    },
+    {
+      "c": "望",
+      "py": "wàng",
+      "en": "to hope; to gaze"
+    },
+    {
+      "c": "过",
+      "py": "guò",
+      "en": "to celebrate; to spend (time)"
+    },
+    {
+      "c": "送",
+      "py": "sòng",
+      "en": "to give as a gift"
+    },
+    {
+      "c": "雪",
+      "py": "xuě",
+      "en": "snow"
+    }
+  ],
+  "words": [
+    {
+      "w": "元旦",
+      "py": "Yuándàn",
+      "en": "New Year's Day (January 1)"
+    },
+    {
+      "w": "新年",
+      "py": "xīnnián",
+      "en": "New Year"
+    },
+    {
+      "w": "快乐",
+      "py": "kuàilè",
+      "en": "joyful, happy (in greetings)"
+    },
+    {
+      "w": "礼物",
+      "py": "lǐwù",
+      "en": "gift, present"
+    },
+    {
+      "w": "愿望",
+      "py": "yuànwàng",
+      "en": "wish, hope"
+    },
+    {
+      "w": "滑雪",
+      "py": "huáxuě",
+      "en": "to ski"
+    },
+    {
+      "w": "火锅",
+      "py": "huǒguō",
+      "en": "hot pot"
+    }
+  ],
+  "questions": {
+    "en": "Answer your teacher's questions.",
+    "zh": "回答老师的问题。",
+    "items": [
+      {
+        "n": 2,
+        "text": "元旦你一般做什么？"
+      },
+      {
+        "n": 3,
+        "text": "你的新年愿望是什么？"
+      },
+      {
+        "n": 5,
+        "text": "冬天你最喜欢做什么？滑雪、堆雪人，还是吃火锅？"
+      },
+      {
+        "n": 6,
+        "text": "你想收到什么新年礼物？"
+      }
+    ]
+  },
+  "radical": {
+    "char": "贝",
+    "title": "Radical 贝 · bèizìpáng (贝字旁) · shell; money",
+    "rows": [
+      {
+        "part": "才",
+        "c": "财",
+        "py": "cái",
+        "en": "wealth, riches"
+      },
+      {
+        "part": "勾",
+        "c": "购",
+        "py": "gòu",
+        "en": "to buy, purchase"
+      },
+      {
+        "part": "长",
+        "c": "账",
+        "py": "zhàng",
+        "en": "account, bill"
+      },
+      {
+        "part": "占",
+        "c": "贴",
+        "py": "tiē",
+        "en": "to stick, paste"
+      },
+      {
+        "part": "兼",
+        "c": "赚",
+        "py": "zhuàn",
+        "en": "to earn, make a profit"
+      },
+      {
+        "part": "攵",
+        "c": "败",
+        "py": "bài",
+        "en": "to be defeated, fail"
+      },
+      {
+        "part": "咅",
+        "c": "赔",
+        "py": "péi",
+        "en": "to compensate; to lose money"
+      },
+      {
+        "part": "曾",
+        "c": "赠",
+        "py": "zèng",
+        "en": "to give as a present"
+      },
+      {
+        "part": "反",
+        "c": "贩",
+        "py": "fàn",
+        "en": "to trade, peddle"
+      },
+      {
+        "part": "戋",
+        "c": "贱",
+        "py": "jiàn",
+        "en": "cheap, low-priced"
+      },
+      {
+        "part": "者",
+        "c": "赌",
+        "py": "dǔ",
+        "en": "to bet, gamble"
+      },
+      {
+        "part": "易",
+        "c": "赐",
+        "py": "cì",
+        "en": "to grant, bestow"
+      }
+    ]
+  },
+  "story": true
+}
