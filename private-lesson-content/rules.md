@@ -114,8 +114,9 @@ A table with both `汉字` and `Pinyin` shows as cards on phones. Other headers 
   sentences as the `Пример` of these words. Leave rare or bookish words (**精彩、传统、
   艺术**) for reading only and name a few of them in the sentence about known words.
   List the added words in the sources.
-- Aim for 10–40 practice words. Up to 20 words make one round per exercise; more are split
-  evenly into parts I / II / III of at most 20 (25 → 13 + 12, 53 → 18 + 18 + 17).
+- Aim for 10–40 practice words. Up to 19 words make one round per exercise; from 20 on they
+  are split evenly into parts I / II / III… of 10 to 15 words (25 → 13 + 12,
+  39 → 13 + 13 + 13, 53 → 14 + 13 + 13 + 13).
 
 ### 2. Грамматика
 
@@ -203,8 +204,8 @@ and any PDF mistakes you corrected (`_dàfū_ → _dàifu_`):
 ## 8. App changes after adding a lesson
 
 From its vocabulary alone, every lesson card gets: **Lesson**; the three translation rounds
-(Chinese → English, English → Chinese, Audio → English), split into parts I / II / III when
-there are more than 20 words; **Writing** (each character 4 times, then each word of several
+(Chinese → English, English → Chinese, Audio → English), split into parts I / II / III… when
+there are 20 words or more; **Writing** (each character 4 times, then each word of several
 characters twice, by the same parts); and **Mistakes** (words answered wrong, to go over
 again).
 
