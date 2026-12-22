@@ -1,9 +1,12 @@
 import type { ComponentType } from 'react';
 import { Navigate, createBrowserRouter } from 'react-router';
 import {
+  accountPath,
   hskPath,
+  loginPath,
   readingHskOnePath,
   readingHskZeroPath,
+  registerPath,
 } from '@/shared/config/index.ts';
 import RootLayout from '@/app/RootLayout.tsx';
 import RouteError from '@/app/RouteError.tsx';
@@ -35,6 +38,7 @@ const page =
     Component: (await load())[name] as ComponentType,
   });
 
+const auth = () => import('@/pages/user/auth/index.ts');
 const copybook = () => import('@/pages/copybook/index.ts');
 const journey = () => import('@/pages/journey/index.ts');
 const myClasses = () => import('@/pages/my-classes/index.ts');
@@ -123,6 +127,12 @@ export const router = createBrowserRouter(
         {
           path: 'stats',
           lazy: page(() => import('@/pages/stats/index.ts')),
+        },
+        { path: loginPath, lazy: page(auth, 'LoginPage') },
+        { path: registerPath, lazy: page(auth, 'RegisterPage') },
+        {
+          path: accountPath,
+          lazy: page(() => import('@/pages/user/account/index.ts')),
         },
         {
           path: 'my-classes/:lesson/practice/mistakes/:format?',

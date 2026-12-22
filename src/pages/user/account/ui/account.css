@@ -1,0 +1,197 @@
+.account-page {
+  --study-hero-art: url('../../../../shared/art/stats/day-lantern.webp');
+}
+
+:root[data-theme='dark'] .account-page {
+  --study-hero-art: url('../../../../shared/art/stats/study-lantern.webp');
+}
+
+/* A name card: a red seal, the name and a blossom branch. */
+.account-profile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  gap: clamp(15px, 3vw, 28px);
+  padding: clamp(18px, 3vw, 28px) var(--study-gutter);
+}
+
+.account-profile::after {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: min(46%, 300px);
+  background: url('../../../../shared/art/home/plum-blossom.webp') right top /
+    contain no-repeat;
+  opacity: 0.55;
+  pointer-events: none;
+  content: '';
+}
+
+.account-seal {
+  display: grid;
+  width: clamp(76px, 15vw, 112px);
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border-radius: clamp(16px, 3vw, 24px);
+  outline: 1.5px solid rgb(255 249 236 / 60%);
+  outline-offset: -7px;
+  background: linear-gradient(140deg, #a32313, #c5442c);
+  color: #fff9ec;
+  font:
+    500 clamp(42px, 8.4vw, 64px) / 1 'Kaiti SC',
+    STKaiti,
+    KaiTi,
+    'Songti SC',
+    serif;
+  box-shadow: var(--shadow-accent);
+}
+
+.account-profile h2 {
+  margin: 0;
+  font:
+    700 clamp(1.65rem, 5vw, 2.4rem) / 1.1 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.02em;
+}
+
+.account-profile p {
+  margin: 5px 0 0;
+  color: var(--study-muted);
+  font-size: clamp(1rem, 2.3vw, 1.15rem);
+}
+
+.account-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 9px;
+  border: 1px solid var(--study-panel-edge);
+  border-radius: var(--radius-pill);
+  background: var(--study-panel);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.account-tags .write-icon {
+  color: var(--study-icon);
+}
+
+.account-section {
+  padding: clamp(14px, 2vw, 20px) var(--study-gutter) clamp(16px, 2.2vw, 22px);
+}
+
+.account-section h2 {
+  margin: 0 0 clamp(10px, 1.7vw, 15px);
+  font-size: clamp(1.14rem, 3vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+.account-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(7px, 1.7vw, 14px);
+  margin: 0;
+}
+
+.account-tiles > div {
+  padding: clamp(11px, 1.8vw, 16px);
+  border: 1px solid
+    color-mix(in srgb, var(--account-tone) 40%, var(--study-panel-edge));
+  border-radius: clamp(13px, 2.2vw, 20px);
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--account-tone) 10%, var(--study-panel)),
+    color-mix(in srgb, var(--account-tone) 24%, var(--study-panel))
+  );
+}
+
+.account-tiles [data-tone='rose'] {
+  --account-tone: var(--study-rose);
+}
+
+.account-tiles [data-tone='violet'] {
+  --account-tone: var(--study-violet);
+}
+
+.account-tiles [data-tone='jade'] {
+  --account-tone: var(--study-jade);
+}
+
+.account-tiles [data-tone='gold'] {
+  --account-tone: var(--study-gold);
+}
+
+.account-page dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.account-page dt .write-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--account-tone, var(--study-icon));
+}
+
+.account-tiles dt {
+  font-size: clamp(0.82rem, 1.65vw, 0.94rem);
+}
+
+.account-tiles dd {
+  margin: 5px 0 0;
+  font-size: clamp(1.28rem, 3.3vw, 1.75rem);
+  font-weight: 725;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.account-details {
+  margin: 0;
+}
+
+.account-details > div {
+  display: flex;
+  min-height: 50px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding-block: 8px;
+  border-top: 1px solid var(--study-line);
+}
+
+.account-details dt {
+  color: var(--study-muted);
+}
+
+.account-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+@media (width >= 760px) {
+  /* A narrower box scales the picture down, so the whole lantern fits. */
+  .account-page .study-hero::before {
+    inset-inline-start: 50%;
+  }
+
+  .account-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

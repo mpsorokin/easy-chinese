@@ -60,6 +60,9 @@ test.describe('navigation', () => {
       '/reading',
       '/vocabulary',
       '/stats',
+      '/login',
+      '/register',
+      '/account',
       '/my-classes',
     ]) {
       await page.goto(path);

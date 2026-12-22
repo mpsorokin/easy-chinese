@@ -117,6 +117,11 @@ export const vocabularyWritingPath = (word: string) =>
   `${vocabularyPath}/write/${encodeURIComponent(word)}`;
 export const statsPath = '/stats';
 
+// Accounts: the pages exist, but nothing links or redirects to them yet.
+export const loginPath = '/login';
+export const registerPath = '/register';
+export const accountPath = '/account';
+
 // Radicals: a list, a page per radical with its characters and exercises.
 export const radicalsPath = '/radicals';
 export const radicalPath = (radical: string) => `${radicalsPath}/${radical}`;

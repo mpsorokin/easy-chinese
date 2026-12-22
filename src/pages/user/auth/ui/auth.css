@@ -1,0 +1,247 @@
+.auth-page {
+  --page-width: 1020px;
+  min-height: 100dvh;
+  padding-block: 0 calc(20px + env(safe-area-inset-bottom));
+}
+
+html:has(.auth-page):not([data-theme='dark']) {
+  --page-background: var(--warm-page);
+}
+
+.auth-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--warm-edge);
+  border-radius: clamp(18px, 2.6vw, 26px);
+  background: var(--warm-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* The painting melts into the card where the phrase is written. */
+.auth-scene {
+  --auth-art: url('../../../../shared/art/home/canal-day.webp');
+  --auth-art-position: 100% 0;
+  display: flex;
+  min-height: clamp(208px, 58vw, 300px);
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px clamp(18px, 5vw, 32px) 0;
+  background:
+    linear-gradient(transparent 28%, var(--warm-surface) 88%),
+    var(--auth-art) var(--auth-art-position) / cover no-repeat;
+}
+
+.auth-scene[data-scene='register'] {
+  --auth-art: url('../../../../shared/art/journey/journey-day.webp');
+  --auth-art-position: 50% 0;
+}
+
+[data-theme='dark'] .auth-scene {
+  --auth-art: url('../../../../shared/art/home/canal-night.webp');
+}
+
+[data-theme='dark'] .auth-scene[data-scene='register'] {
+  --auth-art: url('../../../../shared/art/stats/moon-pavilion.webp');
+  --auth-art-position: 100% 0;
+}
+
+.auth-scene p {
+  margin: 0;
+}
+
+.auth-scene .auth-phrase {
+  color: var(--warm-red);
+  font:
+    600 clamp(27px, 8vw, 40px) / 1.25 'Kaiti SC',
+    STKaiti,
+    KaiTi,
+    'Songti SC',
+    serif;
+  letter-spacing: 0.04em;
+  word-break: keep-all;
+}
+
+.auth-scene .auth-pinyin {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.auth-scene .auth-meaning {
+  margin-top: 2px;
+  color: var(--warm-secondary);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.auth-panel {
+  padding: 22px clamp(18px, 5vw, 32px) 24px;
+}
+
+.auth-panel h1 {
+  margin: 0;
+  font:
+    700 clamp(30px, 8vw, 40px) / 1.1 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.025em;
+}
+
+.auth-description {
+  margin: 8px 0 20px;
+  color: var(--warm-secondary);
+  line-height: 1.45;
+}
+
+.auth-panel form {
+  display: grid;
+  gap: 15px;
+}
+
+.auth-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.auth-input {
+  position: relative;
+}
+
+.auth-input > .write-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 14px;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  color: var(--warm-secondary);
+  pointer-events: none;
+}
+
+.auth-input input {
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 14px 8px 45px;
+  border: 1px solid var(--warm-edge);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.auth-input input:has(+ button) {
+  padding-inline-end: 52px;
+}
+
+.auth-input input::placeholder {
+  color: var(--warm-secondary);
+  opacity: 0.75;
+}
+
+.auth-input input:hover {
+  border-color: var(--accent);
+}
+
+.auth-input button {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-end: 3px;
+  display: grid;
+  width: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--warm-secondary);
+}
+
+.auth-input button:hover {
+  color: var(--accent-strong);
+}
+
+.auth-input button .write-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.auth-hint {
+  margin: 6px 2px 0;
+  color: var(--warm-secondary);
+  font-size: 13px;
+}
+
+.auth-submit {
+  min-height: 50px;
+  justify-content: center;
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.auth-notice {
+  display: flex;
+  gap: 9px;
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.auth-notice .write-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-strong);
+}
+
+/* Stays in the page, so screen readers announce the text when it appears. */
+.auth-notice:empty {
+  margin-top: -15px;
+  padding: 0;
+  background: none;
+}
+
+.auth-switch {
+  margin: 14px 0 0;
+  color: var(--warm-secondary);
+  text-align: center;
+}
+
+.auth-switch a {
+  display: inline-block;
+  padding-block: 10px;
+  color: var(--accent-strong);
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+
+@media (width >= 760px) {
+  .auth-card {
+    min-height: 600px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-block: auto;
+  }
+
+  .auth-scene {
+    --auth-art-position: 86% 0;
+    padding: 32px;
+    background:
+      linear-gradient(transparent 48%, var(--warm-surface) 88%),
+      linear-gradient(90deg, transparent 78%, var(--warm-surface)),
+      var(--auth-art) var(--auth-art-position) / cover no-repeat;
+  }
+
+  [data-theme='dark'] .auth-scene[data-scene='register'] {
+    --auth-art-position: 92% 0;
+  }
+
+  .auth-panel {
+    align-self: center;
+    padding: 36px clamp(28px, 4vw, 48px);
+  }
+}
