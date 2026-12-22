@@ -1,5 +1,5 @@
 // The build/save status of a PDF made on request (worksheets, lesson results).
-import { savePdf } from './savePdf.ts';
+import { downloadFile } from '@/shared/lib/index.ts';
 
 export type PdfJobState =
   | { status: 'idle' | 'loading' | 'error' }
@@ -15,7 +15,7 @@ export async function runPdfJob(
   setState({ status: 'loading' });
   try {
     const { bytes, pages, fileName } = await build();
-    savePdf(bytes, fileName);
+    downloadFile(bytes as BlobPart, 'application/pdf', `${fileName}.pdf`);
     setState({ status: 'done', pages });
   } catch (e) {
     console.error(e);

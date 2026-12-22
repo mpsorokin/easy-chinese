@@ -1,6 +1,7 @@
 // Public API of shared/lib.
+export * from './downloadFile.ts';
 export * from './draw.ts';
-export * from './guards.ts';
+export * from './data/index.ts';
 export * from './random.ts';
 export * from './haptics.ts';
 export * from './format/index.ts';

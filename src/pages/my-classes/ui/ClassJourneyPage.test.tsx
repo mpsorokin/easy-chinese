@@ -14,7 +14,7 @@ vi.mock('@/pages/my-classes/lib/resultsPdf.ts', () => ({
   },
   resultsFileName: () => 'results',
 }));
-vi.mock('@/shared/pdf/savePdf.ts', () => ({ savePdf: vi.fn() }));
+vi.mock('@/shared/lib/downloadFile.ts', () => ({ downloadFile: vi.fn() }));
 
 beforeEach(() => {
   stubDialog();

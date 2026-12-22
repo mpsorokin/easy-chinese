@@ -250,12 +250,13 @@ src/
                             useElementSize, useFocusOnMount; page.css,
                             quiz.css
     pdf/                  — A4 PDF helpers: system-font text as images (textImage,
-                            pdfImages), savePdf, the status of a PDF made on request (pdfJob,
+                            pdfImages), the status of a PDF made on request (pdfJob,
                             usePdfJob for its dialog)
     lib/                  — draw, storage (createStore: one shared value per key, in step
                             across components and tabs), appStore (the app's `hanzi:`
                             store; refuses keys missing from STORAGE_KEYS; storageHealth and
-                            useStorageSaved report a write the browser refused), guards,
+                            useStorageSaved report a write the browser refused), data/ (guards,
+                            mergeRecords, loadOnce for React's use()), downloadFile,
                             format/ (local dates, plurals, Roman numerals), haptics, speech,
                             staleBuild, usePersistentState, useTheme
     config/               — paths.ts (every app URL, safe to import from the entry chunk),

@@ -384,7 +384,7 @@ export const t = {
     },
     stepsLine: (done: number, total: number) =>
       `${done} of ${total} exercises complete`,
-    // savePdf adds the .pdf extension.
+    // runPdfJob adds the .pdf extension.
     lessonFileName: (n: number, date: string) =>
       `easy-chinese-lesson-${n}-results-${date}`,
   },

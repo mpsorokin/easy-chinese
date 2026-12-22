@@ -4,7 +4,7 @@ How the "Print worksheet (PDF)" feature builds its document. Source of truth:
 `src/pages/hsk-level/lib/worksheetPdf.ts` (layout), `lib/worksheetDraw.ts` (geometry, colors,
 cells and glyphs, shared with the script), `shared/pdf/textImage.ts` (text rendering),
 `model/printOptions.ts` (options, file name), `model/useWorksheetPrint.ts` (flow),
-`lib/savePdf.ts` (download). The sheets in this folder are built by
+`shared/lib/downloadFile.ts` (download). The sheets in this folder are built by
 `scripts/build-worksheet.ts` (see Building a worksheet).
 
 The worksheets in this folder follow these rules. They differ from the app in several ways:

@@ -2,6 +2,7 @@
 // the pages only render. The notes are written in Russian, so their headings and column
 // names are matched here (and in lib/classSummary.ts) and nowhere else.
 import { VOCABULARY_SECTION } from '@/entities/class-lesson/lib/classSummary.ts';
+import { loadOnce } from '@/shared/lib/index.ts';
 
 // Every page that practises or lists class words needs only each lesson's heading and
 // vocabulary (lib/classSummary.ts, served by vite.config.ts): parsed once when the module
@@ -269,32 +270,13 @@ export const classLessons: readonly ClassLesson[] = Object.entries(summaries)
 export const classLesson = (id: string | undefined) =>
   classLessons.find((lesson) => String(lesson.id) === id);
 
-// A promise that records its value once settled, the way React's use() reads it: a lesson
-// loaded before renders at once, without suspending again.
-type TrackedPromise<T> = Promise<T> & { status?: 'fulfilled'; value?: T };
-
-const loaded = new Map<number, TrackedPromise<ClassLesson | undefined>>();
-
 // The full notes of a lesson (all sections), parsed once. The same promise for the same
 // lesson, so React's use() can wait on it.
-export function loadClassLesson(id: number): Promise<ClassLesson | undefined> {
-  let lesson = loaded.get(id);
-  if (!lesson) {
+export const loadClassLesson = loadOnce(
+  async (id: number): Promise<ClassLesson | undefined> => {
     const entry = Object.entries(notes).find(
       ([path]) => lessonNumber(path) === id,
     );
-    const promise: TrackedPromise<ClassLesson | undefined> = entry
-      ? entry[1]().then((source) => parseClassLesson(id, source))
-      : Promise.resolve(undefined);
-    promise.then(
-      (value) => {
-        promise.status = 'fulfilled';
-        promise.value = value;
-      },
-      () => {}, // use() rethrows it to the route's error page
-    );
-    lesson = promise;
-    loaded.set(id, lesson);
-  }
-  return lesson;
-}
+    return entry && parseClassLesson(id, await entry[1]());
+  },
+);

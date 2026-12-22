@@ -1,6 +1,6 @@
 import { reminderHours } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { isRecord } from '@/shared/lib/index.ts';
+import { downloadFile, isRecord } from '@/shared/lib/index.ts';
 
 const url = import.meta.env.VITE_REMINDER_URL as string | undefined;
 export const hasSender =
@@ -122,14 +122,9 @@ export function calendarText(test: boolean, now: Date, home: string) {
 
 export function saveCalendar(test: boolean) {
   const home = new URL(import.meta.env.BASE_URL, location.origin).href;
-  const file = new Blob([calendarText(test, new Date(), home)], {
-    type: 'text/calendar;charset=utf-8',
-  });
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(file);
-  link.download = test ? 'easy-chinese-test.ics' : 'easy-chinese-daily.ics';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+  downloadFile(
+    calendarText(test, new Date(), home),
+    'text/calendar;charset=utf-8',
+    test ? 'easy-chinese-test.ics' : 'easy-chinese-daily.ics',
+  );
 }
