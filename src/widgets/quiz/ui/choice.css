@@ -256,20 +256,47 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
 
 .quiz-option {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 100%;
   min-width: 0;
   min-height: var(--choice-height);
   padding: 24px 10px;
   border: 1px solid var(--quiz-edge);
-  border-radius: var(--radius);
-  background: var(--quiz-surface);
-  box-shadow: var(--quiz-shadow);
+  border-radius: clamp(16px, 4vw, 22px);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--quiz-surface), var(--accent) 9%),
+    var(--quiz-surface) 62%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 6%),
+    var(--quiz-shadow);
   color: var(--ink);
   font-size: clamp(16px, 4.8vw, 22px);
   font-weight: 600;
   line-height: 1.25;
   overflow-wrap: anywhere;
   text-wrap: balance;
+  transition:
+    transform 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+  /* A faint plum branch grows from the bottom left corner, clear of the speaker. */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url('../../../shared/art/home/plum-blossom.webp') right top
+      -8px / min(46%, 92px) auto no-repeat;
+    transform: rotate(180deg);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  &:enabled:active {
+    transform: scale(0.98);
+  }
   &:disabled {
     cursor: default;
   }
@@ -301,7 +328,7 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
 .quiz-option-zh {
   font-family:
     'Kaiti SC', KaiTi, STKaiti, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  font-size: clamp(22px, 6.5vw, 34px);
+  font-size: clamp(28px, 8.6vw, 42px);
   font-weight: 500;
 }
 .quiz-characters .quiz-option {
@@ -315,7 +342,7 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
   min-width: 0;
 }
 .quiz-audio-option .quiz-option {
-  padding-block: 42px 14px;
+  padding-block: 36px 28px;
 }
 .quiz-option-speaker {
   position: absolute;
@@ -348,6 +375,9 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
     border-color: var(--accent);
     background: var(--accent-soft);
   }
+  .quiz-option:enabled:hover {
+    box-shadow: var(--shadow-accent-lift);
+  }
   .quiz-option-speaker:enabled:hover {
     background: var(--accent-fill);
     color: var(--on-accent);
@@ -355,6 +385,12 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
   .quiz-listening-play[aria-disabled='false']:hover .quiz-listening-speaker,
   .quiz-choice .quiz-speak-big:hover {
     background: var(--accent-fill-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-option {
+    transition: none;
   }
 }
 
