@@ -186,7 +186,7 @@
   display: grid;
   grid-template-columns: repeat(
     auto-fill,
-    minmax(min(100%, max(68px, 12.5cqi)), 1fr)
+    minmax(min(100%, max(96px, 12.5cqi)), 1fr)
   );
   gap: clamp(8px, 1.45cqi, 14px);
 }
@@ -221,7 +221,7 @@
 }
 
 .lesson-c {
-  font-size: clamp(28px, 5.05cqi, 44px);
+  font-size: clamp(40px, 7cqi, 54px);
   font-weight: 500;
   line-height: 1.14;
 }
@@ -255,6 +255,44 @@
   font-size: clamp(8px, 1.25cqi, 12px);
 }
 
+/* The speaker sits in the corner of a character card, the stars opposite it. */
+.lesson-grid .lesson-stars {
+  right: auto;
+  left: 6px;
+}
+
+.lesson-speak {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--lesson-red);
+  font-size: 18px;
+}
+
+.lesson-card .lesson-speak {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  font-size: 16px;
+}
+
+.lesson-speak:active {
+  background: var(--accent-soft);
+}
+
+@media (hover: hover) {
+  .lesson-speak:hover {
+    background: var(--accent-soft);
+  }
+}
+
 .lesson-vocabulary {
   isolation: isolate;
 }
@@ -285,7 +323,7 @@
 
 .lesson-words li {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: clamp(8px, 2.3cqi, 20px);
   padding: clamp(6px, 0.75cqi, 8px) clamp(0px, 0.8cqi, 8px);
 }
@@ -297,12 +335,13 @@
 .lesson-word {
   flex: none;
   min-width: 1.35em;
-  font-size: clamp(18px, 2.85cqi, 24px);
+  font-size: clamp(24px, 3.9cqi, 30px);
   font-weight: 500;
   line-height: 1.12;
 }
 
 .lesson-words .lesson-py {
+  overflow-wrap: break-word; /* a syllable never splits to make room */
   font-size: clamp(14px, 2.5cqi, 22px);
   line-height: 1.15;
 }
@@ -438,7 +477,18 @@
   .lesson-words li {
     flex-wrap: wrap;
     column-gap: 6px;
-    row-gap: 4px;
+    row-gap: 0;
+  }
+
+  /* The meaning takes a line of its own, under the word and its speaker. */
+  .lesson-words .lesson-speak {
+    margin-left: auto;
+  }
+
+  .lesson-words .lesson-en {
+    order: 1;
+    flex-basis: 100%;
+    text-align: left;
   }
 
   .lesson-ex-tile {

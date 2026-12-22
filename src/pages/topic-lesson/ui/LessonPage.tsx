@@ -6,8 +6,7 @@ import { availableExercises } from '@/entities/exercise/index.ts';
 import { exerciseSummary, lessonKey } from '@/entities/practice/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { WriteIcon } from '@/shared/ui/index.ts';
-import { Meter } from '@/shared/ui/index.ts';
+import { Meter, SpeakButton, WriteIcon } from '@/shared/ui/index.ts';
 import { LessonCharCard, LessonToolbar } from '@/widgets/lesson-cards/index.ts';
 import { ExerciseGrid, lessonTiles } from '@/widgets/exercise-grid/index.ts';
 import { copybookStart, useTopicParams } from '@/entities/course/index.ts';
@@ -72,7 +71,9 @@ export default function LessonPage() {
         <h2>{t.lessonChars(chars.length)}</h2>
         <div className="lesson-grid">
           {chars.map((e) => (
-            <LessonCharCard key={e.c} entry={e} best={best[e.c]} />
+            <LessonCharCard key={e.c} entry={e} best={best[e.c]}>
+              <SpeakButton className="lesson-speak" text={e.c} />
+            </LessonCharCard>
           ))}
         </div>
       </section>
@@ -90,6 +91,7 @@ export default function LessonPage() {
                   {w.py}
                 </span>
                 <span className="lesson-en">{w.en}</span>
+                <SpeakButton className="lesson-speak" text={w.w} />
               </li>
             ))}
           </ul>

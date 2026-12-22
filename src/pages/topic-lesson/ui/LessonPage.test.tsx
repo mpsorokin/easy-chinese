@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { HSK1_LEVEL, lessonWords } from '@/entities/hanzi/model/hsk.ts';
 import { t } from '@/shared/i18n/en.ts';
 import LessonPage from '@/pages/topic-lesson/ui/LessonPage.tsx';
+import * as speech from '@/shared/lib/speech.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 const lessons = HSK1_LEVEL.lessons;
@@ -72,6 +73,26 @@ it('hides the missing neighbour and an empty word list', () => {
       screen.getAllByText(lessonWords(HSK1_LEVEL, withWords)[0]!.w).length,
     ).toBeGreaterThan(0);
   }
+});
+
+it('reads its characters and words aloud', () => {
+  vi.spyOn(speech, 'canSpeak').mockReturnValue(true);
+  const speak = vi.spyOn(speech, 'speakChinese').mockReturnValue(undefined);
+  const lesson = lessons.find((_, i) =>
+    lessonWords(HSK1_LEVEL, i).some((w) => w.w.length > 1),
+  )!;
+  const word = lessonWords(HSK1_LEVEL, lessons.indexOf(lesson)).find(
+    (w) => w.w.length > 1,
+  )!;
+  renderLesson(`/hsk/1/topics/${lesson.id}`);
+  for (const text of [lesson.chars[0]!, word.w]) {
+    fireEvent.click(
+      screen.getAllByRole('button', { name: t.listenCharacter(text) })[0]!,
+    );
+    expect(speak).toHaveBeenLastCalledWith(text);
+  }
+  vi.restoreAllMocks();
+  cleanup();
 });
 
 it('sends an unknown level or topic back', () => {
