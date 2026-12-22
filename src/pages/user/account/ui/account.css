@@ -1,48 +1,79 @@
+/* The warm paper of the home page. */
 .account-page {
-  --study-hero-art: url('../../../../shared/art/stats/day-lantern.webp');
+  --page-mobile-gutter: clamp(10px, 3.5vw, 18px);
+  gap: clamp(11px, 1.65vw, 18px);
+  padding-block: 8px 28px;
 }
 
-:root[data-theme='dark'] .account-page {
-  --study-hero-art: url('../../../../shared/art/stats/study-lantern.webp');
+html:has(.account-page):not([data-theme='dark']) {
+  --page-background: var(--warm-page);
 }
 
-/* A name card: a red seal, the name and a blossom branch. */
+.account-page h1 {
+  margin: 0;
+  font-size: clamp(28px, 7.6vw, 40px);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.account-page dl,
+.account-page dd {
+  margin: 0;
+}
+
+.account-panel {
+  padding: clamp(14px, 3.8vw, 24px);
+  border: 1px solid var(--warm-edge);
+  border-radius: clamp(15px, 2.3vw, 21px);
+  background: var(--warm-surface);
+}
+
+/* A name card: a red seal, the name and a blossom branch over misty hills. */
 .account-profile {
   position: relative;
   isolation: isolate;
   display: flex;
   overflow: hidden;
   align-items: center;
-  gap: clamp(15px, 3vw, 28px);
-  padding: clamp(18px, 3vw, 28px) var(--study-gutter);
+  gap: clamp(14px, 3.6vw, 28px);
+  padding-block: clamp(20px, 5.4vw, 34px);
 }
 
-.account-profile::after {
+.account-profile::before {
   position: absolute;
   z-index: -1;
-  inset-block: 0;
-  inset-inline-end: 0;
-  width: min(46%, 300px);
-  background: url('../../../../shared/art/home/plum-blossom.webp') right top /
-    contain no-repeat;
-  opacity: 0.55;
+  inset: 0 0 0 auto;
+  width: min(80%, 560px);
+  background:
+    url('../../../../shared/art/home/plum-blossom.webp') right -8px top -34px /
+      clamp(130px, 38%, 220px) auto no-repeat,
+    url('../../../../shared/art/home/misty-pavilion.webp') right center / cover
+      no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 75%);
+  opacity: 0.75;
   pointer-events: none;
   content: '';
 }
 
+[data-theme='dark'] .account-profile::before {
+  filter: var(--art-filter);
+  opacity: 0.4;
+}
+
 .account-seal {
   display: grid;
-  width: clamp(76px, 15vw, 112px);
+  width: clamp(76px, 21vw, 112px);
   aspect-ratio: 1;
   flex: none;
   place-items: center;
-  border-radius: clamp(16px, 3vw, 24px);
+  border-radius: clamp(16px, 4vw, 24px);
   outline: 1.5px solid rgb(255 249 236 / 60%);
   outline-offset: -7px;
   background: linear-gradient(140deg, #a32313, #c5442c);
   color: #fff9ec;
   font:
-    500 clamp(42px, 8.4vw, 64px) / 1 'Kaiti SC',
+    500 clamp(42px, 11.6vw, 64px) / 1 'Kaiti SC',
     STKaiti,
     KaiTi,
     'Songti SC',
@@ -53,22 +84,22 @@
 .account-profile h2 {
   margin: 0;
   font:
-    700 clamp(1.65rem, 5vw, 2.4rem) / 1.1 Georgia,
+    700 clamp(28px, 8vw, 42px) / 1.07 Georgia,
     'Times New Roman',
     serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .account-profile p {
   margin: 5px 0 0;
-  color: var(--study-muted);
-  font-size: clamp(1rem, 2.3vw, 1.15rem);
+  color: var(--warm-secondary);
+  font-size: clamp(16px, 4.4vw, 19px);
 }
 
 .account-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
@@ -78,112 +109,208 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px 5px 9px;
-  border: 1px solid var(--study-panel-edge);
+  padding: 4px 11px 4px 8px;
+  border: 1px solid var(--warm-edge);
   border-radius: var(--radius-pill);
-  background: var(--study-panel);
-  font-size: 0.84rem;
+  background: var(--warm-surface);
+  font-size: 13px;
   font-weight: 600;
 }
 
-.account-tags .write-icon {
-  color: var(--study-icon);
+.account-page :is(.account-tags, dt) .write-icon {
+  color: var(--warm-red);
 }
 
-.account-section {
-  padding: clamp(14px, 2vw, 20px) var(--study-gutter) clamp(16px, 2.2vw, 22px);
+.account-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-bottom: clamp(10px, 2.8vw, 16px);
+  color: var(--warm-secondary);
+  font-size: 14px;
 }
 
-.account-section h2 {
-  margin: 0 0 clamp(10px, 1.7vw, 15px);
-  font-size: clamp(1.14rem, 3vw, 1.55rem);
+.account-review {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.account-review > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-review > .write-icon {
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.account-review p {
+  margin: 3px 0 0;
+  color: var(--warm-secondary);
+  font-size: 14px;
+}
+
+.account-review .accent-pill {
+  min-height: 44px;
+  flex: none;
+  padding: 0 20px;
   font-weight: 700;
-  line-height: 1.16;
+  text-decoration: none;
 }
 
-.account-tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(7px, 1.7vw, 14px);
+:is(.account-heading, .account-review) h2 {
   margin: 0;
+  color: var(--ink);
+  font-size: clamp(20px, 5.4vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
-.account-tiles > div {
-  padding: clamp(11px, 1.8vw, 16px);
-  border: 1px solid
-    color-mix(in srgb, var(--account-tone) 40%, var(--study-panel-edge));
-  border-radius: clamp(13px, 2.2vw, 20px);
-  background: linear-gradient(
-    150deg,
-    color-mix(in srgb, var(--account-tone) 10%, var(--study-panel)),
-    color-mix(in srgb, var(--account-tone) 24%, var(--study-panel))
-  );
+.account-heading a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+  margin-block: -10px;
+  color: var(--accent-strong);
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.account-tiles [data-tone='rose'] {
-  --account-tone: var(--study-rose);
-}
-
-.account-tiles [data-tone='jade'] {
-  --account-tone: var(--study-jade);
-}
-
-.account-tiles [data-tone='gold'] {
-  --account-tone: var(--study-gold);
+.account-heading a:hover {
+  text-decoration: underline;
 }
 
 .account-page dt {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  color: var(--warm-secondary);
+  font-size: clamp(13px, 3.65vw, 15px);
 }
 
 .account-page dt .write-icon {
   width: 20px;
   height: 20px;
-  color: var(--account-tone, var(--study-icon));
 }
 
-.account-tiles dt {
-  font-size: clamp(0.82rem, 1.65vw, 0.94rem);
+.account-tiles,
+.account-medals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2.2vw, 14px);
 }
 
-.account-tiles dd {
-  margin: 5px 0 0;
-  font-size: clamp(1.28rem, 3.3vw, 1.75rem);
-  font-weight: 725;
+.account-page :is(.account-tiles, .account-medals) dd {
+  margin-top: 4px;
+  font-size: clamp(22px, 6.2vw, 29px);
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
-.account-details {
-  margin: 0;
+.account-tiles > div,
+.account-medals > div {
+  padding: clamp(11px, 3.1vw, 16px);
+  border: 1px solid var(--warm-edge);
+  border-radius: 14px;
+  background: var(--warm-page);
+}
+
+[data-theme='dark'] .account-tiles > div {
+  background: var(--surface-inset);
+}
+
+.account-goal {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px 12px;
+  margin-top: 16px;
+  color: var(--warm-secondary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.account-goal .meter {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 6px;
+}
+
+.account-goal .meter span {
+  background: var(--accent);
+}
+
+/* The colours of widgets/medals. */
+.account-page .account-medals > div {
+  --medal-ink: #694300;
+  border-color: #dcb457;
+  background: #fbe7b0;
+  color: var(--medal-ink);
+}
+
+.account-page .account-medals > [data-medal='platinum'] {
+  --medal-ink: #34465a;
+  border-color: #a9b8c9;
+  background: #e6edf5;
+}
+
+[data-theme='dark'] .account-page .account-medals > div {
+  --medal-ink: #ffd98a;
+  border-color: #80632a;
+  background: #42331a;
+}
+
+[data-theme='dark'] .account-page .account-medals > [data-medal='platinum'] {
+  --medal-ink: #d5e3f4;
+  border-color: #62738a;
+  background: #293340;
+}
+
+.account-page .account-medals :is(dt, .write-icon) {
+  color: var(--medal-ink);
 }
 
 .account-details > div {
   display: flex;
-  min-height: 50px;
+  min-height: 48px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 2px 16px;
   padding-block: 8px;
-  border-top: 1px solid var(--study-line);
+  border-top: 1px solid var(--warm-edge);
 }
 
-.account-details dt {
-  color: var(--study-muted);
+.account-details > div:last-child {
+  padding-bottom: 0;
 }
 
 .account-details dd {
-  margin: 0;
   overflow-wrap: anywhere;
   font-weight: 650;
 }
 
-@media (width >= 760px) {
-  /* A narrower box scales the picture down, so the whole lantern fits. */
-  .account-page .study-hero::before {
-    inset-inline-start: 50%;
+.account-version {
+  margin: 4px 0 0;
+  color: var(--warm-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (width >= 600px) {
+  .account-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -12,7 +12,6 @@ import reading from '@/shared/art/home/reading.webp';
 import vocabulary from '@/shared/art/home/vocabulary.webp';
 import radicals from '@/shared/art/home/radicals.webp';
 import {
-  APP_VERSION,
   classesPath,
   classesScrollState,
   hskPath,
@@ -151,7 +150,6 @@ export default function HomePage() {
       </section>
       <InstallCard className="home-panel" />
       <PracticeReminders />
-      <p className="home-version">{t.appVersion(APP_VERSION)}</p>
     </main>
   );
 }

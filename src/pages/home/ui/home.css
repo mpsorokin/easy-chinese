@@ -6,8 +6,6 @@
   --home-secondary: var(--warm-secondary);
   --home-gap: clamp(11px, 1.65vw, 20px);
   gap: var(--home-gap);
-  /* At least the screen's height, so the version line sits at the bottom. */
-  min-height: 100dvh;
   padding-block: 10px calc(16px + env(safe-area-inset-bottom));
 }
 
@@ -292,13 +290,6 @@ html:has(.home):not([data-theme='dark']) {
     min-width: 120px;
     padding: 0 12px;
   }
-}
-.home-version {
-  margin: auto 0 0;
-  padding-top: 8px;
-  text-align: center;
-  color: var(--home-secondary);
-  font-size: 12px;
 }
 
 @media (width >= 760px) {

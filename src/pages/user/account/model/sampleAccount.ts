@@ -7,7 +7,4 @@ export const sampleAccount = {
   email: 'lin.mei@example.com',
   memberSince: 'September 2026',
   level: '1',
-  streak: 12,
-  words: 96,
-  characters: 148,
 };

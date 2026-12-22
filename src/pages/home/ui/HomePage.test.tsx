@@ -60,9 +60,7 @@ it('shows the streak in the header', () => {
 it('offers a five-minute test at the bottom of Home', () => {
   page();
   const test = screen.getByRole('button', { name: 'notify in 5m' });
-  expect(test.closest('section')?.nextElementSibling?.className).toBe(
-    'home-version',
-  );
+  expect(test.closest('section')?.nextElementSibling).toBeNull();
   expect(screen.getByText(t.reminders.schedule)).toBeTruthy();
 });
 

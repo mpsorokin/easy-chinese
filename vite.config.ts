@@ -13,7 +13,7 @@ import {
 } from './src/shared/config/paths.ts';
 import { classLessonSummary } from './scripts/vite-class-summary.ts';
 
-// Shown on the home page (src/shared/config/appVersion.ts); bumped by the post-commit hook.
+// Shown on the account page (src/shared/config/appVersion.ts); bumped by the post-commit hook.
 const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as {
   version: string;
 };
