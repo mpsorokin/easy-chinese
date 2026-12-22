@@ -11,7 +11,9 @@ import {
   classMistakeSource,
   isLiveRound,
   loadSessions,
+  medalProgress,
   mistakeModes,
+  PASS_STARS,
   pendingMistakes,
   practiceKey,
   sessionKey,
@@ -31,9 +33,6 @@ import {
 } from '@/shared/config/index.ts';
 import { practiceTitles, t } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
-
-// Stars a round needs for its step to count as complete.
-export const CLASS_STEP_PASS = 4;
 
 // Both the lesson grid and the journey must offer the same rounds and part URLs.
 export function classPracticePlan(lesson: ClassLesson) {
@@ -85,6 +84,8 @@ function partial(quiz: Sessions['quiz'][string] | undefined) {
   };
 }
 
+// Writing steps are extra: a lesson is done (gold) without them, and with them it is platinum.
+// They are left out of the counts and offered last, once every other step is complete.
 // A saved repeat still resumes, even when the previous best score already passed.
 // Only current class rounds and live class mistake sessions are eligible.
 export function placeClassJourney(progress: Progress, sessions: Sessions) {
@@ -94,7 +95,7 @@ export function placeClassJourney(progress: Progress, sessions: Sessions) {
       return {
         ...round,
         score,
-        complete: (score ?? 0) >= CLASS_STEP_PASS,
+        complete: (score ?? 0) >= PASS_STARS,
         partial: partial(sessions.quiz[classMistakeSource(round.key)]),
       };
     });
@@ -126,7 +127,12 @@ export function placeClassJourney(progress: Progress, sessions: Sessions) {
       pending,
       reviews,
       reviewHref: withJourney(reviewPath),
-      done: steps.filter((step) => step.complete).length,
+      ...medalProgress(
+        steps.map((step) => ({
+          stars: step.score ?? 0,
+          writing: step.mode === CLASS_WRITING,
+        })),
+      ),
     };
   });
   const steps = regions.flatMap((region) => region.steps);
@@ -140,13 +146,17 @@ export function placeClassJourney(progress: Progress, sessions: Sessions) {
     steps.find((step) => step.key === progress.lastClassPractice) ??
     steps.filter((step) => step.score !== undefined).at(-1);
   const lastIndex = last ? steps.indexOf(last) : 0;
-  const unfinished = steps.filter((step) => !step.complete);
+  const main = steps.filter((step) => step.mode !== CLASS_WRITING);
+  const mainLeft = main.filter((step) => !step.complete);
+  const unfinished = mainLeft.length
+    ? mainLeft
+    : steps.filter((step) => !step.complete);
   // Continue the current part before circling back to earlier gaps in this lesson.
   const next =
     saved ??
-    steps.find(
-      (step, index) =>
-        index >= lastIndex && step.lesson === last?.lesson && !step.complete,
+    unfinished.find(
+      (step) =>
+        step.lesson === last?.lesson && steps.indexOf(step) >= lastIndex,
     ) ??
     unfinished.find((step) => step.lesson === last?.lesson) ??
     unfinished.find((step) => last && step.lesson > last.lesson) ??
@@ -154,8 +164,8 @@ export function placeClassJourney(progress: Progress, sessions: Sessions) {
   return {
     regions,
     next,
-    done: steps.length - unfinished.length,
-    total: steps.length,
+    done: main.length - mainLeft.length,
+    total: main.length,
   };
 }
 

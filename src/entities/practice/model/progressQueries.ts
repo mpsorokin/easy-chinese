@@ -2,6 +2,7 @@
 // Pure data, no React or storage.
 import { gradeToStars, quizStars } from '@/entities/practice/model/grading.ts';
 import type { BestGrades, Grade } from '@/entities/practice/model/grading.ts';
+import { medalProgress } from '@/entities/practice/model/medals.ts';
 import { EXERCISES } from '@/entities/exercise/@x/practice.ts';
 import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import type {
@@ -17,7 +18,7 @@ export function bestGrades(p: Progress): BestGrades {
   );
 }
 
-// A lesson counts as done when every exercise has at least two stars.
+// Grade (1 to 3) that passes a step of the HSK journey.
 export const PASS_GRADE: Grade = 2;
 
 // The writing exercise is not stored per lesson: it is derived from the copybook results of
@@ -46,7 +47,19 @@ export function lessonResults(
   return { ...p.lessons[key], ...(write ? { write } : {}) };
 }
 
-// The exercise cards of a lesson or radical: results, how many passed, characters written.
+// Exercises that are writing: extra for platinum, not needed for a lesson to be done.
+const isWriting = (ex: ExerciseId) => ex === 'write' || ex === 'wordWrite';
+
+const medalOf = (results: LessonProgress, exercises: readonly ExerciseId[]) =>
+  medalProgress(
+    exercises.map((ex) => ({
+      stars: exerciseStars(results[ex]),
+      writing: isWriting(ex),
+    })),
+  );
+
+// The exercise cards of a lesson or radical: results, how many passed (writing apart), the
+// medal, characters written.
 export function exerciseSummary(
   p: Progress,
   key: string,
@@ -56,24 +69,23 @@ export function exerciseSummary(
   const results = lessonResults(p, key, chars);
   return {
     results,
-    passed: exercises.filter((ex) => (results[ex]?.best ?? 0) >= PASS_GRADE)
-      .length,
-    total: exercises.length,
+    ...medalOf(results, exercises),
     written: chars.filter((c) => p.chars[c]).length,
   };
 }
 
 type LessonStatus = {
-  done: number; // exercises passed
+  done: number; // exercises passed, writing left out
   total: number;
   complete: boolean;
   started: boolean;
   lastAt: number;
 };
 
-// Exercises a lesson's status counts. Writing and picking whole words are extra practice, so adding it
-// did not take "complete" away from lessons finished before it existed; lessons do not offer
-// the Radicals-only exercises (listening, meaning → character, audio → meaning).
+// Exercises a lesson's status looks at; `write` only marks it as started. Writing and picking
+// whole words are extra practice, so adding them did not take "complete" away from lessons
+// finished before they existed; lessons do not offer the Radicals-only exercises (listening,
+// meaning → character, audio → meaning).
 const COUNTED = EXERCISES.filter(
   (ex) =>
     ex !== 'wordWrite' &&
@@ -90,11 +102,11 @@ export function lessonStatus(
 ): LessonStatus {
   const lesson = lessonResults(p, key, chars);
   const results = COUNTED.flatMap((ex) => lesson[ex] ?? []);
-  const done = results.filter((r) => r.best >= PASS_GRADE).length;
+  const { done, total, medal } = medalOf(lesson, COUNTED);
   return {
     done,
-    total: COUNTED.length,
-    complete: done === COUNTED.length,
+    total,
+    complete: medal !== undefined,
     started: results.length > 0,
     lastAt: Math.max(0, ...results.map((r) => r.at)),
   };

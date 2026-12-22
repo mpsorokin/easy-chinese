@@ -38,7 +38,7 @@ export default function LessonPage() {
     hasWords: words.length > 0,
     hasMultiWords: words.some((w) => [...w.w].length > 1),
   });
-  const { results, passed, written } = exerciseSummary(
+  const { results, done, total, written } = exerciseSummary(
     progress,
     key,
     lesson.chars,
@@ -62,8 +62,8 @@ export default function LessonPage() {
           </span>
           <div className="lesson-summary-progress">
             <span>{t.lessonProgressLabel}</span>
-            <Meter value={passed} max={exercises.length} />
-            <span>{t.exercisesDone(passed, exercises.length)}</span>
+            <Meter value={done} max={total} />
+            <span>{t.exercisesDone(done, total)}</span>
           </div>
         </div>
       </header>

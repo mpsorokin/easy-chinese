@@ -87,6 +87,14 @@ it('lists every class with English and Chinese summaries and a link to its lesso
   ).toBeNull();
 });
 
+it('shows the progress of each lesson on its card', () => {
+  _seedProgress({ classPractice: { '1:zh-en:1': 4, '1:en-zh:1': 3 } });
+  renderClasses('/my-classes');
+  const progress = document.getElementById('class-progress-1');
+  expect(progress?.textContent).toMatch(/^1\/\d+ exercisesWriting 0\/\d+$/);
+  expect(screen.getByText(t.medals.rulesTitle)).toBeTruthy();
+});
+
 it('shows how many class words each HSK level lists', () => {
   renderClasses('/my-classes');
   const { words, levels } = classHskCoverage();

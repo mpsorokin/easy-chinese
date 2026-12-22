@@ -3,6 +3,7 @@
 // come from entities/exercise.
 export * from './model/daily.ts';
 export * from './model/grading.ts';
+export * from './model/medals.ts';
 export * from './model/progress.ts';
 export * from './model/progressQueries.ts';
 export * from './model/progressUpdates.ts';

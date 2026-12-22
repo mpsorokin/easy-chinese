@@ -33,7 +33,7 @@ export default function LessonsCard({ progress }: { progress: Progress }) {
         }}
       />
       <ul className="stats-meters stats-lesson-rows" role="list">
-        {journey.regions.map(({ lesson, steps, done, pending, reviewHref }) => (
+        {journey.regions.map(({ lesson, total, done, pending, reviewHref }) => (
           <li key={lesson.id}>
             <span className="stats-meter-label">
               <span className="stats-lesson-number">{lesson.id}</span>
@@ -49,12 +49,12 @@ export default function LessonsCard({ progress }: { progress: Progress }) {
                     {t.stats.lessonPending(pending)}
                   </Link>
                 )}
-                {t.stats.coverageValue(done, steps.length)}
+                {t.stats.coverageValue(done, total)}
               </span>
-              <Meter value={done} max={steps.length} />
+              <Meter value={done} max={total} />
             </span>
             <b>
-              {steps.length > 0 && done === steps.length ? (
+              {total > 0 && done === total ? (
                 <span title={t.stats.lessonComplete}>
                   <WriteIcon name="circle-check" />
                   <span className="visually-hidden">
@@ -62,7 +62,7 @@ export default function LessonsCard({ progress }: { progress: Progress }) {
                   </span>
                 </span>
               ) : (
-                `${steps.length ? Math.round((done / steps.length) * 100) : 0}%`
+                `${total ? Math.round((done / total) * 100) : 0}%`
               )}
             </b>
           </li>

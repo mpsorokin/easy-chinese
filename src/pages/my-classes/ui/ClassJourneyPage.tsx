@@ -1,12 +1,13 @@
 import { Link } from 'react-router';
 import { classCatalogCopy } from '@/entities/class-catalog/index.ts';
-import { useProgress } from '@/entities/practice/index.ts';
-import { CLASS_STEP_PASS, useClassJourney } from '@/features/journey/index.ts';
+import { PASS_STARS, useProgress } from '@/entities/practice/index.ts';
+import { useClassJourney } from '@/features/journey/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { classesPath, classPath } from '@/shared/config/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { practiceIcons } from '@/widgets/exercise-grid/index.ts';
+import { MedalBadge } from '@/widgets/medals/index.ts';
 import ClassCover from './ClassCover.tsx';
 import PrintResultsDialog from './PrintResultsDialog.tsx';
 import { useResultsPrint } from '@/pages/my-classes/model/useResultsPrint.ts';
@@ -31,7 +32,7 @@ export default function ClassJourneyPage() {
           <>
             <span>{t.journey.stepsDone(done, total)}</span>
             <Meter value={done} max={total} />
-            <p>{t.classJourneyHint(CLASS_STEP_PASS)}</p>
+            <p>{t.classJourneyHint(PASS_STARS)}</p>
           </>
         )}
         {next ? (
@@ -55,7 +56,16 @@ export default function ClassJourneyPage() {
         )}
       </header>
       {regions.map(
-        ({ lesson, steps, done: passed, pending, reviewHref, reviews }) => (
+        ({
+          lesson,
+          steps,
+          done: passed,
+          total: needed,
+          medal,
+          pending,
+          reviewHref,
+          reviews,
+        }) => (
           <details
             key={lesson.id}
             className="cj-lesson"
@@ -73,10 +83,10 @@ export default function ClassJourneyPage() {
                 </small>
               </span>
               <span className="cj-count">
-                {passed === steps.length ? (
-                  <WriteIcon name="circle-check" />
+                {medal ? (
+                  <MedalBadge medal={medal} />
                 ) : (
-                  t.stepOfTotal(passed, steps.length)
+                  t.stepOfTotal(passed, needed)
                 )}
               </span>
               <WriteIcon name="chevron" />

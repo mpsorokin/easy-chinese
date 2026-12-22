@@ -31,6 +31,15 @@ An invalid part or practice direction for a valid lesson returns to its material
 If listening is unavailable or playback fails, the round shows an audio message. You can try
 playback again when the control is available.
 
+## Stars, gold and platinum
+
+- **5 stars**: no more than one mistake in the round. **4 stars**: at least 74% right answers.
+- **Gold**: four stars or more in every exercise and part except **Writing**. The lesson counts
+  as done.
+- **Platinum**: gold, and four stars or more in every **Writing** part too.
+
+The catalog card of each lesson shows its progress and medal. Radicals follow the same rules.
+
 ## Save and review mistakes
 
 1. A wrong answer in a lesson exercise adds a repetition to that lesson's **Mistakes** queue.

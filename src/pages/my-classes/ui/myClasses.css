@@ -97,7 +97,8 @@
   display: grid;
   grid-template:
     'cover heading arrow' auto
-    'cover summary arrow' auto / clamp(88px, 18%, 120px) minmax(0, 1fr) 36px;
+    'cover summary arrow' auto
+    'cover progress arrow' auto / clamp(88px, 18%, 120px) minmax(0, 1fr) 36px;
   gap: 5px clamp(10px, 2.2vw, 16px);
   padding: clamp(12px, 2.3vw, 16px);
   color: var(--ink);
@@ -214,6 +215,11 @@
   margin: 0;
 }
 
+.class-card .lesson-medal-progress {
+  grid-area: progress;
+  margin-top: 4px;
+}
+
 .class-card-arrow {
   display: grid;
   grid-area: arrow;
@@ -256,7 +262,8 @@
   .class-card {
     grid-template:
       'cover heading arrow' auto
-      'summary summary summary' auto / clamp(54px, 16vw, 72px) minmax(
+      'summary summary summary' auto
+      'progress progress progress' auto / clamp(54px, 16vw, 72px) minmax(
         0,
         1fr
       ) 30px;

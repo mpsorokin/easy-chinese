@@ -35,7 +35,7 @@ it('lists the radicals and links to each one', () => {
   expect(link.getAttribute('href')).toBe(radicalPath(yan.id));
   expect(link.textContent).toContain(yan.py);
   expect(link.textContent).toContain(t.radicalCharCount(yan.chars.length));
-  expect(within(link).getByText(t.exercisesDone(0, 5))).toBeTruthy();
+  expect(within(link).getByText(t.medals.exercises(0, 4))).toBeTruthy();
   expect(link.className).not.toContain('done');
 });
 
@@ -72,7 +72,7 @@ it('shows a radical, its characters and its exercises', () => {
       name: new RegExp(t.exercises.pinyin.title),
     }),
   ).toBeNull();
-  expect(screen.getByText(t.radicalExercisesDone(0, 5))).toBeTruthy();
+  expect(screen.getByText(t.radicalExercisesDone(0, 4))).toBeTruthy();
   expect(
     screen
       .getByRole('link', { name: t.radicalCards.title })
@@ -117,10 +117,13 @@ it('opens a quiz for the other exercises', () => {
   );
 });
 
-it('marks the card done when every exercise has passed', () => {
+it.each([
+  ['gold', []],
+  ['platinum', yan.chars],
+] as const)('shows %s on the card', (medal, written) => {
   _seedProgress({
     chars: Object.fromEntries(
-      yan.chars.map((c) => [
+      written.map((c) => [
         c.c,
         { best: 3, attempts: 1, mistakes: 0, lastAt: 1 },
       ]),
@@ -137,7 +140,8 @@ it('marks the card done when every exercise has passed', () => {
   renderRadicals('/radicals');
   const link = screen.getByRole('link', { name: new RegExp(yan.form) });
   expect(link.className).toContain('done');
-  expect(screen.getByText(t.exercisesDone(5, 5))).toBeTruthy();
+  expect(within(link).getByText(t.medals.exercises(4, 4))).toBeTruthy();
+  expect(within(link).getByText(t.medals[medal])).toBeTruthy();
 });
 
 it('counts the characters waiting in the mistakes, each once', () => {

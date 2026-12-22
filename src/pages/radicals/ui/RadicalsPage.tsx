@@ -23,6 +23,11 @@ import {
   mistakesLinkLabel,
 } from '@/widgets/exercise-grid/index.ts';
 import { RadicalHeader } from '@/widgets/radical-header/index.ts';
+import {
+  LessonProgress,
+  MedalBadge,
+  MedalRules,
+} from '@/widgets/medals/index.ts';
 import { Meter, SpeakButton, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import write from '@/shared/art/radicals/write.webp';
@@ -41,7 +46,7 @@ import {
 import '@/shared/ui/page.css';
 import '@/pages/radicals/ui/radicals.css';
 
-// A radical's exercise cards: results, how many passed, characters written.
+// A radical's exercise cards: results, how many passed, the medal, characters written.
 function useRadicalSummary(r: Radical) {
   const { progress } = useProgress();
   const chars = radicalChars(r);
@@ -52,11 +57,11 @@ function useRadicalSummary(r: Radical) {
 }
 
 function RadicalCard({ r }: { r: Radical }) {
-  const { chars, passed, total } = useRadicalSummary(r);
+  const { chars, ...summary } = useRadicalSummary(r);
   return (
     <li>
       <Link
-        className={'lesson-ex radical-card' + (passed === total ? ' done' : '')}
+        className={'lesson-ex radical-card' + (summary.medal ? ' done' : '')}
         to={radicalPath(r.id)}
       >
         <span
@@ -92,9 +97,7 @@ function RadicalCard({ r }: { r: Radical }) {
             </span>
           </span>
           <span className="radical-card-progress">
-            <span className="radical-card-label">{t.exercisesLabel}</span>
-            <Meter value={passed} max={total} />
-            <span>{t.exercisesDone(passed, total)}</span>
+            <LessonProgress progress={summary} />
           </span>
         </span>
       </Link>
@@ -126,6 +129,7 @@ function RadicalList() {
           <h1>{t.radicals}</h1>
         </div>
         <p className="radicals-intro">{t.radicalsIntro}</p>
+        <MedalRules />
       </header>
       <section className="lesson-section">
         <ul className="radicals-list" role="list">
@@ -140,7 +144,7 @@ function RadicalList() {
 
 function RadicalView({ r }: { r: Radical }) {
   const { best, progress } = useProgress();
-  const { chars, results, passed, total, written } = useRadicalSummary(r);
+  const { chars, results, done, total, medal, written } = useRadicalSummary(r);
   // Characters, each once however often it was missed.
   const count = pendingEntries(
     progress.mistakes,
@@ -165,8 +169,9 @@ function RadicalView({ r }: { r: Radical }) {
             <WriteIcon name="arrow" />
           </Link>
           <div className="radical-progress">
-            <Meter value={passed} max={total} />
-            {t.radicalExercisesDone(passed, total)}
+            <Meter value={done} max={total} />
+            {t.radicalExercisesDone(done, total)}{' '}
+            {medal && <MedalBadge medal={medal} />}
           </div>
         </div>
       </RadicalHeader>

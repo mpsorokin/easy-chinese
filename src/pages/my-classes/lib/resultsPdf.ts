@@ -221,7 +221,7 @@ export async function buildResultsPdf(
   top += 38;
 
   // Overall progress bar.
-  const total = report.steps.length;
+  const { total } = report;
   const share = total ? report.done / total : 0;
   box(ML, top, CW, 6, 'greySoft', undefined, 3);
   if (share > 0)
@@ -414,7 +414,7 @@ export async function buildResultsPdf(
     const steps = await image(
       [
         {
-          text: r.stepsLine(lesson.done, lesson.steps.length),
+          text: r.stepsLine(lesson.done, lesson.total),
           size: 7.8,
           color: HEX.muted,
         },

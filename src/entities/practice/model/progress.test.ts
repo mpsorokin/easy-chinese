@@ -173,11 +173,11 @@ describe('lesson progress', () => {
     expect(exerciseStars(undefined)).toBe(0);
   });
 
-  it('counts a lesson complete when every exercise has two stars or more', () => {
+  it('counts a lesson complete when every exercise except writing has four stars or more', () => {
     let p = emptyProgress();
     expect(lessonStatus(p, '1:1', ['人'])).toMatchObject({
       done: 0,
-      total: 4,
+      total: 3,
       started: false,
       complete: false,
     });
@@ -185,7 +185,7 @@ describe('lesson progress', () => {
     p = recordLesson(p, '1:1', 'meaning', 3, 2);
     p = recordLesson(p, '1:1', 'pinyin', 1, 3);
     expect(lessonStatus(p, '1:1', ['人'])).toMatchObject({
-      done: 2,
+      done: 1,
       started: true,
       complete: false,
       lastAt: 3,
@@ -193,7 +193,7 @@ describe('lesson progress', () => {
     p = recordLesson(p, '1:1', 'pinyin', 2, 4);
     p = recordLesson(p, '1:1', 'words', 3, 5);
     expect(lessonStatus(p, '1:1', ['人']).complete).toBe(true);
-    expect(lessonStatus(p, '1:1', ['人', '大']).complete).toBe(false);
+    expect(lessonStatus(p, '1:1', ['人', '大']).complete).toBe(true);
   });
 });
 
@@ -212,7 +212,12 @@ describe('exerciseSummary', () => {
       ['人', '大'],
       ['write', 'meaning', 'pinyin'],
     );
-    expect(s).toMatchObject({ passed: 1, total: 3, written: 1 });
+    expect(s).toMatchObject({
+      done: 1,
+      total: 2,
+      writing: { done: 0, total: 1 },
+      written: 1,
+    });
     expect(s.results.write).toBeUndefined();
     expect(s.results.words?.best).toBe(3);
   });

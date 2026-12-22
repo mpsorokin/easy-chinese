@@ -31,9 +31,10 @@ describe('gradeFor', () => {
 });
 
 describe('quizGrade', () => {
-  it('grades by the share of right answers', () => {
+  it('grades on the scale of the stars', () => {
     expect(quizGrade(9, 10)).toBe(3);
-    expect(quizGrade(7, 10)).toBe(2);
+    expect(quizGrade(8, 10)).toBe(2);
+    expect(quizGrade(7, 10)).toBe(1);
     expect(quizGrade(6, 10)).toBe(1);
     expect(quizGrade(0, 10)).toBe(1);
   });

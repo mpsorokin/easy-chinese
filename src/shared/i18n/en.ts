@@ -344,12 +344,35 @@ export const t = {
     coverage: (found: number, total: number, id: string) =>
       `${found} of ${total} HSK ${id} words`,
   },
+  // Progress and medals of lessons and radicals (widgets/medals).
+  medals: {
+    gold: 'Gold',
+    platinum: 'Platinum',
+    exercises: (done: number, total: number) => `${done}/${total} exercises`,
+    writing: (done: number, total: number) => `Writing ${done}/${total}`,
+    rulesTitle: 'How stars and medals work',
+    rules: (mistakes: number, share: number, pass: number) => [
+      {
+        term: '5 stars:',
+        text: `no more than ${count(mistakes, 'mistake')} in a round.`,
+      },
+      { term: '4 stars:', text: `at least ${share}% right answers.` },
+      {
+        term: 'Gold:',
+        text: `${pass} stars or more in every exercise except writing. The lesson is done.`,
+      },
+      {
+        term: 'Platinum:',
+        text: `gold, and ${pass} stars or more in writing too.`,
+      },
+    ],
+  },
   classOpenLesson: 'Open lesson',
   classBackToLesson: 'Back to lesson',
   classJourney: 'My Classes · Journey',
   classJourneyBack: 'Back to journey',
   classJourneyHint: (pass: number) =>
-    `Earn ${pass} of 5 stars to complete a step.`,
+    `Earn ${pass} of 5 stars to complete a step. Writing is not needed for gold; with it a lesson gets platinum.`,
   classJourneyDone: 'All classes complete',
   classJourneyPart: (part: string) => `Part ${part}`,
   classJourneyStars: (score: number) => `${score} of 5 stars`,
@@ -660,7 +683,7 @@ export const t = {
       `Lesson ${lesson} · Part ${part} · Practice`,
     checkpointTitle: (lesson: number) => `Lesson ${lesson} · Checkpoint`,
     sealed: 'Lesson sealed 印',
-    notSealed: 'Two stars seal the lesson — try again soon',
+    notSealed: 'Four of five stars seal the lesson — try again soon',
   },
 
   // Character picker

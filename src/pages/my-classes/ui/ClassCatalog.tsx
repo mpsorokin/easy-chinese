@@ -19,12 +19,22 @@ import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { classCatalogCopy } from '@/entities/class-catalog/index.ts';
 import { ProgressBackup } from '@/features/progress-backup/index.ts';
+import { useProgress, type MedalProgress } from '@/entities/practice/index.ts';
+import { useClassJourney } from '@/features/journey/index.ts';
+import { LessonProgress, MedalRules } from '@/widgets/medals/index.ts';
 import ClassCover from './ClassCover.tsx';
 import ClassHskCoverage from './ClassHskCoverage.tsx';
 
-function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
+function ClassCatalogCard({
+  lesson,
+  progress,
+}: {
+  lesson: ClassLesson;
+  progress?: MedalProgress; // none for a lesson without exercises
+}) {
   const titleId = `class-title-${lesson.id}`;
   const linkId = `class-open-${lesson.id}`;
+  const progressId = `class-progress-${lesson.id}`;
   const copy = classCatalogCopy[lesson.id];
   const label = t.lessonN(lesson.id);
   const title = copy?.title ?? (lesson.chineseTitle ? undefined : label);
@@ -35,6 +45,7 @@ function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
       className="class-card"
       to={classPath(lesson.id)}
       aria-labelledby={`${linkId} ${titleId}`}
+      aria-describedby={progress && progressId}
     >
       <span className="visually-hidden" id={linkId}>
         {t.classOpenLesson}
@@ -62,6 +73,7 @@ function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
           <p lang="zh-Hans">{copy.summary.zh}</p>
         </div>
       )}
+      {progress && <LessonProgress id={progressId} progress={progress} />}
       <span className="class-card-arrow">
         <WriteIcon name="chevron" />
       </span>
@@ -84,6 +96,8 @@ function useScrollToLesson() {
 
 export default function ClassCatalog() {
   useScrollToLesson();
+  const { progress } = useProgress();
+  const { regions } = useClassJourney(progress);
   return (
     <>
       <header className="classes-banner">
@@ -93,6 +107,7 @@ export default function ClassCatalog() {
           <WriteIcon name="layers" /> {t.journey.viewJourney}{' '}
           <WriteIcon name="arrow" />
         </Link>
+        <MedalRules />
         <div className="class-backup">
           <ProgressBackup />
           <ClassHskCoverage />
@@ -102,7 +117,10 @@ export default function ClassCatalog() {
         <ul className="class-list" role="list">
           {classLessons.map((lesson) => (
             <li key={lesson.id}>
-              <ClassCatalogCard lesson={lesson} />
+              <ClassCatalogCard
+                lesson={lesson}
+                progress={regions.find((r) => r.lesson.id === lesson.id)}
+              />
             </li>
           ))}
         </ul>

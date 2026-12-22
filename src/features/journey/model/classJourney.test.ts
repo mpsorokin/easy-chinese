@@ -124,6 +124,33 @@ describe('My Classes journey', () => {
     expect(placeClassJourney(progress, sessions).next).toEqual(start.next);
   });
 
+  it('is done without writing, offers it last and turns gold into platinum', () => {
+    const steps = start.regions.flatMap((region) => region.steps);
+    const main = steps.filter((step) => step.mode !== 'write');
+    const writing = steps.filter((step) => step.mode === 'write');
+    const place = (keys: { key: string }[]) =>
+      placeClassJourney(
+        {
+          ...emptyProgress(),
+          classPractice: Object.fromEntries(keys.map((s) => [s.key, 4])),
+        },
+        empty,
+      );
+    const first = start.regions[0]!;
+    const lessonMain = main.filter((s) => s.lesson === first.lesson.id);
+    const one = place(lessonMain);
+    expect(one.regions[0]?.medal).toBe('gold');
+    expect(one.next?.lesson).toBe(start.regions[1]!.lesson.id);
+
+    const gold = place(main);
+    expect(gold.done).toBe(gold.total);
+    expect(gold.regions.every((r) => r.medal === 'gold')).toBe(true);
+    expect(writing.map((s) => s.key)).toContain(gold.next?.key);
+
+    const all = place([...main, ...writing]);
+    expect(all.regions.every((r) => r.medal === 'platinum')).toBe(true);
+  });
+
   it('finishes without redirecting to HSK when every step is passed', () => {
     const classPractice = Object.fromEntries(
       start.regions.flatMap((region) =>

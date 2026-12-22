@@ -219,9 +219,11 @@ html:has(.radicals-page):not([data-theme='dark']) {
   font-variant-numeric: tabular-nums;
 }
 
-.radical-card-progress .meter {
+.radical-card-progress .lesson-medal-progress {
   flex: 1;
-  height: 8px;
+}
+
+.radical-card-progress .meter {
   background: var(--r-edge);
 }
 

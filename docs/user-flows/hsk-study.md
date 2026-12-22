@@ -28,7 +28,7 @@ link reopens the same tab.
 
 Course and topic quizzes show feedback after submission. A wrong answer stays on screen until
 you select **Next**. An unfinished quiz can resume after reload. Finish to see the score out of
-three stars and any mistakes. Use **Again** for a fresh round or return to the lesson or topic
+five stars and any mistakes. Use **Again** for a fresh round or return to the lesson or topic
 to see its saved result.
 
 ## Practice, take a checkpoint or review
@@ -38,7 +38,7 @@ to see its saved result.
    `/hsk/1/journey/practice/{lesson}/{part}` and can include handwriting.
 2. Complete a practice round to record progress on the Journey tab. A checkpoint
    at `/hsk/1/journey/checkpoint/{lesson}` covers the whole lesson and shows whether you sealed
-   it. Two stars are enough to seal the lesson.
+   it. Four of five stars are enough to seal the lesson.
 3. Open a review at `/hsk/1/journey/review` from Journey or Stats. Answer due character and
    word questions to update their review schedule. With no due items, the review route returns
    to Journey.

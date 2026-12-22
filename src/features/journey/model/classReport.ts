@@ -51,7 +51,9 @@ export type LessonReport = {
   words: { hanzi: string; pinyin: string }[];
   title: string;
   status: LessonStatus;
+  // Exercises complete, writing left out.
   done: number;
+  total: number;
   steps: ReportStep[];
   average?: number; // mean best stars of the exercises tried
   // Mistakes saved for the lesson but not for one of its current exercises.
@@ -149,13 +151,13 @@ export function buildLessonReport(
       pinyin: py,
     })),
     title: classCatalogCopy[lesson.id]?.title ?? lesson.chineseTitle ?? '',
-    status:
-      region.done === steps.length
-        ? 'complete'
-        : steps.some((s) => s.status !== 'notStarted')
-          ? 'inProgress'
-          : 'notStarted',
+    status: region.medal
+      ? 'complete'
+      : steps.some((s) => s.status !== 'notStarted')
+        ? 'inProgress'
+        : 'notStarted',
     done: region.done,
+    total: region.total,
     steps,
     ...(tried.length
       ? { average: tried.reduce((a, b) => a + b, 0) / tried.length }

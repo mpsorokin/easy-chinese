@@ -38,21 +38,32 @@ export function finalGrade(
   return { grade, total };
 }
 
-// Stars, 0 to 5, for a quiz round from the share of right answers: what every quiz
-// result screen and exercise card shows.
-export const quizStars = (right: number, total: number) =>
-  total > 0 ? Math.ceil((Math.max(0, Math.min(right, total)) / total) * 5) : 0;
+// Share of right answers a round needs for four stars.
+export const FOUR_STAR_SHARE = 0.74;
+// Mistakes a round may have for five stars.
+export const FIVE_STAR_MISTAKES = 1;
+
+// Stars, 0 to 5, for a quiz round: what every quiz result screen and exercise card shows.
+// Four stars take FOUR_STAR_SHARE of right answers, five also no more than
+// FIVE_STAR_MISTAKES mistakes; a lower share gets one to three stars, none for no right answer.
+export function quizStars(right: number, total: number): number {
+  if (total <= 0) return 0;
+  const share = Math.max(0, Math.min(right, total)) / total;
+  if (share >= FOUR_STAR_SHARE)
+    return total - right <= FIVE_STAR_MISTAKES ? 5 : 4;
+  return Math.min(3, Math.ceil(share * 5));
+}
 
 // Stars for a result stored only as a grade (before stars were kept): the fewest stars
 // a round with that grade can have.
 export const gradeToStars = (grade: Grade) =>
   grade === 3 ? 5 : grade === 2 ? 4 : 1;
 
-// Grade for a quiz exercise from the share of right answers.
+// Grade for a quiz exercise, on the same scale as its stars (see gradeToStars).
 export function quizGrade(right: number, total: number): Grade {
   if (total <= 0) throw new Error('quizGrade: no questions');
-  const share = right / total;
-  return share >= 0.9 ? 3 : share >= 0.7 ? 2 : 1;
+  const stars = quizStars(right, total);
+  return stars === 5 ? 3 : stars === 4 ? 2 : 1;
 }
 
 // Best grade per character from storage: drops anything that is not a valid grade.

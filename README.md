@@ -410,7 +410,8 @@ about 9000 characters.
 
 - **Copybook steps and how the outline fades**: `src/pages/copybook/model/steps.ts` (labels in
   `en.ts`, under `t.steps`).
-- **Star scoring**: `src/entities/practice/model/grading.ts`.
+- **Star scoring**: `src/entities/practice/model/grading.ts`; gold and platinum medals:
+  `src/entities/practice/model/medals.ts`.
 - **Any interface text**: `src/shared/i18n/en.ts`.
 - **Colors**: interface colors are the variables at the top of `src/app/styles/base.css`.
   Canvas and writing-cell colors are in `src/shared/config/theme.ts`.

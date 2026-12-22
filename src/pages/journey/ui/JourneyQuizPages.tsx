@@ -42,7 +42,7 @@ export function JourneyPracticePage() {
   );
 }
 
-// '/hsk/<level>/journey/checkpoint/<lesson>': the whole lesson; two stars seal it.
+// '/hsk/<level>/journey/checkpoint/<lesson>': the whole lesson; four of five stars seal it.
 // The dialogues it asks about come in their own chunk (loadDialogues).
 export function JourneyCheckpointPage() {
   return (
