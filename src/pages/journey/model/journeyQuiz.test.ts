@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
-import type { CourseLesson } from '@/entities/course/model/courseTypes.ts';
+import { loadDialogues } from '@/entities/course/model/courseDialogues.ts';
+import type {
+  CourseDialogues,
+  CourseLesson,
+} from '@/entities/course/model/courseTypes.ts';
 import { HSK1_LEVEL } from '@/entities/hanzi/model/hsk.ts';
 import type { Question } from '@/entities/exercise/model/exercises.ts';
 import {
@@ -21,6 +25,7 @@ const seeded =
   };
 
 const lesson1 = COURSE_LESSONS[0]!;
+const dialogues1 = await loadDialogues(lesson1.id);
 
 const items = (qs: Question[]) => qs.map((q) => q.item).filter(Boolean);
 
@@ -36,7 +41,7 @@ describe('journey quizzes', () => {
   });
 
   it('checkpoint: characters and words of the lesson, then dialogue lines', () => {
-    const qs = checkpointQuiz(HSK1_LEVEL, lesson1, seeded(3));
+    const qs = checkpointQuiz(HSK1_LEVEL, lesson1, dialogues1, seeded(3));
     const sentences = qs.filter(
       (q) => q.kind === 'build' && q.mode === 'sentence',
     );
@@ -48,7 +53,7 @@ describe('journey quizzes', () => {
   });
 
   it('dialogue lines keep only characters with readings', () => {
-    for (const l of sentenceLines(lesson1)) {
+    for (const l of sentenceLines(lesson1, dialogues1)) {
       expect(l.chars.every((c) => /\p{Script=Han}/u.test(c))).toBe(true);
       // Erhua (哪儿 nǎr) reads as one syllable, so only check there is a reading.
       expect(l.py.length).toBeGreaterThan(0);
@@ -61,7 +66,7 @@ describe('journey quizzes', () => {
   });
 
   it('has no sentences for a lesson without dialogues', () => {
-    expect(sentenceLines({ ...lesson1, dialogues: {} })).toEqual([]);
+    expect(sentenceLines(lesson1, {})).toEqual([]);
   });
 
   it('drops a line with no reading, a short line, and unknown review items', () => {
@@ -69,32 +74,32 @@ describe('journey quizzes', () => {
       id: 99,
       parts: ['你'],
       exercises: ['exercise1'],
-      dialogues: {
-        exercise1: [
-          {
-            segments: [{ t: '你', py: 'nǐ' }, { t: '好' }],
-            en: 'missing reading',
-          },
-          {
-            segments: [
-              { t: '你', py: 'nǐ' },
-              { t: '好', py: 'hǎo' },
-              { t: '吗', py: 'ma' },
-            ],
-            en: 'How are you?',
-          },
-          {
-            segments: [{ t: '啊', py: 'a' }, { t: '。' }],
-            en: 'too short',
-          },
-        ],
-      },
     };
-    expect(sentenceLines(bare).map((l) => l.en)).toEqual([
+    const lines: CourseDialogues = {
+      exercise1: [
+        {
+          segments: [{ t: '你', py: 'nǐ' }, { t: '好' }],
+          en: 'missing reading',
+        },
+        {
+          segments: [
+            { t: '你', py: 'nǐ' },
+            { t: '好', py: 'hǎo' },
+            { t: '吗', py: 'ma' },
+          ],
+          en: 'How are you?',
+        },
+        {
+          segments: [{ t: '啊', py: 'a' }, { t: '。' }],
+          en: 'too short',
+        },
+      ],
+    };
+    expect(sentenceLines(bare, lines).map((l) => l.en)).toEqual([
       'How are you?',
       'too short',
     ]);
-    const sentences = checkpointQuiz(HSK1_LEVEL, bare, seeded()).filter(
+    const sentences = checkpointQuiz(HSK1_LEVEL, bare, lines, seeded()).filter(
       (q) => q.kind === 'build' && q.mode === 'sentence',
     );
     expect(sentences).toHaveLength(1);

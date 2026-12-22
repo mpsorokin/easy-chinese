@@ -11,13 +11,19 @@ export type DialogueSegment = { t: string; py?: string };
 
 export type DialogueLine = { segments: readonly DialogueSegment[]; en: string };
 
+// The lines of each dialogue exercise of a lesson (data/lesson<N>.dialogues.ts).
+export type CourseDialogues = Partial<
+  Record<DialogueExercise, readonly DialogueLine[]>
+>;
+
 // A vocabulary entry of the "Words" exercise.
 export type CourseWord = { zh: string; py: string; en: string };
 
+// A lesson without its dialogues: they are most of the data and only the pages that show
+// them need them (model/courseDialogues.ts).
 export type CourseLesson = {
   id: number;
   exercises: readonly CourseExercise[];
-  dialogues: Partial<Record<DialogueExercise, readonly DialogueLine[]>>;
   words?: readonly CourseWord[];
   // Card subtitles of this lesson's exercises; without them the shared ones are shown.
   descriptions?: Partial<Record<CourseExercise, string>>;

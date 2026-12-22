@@ -1,5 +1,6 @@
+import { Suspense, use } from 'react';
 import { Navigate } from 'react-router';
-import { coursePart } from '@/entities/course/index.ts';
+import { coursePart, loadDialogues } from '@/entities/course/index.ts';
 import type { Grade } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
@@ -51,11 +52,21 @@ export function JourneyPracticePage() {
 }
 
 // '/hsk/<level>/journey/checkpoint/<lesson>': the whole lesson; two stars seal it.
+// The dialogues it asks about come in their own chunk (loadDialogues).
 export function JourneyCheckpointPage() {
+  return (
+    <Suspense fallback={null}>
+      <JourneyCheckpoint />
+    </Suspense>
+  );
+}
+
+function JourneyCheckpoint() {
   const { level, lesson } = useCourseParams();
   if (!level) return <Navigate to="/" replace />;
   const back = journeyPath(level.id);
   if (!lesson) return <Navigate to={back} replace />;
+  const dialogues = use(loadDialogues(lesson.id));
   return (
     <QuizPage
       key={`${level.id}:${lesson.id}`}
@@ -64,7 +75,7 @@ export function JourneyCheckpointPage() {
       title={t.journey.checkpointTitle(lesson.id)}
       back={back}
       exitLabel={t.journey.toMap}
-      build={() => checkpointQuiz(level, lesson)}
+      build={() => checkpointQuiz(level, lesson, dialogues)}
       onFinish={(grade) =>
         saveStep(journeyKey(level.id, lesson.id, 'checkpoint'), grade)
       }

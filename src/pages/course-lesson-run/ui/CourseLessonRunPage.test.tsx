@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { beforeEach, expect, it } from 'vitest';
+import { beforeAll, beforeEach, expect, it } from 'vitest';
+import { loadDialogues } from '@/entities/course/model/courseDialogues.ts';
 import { courseLesson } from '@/entities/course/model/courseLessons.ts';
 import { storySteps } from '@/entities/course/model/courseLessons.ts';
 import { getProgress } from '@/entities/practice/model/progressStore.ts';
@@ -26,6 +27,9 @@ function renderRun(entry: string) {
     entry,
   );
 }
+
+// Loaded before, so the pages render at once.
+beforeAll(() => loadDialogues(lesson.id));
 
 beforeEach(() => {
   window.scrollTo = () => {};

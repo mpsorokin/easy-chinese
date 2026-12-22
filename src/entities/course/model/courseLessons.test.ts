@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_LESSONS } from '@/entities/course/model/courseContent.ts';
+import { loadDialogues } from '@/entities/course/model/courseDialogues.ts';
 import {
   courseParts,
   courseWords,
-  exerciseLines,
-  isExerciseReady,
-  isLinesExercise,
+  storySteps,
+  wordLines,
 } from '@/entities/course/model/courseLessons.ts';
 import { hskEntry } from '@/entities/hanzi/model/hsk.ts';
 
@@ -77,17 +77,22 @@ describe('COURSE_LESSONS', () => {
           expect(part.length).toBeGreaterThan(0);
       });
 
-      it('has content for every listed exercise it calls ready', () => {
-        for (const ex of lesson.exercises) {
-          if (!isExerciseReady(lesson, ex)) continue;
-          expect(isLinesExercise(ex)).toBe(true);
-          if (!isLinesExercise(ex)) continue;
-          for (const line of exerciseLines(lesson, ex) ?? []) {
-            expect(line.segments.length).toBeGreaterThan(0);
-            expect(line.en.trim()).not.toBe('');
-          }
+      // The lesson page calls every listed dialogue ready without loading its lines.
+      it('has lines for exactly the dialogues it lists', async () => {
+        const dialogues = await loadDialogues(lesson.id);
+        expect(Object.keys(dialogues)).toEqual(storySteps(lesson));
+        const listed = storySteps(lesson).map((ex) => dialogues[ex] ?? []);
+        for (const lines of listed) expect(lines.length).toBeGreaterThan(0);
+        for (const line of [...listed.flat(), ...wordLines(lesson)]) {
+          expect(line.segments.length).toBeGreaterThan(0);
+          expect(line.en.trim()).not.toBe('');
         }
       });
     });
   }
+});
+
+it('has no dialogues for an unknown lesson and loads each lesson once', async () => {
+  expect(await loadDialogues(99_999)).toEqual({});
+  expect(loadDialogues(1)).toBe(loadDialogues(1));
 });

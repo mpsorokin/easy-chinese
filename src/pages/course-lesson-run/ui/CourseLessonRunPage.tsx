@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { Suspense, use, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router';
-import { storySteps } from '@/entities/course/index.ts';
+import { loadDialogues, storySteps } from '@/entities/course/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import {
   courseLessonPath,
@@ -24,7 +24,16 @@ import {
 // "Start lesson": every dialogue exercise of the lesson (not the word list) in a row, one
 // per page with a progress bar; each step has its own link
 // ('/hsk/<level>/lessons/<n>/play/<step>').
+// The dialogues come in their own chunk (loadDialogues).
 export default function CourseLessonRunPage() {
+  return (
+    <Suspense fallback={null}>
+      <CourseLessonRun />
+    </Suspense>
+  );
+}
+
+function CourseLessonRun() {
   const { level, lesson } = useCourseParams();
   const step = Number(useParams().step);
   const { search } = useLocation();
@@ -41,6 +50,8 @@ export default function CourseLessonRunPage() {
 
   const steps = lesson ? storySteps(lesson) : [];
   const current = steps[step - 1];
+  const dialogues = lesson ? use(loadDialogues(lesson.id)) : {};
+  const lines = current && dialogues[current];
   const storyKey =
     level && lesson ? journeyKey(level.id, lesson.id, 'story') : undefined;
   const total = steps.length;
@@ -53,7 +64,7 @@ export default function CourseLessonRunPage() {
 
   if (!level || !lesson || !storyKey) return <Navigate to="/" replace />;
   // A step out of range (an old link): back to the lesson.
-  if (!current)
+  if (!current || !lines)
     return <Navigate to={courseLessonPath(level.id, lesson.id)} replace />;
 
   const lessonPath = courseLessonPath(level.id, lesson.id);
@@ -66,11 +77,9 @@ export default function CourseLessonRunPage() {
     <DialogueReader
       // A new step starts its player at the first line.
       key={step}
-      title={t.courseExercises(current.ex)}
-      subtitle={
-        <span lang="zh-Hans">{t.courseExerciseChinese(current.ex)}</span>
-      }
-      lines={current.lines}
+      title={t.courseExercises(current)}
+      subtitle={<span lang="zh-Hans">{t.courseExerciseChinese(current)}</span>}
+      lines={lines}
       backTo={backTo}
       backLabel={toMap ? t.journey.toMap : t.lessonN(lesson.id)}
       view={view}

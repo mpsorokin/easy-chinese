@@ -6,7 +6,6 @@ const lessons: CourseLesson[] = [
   {
     id: 1,
     exercises: ['words'],
-    dialogues: {},
     words: [
       { zh: '你好', py: 'nǐ hǎo', en: 'hello from the lesson' },
       { zh: 'AI', py: 'AI', en: 'not Chinese' },

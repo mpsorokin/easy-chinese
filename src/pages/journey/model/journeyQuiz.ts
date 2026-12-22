@@ -7,10 +7,9 @@ import { COURSE_LESSONS } from '@/entities/course/index.ts';
 import {
   courseParts,
   courseWords,
-  exerciseLines,
   isDialogueExercise,
 } from '@/entities/course/index.ts';
-import type { CourseLesson } from '@/entities/course/index.ts';
+import type { CourseDialogues, CourseLesson } from '@/entities/course/index.ts';
 import {
   mixedQuiz,
   sentenceQuiz,
@@ -26,10 +25,13 @@ export const CHECKPOINT = { chars: 12, words: 5, sentences: 3 } as const;
 const PUNCTUATION = /^[\p{P}\p{Z}\s]*$/u;
 
 // Dialogue lines of a lesson made only of characters with readings (and punctuation).
-export function sentenceLines(lesson: CourseLesson): SentenceLine[] {
+export function sentenceLines(
+  lesson: CourseLesson,
+  dialogues: CourseDialogues,
+): SentenceLine[] {
   return lesson.exercises.flatMap((ex) => {
     if (!isDialogueExercise(ex)) return [];
-    return (exerciseLines(lesson, ex) ?? []).flatMap((line) => {
+    return (dialogues[ex] ?? []).flatMap((line) => {
       const read = line.segments.filter((s) => s.py);
       const ok = line.segments.every((s) => s.py || PUNCTUATION.test(s.t));
       if (!ok || !read.length) return [];
@@ -69,13 +71,14 @@ const lessonWords = (lesson: CourseLesson): HskWord[] =>
 export function checkpointQuiz(
   level: LevelData,
   lesson: CourseLesson,
+  dialogues: CourseDialogues,
   rng: Rng = Math.random,
 ): Question[] {
   const all = courseParts(lesson).flat();
   const chars = shuffle(all, rng).slice(0, CHECKPOINT.chars);
   const words = shuffle(lessonWords(lesson), rng).slice(0, CHECKPOINT.words);
   const sentences = sentenceQuiz(
-    sentenceLines(lesson),
+    sentenceLines(lesson, dialogues),
     all.map((e) => e.c),
     CHECKPOINT.sentences,
     rng,

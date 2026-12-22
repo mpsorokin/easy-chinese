@@ -84,7 +84,6 @@ describe('buildJourney', () => {
       id: 98,
       parts: ['你'],
       exercises: ['words'],
-      dialogues: {},
     };
     const [region] = buildJourney('1', [lesson]);
     expect(region!.nodes.map((n) => n.kind)).toEqual([

@@ -26,29 +26,21 @@ type LinesExercise = DialogueExercise | 'words';
 export const isLinesExercise = (x: unknown): x is LinesExercise =>
   x === 'words' || isDialogueExercise(x);
 
-// The lines of an exercise; a word is one line with its pinyin over the whole word.
-export function exerciseLines(
-  lesson: CourseLesson,
-  ex: LinesExercise,
-): readonly DialogueLine[] | undefined {
-  if (ex !== 'words') return lesson.dialogues[ex];
-  return lesson.words?.map((w) => ({
+// The vocabulary as lines: a word is one line with its pinyin over the whole word.
+export const wordLines = (lesson: CourseLesson): readonly DialogueLine[] =>
+  (lesson.words ?? []).map((w) => ({
     segments: [{ t: w.zh, py: w.py }],
     en: w.en,
   }));
-}
 
-// Whether an exercise has content; the rest are shown as "soon".
+// Whether an exercise has content; the rest are shown as "soon". A listed dialogue always
+// has its lines (courseLessons.test.ts checks it), so they need not be loaded to know.
 export const isExerciseReady = (lesson: CourseLesson, ex: CourseExercise) =>
-  isLinesExercise(ex) && (exerciseLines(lesson, ex)?.length ?? 0) > 0;
+  isDialogueExercise(ex) || (lesson.words?.length ?? 0) > 0;
 
-// The steps of "Start lesson": every dialogue exercise with lines (not the word list).
-export const storySteps = (lesson: CourseLesson) =>
-  lesson.exercises.flatMap((ex) => {
-    if (!isDialogueExercise(ex)) return [];
-    const lines = lesson.dialogues[ex];
-    return lines?.length ? [{ ex, lines }] : [];
-  });
+// The steps of "Start lesson": every dialogue exercise (not the word list).
+export const storySteps = (lesson: CourseLesson): DialogueExercise[] =>
+  lesson.exercises.filter(isDialogueExercise);
 
 export const courseLesson = (id: string | undefined) =>
   COURSE_LESSONS.find((l) => String(l.id) === id);

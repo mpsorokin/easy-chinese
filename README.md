@@ -220,7 +220,10 @@ src/
                             contract in model/writer.ts; every use of HanziWriter's private
                             API is in lib/hanziWriterAdapter.ts), StrokeOrder
     course/               — Lessons tab: lessons (data/lesson<N>.ts), COURSE_LESSONS
-                            (model/courseContent.ts), helpers (model/courseLessons.ts),
+                            (model/courseContent.ts), their dialogues
+                            (data/lesson<N>.dialogues.ts, a chunk per lesson loaded by
+                            loadDialogues in model/courseDialogues.ts), helpers
+                            (model/courseLessons.ts),
                             exercise ids (model/courseExercise.ts), splitting a dialogue
                             line into words (model/dialogueWords.ts), lesson routing
                             (model/lessonRoute.ts; model/courseRoute.ts, which needs the
@@ -332,16 +335,18 @@ progress backup (export/import) carries these tries too.
 ### Add a course lesson or exercise
 
 A lesson is a file, `src/entities/course/data/lesson<N>.ts`, that exports a `CourseLesson`.
-List it in `COURSE_LESSONS` in `src/entities/course/model/courseContent.ts`.
+List it in `COURSE_LESSONS` in `src/entities/course/model/courseContent.ts`. Its dialogues are
+in `lesson<N>.dialogues.ts` next to it, which only the pages that show them load.
 
-Adding an exercise takes three edits in that file:
+Adding an exercise takes three edits, two in the lesson and one in its dialogues:
 
 1. **`exercises`**: append `'exerciseN'`. The numbers run on with no gaps, and there's no upper
    limit.
 2. **`descriptions`**: the card subtitle for `exerciseN`. Once a lesson has its own descriptions,
    they must cover every exercise, and a test checks this. Otherwise lesson 1's subtitles would
    show up instead.
-3. **`dialogues.exerciseN`**: the lines. Each line is `{ segments, en }`. A segment is either one
+3. **`exerciseN`** in `lesson<N>.dialogues.ts`: the lines. Every listed exercise needs them, and
+   a test checks this. Each line is `{ segments, en }`. A segment is either one
    character with its pinyin (`{ t: '我', py: 'wǒ' }`) or text with no reading (`{ t: '，' }`,
    `{ t: 'AI' }`). A number is a single segment read in full:
    `{ t: '2026', py: 'èr líng èr liù' }`.

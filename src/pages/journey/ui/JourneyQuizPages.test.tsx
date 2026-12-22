@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import type { ReactNode } from 'react';
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
+import { beforeAll, expect, it, vi } from 'vitest';
+import { loadDialogues } from '@/entities/course/model/courseDialogues.ts';
 import type { Grade } from '@/entities/practice/model/grading.ts';
 import type { Question } from '@/entities/exercise/model/exercises.ts';
 import { getProgress } from '@/entities/practice/model/progressStore.ts';
@@ -50,6 +51,9 @@ function renderPage(entry: string, path: string, element: ReactNode) {
     entry,
   );
 }
+
+// Loaded before, so the pages render at once.
+beforeAll(() => loadDialogues(1));
 
 it('runs a part practice and remembers a passing grade', () => {
   renderPage(
