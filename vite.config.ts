@@ -137,7 +137,9 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               cacheName: 'art',
-              expiration: { maxEntries: 150 },
+              // Well above the number of pictures: a changed one is cached under a new
+              // name next to the old, and past the limit the oldest are dropped.
+              expiration: { maxEntries: 300, purgeOnQuotaError: true },
             },
           },
           {
