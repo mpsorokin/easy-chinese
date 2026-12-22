@@ -1,1 +1,2 @@
-export const reminderHours = [8, 10, 12, 14, 16, 18, 20] as const;
+// Also in private.due_slot (supabase/migrations/*_reminders.sql), which sends them.
+export const reminderHours = [8, 20] as const;

@@ -1,19 +1,36 @@
-// Imported by the generated Workbox service worker. Push carries no study data.
+// Imported by the generated Workbox service worker. A push says only which reminder it is.
+const PRACTICE = 'easy-chinese-practice';
+const TEST = 'easy-chinese-test';
+
+function isTest(event) {
+  try {
+    return event.data?.json().kind === 'test';
+  } catch {
+    return false;
+  }
+}
+
 self.addEventListener('push', (event) => {
+  const test = isTest(event);
   const hour = new Date().getHours();
   const greeting = hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好';
   event.waitUntil(
-    self.registration.showNotification(greeting + ' · Easy Chinese', {
-      body: '复习一下吧！Time for a quick review of your exercises.',
-      icon: new URL('pwa-192x192.png', self.registration.scope).href,
-      tag: 'easy-chinese-practice',
-      renotify: true,
-    }),
+    self.registration.showNotification(
+      test ? 'Easy Chinese' : greeting + ' · Easy Chinese',
+      {
+        body: test
+          ? 'test notification'
+          : '复习一下吧！Time to do your exercises.',
+        icon: new URL('pwa-192x192.png', self.registration.scope).href,
+        tag: test ? TEST : PRACTICE,
+        renotify: true,
+      },
+    ),
   );
 });
 
 self.addEventListener('notificationclick', (event) => {
-  if (event.notification.tag !== 'easy-chinese-practice') return;
+  if (![PRACTICE, TEST].includes(event.notification.tag)) return;
   event.notification.close();
   const home = self.registration.scope;
   event.waitUntil(

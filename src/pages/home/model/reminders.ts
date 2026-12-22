@@ -1,32 +1,45 @@
+import { hasAccounts, loadSupabase } from '@/shared/api/index.ts';
 import { reminderHours } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { downloadFile, isRecord } from '@/shared/lib/index.ts';
 
-const url = import.meta.env.VITE_REMINDER_URL as string | undefined;
+const vapidKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
 export const hasSender =
-  !!url && import.meta.env.PROD && globalThis.isSecureContext;
+  hasAccounts &&
+  !!vapidKey &&
+  import.meta.env.PROD &&
+  globalThis.isSecureContext;
 export type ReminderState = { daily: boolean; testAt: number };
 export type Action = 'status' | 'enable' | 'disable' | 'test';
 const copy = t.reminders;
 
-async function post(data: object) {
-  const res = await fetch(url!, {
-    method: 'POST',
-    credentials: 'omit',
-    signal: AbortSignal.timeout(12_000),
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  });
-  if (!res.ok) throw new Error(copy.offline);
-  const result: unknown = await res.json();
-  if (!isRecord(result)) throw new Error(copy.offline);
-  return result;
+async function call(name: string, args: object): Promise<ReminderState> {
+  const supabase = await loadSupabase();
+  const result = await supabase
+    .rpc(name, args)
+    .abortSignal(AbortSignal.timeout(12_000));
+  const state: unknown = result.data;
+  if (result.error || !isRecord(state) || typeof state.daily !== 'boolean')
+    throw new Error(copy.offline);
+  const testAt =
+    typeof state.testAt === 'string' ? Date.parse(state.testAt) || 0 : 0;
+  return { daily: state.daily, testAt };
+}
+
+// A subscription made with another server key can never be sent to.
+function madeWith(subscription: PushSubscription, key: string) {
+  const used = subscription.options?.applicationServerKey;
+  if (!used) return true;
+  const base64 = btoa(String.fromCharCode(...new Uint8Array(used)));
+  return (
+    base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') === key
+  );
 }
 
 export async function changeReminders(action: Action): Promise<ReminderState> {
   const off = { daily: false, testAt: 0 };
   if (
-    !url ||
+    !vapidKey ||
     !window.isSecureContext ||
     !('serviceWorker' in navigator) ||
     !('Notification' in window) ||
@@ -52,26 +65,34 @@ export async function changeReminders(action: Action): Promise<ReminderState> {
   }
   const manager = registration.pushManager;
   let subscription = await manager.getSubscription();
+  if (subscription && !madeWith(subscription, vapidKey)) {
+    await subscription.unsubscribe();
+    subscription = null;
+  }
   if (!subscription) {
     if (action === 'status' || action === 'disable') return off;
-    const { publicKey } = await post({ action: 'key' });
-    if (typeof publicKey !== 'string') throw new Error(copy.offline);
     subscription = await manager.subscribe({
       userVisibleOnly: true,
-      applicationServerKey: publicKey,
+      applicationServerKey: vapidKey,
     });
   }
-  const { daily, testAt } = await post({
-    action,
-    endpoint: subscription.endpoint,
-    zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  const device = {
+    p_endpoint: subscription.endpoint,
+    p_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  };
+  if (action === 'status') return call('reminder_state', device);
+  if (action === 'disable') return call('disable_reminders', device);
+  // The test goes to every device with reminders on, so it turns them on here too.
+  const { p256dh, auth } = subscription.toJSON().keys ?? {};
+  const state = await call('enable_reminders', {
+    ...device,
+    p_p256dh: p256dh,
+    p_auth: auth,
   });
-  if (typeof daily !== 'boolean' || typeof testAt !== 'number')
-    throw new Error(copy.offline);
-  return { daily, testAt };
+  return action === 'test' ? call('schedule_test_reminder', device) : state;
 }
 
-// No server on static hosting. Floating calendar times follow the phone's clock.
+// For a build without a sender. Floating calendar times follow the phone's clock.
 const pad = (n: number) => String(n).padStart(2, '0');
 const local = (d: Date) =>
   String(d.getFullYear()) +
@@ -106,12 +127,12 @@ export function calendarText(test: boolean, now: Date, home: string) {
       'DURATION:PT5M',
       ...(test ? [] : ['RRULE:FREQ=DAILY']),
       'TRANSP:TRANSPARENT',
-      'SUMMARY:' + copy.calendarTitle,
+      'SUMMARY:' + (test ? copy.testTitle : copy.calendarTitle),
       'URL:' + home,
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
       'TRIGGER:PT0S',
-      'DESCRIPTION:' + copy.calendarBody,
+      'DESCRIPTION:' + (test ? copy.testTitle : copy.calendarBody),
       'END:VALARM',
       'END:VEVENT',
     ]),

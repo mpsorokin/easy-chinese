@@ -51,48 +51,49 @@ explains how to add the app from the Share menu.
 
 ### Practice reminders
 
-Home offers a daily schedule at 08:00, 10:00, 12:00, 14:00, 16:00, 18:00 and
-20:00 in the phone's time zone. **notify in 5m** schedules one independent test.
+Home has a switch for two reminders a day, at 08:00 and 20:00 in the device's time zone.
+**notify in 5m** sends one "test notification" to every device that has reminders on, whoever
+pressed it, and turns them on for the device it was pressed on. Only one test waits at a time.
 
-**Static build.** With no `VITE_REMINDER_URL`, the buttons create calendar files.
-Open the file and save all seven recurring events once, or save the single test
-event before it starts. Check that the calendar app keeps the alert at the start
-of each event. Manage or remove those events in Calendar. Importing the same
-schedule twice can create duplicates.
+The reminders are Web Push messages sent from Supabase, so no computer has to stay on. A cron
+job in the database looks for due reminders every minute and calls the Edge Function
+`send-reminders`. Devices are kept in `push_devices`; one is removed when its push service
+reports it gone. No lesson data is sent.
 
-**Web Push.** Run one persistent sender with `npm run reminders`. It listens on
-`127.0.0.1:8787` by default. For local testing, keep it running and use another
-PowerShell terminal for the PWA build.
+Everybody has to turn reminders on once per device, because browsers ask for permission. On
+iPhone the app must be on the Home Screen and opened from there. Delivery can be delayed by
+connectivity and device settings.
 
-```powershell
-$env:VITE_REMINDER_URL = 'http://127.0.0.1:8787/reminders'
-npm run build
-npm run preview -- --port 4173 --strictPort
-```
+Without `VITE_VAPID_PUBLIC_KEY`, without accounts, and in `npm run dev`, the buttons create
+calendar files instead.
 
-Open `http://localhost:4173`. Use the production preview for the service worker.
-On a phone use HTTPS for both the app and sender. The LAN HTTP dev URL only
-supports the calendar version.
+To set it up:
 
-1. Set `APP_ORIGIN` on the sender to the app origin, e.g. `https://example.github.io`
-   without the repository path. Restart the sender. Proxy `POST` and `OPTIONS` on
-   an HTTPS endpoint to its `/reminders` route. Limit requests at the proxy.
-   This is a small personal service with no account authentication.
-2. Set `VITE_REMINDER_URL` to the full public HTTPS endpoint before building.
-   For Pages, the workflow reads the repository variable of that name. Pages
-   hosts the frontend only. Keep the sender online, including when the app is closed.
-3. On iPhone, add the app to the Home Screen, open it from there, tap the
-   daily switch or the test button and allow notifications. The switch is
-   per device. Open Home after changing time zones to update the schedule.
-   Turning off daily reminders leaves a pending test intact.
+1. Run `supabase/migrations/20261223120000_reminders.sql` in the project's SQL Editor, then
+   save the project's address there: `select vault.create_secret('https://your-project-ref.supabase.co', 'project_url');`
+2. Make the signing keys with `npx web-push generate-vapid-keys` and put them in
+   `supabase/functions/.env` (not tracked). Keep them: with new keys everybody has to turn
+   reminders on again.
 
-The sender stores its private signing key and device endpoints in
-`~/.easy-chinese/reminders.sqlite`. Keep this directory private and persistent.
-`REMINDER_DIR` and `PORT` override the defaults. No lesson data is transmitted.
-A subscription is dropped when its push service reports it gone, or refuses it for three days
-of reminders in a row. The person can then turn reminders on again.
-Delivery can be delayed by connectivity and device settings. Run
-`npm run test:reminders` to check the schedule without sending live pushes.
+   ```
+   VITE_VAPID_PUBLIC_KEY=...
+   VAPID_PRIVATE_KEY=...
+   VAPID_SUBJECT=https://address-of-the-app/
+   ```
+
+3. Send the keys and the function to the project:
+
+   ```bash
+   npx supabase login
+   npx supabase secrets set --env-file supabase/functions/.env --project-ref your-project-ref
+   npx supabase functions deploy send-reminders --use-api --project-ref your-project-ref
+   ```
+
+4. Set `VITE_VAPID_PUBLIC_KEY` in `.env.local` and as a GitHub Actions variable, and deploy.
+
+If nothing arrives, look at the function's logs in the dashboard, then at
+`select * from cron.job_run_details order by start_time desc limit 5;` and
+`select * from net._http_response order by created desc limit 5;`.
 
 ### Accounts
 

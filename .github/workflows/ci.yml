@@ -41,10 +41,11 @@ jobs:
       - name: Build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          VITE_REMINDER_URL: ${{ vars.VITE_REMINDER_URL }}
-          # Both are public. Without them the site has no accounts.
+          # All three are public. Without the first two the site has no accounts, without the
+          # third the reminder buttons create calendar files.
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_VAPID_PUBLIC_KEY: ${{ vars.VITE_VAPID_PUBLIC_KEY }}
         run: |
           # configure-pages returns "/easy-chinese" (no trailing slash), nothing off main.
           # Vite preserves that exact base in import.meta.env.BASE_URL.

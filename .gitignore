@@ -17,3 +17,6 @@ _ux_research/
 # Local keys; only the empty template is tracked
 .env*
 !.env.example
+
+# Supabase CLI state
+supabase/.temp/

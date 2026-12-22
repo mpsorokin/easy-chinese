@@ -1,0 +1,6 @@
+project_id = "easy-chinese"
+
+# Called by the database's cron job, which has no user token. A call sends only what is
+# already due, and each reminder once, so a stranger's call can do nothing extra.
+[functions.send-reminders]
+verify_jwt = false
