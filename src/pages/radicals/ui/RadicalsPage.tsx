@@ -173,20 +173,10 @@ function RadicalView({ r }: { r: Radical }) {
         radical={r}
         back={{ to: radicalsPath, children: t.radicals }}
       >
-        <div className="radical-study">
-          <Link
-            className="radical-btn radical-primary"
-            to={radicalCardsPath(r.id)}
-          >
-            <WriteIcon name="layers" />
-            {t.radicalCards.title}
-            <WriteIcon name="arrow" />
-          </Link>
-          <div className="radical-progress">
-            <Meter value={done} max={total} />
-            {t.radicalExercisesDone(done, total)}{' '}
-            {medal && <MedalBadge medal={medal} />}
-          </div>
+        <div className="radical-progress">
+          <Meter value={done} max={total} />
+          {t.radicalExercisesDone(done, total)}{' '}
+          {medal && <MedalBadge medal={medal} />}
         </div>
       </RadicalHeader>
       <section>

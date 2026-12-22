@@ -271,18 +271,8 @@ html:has(.radicals-page):not([data-theme='dark']) {
   font: 1.35em/1 var(--r-hanzi);
 }
 
-.radical-study,
-.radical-section-head {
-  display: flex;
-  align-items: center;
-  gap: clamp(8px, 2vw, 24px);
-}
-
-.radical-study {
-  margin-top: 8px;
-}
-
 .radical-progress {
+  margin-top: 8px;
   width: clamp(132px, 16vw, 208px);
   font-size: 15px;
 }
@@ -292,7 +282,10 @@ html:has(.radicals-page):not([data-theme='dark']) {
 }
 
 .radical-section-head {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: clamp(8px, 2vw, 24px);
   margin-bottom: 12px;
 }
 
@@ -408,18 +401,11 @@ html:has(.radicals-page):not([data-theme='dark']) {
     background-position: 92% center;
   }
 
-  .radical-study {
-    width: 100%;
-    gap: 12px;
-  }
-
   /* Over the hero picture now, so it gets a backing of the hero colour. */
   .radical-progress {
-    flex: 1;
-    width: auto;
-    min-width: 0;
-    max-width: 160px;
+    width: 160px;
     padding: 6px 9px;
+    margin-left: -9px; /* its bar lines up with the text above */
     border-radius: 10px;
     background: color-mix(in srgb, var(--r-hero) 92%, transparent);
     font-size: 13px;
@@ -480,8 +466,7 @@ html:has(.radicals-page):not([data-theme='dark']) {
 
 /* Small phones: the buttons drop their decorative icons to keep to one line. */
 @media (width <= 420px) {
-  .radical-misses .write-icon-chevron,
-  .radical-study .write-icon-arrow {
+  .radical-misses .write-icon-chevron {
     display: none;
   }
 
@@ -499,15 +484,6 @@ html:has(.radicals-page):not([data-theme='dark']) {
 @media (width <= 370px) {
   .radical-misses .write-icon-restart {
     display: none;
-  }
-
-  .radical-study {
-    gap: 4px;
-  }
-
-  .radical-progress {
-    padding: 5px;
-    font-size: 12px;
   }
 
   .radical-screen .radical-section-head h2 {
