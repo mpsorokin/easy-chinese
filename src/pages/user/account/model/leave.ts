@@ -1,5 +1,5 @@
 import { signOut, syncUnsent } from '@/features/account/index.ts';
-import { stopReminders } from '@/features/reminders/index.ts';
+import { stopReminders } from '@/pages/user/account/model/reminders.ts';
 
 // A connection that does not answer must not keep the learner logged in.
 export const LAST_CALLS_MS = 6000;

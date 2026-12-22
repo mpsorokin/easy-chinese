@@ -53,7 +53,7 @@ explains how to add the app from the Share menu.
 
 ### Practice reminders
 
-Home has a switch for two reminders a day, at 08:00 and 20:00 in the device's time zone.
+The account page has a switch for two reminders a day, at 08:00 and 20:00 in the device's time zone.
 **notify in 5m** sends one "test notification" to every device that has reminders on, whoever
 pressed it, and turns them on for the device it was pressed on. Only one test waits at a time.
 
@@ -237,8 +237,6 @@ src/
                             reader toggles; shared by stories and course dialogues
     progress-backup/      — export and import of all learning progress as one file (merged
                             into what is saved), on Stats and My Classes
-    reminders/            — practice reminders of this device: Web Push, or calendar files
-                            in a build without a sender
     word-status/          — mark a word as new / learning / known, and the status legend
     install-app/          — install offer (beforeinstallprompt, iOS Share-menu steps)
     toggle-theme/         — ThemeControl and PageToolbar (back link + theme control)

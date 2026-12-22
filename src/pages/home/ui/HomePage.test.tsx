@@ -57,13 +57,6 @@ it('shows the streak in the header', () => {
   expect(screen.getByText(t.journey.streakDays(2))).toBeTruthy();
 });
 
-it('offers a five-minute test at the bottom of Home', () => {
-  page();
-  const test = screen.getByRole('button', { name: 'notify in 5m' });
-  expect(test.closest('section')?.nextElementSibling).toBeNull();
-  expect(screen.getByText(t.reminders.schedule)).toBeTruthy();
-});
-
 it('asks the theme provider for the other theme', () => {
   const setPreference = vi.fn();
   render(

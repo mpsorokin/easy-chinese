@@ -20,6 +20,7 @@ import {
   wordStats,
 } from '@/widgets/stats/index.ts';
 import { leave } from '@/pages/user/account/model/leave.ts';
+import PracticeReminders from '@/pages/user/account/ui/PracticeReminders.tsx';
 import '@/pages/user/account/ui/account.css';
 
 const hsk1Chars = HSK1_LEVEL.chars.map(({ c }) => c);
@@ -205,6 +206,8 @@ export default function AccountPage() {
           <SyncPanel account={account.id} />
         </section>
       )}
+
+      <PracticeReminders />
 
       <p className="account-version">{t.appVersion(APP_VERSION)}</p>
     </main>

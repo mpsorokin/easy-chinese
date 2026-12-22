@@ -131,6 +131,18 @@ it('sends the last progress and stops the reminders before it logs out', async (
   expect(api.calls[2]).toBe('signOut');
 });
 
+it('has the practice reminders at the bottom, above the version', () => {
+  open();
+  const reminders = screen.getByRole('region', { name: t.reminders.title });
+  expect(
+    within(reminders).getByRole('button', { name: t.reminders.test }),
+  ).toBeTruthy();
+  expect(within(reminders).getByText(t.reminders.schedule)).toBeTruthy();
+  expect(reminders.nextElementSibling?.textContent).toBe(
+    t.appVersion(APP_VERSION),
+  );
+});
+
 it('starts from zero for a new learner', () => {
   open();
   expect(value(t.account.learning, t.account.words)).toBe('0');

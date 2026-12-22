@@ -23,7 +23,6 @@ import {
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { JourneyCard } from '@/widgets/journey/index.ts';
-import PracticeReminders from './PracticeReminders.tsx';
 import '@/pages/home/ui/home.css';
 
 const practice = [
@@ -149,7 +148,6 @@ export default function HomePage() {
         </div>
       </section>
       <InstallCard className="home-panel" />
-      <PracticeReminders />
     </main>
   );
 }

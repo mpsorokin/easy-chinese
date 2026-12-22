@@ -6,7 +6,7 @@ import {
   saveCalendar,
   type ReminderAction,
   type ReminderState,
-} from '@/features/reminders/index.ts';
+} from '@/pages/user/account/model/reminders.ts';
 import { t } from '@/shared/i18n/index.ts';
 
 const copy = t.reminders;
@@ -93,7 +93,10 @@ export default function PracticeReminders() {
             )
           : '');
   return (
-    <section className="home-panel home-reminders" aria-label={copy.title}>
+    <section
+      className="account-panel account-reminders"
+      aria-label={copy.title}
+    >
       <svg
         className="reminder-bell"
         aria-hidden="true"
