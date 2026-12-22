@@ -246,6 +246,17 @@ html:has(.auth-page):not([data-theme='dark']) {
   text-underline-offset: 3px;
 }
 
+.auth-backup {
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--warm-edge);
+  text-align: center;
+}
+
+.auth-backup .progress-backup-actions {
+  justify-content: center;
+}
+
 @media (width >= 760px) {
   .auth-card {
     min-height: 600px;

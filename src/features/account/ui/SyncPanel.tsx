@@ -2,25 +2,19 @@ import { useState } from 'react';
 import {
   syncNow,
   useLastSync,
-  type SyncResult,
+  useSyncStatus,
 } from '@/features/account/model/sync.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { formatDateTime } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/features/account/ui/syncPanel.css';
 
-// Syncs by hand, and says when `account` was last synced on this device (local time).
+// Syncs by hand (autoSync.ts does it by itself), and says when `account` was last synced on this device (local time).
 export default function SyncPanel({ account }: { account: string }) {
   const last = useLastSync(account);
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<SyncResult>();
-
-  const sync = async () => {
-    setBusy(true);
-    setResult(undefined);
-    setResult(await syncNow());
-    setBusy(false);
-  };
+  const { busy, result } = useSyncStatus();
+  // A sync that ran by itself is mentioned only when something went wrong.
+  const [asked, setAsked] = useState(false);
 
   return (
     <div className="sync-panel">
@@ -30,7 +24,8 @@ export default function SyncPanel({ account }: { account: string }) {
         className="accent-pill"
         aria-disabled={busy}
         onClick={() => {
-          if (!busy) void sync();
+          setAsked(true);
+          if (!busy) void syncNow();
         }}
       >
         <WriteIcon name="restart" />
@@ -49,7 +44,7 @@ export default function SyncPanel({ account }: { account: string }) {
         )}
       </p>
       <p className="sync-result" role="status">
-        {result && t.sync.results[result]}
+        {result && (asked || result !== 'ok') && t.sync.results[result]}
       </p>
     </div>
   );

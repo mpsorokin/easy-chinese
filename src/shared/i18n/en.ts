@@ -236,7 +236,8 @@ export const t = {
   },
   sync: {
     title: 'Sync',
-    description: 'Merges the progress on this device with your account.',
+    description:
+      'Your progress is synced with your account after every exercise.',
     now: 'Sync now',
     running: 'Syncing…',
     last: 'Last sync on this device:',
@@ -371,6 +372,8 @@ export const t = {
     import: 'Import progress',
     description:
       'Save all your progress to a file or move it to another device. Import adds the file to what is here and keeps the best results.',
+    exportOnly:
+      'Your progress stays in this browser. You can save it to a file without logging in.',
     exported: 'Progress exported.',
     exportFailed: 'Could not export progress. Please check browser storage.',
     imported: 'Progress imported and combined with what was here.',

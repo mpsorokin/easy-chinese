@@ -1,6 +1,7 @@
 // Merges the progress on this device with the account's copy. The device stays the main
 // store; the server only refuses a write over a version the device has not seen, and every
 // merge rule is the app's own (mergeProgress, mergeWordMarks).
+import { useSyncExternalStore } from 'react';
 import { mergeProgress, progressValue } from '@/entities/practice/index.ts';
 import { mergeWordMarks, wordMarksValue } from '@/entities/vocabulary/index.ts';
 import { fromDocs, hashDoc, toDocs } from '@/features/account/model/docs.ts';
@@ -55,6 +56,20 @@ export function useLastSync(account: string | undefined): number | undefined {
   return owner === account ? lastSyncAt : undefined;
 }
 
+// The same, for code outside components.
+export function lastSyncOf(account: string): number | undefined {
+  const { owner, lastSyncAt } = state.get();
+  return owner === account ? lastSyncAt : undefined;
+}
+
+// The documents on this device that differ from what was last exchanged.
+const changedDocs = (known: SyncState['docs']) =>
+  Object.entries(toDocs(progressValue.get(), wordMarksValue.get()))
+    .map(([doc, value]) => ({ doc, value, hash: hashDoc(value) }))
+    .filter(({ doc, hash }) => hash !== known[doc]?.hash);
+
+export const hasUnsent = () => changedDocs(state.get().docs).length > 0;
+
 type ServerDoc = {
   doc: string;
   version: number;
@@ -98,11 +113,7 @@ async function exchange(): Promise<SyncResult> {
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
     const known = state.get().docs;
-    const changed = Object.entries(
-      toDocs(progressValue.get(), wordMarksValue.get()),
-    )
-      .map(([doc, value]) => ({ doc, value, hash: hashDoc(value) }))
-      .filter(({ doc, hash }) => hash !== known[doc]?.hash);
+    const changed = changedDocs(known);
     const sent = changed.filter(
       ({ value }) =>
         new TextEncoder().encode(JSON.stringify(value)).length <= MAX_BYTES,
@@ -168,9 +179,33 @@ async function exchange(): Promise<SyncResult> {
   return 'other';
 }
 
+// The sync running now and how the last one ended, started by hand or by itself.
+type Status = { busy: boolean; result?: SyncResult };
+let status: Status = { busy: false };
+let running = 0;
+const watchers = new Set<() => void>();
+function setStatus(next: Status) {
+  status = next;
+  watchers.forEach((watcher) => watcher());
+}
+function watch(watcher: () => void) {
+  watchers.add(watcher);
+  return () => watchers.delete(watcher);
+}
+export const useSyncStatus = () => useSyncExternalStore(watch, () => status);
+
+export async function syncNow(): Promise<SyncResult> {
+  running++;
+  setStatus({ busy: true });
+  const result = await exchangeAlone();
+  running--;
+  setStatus({ busy: running > 0, result });
+  return result;
+}
+
 // One tab at a time. Locks need https; without them (a phone on the dev server) the
 // server's version check still protects the account's copy.
-export async function syncNow(): Promise<SyncResult> {
+async function exchangeAlone(): Promise<SyncResult> {
   try {
     const locks = (navigator as Partial<Navigator>).locks;
     return await (locks

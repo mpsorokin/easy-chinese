@@ -14,6 +14,7 @@ import type {
   RoundResult,
   PracticeKind,
 } from '@/entities/practice/model/progress.ts';
+import { announceFinished } from '@/entities/practice/model/finished.ts';
 import {
   markItemReviewed,
   recordMistake,
@@ -40,6 +41,7 @@ export function useProgress() {
 // A character finished in the copybook.
 export function saveAttempt(r: AttemptResult) {
   updateProgress((p) => logActivity(recordAttempt(p, r), r.at, { chars: 1 }));
+  announceFinished('item');
 }
 
 // The grade and stars (0 to 5) of a lesson, course part or radical exercise.
@@ -100,6 +102,7 @@ export function saveStep(key: string, grade: Grade) {
 export function saveStoryRead(key: string) {
   const now = Date.now();
   updateProgress((p) => logActivity(recordJourney(p, key, 3, now), now));
+  announceFinished('round');
 }
 
 // One item of a mistakes pile worked through: all its pending entries close.
@@ -111,6 +114,7 @@ export function saveItemReviewed(scope: string, item: string) {
       ? progress
       : { ...progress, mistakes };
   });
+  announceFinished('item');
 }
 
 // The best score of a class or story practice round.

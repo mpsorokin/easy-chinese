@@ -7,8 +7,13 @@ import { downloadFile, localDate } from '@/shared/lib/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import '@/features/progress-backup/ui/progressBackup.css';
 
-// Saves all learning progress to a file, or merges such a file into it.
-export default function ProgressBackup() {
+// Saves all learning progress to a file, or merges such a file into it. With `exportOnly` it
+// only saves: the login page offers that to people who are logged out.
+export default function ProgressBackup({
+  exportOnly = false,
+}: {
+  exportOnly?: boolean;
+}) {
   const input = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
 
@@ -42,18 +47,22 @@ export default function ProgressBackup() {
         <button type="button" onClick={download}>
           {t.backup.export}
         </button>
-        <button type="button" onClick={() => input.current?.click()}>
-          {t.backup.import}
-        </button>
-        <input
-          ref={input}
-          type="file"
-          accept=".json,application/json"
-          hidden
-          onChange={(event) => void upload(event.target.files?.[0])}
-        />
+        {!exportOnly && (
+          <>
+            <button type="button" onClick={() => input.current?.click()}>
+              {t.backup.import}
+            </button>
+            <input
+              ref={input}
+              type="file"
+              accept=".json,application/json"
+              hidden
+              onChange={(event) => void upload(event.target.files?.[0])}
+            />
+          </>
+        )}
       </div>
-      <p>{t.backup.description}</p>
+      <p>{exportOnly ? t.backup.exportOnly : t.backup.description}</p>
       {message && <p role="status">{message}</p>}
     </div>
   );

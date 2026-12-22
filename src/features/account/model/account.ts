@@ -39,7 +39,7 @@ let seen: string | null = null;
 let account: Account | undefined;
 
 // The same object until the stored session changes, as useSyncExternalStore needs.
-function getAccount(): Account | undefined {
+export function getAccount(): Account | undefined {
   if (!hasAccounts) return undefined;
   const raw = readSession();
   if (raw !== seen) {
@@ -52,7 +52,9 @@ function getAccount(): Account | undefined {
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((listener) => listener());
 
-function subscribe(listener: () => void) {
+// Calls the listener after signing in or out, here or in another tab; it may also be called
+// when nothing changed.
+export function subscribeAccount(listener: () => void) {
   listeners.add(listener);
   // Signed in or out in another tab.
   window.addEventListener('storage', listener);
@@ -63,7 +65,8 @@ function subscribe(listener: () => void) {
 }
 
 // The signed-in account, or undefined for a guest. Works offline and makes no requests.
-export const useAccount = () => useSyncExternalStore(subscribe, getAccount);
+export const useAccount = () =>
+  useSyncExternalStore(subscribeAccount, getAccount);
 
 export async function signIn(
   email: string,

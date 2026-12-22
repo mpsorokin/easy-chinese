@@ -2,6 +2,7 @@
 // review boxes (SRS), streak, mistakes) and unfinished rounds. The questions themselves
 // come from entities/exercise.
 export * from './model/daily.ts';
+export * from './model/finished.ts';
 export * from './model/grading.ts';
 export * from './model/medals.ts';
 export * from './model/progress.ts';

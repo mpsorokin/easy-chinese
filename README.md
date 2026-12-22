@@ -98,8 +98,10 @@ Delivery can be delayed by connectivity and device settings. Run
 
 Accounts are optional and live in Supabase. The owner creates them in the dashboard
 (Authentication > Users); sign-ups are closed, and the
-register form only waits and reports an error. Learning progress is kept on the device;
-**Sync now** on the account page merges it with the account's copy.
+register form only waits and reports an error. Learning progress is kept on the device
+and merged with the account's copy after every finished exercise, when the app is opened,
+hidden or back online, and with **Sync now** on the account page. Logged out, only the
+export of the progress on the device is left, on the login page.
 
 1. Run the SQL in `supabase/migrations/` in the project's SQL Editor.
 2. Copy `.env.example` to `.env.local` and fill it in. For the published site, set

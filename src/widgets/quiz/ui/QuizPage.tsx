@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import {
+  announceFinished,
   clearQuiz,
   loadQuiz,
   saveQuiz,
@@ -181,6 +182,7 @@ export default function QuizPage({
             ...result,
             ...(ms !== undefined && { seconds: Math.round(ms / 1000) }),
           });
+          announceFinished('round');
         }}
         onAnswer={(question, outcome, index) =>
           saveQuizAnswer(

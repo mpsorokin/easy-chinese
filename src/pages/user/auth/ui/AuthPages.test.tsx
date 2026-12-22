@@ -85,6 +85,12 @@ it('says that accounts are not available in a build without them', () => {
   expect(api.signInWithPassword).not.toHaveBeenCalled();
 });
 
+it('offers a logged-out learner only the export of the progress', () => {
+  renderRoute([{ path: loginPath, element: <LoginPage /> }], loginPath);
+  expect(screen.getByRole('button', { name: t.backup.export })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: t.backup.import })).toBeNull();
+});
+
 it('shows and hides the password', () => {
   renderRoute([{ path: loginPath, element: <LoginPage /> }], loginPath);
   const password = screen.getByLabelText(t.auth.password);

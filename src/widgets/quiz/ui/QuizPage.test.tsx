@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { loadQuiz, saveQuiz } from '@/entities/practice/index.ts';
+import { loadQuiz, onFinished, saveQuiz } from '@/entities/practice/index.ts';
 import type { Question } from '@/entities/exercise/model/exercises.ts';
 import { t } from '@/shared/i18n/en.ts';
 import QuizPage from '@/widgets/quiz/ui/QuizPage.tsx';
@@ -116,6 +116,18 @@ it('times a round from start to finish, only while it is on screen', () => {
   });
   cleanup();
   expect(loadQuiz('test')).toBeUndefined();
+});
+
+it('announces a finished round once, after its results are saved', () => {
+  const events: string[] = [];
+  const stop = onFinished((what) => events.push(what));
+  renderQuiz(() => events.push('saved'));
+  answerFirst();
+  answerFirst();
+  expect(events).toEqual([]);
+  answerFirst();
+  expect(events).toEqual(['saved', 'round']);
+  stop();
 });
 
 it('starts the time over with Reset lesson', () => {

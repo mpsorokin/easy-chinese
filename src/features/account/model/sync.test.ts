@@ -2,7 +2,18 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import {
   emptyProgress,
+  courseLessonKey,
+  journeyKey,
+  lessonKey,
+  practiceKey,
   progressValue,
+  saveAttempt,
+  saveExercise,
+  saveItemReviewed,
+  savePractice,
+  saveQuizAnswer,
+  saveStep,
+  saveStoryRead,
   srsAnswer,
   addDay,
   dayKey,
@@ -10,6 +21,8 @@ import {
   type Progress,
 } from '@/entities/practice/index.ts';
 import { addAttempt } from '@/entities/practice/model/charAttempts.ts';
+import { RADICALS, radicalKey } from '@/entities/radical/index.ts';
+import { readingStories } from '@/entities/story/index.ts';
 import {
   setWordStatus,
   wordMarksValue,
@@ -18,6 +31,7 @@ import {
 } from '@/entities/vocabulary/index.ts';
 import { hashDoc, toDocs, fromDocs } from '@/features/account/model/docs.ts';
 import { syncNow } from '@/features/account/model/sync.ts';
+import { CLASS_WRITING } from '@/shared/config/index.ts';
 import { _resetStoredValues } from '@/shared/lib/storage.ts';
 
 type Row = { version: number; schema: number; data: unknown };
@@ -133,6 +147,125 @@ it('carries progress to a second device and then has nothing to send', async () 
   expect(await syncNow()).toBe('ok');
   expect(calls.at(-1)!.changes).toEqual([]);
 });
+
+// Every kind of practice, saved by the functions its pages use.
+const question = {
+  kind: 'choice',
+  prompt: '你',
+  options: ['a', 'b'],
+  answer: 0,
+  reveal: '你',
+  item: '你',
+} as const;
+const wrong = (id: string, source: string | undefined) =>
+  saveQuizAnswer(
+    { ...question, options: ['a', 'b'] },
+    id,
+    source,
+    'wrong',
+    true,
+  );
+const practice: [string, string, () => void][] = [
+  [
+    'a copybook character',
+    'hsk',
+    () =>
+      saveAttempt({
+        char: '你',
+        mode: 'copybook',
+        grade: 3,
+        mistakes: 0,
+        at: Date.now(),
+      }),
+  ],
+  [
+    'an HSK topic',
+    'hsk',
+    () => saveExercise(lessonKey('1', 3), 'meaning', 3, 5),
+  ],
+  [
+    'an HSK lesson part',
+    'hsk',
+    () => saveExercise(courseLessonKey('1', 3, 2), 'meaning', 2, 3),
+  ],
+  ['HSK dialogues', 'hsk', () => saveStoryRead(journeyKey('1', 3, 'story'))],
+  [
+    'a journey round',
+    'hsk',
+    () => saveStep(journeyKey('1', 3, 'practice', 2), 3),
+  ],
+  [
+    'a journey checkpoint',
+    'hsk',
+    () => saveStep(journeyKey('1', 3, 'checkpoint'), 3),
+  ],
+  ['a journey review', 'hsk', () => wrong('review:0', undefined)],
+  [
+    'a class round',
+    'class:3',
+    () =>
+      savePractice('class', practiceKey(3, 'zh-en', 1), 4, {
+        right: 8,
+        total: 10,
+      }),
+  ],
+  [
+    'class writing',
+    'class:4',
+    () =>
+      savePractice('class', practiceKey(4, CLASS_WRITING, 1), 4, {
+        right: 8,
+        total: 10,
+      }),
+  ],
+  ['a class mistake', 'class:5', () => wrong('c:0', 'class:5:zh-en:1')],
+  ...readingStories.flatMap(({ id }): [string, string, () => void][] => [
+    [
+      `the story ${id}`,
+      `story:${id}`,
+      () => savePractice('story', practiceKey(id, 'zh-en', 1), 4),
+    ],
+    [
+      `a mistake in ${id}`,
+      `story:${id}`,
+      () => wrong('s:0', `story:${id}:zh-en:1`),
+    ],
+  ]),
+  ...RADICALS.flatMap(({ id }): [string, string, () => void][] => [
+    [
+      `the radical ${id}`,
+      'hsk',
+      () => saveExercise(radicalKey(id), 'meaning', 3, 5),
+    ],
+    [
+      `a mistake in ${id}`,
+      `radical:${id}`,
+      () => {
+        wrong('r:0', `${radicalKey(id)}:meaning`);
+        saveItemReviewed(radicalKey(id), '你');
+      },
+    ],
+  ]),
+  ['a word status', 'words', () => setWordStatus('电脑', 'known')],
+];
+
+it.each(practice)(
+  'carries %s to another device in %s',
+  async (_, doc, save) => {
+    const use = devices(2);
+    save();
+    const saved = { ...progressValue.get() };
+    delete saved.lastClassPractice; // stays on the device
+    const words = wordMarksValue.get();
+    expect(await syncNow()).toBe('ok');
+    expect([...rows.keys()]).toContain(doc);
+
+    use(1);
+    expect(await syncNow()).toBe('ok');
+    expect(progressValue.get()).toEqual(saved);
+    expect(wordMarksValue.get()).toEqual(words);
+  },
+);
 
 it('keeps an answer given while a sync is on its way', async () => {
   setWordStatus('电脑', 'known');

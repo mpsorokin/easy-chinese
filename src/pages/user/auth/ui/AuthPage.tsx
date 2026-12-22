@@ -21,6 +21,7 @@ export default function AuthPage({
   switchTo,
   onSubmit,
   children,
+  footer,
 }: {
   kind: 'login' | 'register';
   phrase: string;
@@ -28,6 +29,7 @@ export default function AuthPage({
   switchTo: string;
   onSubmit: (form: FormData) => Promise<string | undefined>; // what went wrong, if anything
   children: ReactNode; // the form's fields
+  footer?: ReactNode;
 }) {
   const text = t.auth[kind];
   const account = useAccount();
@@ -100,6 +102,7 @@ export default function AuthPage({
               {text.switchLink}
             </Link>
           </p>
+          {footer}
         </div>
       </div>
     </main>
