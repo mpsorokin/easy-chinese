@@ -147,7 +147,7 @@ export const router = createBrowserRouter(
           lazy: page(classTranslation, 'ClassWritingPage'),
         },
         {
-          path: 'my-classes/:lesson/cards',
+          path: 'my-classes/:lesson/cards/:part?',
           lazy: page(classTranslation, 'ClassCardsPage'),
         },
         { path: 'write/:level?', lazy: page(copybook) },

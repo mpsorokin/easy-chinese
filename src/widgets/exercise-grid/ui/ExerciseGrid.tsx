@@ -80,20 +80,6 @@ export function MistakesLink({ to, count }: { to: string; count: number }) {
   );
 }
 
-// The link to the flashcards of a lesson's words.
-export function CardsLink({ to, count }: { to: string; count: number }) {
-  return (
-    <Link className="class-action class-action-row" to={to}>
-      <span className="class-action-icon">
-        <WriteIcon name="layers" />
-      </span>
-      <span className="class-action-title">{t.radicalCards.title}</span>
-      <span className="class-action-count">{t.lessonWords(count)}</span>
-      <WriteIcon name="chevron" />
-    </Link>
-  );
-}
-
 // Tiles to a row on a wide screen, by how many there are: 5 in one row, 6 as two rows of 3.
 // Any other count goes 4 to a row.
 const ROW_LAYOUTS: Partial<Record<number, string>> = { 5: 'five', 6: 'three' };

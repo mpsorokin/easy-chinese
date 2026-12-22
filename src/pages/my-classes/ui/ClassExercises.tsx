@@ -6,15 +6,12 @@ import {
   useProgress,
 } from '@/entities/practice/index.ts';
 import {
+  classTranslationParts,
   classTranslationWords,
   type ClassLesson,
 } from '@/entities/class-lesson/index.ts';
 import { classPracticePlan } from '@/features/journey/index.ts';
-import {
-  CardsLink,
-  ExerciseGrid,
-  practiceTiles,
-} from '@/widgets/exercise-grid/index.ts';
+import { ExerciseGrid, practiceTiles } from '@/widgets/exercise-grid/index.ts';
 
 export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
   const { progress } = useProgress();
@@ -28,15 +25,17 @@ export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
       <header className="class-section-head">
         <h2 id="class-exercises-title">{t.exercisesLabel}</h2>
       </header>
-      <CardsLink
-        to={classCardsPath(lesson.id)}
-        count={classTranslationWords(lesson).length}
-      />
       <ExerciseGrid
-        columns={plan.modes.length}
+        columns={plan.modes.length + 1}
         tiles={practiceTiles({
           ...plan,
           results: progress.classPractice ?? {},
+          cards: {
+            path: (part) => classCardsPath(lesson.id, part),
+            words: classTranslationParts(classTranslationWords(lesson)).map(
+              (words) => words.length,
+            ),
+          },
         })}
         mistakes={{
           to: classMistakesPath(lesson.id),

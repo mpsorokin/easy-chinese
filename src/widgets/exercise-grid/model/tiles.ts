@@ -55,35 +55,61 @@ export function practiceTiles<M extends PracticeMode>({
   modes,
   results,
   path,
+  cards,
 }: {
   owner: number | string; // class lesson id or story id
   parts: number;
   modes: readonly M[];
   results: Readonly<Record<string, number>>;
   path: (mode: M, part: number | undefined) => string;
+  // Flashcards as the first tile of each part: their link and how many words each part has.
+  cards?: {
+    path: (part: number | undefined) => string;
+    words: readonly number[];
+  };
 }): ExerciseTile[] {
   const several = parts > 1;
   return Array.from({ length: parts }, (_, index) => index + 1).flatMap(
-    (part) =>
-      modes.map((mode, modeIndex) => {
+    (part) => {
+      const numeral = several ? romanNumeral(part) : undefined;
+      const linkPart = several ? part : undefined;
+      const rounds = modes.map((mode): ExerciseTile => {
         const key = practiceKey(owner, mode, part);
         const title = practiceTitles[mode];
-        const numeral = several ? romanNumeral(part) : undefined;
         return {
           key,
-          to: path(mode, several ? part : undefined),
+          to: path(mode, linkPart),
           title,
           icon: practiceIcons[mode],
           score: results[key] ?? 0,
           numeral,
-          partStart: several && modeIndex === 0,
           label: !numeral
             ? title
             : mode === CLASS_WRITING
               ? t.classWritingPart(numeral)
               : t.classTranslationPart(title, numeral),
         };
-      }),
+      });
+      const title = t.radicalCards.title;
+      const tiles: ExerciseTile[] = cards
+        ? [
+            {
+              key: `${owner}:cards:${part}`,
+              to: cards.path(linkPart),
+              title,
+              icon: 'layers',
+              hint: t.lessonWords(cards.words[part - 1] ?? 0),
+              numeral,
+              label: numeral ? t.classTranslationPart(title, numeral) : title,
+            },
+            ...rounds,
+          ]
+        : rounds;
+      return tiles.map((tile, i) => ({
+        ...tile,
+        partStart: several && i === 0,
+      }));
+    },
   );
 }
 

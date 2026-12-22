@@ -1,4 +1,4 @@
-/* Exercise tiles with 0 to 5 stars, by part, and the Flashcards and Mistakes links: the exercise cards of
+/* Exercise tiles with 0 to 5 stars, by part, and the Mistakes link: the exercise cards of
    every lesson (classes, stories, topics, course parts, radicals).
    A page may set --exercise-muted (hints, stars, counts; --muted by default). */
 .exercise-grid {

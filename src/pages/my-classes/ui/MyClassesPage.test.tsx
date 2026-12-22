@@ -15,6 +15,7 @@ import {
 } from '@/entities/class-lesson/model/classTranslation.ts';
 import { legacyClassMistakes } from '@/entities/practice/index.ts';
 import {
+  classCardsPath,
   classMistakesPath,
   classTranslationPath,
   classWritingPath,
@@ -216,6 +217,13 @@ it('splits the practice of a long class into numbered parts', () => {
     .getAllByRole('link', { name })
     .map((link) => link.getAttribute('href'));
   expect(links).toContain(classTranslationPath(long.id, 'zh-en', parts.length));
+  parts.forEach((words, i) => {
+    const cards = screen.getByRole('link', {
+      name: t.classTranslationPart(t.radicalCards.title, romanNumeral(i + 1)),
+    });
+    expect(cards.getAttribute('href')).toBe(classCardsPath(long.id, i + 1));
+    expect(cards.textContent).toContain(t.lessonWords(words.length));
+  });
 });
 
 it('links to the class queue and shows its pending repetitions', () => {

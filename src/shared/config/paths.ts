@@ -192,8 +192,9 @@ export const CLASS_WRITING = 'write';
 export const classWritingPath = (lesson: number, part?: number) =>
   `${classPath(lesson)}/write${partSuffix(part)}`;
 
-// Flashcards over the words of a class: practice only, no stars.
-export const classCardsPath = (lesson: number) => `${classPath(lesson)}/cards`;
+// Flashcards over the words of a class, by part like the rounds: practice only, no stars.
+export const classCardsPath = (lesson: number, part?: number) =>
+  `${classPath(lesson)}/cards${partSuffix(part)}`;
 
 // Rounds over the words of a class or a story.
 export type PracticeMode =

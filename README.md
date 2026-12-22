@@ -330,7 +330,8 @@ A lesson with more than 20 words is split into parts of equal size (I, II, III).
 of a part asks each of its words once, in random order: Chinese → English, English → Chinese,
 Audio → English (homophones share one question), Writing (each word written four times,
 its characters in turn) and Hanzi → Pinyin. Choice options are drawn anew every round, with
-the right answer at a random place. Tests in `src/entities/class-lesson/model/` check this
+the right answer at a random place. Each part also has Flashcards over the same words, which
+keep no score. Tests in `src/entities/class-lesson/model/` check this
 for every lesson.
 
 Each lesson on the class journey has **Print results**: an A4 PDF with the status of every
