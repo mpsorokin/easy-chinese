@@ -5,7 +5,7 @@ import { readingStory } from '@/entities/story/index.ts';
 import {
   _resetProgressCache,
   getProgress,
-  pendingMistakes,
+  pendingItems,
 } from '@/entities/practice/index.ts';
 import { storyPractice } from '@/features/story-practice/index.ts';
 import { StoryTranslationPage } from './ClassTranslationPage.tsx';
@@ -45,14 +45,9 @@ it('asks the words of one part and keeps a wrong answer with the story only', ()
   )!;
   fireEvent.click(wrong);
   const { mistakes } = getProgress();
-  expect(pendingMistakes(mistakes, 'story:my-new-friend')).toMatchObject([
-    [
-      expect.any(String),
-      { item: word.w, source: 'story:my-new-friend:zh-en:2' },
-    ],
-  ]);
-  expect(pendingMistakes(mistakes, 'story:my-new-classmate')).toEqual([]);
-  expect(pendingMistakes(mistakes, 'class:1')).toEqual([]);
+  expect(pendingItems(mistakes, 'story:my-new-friend')).toEqual([word.w]);
+  expect(pendingItems(mistakes, 'story:my-new-classmate')).toEqual([]);
+  expect(pendingItems(mistakes, 'class:1')).toEqual([]);
 });
 
 it('sends an unknown round to the story menu and a wrong folder to the right one', () => {

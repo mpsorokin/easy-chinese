@@ -9,7 +9,7 @@ import '@/widgets/journey/ui/journeyCard.css';
 export default function JourneyCard({ progress }: { progress: Progress }) {
   const { next, done, total } = useClassJourney(progress);
   if (!total) return null;
-  const title = next ? t.lessonN(next.lesson) : t.classJourneyDone;
+  const title = next ? next.place : t.classJourneyDone;
 
   return (
     <section className="journey-card" aria-labelledby="journey-card-title">

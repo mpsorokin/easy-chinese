@@ -8,7 +8,7 @@ import {
   type ReadingStory,
 } from '@/entities/story/index.ts';
 import {
-  pendingMistakes,
+  pendingEntries,
   storyMistakeSource,
   useProgress,
 } from '@/entities/practice/index.ts';
@@ -109,9 +109,11 @@ export default function StoryMenu({
             })}
             mistakes={{
               to: storyMistakesPath(story),
-              count: pendingMistakes(
+              count: pendingEntries(
                 progress.mistakes,
                 storyMistakeSource(story.id),
+                words,
+                ({ w }) => w,
               ).length,
             }}
           />

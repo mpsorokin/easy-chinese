@@ -2,14 +2,14 @@ import { t } from '@/shared/i18n/index.ts';
 import type { PdfJobState } from '@/shared/pdf/index.ts';
 import { useModalDialog, WriteIcon } from '@/shared/ui/index.ts';
 
-// Asks before printing a lesson's results. A native modal <dialog> (see useModalDialog).
+// Asks before printing the results of a lesson or boss. A native modal <dialog> (see useModalDialog).
 export default function PrintResultsDialog({
-  lesson,
+  name,
   state,
   onConfirm,
   onClose,
 }: {
-  lesson: number;
+  name: string; // of the lesson or boss
   state: PdfJobState;
   onConfirm: () => void;
   onClose: () => void;
@@ -31,7 +31,7 @@ export default function PrintResultsDialog({
         </span>
         <h2 id="cj-print-title">{t.results.dialogTitle}</h2>
         <p id="cj-print-question">{t.results.question}</p>
-        <p className="cj-print-hint">{t.results.hint(lesson)}</p>
+        <p className="cj-print-hint">{t.results.hint(name)}</p>
         {state.status === 'error' && (
           <p className="cj-print-msg cj-print-error" role="alert">
             {t.printError}

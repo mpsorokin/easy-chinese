@@ -2,21 +2,16 @@ import { t } from '@/shared/i18n/index.ts';
 import { classCardsPath, classMistakesPath } from '@/shared/config/index.ts';
 import {
   classMistakeSource,
-  pendingMistakes,
+  pendingEntries,
   useProgress,
 } from '@/entities/practice/index.ts';
-import {
-  classTranslationParts,
-  classTranslationWords,
-  type ClassLesson,
-} from '@/entities/class-lesson/index.ts';
-import { classPracticePlan } from '@/features/journey/index.ts';
+import { classPracticePlan, type ClassUnit } from '@/features/journey/index.ts';
 import { ExerciseGrid, practiceTiles } from '@/widgets/exercise-grid/index.ts';
 
-export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
+// The exercises of a lesson or a boss, and the link to its mistakes.
+export default function ClassExercises({ unit }: { unit: ClassUnit }) {
   const { progress } = useProgress();
-  const plan = classPracticePlan(lesson);
-  if (!plan) return null;
+  if (!unit.parts.length) return null;
   return (
     <section
       className="class-section class-exercises"
@@ -26,22 +21,22 @@ export default function ClassExercises({ lesson }: { lesson: ClassLesson }) {
         <h2 id="class-exercises-title">{t.exercisesLabel}</h2>
       </header>
       <ExerciseGrid
-        columns={plan.modes.length + 1}
+        columns={unit.modes.length + 1}
         tiles={practiceTiles({
-          ...plan,
+          ...classPracticePlan(unit),
           results: progress.classPractice ?? {},
           cards: {
-            path: (part) => classCardsPath(lesson.id, part),
-            words: classTranslationParts(classTranslationWords(lesson)).map(
-              (words) => words.length,
-            ),
+            path: (part) => classCardsPath(unit.id, part),
+            words: unit.parts.map((part) => part.length),
           },
         })}
         mistakes={{
-          to: classMistakesPath(lesson.id),
-          count: pendingMistakes(
+          to: classMistakesPath(unit.id),
+          count: pendingEntries(
             progress.mistakes,
-            classMistakeSource(lesson.id),
+            classMistakeSource(unit.id),
+            unit.words,
+            ({ w }) => w,
           ).length,
         }}
       />

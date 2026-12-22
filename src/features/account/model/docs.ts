@@ -45,7 +45,7 @@ export function toDocs(p: Progress, words: WordMarks): Docs {
     owner(`class:${key}`),
   );
   put('storyPractice', p.storyPractice, (key) => owner(`story:${key}`));
-  put('mistakes', p.mistakes, (_, mistake) => owner(mistake.source));
+  put('mistakes', p.mistakes, owner);
 
   const whole = {
     hsk: { chars: p.chars, lessons: p.lessons, journey: p.journey, srs: p.srs },

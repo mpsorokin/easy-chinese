@@ -14,17 +14,15 @@ import type { Radical, RadicalChar } from '@/entities/radical/index.ts';
 export const DRILL_STEPS: readonly RadicalQuizKind[] =
   RADICAL_EXERCISES.filter(isRadicalQuizKind);
 
-export type DrillQuestion = Question & { step: RadicalQuizKind };
-
 // One exercise about one character, taken from the radical's whole round, so the
 // distractors are its other characters first, which look alike, then HSK 1.
-export function stepQuestion(
+export const stepQuestion = (
   step: RadicalQuizKind,
   entry: RadicalChar,
   r: Radical,
   rng: Rng = Math.random,
-): DrillQuestion {
-  const question = buildQuiz(
+): Question | undefined =>
+  buildQuiz(
     step,
     {
       chars: r.chars,
@@ -34,11 +32,3 @@ export function stepQuestion(
     },
     rng,
   ).find(({ item }) => item === entry.c);
-  return { ...question!, step };
-}
-
-export const wordQuestions = (
-  entry: RadicalChar,
-  r: Radical,
-  rng: Rng = Math.random,
-) => DRILL_STEPS.map((step) => stepQuestion(step, entry, r, rng));

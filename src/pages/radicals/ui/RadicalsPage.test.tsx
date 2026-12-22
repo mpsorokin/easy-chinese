@@ -144,27 +144,12 @@ it.each([
   expect(within(link).getByText(t.medals[medal])).toBeTruthy();
 });
 
-it('counts the characters waiting in the mistakes, each once', () => {
-  const entry = (item: string, at: number) => ({
-    source: `radical:${yan.id}:meaning`,
-    item,
-    reason: 'wrong' as const,
-    format: 'meaning' as const,
-    question: {
-      kind: 'choice' as const,
-      prompt: item,
-      options: ['a', 'b', 'c', 'd'],
-      answer: 0,
-      reveal: item,
-      item,
-    },
-    at,
-  });
+it('counts the characters waiting in the mistakes', () => {
   _seedProgress({
     mistakes: {
-      'a:0': entry('说', 1),
-      'b:0': entry('说', 2),
-      'b:1': entry('话', 3),
+      [`radical:${yan.id}:说`]: { at: 1 },
+      [`radical:${yan.id}:话`]: { at: 3 },
+      [`radical:${yan.id}:请`]: { at: 3, doneAt: 4 },
     },
   });
   renderRadicals(radicalPath(yan.id));

@@ -1,23 +1,18 @@
 import { Navigate } from 'react-router';
-import {
-  getProgress,
-  isClassSource,
-  isLiveRound,
-  isMistakeMode,
-  sessionKey,
-} from '@/entities/practice/index.ts';
-import { withJourney } from '@/shared/config/index.ts';
+import { isClassSource } from '@/entities/practice/index.ts';
+import { withJourney, type PracticeMode } from '@/shared/config/index.ts';
+import type { HskWord } from '@/shared/content/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { WriteIcon } from '@/shared/ui/index.ts';
-import { QuizPage } from '@/widgets/quiz/index.ts';
-import { buildMistakesReview } from '@/pages/mistakes/model/mistakeReview.ts';
+import { wordQuestion } from '@/pages/mistakes/model/wordDrill.ts';
+import MistakeDrill from '@/pages/mistakes/ui/MistakeDrill.tsx';
 import MistakesList from '@/pages/mistakes/ui/MistakesList.tsx';
-import '@/pages/mistakes/ui/mistakes.css';
 
-// Where the mistakes of one class or one story are reviewed.
+// Where the mistakes of one class, boss or story are worked through.
 export type MistakesScope = {
-  source: string; // the mistakes' source prefix
-  session: string;
+  source: string;
+  words: readonly HskWord[];
+  pool?: readonly HskWord[]; // where wrong options come from, if not from `words`
+  modes: readonly PracticeMode[]; // its types of exercise
   path: string;
   journey?: boolean;
   back: { to: string; children: string };
@@ -25,7 +20,7 @@ export type MistakesScope = {
   contextLang?: string;
 };
 
-// The list of one scope's mistakes, or with a format in the address, its review round.
+// The list of one scope's mistakes, or with 'drill' in the address, working through it.
 export default function Mistakes({
   scope,
   format,
@@ -33,28 +28,25 @@ export default function Mistakes({
   scope: MistakesScope;
   format: string | undefined;
 }) {
-  const { session, source } = scope;
+  const { source, words, pool = words, modes, context, contextLang } = scope;
   const path = withJourney(scope.path, scope.journey);
-  if (format !== undefined) {
-    if (!isMistakeMode(format)) return <Navigate to={path} replace />;
-    return (
-      <QuizPage
-        key={sessionKey(format, session)}
-        session={sessionKey(format, session)}
-        title={t.mistakes.modes[format]}
-        subtitle={<p className="mistakes-context">{t.classMistakes}</p>}
-        className="mistakes-quiz"
-        closeIcon={<WriteIcon name="back" />}
-        back={path}
-        exitLabel={t.classMistakes}
-        instructions={<p className="mistakes-review-rule">{t.mistakes.rule}</p>}
-        build={() =>
-          buildMistakesReview(getProgress().mistakes, format, source)
-        }
-        trackActivity={isClassSource(source) ? 'daily' : true}
-        canResume={(saved) => isLiveRound(saved, getProgress().mistakes)}
-      />
-    );
-  }
-  return <MistakesList key={path} scope={scope} />;
+  if (format === undefined) return <MistakesList key={path} scope={scope} />;
+  if (format !== 'drill') return <Navigate to={path} replace />;
+  return (
+    <MistakeDrill
+      key={path}
+      title={
+        <>
+          <span lang={contextLang}>{context}</span> · {t.mistakes.drill}
+        </>
+      }
+      back={path}
+      scope={source}
+      entries={words}
+      itemOf={({ w }) => w}
+      steps={modes}
+      ask={(mode, word) => wordQuestion(mode, word, pool)}
+      trackActivity={isClassSource(source) ? 'daily' : true}
+    />
+  );
 }

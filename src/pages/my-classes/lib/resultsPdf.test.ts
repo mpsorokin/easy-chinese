@@ -2,16 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import {
   emptyProgress,
-  recordMistake,
   recordPractice,
   type Progress,
 } from '@/entities/practice/index.ts';
-import { type ChoiceQuestion } from '@/entities/exercise/index.ts';
 import {
   buildLessonReport,
   placeClassJourney,
 } from '@/features/journey/index.ts';
 import type { RenderText, TextLine } from '@/shared/pdf/index.ts';
+import { t } from '@/shared/i18n/en.ts';
 import { buildResultsPdf, resultsFileName } from './resultsPdf.ts';
 
 // renderText runs in the browser (canvas); a 1x1 PNG stands in for it here. Its width
@@ -31,15 +30,6 @@ const renderText: RenderText = (lines: TextLine[]) => {
     height: lines.reduce((h, l) => h + l.size * 1.3, 0),
   });
 };
-
-const question = (item: string): ChoiceQuestion => ({
-  kind: 'choice',
-  prompt: item,
-  item,
-  options: ['a', 'b', 'c', 'd'],
-  answer: 0,
-  reveal: 'a',
-});
 
 const empty = { quiz: {}, story: {} };
 const report = (p: Progress, at = 0, id = 1) => {
@@ -70,13 +60,10 @@ describe('lesson results PDF', () => {
     expect(texts).not.toContain('LESSONS COMPLETE');
   });
 
-  it('adds pages for many attempts and mistakes', async () => {
+  it('adds pages for many attempts', async () => {
     const steps = placeClassJourney(emptyProgress(), empty).regions[0]?.steps;
     if (!steps) throw new Error('no class lessons');
     let p: Progress = emptyProgress();
-    const words = Array.from({ length: 80 }, (_, i) =>
-      String.fromCodePoint(0x4e00 + i),
-    );
     for (const [i, step] of steps.entries()) {
       for (let n = 0; n < 6; n++)
         p = recordPractice(
@@ -87,28 +74,15 @@ describe('lesson results PDF', () => {
           { right: (i + n) % 10, total: 10 },
           i * 10 + n,
         );
-      for (const [j, word] of words.entries())
-        p = {
-          ...p,
-          mistakes: recordMistake(
-            p.mistakes,
-            question(word),
-            `r${i}:${j}`,
-            `class:${step.key}`,
-            j % 3 ? 'wrong' : 'skipped',
-            j,
-          ),
-        };
     }
     texts.length = 0;
     const before = await buildResultsPdf(report(emptyProgress()), renderText);
     const after = await buildResultsPdf(report(p), renderText);
     expect(after.pages).toBeGreaterThan(before.pages);
-    expect(texts.some((s) => s.startsWith('Still to review'))).toBe(true);
     expect(texts).toContain('★★★★★');
   });
 
-  it('counts mistakes per attempt and marks chips only with how often', async () => {
+  it('counts mistakes per attempt and lists the missed words, the done ones ticked', async () => {
     const key = placeClassJourney(emptyProgress(), empty).regions[0]?.steps[0]
       ?.key;
     if (!key) throw new Error('no class rounds');
@@ -121,25 +95,28 @@ describe('lesson results PDF', () => {
       1,
     );
     p = recordPractice(p, 'class', key, 4, { right: 13, total: 16 }, 2);
-    for (const [i, word] of ['好', '好', '好', '人'].entries())
-      p = {
-        ...p,
-        mistakes: recordMistake(
-          p.mistakes,
-          question(word),
-          `r${i}:${i}`,
-          `class:${key}`,
-          'wrong',
-          i,
-        ),
-      };
+    const [waiting, done] = report(p).words.map(({ hanzi }) => hanzi);
+    p = {
+      ...p,
+      mistakes: {
+        [`class:1:${waiting}`]: { at: 1 },
+        [`class:1:${done}`]: { at: 1, doneAt: 2 },
+      },
+    };
     texts.length = 0;
     await buildResultsPdf(report(p), renderText);
     // 16 − 7 and 16 − 13: each attempt its own count.
     expect(texts).toContain('9');
     expect(texts).toContain('3');
-    expect(texts).toContain('×3');
-    expect(texts.some((s) => /wrong|meaning|skipped/.test(s))).toBe(false);
+    expect(texts).toContain(t.results.toReview(1).toUpperCase());
+    expect(texts).toContain(waiting);
+    expect(texts).toContain(done);
+    expect(texts.filter((s) => s === '✓')).toHaveLength(1);
+
+    texts.length = 0;
+    const reviewed = { [`class:1:${done}`]: { at: 1, doneAt: 2 } };
+    await buildResultsPdf(report({ ...p, mistakes: reviewed }), renderText);
+    expect(texts).toContain(t.results.reviewed.toUpperCase());
   });
 
   it('prints when each attempt was finished and how long it took', async () => {
@@ -173,6 +150,38 @@ describe('lesson results PDF', () => {
     await buildResultsPdf(report(p), renderText);
     expect(texts).toContain('16 Dec 2026, 14:05');
     expect(texts).toContain('05:07');
+  });
+
+  it('prints an open boss with the words missed and its own mistakes', async () => {
+    const { regions } = placeClassJourney(emptyProgress(), empty);
+    const passed = [regions[0]!, regions[1]!]
+      .flatMap(({ steps }) => steps)
+      .map(({ key }) => [key, 3]);
+    const p: Progress = {
+      ...emptyProgress(),
+      classPractice: Object.fromEntries(passed),
+      mistakes: {
+        'class:1:你好': { at: 1, doneAt: 2 },
+        'class:boss-2:你好': { at: 3 },
+      },
+    };
+    const boss = buildLessonReport(
+      p,
+      empty,
+      'boss-2',
+      Date.UTC(2026, 11, 14, 12),
+    )!;
+    expect(boss).toMatchObject({ pending: 1, done: 0, total: 4 });
+    texts.length = 0;
+    await buildResultsPdf(boss, renderText);
+    expect(texts).toContain('Boss 2 results');
+    expect(texts).toContain('Boss 2');
+    expect(texts).toContain('WORDS YOU MISSED (1)');
+    expect(texts).toContain('STILL TO REVIEW (1)');
+    expect(resultsFileName(boss)).toBe(
+      'easy-chinese-boss-2-results-2026-12-14',
+    );
+    expect(buildLessonReport(emptyProgress(), empty, 'boss-2')).toBeUndefined();
   });
 
   it('names the file by the lesson and the date', () => {

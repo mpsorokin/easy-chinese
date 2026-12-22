@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import {
   Link,
   NavigationType,
@@ -22,6 +22,7 @@ import { ProgressBackup } from '@/features/progress-backup/index.ts';
 import { useProgress, type MedalProgress } from '@/entities/practice/index.ts';
 import { useClassJourney } from '@/features/journey/index.ts';
 import { LessonProgress, MedalRules } from '@/widgets/medals/index.ts';
+import { BossCard } from './BossView.tsx';
 import ClassCover from './ClassCover.tsx';
 import ClassHskCoverage from './ClassHskCoverage.tsx';
 
@@ -97,7 +98,7 @@ function useScrollToLesson() {
 export default function ClassCatalog() {
   useScrollToLesson();
   const { progress } = useProgress();
-  const { regions } = useClassJourney(progress);
+  const { regions, bosses } = useClassJourney(progress);
   return (
     <>
       <header className="classes-banner">
@@ -116,12 +117,21 @@ export default function ClassCatalog() {
       {classLessons.length ? (
         <ul className="class-list" role="list">
           {classLessons.map((lesson) => (
-            <li key={lesson.id}>
-              <ClassCatalogCard
-                lesson={lesson}
-                progress={regions.find((r) => r.lesson.id === lesson.id)}
-              />
-            </li>
+            <Fragment key={lesson.id}>
+              <li>
+                <ClassCatalogCard
+                  lesson={lesson}
+                  progress={regions.find((r) => r.lesson.id === lesson.id)}
+                />
+              </li>
+              {bosses
+                .filter(({ boss }) => boss.lastLesson === lesson.id)
+                .map(({ boss, ...progress }) => (
+                  <li key={boss.id}>
+                    <BossCard boss={boss} progress={progress} />
+                  </li>
+                ))}
+            </Fragment>
           ))}
         </ul>
       ) : (

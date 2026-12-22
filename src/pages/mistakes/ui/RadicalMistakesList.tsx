@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import {
+  doneItems,
   pendingEntries,
   radicalMistakeSource,
   useProgress,
@@ -14,7 +15,6 @@ import {
 import { t } from '@/shared/i18n/index.ts';
 import { SpeakButton, WriteIcon } from '@/shared/ui/index.ts';
 import { RadicalHeader } from '@/widgets/radical-header/index.ts';
-import { reviewedItems } from '@/pages/mistakes/model/mistakeReview.ts';
 import './radicalMistakes.css';
 
 // The characters waiting, or (`worked`) those worked through, a row each. The worked list
@@ -72,10 +72,15 @@ export default function RadicalMistakesList({ r }: { r: Radical }) {
   const { progress } = useProgress();
   const scope = radicalMistakeSource(r.id);
   // In the drill's order, with the reading and meaning taught in this radical.
-  const pending = pendingEntries(progress.mistakes, scope, r.chars);
+  const pending = pendingEntries(
+    progress.mistakes,
+    scope,
+    r.chars,
+    ({ c }) => c,
+  );
   const byChar = new Map(r.chars.map((e) => [e.c, e]));
-  const worked = reviewedItems(progress.mistakes, scope).flatMap(
-    ({ item }) => byChar.get(item) ?? [],
+  const worked = doneItems(progress.mistakes, scope).flatMap(
+    (item) => byChar.get(item) ?? [],
   );
 
   return (

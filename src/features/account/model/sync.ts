@@ -20,7 +20,7 @@ export type SyncResult =
 
 // The format of the documents. Raise it with any new field, key or value: an older app
 // would drop what it does not know and send the rest back.
-const SCHEMA = 1;
+const SCHEMA = 2; // 2: one mistake entry per word, class bosses
 // The server takes 1 MB of PostgreSQL's own text, which is a little longer than this JSON.
 const MAX_BYTES = 800_000;
 const MAX_ROUNDS = 4; // one, or two after another device's changes

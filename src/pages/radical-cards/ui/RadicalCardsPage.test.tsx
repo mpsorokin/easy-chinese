@@ -225,31 +225,15 @@ function renderMistakeCards() {
   );
 }
 
-const pending = (item: string, at: number) => ({
-  source: `radical:${yan.id}:meaning`,
-  item,
-  reason: 'wrong' as const,
-  format: 'meaning' as const,
-  question: {
-    kind: 'choice' as const,
-    prompt: item,
-    options: ['a', 'b', 'c', 'd'],
-    answer: 0,
-    reveal: item,
-    item,
-  },
-  at,
-});
-
 it('flips through only the characters waiting in the mistakes', () => {
   localStorage.clear();
   _resetProgressCache();
   const [first, second] = yan.chars;
   _seedProgress({
     mistakes: {
-      'a:0': pending(first!.c, 1),
-      'a:1': pending(second!.c, 2),
-      'a:2': { ...pending(yan.chars[2]!.c, 3), reviewedAt: 4 },
+      [`radical:${yan.id}:${first!.c}`]: { at: 1 },
+      [`radical:${yan.id}:${second!.c}`]: { at: 2 },
+      [`radical:${yan.id}:${yan.chars[2]!.c}`]: { at: 3, doneAt: 4 },
     },
   });
   renderMistakeCards();

@@ -224,3 +224,7 @@ export function saveStory(key: string, step: number, total: number): void {
 
 // The dialogues were read to the end.
 export const clearStory = (key: string) => saveStory(key, 0, 0);
+
+// Ties the handwriting of a round to it.
+export const newRoundId = () =>
+  crypto.getRandomValues(new Uint32Array(4)).join('-');

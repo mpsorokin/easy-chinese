@@ -74,7 +74,6 @@ const answer = () =>
       reveal: '你',
       item: '你',
     },
-    'r:0',
     undefined,
     'right',
     true,

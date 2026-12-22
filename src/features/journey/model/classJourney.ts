@@ -1,79 +1,32 @@
 import { useMemo, useState } from 'react';
-import {
-  canPracticeClass,
-  canPracticeClassPronunciation,
-  classLessons,
-  classTranslationParts,
-  classTranslationWords,
-  type ClassLesson,
-} from '@/entities/class-lesson/index.ts';
+import { classLessons } from '@/entities/class-lesson/index.ts';
 import {
   classMistakeSource,
-  isLiveRound,
   loadSessions,
   medalProgress,
-  mistakeModes,
   PASS_STARS,
-  pendingMistakes,
-  practiceKey,
-  sessionKey,
+  pendingEntries,
   type Progress,
   type Sessions,
 } from '@/entities/practice/index.ts';
 import {
-  CLASS_PRONUNCIATION,
+  classBosses,
+  classPracticePlan,
+  lessonUnit,
+  unitRounds,
+  type ClassUnit,
+} from '@/features/journey/model/classUnits.ts';
+import {
   CLASS_WRITING,
   classMistakesPath,
-  classPronunciationPath,
-  classTranslationPath,
-  classWritingPath,
-  translationDirections,
   withJourney,
-  type PracticeMode,
 } from '@/shared/config/index.ts';
-import { practiceTitles, t } from '@/shared/i18n/index.ts';
+import { practiceTitles } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
 
-// Both the lesson grid and the journey must offer the same rounds and part URLs.
-export function classPracticePlan(lesson: ClassLesson) {
-  const words = classTranslationWords(lesson);
-  if (!words.length) return undefined;
-  const parts = classTranslationParts(words);
-  const modes: PracticeMode[] = translationDirections.filter((direction) =>
-    parts.every((part) => canPracticeClass(part, direction)),
-  );
-  modes.push(CLASS_WRITING);
-  if (parts.every(canPracticeClassPronunciation))
-    modes.push(CLASS_PRONUNCIATION);
-  return {
-    owner: lesson.id,
-    parts: parts.length,
-    modes,
-    path: (mode: PracticeMode, part?: number) =>
-      mode === CLASS_WRITING
-        ? classWritingPath(lesson.id, part)
-        : mode === CLASS_PRONUNCIATION
-          ? classPronunciationPath(lesson.id, part)
-          : classTranslationPath(lesson.id, mode, part),
-  };
-}
-
-const lessons = classLessons.flatMap((lesson) => {
-  const plan = classPracticePlan(lesson);
-  if (!plan) return [];
-  const rounds = Array.from({ length: plan.parts }, (_, i) => i + 1).flatMap(
-    (part) =>
-      plan.modes.map((mode) => ({
-        lesson: lesson.id,
-        key: practiceKey(lesson.id, mode, part),
-        mode,
-        title: practiceTitles[mode],
-        part: plan.parts > 1 ? romanNumeral(part) : undefined,
-        href: withJourney(plan.path(mode, plan.parts > 1 ? part : undefined)),
-      })),
-  );
-  return [{ lesson, rounds }];
-});
+const lessons = classLessons
+  .map((lesson) => ({ lesson, unit: lessonUnit(lesson) }))
+  .filter(({ unit }) => unit.words.length);
 
 function partial(quiz: Sessions['quiz'][string] | undefined) {
   if (!quiz) return undefined;
@@ -84,60 +37,65 @@ function partial(quiz: Sessions['quiz'][string] | undefined) {
   };
 }
 
+// Where one lesson or boss stands: its steps, mistakes and medal.
+function placeUnit(unit: ClassUnit, progress: Progress, sessions: Sessions) {
+  const { path } = classPracticePlan(unit);
+  const several = unit.parts.length > 1;
+  const steps = unitRounds(unit).map(({ mode, part, key }) => {
+    const score = progress.classPractice?.[key];
+    return {
+      owner: unit.id,
+      place: unit.name,
+      key,
+      mode,
+      title: practiceTitles[mode],
+      part: several ? romanNumeral(part) : undefined,
+      href: withJourney(path(mode, several ? part : undefined)),
+      score,
+      complete: (score ?? 0) >= PASS_STARS,
+      partial: partial(sessions.quiz[classMistakeSource(key)]),
+    };
+  });
+  return {
+    steps,
+    pending: pendingEntries(
+      progress.mistakes,
+      classMistakeSource(unit.id),
+      unit.words,
+      ({ w }) => w,
+    ).length,
+    reviewHref: withJourney(classMistakesPath(unit.id)),
+    ...medalProgress(
+      steps.map((step) => ({
+        stars: step.score ?? 0,
+        writing: step.mode === CLASS_WRITING,
+      })),
+    ),
+  };
+}
+
 // Writing steps are extra: a lesson is done (gold) without them, and with them it is platinum.
 // They are left out of the counts and offered last, once every other step is complete.
 // A saved repeat still resumes, even when the previous best score already passed.
-// Only current class rounds and live class mistake sessions are eligible.
+// Only current class rounds are eligible; those of a boss once it is open.
 export function placeClassJourney(progress: Progress, sessions: Sessions) {
-  const regions = lessons.map(({ lesson, rounds }) => {
-    const steps = rounds.map((round) => {
-      const score = progress.classPractice?.[round.key];
-      return {
-        ...round,
-        score,
-        complete: (score ?? 0) >= PASS_STARS,
-        partial: partial(sessions.quiz[classMistakeSource(round.key)]),
-      };
-    });
-    const pending = pendingMistakes(
-      progress.mistakes,
-      classMistakeSource(lesson.id),
-    ).length;
-    const reviewPath = classMistakesPath(lesson.id);
-    const reviews = pending
-      ? mistakeModes.flatMap((mode) => {
-          const key = sessionKey(mode, String(lesson.id));
-          const saved = sessions.quiz[key];
-          if (!saved || !isLiveRound(saved, progress.mistakes)) return [];
-          return [
-            {
-              key,
-              lesson: lesson.id,
-              title: t.mistakes.modes[mode],
-              part: undefined,
-              href: withJourney(`${reviewPath}/${mode}`),
-              partial: partial(saved),
-            },
-          ];
-        })
-      : [];
-    return {
-      lesson,
-      steps,
-      pending,
-      reviews,
-      reviewHref: withJourney(reviewPath),
-      ...medalProgress(
-        steps.map((step) => ({
-          stars: step.score ?? 0,
-          writing: step.mode === CLASS_WRITING,
-        })),
-      ),
-    };
-  });
-  const steps = regions.flatMap((region) => region.steps);
-  const saved = regions
-    .flatMap((region) => [...region.steps, ...region.reviews])
+  const regions = lessons.map(({ lesson, unit }) => ({
+    lesson,
+    ...placeUnit(unit, progress, sessions),
+  }));
+  const bosses = classBosses(progress).map((boss) => ({
+    boss,
+    ...placeUnit(boss, progress, sessions),
+  }));
+  const steps = regions.flatMap((region) => [
+    ...region.steps,
+    ...bosses
+      .filter(
+        ({ boss }) => !boss.locked && boss.lastLesson === region.lesson.id,
+      )
+      .flatMap((boss) => boss.steps),
+  ]);
+  const saved = steps
     .filter((step) => step.partial)
     .sort((a, b) => (b.partial?.at ?? 0) - (a.partial?.at ?? 0))[0];
   // Older saves and imports only have best scores. Start near the furthest
@@ -155,14 +113,14 @@ export function placeClassJourney(progress: Progress, sessions: Sessions) {
   const next =
     saved ??
     unfinished.find(
-      (step) =>
-        step.lesson === last?.lesson && steps.indexOf(step) >= lastIndex,
+      (step) => step.owner === last?.owner && steps.indexOf(step) >= lastIndex,
     ) ??
-    unfinished.find((step) => step.lesson === last?.lesson) ??
-    unfinished.find((step) => last && step.lesson > last.lesson) ??
+    unfinished.find((step) => step.owner === last?.owner) ??
+    unfinished.find((step) => last && steps.indexOf(step) > lastIndex) ??
     unfinished[0];
   return {
     regions,
+    bosses,
     next,
     done: main.length - mainLeft.length,
     total: main.length,

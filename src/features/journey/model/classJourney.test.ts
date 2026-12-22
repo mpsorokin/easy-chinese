@@ -3,10 +3,10 @@ import {
   emptyProgress,
   normalizeProgress,
   recordPractice,
-  recordMistake,
   type Sessions,
 } from '@/entities/practice/index.ts';
 import { type ChoiceQuestion } from '@/entities/exercise/index.ts';
+import { classTranslationWords } from '@/entities/class-lesson/index.ts';
 import { placeClassJourney } from './classJourney.ts';
 
 const question: ChoiceQuestion = {
@@ -56,7 +56,7 @@ describe('My Classes journey', () => {
     expect(done).toBe(1);
     expect(next?.href).toBe(
       '/my-classes/' +
-        part.lesson +
+        part.owner +
         '/practice/' +
         part.mode +
         '/2?from=journey',
@@ -93,35 +93,22 @@ describe('My Classes journey', () => {
     }
   });
 
-  it('resumes only a live class mistake review', () => {
-    const mistakes = recordMistake(
-      undefined,
-      question,
-      'abc:1',
-      'class:1:zh-en:1',
-      'wrong',
-      1,
-    );
-    const review = { ...question, reviewId: 'abc:1' };
-    const sessions = {
-      story: {},
-      quiz: {
-        'mistakes:1:mixed': { ...round(2), questions: [question, review] },
-      },
+  it('counts the words waiting in the mistakes and links to them', () => {
+    const { lesson } = start.regions[0]!;
+    const [word] = classTranslationWords(lesson);
+    const mistakes = {
+      [`class:${lesson.id}:${word!.w}`]: { at: 1 },
+      [`class:${lesson.id}:龘`]: { at: 1 }, // not a word of the lesson
     };
-    const progress = { ...emptyProgress(), mistakes };
-    expect(placeClassJourney(progress, sessions).next?.href).toBe(
-      '/my-classes/1/practice/mistakes/mixed?from=journey',
+    const { regions, next } = placeClassJourney(
+      { ...emptyProgress(), mistakes },
+      empty,
     );
-    progress.mistakes = recordMistake(
-      mistakes,
-      review,
-      'abc:2',
-      undefined,
-      'right',
-      3,
-    );
-    expect(placeClassJourney(progress, sessions).next).toEqual(start.next);
+    expect(regions[0]).toMatchObject({
+      pending: 1,
+      reviewHref: `/my-classes/${lesson.id}/practice/mistakes?from=journey`,
+    });
+    expect(next).toEqual(start.next);
   });
 
   it('is done without writing, offers it last and turns gold into platinum', () => {
@@ -137,10 +124,10 @@ describe('My Classes journey', () => {
         empty,
       );
     const first = start.regions[0]!;
-    const lessonMain = main.filter((s) => s.lesson === first.lesson.id);
+    const lessonMain = main.filter((s) => s.owner === first.lesson.id);
     const one = place(lessonMain);
     expect(one.regions[0]?.medal).toBe('gold');
-    expect(one.next?.lesson).toBe(start.regions[1]!.lesson.id);
+    expect(one.next?.owner).toBe(start.regions[1]!.lesson.id);
 
     const gold = place(main);
     expect(gold.done).toBe(gold.total);

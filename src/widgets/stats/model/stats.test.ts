@@ -15,7 +15,6 @@ import {
   activityTotals,
   bestStreak,
   charStats,
-  mistakesByFormat,
   practiceAccuracy,
   recentChars,
   reviewForecast,
@@ -260,29 +259,5 @@ describe('accuracy and mistakes', () => {
     expect(result.rounds).toBe(10);
     expect(result.accuracy).toBeCloseTo(0.7);
     expect(result.trend).toBeCloseTo(0.4);
-  });
-
-  it('counts pending mistakes by format, the most first', () => {
-    const mistake = (format: 'meaning' | 'listening', reviewedAt?: number) => ({
-      source: 'class:1',
-      item: '人',
-      reason: 'wrong' as const,
-      format,
-      at: NOW,
-      ...(reviewedAt ? { reviewedAt } : {}),
-    });
-    const p: Progress = {
-      ...emptyProgress(),
-      mistakes: {
-        a: mistake('meaning'),
-        b: mistake('listening'),
-        c: mistake('listening'),
-        d: mistake('listening', NOW),
-      },
-    };
-    expect(mistakesByFormat(p)).toEqual([
-      { format: 'listening', count: 2 },
-      { format: 'meaning', count: 1 },
-    ]);
   });
 });

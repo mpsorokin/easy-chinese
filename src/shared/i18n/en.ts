@@ -348,15 +348,7 @@ export const t = {
     accuracyEmpty: 'Finish a class practice round to see your accuracy.',
     openMistakes: 'Mistakes to review',
     mistakesEmpty: 'No mistakes waiting for review.',
-    weakest: 'Weakest',
-    formats: {
-      meaning: 'Meaning',
-      pinyin: 'Pinyin',
-      listening: 'Listening',
-      word: 'Build the word',
-      writing: 'Writing',
-      sentence: 'Build the sentence',
-    },
+    mistakeAreas: { class: 'Classes', story: 'Stories', radical: 'Radicals' },
     lessons: 'Lessons',
     lessonsDone: (done: number, total: number) => `${done} / ${total} steps`,
     lessonPending: (n: number) => `${n} to review`,
@@ -404,14 +396,6 @@ export const t = {
       {
         term: '5 stars:',
         text: `no more than ${count(mistakes, 'mistake')} in a round.`,
-      ...(writing
-        ? [
-            {
-              term: 'Platinum:',
-              text: `gold, and ${pass} stars or more in writing too.`,
-            },
-          ]
-        : []),
       },
       { term: '4 stars:', text: `at least ${share}% right answers.` },
       {
@@ -420,7 +404,30 @@ export const t = {
           ? `${pass} stars or more in every exercise except writing. The lesson is done.`
           : `${pass} stars or more in every exercise. The story is done.`,
       },
+      ...(writing
+        ? [
+            {
+              term: 'Platinum:',
+              text: `gold, and ${pass} stars or more in writing too.`,
+            },
+          ]
+        : []),
     ],
+  },
+  // A boss closes every second lesson of My Classes.
+  boss: {
+    name: (lesson: number) => `Boss ${lesson}`,
+    about: (lessons: readonly number[]) =>
+      `Every word you missed in lessons ${lessons.join(' and ')}`,
+    locked: 'Locked',
+    rule: (stars: number) =>
+      `Earn at least ${stars} stars in every exercise of both lessons, except writing.`,
+    gate: (lesson: number, passed: number, total: number) =>
+      `Lesson ${lesson}: ${passed}/${total} exercises`,
+    empty:
+      'You made no mistakes in these lessons, so there is nothing to repeat.',
+    open: 'Open boss',
+    back: 'Back to boss',
   },
   classOpenLesson: 'Open lesson',
   classBackToLesson: 'Back to lesson',
@@ -434,15 +441,16 @@ export const t = {
   // Printed lesson results (pages/my-classes/lib/resultsPdf.ts).
   results: {
     print: 'Print results',
-    dialogTitle: 'Print lesson results?',
-    question: 'Do you want to print the lesson results?',
-    hint: (n: number) =>
-      `A PDF of lesson ${n}: exercises done, scores, mistakes and what is left to review.`,
+    dialogTitle: 'Print results?',
+    question: 'Do you want to print these results?',
+    // `name`: 'Lesson 3' or 'Boss 4'.
+    hint: (name: string) =>
+      `A PDF of ${name}: exercises done, scores, mistakes and what is left to review.`,
     yes: 'Yes',
     cancel: 'Cancel',
     done: 'The PDF is ready.',
     pdfTitle: 'Easy Chinese · Class results',
-    lessonHeading: (n: number) => `Lesson ${n} results`,
+    heading: (name: string) => `${name} results`,
     brand: 'Easy Chinese',
     generated: (date: string) => `Generated ${date}`,
     footer: (page: number, pages: number) =>
@@ -477,13 +485,13 @@ export const t = {
       'Excellent',
     ],
     noGrade: '—',
-    mistakesTitle: 'Mistakes by exercise',
     words: (n: number) => `Words in this lesson (${n})`,
+    bossWords: (n: number) => `Words you missed (${n})`,
     word: (hanzi: string, pinyin: string, last: boolean) =>
       `${hanzi} (${pinyin})${last ? '' : ','}`,
-    noMistakes: 'No mistakes in this lesson.',
+    noMistakes: 'No mistakes here.',
     toReview: (n: number) => `Still to review (${n})`,
-    earlier: 'Earlier mistakes',
+    reviewed: 'Mistakes, all reviewed',
     lessonStatus: {
       complete: 'Complete',
       inProgress: 'In progress',
@@ -492,8 +500,9 @@ export const t = {
     stepsLine: (done: number, total: number) =>
       `${done} of ${total} exercises complete`,
     // runPdfJob adds the .pdf extension.
-    lessonFileName: (n: number, date: string) =>
-      `easy-chinese-lesson-${n}-results-${date}`,
+    // `owner`: 'lesson-3' or 'boss-4'.
+    fileName: (owner: string, date: string) =>
+      `easy-chinese-${owner}-results-${date}`,
   },
   classTranslation: {
     'zh-en': 'Chinese → English',
@@ -512,38 +521,26 @@ export const t = {
   quizSkipped: 'Skipped',
   mistakes: {
     pending: (n: number) => `${n} pending`,
-    total: (n: number) => `${count(n, 'repetition')} to review`,
-    questions: (n: number) => count(n, 'question'),
-    formats: 'Practice by format',
+    total: (n: number) => `${count(n, 'word')} to review`,
     queue: 'Review queue',
-    start: 'Start review',
-    resume: 'Resume',
     empty: 'Nothing to review',
-    emptyHint: 'Missed questions from lesson exercises will appear here.',
-    rule: 'A correct answer clears one repetition. Missed items stay in your review queue.',
+    emptyHint: 'Words you miss in the exercises will appear here.',
     drill: 'Work through mistakes',
     drillChars: (n: number) => count(n, 'character') + ' to review',
-    drillHint: 'Get every exercise right to clear a character.',
+    drillHint: 'Pass every type of exercise and it leaves the list.',
     drillStart: 'Start',
     drillEmpty:
       'Characters you miss in the radical exercises will appear here.',
     drillRule:
-      'Answer every exercise about a character to clear it. A wrong answer comes back until it is right.',
-    drillProgress: (k: number, n: number) => `character ${k} of ${n}`,
+      'Pass every type of exercise to take it off the list. A wrong answer comes back until it is right.',
+    // Never the word itself: some exercises ask for it.
+    drillProgress: (k: number, n: number) => `Mistake ${k} of ${n}`,
     wordDone: (item: string) => `${item} worked through`,
     allDone: 'All mistakes worked through',
     cards: 'Flashcards',
     cardsHint: 'Practice without clearing mistakes.',
     cardsTitle: 'Mistakes · Flashcards',
     worked: 'Worked through',
-    modes: {
-      mixed: 'Mixed review',
-      meaning: 'Meaning and translation',
-      listening: 'Listening',
-      word: 'Build the word',
-      writing: 'Writing',
-      sentence: 'Build the sentence',
-    },
   },
   classNoMistakes: 'No mistakes yet',
   classChooseTranslation: 'Choose the correct translation.',

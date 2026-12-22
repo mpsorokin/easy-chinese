@@ -62,7 +62,12 @@ function RadicalCards({
 function useMistakeChars(r: Radical | undefined) {
   const { progress } = useProgress();
   if (!r) return [];
-  return pendingEntries(progress.mistakes, radicalMistakeSource(r.id), r.chars);
+  return pendingEntries(
+    progress.mistakes,
+    radicalMistakeSource(r.id),
+    r.chars,
+    ({ c }) => c,
+  );
 }
 
 // '/radicals/<id>/cards': flashcards over a radical's characters in a random order;

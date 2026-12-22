@@ -1,21 +1,21 @@
 import {
   SectionHeading,
   StatsIcon,
-  type mistakesByFormat,
   type practiceAccuracy,
 } from '@/widgets/stats/index.ts';
+import type { mistakesByArea } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 
 const percent = (x: number) => Math.round(x * 100);
 
-// Accuracy over the class rounds kept, and the mistakes still to review by kind.
+// Accuracy over the class rounds kept, and the mistakes still to review by where they were made.
 export default function AccuracyCard({
   accuracy,
   mistakes,
 }: {
   accuracy: ReturnType<typeof practiceAccuracy>;
-  mistakes: ReturnType<typeof mistakesByFormat>;
+  mistakes: ReturnType<typeof mistakesByArea>;
 }) {
   const top = mistakes[0]?.count ?? 0;
   const trend =
@@ -52,14 +52,11 @@ export default function AccuracyCard({
       </h3>
       {top ? (
         <ul className="stats-meters" role="list">
-          {mistakes.map(({ format, count }, i) => (
-            <li key={format}>
+          {mistakes.map(({ area, count }) => (
+            <li key={area}>
               <span className="stats-meter-label">
-                <StatsIcon name={i === 0 ? 'bolt' : 'target'} />
-                {t.stats.formats[format]}
-                {i === 0 && mistakes.length > 1 && (
-                  <em className="stats-badge">{t.stats.weakest}</em>
-                )}
+                <StatsIcon name="target" />
+                {t.stats.mistakeAreas[area]}
               </span>
               <span className="stats-meter-progress">
                 <Meter value={count} max={top} />

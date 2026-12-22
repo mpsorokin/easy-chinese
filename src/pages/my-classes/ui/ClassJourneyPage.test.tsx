@@ -3,6 +3,10 @@ import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { t } from '@/shared/i18n/en.ts';
 import { stubDialog } from '@/shared/lib/test/dom.ts';
+import {
+  _resetProgressCache,
+  _seedProgress,
+} from '@/entities/practice/model/progressStore.ts';
 import ClassJourneyPage from './ClassJourneyPage.tsx';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 
@@ -29,7 +33,9 @@ const renderPage = () =>
 
 it('puts Print results in every lesson, under its last exercise', () => {
   renderPage();
-  const lessons = [...document.querySelectorAll('.cj-lesson')];
+  const lessons = [...document.querySelectorAll('.cj-lesson')].filter(
+    (region) => !region.querySelector('.boss-cover'),
+  );
   expect(lessons.length).toBeGreaterThan(1);
   for (const lesson of lessons) {
     const button = lesson.querySelector('.cj-print');
@@ -56,7 +62,7 @@ it('asks before printing a lesson and prints only it on Yes', async () => {
   fireEvent.click(button);
   const dialog = screen.getByRole('dialog');
   expect(dialog.textContent).toContain(t.results.question);
-  expect(dialog.textContent).toContain(t.results.hint(2));
+  expect(dialog.textContent).toContain(t.results.hint(t.lessonN(2)));
   fireEvent.click(screen.getByRole('button', { name: t.results.cancel }));
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(print).not.toHaveBeenCalled();
@@ -68,4 +74,36 @@ it('asks before printing a lesson and prints only it on Yes', async () => {
   const [report] = print.mock.calls[0] as [{ id: number }];
   expect(report.id).toBe(2);
   expect(screen.getByRole('status').textContent).toContain(t.printDone(3));
+});
+
+it('prints a boss only once it is open and has words', async () => {
+  const name = `${t.results.print} · ${t.boss.name(2)}`;
+  const { unmount } = renderPage();
+  expect(screen.queryByRole('button', { name })).toBeNull();
+  unmount();
+
+  const modes = ['zh-en', 'en-zh', 'listen-en', 'pronunciation'];
+  _seedProgress({
+    classPractice: Object.fromEntries(
+      [1, 2].flatMap((lesson) =>
+        modes.flatMap((mode) =>
+          [1, 2, 3, 4].map((part) => [`${lesson}:${mode}:${part}`, 3]),
+        ),
+      ),
+    ),
+    mistakes: { 'class:1:你好': { at: 1, doneAt: 2 } },
+  });
+  renderPage();
+  fireEvent.click(screen.getByRole('button', { name }));
+  expect(screen.getByRole('dialog').textContent).toContain(
+    t.results.hint(t.boss.name(2)),
+  );
+  fireEvent.click(screen.getByRole('button', { name: t.results.yes }));
+  expect(await screen.findByRole('status')).toBeTruthy();
+  expect(print.mock.calls[0]![0]).toMatchObject({
+    id: 'boss-2',
+    name: 'Boss 2',
+    words: [{ hanzi: '你好' }],
+  });
+  _resetProgressCache();
 });

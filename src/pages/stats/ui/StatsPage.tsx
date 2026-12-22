@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
 import { vocabulary, useWordStatuses } from '@/entities/vocabulary/index.ts';
-import { currentStreak, useProgress } from '@/entities/practice/index.ts';
+import {
+  currentStreak,
+  mistakesByArea,
+  useProgress,
+} from '@/entities/practice/index.ts';
 import {
   useWordWritingJournals,
   writingSummary,
@@ -14,7 +18,6 @@ import {
   activityTotals,
   bestStreak,
   charStats,
-  mistakesByFormat,
   practiceAccuracy,
   reviewForecast,
   SectionHeading,
@@ -179,7 +182,7 @@ export default function StatsPage() {
 
       <AccuracyCard
         accuracy={practiceAccuracy(progress)}
-        mistakes={mistakesByFormat(progress)}
+        mistakes={mistakesByArea(progress.mistakes)}
       />
 
       <CoverageCard words={hsk1} chars={chars} />

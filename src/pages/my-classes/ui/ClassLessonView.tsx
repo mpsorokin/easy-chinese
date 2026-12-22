@@ -11,6 +11,7 @@ import {
   type ClassLesson,
   type SectionKind,
 } from '@/entities/class-lesson/index.ts';
+import { lessonUnit } from '@/features/journey/index.ts';
 import ClassBlocks from '@/pages/my-classes/ui/ClassBlocks.tsx';
 import ClassCover from '@/pages/my-classes/ui/ClassCover.tsx';
 import ClassExercises from '@/pages/my-classes/ui/ClassExercises.tsx';
@@ -75,7 +76,7 @@ export default function ClassLessonView({ lesson }: { lesson: ClassLesson }) {
 
       <ClassSectionNav lesson={lesson} current={section} />
 
-      <ClassExercises lesson={lesson} />
+      <ClassExercises unit={lessonUnit(lesson)} />
 
       {section && (
         <section

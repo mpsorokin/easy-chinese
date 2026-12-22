@@ -114,7 +114,8 @@ export const canPracticeClass = (
     ),
   ).size >= OPTIONS;
 
-// Asks every word once; the wrong options come from `pool` (by default the same words).
+// Asks every word once; the wrong options come from `pool` (by default the same words),
+// which holds the asked words too.
 // A shared audio prompt keeps the spoken word as its queue target and shows every homophone after answering.
 export function classTranslationQuestions(
   words: readonly HskWord[],
@@ -124,12 +125,17 @@ export function classTranslationQuestions(
 ): ChoiceQuestion[] {
   const toChinese = direction === 'en-zh';
   const listening = direction === 'listen-en';
-  const entries: readonly PracticeWord[] = listening
-    ? listeningWords(words)
-    : words;
   const others: readonly PracticeWord[] = listening
     ? listeningWords(pool)
     : pool;
+  // Homophones are grouped over the pool, or one could be offered as a wrong answer.
+  const asked = new Set(words.map(({ w }) => w));
+  const entries: readonly PracticeWord[] = listening
+    ? others.flatMap((group) => {
+        const w = group.variants?.split('、').find((word) => asked.has(word));
+        return w ? [{ ...group, w }] : [];
+      })
+    : words;
   return shuffle(entries, rng).flatMap((word): ChoiceQuestion[] => {
     const right = toChinese ? word.w : word.en;
     const wrong = pick(

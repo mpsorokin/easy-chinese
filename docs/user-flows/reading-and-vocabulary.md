@@ -24,7 +24,8 @@
    and Hanzi → Pinyin over the words picked as new in that story (no writing). A set holds up to
    15 words; longer lists are split into parts I, II, … Each round keeps its best stars.
 2. Wrong or skipped answers go to the story's own **Mistakes**
-   (`/reading/{folder}/{story}/practice/mistakes`), apart from the classes and other stories.
+   (`/reading/{folder}/{story}/practice/mistakes`), apart from the classes and other stories. A word
+   leaves the list once it has passed every type of exercise of the story.
 
 Playback uses the browser's speech synthesis. The reader shows a message if speech is
 unavailable. The word card can report a missing Chinese voice or a playback failure.

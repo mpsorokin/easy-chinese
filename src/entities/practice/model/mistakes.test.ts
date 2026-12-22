@@ -1,149 +1,142 @@
 import { expect, it } from 'vitest';
 import {
+  doneItems,
+  legacyClassMistakes,
   markItemReviewed,
+  mergeMistakes,
+  mistakesByArea,
   normalizeMistakes,
   pendingEntries,
   pendingItems,
-  radicalMistakeSource,
   recordMistake,
 } from '@/entities/practice/model/mistakes.ts';
-import type { Question } from '@/entities/exercise/model/types.ts';
 
-const question: Question = {
-  kind: 'choice',
-  prompt: '说',
-  item: '说',
-  options: ['to speak', 'word', 'language', 'to ask'],
-  answer: 0,
-  reveal: '说 · shuō — to speak',
-};
-
-it('keeps the mistakes of radical quizzes', () => {
-  const source = `${radicalMistakeSource('yan')}:meaning`;
-  const mistakes = recordMistake(
-    undefined,
-    question,
-    '1-2:0',
-    source,
-    'wrong',
-    5,
-  );
-  expect(mistakes?.['1-2:0']?.source).toBe(source);
-  expect(normalizeMistakes(mistakes)).toEqual(mistakes);
-  expect(
-    normalizeMistakes({ '1-2:0': { ...mistakes!['1-2:0'], source: 'x:1' } }),
-  ).toEqual({});
-});
-
-const yanSource = (exercise: string) =>
-  `${radicalMistakeSource('yan')}:${exercise}`;
-
-it('keeps a radical character in the pile once while it waits', () => {
-  let mistakes = recordMistake(
-    undefined,
-    question,
-    'a:0',
-    yanSource('meaning'),
-    'wrong',
-    1,
-  );
-  mistakes = recordMistake(
-    mistakes,
-    question,
-    'b:3',
-    yanSource('listen'),
-    'skipped',
-    2,
-  );
-  expect(Object.keys(mistakes!)).toEqual(['a:0']);
-
-  // Once worked through, a new miss puts it back.
-  mistakes = markItemReviewed(mistakes, radicalMistakeSource('yan'), '说', 3);
-  mistakes = recordMistake(
-    mistakes,
-    question,
-    'c:1',
-    yanSource('toChar'),
-    'wrong',
-    4,
-  );
-  expect(Object.keys(mistakes!)).toEqual(['a:0', 'c:1']);
-  expect(pendingItems(mistakes, radicalMistakeSource('yan'))).toEqual(['说']);
-});
-
-it('still keeps every class mistake of a word', () => {
-  let mistakes = recordMistake(
-    undefined,
-    question,
-    'a:0',
-    'class:1:zh-en:1',
-    'wrong',
-    1,
-  );
-  mistakes = recordMistake(
-    mistakes,
-    question,
-    'b:0',
-    'class:1:zh-en:1',
-    'wrong',
-    2,
-  );
-  expect(Object.keys(mistakes!)).toEqual(['a:0', 'b:0']);
-});
-
-it('lists the pending items once, the longest waiting first, and closes all of an item', () => {
-  const entry = (item: string, at: number, source = yanSource('meaning')) => ({
-    source,
-    item,
-    reason: 'wrong' as const,
-    format: 'meaning' as const,
-    question: { ...question, item },
-    at,
+it('keeps one entry per word of a class, a story or a radical, whatever the exercise', () => {
+  let mistakes = recordMistake(undefined, 'class:5:zh-en:1', '做', 1);
+  const once = mistakes;
+  mistakes = recordMistake(mistakes, 'class:5:write:2', '做', 2);
+  expect(mistakes).toBe(once);
+  mistakes = recordMistake(mistakes, 'story:my-new-friend:zh-en:2', '做', 3);
+  mistakes = recordMistake(mistakes, 'radical:yan:meaning', '说', 4);
+  expect(mistakes).toEqual({
+    'class:5:做': { at: 1 },
+    'story:my-new-friend:做': { at: 3 },
+    'radical:yan:说': { at: 4 },
   });
-  const scope = radicalMistakeSource('yan');
-  const mistakes = {
-    'a:0': entry('话', 5),
-    'a:1': entry('说', 7),
-    'b:0': entry('说', 3),
-    'c:0': entry('请', 1, `${radicalMistakeSource('shui')}:meaning`),
-  };
-  expect(pendingItems(mistakes, scope)).toEqual(['说', '话']);
-
-  const closed = markItemReviewed(mistakes, scope, '说', 9);
-  expect(closed?.['a:1']?.reviewedAt).toBe(9);
-  expect(closed?.['b:0']?.reviewedAt).toBe(9);
-  expect(closed?.['a:0']?.reviewedAt).toBeUndefined();
-  expect(pendingItems(closed, scope)).toEqual(['话']);
-  expect(markItemReviewed(closed, scope, '说', 10)).toBe(closed);
+  expect(normalizeMistakes(mistakes)).toEqual(mistakes);
+  // Neither a course round nor something that is not a word has a list.
+  expect(recordMistake(mistakes, '1:3', '做', 5)).toBe(mistakes);
+  expect(recordMistake(mistakes, 'class:5', 'to do', 5)).toBe(mistakes);
 });
 
-it('lists only the pending items that are still entries of the lesson', () => {
-  let mistakes = recordMistake(
-    undefined,
-    { ...question, prompt: '话', item: '话' },
-    'a:0',
-    yanSource('meaning'),
-    'wrong',
-    1,
-  );
-  mistakes = recordMistake(
-    mistakes,
-    question,
-    'b:0',
-    yanSource('meaning'),
-    'wrong',
-    2,
-  );
-  mistakes = recordMistake(
-    mistakes,
-    { ...question, prompt: '谁', item: '谁' },
-    'c:0',
-    yanSource('meaning'),
-    'wrong',
-    3,
-  );
-  const entries = [{ c: '说' }, { c: '话' }];
+it('takes a word off once worked through, and puts it back on a new miss', () => {
+  let mistakes = recordMistake(undefined, 'class:5', '做', 5);
+  mistakes = markItemReviewed(mistakes, 'class:5', '做', 9);
+  expect(pendingItems(mistakes, 'class:5')).toEqual([]);
+  expect(doneItems(mistakes, 'class:5')).toEqual(['做']);
+  expect(markItemReviewed(mistakes, 'class:5', '做', 10)).toBe(mistakes);
+  // Even when the clock went back in between.
+  mistakes = recordMistake(mistakes, 'class:5', '做', 7);
+  expect(mistakes).toEqual({ 'class:5:做': { at: 10 } });
+  expect(doneItems(mistakes, 'class:5')).toEqual([]);
+});
+
+it('lists the waiting words still in the lesson, the longest waiting first', () => {
+  const mistakes = {
+    'class:1:好': { at: 5 },
+    'class:1:人': { at: 3 },
+    'class:1:谁': { at: 4 },
+    'class:1:大': { at: 1, doneAt: 2 },
+    'class:11:你': { at: 1 },
+  };
+  expect(pendingItems(mistakes, 'class:1')).toEqual(['人', '谁', '好']);
+  const entries = [{ w: '好' }, { w: '人' }, { w: '大' }];
+  expect(pendingEntries(mistakes, 'class:1', entries, ({ w }) => w)).toEqual([
+    { w: '人' },
+    { w: '好' },
+  ]);
+});
+
+it('counts the waiting words of the classes, stories and radicals', () => {
   expect(
-    pendingEntries(mistakes, radicalMistakeSource('yan'), entries),
-  ).toEqual([{ c: '话' }, { c: '说' }]);
+    mistakesByArea({
+      'story:my-day:人': { at: 1 },
+      'class:1:人': { at: 1 },
+      'class:2:好': { at: 1 },
+      'radical:yan:说': { at: 1, doneAt: 2 },
+    }),
+  ).toEqual([
+    { area: 'class', count: 2 },
+    { area: 'story', count: 1 },
+  ]);
+});
+
+it('merges devices the same way in any order, keeping what was done done', () => {
+  const states = [
+    { at: 1 },
+    { at: 1, doneAt: 5 },
+    { at: 6 },
+    { at: 6, doneAt: 6 },
+  ];
+  const key = 'class:1:人';
+  for (const a of states)
+    for (const b of states) {
+      const merged = mergeMistakes({ [key]: a }, { [key]: b });
+      expect(mergeMistakes({ [key]: b }, { [key]: a })).toEqual(merged);
+      expect(mergeMistakes(merged, { [key]: b })).toEqual(merged);
+    }
+  const merge = (a: object, b: object) =>
+    mergeMistakes(
+      { [key]: a as { at: number } },
+      { [key]: b as { at: number } },
+    )[key];
+  expect(merge({ at: 1 }, { at: 1, doneAt: 5 })).toEqual({ at: 1, doneAt: 5 });
+  expect(merge({ at: 6 }, { at: 1, doneAt: 5 })).toEqual({ at: 6 });
+});
+
+it('turns the older, longer entries into one per word', () => {
+  const old = (
+    item: string,
+    source: string,
+    at: number,
+    reviewedAt?: number,
+  ) => ({
+    at,
+    item,
+    source,
+    format: 'meaning',
+    reason: 'wrong',
+    question: { kind: 'choice', prompt: item },
+    ...(reviewedAt !== undefined && { reviewedAt }),
+  });
+  expect(
+    normalizeMistakes({
+      'legacy:class:5:做': { ...old('做', 'class:5', 0), reason: 'legacy' },
+      'legacy:class:5:大夫': { ...old('大夫', 'class:5', 0), reason: 'legacy' },
+      // Missed twice, once worked through since: still waiting.
+      'a:0': old('人', 'class:1:zh-en:1', 10, 20),
+      'b:0': old('人', 'class:1:write:1', 15),
+      // All done.
+      'c:0': old('说', 'radical:yan:meaning', 3, 8),
+      'c:1': old('说', 'radical:yan:listen', 4, 9),
+      // Not on any list.
+      'd:0': old('人', 'x:1', 1),
+      'd:1': old('hello', 'class:1', 1),
+      'd:2': 'broken',
+      // A newer entry next to the older ones.
+      'class:5:职业': { at: 7 },
+      'class:5:好': { at: 7, doneAt: 6 },
+      'class:5:bad': { at: 7 },
+    }),
+  ).toEqual({
+    'class:5:做': { at: 0 },
+    'class:5:大夫': { at: 0 },
+    'class:1:人': { at: 21 },
+    'radical:yan:说': { at: 3, doneAt: 9 },
+    'class:5:职业': { at: 7 },
+    'class:5:好': { at: 7 },
+  });
+  expect(legacyClassMistakes({ '5': ['做', 'x'], bad: ['好'] })).toEqual({
+    'class:5:做': { at: 0 },
+  });
 });

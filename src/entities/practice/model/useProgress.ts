@@ -54,37 +54,27 @@ export function saveExercise(
   updateProgress((p) => recordLesson(p, key, ex, grade, Date.now(), stars));
 }
 
-// Review answers can clear an existing mistake. Only regular class rounds supply a source for new mistakes.
+// A wrong or skipped answer puts the word on the mistakes of the round's `source`, if it has one.
 export function saveQuizAnswer(
   question: Question,
-  id: string,
   source: string | undefined,
   outcome: 'right' | 'wrong' | 'skipped',
   trackActivity: boolean | 'daily',
 ) {
   const now = Date.now();
+  const { item } = question;
   updateProgress((progress) => {
-    const mistakes = recordMistake(
-      progress.mistakes,
-      question,
-      id,
-      source,
-      outcome,
-      now,
-    );
+    const mistakes =
+      source !== undefined && item && outcome !== 'right'
+        ? recordMistake(progress.mistakes, source, item, now)
+        : progress.mistakes;
     const next =
       mistakes === progress.mistakes ? progress : { ...progress, mistakes };
-    if (
-      !trackActivity ||
-      outcome === 'skipped' ||
-      (outcome === 'wrong' && progress.mistakes?.[id]) ||
-      (question.reviewId && outcome === 'right' && next === progress)
-    )
-      return next;
+    if (!trackActivity || outcome === 'skipped') return next;
     return logActivity(
       // Class practice counts as the day's activity without scheduling HSK reviews.
-      trackActivity === true && question.item
-        ? recordAnswer(next, question.item, outcome === 'right', now)
+      trackActivity === true && item
+        ? recordAnswer(next, item, outcome === 'right', now)
         : next,
       now,
       { answers: 1 },
@@ -105,7 +95,7 @@ export function saveStoryRead(key: string) {
   announceFinished('round');
 }
 
-// One item of a mistakes pile worked through: all its pending entries close.
+// One word of a mistakes list worked through.
 export function saveItemReviewed(scope: string, item: string) {
   const now = Date.now();
   updateProgress((progress) => {

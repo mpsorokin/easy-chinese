@@ -3,12 +3,12 @@ import {
   emptyProgress,
   normalizeProgress,
   PRACTICE_TRIES,
-  recordMistake,
   recordPractice,
   type Progress,
   type Sessions,
 } from '@/entities/practice/index.ts';
 import { type ChoiceQuestion } from '@/entities/exercise/index.ts';
+import { classTranslationWords } from '@/entities/class-lesson/index.ts';
 import { placeClassJourney } from './classJourney.ts';
 import { buildLessonReport } from './classReport.ts';
 
@@ -23,6 +23,7 @@ const question = (item: string): ChoiceQuestion => ({
 const empty: Sessions = { quiz: {}, story: {} };
 const [first] = placeClassJourney(emptyProgress(), empty).regions;
 if (!first) throw new Error('no class lessons');
+const [wordA, wordB] = classTranslationWords(first.lesson).map(({ w }) => w);
 const [stepA, stepB] = first.steps;
 if (!stepA || !stepB) throw new Error('lesson 1 has too few steps');
 
@@ -49,7 +50,7 @@ describe('lesson results report', () => {
     });
   });
 
-  it('keeps scores, attempts and mistakes per exercise', () => {
+  it('keeps scores and attempts per exercise, and the mistakes of the lesson', () => {
     let p: Progress = recordPractice(
       emptyProgress(),
       'class',
@@ -60,51 +61,12 @@ describe('lesson results report', () => {
     );
     p = recordPractice(p, 'class', stepB.key, 2, { right: 6, total: 16 }, 200);
     p = recordPractice(p, 'class', stepB.key, 3, { right: 10, total: 16 }, 300);
-    const source = `class:${stepB.key}`;
     p = {
       ...p,
-      mistakes: recordMistake(
-        p.mistakes,
-        question('你好'),
-        'r1:0',
-        source,
-        'wrong',
-        1,
-      ),
-    };
-    p = {
-      ...p,
-      mistakes: recordMistake(
-        p.mistakes,
-        question('你好'),
-        'r2:0',
-        source,
-        'skipped',
-        2,
-      ),
-    };
-    p = {
-      ...p,
-      mistakes: recordMistake(
-        p.mistakes,
-        question('谢谢'),
-        'r2:1',
-        source,
-        'wrong',
-        3,
-      ),
-    };
-    // A review answered right clears 谢谢.
-    p = {
-      ...p,
-      mistakes: recordMistake(
-        p.mistakes,
-        { ...question('谢谢'), reviewId: 'r2:1' },
-        'x:0',
-        undefined,
-        'right',
-        4,
-      ),
+      mistakes: {
+        [`class:${first.lesson.id}:${wordA}`]: { at: 3, doneAt: 4 },
+        [`class:${first.lesson.id}:${wordB}`]: { at: 1 },
+      },
     };
 
     const lesson = report(p);
@@ -122,47 +84,18 @@ describe('lesson results report', () => {
         { stars: 3, right: 10, total: 16, at: 300 },
       ],
     });
-    expect(b?.mistakes).toEqual([
-      {
-        item: '你好',
-        formats: ['meaning'],
-        wrong: 1,
-        skipped: 1,
-        saved: 0,
-        times: 2,
-        pending: true,
-      },
-      {
-        item: '谢谢',
-        formats: ['meaning'],
-        wrong: 1,
-        skipped: 0,
-        saved: 0,
-        times: 1,
-        pending: false,
-      },
+    expect(lesson.mistakes).toEqual([
+      { item: wordB, pending: true },
+      { item: wordA, pending: false },
     ]);
-    expect(lesson.toReview).toEqual(['你好']);
     expect(lesson.status).toBe('inProgress');
     expect(lesson.done).toBe(1);
     expect(lesson.average).toBe(4);
-    expect(lesson.pending).toBe(2);
+    expect(lesson.pending).toBe(1);
   });
 
-  it('shows saved rounds as in progress and old mistakes as earlier', () => {
-    const p: Progress = {
-      ...emptyProgress(),
-      mistakes: {
-        [`legacy:class:${first.lesson.id}:人`]: {
-          source: `class:${first.lesson.id}`,
-          item: '人',
-          reason: 'legacy',
-          format: 'meaning',
-          at: 0,
-        },
-      },
-    };
-    const lesson = report(p, {
+  it('shows saved rounds as in progress', () => {
+    const lesson = report(emptyProgress(), {
       story: {},
       quiz: {
         [`class:${stepA.key}`]: {
@@ -176,8 +109,6 @@ describe('lesson results report', () => {
       status: 'inProgress',
       partial: { done: 1, total: 2 },
     });
-    expect(lesson.earlier).toMatchObject([{ item: '人', saved: 1 }]);
-    expect(lesson.toReview).toEqual(['人']);
   });
 });
 
@@ -189,14 +120,7 @@ describe('lesson report scope', () => {
     });
     p = {
       ...p,
-      mistakes: recordMistake(
-        p.mistakes,
-        question('你好'),
-        'r1:0',
-        `class:${stepA.key}`,
-        'wrong',
-        1,
-      ),
+      mistakes: { [`class:${first.lesson.id}:${wordA}`]: { at: 1 } },
     };
     expect(report(p)).toMatchObject({ done: 1, pending: 1, average: 5 });
     expect(report(p, empty, first.lesson.id + 1)).toMatchObject({

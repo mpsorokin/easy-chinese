@@ -13,7 +13,6 @@ export function isQuestion(x: unknown): x is Question {
   if (
     (x.item !== undefined && !isStr(x.item)) ||
     (x.hint !== undefined && !isStr(x.hint)) ||
-    (x.reviewId !== undefined && !isStr(x.reviewId)) ||
     (x.audio !== undefined &&
       (!isRecord(x.audio) ||
         !isStr(x.audio.text) ||

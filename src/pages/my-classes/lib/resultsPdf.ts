@@ -1,7 +1,7 @@
-// Builds the printed results of one lesson as an A4 PDF: a summary header, then the lesson
+// Builds the printed results of one lesson or boss as an A4 PDF: a summary header, then the lesson
 // block with a table of its exercises (status and, for every attempt, score, grade, when
-// it was finished, time spent, mistakes), the words missed in each exercise as chips and a
-// "still to review" box.
+// it was finished, time spent, mistakes) and the words missed as chips: those still to
+// review, then those done, with a tick.
 // All text is rendered by the browser (`renderText`, system fonts: hanzi, pinyin, stars)
 // and embedded as images; lines, bars and boxes are drawn with pdf-lib.
 import { PDFDocument, rgb } from 'pdf-lib';
@@ -94,9 +94,6 @@ const stepStatus = (step: ReportStep) =>
   step.status !== 'inProgress'
     ? r.status[step.status]
     : r.status.inProgress(step.partial?.done ?? 0, step.partial?.total ?? 0);
-
-const mistakeCount = (list: ReportMistake[]) =>
-  list.reduce((sum, m) => sum + m.times, 0);
 
 const stepLabel = (step: ReportStep) =>
   step.part ? `${step.title} · ${step.part}` : step.title;
@@ -217,7 +214,7 @@ export async function buildResultsPdf(
   );
   place(date, PW - MR - date.width, top + 2);
   top += 14;
-  place(await text(r.lessonHeading(report.id), 24, 'ink', 700), ML, top);
+  place(await text(r.heading(report.name), 24, 'ink', 700), ML, top);
   top += 38;
 
   // Overall progress bar.
@@ -287,15 +284,13 @@ export async function buildResultsPdf(
     hline(top, 'muted');
   };
 
-  // One row per finished attempt, oldest first: the exercise, its status and its mistakes
-  // only on the first row, the attempts below it with the exercise cell left empty.
+  // One row per finished attempt, oldest first: the exercise and its status only on the
+  // first row, the attempts below it with the exercise cell left empty.
   // Rounds played before attempts were kept show their best score on a single row.
   const stepRows = async (step: ReportStep, index: number) => {
     const [fg] = stepTone[step.status];
-    const count = mistakeCount(step.mistakes);
-    const pending = step.mistakes.some((m) => m.pending);
     const none = () => text(r.noGrade, 8, 'faint');
-    // Red while the latest attempt still has mistakes waiting for review.
+    // Red in the latest attempt.
     const mistakesCell = (value: number, alert: boolean) =>
       value ? text(String(value), 8, alert ? 'accent' : 'muted', 700) : none();
     const score = (value: number | undefined) =>
@@ -328,10 +323,9 @@ export async function buildResultsPdf(
           ? text(formatDuration(attempt.seconds), 7.8, 'muted')
           : none(),
         mistakesCell(
-          // A kept attempt: the questions it did not get right. Older rounds without
-          // attempts: every mistake saved for the exercise.
-          'at' in attempt ? attempt.total - attempt.right : count,
-          'at' in attempt ? n === attempts.length - 1 && pending : pending,
+          // The questions it did not get right; unknown for rounds without attempts.
+          'at' in attempt ? attempt.total - attempt.right : 0,
+          n === attempts.length - 1,
         ),
       ]);
       let x = ML;
@@ -351,14 +345,7 @@ export async function buildResultsPdf(
     ensure(CHIP_H);
     for (const m of list) {
       const item = await text(m.item, 10.5, m.pending ? 'ink' : 'faint', 500);
-      // Only how often it was missed (from twice on), and a tick once reviewed.
-      const label = [
-        ...(m.times > 1 ? [`×${m.times}`] : []),
-        ...(m.pending ? [] : ['✓']),
-      ].join(' ');
-      const detail = label
-        ? await text(label, 7.6, m.pending ? 'accent' : 'faint', 600)
-        : undefined;
+      const detail = m.pending ? undefined : await text('✓', 7.6, 'faint', 600);
       const width = Math.min(
         CW,
         item.width + (detail ? detail.width + 4 : 0) + 14,
@@ -403,7 +390,7 @@ export async function buildResultsPdf(
     });
     const heading = await image([
       {
-        text: `${t.lessonN(lesson.id)}  ${lesson.hanzi}`,
+        text: `${lesson.name}  ${lesson.hanzi}`.trim(),
         size: 13.5,
         weight: 700,
         color: HEX.ink,
@@ -435,7 +422,9 @@ export async function buildResultsPdf(
       ensure(14 + WORD_LINE);
       place(
         await text(
-          r.words(lesson.words.length).toUpperCase(),
+          (typeof lesson.id === 'number' ? r.words : r.bossWords)(
+            lesson.words.length,
+          ).toUpperCase(),
           7,
           'muted',
           700,
@@ -471,79 +460,18 @@ export async function buildResultsPdf(
     for (const [i, step] of lesson.steps.entries()) await stepRows(step, i);
     top += 12;
 
-    const groups = [
-      ...lesson.steps
-        .filter((s) => s.mistakes.length)
-        .map((s) => [stepLabel(s), s.mistakes] as const),
-      ...(lesson.earlier.length ? [[r.earlier, lesson.earlier] as const] : []),
-    ];
-    if (groups.length) {
-      ensure(16 + CHIP_H);
-      place(
-        await text(r.mistakesTitle.toUpperCase(), 7, 'muted', 700, 1),
-        ML,
-        top,
-      );
+    if (lesson.mistakes.length) {
+      const title = lesson.pending ? r.toReview(lesson.pending) : r.reviewed;
+      ensure(15 + CHIP_H);
+      place(await text(title.toUpperCase(), 7, 'muted', 700, 1), ML, top);
       top += 15;
-      for (const [title, list] of groups) {
-        ensure(13 + CHIP_H);
-        place(await text(title, 8, 'ink', 700), ML, top);
-        top += 13;
-        await chipFlow(list);
-      }
+      await chipFlow(lesson.mistakes);
     } else if (lesson.status !== 'notStarted') {
       ensure(16);
       place(await text(r.noMistakes, 8, 'green', 600), ML, top);
       top += 16;
     }
 
-    if (lesson.toReview.length) {
-      // Measure the items first: the box wraps them.
-      const items = await Promise.all(
-        lesson.toReview.map((item) => text(item, 11.5, 'ink', 500)),
-      );
-      const inner = CW - 24;
-      const lines: PlacedImage[][] = [[]];
-      let lineW = 0;
-      for (const im of items) {
-        const w = Math.min(im.width, inner) + 12;
-        if (lineW > 0 && lineW + w > inner) {
-          lines.push([]);
-          lineW = 0;
-        }
-        lines.at(-1)?.push(im);
-        lineW += w;
-      }
-      const lineH = 18;
-      const title = await text(
-        r.toReview(lesson.toReview.length),
-        8,
-        'accent',
-        700,
-      );
-      // Split long boxes across pages, one part per page.
-      let at = 0;
-      while (at < lines.length) {
-        ensure(22 + lineH);
-        const room = Math.max(1, Math.floor((PH - MB - top - 22 - 8) / lineH));
-        const part = lines.slice(at, at + room);
-        const height = 22 + part.length * lineH + 6;
-        box(ML, top, CW, height, 'accentSoft', 'accent', 6);
-        place(title, ML + 12, top + 8);
-        let y = top + 22;
-        for (const line of part) {
-          let x = ML + 12;
-          for (const im of line) {
-            x += placeMiddle(im, x, y, lineH, inner).width + 12;
-          }
-          y += lineH;
-        }
-        top += height;
-        at += part.length;
-        if (at < lines.length) newPage();
-      }
-      top += 8;
-    }
     top += 22;
   };
 
@@ -574,4 +502,7 @@ export async function buildResultsPdf(
 }
 
 export const resultsFileName = (report: LessonReport) =>
-  r.lessonFileName(report.id, localDate(report.at));
+  r.fileName(
+    typeof report.id === 'number' ? `lesson-${report.id}` : report.id,
+    localDate(report.at),
+  );

@@ -10,6 +10,8 @@ import {
   saveAttempt,
   saveExercise,
   saveItemReviewed,
+  markItemReviewed,
+  recordMistake,
   savePractice,
   saveQuizAnswer,
   saveStep,
@@ -157,14 +159,8 @@ const question = {
   reveal: '你',
   item: '你',
 } as const;
-const wrong = (id: string, source: string | undefined) =>
-  saveQuizAnswer(
-    { ...question, options: ['a', 'b'] },
-    id,
-    source,
-    'wrong',
-    true,
-  );
+const wrong = (source: string | undefined) =>
+  saveQuizAnswer({ ...question, options: ['a', 'b'] }, source, 'wrong', true);
 const practice: [string, string, () => void][] = [
   [
     'a copybook character',
@@ -199,7 +195,7 @@ const practice: [string, string, () => void][] = [
     'hsk',
     () => saveStep(journeyKey('1', 3, 'checkpoint'), 3),
   ],
-  ['a journey review', 'hsk', () => wrong('review:0', undefined)],
+  ['a journey review', 'hsk', () => wrong(undefined)],
   [
     'a class round',
     'class:3',
@@ -218,18 +214,14 @@ const practice: [string, string, () => void][] = [
         total: 10,
       }),
   ],
-  ['a class mistake', 'class:5', () => wrong('c:0', 'class:5:zh-en:1')],
+  ['a class mistake', 'class:5', () => wrong('class:5:zh-en:1')],
   ...readingStories.flatMap(({ id }): [string, string, () => void][] => [
     [
       `the story ${id}`,
       `story:${id}`,
       () => savePractice('story', practiceKey(id, 'zh-en', 1), 4),
     ],
-    [
-      `a mistake in ${id}`,
-      `story:${id}`,
-      () => wrong('s:0', `story:${id}:zh-en:1`),
-    ],
+    [`a mistake in ${id}`, `story:${id}`, () => wrong(`story:${id}:zh-en:1`)],
   ]),
   ...RADICALS.flatMap(({ id }): [string, string, () => void][] => [
     [
@@ -241,7 +233,7 @@ const practice: [string, string, () => void][] = [
       `a mistake in ${id}`,
       `radical:${id}`,
       () => {
-        wrong('r:0', `${radicalKey(id)}:meaning`);
+        wrong(`${radicalKey(id)}:meaning`);
         saveItemReviewed(radicalKey(id), '你');
       },
     ],
@@ -291,7 +283,7 @@ it('never mixes two accounts', async () => {
 });
 
 it('leaves documents of a newer app alone', async () => {
-  rows.set('words', { version: 7, schema: 2, data: { words: {} } });
+  rows.set('words', { version: 7, schema: 3, data: { words: {} } });
   setWordStatus('电脑', 'known');
   expect(await syncNow()).toBe('update');
   expect(rows.get('words')!.version).toBe(7);
@@ -369,7 +361,7 @@ function practise(random: () => number, now: number) {
   progressValue.update((p): Progress => {
     const day = dayKey(now);
     const seen = p.history?.[day] ?? { chars: 0, answers: 0 };
-    const [id, mistake] = pick(Object.entries(p.mistakes ?? { '': undefined }));
+    const reviewed = `class:${pick([1, 2])}`;
     return {
       ...p,
       // As in the app, a best result never gets worse.
@@ -415,24 +407,19 @@ function practise(random: () => number, now: number) {
       srs: { ...p.srs, [item]: srsAnswer(p.srs?.[item], n > 2, now) },
       daily: addDay(p.daily, now),
       history: { ...p.history, [day]: { ...seen, answers: seen.answers + 1 } },
-      mistakes: {
-        ...p.mistakes,
-        ...(mistake && n > 3 && { [id]: { ...mistake, reviewedAt: now } }),
-        [`r${now}:0`]: {
-          source: `class:${key}`,
-          item,
-          reason: 'wrong',
-          format: 'meaning',
-          at: now,
-          question: {
-            kind: 'choice',
-            prompt: item,
-            options: ['a', 'b'],
-            answer: 0,
-            reveal: item,
-          },
-        },
-      },
+      mistakes: recordMistake(
+        n > 3
+          ? markItemReviewed(
+              p.mistakes,
+              reviewed,
+              pick(['你', '好', '人']),
+              now,
+            )
+          : p.mistakes,
+        `class:${key}`,
+        item,
+        now,
+      ),
     };
   });
 }

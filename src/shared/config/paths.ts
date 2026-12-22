@@ -151,7 +151,11 @@ export const radicalMistakeDrillPath = (radical: string) =>
 // My Classes: notes from classes with a teacher, and translation rounds over their words.
 export const classesPath = '/my-classes';
 export const classJourneyPath = `${classesPath}/journey`;
-export const classPath = (lesson: number) => `${classesPath}/${lesson}`;
+// Whose rounds they are: a lesson by its number, or the boss that comes after a lesson.
+export type BossId = `boss-${number}`;
+export type ClassOwner = number | BossId;
+export const bossId = (lesson: number): BossId => `boss-${lesson}`;
+export const classPath = (owner: ClassOwner) => `${classesPath}/${owner}`;
 // Router state for a link to the class list that scrolls it to one lesson's card.
 export type ClassesScrollState = { lesson: number };
 export const classesScrollState = (lesson: number): ClassesScrollState => ({
@@ -178,29 +182,29 @@ export const isTranslationDirection = (
 
 // A lesson with more words than one round takes is practised in numbered parts (from 1).
 export const classTranslationPath = (
-  lesson: number,
+  owner: ClassOwner,
   direction: TranslationDirection,
   part?: number,
-) => `${classPath(lesson)}/practice/${direction}${partSuffix(part)}`;
+) => `${classPath(owner)}/practice/${direction}${partSuffix(part)}`;
 
 // A review of the pending repetitions recorded in one class.
-export const classMistakesPath = (lesson: number) =>
-  `${classPath(lesson)}/practice/mistakes`;
+export const classMistakesPath = (owner: ClassOwner) =>
+  `${classPath(owner)}/practice/mistakes`;
 
 export const CLASS_PRONUNCIATION = 'pronunciation';
-export const classPronunciationPath = (lesson: number, part?: number) =>
-  `${classPath(lesson)}/practice/${CLASS_PRONUNCIATION}${partSuffix(part)}`;
+export const classPronunciationPath = (owner: ClassOwner, part?: number) =>
+  `${classPath(owner)}/practice/${CLASS_PRONUNCIATION}${partSuffix(part)}`;
 
 // The copybook of a class keeps its stars beside the rounds' (practiceKey) as this.
 export const CLASS_WRITING = 'write';
 
 // The copybook of a class: its characters and words to write, by part like the rounds.
-export const classWritingPath = (lesson: number, part?: number) =>
-  `${classPath(lesson)}/write${partSuffix(part)}`;
+export const classWritingPath = (owner: ClassOwner, part?: number) =>
+  `${classPath(owner)}/write${partSuffix(part)}`;
 
 // Flashcards over the words of a class, by part like the rounds: practice only, no stars.
-export const classCardsPath = (lesson: number, part?: number) =>
-  `${classPath(lesson)}/cards${partSuffix(part)}`;
+export const classCardsPath = (owner: ClassOwner, part?: number) =>
+  `${classPath(owner)}/cards${partSuffix(part)}`;
 
 // Rounds over the words of a class or a story.
 export type PracticeMode =

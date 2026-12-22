@@ -45,9 +45,9 @@ export const practiceKey = (
 
 // Rounds over words: the translation directions and pronunciation, in stories and classes.
 const WORD_ROUNDS = [...translationDirections, CLASS_PRONUNCIATION].join('|');
-// "<class>:<round>:<part>"; a class also keeps its copybook's stars as a round.
+// "<class>:<round>:<part>", or "boss-<class>:…"; a class also keeps its copybook's stars as a round.
 export const CLASS_PRACTICE_KEY = new RegExp(
-  `^\\d+:(${WORD_ROUNDS}|${CLASS_WRITING}):\\d+$`,
+  `^(?:boss-)?\\d+:(${WORD_ROUNDS}|${CLASS_WRITING}):\\d+$`,
 );
 // "<story>:<round>:<part>".
 export const STORY_PRACTICE_KEY = new RegExp(

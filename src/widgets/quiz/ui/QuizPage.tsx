@@ -6,6 +6,7 @@ import {
   clearQuiz,
   loadQuiz,
   saveQuiz,
+  newRoundId,
   saveQuizAnswer,
   type Grade,
   type QuizAnswer,
@@ -19,7 +20,6 @@ import QuizRunner from '@/widgets/quiz/ui/QuizRunner.tsx';
 import { useRoundClock } from '@/widgets/quiz/model/useRoundClock.ts';
 
 // getRandomValues is also available on plain HTTP on the local network.
-const newRoundId = () => crypto.getRandomValues(new Uint32Array(4)).join('-');
 
 const startRound = (build: () => Question[]) => ({
   questions: build(),
@@ -47,7 +47,6 @@ export default function QuizPage({
   manualNext,
   trackActivity = true,
   mistakes = false,
-  canResume,
 }: {
   session: string;
   title: ReactNode;
@@ -66,13 +65,11 @@ export default function QuizPage({
   trackActivity?: boolean | 'daily';
   // Class lesson rounds only: record mistakes under `session` and offer Add to Mistakes.
   mistakes?: boolean;
-  // Whether a saved round is still worth resuming; otherwise a new one starts.
-  canResume?: (saved: NonNullable<ReturnType<typeof loadQuiz>>) => boolean;
 }) {
   const navigate = useNavigate();
   const [round, setRound] = useState(() => {
     const saved = loadQuiz(session);
-    if (!saved || (canResume && !canResume(saved))) return startRound(build);
+    if (!saved) return startRound(build);
     return {
       ...saved,
       roundId: saved.roundId ?? newRoundId(),
@@ -184,10 +181,9 @@ export default function QuizPage({
           });
           announceFinished('round');
         }}
-        onAnswer={(question, outcome, index) =>
+        onAnswer={(question, outcome) =>
           saveQuizAnswer(
             question,
-            `${roundId}:${index}`,
             mistakes ? session : undefined,
             outcome,
             trackActivity,

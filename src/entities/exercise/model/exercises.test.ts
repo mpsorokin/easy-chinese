@@ -22,7 +22,6 @@ import {
   mixedQuiz,
   sentenceQuiz,
 } from '@/entities/exercise/model/exercises.ts';
-import { questionFormat } from '@/entities/practice/model/mistakes.ts';
 import type {
   BuildQuestion,
   ChoiceQuestion,
@@ -149,7 +148,6 @@ describe('toCharQuiz', () => {
         expect(q.prompt).toBe(e.en);
         expect(q.options[q.answer]).toBe(e.c);
         expect(q.optionAudio).toEqual(q.options);
-        expect(questionFormat(q)).toBe('meaning');
       }
     }
   });
@@ -165,7 +163,6 @@ describe('listenMeaningQuiz', () => {
         expect(q.mode).toBe('listenOnly');
         expect(q.audio).toEqual({ text: e.c });
         expect(q.options[q.answer]).toBe(e.en);
-        expect(questionFormat(q)).toBe('listening');
       }
     }
   });

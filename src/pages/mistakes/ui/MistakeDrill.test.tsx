@@ -9,7 +9,6 @@ import {
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { RadicalChar } from '@/entities/radical/index.ts';
-import type { Mistake } from '@/entities/practice/index.ts';
 import {
   _seedProgress,
   getProgress,
@@ -39,25 +38,7 @@ vi.mock('@/pages/mistakes/model/radicalDrill.ts', () => {
   return {
     DRILL_STEPS: steps,
     stepQuestion: question,
-    wordQuestions: (entry: RadicalChar) =>
-      steps.map((step) => question(step, entry)),
   };
-});
-
-const mistake = (item: string, at: number): Mistake => ({
-  source: 'radical:yan:meaning',
-  item,
-  reason: 'wrong',
-  format: 'meaning',
-  question: {
-    kind: 'choice',
-    prompt: item,
-    options: ['a', 'b', 'c', 'd'],
-    answer: 0,
-    reveal: item,
-    item,
-  },
-  at,
 });
 
 function renderDrill() {
@@ -96,13 +77,12 @@ afterEach(() => {
 it('takes each character through every step, repeating a missed one, then moves on', () => {
   _seedProgress({
     mistakes: {
-      'a:0': mistake('说', 1),
-      'a:1': mistake('话', 2),
-      'b:0': mistake('说', 3),
+      'radical:yan:说': { at: 1 },
+      'radical:yan:话': { at: 2 },
     },
   });
   renderDrill();
-  expect(progressLine()).toBe(`说 · ${t.mistakes.drillProgress(1, 2)}`);
+  expect(progressLine()).toBe(t.mistakes.drillProgress(1, 2));
 
   prompt('说:meaning');
   answer('wrong');
@@ -114,17 +94,16 @@ it('takes each character through every step, repeating a missed one, then moves 
   answer('right');
   prompt('说:listenMeaning');
   // Nothing is closed before the last step.
-  expect(getProgress().mistakes?.['a:0']?.reviewedAt).toBeUndefined();
+  expect(getProgress().mistakes?.['radical:yan:说']?.doneAt).toBeUndefined();
   answer('right');
 
   expect(toast()).toBe(t.mistakes.wordDone('说'));
   const mistakes = getProgress().mistakes!;
-  expect(mistakes['a:0']?.reviewedAt).toBeDefined();
-  expect(mistakes['b:0']?.reviewedAt).toBeDefined();
-  expect(mistakes['a:1']?.reviewedAt).toBeUndefined();
+  expect(mistakes['radical:yan:说']?.doneAt).toBeDefined();
+  expect(mistakes['radical:yan:话']?.doneAt).toBeUndefined();
 
   prompt('话:meaning');
-  expect(progressLine()).toBe(`话 · ${t.mistakes.drillProgress(2, 2)}`);
+  expect(progressLine()).toBe(t.mistakes.drillProgress(2, 2));
   for (const step of ['meaning', 'toChar', 'listen', 'listenMeaning']) {
     prompt(`话:${step}`);
     answer('right');
@@ -137,7 +116,7 @@ it('takes each character through every step, repeating a missed one, then moves 
     vi.advanceTimersByTime(3_000);
   });
   expect(toast()).toBeUndefined();
-  expect(getProgress().mistakes?.['a:1']?.reviewedAt).toBeDefined();
+  expect(getProgress().mistakes?.['radical:yan:话']?.doneAt).toBeDefined();
 });
 
 it('sends an empty pile back to the mistakes page', () => {
@@ -148,9 +127,8 @@ it('sends an empty pile back to the mistakes page', () => {
 it('offers the drill and the flashcards over the pile, and lists what was worked through', () => {
   _seedProgress({
     mistakes: {
-      'a:0': mistake('说', 1),
-      'a:1': mistake('说', 2),
-      'b:0': { ...mistake('话', 3), reviewedAt: 4 },
+      'radical:yan:说': { at: 1 },
+      'radical:yan:话': { at: 3, doneAt: 4 },
     },
   });
   const router = createMemoryRouter(
@@ -173,8 +151,6 @@ it('offers the drill and the flashcards over the pile, and lists what was worked
       .getByRole('link', { name: new RegExp(t.mistakes.cards) })
       .getAttribute('href'),
   ).toBe(radicalMistakeCardsPath('yan'));
-  expect(screen.queryByText(t.mistakes.modes.mixed)).toBeNull();
-  expect(screen.queryByText(t.mistakes.formats)).toBeNull();
 
   const queue = screen.getByRole('region', {
     name: `${t.mistakes.queue} 1`,

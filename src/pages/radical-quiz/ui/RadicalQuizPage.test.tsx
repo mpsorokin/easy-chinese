@@ -79,9 +79,9 @@ it('runs the meaning quiz under the radical session and saves the grade', () => 
 
   answerWrong();
   expect(loadQuiz(session)?.answers).toHaveLength(1);
-  expect(
-    Object.values(getProgress().mistakes ?? {}).map(({ source }) => source),
-  ).toEqual([session]);
+  const [missed, ...more] = Object.keys(getProgress().mistakes ?? {});
+  expect(missed).toMatch(new RegExp(`^${radicalKey(yan.id)}:.$`, 'u'));
+  expect(more).toEqual([]);
   for (let i = 1; i < yan.chars.length; i++) answerWrong();
 
   expect(screen.getByRole('heading', { name: t.quizDone(0) })).toBeTruthy();

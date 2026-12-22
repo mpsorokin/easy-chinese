@@ -76,19 +76,19 @@ describe('useProgress activity', () => {
       reveal: 'one',
     } as const;
     const q = { ...question, options: [...question.options] };
-    act(() => saveQuizAnswer(q, 'a:0', 'lesson', 'wrong', true));
+    act(() => saveQuizAnswer(q, 'class:1:zh-en:1', 'wrong', true));
     expect(result.current.progress.srs).toBeUndefined();
     expect(result.current.progress.daily).toEqual({ day, streak: 1 });
     expect(result.current.progress.history?.[day]?.answers).toBe(1);
 
     act(() =>
-      saveQuizAnswer({ ...q, item: '人' }, 'a:1', 'lesson', 'right', true),
+      saveQuizAnswer({ ...q, item: '人' }, 'class:1:zh-en:1', 'right', true),
     );
     expect(result.current.progress.srs?.['人']?.box).toBe(1);
     expect(result.current.progress.history?.[day]?.answers).toBe(2);
 
     act(() =>
-      saveQuizAnswer({ ...q, item: '大' }, 'a:2', 'lesson', 'wrong', true),
+      saveQuizAnswer({ ...q, item: '大' }, 'class:1:zh-en:1', 'wrong', true),
     );
     expect(result.current.progress.srs?.['大']).toEqual({
       box: 0,
@@ -97,13 +97,14 @@ describe('useProgress activity', () => {
     expect(result.current.progress.history?.[day]?.answers).toBe(3);
 
     act(() =>
-      saveQuizAnswer({ ...q, item: '人' }, 'a:3', 'lesson', 'skipped', true),
+      saveQuizAnswer({ ...q, item: '人' }, 'class:1:zh-en:1', 'skipped', true),
     );
     expect(result.current.progress.srs?.['人']?.box).toBe(1);
     expect(result.current.progress.history?.[day]?.answers).toBe(3);
-    expect(result.current.progress.mistakes?.['a:3']).toMatchObject({
-      item: '人',
-      reason: 'skipped',
+    // Wrong or skipped, the word is on the list of the class, and nothing else about it.
+    expect(result.current.progress.mistakes).toEqual({
+      'class:1:人': { at: Date.now() },
+      'class:1:大': { at: Date.now() },
     });
   });
 

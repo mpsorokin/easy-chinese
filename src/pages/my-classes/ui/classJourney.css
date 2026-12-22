@@ -130,6 +130,14 @@ html:has(.class-journey):not([data-theme='dark']) {
   width: clamp(44px, 14vw, 76px);
   height: 60px;
 }
+.cj-lesson .boss-cover {
+  width: clamp(44px, 14vw, 76px);
+  height: 60px;
+  flex: none;
+}
+.cj-lesson .boss-cover .class-cover {
+  width: 100%;
+}
 .cj-lesson summary b {
   font-size: clamp(16px, 4vw, 19px);
 }

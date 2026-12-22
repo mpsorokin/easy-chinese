@@ -1,7 +1,7 @@
 // Cross-app statistics, derived from stored progress and word statuses. Pure TypeScript:
 // nothing here is stored, so it never gets out of step with the data it reads.
-import { TOP_BOX, dayKey, pendingMistakes } from '@/entities/practice/index.ts';
-import type { Grade, MistakeFormat } from '@/entities/practice/index.ts';
+import { TOP_BOX, dayKey } from '@/entities/practice/index.ts';
+import type { Grade } from '@/entities/practice/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 import type { DayActivity, Progress } from '@/entities/practice/index.ts';
 import type { WordStatuses } from '@/entities/vocabulary/index.ts';
@@ -242,14 +242,4 @@ export function practiceAccuracy(p: Progress) {
         ? latest - first
         : undefined,
   };
-}
-
-// Mistakes still to review, by kind of question, the most first.
-export function mistakesByFormat(p: Progress) {
-  const counts = new Map<MistakeFormat, number>();
-  for (const [, { format }] of pendingMistakes(p.mistakes))
-    counts.set(format, (counts.get(format) ?? 0) + 1);
-  return [...counts]
-    .map(([format, count]) => ({ format, count }))
-    .sort((a, b) => b.count - a.count);
 }

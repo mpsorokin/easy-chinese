@@ -8,7 +8,7 @@ import {
 import {
   _resetProgressCache,
   getProgress,
-  pendingMistakes,
+  pendingItems,
 } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/en.ts';
 import ClassTranslationPage from './ClassTranslationPage.tsx';
@@ -49,19 +49,14 @@ it('queues a skipped word immediately and restores its revealed answer only once
   expect(
     screen.getByRole('button', { name: word.en }).classList.contains('right'),
   ).toBe(true);
-  expect(pendingMistakes(getProgress().mistakes, 'class:1')).toMatchObject([
-    [
-      expect.any(String),
-      { item: word.w, reason: 'skipped', format: 'meaning' },
-    ],
-  ]);
+  expect(pendingItems(getProgress().mistakes, 'class:1')).toEqual([word.w]);
 
   cleanup();
   renderPractice(entry);
   expect(screen.getByText(t.classAddedToMistakes)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: t.nextArrow }));
   expect(screen.queryByText(t.classAddedToMistakes)).toBeNull();
-  expect(pendingMistakes(getProgress().mistakes, 'class:1')).toHaveLength(1);
+  expect(pendingItems(getProgress().mistakes, 'class:1')).toHaveLength(1);
 });
 
 it('saves a wrong answer without using Add to Mistakes', () => {
@@ -71,9 +66,7 @@ it('saves a wrong answer without using Add to Mistakes', () => {
     (option) => option.textContent !== word.en,
   )!;
   fireEvent.click(wrong);
-  expect(pendingMistakes(getProgress().mistakes, 'class:1')).toMatchObject([
-    [expect.any(String), { item: word.w, reason: 'wrong' }],
-  ]);
+  expect(pendingItems(getProgress().mistakes, 'class:1')).toEqual([word.w]);
 });
 
 it('sends an unknown direction or part back to the lesson', () => {

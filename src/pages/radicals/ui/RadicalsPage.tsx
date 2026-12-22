@@ -150,6 +150,7 @@ function RadicalView({ r }: { r: Radical }) {
     progress.mistakes,
     radicalMistakeSource(r.id),
     r.chars,
+    ({ c }) => c,
   ).length;
 
   return (

@@ -42,14 +42,27 @@ The catalog card of each lesson shows its progress and medal. Radicals follow th
 
 ## Save and review mistakes
 
-1. A wrong answer in a lesson exercise adds a repetition to that lesson's **Mistakes** queue.
-   In a four-choice lesson exercise, you can also select **Add to Mistakes** before answering.
-   This saves the question, reveals the correct answer and advances to the next question.
+1. A wrong answer in a lesson exercise puts the word on that lesson's **Mistakes** list, once,
+   however often or in whichever exercise it is missed. In a four-choice lesson exercise, you can
+   also select **Add to Mistakes** before answering. This saves the word, reveals the correct
+   answer and advances to the next question.
 2. Return to the lesson and open **Mistakes** under **Exercises**
-   (`/my-classes/{lesson}/practice/mistakes`). Choose **Mixed review** or a specific practice format.
-   The queue groups pending repetitions for each word or sentence.
-3. A correct answer in a Mistakes round clears one pending repetition. A wrong answer leaves
-   the original repetition pending. Mistakes rounds never add repetitions to the queue.
+   (`/my-classes/{lesson}/practice/mistakes`), then **Work through mistakes**. Each word goes through
+   every type of exercise of the lesson, writing too. A wrong answer brings the same exercise back.
+3. A word that has passed them all leaves the list. Leaving midway starts that word over next time.
+   A new miss in a lesson exercise puts it back on the list.
+
+## Boss after every second lesson
+
+1. **Boss 2** follows lessons 1 and 2, **Boss 4** lessons 3 and 4, and so on
+   (`/my-classes/boss-{lesson}`), in the catalog and in the journey.
+2. It is locked until every exercise and part of both lessons, except **Writing**, has at least
+   three stars. Its page shows how many are left in each lesson.
+3. It holds every word missed in the two lessons, also those already worked through. Words never
+   missed are left out; with none missed there is nothing to repeat.
+4. It has the flashcards and all the exercises of a lesson, its own stars and medal, and its own
+   **Mistakes** list, worked through the same way. A mistake in the boss does not go to the lessons.
+5. In the journey, **Print results** makes a PDF of an open boss, as for a lesson.
 
 ## Export and import progress
 
