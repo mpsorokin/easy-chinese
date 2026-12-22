@@ -85,7 +85,6 @@ const normalizeHistory = (raw: unknown) =>
     if (!isRecord(v)) return undefined;
     const count = (x: unknown) => (isCount(x) ? x : 0);
     return {
-      xp: count(v.xp),
       chars: count(v.chars),
       answers: count(v.answers),
     };
@@ -144,7 +143,9 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     ...(journey ? { journey } : {}),
     ...(Object.keys(mistakes).length ? { mistakes } : {}),
     ...(srs ? { srs } : {}),
-    ...(isDaily(raw.daily) ? { daily: raw.daily } : {}),
+    ...(isDaily(raw.daily)
+      ? { daily: { day: raw.daily.day, streak: raw.daily.streak } }
+      : {}),
     ...(history ? { history } : {}),
   };
 }

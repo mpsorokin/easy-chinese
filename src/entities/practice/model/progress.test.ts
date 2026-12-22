@@ -12,7 +12,6 @@ import {
   normalizeProgress,
 } from '@/entities/practice/model/progress.ts';
 import {
-  gainXp,
   recordAnswer,
   recordAttempt,
   recordJourney,
@@ -269,7 +268,7 @@ describe('loadProgress', () => {
 });
 
 describe('journey fields', () => {
-  it('keeps valid journey results, review boxes and daily XP, drops the rest', () => {
+  it('keeps valid journey results, review boxes and the streak, drops the rest', () => {
     const raw = {
       version: 2,
       chars: {},
@@ -286,7 +285,7 @@ describe('journey fields', () => {
         ab: { box: 1, due: 1 },
         大: { box: 99, due: 1 },
       },
-      daily: { day: '2026-03-10', xp: 12, streak: 3 },
+      daily: { day: '2026-03-10', streak: 3 },
     };
     expect(normalizeProgress(raw)).toEqual({
       version: 2,
@@ -297,7 +296,7 @@ describe('journey fields', () => {
         '1:c3p2:practice': { best: 2, at: 0 },
       },
       srs: { 人: { box: 2, due: 9 }, 老师: { box: 0, due: 1 } },
-      daily: { day: '2026-03-10', xp: 12, streak: 3 },
+      daily: { day: '2026-03-10', streak: 3 },
     });
   });
 
@@ -306,18 +305,12 @@ describe('journey fields', () => {
     expect(p && Object.keys(p)).toEqual(['version', 'chars', 'lessons']);
   });
 
-  it('records journey bests, review answers and XP', () => {
+  it('records journey bests and review answers', () => {
     let p = recordJourney(emptyProgress(), '1:c1:checkpoint', 3, 1);
     p = recordJourney(p, '1:c1:checkpoint', 1, 2);
     expect(p.journey?.['1:c1:checkpoint']).toEqual({ best: 3, at: 2 });
     p = recordAnswer(p, '人', false, 5);
     expect(p.srs?.['人']).toEqual({ box: 0, due: 5 });
     expect(recordAnswer(p, 'x', true, 5)).toBe(p);
-    expect(gainXp(p, 0, 5)).toBe(p);
-    expect(gainXp(p, 4, new Date(2026, 0, 2).getTime()).daily).toEqual({
-      day: '2026-01-02',
-      xp: 4,
-      streak: 1,
-    });
   });
 });

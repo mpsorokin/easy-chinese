@@ -1,5 +1,5 @@
 // Public API of entities/practice: what the learner has done. Grades, progress (results,
-// review boxes (SRS), daily XP, mistakes) and unfinished rounds. The questions themselves
+// review boxes (SRS), streak, mistakes) and unfinished rounds. The questions themselves
 // come from entities/exercise.
 export * from './model/daily.ts';
 export * from './model/grading.ts';

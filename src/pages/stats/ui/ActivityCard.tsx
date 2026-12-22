@@ -1,4 +1,3 @@
-import { DAILY_GOAL } from '@/entities/practice/index.ts';
 import {
   activityLevel,
   SectionHeading,
@@ -7,7 +6,8 @@ import {
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 
-// The activity calendar of the last weeks, one square per day shaded by its XP.
+// The activity calendar of the last weeks, one square per day shaded by how much was
+// practised.
 export default function ActivityCard({
   calendar,
   activeDays,
@@ -60,10 +60,9 @@ export default function ActivityCard({
             {week.map(({ day, activity }) => (
               <span
                 key={day}
-                data-level={activityLevel(activity, DAILY_GOAL)}
+                data-level={activityLevel(activity)}
                 title={t.stats.dayTitle(
                   day,
-                  activity?.xp ?? 0,
                   activity?.chars ?? 0,
                   activity?.answers ?? 0,
                 )}

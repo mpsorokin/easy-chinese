@@ -3,12 +3,7 @@ import { Link } from 'react-router';
 import { latestClassLesson } from '@/entities/class-catalog/index.ts';
 import { lessonsDone } from '@/entities/course/index.ts';
 import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
-import {
-  currentStreak,
-  DAILY_GOAL,
-  todayXp,
-  useProgress,
-} from '@/entities/practice/index.ts';
+import { currentStreak, useProgress } from '@/entities/practice/index.ts';
 import { InstallCard } from '@/features/install-app/index.ts';
 import { ThemeControl } from '@/features/toggle-theme/index.ts';
 import classesArt from '@/shared/art/home/classes.webp';
@@ -57,7 +52,6 @@ export default function HomePage() {
   const { progress } = useProgress();
   const [now] = useState(() => Date.now());
   const streak = currentStreak(progress.daily, now);
-  const xp = todayXp(progress.daily, now);
   const level = HSK1_LEVEL;
   const lesson = latestClassLesson();
 
@@ -74,19 +68,6 @@ export default function HomePage() {
           <span>
             <WriteIcon name="flame" />
             {t.journey.streakDays(streak)}
-          </span>
-          <span title={t.journey.xpLabel(xp, DAILY_GOAL)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <circle
-                cx="12"
-                cy="12"
-                r="10"
-                pathLength="1"
-                strokeDasharray={`${Math.min(xp / DAILY_GOAL, 1)} 1`}
-              />
-            </svg>
-            {t.stats.todayValue(Math.min(xp, DAILY_GOAL), DAILY_GOAL)}
           </span>
         </div>
         <Link

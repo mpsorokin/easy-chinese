@@ -1,12 +1,7 @@
 import { useState } from 'react';
 import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
 import { vocabulary, useWordStatuses } from '@/entities/vocabulary/index.ts';
-import {
-  DAILY_GOAL,
-  currentStreak,
-  todayXp,
-  useProgress,
-} from '@/entities/practice/index.ts';
+import { currentStreak, useProgress } from '@/entities/practice/index.ts';
 import {
   useWordWritingJournals,
   writingSummary,
@@ -17,15 +12,14 @@ import { StudyPageHeader } from '@/widgets/study-header/index.ts';
 import {
   activityCalendar,
   activityTotals,
+  bestStreak,
   charStats,
-  historyRecords,
   mistakesByFormat,
   practiceAccuracy,
   reviewForecast,
   SectionHeading,
   srsBoxes,
   Stat,
-  weeklyXp,
   wordStats,
 } from '@/widgets/stats/index.ts';
 import { t } from '@/shared/i18n/index.ts';
@@ -36,7 +30,6 @@ import AccuracyCard from '@/pages/stats/ui/AccuracyCard.tsx';
 import CoverageCard from '@/pages/stats/ui/CoverageCard.tsx';
 import LessonsCard from '@/pages/stats/ui/LessonsCard.tsx';
 import MemoryCard from '@/pages/stats/ui/MemoryCard.tsx';
-import TrendCard from '@/pages/stats/ui/TrendCard.tsx';
 import '@/pages/stats/ui/stats.css';
 
 const ACTIVITY_WEEKS = [12, 8, 4] as const;
@@ -51,7 +44,6 @@ export default function StatsPage() {
   const [weeks, setWeeks] = useState<number>(ACTIVITY_WEEKS[0]);
 
   const streak = currentStreak(progress.daily, now);
-  const xp = todayXp(progress.daily, now);
   const calendar = activityCalendar(progress, now, weeks);
   const totals = activityTotals(calendar);
   const words = wordStats(progress, statuses, vocabulary);
@@ -59,7 +51,6 @@ export default function StatsPage() {
   const chars = charStats(progress, hsk1Chars);
   // The same items the review asks about, so "Review now" always has a question.
   const due = reviewItems(progress, now).length;
-  const records = historyRecords(progress, now);
   const writing = writingSummary(
     Object.values(journals).filter((journal) => journal !== undefined),
   );
@@ -81,11 +72,10 @@ export default function StatsPage() {
           value={t.stats.streakValue(streak)}
         />
         <Stat
-          icon="star"
-          tone="violet"
-          label={t.stats.today}
-          value={t.stats.todayValue(xp, DAILY_GOAL)}
-          goal={{ value: Math.min(xp, DAILY_GOAL), max: DAILY_GOAL }}
+          icon="trophy"
+          tone="gold"
+          label={t.stats.bestStreak}
+          value={t.stats.streakValue(bestStreak(progress))}
         />
         <Stat
           icon="calendar"
@@ -103,8 +93,6 @@ export default function StatsPage() {
         onWeeksChange={setWeeks}
         hasHistory={Boolean(progress.history)}
       />
-
-      <TrendCard weeks={weeklyXp(calendar)} records={records} />
 
       <section
         className="study-card stats-card stats-words"

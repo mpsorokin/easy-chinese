@@ -36,7 +36,7 @@ to see its saved result.
 1. Open **Journey** at `/hsk/1?tab=journey`. Select the current step or another available
    activity. A dialogue step opens the course lesson run. A practice step opens
    `/hsk/1/journey/practice/{lesson}/{part}` and can include handwriting.
-2. Complete a practice round to earn XP and record progress on the Journey tab. A checkpoint
+2. Complete a practice round to record progress on the Journey tab. A checkpoint
    at `/hsk/1/journey/checkpoint/{lesson}` covers the whole lesson and shows whether you sealed
    it. Two stars are enough to seal the lesson.
 3. Open a review at `/hsk/1/journey/review` from Journey or Stats. Answer due character and

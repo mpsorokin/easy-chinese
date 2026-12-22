@@ -37,7 +37,7 @@ test.describe('stored data', () => {
       version: 2,
       chars: { 人: { best: 3, attempts: 2, mistakes: 1, lastAt: 1 } },
       lessons: {},
-      daily: { day: '2026-06-15', xp: 12, streak: 3 },
+      daily: { day: '2026-06-15', streak: 3 },
       srs: { 你好: { box: 1, due: 1 } },
     };
     const vocabulary = { 你好: 'known' };

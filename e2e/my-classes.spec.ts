@@ -145,11 +145,13 @@ test.describe('my classes', () => {
       /\/my-classes\/(\d+)\/practice\/zh-en$/,
     )?.[1];
     const progress = await readStorage<{
-      daily?: { xp: number };
+      history?: Record<string, { answers: number }>;
       srs?: Record<string, unknown>;
       classPractice?: Record<string, number>;
     }>(page, 'progress');
-    expect(progress?.daily?.xp).toBe(total);
+    expect(
+      Object.values(progress?.history ?? {}).map((day) => day.answers),
+    ).toEqual([total]);
     expect(progress?.srs ?? {}).toEqual({});
     expect(progress?.classPractice?.[`${lesson}:zh-en:1`]).toBe(5);
     await page.getByRole('button', { name: t.classBackToLesson }).click();

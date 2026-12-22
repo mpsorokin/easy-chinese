@@ -46,7 +46,7 @@ playback again when the control is available.
 
 1. At the top of the catalog, or at the bottom of **Stats**, select **Export progress**. The
    download is a JSON file named `easy-chinese-progress-YYYY-MM-DD.json`. It contains all learning
-   progress: results of the course, classes and stories, review schedule, XP and streak,
+   progress: results of the course, classes and stories, review schedule, streak,
    mistakes, unfinished rounds, word statuses and handwriting. Settings such as the theme stay
    on the device.
 2. On the destination browser, open either page, select **Import progress** and choose that

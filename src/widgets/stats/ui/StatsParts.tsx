@@ -3,7 +3,6 @@ import type { ComponentProps, ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { CharSummary } from '@/widgets/stats/model/stats.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { Meter } from '@/shared/ui/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 
 export type Icon = ComponentProps<typeof WriteIcon>['name'] | 'character';
@@ -25,14 +24,12 @@ export function Stat({
   value,
   tone,
   hint,
-  goal,
 }: {
   icon: Icon;
   label: string;
   value: string | number;
   tone?: Tone;
   hint?: string;
-  goal?: { value: number; max: number };
 }) {
   return (
     <div className="stats-tile" data-tone={tone} title={hint}>
@@ -40,10 +37,7 @@ export function Stat({
         <StatsIcon name={icon} />
         {label}
       </dt>
-      <dd>
-        {value}
-        {goal && <Meter value={goal.value} max={goal.max} />}
-      </dd>
+      <dd>{value}</dd>
     </div>
   );
 }

@@ -61,7 +61,6 @@ it('runs a part practice and remembers a passing grade', () => {
     '/hsk/:level/journey/practice/:lesson/:part',
     <JourneyPracticePage />,
   );
-  expect(screen.getByText(t.journey.xpGained(0))).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'finish' }));
   expect(getProgress().journey?.[journeyKey('1', 1, 'practice', 1)]?.best).toBe(
     3,

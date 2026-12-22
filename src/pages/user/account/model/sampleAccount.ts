@@ -7,9 +7,7 @@ export const sampleAccount = {
   email: 'lin.mei@example.com',
   memberSince: 'September 2026',
   level: '1',
-  dailyGoal: 30,
   streak: 12,
-  xp: 1840,
   words: 96,
   characters: 148,
 };

@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { expect, it, vi } from 'vitest';
 import { latestClassLesson } from '@/entities/class-catalog/model/classCatalog.ts';
-import { DAILY_GOAL, dayKey } from '@/entities/practice/model/daily.ts';
+import { dayKey } from '@/entities/practice/model/daily.ts';
 import { _seedProgress } from '@/entities/practice/model/progressStore.ts';
 import HomePage from '@/pages/home/ui/HomePage.tsx';
 import {
@@ -51,11 +51,10 @@ it('links to My Classes, HSK and practice without a level picker', () => {
   expect(screen.queryByText(t.otherLevels)).toBeNull();
 });
 
-it('shows daily practice in the header', () => {
-  _seedProgress({ daily: { day: dayKey(Date.now()), xp: 20, streak: 2 } });
+it('shows the streak in the header', () => {
+  _seedProgress({ daily: { day: dayKey(Date.now()), streak: 2 } });
   page();
   expect(screen.getByText(t.journey.streakDays(2))).toBeTruthy();
-  expect(screen.getByText(t.stats.todayValue(20, DAILY_GOAL))).toBeTruthy();
 });
 
 it('offers a five-minute test at the bottom of Home', () => {

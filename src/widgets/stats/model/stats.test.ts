@@ -6,7 +6,6 @@ import {
   type Progress,
 } from '@/entities/practice/model/progress.ts';
 import {
-  gainXp,
   logActivity,
   recordAttempt,
 } from '@/entities/practice/model/progressUpdates.ts';
@@ -14,15 +13,14 @@ import {
   activityCalendar,
   activityLevel,
   activityTotals,
+  bestStreak,
   charStats,
-  historyRecords,
   mistakesByFormat,
   practiceAccuracy,
   recentChars,
   reviewForecast,
   srsBoxes,
   weakChars,
-  weeklyXp,
   wordPractice,
   wordStats,
 } from '@/widgets/stats/model/stats.ts';
@@ -48,18 +46,17 @@ function written(
 }
 
 describe('day history', () => {
-  it('adds XP, characters and answers to the day', () => {
-    let p = gainXp(emptyProgress(), 3, NOW);
-    p = logActivity(p, NOW, { chars: 1 });
+  it('adds characters and answers to the day', () => {
+    let p = logActivity(emptyProgress(), NOW, { chars: 1 });
     p = logActivity(p, NOW + 1000, { answers: 2 });
     expect(p.history).toEqual({
-      '2026-11-25': { xp: 3, chars: 1, answers: 2 },
+      '2026-11-25': { chars: 1, answers: 2 },
     });
   });
 
   it('drops days older than a year', () => {
-    let p = logActivity(emptyProgress(), NOW - 400 * DAY_MS, { xp: 5 });
-    p = logActivity(p, NOW, { xp: 1 });
+    let p = logActivity(emptyProgress(), NOW - 400 * DAY_MS);
+    p = logActivity(p, NOW);
     expect(Object.keys(p.history!)).toEqual(['2026-11-25']);
   });
 
@@ -69,12 +66,12 @@ describe('day history', () => {
       chars: {},
       lessons: {},
       history: {
-        '2026-11-25': { xp: 4, chars: -1, answers: 'x' },
-        yesterday: { xp: 1 },
+        '2026-11-25': { chars: -1, answers: 'x' },
+        yesterday: { chars: 1 },
       },
     });
     expect(p?.history).toEqual({
-      '2026-11-25': { xp: 4, chars: 0, answers: 0 },
+      '2026-11-25': { chars: 0, answers: 0 },
     });
   });
 });
@@ -141,9 +138,9 @@ describe('characters', () => {
 
 describe('activity', () => {
   const p = logActivity(
-    logActivity(emptyProgress(), NOW, { xp: 40 }),
-    NOW - 2 * DAY_MS,
-    { xp: 5, chars: 1 },
+    logActivity(emptyProgress(), NOW - 2 * DAY_MS, { chars: 1 }),
+    NOW,
+    { answers: 40 },
   );
 
   it('lays out whole weeks from Monday up to today', () => {
@@ -156,33 +153,35 @@ describe('activity', () => {
       '2026-11-24',
       '2026-11-25',
     ]);
-    expect(weeks[1]![2]!.activity?.xp).toBe(40);
+    expect(weeks[1]![2]!.activity?.answers).toBe(40);
   });
 
   it('sums the days the calendar shows', () => {
     expect(activityTotals(activityCalendar(p, NOW, 2))).toEqual({
       activeDays: 2,
-      xp: 45,
       chars: 1,
-      answers: 0,
+      answers: 40,
     });
-    // This week only (Monday 23rd to today): XP from the 18th is left out.
+    // This week only (Monday 23rd to today): the 18th is left out.
     const thisWeek = activityCalendar(
-      logActivity(p, NOW - 7 * DAY_MS, { xp: 9 }),
+      logActivity(p, NOW - 7 * DAY_MS, { answers: 9 }),
       NOW,
       1,
     );
-    expect(activityTotals(thisWeek).xp).toBe(45);
+    expect(activityTotals(thisWeek).answers).toBe(40);
   });
 
-  it('shades days against the goal', () => {
-    const level = (xp: number) =>
-      activityLevel({ xp, chars: 0, answers: 0 }, 30);
+  it('counts and shades a day without characters or answers', () => {
+    const story = logActivity(emptyProgress(), NOW);
+    expect(activityTotals(activityCalendar(story, NOW, 1)).activeDays).toBe(1);
+    expect(activityLevel(story.history?.['2026-11-25'])).toBe(1);
+  });
+
+  it('shades days by the characters and answers', () => {
+    expect(activityLevel(undefined)).toBe(0);
     expect(
-      [undefined, 0, 5, 20, 30, 60].map((xp) =>
-        xp === undefined ? activityLevel(undefined, 30) : level(xp),
-      ),
-    ).toEqual([0, 0, 1, 2, 3, 4]);
+      [0, 5, 15, 25, 45].map((answers) => activityLevel({ chars: 1, answers })),
+    ).toEqual([1, 1, 2, 3, 4]);
   });
 });
 
@@ -213,35 +212,27 @@ describe('memory strength', () => {
   });
 });
 
-describe('weekly records', () => {
-  const history = {
-    '2026-11-16': { xp: 40, chars: 0, answers: 0 }, // last week, Monday
-    '2026-11-17': { xp: 5, chars: 0, answers: 0 },
-    '2026-11-18': { xp: 5, chars: 0, answers: 0 },
-    '2026-11-24': { xp: 30, chars: 0, answers: 0 }, // this week
-    '2026-11-25': { xp: 10, chars: 0, answers: 0 },
+describe('best streak', () => {
+  const day = { chars: 0, answers: 1 };
+  const p: Progress = {
+    ...emptyProgress(),
+    history: {
+      '2026-11-29': day,
+      '2026-11-30': day,
+      '2026-12-01': day,
+      '2026-12-07': day,
+      '2026-12-08': day,
+    },
   };
-  const p: Progress = { ...emptyProgress(), history };
 
-  it('sums the XP of each calendar week', () => {
-    expect(weeklyXp(activityCalendar(p, NOW, 2))).toEqual([
-      { start: '2026-11-16', xp: 50 },
-      { start: '2026-11-23', xp: 40 },
-    ]);
-  });
-
-  it('finds the best streak, goal days and the two latest weeks', () => {
-    expect(historyRecords(p, NOW)).toEqual({
-      bestStreak: 3,
-      goalDays: 2,
-      thisWeekXp: 40,
-      lastWeekXp: 50,
-    });
+  it('finds the longest run of days, across a month end', () => {
+    expect(bestStreak(p)).toBe(3);
+    expect(bestStreak(emptyProgress())).toBe(0);
   });
 
   it('keeps a stored streak longer than the history', () => {
-    const daily = { day: '2026-11-25', xp: 10, streak: 400 };
-    expect(historyRecords({ ...p, daily }, NOW).bestStreak).toBe(400);
+    const daily = { day: '2026-12-08', streak: 400 };
+    expect(bestStreak({ ...p, daily })).toBe(400);
   });
 });
 

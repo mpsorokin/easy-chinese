@@ -2,7 +2,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, expect, it } from 'vitest';
 import { HSK1_LEVEL, HSK_MAX } from '@/entities/hanzi/model/hsk.ts';
-import { DAILY_GOAL, dayKey } from '@/entities/practice/model/daily.ts';
+import { dayKey } from '@/entities/practice/model/daily.ts';
 import { _seedProgress } from '@/entities/practice/model/progressStore.ts';
 import LevelPage from '@/pages/hsk-level/ui/LevelPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
@@ -51,13 +51,12 @@ it('opens topics for an unknown tab and switches to lessons', () => {
   ).toBeTruthy();
 });
 
-it('shows the daily goal on the journey and opens a step', () => {
-  _seedProgress({ daily: { day: dayKey(Date.now()), xp: 30, streak: 2 } });
+it('shows the streak on the journey and opens a step', () => {
+  _seedProgress({ daily: { day: dayKey(Date.now()), streak: 2 } });
   renderLevel('/hsk/1?tab=journey');
-  expect(
-    screen.getByText(t.journey.xpShort(DAILY_GOAL, DAILY_GOAL)),
-  ).toBeTruthy();
-  expect(document.querySelector('.journey-xp.met')).toBeTruthy();
+  expect(document.querySelector('.journey-streak.lit')?.textContent).toContain(
+    t.journey.streak(2),
+  );
   expect(
     screen.getAllByRole('link', { name: t.journey.continue }).length,
   ).toBeGreaterThan(0);

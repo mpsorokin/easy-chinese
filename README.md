@@ -238,7 +238,7 @@ src/
     practice/             — what the learner has done: grading; progress (v2 shape in progressTypes.ts, storage keys in
                             progressKeys.ts, loading in progress.ts, changes in
                             progressUpdates.ts, views in progressQueries.ts), SRS (Leitner
-                            boxes), daily XP and
+                            boxes), daily
                             streak, unfinished rounds (sessionStore), the last 20 tries of
                             each class practice round (practiceStats.ts, for the printed
                             results); save* functions write

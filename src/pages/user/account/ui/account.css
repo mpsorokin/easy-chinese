@@ -103,7 +103,7 @@
 
 .account-tiles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(7px, 1.7vw, 14px);
   margin: 0;
 }
@@ -122,10 +122,6 @@
 
 .account-tiles [data-tone='rose'] {
   --account-tone: var(--study-rose);
-}
-
-.account-tiles [data-tone='violet'] {
-  --account-tone: var(--study-violet);
 }
 
 .account-tiles [data-tone='jade'] {
@@ -189,9 +185,5 @@
   /* A narrower box scales the picture down, so the whole lantern fits. */
   .account-page .study-hero::before {
     inset-inline-start: 50%;
-  }
-
-  .account-tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -1,17 +1,13 @@
 import { useMemo } from 'react';
 import { useStoredValue } from '@/shared/lib/index.ts';
+import { bestGrades } from '@/entities/practice/model/progressQueries.ts';
 import {
-  PASS_GRADE,
-  bestGrades,
-} from '@/entities/practice/model/progressQueries.ts';
-import {
-  XP,
+  logActivity,
   recordAnswer,
   recordAttempt,
   recordPractice,
   recordJourney,
   recordLesson,
-  reward,
 } from '@/entities/practice/model/progressUpdates.ts';
 import type {
   AttemptResult,
@@ -31,7 +27,7 @@ import {
 } from '@/entities/practice/model/progressStore.ts';
 
 // Persistent learning progress: per-character stats, best grades for the UI, lesson
-// exercise results, journey steps, review boxes and daily XP. Every caller sees the same
+// exercise results, journey steps, review boxes and the streak. Every caller sees the same
 // data (see progressStore.ts). Only components that show progress read it: the save*
 // functions below are plain functions, so a page that only saves results does not render
 // again on every answer.
@@ -43,9 +39,7 @@ export function useProgress() {
 
 // A character finished in the copybook.
 export function saveAttempt(r: AttemptResult) {
-  updateProgress((p) =>
-    reward(recordAttempt(p, r), r.at, { chars: 1, xp: XP.char }),
-  );
+  updateProgress((p) => logActivity(recordAttempt(p, r), r.at, { chars: 1 }));
 }
 
 // The grade and stars (0 to 5) of a lesson, course part or radical exercise.
@@ -85,36 +79,27 @@ export function saveQuizAnswer(
       (question.reviewId && outcome === 'right' && next === progress)
     )
       return next;
-    const right = outcome === 'right';
-    return reward(
-      // Class practice counts towards the daily goal without scheduling HSK reviews.
+    return logActivity(
+      // Class practice counts as the day's activity without scheduling HSK reviews.
       trackActivity === true && question.item
-        ? recordAnswer(next, question.item, right, now)
+        ? recordAnswer(next, question.item, outcome === 'right', now)
         : next,
       now,
-      { answers: 1, xp: right ? XP.answer : 0 },
+      { answers: 1 },
     );
   });
 }
 
-// A finished journey round; passing it earns the round bonus.
+// A finished journey round.
 export function saveStep(key: string, grade: Grade) {
   const now = Date.now();
-  updateProgress((p) =>
-    reward(recordJourney(p, key, grade, now), now, {
-      xp: grade >= PASS_GRADE ? XP.step : 0,
-    }),
-  );
+  updateProgress((p) => logActivity(recordJourney(p, key, grade, now), now));
 }
 
-// A lesson's dialogues read to the end (the bonus only the first time).
+// A lesson's dialogues read to the end.
 export function saveStoryRead(key: string) {
   const now = Date.now();
-  updateProgress((p) =>
-    reward(recordJourney(p, key, 3, now), now, {
-      xp: p.journey?.[key] ? 0 : XP.story,
-    }),
-  );
+  updateProgress((p) => logActivity(recordJourney(p, key, 3, now), now));
 }
 
 // One item of a mistakes pile worked through: all its pending entries close.

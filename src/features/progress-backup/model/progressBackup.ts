@@ -1,4 +1,4 @@
-// All learning progress as one file: results, review boxes, daily XP and mistakes, unfinished
+// All learning progress as one file: results, review boxes, streak and mistakes, unfinished
 // rounds, word statuses and handwriting. Settings stay with the device. Importing merges the
 // file into what is here. Backups made by My Classes before (class results only) still work.
 import {

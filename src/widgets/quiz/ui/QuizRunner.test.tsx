@@ -389,7 +389,7 @@ it('lists the misses and offers another round or the way out', () => {
     <QuizRunner
       questions={[choice('人'), choice('大')]}
       manualNext
-      resultNote={(right, total) => `${right}/${total} xp`}
+      resultNote={(right, total) => `note ${right}/${total}`}
       onFinish={vi.fn()}
       onAgain={onAgain}
       onExit={onExit}
@@ -401,7 +401,7 @@ it('lists the misses and offers another round or the way out', () => {
   tap('Next ›');
   expect(screen.getByRole('heading', { name: 'Worth repeating' })).toBeTruthy();
   expect(screen.getByText('Correct answers: 0 of 2')).toBeTruthy();
-  expect(screen.getByText('0/2 xp')).toBeTruthy();
+  expect(screen.getByText('note 0/2')).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Mistakes' })).toBeTruthy();
   expect(screen.getByRole('list').textContent).toBe('人大');
   tap('↺ Again');

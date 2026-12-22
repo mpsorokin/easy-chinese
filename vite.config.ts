@@ -21,7 +21,7 @@ const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as {
 const PAPER = '#f7f2e8'; // --paper in src/styles/base.css
 
 const SCREENSHOT_LABELS = {
-  home: 'Home: the current lesson, streak and daily XP',
+  home: 'Home: the current lesson, daily streak',
   journey: 'The HSK 1 journey: learn, practice and review step by step',
   write: 'Copybook: stroke order and a practice grid for each character',
 };

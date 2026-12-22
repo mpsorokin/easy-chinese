@@ -11,7 +11,7 @@ state. Routes are relative to the app's base URL. A name in braces denotes a rou
 | Review a teacher's lesson, practice its words or transfer class progress | `/my-classes` | [My Classes](my-classes.md) |
 | Read a story, listen to Chinese or track a word | `/reading`, `/vocabulary` | [Reading and vocabulary](reading-and-vocabulary.md) |
 | Practice handwriting or download a worksheet | `/hsk/1?tab=chars`, `/write` | [Handwriting and worksheets](handwriting-and-worksheets.md) |
-| Check activity, XP and items due for review | `/stats` | [Stats and app settings](stats-and-settings.md) |
+| Check activity, streak and items due for review | `/stats` | [Stats and app settings](stats-and-settings.md) |
 | Preview the account pages (sample data, nothing links to them yet) | `/login`, `/register`, `/account` | None: the forms do not sign anyone in |
 
 ## Home and navigation

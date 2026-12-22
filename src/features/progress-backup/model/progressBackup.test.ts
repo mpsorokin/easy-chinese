@@ -192,8 +192,8 @@ const full = () => {
       storyPractice: { 'my-day:zh-en:1': 5 },
       journey: { '1:c3:story': { best: 3, at: 5 } },
       srs: { 你好: { box: 2, due: now } },
-      daily: { day: '2026-12-20', xp: 12, streak: 9 },
-      history: { '2026-12-20': { xp: 12, chars: 1, answers: 9 } },
+      daily: { day: '2026-12-20', streak: 9 },
+      history: { '2026-12-20': { chars: 1, answers: 9 } },
     },
     sessions: {
       quiz: {},

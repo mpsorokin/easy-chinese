@@ -99,18 +99,6 @@ html:has(.home):not([data-theme='dark']) {
   stroke-width: 1;
 }
 
-.home-daily circle {
-  stroke: var(--home-edge);
-  stroke-width: 3.5;
-  fill: none;
-}
-
-.home-daily circle + circle {
-  stroke: var(--accent);
-  transform: rotate(-90deg);
-  transform-origin: center;
-}
-
 .home-panel {
   border: 1px solid var(--home-edge);
   border-radius: clamp(15px, 2.3vw, 21px);

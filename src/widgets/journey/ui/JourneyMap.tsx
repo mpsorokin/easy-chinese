@@ -1,11 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { LevelData } from '@/entities/hanzi/index.ts';
-import {
-  DAILY_GOAL,
-  currentStreak,
-  todayXp,
-} from '@/entities/practice/index.ts';
+import { currentStreak } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import type { Progress } from '@/entities/practice/index.ts';
 import { loadSessions } from '@/entities/practice/index.ts';
@@ -52,7 +48,6 @@ export default function JourneyMap({
   }, [next]);
 
   const streak = currentStreak(progress.daily, now);
-  const xp = todayXp(progress.daily, now);
 
   return (
     <section className="journey" aria-label={t.tabJourney}>
@@ -64,7 +59,6 @@ export default function JourneyMap({
           <span aria-hidden="true">🔥</span>
           <b>{t.journey.streak(streak)}</b>
         </span>
-        <XpRing xp={xp} />
         {nextNode ? (
           <Link
             className="btn primary journey-continue"
@@ -90,34 +84,5 @@ export default function JourneyMap({
         ))}
       </div>
     </section>
-  );
-}
-
-function XpRing({ xp }: { xp: number }) {
-  const r = 15;
-  const c = 2 * Math.PI * r;
-  const share = Math.min(1, xp / DAILY_GOAL);
-  return (
-    <span
-      className={'journey-xp' + (share >= 1 ? ' met' : '')}
-      title={share >= 1 ? t.journey.goalMet : undefined}
-    >
-      <svg viewBox="0 0 36 36" aria-hidden="true">
-        <circle className="journey-xp-track" cx="18" cy="18" r={r} />
-        <circle
-          className="journey-xp-fill"
-          cx="18"
-          cy="18"
-          r={r}
-          strokeDasharray={`${c * share} ${c}`}
-        />
-      </svg>
-      <span className="journey-xp-text">
-        <b>{t.journey.xpShort(xp, DAILY_GOAL)}</b> XP
-      </span>
-      <span className="visually-hidden">
-        {t.journey.xpLabel(xp, DAILY_GOAL)}
-      </span>
-    </span>
   );
 }

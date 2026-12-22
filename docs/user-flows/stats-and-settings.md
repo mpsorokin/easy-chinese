@@ -2,8 +2,8 @@
 
 ## Check progress and start review
 
-1. Open **Stats** (`/stats`) from Home. Check the current streak, today's XP against the daily
-   goal and active days. Switch the activity calendar between 4, 8 and 12 weeks.
+1. Open **Stats** (`/stats`) from Home. Check the current streak, the best streak and
+   active days. Switch the activity calendar between 4, 8 and 12 weeks.
 2. Scroll to vocabulary status counts, handwriting, HSK 1 coverage and character activity.
    Use the links to open **My Vocabulary** and inspect word-level progress.
 3. If there are due items, choose **Review now** to start a Journey review. On a fresh browser,

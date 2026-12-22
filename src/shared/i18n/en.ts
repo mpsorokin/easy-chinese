@@ -231,15 +231,12 @@ export const t = {
     learning: 'Learning',
     streak: 'Streak',
     streakValue: (n: number) => count(n, 'day'),
-    xp: 'Total XP',
     words: 'Words known',
     characters: 'Characters',
     details: 'Details',
     name: 'Name',
     email: 'Email',
     memberSince: 'Member since',
-    dailyGoal: 'Daily goal',
-    dailyGoalValue: (xp: number) => `${xp} XP`,
   },
   stats: {
     title: 'Statistics',
@@ -247,8 +244,7 @@ export const t = {
     view: 'View statistics',
     streak: 'Streak',
     streakValue: (n: number) => count(n, 'day'),
-    today: 'Today',
-    todayValue: (xp: number, goal: number) => `${xp} / ${goal} XP`,
+    bestStreak: 'Best streak',
     activeDays: 'Active days',
     activeDaysValue: (n: number, weeks: number) => `${n} in ${weeks} weeks`,
     activity: 'Activity',
@@ -256,8 +252,8 @@ export const t = {
     lastWeeks: (weeks: number) => `Last ${weeks} weeks`,
     activityLabel: (days: number, weeks: number) =>
       `${count(days, 'active day')} in the last ${weeks} weeks`,
-    dayTitle: (day: string, xp: number, chars: number, answers: number) =>
-      `${day}: ${xp} XP, ${count(chars, 'character')} written, ${count(answers, 'answer')}`,
+    dayTitle: (day: string, chars: number, answers: number) =>
+      `${day}: ${count(chars, 'character')} written, ${count(answers, 'answer')}`,
     less: 'Less',
     more: 'More',
     historyNote:
@@ -292,19 +288,6 @@ export const t = {
     reviewOpen: 'Open review',
     charLabel: (char: string, stars: number, attempts: number) =>
       `${char}: ${stars} of 3 stars, ${count(attempts, 'attempt')}`,
-    trend: 'Weekly progress',
-    trendLabel: (weeks: number) => `XP per week over the last ${weeks} weeks`,
-    weekTitle: (start: string, xp: number) => `Week of ${start}: ${xp} XP`,
-    trendEmpty: 'Weekly XP appears here once you practise.',
-    bestStreak: 'Best streak',
-    goalDays: 'Goal days',
-    goalDaysHint: (goal: number) => `Days with ${goal} XP or more`,
-    thisWeek: 'This week',
-    thisWeekValue: (xp: number) => `${xp} XP`,
-    weekChange: (xp: number, last: number) =>
-      last
-        ? `${xp >= last ? '+' : '−'}${Math.round((Math.abs(xp - last) / last) * 100)}% vs last week`
-        : `${last} XP last week`,
     memory: 'Memory strength',
     memoryLabel: (items: number, held: number) =>
       `${count(items, 'item')} in review, ${held} held for a week or more`,
@@ -644,9 +627,6 @@ export const t = {
     lessonZh: (n: number) => `第${chineseNumber(n)}课`,
     streak: (n: number) => (n === 1 ? '1 day' : `${n} days`),
     streakLabel: 'Days in a row',
-    xpLabel: (xp: number, goal: number) => `Today: ${xp} of ${goal} XP`,
-    xpShort: (xp: number, goal: number) => `${Math.min(xp, goal)}/${goal}`,
-    goalMet: 'Daily goal reached',
     continue: 'Continue',
     review: 'Review',
     allDone: 'Every step done — keep reviewing!',
@@ -679,7 +659,6 @@ export const t = {
     practiceTitle: (lesson: number, part: number) =>
       `Lesson ${lesson} · Part ${part} · Practice`,
     checkpointTitle: (lesson: number) => `Lesson ${lesson} · Checkpoint`,
-    xpGained: (xp: number) => `+${xp} XP`,
     sealed: 'Lesson sealed 印',
     notSealed: 'Two stars seal the lesson — try again soon',
   },

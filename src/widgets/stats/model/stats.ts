@@ -1,11 +1,6 @@
 // Cross-app statistics, derived from stored progress and word statuses. Pure TypeScript:
 // nothing here is stored, so it never gets out of step with the data it reads.
-import {
-  DAILY_GOAL,
-  TOP_BOX,
-  dayKey,
-  pendingMistakes,
-} from '@/entities/practice/index.ts';
+import { TOP_BOX, dayKey, pendingMistakes } from '@/entities/practice/index.ts';
 import type { Grade, MistakeFormat } from '@/entities/practice/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 import type { DayActivity, Progress } from '@/entities/practice/index.ts';
@@ -144,24 +139,24 @@ export function activityCalendar(
 
 // Totals over the days a calendar shows, so the summary always matches what is drawn.
 export function activityTotals(calendar: readonly CalendarDay[][]) {
-  const totals = { activeDays: 0, xp: 0, chars: 0, answers: 0 };
+  const totals = { activeDays: 0, chars: 0, answers: 0 };
   for (const { activity: a } of calendar.flat()) {
     if (!a) continue;
-    if (a.xp || a.chars || a.answers) totals.activeDays++;
-    totals.xp += a.xp;
+    totals.activeDays++;
     totals.chars += a.chars;
     totals.answers += a.answers;
   }
   return totals;
 }
 
-// Calendar shade 0..4 from a day's XP, against the daily goal.
-export function activityLevel(a: DayActivity | undefined, goal: number) {
-  const xp = a?.xp ?? 0;
-  if (xp <= 0) return 0;
-  if (xp < goal / 2) return 1;
-  if (xp < goal) return 2;
-  if (xp < goal * 2) return 3;
+// Calendar shade 0..4 from the characters written and questions answered on a day. Any
+// practised day is at least 1.
+export function activityLevel(a: DayActivity | undefined) {
+  if (!a) return 0;
+  const done = a.chars + a.answers;
+  if (done < 10) return 1;
+  if (done < 20) return 2;
+  if (done < 40) return 3;
   return 4;
 }
 
@@ -201,25 +196,14 @@ export function reviewForecast(p: Progress, now: number, days = 7) {
   return forecast;
 }
 
-// XP of each week of a calendar, oldest first, from the same days the calendar draws.
-export const weeklyXp = (calendar: readonly CalendarDay[][]) =>
-  calendar.map((week) => ({
-    start: week[0]?.day ?? '',
-    xp: week.reduce((sum, { activity }) => sum + (activity?.xp ?? 0), 0),
-  }));
-
 const nextDay = (day: string) => {
   const [y, m, d] = day.split('-').map(Number);
   return dayKey(new Date(y!, m! - 1, d! + 1).getTime());
 };
 
-// Records over the kept history: the longest run of days with XP, days at the daily goal,
-// and XP this calendar week against the week before.
-export function historyRecords(p: Progress, now: number) {
-  const days = Object.entries(p.history ?? {})
-    .filter(([, a]) => a.xp > 0)
-    .map(([day]) => day)
-    .sort();
+// The longest run of practised days over the kept history.
+export function bestStreak(p: Progress) {
+  const days = Object.keys(p.history ?? {}).sort();
   let best = 0;
   let run = 0;
   let prev: string | undefined;
@@ -228,15 +212,8 @@ export function historyRecords(p: Progress, now: number) {
     best = Math.max(best, run);
     prev = day;
   }
-  const [lastWeek, thisWeek] = weeklyXp(activityCalendar(p, now, 2));
-  return {
-    // History keeps a year only; the stored streak may be longer.
-    bestStreak: Math.max(best, p.daily?.streak ?? 0),
-    goalDays: Object.values(p.history ?? {}).filter((a) => a.xp >= DAILY_GOAL)
-      .length,
-    thisWeekXp: thisWeek?.xp ?? 0,
-    lastWeekXp: lastWeek?.xp ?? 0,
-  };
+  // History keeps a year only; the stored streak may be longer.
+  return Math.max(best, p.daily?.streak ?? 0);
 }
 
 // Rounds compared for the accuracy trend: the first ones kept against the latest ones.

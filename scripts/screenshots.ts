@@ -27,7 +27,7 @@ const storage: Record<string, unknown> = {
     version: 2,
     chars: { 你: written(3), 好: written(3), 我: written(2), 是: written(2) },
     lessons: {},
-    daily: { day: today, xp: 20, streak: 4 },
+    daily: { day: today, streak: 4 },
   },
   vocabulary: { 你好: 'known', 我: 'known', 是: 'learning' },
 };

@@ -28,16 +28,14 @@ test.describe('journey', () => {
     await expect(page).toHaveURL(/\/hsk\/1\/lessons\/1\/play\/1/);
   });
 
-  test('a practice round earns XP and is recorded on the map', async ({
-    page,
-  }) => {
+  test('a practice round is recorded on the map', async ({ page }) => {
     test.slow(); // the round ends with a word written by hand
     await page.goto('/hsk/1/journey/practice/1/1');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       t.journey.practiceTitle(1, 1),
     );
     await answerGeneratedRound(page, '1:c1p1:practice');
-    await expect(page.locator('.quiz-result-note')).toHaveText(/^\+\d+ XP$/);
+    await expect(page.locator('.quiz-result')).toBeVisible();
 
     const progress = await readStorage<Progress>(page, 'progress');
     expect(progress?.journey?.['1:c1p1:practice']).toBeTruthy();
@@ -83,7 +81,7 @@ test.describe('journey', () => {
         t.journey.review,
       );
       await answerGeneratedRound(page, '1:review');
-      await expect(page.locator('.quiz-result-note')).toHaveText(/^\+\d+ XP$/);
+      await expect(page.locator('.quiz-result')).toBeVisible();
     });
   });
 

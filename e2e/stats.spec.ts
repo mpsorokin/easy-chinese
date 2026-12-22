@@ -21,11 +21,11 @@ test.describe('stats', () => {
           version: 2,
           chars: { 一: char(3), 人: char(1) },
           lessons: {},
-          daily: { day: '2026-06-15', xp: 12, streak: 3 },
+          daily: { day: '2026-06-15', streak: 3 },
           history: {
-            '2026-06-13': { xp: 30, chars: 1, answers: 5 },
-            '2026-06-14': { xp: 30, chars: 1, answers: 5 },
-            '2026-06-15': { xp: 12, chars: 0, answers: 4 },
+            '2026-06-13': { chars: 1, answers: 5 },
+            '2026-06-14': { chars: 1, answers: 5 },
+            '2026-06-15': { chars: 0, answers: 4 },
           },
           srs: { 好: { box: 1, due: 1 }, 你: { box: 1, due: 1 } },
         },
@@ -33,12 +33,11 @@ test.describe('stats', () => {
       },
     });
 
-    test('shows streak, today, characters and the review', async ({ page }) => {
+    test('shows streak, characters and the review', async ({ page }) => {
       await page.clock.setFixedTime(NOW);
       await page.goto('/stats');
       const main = page.locator('main');
       await expect(main).toContainText(t.stats.streakValue(3));
-      await expect(main).toContainText(t.stats.todayValue(12, 30));
       await expect(
         page.getByRole('img', { name: t.stats.activityLabel(3, 12) }),
       ).toBeVisible();

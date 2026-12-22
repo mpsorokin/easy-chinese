@@ -34,8 +34,7 @@
   box-shadow: var(--shadow-card);
 }
 
-.journey-streak,
-.journey-xp {
+.journey-streak {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -56,35 +55,6 @@
 .journey-streak.lit > span {
   filter: none;
   opacity: 1;
-}
-
-.journey-xp svg {
-  width: clamp(23px, 7cqi, 33px);
-  height: auto;
-  transform: rotate(-90deg);
-}
-
-.journey-xp circle {
-  fill: none;
-  stroke-width: 4;
-}
-
-.journey-xp-track {
-  stroke: var(--line);
-}
-
-.journey-xp-fill {
-  stroke: var(--accent);
-  stroke-linecap: round;
-  transition: stroke-dasharray 0.6s ease;
-}
-
-.journey-xp.met .journey-xp-fill {
-  stroke: var(--good);
-}
-
-.journey-xp b {
-  color: var(--ink);
 }
 
 .journey .btn {
@@ -478,8 +448,7 @@
     animation: none;
   }
 
-  .journey-dot,
-  .journey-xp-fill {
+  .journey-dot {
     transition: none;
   }
 }

@@ -32,7 +32,7 @@ test('counts pick the singular or the plural', () => {
   expect(t.vocabularyResultCount(3, false)).toBe('3 words');
 
   expect(t.stats.streakValue(1)).toBe('1 day');
-  expect(t.stats.dayTitle('Mon', 10, 1, 2)).toContain('1 character');
+  expect(t.stats.dayTitle('Mon', 1, 2)).toContain('1 character');
   expect(t.stats.reviewCount(2)).toBe('2 items ready to review');
   expect(t.stats.charLabel('你', 2, 1)).toContain('1 attempt');
 });
@@ -52,8 +52,6 @@ test('grades choose the summary wording', () => {
 test('journey, print and status formatters', () => {
   expect(t.journey.streak(1)).toBe('1 day');
   expect(t.journey.streak(4)).toBe('4 days');
-  expect(t.journey.xpShort(12, 10)).toBe('10/10');
-  expect(t.journey.xpShort(3, 10)).toBe('3/10');
   expect(t.journey.nodeTitle('Learn', 2)).toBe('Learn · Part 2');
   expect(t.journey.nodeTitle('Review')).toBe('Review');
   expect(t.printWords(['一', '二'], '1')).not.toContain('…');
@@ -75,7 +73,6 @@ test('the remaining formatters keep their wording', () => {
     t.readingListenSentence(3),
     t.wordStatusLabel('你好'),
     t.wordMemory(1, 5),
-    t.stats.todayValue(20, 50),
     t.stats.activeDaysValue(4, 8),
     t.stats.lastWeeks(8),
     t.stats.activityLabel(4, 8),
@@ -98,14 +95,12 @@ test('the remaining formatters keep their wording', () => {
     t.wordWritingStars(2),
     t.wordWritingScore(2, 3, 1),
     t.quizScore(4, 5),
-    t.journey.xpLabel(10, 20),
     t.journey.partial(1, 4),
     t.journey.streakDays(3),
     t.journey.stepsDone(2, 4),
     t.journey.reviewDue(1),
     t.journey.practiceTitle(1, 2),
     t.journey.checkpointTitle(1),
-    t.journey.xpGained(15),
     t.strokeCount(1),
     t.strokeTitle(3),
     t.stepOf(1, 3),
@@ -137,7 +132,6 @@ test('the remaining formatters keep their wording', () => {
       "Play from sentence 3",
       "Status for 你好",
       "Quiz memory: 1 of 5",
-      "20 / 50 XP",
       "4 in 8 weeks",
       "Last 8 weeks",
       "4 active days in the last 8 weeks",
@@ -160,14 +154,12 @@ test('the remaining formatters keep their wording', () => {
       "2 out of 3 stars",
       "2/3 clean repetitions · 1 stroke error",
       "Correct answers: 4 of 5",
-      "Today: 10 of 20 XP",
       "1/4",
       "3-day streak",
       "2 / 4 steps",
       "1 item to review",
       "Lesson 1 · Part 2 · Practice",
       "Lesson 1 · Checkpoint",
-      "+15 XP",
       "1 stroke",
       "Stroke 3",
       "Step 1 of 3",

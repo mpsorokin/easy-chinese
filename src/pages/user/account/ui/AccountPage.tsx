@@ -12,12 +12,6 @@ const learning = [
     value: t.account.streakValue(account.streak),
   },
   {
-    icon: 'star',
-    tone: 'violet',
-    label: t.account.xp,
-    value: account.xp.toLocaleString('en-US'),
-  },
-  {
     icon: 'book',
     tone: 'jade',
     label: t.account.words,
@@ -38,11 +32,6 @@ const details = [
     icon: 'calendar',
     label: t.account.memberSince,
     value: account.memberSince,
-  },
-  {
-    icon: 'target',
-    label: t.account.dailyGoal,
-    value: t.account.dailyGoalValue(account.dailyGoal),
   },
 ] as const;
 

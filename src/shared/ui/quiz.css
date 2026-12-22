@@ -598,7 +598,7 @@
   color: var(--quiz-ink, var(--text));
 }
 
-/* An extra line on the result screen, such as the XP earned (resultNote). */
+/* An extra line on the result screen, such as the seal of a checkpoint (resultNote). */
 .quiz-result-note {
   color: var(--accent);
   font-weight: 600;

@@ -42,7 +42,6 @@ function mergeExercise(
 }
 
 const mergeDay = (a: DayActivity, b: DayActivity): DayActivity => ({
-  xp: Math.max(a.xp, b.xp),
   chars: Math.max(a.chars, b.chars),
   answers: Math.max(a.answers, b.answers),
 });

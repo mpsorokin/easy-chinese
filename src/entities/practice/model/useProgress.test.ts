@@ -10,7 +10,6 @@ import {
   saveStoryRead,
   useProgress,
 } from '@/entities/practice/model/useProgress.ts';
-import { XP } from '@/entities/practice/model/progressUpdates.ts';
 import { _resetProgressCache } from '@/entities/practice/model/progressStore.ts';
 import { dayKey } from '@/entities/practice/model/daily.ts';
 
@@ -31,16 +30,15 @@ describe('useProgress', () => {
     expect(localStorage.getItem('hanzi:progress')).toContain('人');
   });
 
-  it('logs a finished character once, with its XP', () => {
+  it('logs a finished character once and starts the streak', () => {
     const { result } = renderHook(() => useProgress());
     act(() => saveAttempt({ ...attempt('人'), at: Date.now() }));
     const day = dayKey(Date.now());
     expect(result.current.progress.history?.[day]).toEqual({
-      xp: XP.char,
       chars: 1,
       answers: 0,
     });
-    expect(result.current.progress.daily?.xp).toBe(XP.char);
+    expect(result.current.progress.daily).toEqual({ day, streak: 1 });
   });
 
   it('reloads after a write from another tab', () => {
@@ -60,14 +58,14 @@ describe('useProgress', () => {
   });
 });
 
-describe('useProgress rewards', () => {
+describe('useProgress activity', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 0, 2));
   });
   afterEach(() => vi.useRealTimers());
 
-  it('logs a quiz answer and adds XP only when it is right', () => {
+  it('logs every quiz answer except skipped ones', () => {
     const { result } = renderHook(() => useProgress());
     const day = dayKey(Date.now());
     const question = {
@@ -80,14 +78,14 @@ describe('useProgress rewards', () => {
     const q = { ...question, options: [...question.options] };
     act(() => saveQuizAnswer(q, 'a:0', 'lesson', 'wrong', true));
     expect(result.current.progress.srs).toBeUndefined();
-    expect(result.current.progress.daily).toBeUndefined();
+    expect(result.current.progress.daily).toEqual({ day, streak: 1 });
     expect(result.current.progress.history?.[day]?.answers).toBe(1);
 
     act(() =>
       saveQuizAnswer({ ...q, item: '人' }, 'a:1', 'lesson', 'right', true),
     );
     expect(result.current.progress.srs?.['人']?.box).toBe(1);
-    expect(result.current.progress.daily?.xp).toBe(XP.answer);
+    expect(result.current.progress.history?.[day]?.answers).toBe(2);
 
     act(() =>
       saveQuizAnswer({ ...q, item: '大' }, 'a:2', 'lesson', 'wrong', true),
@@ -96,7 +94,6 @@ describe('useProgress rewards', () => {
       box: 0,
       due: Date.now(),
     });
-    expect(result.current.progress.daily?.xp).toBe(XP.answer);
     expect(result.current.progress.history?.[day]?.answers).toBe(3);
 
     act(() =>
@@ -119,26 +116,29 @@ describe('useProgress rewards', () => {
     });
   });
 
-  it('pays the step bonus only for a passing grade', () => {
+  it('counts the day of a finished step', () => {
     const { result } = renderHook(() => useProgress());
     act(() => saveStep('1:c1p1:practice', 1));
     expect(result.current.progress.journey?.['1:c1p1:practice']).toMatchObject({
       best: 1,
     });
-    expect(result.current.progress.daily).toBeUndefined();
-    act(() => saveStep('1:c1p1:practice', 2));
-    expect(result.current.progress.daily?.xp).toBe(XP.step);
+    expect(result.current.progress.daily).toEqual({
+      day: dayKey(Date.now()),
+      streak: 1,
+    });
   });
 
-  it('pays the story bonus only the first time', () => {
+  it('counts the day of a story read, without answers of its own', () => {
     const { result } = renderHook(() => useProgress());
     act(() => saveStoryRead('1:c1:story'));
     expect(result.current.progress.journey?.['1:c1:story']).toMatchObject({
       best: 3,
     });
-    expect(result.current.progress.daily?.xp).toBe(XP.story);
-    act(() => saveStoryRead('1:c1:story'));
-    expect(result.current.progress.daily?.xp).toBe(XP.story);
+    const day = dayKey(Date.now());
+    expect(result.current.progress.daily).toEqual({ day, streak: 1 });
+    expect(result.current.progress.history).toEqual({
+      [day]: { chars: 0, answers: 0 },
+    });
   });
 });
 

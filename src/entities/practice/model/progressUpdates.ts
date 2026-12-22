@@ -3,7 +3,7 @@
 import type { Grade } from '@/entities/practice/model/grading.ts';
 import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import { DAY_MS, srsAnswer } from '@/entities/practice/model/srs.ts';
-import { addXp, dayKey } from '@/entities/practice/model/daily.ts';
+import { addDay, dayKey } from '@/entities/practice/model/daily.ts';
 import {
   HISTORY_DAYS,
   isSrsKey,
@@ -75,49 +75,26 @@ export function recordAnswer(
   };
 }
 
-// Activity of the day of `at` in one pass: its history entry and, with XP, today's total,
-// which also keeps the streak of days in a row. Nothing to add leaves `p` as it is.
-export function reward(
-  p: Progress,
-  at: number,
-  add: Partial<DayActivity>,
-): Progress {
-  if (!add.xp && !add.chars && !add.answers) return p;
-  const next = logActivity(p, at, add);
-  return add.xp ? { ...next, daily: addXp(p.daily, add.xp, at) } : next;
-}
-
-// XP for today.
-export const gainXp = (p: Progress, xp: number, at: number): Progress =>
-  reward(p, at, { xp: Math.max(0, xp) });
-
-// Adds to the activity of the day of `at` and drops days older than HISTORY_DAYS.
+// Counts the day of `at` as practised: keeps the streak, adds to the day's history entry and
+// drops days older than HISTORY_DAYS. A finished step or story adds no characters or answers
+// of its own, but its day still gets an entry.
 export function logActivity(
   p: Progress,
   at: number,
-  add: Partial<DayActivity>,
+  add: Partial<DayActivity> = {},
 ): Progress {
   const day = dayKey(at);
   const oldest = dayKey(at - (HISTORY_DAYS - 1) * DAY_MS);
-  const prev = p.history?.[day] ?? { xp: 0, chars: 0, answers: 0 };
+  const prev = p.history?.[day] ?? { chars: 0, answers: 0 };
   const history = Object.fromEntries(
     Object.entries(p.history ?? {}).filter(([d]) => d >= oldest),
   );
   history[day] = {
-    xp: prev.xp + (add.xp ?? 0),
     chars: prev.chars + (add.chars ?? 0),
     answers: prev.answers + (add.answers ?? 0),
   };
-  return { ...p, history };
+  return { ...p, daily: addDay(p.daily, at), history };
 }
-
-// XP rewards.
-export const XP = {
-  answer: 1, // each right quiz answer
-  char: 3, // a character finished in the copybook
-  story: 5, // a lesson's dialogues read to the end
-  step: 5, // a journey round passed (two stars or more)
-} as const;
 
 // Keeps the best score of a practice round (see practiceKey).
 // Class rounds also keep each finished attempt (`result`, at `at`).

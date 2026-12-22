@@ -5,21 +5,21 @@ import { emptyProgress } from '@/entities/practice/model/progress.ts';
 import { mergeSessions } from '@/entities/practice/model/sessionStore.ts';
 import { DAY_MS, mergeSrs } from '@/entities/practice/model/srs.ts';
 
-const daily = (day: string, streak: number, xp = 5) => ({ day, xp, streak });
+const daily = (day: string, streak: number) => ({ day, streak });
 
 describe('mergeDaily', () => {
   it('counts the same day once', () => {
-    expect(
-      mergeDaily(daily('2026-12-22', 3, 10), daily('2026-12-22', 5, 4)),
-    ).toEqual(daily('2026-12-22', 5, 10));
+    expect(mergeDaily(daily('2026-12-22', 3), daily('2026-12-22', 5))).toEqual(
+      daily('2026-12-22', 5),
+    );
   });
 
   it('joins a streak that went on at another device, across a month', () => {
     const old = daily('2026-11-30', 10);
     // Practised here on 1 and 2 December: the days follow on from the backup.
-    const here = daily('2026-12-02', 2, 7);
-    expect(mergeDaily(here, old)).toEqual(daily('2026-12-02', 12, 7));
-    expect(mergeDaily(old, here)).toEqual(daily('2026-12-02', 12, 7));
+    const here = daily('2026-12-02', 2);
+    expect(mergeDaily(here, old)).toEqual(daily('2026-12-02', 12));
+    expect(mergeDaily(old, here)).toEqual(daily('2026-12-02', 12));
   });
 
   it('keeps the later streak after a missed day', () => {
@@ -46,7 +46,7 @@ it('keeps the best results without adding attempts up', () => {
     lessons: { '1:3': { meaning: { best: 3 as const, at: 1 } } },
     lastClassPractice: '1:zh-en:1',
     classPractice: { '1:zh-en:1': 2 },
-    history: { '2026-12-20': { xp: 9, chars: 0, answers: 9 } },
+    history: { '2026-12-20': { chars: 0, answers: 9 } },
   };
   const file = {
     ...emptyProgress(),
@@ -59,7 +59,7 @@ it('keeps the best results without adding attempts up', () => {
     },
     lastClassPractice: '2:zh-en:1',
     classPractice: { '1:zh-en:1': 1, '2:zh-en:1': 5 },
-    history: { '2026-12-20': { xp: 6, chars: 2, answers: 1 } },
+    history: { '2026-12-20': { chars: 2, answers: 1 } },
   };
   const merged = mergeProgress(here, file);
   expect(merged).toEqual({
@@ -73,7 +73,7 @@ it('keeps the best results without adding attempts up', () => {
     },
     lastClassPractice: '1:zh-en:1',
     classPractice: { '1:zh-en:1': 2, '2:zh-en:1': 5 },
-    history: { '2026-12-20': { xp: 9, chars: 2, answers: 9 } },
+    history: { '2026-12-20': { chars: 2, answers: 9 } },
   });
   expect(mergeProgress(merged, file)).toEqual(merged);
 });

@@ -33,7 +33,7 @@ type Answer = QuizAnswer;
 // Runs a list of questions one by one, then shows the score as 0 to 5 stars.
 // onAnswer is called for every answer; onFinish once, when the last question is answered,
 // with the grade (1 to 3), the stars and the right answers out of all.
-// `resultNote` adds a line to the result screen (e.g. the XP earned). A saved round resumes
+// `resultNote` adds a line to the result screen (e.g. the checkpoint seal). A saved round resumes
 // from `initialAnswers`; `onProgress` gets all answers so far after each one.
 export default function QuizRunner({
   questions,

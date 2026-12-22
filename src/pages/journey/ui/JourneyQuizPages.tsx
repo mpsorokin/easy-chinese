@@ -1,12 +1,11 @@
 import { Suspense, use } from 'react';
 import { Navigate } from 'react-router';
 import { coursePart, loadDialogues } from '@/entities/course/index.ts';
-import type { Grade } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 import { journeyPath } from '@/shared/config/index.ts';
 import { useCourseParams, useLevelParam } from '@/entities/course/index.ts';
-import { PASS_GRADE, XP, journeyKey } from '@/entities/practice/index.ts';
+import { PASS_GRADE, journeyKey } from '@/entities/practice/index.ts';
 import { getProgress } from '@/entities/practice/index.ts';
 import { saveStep } from '@/entities/practice/index.ts';
 import {
@@ -20,13 +19,6 @@ import {
   reviewQuiz,
 } from '@/pages/journey/model/journeyQuiz.ts';
 import '@/pages/journey/ui/journeyQuiz.css';
-
-// XP of a finished round: one per right answer, plus the bonus for passing.
-const roundXp = (right: number, grade: Grade) =>
-  right * XP.answer + (grade >= PASS_GRADE ? XP.step : 0);
-
-const xpNote = (right: number, _total: number, grade: Grade) =>
-  t.journey.xpGained(roundXp(right, grade));
 
 // '/hsk/<level>/journey/practice/<lesson>/<part>': a mixed round over one part.
 export function JourneyPracticePage() {
@@ -46,7 +38,6 @@ export function JourneyPracticePage() {
       onFinish={(grade) =>
         saveStep(journeyKey(level.id, lesson.id, 'practice', part), grade)
       }
-      resultNote={xpNote}
     />
   );
 }
@@ -79,15 +70,12 @@ function JourneyCheckpoint() {
       onFinish={(grade) =>
         saveStep(journeyKey(level.id, lesson.id, 'checkpoint'), grade)
       }
-      resultNote={(right, total, grade) => (
-        <>
-          <span
-            className={'journey-seal' + (grade >= PASS_GRADE ? ' sealed' : '')}
-          >
-            {grade >= PASS_GRADE ? t.journey.sealed : t.journey.notSealed}
-          </span>{' '}
-          {xpNote(right, total, grade)}
-        </>
+      resultNote={(_right, _total, grade) => (
+        <span
+          className={'journey-seal' + (grade >= PASS_GRADE ? ' sealed' : '')}
+        >
+          {grade >= PASS_GRADE ? t.journey.sealed : t.journey.notSealed}
+        </span>
       )}
     />
   );
@@ -112,7 +100,6 @@ export function JourneyReviewPage() {
         )
       }
       onFinish={() => {}}
-      resultNote={(right) => t.journey.xpGained(right * XP.answer)}
     />
   );
 }

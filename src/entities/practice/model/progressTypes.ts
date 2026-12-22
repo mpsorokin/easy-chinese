@@ -46,9 +46,9 @@ export type PracticeTry = RoundResult & {
 export type PracticeStats = { tries: PracticeTry[] };
 export const PRACTICE_TRIES = 20;
 
-// What was done on one day, for the statistics calendar.
+// What was done on one day, for the statistics calendar. A day with an entry was practised,
+// even when both counts are 0 (only a story read, for example).
 export type DayActivity = {
-  xp: number;
   chars: number; // characters finished in the copybook
   answers: number; // quiz answers, right or wrong
 };
