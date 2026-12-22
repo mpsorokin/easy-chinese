@@ -1,7 +1,7 @@
 {
   "name": "hanzi",
   "private": true,
-  "version": "3.10.0",
+  "version": "3.11.0",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -16,6 +16,7 @@
     "prebuild": "npm run data",
     "build": "vite build",
     "preview": "vite preview --host",
+    "reset-password": "node --env-file-if-exists=.env.local scripts/reset-password.ts",
     "reminders": "node scripts/reminders.ts",
     "test:reminders": "node --test scripts/reminders.test.ts",
     "data": "node scripts/build-data.ts",
@@ -38,6 +39,7 @@
     "lint:fsd": "steiger ./src"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "hanzi-writer": "3.7.3",
     "pdf-lib": "^1.17.1",
     "react": "^19.3.1",

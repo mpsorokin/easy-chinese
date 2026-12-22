@@ -1,4 +1,4 @@
-// Two devices' progress as one, for importing a backup. The better or the later of two
+// Two devices' progress as one, for importing a backup and for syncing. The better or the later of two
 // entries stays, and only what has its own time (character attempts, practice tries) is put
 // together, so importing the same file again changes nothing.
 import { mergeAttempts } from '@/entities/practice/model/charAttempts.ts';
@@ -44,6 +44,7 @@ const mergeDay = (a: DayActivity, b: DayActivity): DayActivity => ({
 });
 
 export function mergeProgress(current: Progress, incoming: Progress): Progress {
+  const history = mergeRecords(current.history, incoming.history, mergeDay);
   const merged = {
     version: 2,
     chars: mergeRecords(current.chars, incoming.chars, mergeChar),
@@ -69,10 +70,10 @@ export function mergeProgress(current: Progress, incoming: Progress): Progress {
     srs: mergeRecords(current.srs, incoming.srs, mergeSrs),
     daily:
       current.daily && incoming.daily
-        ? mergeDaily(current.daily, incoming.daily)
+        ? mergeDaily(current.daily, incoming.daily, history)
         : (current.daily ?? incoming.daily),
     mistakes: mergeMistakes(current.mistakes, incoming.mistakes ?? {}),
-    history: mergeRecords(current.history, incoming.history, mergeDay),
+    history,
   };
   // Leaves out the optional maps that are empty.
   return normalizeProgress(merged) ?? current;

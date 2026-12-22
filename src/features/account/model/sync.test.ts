@@ -1,0 +1,342 @@
+// @vitest-environment jsdom
+import { beforeEach, expect, it, vi } from 'vitest';
+import {
+  emptyProgress,
+  progressValue,
+  srsAnswer,
+  addDay,
+  dayKey,
+  type Grade,
+  type Progress,
+} from '@/entities/practice/index.ts';
+import { addAttempt } from '@/entities/practice/model/charAttempts.ts';
+import {
+  setWordStatus,
+  wordMarksValue,
+  wordStatusesValue,
+  wordStatuses,
+} from '@/entities/vocabulary/index.ts';
+import { hashDoc, toDocs, fromDocs } from '@/features/account/model/docs.ts';
+import { syncNow } from '@/features/account/model/sync.ts';
+import { _resetStoredValues } from '@/shared/lib/storage.ts';
+
+type Row = { version: number; schema: number; data: unknown };
+type Change = { doc: string; base: number; schema: number; data: unknown };
+type Args = { known: Record<string, number>; changes: Change[] };
+
+// The sync_progress function of supabase/migrations, in memory.
+const server = vi.hoisted(() => ({
+  user: 'me',
+  rows: new Map<string, unknown>(),
+  calls: [] as unknown[],
+  before: undefined as (() => void) | undefined,
+  failure: undefined as number | undefined,
+}));
+const rows = server.rows as Map<string, Row>;
+const calls = server.calls as Args[];
+
+function respond({ known, changes }: Args) {
+  server.before?.();
+  const accepted: Record<string, number> = {};
+  for (const { doc, base, schema, data } of changes) {
+    const row = rows.get(doc);
+    if (base === 0 ? row : row?.version !== base || row.schema > schema)
+      continue;
+    rows.set(doc, { version: base + 1, schema, data });
+    accepted[doc] = base + 1;
+  }
+  const docs = [...rows]
+    .filter(
+      ([doc, row]) =>
+        !(doc in accepted) &&
+        (row.version !== known[doc] || changes.some((c) => c.doc === doc)),
+    )
+    .map(([doc, row]) => ({ doc, ...row }));
+  return { accepted, docs };
+}
+
+vi.mock('@/shared/api/index.ts', () => ({
+  loadSupabase: () =>
+    Promise.resolve({
+      auth: {
+        getSession: () =>
+          Promise.resolve({
+            data: { session: { user: { id: server.user } } },
+            error: null,
+          }),
+      },
+      rpc: (_: string, args: Args) => ({
+        abortSignal: () => {
+          const sent = JSON.parse(JSON.stringify(args)) as Args;
+          calls.push(sent);
+          return Promise.resolve(
+            server.failure === undefined
+              ? {
+                  data: JSON.parse(JSON.stringify(respond(sent))) as unknown,
+                  error: null,
+                  status: 200,
+                }
+              : { data: null, error: {}, status: server.failure },
+          );
+        },
+      }),
+    }),
+}));
+
+beforeEach(() => {
+  rows.clear();
+  calls.length = 0;
+  server.user = 'me';
+  server.before = undefined;
+  server.failure = undefined;
+});
+
+// Several devices take turns with the one localStorage of the test.
+function devices(count: number) {
+  const saved: Record<string, string>[] = Array.from(
+    { length: count },
+    () => ({}),
+  );
+  let current = 0;
+  const swap = (next: number) => {
+    saved[current] = { ...localStorage };
+    localStorage.clear();
+    for (const [key, text] of Object.entries(saved[next]!))
+      localStorage.setItem(key, text);
+    _resetStoredValues();
+    current = next;
+  };
+  return swap;
+}
+
+const here = () => toDocs(progressValue.get(), wordMarksValue.get());
+
+it('carries progress to a second device and then has nothing to send', async () => {
+  const use = devices(2);
+  progressValue.set({ ...emptyProgress(), classPractice: { '3:zh-en:1': 4 } });
+  setWordStatus('电脑', 'known');
+  expect(await syncNow()).toBe('ok');
+  expect([...rows.keys()].sort()).toEqual(['class:3', 'words']);
+
+  use(1);
+  expect(await syncNow()).toBe('ok');
+  expect(progressValue.get().classPractice).toEqual({ '3:zh-en:1': 4 });
+  expect(wordStatusesValue.get()).toEqual({ 电脑: 'known' });
+
+  setWordStatus('电脑', 'new');
+  expect(await syncNow()).toBe('ok');
+  expect(calls.at(-1)!.changes.map(({ doc }) => doc)).toEqual(['words']);
+
+  use(0);
+  expect(await syncNow()).toBe('ok');
+  expect(wordStatusesValue.get()).toEqual({}); // the reset did not come back
+  expect(await syncNow()).toBe('ok');
+  expect(calls.at(-1)!.changes).toEqual([]);
+});
+
+it('keeps an answer given while a sync is on its way', async () => {
+  setWordStatus('电脑', 'known');
+  server.before = () => {
+    server.before = undefined;
+    setWordStatus('瓶子', 'learning');
+  };
+  await syncNow();
+  expect(wordStatusesValue.get()).toEqual({ 电脑: 'known', 瓶子: 'learning' });
+  await syncNow();
+  expect(rows.get('words')!.data).toEqual({ words: wordMarksValue.get() });
+});
+
+it('never mixes two accounts', async () => {
+  setWordStatus('电脑', 'known');
+  await syncNow();
+  const before = { ...localStorage };
+  server.user = 'someone else';
+  calls.length = 0;
+  expect(await syncNow()).toBe('owner');
+  expect(calls).toEqual([]);
+  expect({ ...localStorage }).toEqual(before);
+});
+
+it('leaves documents of a newer app alone', async () => {
+  rows.set('words', { version: 7, schema: 2, data: { words: {} } });
+  setWordStatus('电脑', 'known');
+  expect(await syncNow()).toBe('update');
+  expect(rows.get('words')!.version).toBe(7);
+  expect(wordStatusesValue.get()).toEqual({ 电脑: 'known' });
+});
+
+it('sends everything again when the account lost its copy', async () => {
+  setWordStatus('电脑', 'known');
+  await syncNow();
+  rows.clear();
+  setWordStatus('瓶子', 'learning');
+  expect(await syncNow()).toBe('ok');
+  expect(rows.get('words')!.data).toEqual({ words: wordMarksValue.get() });
+});
+
+it('changes nothing when the call fails', async () => {
+  setWordStatus('电脑', 'known');
+  for (const [status, result] of [
+    [0, 'offline'],
+    [540, 'offline'],
+    [401, 'login'],
+    [400, 'other'],
+  ] as const) {
+    server.failure = status;
+    expect(await syncNow()).toBe(result);
+  }
+  expect(localStorage.getItem('hanzi:sync')).toBeNull();
+});
+
+it('asks for the documents again when the browser refused to store them', async () => {
+  rows.set('words', {
+    version: 3,
+    schema: 1,
+    data: { words: { 电脑: { status: 'known', at: 5 } } },
+  });
+  const setItem = localStorage.setItem.bind(localStorage);
+  const spy = vi
+    .spyOn(Storage.prototype, 'setItem')
+    .mockImplementation((key, text) => {
+      if (key === 'hanzi:vocabulary') throw new Error('QuotaExceededError');
+      setItem(key, text);
+    });
+  expect(await syncNow()).toBe('storage');
+  spy.mockRestore();
+  _resetStoredValues();
+  expect(await syncNow()).toBe('ok');
+  expect(wordStatusesValue.get()).toEqual({ 电脑: 'known' });
+});
+
+it('ignores the order of keys and damaged documents', () => {
+  expect(hashDoc({ a: 1, b: { c: 2, d: [3] } })).toBe(
+    hashDoc({ b: { d: [3], c: 2 }, a: 1 }),
+  );
+  expect(hashDoc({ a: 1 })).not.toBe(hashDoc({ a: 2 }));
+  expect(
+    fromDocs([null, 'x', { words: { 你: 7 }, chars: 5, srs: { x: 1 } }]),
+  ).toEqual({ progress: emptyProgress(), words: {} });
+});
+
+// A random practice event; the same seed gives the same history.
+function practise(random: () => number, now: number) {
+  const pick = <T>(items: readonly T[]) =>
+    items[Math.floor(random() * items.length)]!;
+  const item = pick(['你', '好', '人']);
+  const lesson = pick([1, 2]);
+  const key = `${lesson}:zh-en:1`;
+  const n = Math.floor(random() * 6);
+  const grade = pick([1, 2, 3] as const);
+  const better = (best: Grade | undefined): Grade =>
+    best && best > grade ? best : grade;
+  if (random() < 0.3) {
+    vi.setSystemTime(now);
+    setWordStatus(item, pick(wordStatuses));
+  }
+  progressValue.update((p): Progress => {
+    const day = dayKey(now);
+    const seen = p.history?.[day] ?? { chars: 0, answers: 0 };
+    const [id, mistake] = pick(Object.entries(p.mistakes ?? { '': undefined }));
+    return {
+      ...p,
+      // As in the app, a best result never gets worse.
+      chars: {
+        ...p.chars,
+        [item]: {
+          best: better(p.chars[item]?.best),
+          ...addAttempt(p.chars[item], now, n),
+          lastAt: now,
+        },
+      },
+      lessons: {
+        '1:3': {
+          meaning: {
+            best: better(p.lessons['1:3']?.meaning?.best),
+            at: now,
+            stars: Math.max(p.lessons['1:3']?.meaning?.stars ?? 0, n),
+          },
+        },
+      },
+      journey: {
+        '1:c3:story': {
+          best: better(p.journey?.['1:c3:story']?.best),
+          at: now,
+        },
+      },
+      classPractice: {
+        ...p.classPractice,
+        [key]: Math.max(p.classPractice?.[key] ?? 0, n),
+      },
+      classPracticeStats: {
+        ...p.classPracticeStats,
+        [key]: {
+          tries: [
+            ...(p.classPracticeStats?.[key]?.tries ?? []),
+            { stars: n, right: n, total: 5, at: now },
+          ].slice(-20),
+        },
+      },
+      storyPractice: {
+        'my-day:zh-en:1': Math.max(p.storyPractice?.['my-day:zh-en:1'] ?? 0, n),
+      },
+      srs: { ...p.srs, [item]: srsAnswer(p.srs?.[item], n > 2, now) },
+      daily: addDay(p.daily, now),
+      history: { ...p.history, [day]: { ...seen, answers: seen.answers + 1 } },
+      mistakes: {
+        ...p.mistakes,
+        ...(mistake && n > 3 && { [id]: { ...mistake, reviewedAt: now } }),
+        [`r${now}:0`]: {
+          source: `class:${key}`,
+          item,
+          reason: 'wrong',
+          format: 'meaning',
+          at: now,
+          question: {
+            kind: 'choice',
+            prompt: item,
+            options: ['a', 'b'],
+            answer: 0,
+            reveal: item,
+          },
+        },
+      },
+    };
+  });
+}
+
+it('brings three devices to the same progress, whatever the order', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  let seed = 7;
+  const random = () => {
+    seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
+    return seed / 0x7fffffff;
+  };
+  for (let story = 0; story < 150; story++) {
+    rows.clear();
+    localStorage.clear();
+    _resetStoredValues();
+    const use = devices(3);
+    let now = Date.UTC(2026, 10, 1, 9);
+    for (let step = 0; step < 24; step++) {
+      now += Math.floor(random() * 30) * 3_600_000 + 1;
+      use(Math.floor(random() * 3));
+      practise(random, now);
+      if (random() < 0.3) expect(await syncNow()).toBe('ok');
+    }
+    for (const device of [0, 1, 2, 0, 1]) {
+      use(device);
+      expect(await syncNow()).toBe('ok');
+    }
+    const copies: string[] = [];
+    for (const device of [0, 1, 2]) {
+      use(device);
+      calls.length = 0;
+      expect(await syncNow()).toBe('ok');
+      expect(calls).toHaveLength(1);
+      expect(calls[0]!.changes).toEqual([]); // nothing goes back and forth
+      copies.push(hashDoc(here()));
+    }
+    expect(new Set(copies).size).toBe(1);
+  }
+  vi.useRealTimers();
+});

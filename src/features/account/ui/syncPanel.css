@@ -1,0 +1,38 @@
+.sync-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.sync-panel p {
+  margin: 0;
+  color: var(--warm-secondary);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.sync-panel .accent-pill {
+  min-height: 48px;
+  justify-content: center;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.sync-panel .accent-pill[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.sync-panel .sync-last {
+  text-align: center;
+}
+
+.sync-panel .sync-result {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Stays in the page, so screen readers announce the text when it appears. */
+.sync-result:empty {
+  margin-top: -10px;
+}

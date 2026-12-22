@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, screen, within } from '@testing-library/react';
-import { afterEach, expect, it } from 'vitest';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
 import { dayKey } from '@/entities/practice/model/daily.ts';
 import {
   _resetProgressCache,
@@ -11,12 +11,24 @@ import {
   accountPath,
   APP_VERSION,
   journeyReviewPath,
+  loginPath,
   statsPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 
+const api = vi.hoisted(() => ({ hasAccounts: true, SESSION_KEY: 'session' }));
+vi.mock('@/shared/api/index.ts', () => ({
+  get hasAccounts() {
+    return api.hasAccounts;
+  },
+  SESSION_KEY: api.SESSION_KEY,
+  loadSupabase: () =>
+    Promise.resolve({ auth: { signOut: () => Promise.resolve({}) } }),
+}));
+
 afterEach(() => {
+  api.hasAccounts = true;
   cleanup();
   localStorage.clear();
   _resetProgressCache();
@@ -29,18 +41,45 @@ const value = (section: string, label: string) =>
   within(screen.getByRole('region', { name: section })).getByText(label)
     .nextElementSibling?.textContent;
 
-it('shows the sample profile, every section and the app version', () => {
+it('shows a guest, every section and the app version', () => {
   open();
   expect(screen.getByRole('heading', { name: t.account.title })).toBeTruthy();
-  expect(screen.getByText(t.account.sample)).toBeTruthy();
-  for (const name of [t.account.learning, t.account.medals, t.account.details])
+  expect(screen.getByRole('heading', { name: t.account.guest })).toBeTruthy();
+  expect(
+    screen.getByRole('link', { name: t.account.logIn }).getAttribute('href'),
+  ).toBe(loginPath);
+  for (const name of [t.account.learning, t.account.medals])
     expect(screen.getByRole('region', { name })).toBeTruthy();
+  expect(screen.queryByRole('region', { name: t.account.details })).toBeNull();
   expect(
     screen
       .getByRole('link', { name: new RegExp(t.account.allStats) })
       .getAttribute('href'),
   ).toBe(statsPath);
   expect(screen.getByText(t.appVersion(APP_VERSION))).toBeTruthy();
+});
+
+it('offers no login in a build without accounts', () => {
+  api.hasAccounts = false;
+  open();
+  expect(screen.queryByRole('link', { name: t.account.logIn })).toBeNull();
+});
+
+it('shows the signed-in account and logs out', async () => {
+  const user = {
+    id: 'u1',
+    email: 'mei@example.com',
+    created_at: '2026-12-22T09:00:00Z',
+  };
+  localStorage.setItem(api.SESSION_KEY, JSON.stringify({ user }));
+  open();
+  expect(screen.getByRole('heading', { name: 'mei' })).toBeTruthy();
+  expect(value(t.account.details, t.account.email)).toBe(user.email);
+  expect(value(t.account.details, t.account.memberSince)).toBe('December 2026');
+  fireEvent.click(screen.getByRole('button', { name: t.account.logOut }));
+  expect(
+    await screen.findByRole('heading', { name: t.account.guest }),
+  ).toBeTruthy();
 });
 
 it('starts from zero for a new learner', () => {

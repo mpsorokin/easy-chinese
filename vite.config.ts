@@ -122,11 +122,12 @@ export default defineConfig({
         // No `webmanifest` here: the plugin adds manifest.webmanifest itself, and a second entry
         // with another revision makes Workbox throw while the SW loads, so nothing is cached.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
-        // The art (~2.3 MB) and the PDF code (pdf-lib, ~420 KB, and the worksheet and lesson
+        // The Supabase SDK is only for people who sign in. The art (~2.3 MB) and the PDF code (pdf-lib, ~420 KB, and the worksheet and lesson
         // results builders) would triple the install; they are cached the first time they
         // are used instead (runtimeCaching).
         globIgnores: [
           '**/*.webp',
+          '**/supabase-*.js',
           '**/pdf-lib-*.js',
           '**/worksheetPdf-*.js',
           '**/resultsPdf-*.js',
@@ -151,6 +152,15 @@ export default defineConfig({
             options: {
               cacheName: 'pdf',
               expiration: { maxEntries: 8 },
+            },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && /\/supabase-[^/]+\.js$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'supabase',
+              expiration: { maxEntries: 2 },
             },
           },
         ],
@@ -186,6 +196,9 @@ export default defineConfig({
             )
           )
             return 'pdf-lib';
+          // Named, so the service worker can leave it out of the precache.
+          if (/[\\/]node_modules[\\/]@supabase[\\/]/.test(id))
+            return 'supabase';
           return undefined;
         },
       },

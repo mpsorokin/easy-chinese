@@ -21,10 +21,14 @@ import {
   type Sessions,
 } from '@/entities/practice/index.ts';
 import {
-  mergeWordStatuses,
+  mergeWordMarks,
   normalizeWordStatuses,
+  normalizeWordTimes,
+  toWordMarks,
+  wordMarksValue,
   wordStatusesValue,
-  type WordStatuses,
+  wordTimesValue,
+  type WordMarks,
 } from '@/entities/vocabulary/index.ts';
 import {
   mergeWordWriting,
@@ -41,7 +45,7 @@ type Backup = {
   progress: Progress;
   // Missing in the class backups.
   sessions?: Sessions;
-  vocabulary?: WordStatuses;
+  vocabulary?: WordMarks;
   wordWriting?: WordWritingJournals;
 };
 
@@ -109,7 +113,11 @@ function parseBackup(text: string): Backup {
   return {
     progress,
     sessions: normalizeSessions(raw.sessions),
-    vocabulary: normalizeWordStatuses(raw.vocabulary),
+    // Files made before the times were kept have none.
+    vocabulary: toWordMarks(
+      normalizeWordStatuses(raw.vocabulary),
+      normalizeWordTimes(raw.vocabularyTimes),
+    ),
     wordWriting: normalizeWordWriting(raw.wordWriting),
   };
 }
@@ -123,6 +131,7 @@ export function exportProgress(): string {
       progress: progressValue.get(),
       sessions: loadSessions(),
       vocabulary: wordStatusesValue.get(),
+      vocabularyTimes: wordTimesValue.get(),
       wordWriting: wordWritingValue.get(),
     },
     null,
@@ -133,7 +142,7 @@ export function exportProgress(): string {
 type Change = { save: () => boolean; undo: () => void };
 
 function change<T>(
-  stored: StoredValue<T>,
+  stored: Pick<StoredValue<T>, 'get' | 'set'>,
   incoming: T | undefined,
   merge: (current: T, incoming: T) => T,
 ): Change[] {
@@ -150,7 +159,7 @@ export function importProgress(text: string): void {
   const changes = [
     ...change(progressValue, backup.progress, mergeProgress),
     ...change(sessionsValue, backup.sessions, mergeSessions),
-    ...change(wordStatusesValue, backup.vocabulary, mergeWordStatuses),
+    ...change(wordMarksValue, backup.vocabulary, mergeWordMarks),
     ...change(wordWritingValue, backup.wordWriting, mergeWordWriting),
   ];
   const failed = changes.findIndex(({ save }) => !save());

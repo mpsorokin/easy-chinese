@@ -3,12 +3,18 @@ import { Link } from 'react-router';
 import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
 import { useWordStatuses, vocabulary } from '@/entities/vocabulary/index.ts';
+import {
+  hasAccounts,
+  signOut,
+  SyncPanel,
+  useAccount,
+} from '@/features/account/index.ts';
 import { reviewItems, useClassJourney } from '@/features/journey/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
-import { sampleAccount as account } from '@/pages/user/account/model/sampleAccount.ts';
 import {
   APP_VERSION,
   journeyReviewPath,
+  loginPath,
   statsPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
@@ -22,19 +28,16 @@ import '@/pages/user/account/ui/account.css';
 
 const hsk1Chars = HSK1_LEVEL.chars.map(({ c }) => c);
 
-const details = [
-  { icon: 'user', label: t.account.name, value: account.name },
-  { icon: 'mail', label: t.account.email, value: account.email },
-  {
-    icon: 'calendar',
-    label: t.account.memberSince,
-    value: account.memberSince,
-  },
-] as const;
+const monthYear = new Intl.DateTimeFormat('en', {
+  month: 'long',
+  year: 'numeric',
+});
 
-// The user's page: a sample profile until there are accounts, and the learner's own progress
-// in short (the statistics page has the rest).
+// The user's page: the signed-in account or a guest, and the learner's own progress in
+// short (the statistics page has the rest).
 export default function AccountPage() {
+  const account = useAccount();
+  const [leaving, setLeaving] = useState(false);
   const { progress } = useProgress();
   const statuses = useWordStatuses();
   const { regions } = useClassJourney(progress);
@@ -71,6 +74,25 @@ export default function AccountPage() {
     },
   ] as const;
 
+  const details = account && [
+    { icon: 'mail' as const, label: t.account.email, value: account.email },
+    ...(account.createdAt
+      ? [
+          {
+            icon: 'calendar' as const,
+            label: t.account.memberSince,
+            value: monthYear.format(account.createdAt),
+          },
+        ]
+      : []),
+  ];
+
+  const leave = async () => {
+    setLeaving(true);
+    await signOut();
+    setLeaving(false);
+  };
+
   return (
     <main className="app page-frame account-page">
       <PageToolbar back={{ to: '/', children: t.homeLabel }} />
@@ -81,24 +103,25 @@ export default function AccountPage() {
         aria-labelledby="account-name"
       >
         <span className="account-seal" lang="zh-Hans" aria-hidden="true">
-          {account.seal}
+          学
         </span>
         <div>
-          <h2 id="account-name">{account.name}</h2>
-          <p>
-            <span lang="zh-Hans">{account.chineseName}</span> ·{' '}
-            <span lang="zh-Latn">{account.pinyin}</span>
-          </p>
+          {/* Accounts have no names yet: the part of the email before the @. */}
+          <h2 id="account-name">
+            {account ? account.email.split('@')[0] : t.account.guest}
+          </h2>
+          <p>{t.account.onDevice}</p>
           <ul className="account-tags" role="list">
             <li>
               <WriteIcon name="graduation-cap" />
-              {t.account.learner(account.level)}
-            </li>
-            <li>
-              <WriteIcon name="info" />
-              {t.account.sample}
+              {t.account.learner(HSK1_LEVEL.id)}
             </li>
           </ul>
+          {!account && hasAccounts && (
+            <Link className="accent-pill account-login" to={loginPath}>
+              {t.account.logIn}
+            </Link>
+          )}
         </div>
       </section>
 
@@ -161,22 +184,41 @@ export default function AccountPage() {
         </dl>
       </section>
 
-      <section className="account-panel" aria-labelledby="account-details">
-        <div className="account-heading">
-          <h2 id="account-details">{t.account.details}</h2>
-        </div>
-        <dl className="account-details">
-          {details.map(({ icon, label, value }) => (
-            <div key={label}>
-              <dt>
-                <WriteIcon name={icon} />
-                {label}
-              </dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {details && (
+        <section className="account-panel" aria-labelledby="account-details">
+          <div className="account-heading">
+            <h2 id="account-details">{t.account.details}</h2>
+          </div>
+          <dl className="account-details">
+            {details.map(({ icon, label, value }) => (
+              <div key={label}>
+                <dt>
+                  <WriteIcon name={icon} />
+                  {label}
+                </dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <button
+            type="button"
+            className="account-logout"
+            disabled={leaving}
+            onClick={() => void leave()}
+          >
+            {leaving ? t.account.loggingOut : t.account.logOut}
+          </button>
+        </section>
+      )}
+
+      {account && (
+        <section className="account-panel" aria-labelledby="account-sync">
+          <div className="account-heading">
+            <h2 id="account-sync">{t.sync.title}</h2>
+          </div>
+          <SyncPanel account={account.id} />
+        </section>
+      )}
 
       <p className="account-version">{t.appVersion(APP_VERSION)}</p>
     </main>

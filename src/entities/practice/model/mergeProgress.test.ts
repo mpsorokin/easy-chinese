@@ -22,6 +22,19 @@ describe('mergeDaily', () => {
     expect(mergeDaily(old, here)).toEqual(daily('2026-12-02', 12));
   });
 
+  it('gives three devices one streak in any order, from the calendar', () => {
+    const history = { '2026-12-02': {}, '2026-12-03': {}, '2026-12-04': {} };
+    const [a, b, c] = Object.keys(history).map((day) => daily(day, 1));
+    for (const [x, y, z] of [
+      [a!, b!, c!],
+      [c!, a!, b!],
+      [b!, c!, a!],
+    ] as const)
+      expect(mergeDaily(mergeDaily(x, y, history), z, history)).toEqual(
+        daily('2026-12-04', 3),
+      );
+  });
+
   it('keeps the later streak after a missed day', () => {
     expect(mergeDaily(daily('2026-12-20', 1), daily('2026-12-18', 40))).toEqual(
       daily('2026-12-20', 1),
@@ -37,6 +50,9 @@ it('keeps the review entry answered last', () => {
   expect(mergeSrs(older, learned)).toBe(learned);
   expect(mergeSrs(learned, older)).toBe(learned);
   expect(mergeSrs(learned, missed)).toBe(missed);
+  const again = { box: 0, due: now }; // the same moment as `learned`
+  expect(mergeSrs(learned, again)).toBe(again);
+  expect(mergeSrs(again, learned)).toBe(again);
 });
 
 it('keeps the best results without adding attempts up', () => {

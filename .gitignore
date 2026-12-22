@@ -13,3 +13,7 @@ ai-proposals/
 
 # Local UX research captures (not tracked)
 _ux_research/
+
+# Local keys; only the empty template is tracked
+.env*
+!.env.example

@@ -64,7 +64,6 @@ test.describe('navigation', () => {
       '/vocabulary',
       '/stats',
       '/login',
-      '/register',
       '/account',
       '/my-classes',
     ]) {

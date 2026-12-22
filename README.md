@@ -94,6 +94,19 @@ of reminders in a row. The person can then turn reminders on again.
 Delivery can be delayed by connectivity and device settings. Run
 `npm run test:reminders` to check the schedule without sending live pushes.
 
+### Accounts
+
+Accounts are optional and live in Supabase. The owner creates them in the dashboard
+(Authentication > Users); sign-ups are closed. Learning progress is kept on the device;
+**Sync now** on the account page merges it with the account's copy.
+
+1. Run the SQL in `supabase/migrations/` in the project's SQL Editor.
+2. Copy `.env.example` to `.env.local` and fill it in. For the published site, set
+   `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as GitHub Actions variables.
+   Without them the app is built without accounts.
+3. For a forgotten password, put `SUPABASE_SECRET_KEY` in `.env.local` and run
+   `npm run reset-password -- student@example.com`. It prints a new password.
+
 ### Deploying
 
 `.github/workflows/ci.yml` runs lint, lint:fsd, format:check, typecheck and build on every

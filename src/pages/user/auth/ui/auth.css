@@ -31,18 +31,8 @@ html:has(.auth-page):not([data-theme='dark']) {
     var(--auth-art) var(--auth-art-position) / cover no-repeat;
 }
 
-.auth-scene[data-scene='register'] {
-  --auth-art: url('../../../../shared/art/journey/journey-day.webp');
-  --auth-art-position: 50% 0;
-}
-
 [data-theme='dark'] .auth-scene {
   --auth-art: url('../../../../shared/art/home/canal-night.webp');
-}
-
-[data-theme='dark'] .auth-scene[data-scene='register'] {
-  --auth-art: url('../../../../shared/art/stats/moon-pavilion.webp');
-  --auth-art-position: 100% 0;
 }
 
 .auth-scene p {
@@ -168,18 +158,17 @@ html:has(.auth-page):not([data-theme='dark']) {
   height: 21px;
 }
 
-.auth-hint {
-  margin: 6px 2px 0;
-  color: var(--warm-secondary);
-  font-size: 13px;
-}
-
 .auth-submit {
   min-height: 50px;
   justify-content: center;
   margin-top: 5px;
   font-size: 17px;
   font-weight: 700;
+}
+
+.auth-submit[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: progress;
 }
 
 .auth-notice {
@@ -206,20 +195,6 @@ html:has(.auth-page):not([data-theme='dark']) {
   background: none;
 }
 
-.auth-switch {
-  margin: 14px 0 0;
-  color: var(--warm-secondary);
-  text-align: center;
-}
-
-.auth-switch a {
-  display: inline-block;
-  padding-block: 10px;
-  color: var(--accent-strong);
-  font-weight: 650;
-  text-underline-offset: 3px;
-}
-
 @media (width >= 760px) {
   .auth-card {
     min-height: 600px;
@@ -234,10 +209,6 @@ html:has(.auth-page):not([data-theme='dark']) {
       linear-gradient(transparent 48%, var(--warm-surface) 88%),
       linear-gradient(90deg, transparent 78%, var(--warm-surface)),
       var(--auth-art) var(--auth-art-position) / cover no-repeat;
-  }
-
-  [data-theme='dark'] .auth-scene[data-scene='register'] {
-    --auth-art-position: 92% 0;
   }
 
   .auth-panel {

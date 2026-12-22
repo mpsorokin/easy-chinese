@@ -25,10 +25,12 @@ export function srsAnswer(
   return { box, due: now + SRS_DAYS[box]! * DAY_MS };
 }
 
-// The entry of an item two devices have: the one answered last.
+// The entry of an item two devices have: the one answered last, or of two answered at the
+// same moment the one to review sooner. The same from either side.
 export function mergeSrs(a: SrsEntry, b: SrsEntry): SrsEntry {
   const answeredAt = ({ box, due }: SrsEntry) => due - SRS_DAYS[box]! * DAY_MS;
-  return answeredAt(b) > answeredAt(a) ? b : a;
+  const later = answeredAt(b) - answeredAt(a);
+  return later > 0 || (later === 0 && b.box < a.box) ? b : a;
 }
 
 // Items due for review, the longest overdue first.

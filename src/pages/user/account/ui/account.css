@@ -83,6 +83,7 @@ html:has(.account-page):not([data-theme='dark']) {
 
 .account-profile h2 {
   margin: 0;
+  overflow-wrap: anywhere;
   font:
     700 clamp(28px, 8vw, 42px) / 1.07 Georgia,
     'Times New Roman',
@@ -300,6 +301,31 @@ html:has(.account-page):not([data-theme='dark']) {
 .account-details dd {
   overflow-wrap: anywhere;
   font-weight: 650;
+}
+
+.account-login {
+  min-height: 44px;
+  margin-top: 14px;
+  padding-inline: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.account-logout {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 14px;
+  border: 1px solid var(--warm-edge);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+}
+
+.account-logout:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .account-version {

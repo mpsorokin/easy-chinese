@@ -1,0 +1,115 @@
+// Progress as the documents an account keeps (supabase/migrations): one per lesson, story
+// and radical, so a finished round sends that one only, and one each for HSK, words and
+// activity. Unfinished rounds, handwriting and settings stay on the device. Pure data.
+import {
+  emptyProgress,
+  normalizeProgress,
+  type Progress,
+} from '@/entities/practice/index.ts';
+import {
+  mergeWordMarks,
+  normalizeWordMarks,
+  type WordMarks,
+} from '@/entities/vocabulary/index.ts';
+import { isRecord } from '@/shared/lib/index.ts';
+
+export type Doc = Record<string, unknown>;
+export type Docs = Record<string, Doc>;
+
+// The names the server accepts; one it refuses would fail the whole call.
+const NAME = /^(hsk|words|activity|(class|story|radical):[a-z0-9-]{1,48})$/;
+
+// 'class:3:zh-en:1' belongs to 'class:3'.
+const owner = (key: string) => key.split(':').slice(0, 2).join(':');
+
+const isFilled = (part: unknown) =>
+  isRecord(part) && Object.keys(part).length > 0;
+
+export function toDocs(p: Progress, words: WordMarks): Docs {
+  const docs = new Map<string, Record<string, Record<string, unknown>>>();
+  const put = <T>(
+    field: string,
+    map: Record<string, T> | undefined,
+    docOf: (key: string, value: T) => string,
+  ) => {
+    for (const [key, value] of Object.entries(map ?? {})) {
+      const name = docOf(key, value);
+      if (!NAME.test(name)) continue;
+      const doc = docs.get(name) ?? {};
+      docs.set(name, doc);
+      (doc[field] ??= {})[key] = value;
+    }
+  };
+  put('classPractice', p.classPractice, (key) => owner(`class:${key}`));
+  put('classPracticeStats', p.classPracticeStats, (key) =>
+    owner(`class:${key}`),
+  );
+  put('storyPractice', p.storyPractice, (key) => owner(`story:${key}`));
+  put('mistakes', p.mistakes, (_, mistake) => owner(mistake.source));
+
+  const whole = {
+    hsk: { chars: p.chars, lessons: p.lessons, journey: p.journey, srs: p.srs },
+    activity: { daily: p.daily, history: p.history },
+    words: { words },
+  };
+  return Object.fromEntries([
+    ...docs,
+    ...Object.entries(whole)
+      .map(([name, doc]): [string, Doc] => [
+        name,
+        Object.fromEntries(
+          Object.entries(doc).filter(([, part]) => isFilled(part)),
+        ),
+      ])
+      .filter(([, doc]) => isFilled(doc)),
+  ]);
+}
+
+// Received documents as one progress, ready to merge. Checked like the app's own storage:
+// the server looks only at the name and the size.
+export function fromDocs(docs: readonly unknown[]): {
+  progress: Progress;
+  words: WordMarks;
+} {
+  const raw: Doc = { ...emptyProgress() };
+  let words: WordMarks = {};
+  for (const doc of docs) {
+    if (!isRecord(doc)) continue;
+    for (const [field, part] of Object.entries(doc)) {
+      if (!isRecord(part)) continue;
+      if (field === 'words')
+        words = mergeWordMarks(words, normalizeWordMarks(part));
+      else raw[field] = { ...(raw[field] as Doc | undefined), ...part };
+    }
+  }
+  return { progress: normalizeProgress(raw) ?? emptyProgress(), words };
+}
+
+// JSON with sorted keys: PostgreSQL returns them in an order of its own.
+function sorted(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(sorted);
+  if (!isRecord(value)) return value;
+  return Object.keys(value)
+    .sort()
+    .map((key) => [key, sorted(value[key])]);
+}
+
+// A short fingerprint, to see whether a document changed since it was last exchanged
+// (cyrb53; not for security).
+export function hashDoc(doc: unknown): string {
+  const text = JSON.stringify(sorted(doc));
+  let a = 0xdeadbeef;
+  let b = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    a = Math.imul(a ^ code, 2654435761);
+    b = Math.imul(b ^ code, 1597334677);
+  }
+  a =
+    Math.imul(a ^ (a >>> 16), 2246822507) ^
+    Math.imul(b ^ (b >>> 13), 3266489909);
+  b =
+    Math.imul(b ^ (b >>> 16), 2246822507) ^
+    Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+}

@@ -20,6 +20,28 @@ it('stores learning and known words and forgets words set back to new', async ()
   expect(saved()).toEqual({ 老师: 'known' });
 });
 
+it('lets the last change of a word win, a reset included', async () => {
+  const { mergeWordMarks, setWordStatus, wordMarksValue } = await load();
+  localStorage.setItem(KEY, JSON.stringify({ 老师: 'known', 学生: 'known' }));
+  const other = wordMarksValue.get(); // another device, before times were kept
+  setWordStatus('老师', 'new');
+  const here = wordMarksValue.get();
+  expect(here.老师?.status).toBe('new');
+  for (const merged of [
+    mergeWordMarks(here, other),
+    mergeWordMarks(other, here),
+  ]) {
+    expect(merged).toEqual(here);
+    expect(wordMarksValue.set(merged)).toBe(true);
+    expect(saved()).toEqual({ 学生: 'known' });
+  }
+  // Without times the word further along stays.
+  const mark = (status: 'learning' | 'known') => ({ 你: { status, at: 0 } });
+  expect(mergeWordMarks(mark('learning'), mark('known'))).toEqual(
+    mark('known'),
+  );
+});
+
 it('drops invalid statuses but keeps words missing from the vocabulary', async () => {
   localStorage.setItem(
     KEY,

@@ -17,8 +17,10 @@ export const STORAGE_KEYS = [
   'best', // entities/practice: legacy, read for migration only
   'sessions', // entities/practice
   'vocabulary', // entities/vocabulary
+  'vocabularyTimes', // entities/vocabulary: when each status was last changed
   'wordWriting', // entities/word-writing
   'installCardDismissed', // features/install-app
+  'sync', // features/account: what the account already has
   'printOptions', // pages/hsk-level
   'readingSpeed', // pages/reading: story playback speed
 ] as const;

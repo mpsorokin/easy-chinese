@@ -23,22 +23,34 @@ export function addDay(prev: Daily | undefined, now: number): Daily {
   return { day, streak };
 }
 
-// Whole days from one day key to a later one.
-const daysBetween = (from: string, to: string) =>
-  Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+// Day keys as whole numbers, so consecutive days differ by 1.
+const dayNumber = (day: string) => Math.round(Date.parse(day) / 86_400_000);
 
-// The streaks of two devices: the later day, and one streak when the two runs of days touch
-// or overlap. The same day on both counts once, so importing a backup twice adds nothing.
-export function mergeDaily(a: Daily, b: Daily): Daily {
-  const [last, first] = a.day >= b.day ? [a, b] : [b, a];
-  const gap = daysBetween(first.day, last.day);
-  return {
-    day: last.day,
-    streak:
-      gap <= last.streak
-        ? Math.max(last.streak, first.streak + gap)
-        : last.streak,
-  };
+// The streaks of two devices: the days in a row up to the later day, counting the days of
+// both streaks and of `history` (the merged calendar), each once. Without the calendar the
+// result of three devices would depend on the order they are merged in.
+export function mergeDaily(
+  a: Daily,
+  b: Daily,
+  history: Readonly<Record<string, unknown>> = {},
+): Daily {
+  const day = a.day >= b.day ? a.day : b.day;
+  const last = dayNumber(day);
+  const runs = [a, b].map((d) => ({
+    from: dayNumber(d.day) - d.streak + 1,
+    to: dayNumber(d.day),
+  }));
+  const days = new Set(Object.keys(history).map(dayNumber));
+  let first = last; // the earliest day of the run so far
+  for (;;) {
+    const before = first - 1;
+    const run = runs.find(({ from, to }) => from <= before && before <= to);
+    if (run) first = run.from;
+    else if (days.has(before)) first = before;
+    else break;
+  }
+  const own = runs.filter(({ to }) => to === last).map(({ from }) => from);
+  return { day, streak: last - Math.min(first, ...own) + 1 };
 }
 
 // The streak still counts until the end of the day after the last practice.

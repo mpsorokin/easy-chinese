@@ -119,7 +119,6 @@ export const statsPath = '/stats';
 
 // Accounts: the phone's tab bar opens the account; nothing links to the other two yet.
 export const loginPath = '/login';
-export const registerPath = '/register';
 export const accountPath = '/account';
 
 // Radicals: a list, a page per radical with its characters and exercises.
