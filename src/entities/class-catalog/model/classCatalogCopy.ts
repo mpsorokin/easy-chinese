@@ -74,4 +74,11 @@ export const classCatalogCopy: Partial<Record<number, ClassCatalogCopy>> = {
       zh: '练习祝别人新年快乐，谈谈礼物、愿望和冬天的活动，用“还是”提问，并用“别忘了”提醒别人。',
     },
   },
+  11: {
+    title: 'Do you know him?',
+    summary: {
+      en: 'Ask if someone has time or knows a person, invite them to play ball, ask them to repeat, politely decline, and talk about school and a professor.',
+      zh: '练习问别人有没有时间、认识不认识某人，约人打球，请对方再说一遍，礼貌地拒绝，并谈谈开学和教授。',
+    },
+  },
 };

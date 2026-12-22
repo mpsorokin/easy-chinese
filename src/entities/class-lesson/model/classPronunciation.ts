@@ -16,6 +16,7 @@ const audioHomophones: Record<string, string> = {
   好: '郝',
   都: '兜',
   要: '耀',
+  教: '交',
 };
 
 const pinyinKey = (py: string) => py.toLowerCase().normalize().trim();
