@@ -1,5 +1,7 @@
-// Two devices' progress as one, for importing a backup. Nothing is added up: the better or
-// the later of two entries stays, so importing the same file again changes nothing.
+// Two devices' progress as one, for importing a backup. The better or the later of two
+// entries stays, and only what has its own time (character attempts, practice tries) is put
+// together, so importing the same file again changes nothing.
+import { mergeAttempts } from '@/entities/practice/model/charAttempts.ts';
 import { mergeDaily } from '@/entities/practice/model/daily.ts';
 import type { Grade } from '@/entities/practice/model/grading.ts';
 import { mergeMistakes } from '@/entities/practice/model/mistakes.ts';
@@ -18,16 +20,11 @@ import { mergeRecords } from '@/shared/lib/index.ts';
 
 const better = (a: Grade, b: Grade): Grade => (a >= b ? a : b);
 
-function mergeChar(a: CharProgress, b: CharProgress): CharProgress {
-  // Attempts and mistakes belong together: both from the longer history.
-  const { attempts, mistakes } = b.attempts > a.attempts ? b : a;
-  return {
-    best: better(a.best, b.best),
-    attempts,
-    mistakes,
-    lastAt: Math.max(a.lastAt, b.lastAt),
-  };
-}
+const mergeChar = (a: CharProgress, b: CharProgress): CharProgress => ({
+  best: better(a.best, b.best),
+  ...mergeAttempts(a, b),
+  lastAt: Math.max(a.lastAt, b.lastAt),
+});
 
 function mergeExercise(
   a: ExerciseProgress,

@@ -1,6 +1,7 @@
 // The stored shape of learning progress. Normalization is in progress.ts, changes in
 // progressUpdates.ts, derived views in progressQueries.ts.
 import type { Grade } from '@/entities/practice/model/grading.ts';
+import type { AttemptHistory } from '@/entities/practice/model/charAttempts.ts';
 import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import type { SrsEntry } from '@/entities/practice/model/srs.ts';
 import type { Daily } from '@/entities/practice/model/daily.ts';
@@ -16,10 +17,9 @@ export type AttemptResult = {
   at: number; // Date.now()
 };
 
-export type CharProgress = {
+// Finished exercises and their mistakes, in all and one by one (see charAttempts.ts).
+export type CharProgress = AttemptHistory & {
   best: Grade;
-  attempts: number; // finished exercises
-  mistakes: number; // total over all attempts
   lastAt: number; // time of the last attempt, 0 if unknown (migrated data)
 };
 

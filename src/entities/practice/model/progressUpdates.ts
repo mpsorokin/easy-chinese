@@ -1,5 +1,6 @@
 // Changes to learning progress: each takes progress and returns a new copy. Pure data,
 // no React or storage (see useProgress.ts for the saved versions).
+import { addAttempt } from '@/entities/practice/model/charAttempts.ts';
 import type { Grade } from '@/entities/practice/model/grading.ts';
 import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import { DAY_MS, srsAnswer } from '@/entities/practice/model/srs.ts';
@@ -22,8 +23,7 @@ export function recordAttempt(p: Progress, r: AttemptResult): Progress {
   const prev = p.chars[r.char];
   const next: CharProgress = {
     best: prev && prev.best > r.grade ? prev.best : r.grade,
-    attempts: (prev?.attempts ?? 0) + 1,
-    mistakes: (prev?.mistakes ?? 0) + r.mistakes,
+    ...addAttempt(prev, r.at, r.mistakes),
     lastAt: r.at,
   };
   return { ...p, chars: { ...p.chars, [r.char]: next } };

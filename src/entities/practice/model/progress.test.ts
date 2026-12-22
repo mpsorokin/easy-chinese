@@ -37,6 +37,7 @@ describe('recordAttempt', () => {
       attempts: 1,
       mistakes: 3,
       lastAt: 1000,
+      log: [[1000, 3]],
     });
   });
 
@@ -48,6 +49,10 @@ describe('recordAttempt', () => {
       attempts: 2,
       mistakes: 5,
       lastAt: 2000,
+      log: [
+        [1000, 0],
+        [2000, 5],
+      ],
     });
   });
 

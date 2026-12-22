@@ -2,6 +2,7 @@
 // React or storage. The shape is in progressTypes.ts, the keys in progressKeys.ts, the class
 // round history in practiceStats.ts; changes are in progressUpdates.ts, derived views in
 // progressQueries.ts.
+import { normalizeAttempts } from '@/entities/practice/model/charAttempts.ts';
 import { isGrade } from '@/entities/practice/model/grading.ts';
 import type { BestGrades } from '@/entities/practice/model/grading.ts';
 import { isExercise } from '@/entities/exercise/@x/practice.ts';
@@ -49,14 +50,13 @@ export {
 
 function normalizeCharProgress(raw: unknown): CharProgress | undefined {
   if (!isRecord(raw)) return undefined;
-  if (!isGrade(raw.best) || !isCount(raw.attempts) || !isCount(raw.mistakes))
-    return undefined;
+  const attempts = normalizeAttempts(raw);
+  if (!isGrade(raw.best) || !attempts) return undefined;
   const lastAt =
     typeof raw.lastAt === 'number' && raw.lastAt >= 0 ? raw.lastAt : 0;
   return {
     best: raw.best,
-    attempts: raw.attempts,
-    mistakes: raw.mistakes,
+    ...attempts,
     lastAt,
   };
 }
