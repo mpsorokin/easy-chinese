@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DatabaseSync } from 'node:sqlite';
 import { createPublicKey, verify } from 'node:crypto';
-import { dailySlot, sender } from './reminders.ts';
+import { dailySlot, maxRefusals, sender } from './reminders.ts';
 
 const device = {
   endpoint: 'https://web.push.apple.com/endpoint',
@@ -11,12 +11,16 @@ const device = {
 const start = Date.parse('2026-12-19T05:55:00Z');
 const origin = 'https://app.example.org';
 const minute = 60_000;
-function setup(status = 201) {
+function setup(status: number | (() => number) = 201) {
   const db = new DatabaseSync(':memory:');
   const sent: Request[] = [];
   const send: typeof fetch = (url, init) => {
     sent.push(new Request(url, init));
-    return Promise.resolve(new Response(null, { status }));
+    return Promise.resolve(
+      new Response(null, {
+        status: typeof status === 'number' ? status : status(),
+      }),
+    );
   };
   return { ...sender(db, origin, send), db, sent, send };
 }
@@ -98,6 +102,43 @@ await test('only accepts push providers, drops expired subscriptions and merges 
   await app.tick(start + 125 * minute);
   assert.equal(app.sent.length, 1);
   app.db.close();
+});
+
+// Runs the clock hour by hour until `times` more daily reminders are sent.
+async function sendDaily(app: ReturnType<typeof setup>, times: number) {
+  const target = app.sent.length + times;
+  for (let h = 0; app.sent.length < target; h++) {
+    assert.ok(h < 24 * 30, 'the reminders stopped');
+    await app.tick(start + (5 + h * 60) * minute);
+  }
+}
+const devices = (app: ReturnType<typeof setup>) =>
+  Number(app.db.prepare('SELECT count(*) AS total FROM devices').get()?.total);
+
+await test('drops a subscription refused for days, but not for a busy service or after a success', async () => {
+  const refusing = setup(403);
+  refusing.update({ ...device, action: 'enable' }, start);
+  await sendDaily(refusing, maxRefusals - 1);
+  assert.equal(devices(refusing), 1);
+  await sendDaily(refusing, 1);
+  assert.equal(devices(refusing), 0);
+  refusing.db.close();
+
+  for (const status of [429, 503]) {
+    const busy = setup(status);
+    busy.update({ ...device, action: 'enable' }, start);
+    await sendDaily(busy, maxRefusals + 1);
+    assert.equal(devices(busy), 1);
+    busy.db.close();
+  }
+
+  let sends = 0;
+  // One success before the limit starts the count again.
+  const recovering = setup(() => (++sends === maxRefusals - 1 ? 201 : 400));
+  recovering.update({ ...device, action: 'enable' }, start);
+  await sendDaily(recovering, maxRefusals + 1);
+  assert.equal(devices(recovering), 1);
+  recovering.db.close();
 });
 
 await test('follows summer time and skips stale test alerts', async () => {

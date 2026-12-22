@@ -89,6 +89,8 @@ supports the calendar version.
 The sender stores its private signing key and device endpoints in
 `~/.easy-chinese/reminders.sqlite`. Keep this directory private and persistent.
 `REMINDER_DIR` and `PORT` override the defaults. No lesson data is transmitted.
+A subscription is dropped when its push service reports it gone, or refuses it for three days
+of reminders in a row. The person can then turn reminders on again.
 Delivery can be delayed by connectivity and device settings. Run
 `npm run test:reminders` to check the schedule without sending live pushes.
 

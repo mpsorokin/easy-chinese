@@ -18,6 +18,9 @@ import { reminderHours } from '../src/shared/config/reminderHours.ts';
 
 const minute = 60_000;
 const maxAge = 5 * minute;
+// A subscription its push service keeps refusing is dropped after this many sends in a
+// row: three days of reminders, so a short fault of this server's own costs nobody theirs.
+export const maxRefusals = 3 * reminderHours.length;
 const providers = new Set([
   'https://web.push.apple.com',
   'https://fcm.googleapis.com',
@@ -117,7 +120,20 @@ export function sender(db: DatabaseSync, origin: string, send = fetch) {
     endpoint TEXT PRIMARY KEY, zone TEXT NOT NULL, daily INTEGER NOT NULL,
     lastSlot TEXT NOT NULL, testAt INTEGER NOT NULL
   )`);
-  const remove = db.prepare('DELETE FROM devices WHERE endpoint=?');
+  // In a table of its own, so databases made before it need no migration.
+  db.exec(`CREATE TABLE IF NOT EXISTS refusals (
+    endpoint TEXT PRIMARY KEY, total INTEGER NOT NULL
+  )`);
+  const removeDevice = db.prepare('DELETE FROM devices WHERE endpoint=?');
+  const accepted = db.prepare('DELETE FROM refusals WHERE endpoint=?');
+  const refused = db.prepare(
+    `INSERT INTO refusals VALUES (?, 1)
+     ON CONFLICT (endpoint) DO UPDATE SET total = total + 1 RETURNING total`,
+  );
+  const remove = (endpoint: string) => {
+    removeDevice.run(endpoint);
+    accepted.run(endpoint);
+  };
   const save = db.prepare(
     'INSERT OR REPLACE INTO devices VALUES (?, ?, ?, ?, ?)',
   );
@@ -155,7 +171,7 @@ export function sender(db: DatabaseSync, origin: string, send = fetch) {
           : 0;
     const last = row?.daily && zone === row.zone ? String(row.lastSlot) : slot;
     if (daily || testAt) save.run(endpoint, zone, Number(daily), last, testAt);
-    else remove.run(endpoint);
+    else remove(endpoint);
     return { daily, testAt };
   }
 
@@ -180,7 +196,7 @@ export function sender(db: DatabaseSync, origin: string, send = fetch) {
               dailyDue ? slot : row.lastSlot!,
               testDue ? 0 : testAt,
             );
-          else remove.run(endpoint);
+          else remove(endpoint);
           if (!dailyDue && now - testAt >= maxAge) return;
           try {
             const response = await send(endpoint, {
@@ -195,9 +211,19 @@ export function sender(db: DatabaseSync, origin: string, send = fetch) {
             });
             await response.body?.cancel();
             if (response.status === 404 || response.status === 410)
-              remove.run(endpoint);
-            else if (!response.ok)
+              remove(endpoint);
+            else if (response.ok) accepted.run(endpoint);
+            else {
               console.warn('Push rejected', response.status);
+              // 429 and 5xx are the push service's own trouble, not the subscription's.
+              if (
+                row.daily &&
+                response.status < 500 &&
+                response.status !== 429 &&
+                Number(refused.get(endpoint)?.total) >= maxRefusals
+              )
+                remove(endpoint);
+            }
           } catch {
             console.warn('Push delivery failed');
           }
