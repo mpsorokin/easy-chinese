@@ -6,7 +6,13 @@ import { mergeProgress, progressValue } from '@/entities/practice/index.ts';
 import { mergeWordMarks, wordMarksValue } from '@/entities/vocabulary/index.ts';
 import { fromDocs, hashDoc, toDocs } from '@/features/account/model/docs.ts';
 import { loadSupabase } from '@/shared/api/index.ts';
-import { appStore, isRecord, useStoredValue } from '@/shared/lib/index.ts';
+import {
+  appStore,
+  createSignal,
+  isChunkLoadError,
+  isRecord,
+  useStoredValue,
+} from '@/shared/lib/index.ts';
 
 export type SyncResult =
   | 'ok'
@@ -20,7 +26,8 @@ export type SyncResult =
 
 // The format of the documents. Raise it with any new field, key or value: an older app
 // would drop what it does not know and send the rest back.
-const SCHEMA = 2; // 2: one mistake entry per word, class bosses
+// 2: one mistake entry per word, class bosses. 3: character attempts counted per device.
+const SCHEMA = 3;
 // The server takes 1 MB of PostgreSQL's own text, which is a little longer than this JSON.
 const MAX_BYTES = 800_000;
 const MAX_ROUNDS = 4; // one, or two after another device's changes
@@ -94,9 +101,15 @@ function parseReply(raw: unknown): Reply | undefined {
 
 function mergeHere(docs: readonly ServerDoc[]): boolean {
   const { progress, words } = fromDocs(docs.map(({ data }) => data));
+  // Only what came is written: a write calls every reader, and one of the words also plans
+  // another sync (autoSync.ts).
+  const hasProgress = docs.some(({ doc }) => doc !== 'words');
+  const hasWords = Object.keys(words).length > 0;
   return (
-    progressValue.update((here) => mergeProgress(here, progress)) &&
-    wordMarksValue.set(mergeWordMarks(wordMarksValue.get(), words))
+    (!hasProgress ||
+      progressValue.update((here) => mergeProgress(here, progress))) &&
+    (!hasWords ||
+      wordMarksValue.set(mergeWordMarks(wordMarksValue.get(), words)))
   );
 }
 
@@ -183,16 +196,13 @@ async function exchange(): Promise<SyncResult> {
 type Status = { busy: boolean; result?: SyncResult };
 let status: Status = { busy: false };
 let running = 0;
-const watchers = new Set<() => void>();
+const statusChanged = createSignal();
 function setStatus(next: Status) {
   status = next;
-  watchers.forEach((watcher) => watcher());
+  statusChanged.emit();
 }
-function watch(watcher: () => void) {
-  watchers.add(watcher);
-  return () => watchers.delete(watcher);
-}
-export const useSyncStatus = () => useSyncExternalStore(watch, () => status);
+export const useSyncStatus = () =>
+  useSyncExternalStore(statusChanged.subscribe, () => status);
 
 export async function syncNow(): Promise<SyncResult> {
   running++;
@@ -203,6 +213,11 @@ export async function syncNow(): Promise<SyncResult> {
   return result;
 }
 
+// Sends what is left, if anything, before logging out.
+export async function syncUnsent(): Promise<void> {
+  if (navigator.onLine && hasUnsent()) await syncNow();
+}
+
 // One tab at a time. Locks need https; without them (a phone on the dev server) the
 // server's version check still protects the account's copy.
 async function exchangeAlone(): Promise<SyncResult> {
@@ -211,7 +226,10 @@ async function exchangeAlone(): Promise<SyncResult> {
     return await (locks
       ? locks.request('progress-sync', exchange)
       : exchange());
-  } catch {
-    return 'offline'; // the SDK did not load, or the connection broke
+  } catch (error) {
+    if (isChunkLoadError(error)) return 'offline'; // the SDK did not load
+    // A broken connection is an answer of the SDK, not an exception: this is a bug.
+    console.error('Sync failed:', error);
+    return 'other';
   }
 }

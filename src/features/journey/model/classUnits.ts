@@ -67,7 +67,7 @@ function modesOf(pools: readonly (readonly HskWord[])[]): PracticeMode[] {
   return modes;
 }
 
-export function lessonUnit(lesson: ClassLesson): ClassUnit {
+function makeUnit(lesson: ClassLesson): ClassUnit {
   const words = classTranslationWords(lesson);
   const parts = words.length ? classTranslationParts(words) : [];
   return {
@@ -84,7 +84,11 @@ export function lessonUnit(lesson: ClassLesson): ClassUnit {
   };
 }
 
-const units = classLessons.map(lessonUnit);
+const units = classLessons.map(makeUnit);
+const unitOf = new Map(units.map((unit) => [unit.id, unit]));
+
+export const lessonUnit = (lesson: ClassLesson): ClassUnit =>
+  unitOf.get(lesson.id) ?? makeUnit(lesson);
 
 // Every round of a unit, part by part.
 export const unitRounds = ({ id, parts, modes }: ClassUnit) =>
@@ -161,7 +165,7 @@ export function classUnit(
 ): ClassUnit | undefined {
   const lesson = classLesson(id);
   return lesson
-    ? units.find((unit) => unit.id === lesson.id)
+    ? lessonUnit(lesson)
     : classBosses(progress).find((boss) => boss.id === id);
 }
 

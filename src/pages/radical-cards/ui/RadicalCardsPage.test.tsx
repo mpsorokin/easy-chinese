@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import { saveItemReviewed } from '@/entities/practice/index.ts';
 import { yan } from '@/entities/radical/data/yan.ts';
 import { exampleSyllables } from '@/entities/radical/index.ts';
 import { seeded } from '@/shared/lib/test/rng.ts';
@@ -37,14 +38,14 @@ const n = yan.chars.length;
 // The card is named by its face and described by the hint to tap it.
 const card = () =>
   screen.getByRole('button', {
-    description: new RegExp(t.radicalCards.tapToFlip),
+    description: new RegExp(t.flashcards.tapToFlip),
   });
 // The pinyin on the front: always there, hidden until asked for.
 const frontPinyin = () =>
-  card().querySelector('.radical-flashcard-front .radical-flashcard-py')!;
+  card().querySelector('.flashcard-front .flashcard-py')!;
 // The order is random: the entry shown is the one whose character is on the front.
 const current = () => {
-  const c = card().querySelector('.radical-flashcard-char')!.textContent;
+  const c = card().querySelector('.flashcard-char')!.textContent;
   return yan.chars.find((e) => e.c === c)!;
 };
 const next = () =>
@@ -59,7 +60,7 @@ it('shows the character first, the pinyin on request and the meaning on the back
   expect(screen.queryByText(e.en)).toBeNull();
 
   fireEvent.click(
-    screen.getByRole('button', { name: t.radicalCards.showPinyin }),
+    screen.getByRole('button', { name: t.flashcards.showPinyin }),
   );
   expect(frontPinyin().textContent).toBe(e.py);
   expect(frontPinyin().classList.contains('is-hidden')).toBe(false);
@@ -69,12 +70,10 @@ it('shows the character first, the pinyin on request and the meaning on the back
   expect(screen.getByText(e.en)).toBeTruthy();
   // Turned, only the back is read out.
   expect(
-    card()
-      .querySelector('.radical-flashcard-front')!
-      .getAttribute('aria-hidden'),
+    card().querySelector('.flashcard-front')!.getAttribute('aria-hidden'),
   ).toBe('true');
   const pinyin = screen.getByRole<HTMLButtonElement>('button', {
-    name: t.radicalCards.hidePinyin,
+    name: t.flashcards.hidePinyin,
   });
   expect(pinyin.disabled).toBe(true);
 });
@@ -97,11 +96,11 @@ it('shows three sentences with only the character underlined once turned', () =>
   renderCards(radicalCardsPath(yan.id));
   const e = current();
   expect(
-    screen.queryByRole('region', { name: t.radicalCards.examples }),
+    screen.queryByRole('region', { name: t.flashcards.examples }),
   ).toBeNull();
   fireEvent.click(card());
   const examples = screen.getByRole('region', {
-    name: t.radicalCards.examples,
+    name: t.flashcards.examples,
   });
   expect(examples.querySelectorAll('li')).toHaveLength(3);
   const words = examples.querySelectorAll('u');
@@ -110,7 +109,7 @@ it('shows three sentences with only the character underlined once turned', () =>
   expect(examples.querySelector('rt')).toBeNull();
   for (const ex of e.examples) expect(screen.queryByText(ex.en)).toBeNull();
   fireEvent.click(
-    screen.getByRole('button', { name: t.radicalCards.examplesPinyin }),
+    screen.getByRole('button', { name: t.flashcards.examplesPinyin }),
   );
   // Pinyin above each character, the English still hidden.
   const first = examples.querySelector('li')!;
@@ -119,30 +118,30 @@ it('shows three sentences with only the character underlined once turned', () =>
   ).toBe(exampleSyllables(e.examples[0]!.py).join(' '));
   for (const ex of e.examples) expect(screen.queryByText(ex.en)).toBeNull();
   fireEvent.click(
-    screen.getByRole('button', { name: t.radicalCards.examplesEnglish }),
+    screen.getByRole('button', { name: t.flashcards.examplesEnglish }),
   );
   for (const ex of e.examples) {
     expect(screen.getByText(ex.en)).toBeTruthy();
     expect(
       screen.getByRole('button', {
-        name: t.radicalCards.listenSentence(ex.zh),
+        name: t.flashcards.listenSentence(ex.zh),
       }),
     ).toBeTruthy();
   }
   const sentence = e.examples[1]!.zh;
   fireEvent.click(
     screen.getByRole('button', {
-      name: t.radicalCards.listenSentence(sentence),
+      name: t.flashcards.listenSentence(sentence),
     }),
   );
   expect(speak.mock.calls.at(-1)![0].text).toBe(sentence);
   next();
   expect(
-    screen.queryByRole('region', { name: t.radicalCards.examples }),
+    screen.queryByRole('region', { name: t.flashcards.examples }),
   ).toBeNull();
   fireEvent.click(card());
   const nextExamples = screen.getByRole('region', {
-    name: t.radicalCards.examples,
+    name: t.flashcards.examples,
   });
   expect(nextExamples.querySelector('rt')).toBeNull();
   for (const ex of current().examples)
@@ -152,7 +151,7 @@ it('shows three sentences with only the character underlined once turned', () =>
 it('goes through every character once, face up, then starts again', () => {
   renderCards(radicalCardsPath(yan.id));
   const prev = screen.getByRole<HTMLButtonElement>('button', {
-    name: t.radicalCards.prev,
+    name: t.flashcards.prev,
   });
   expect(prev.disabled).toBe(true);
 
@@ -252,4 +251,22 @@ it('sends an empty mistakes deck back to the mistakes page', () => {
   _resetProgressCache();
   const { router } = renderMistakeCards();
   expect(router.state.location.pathname).toBe(radicalMistakesPath(yan.id));
+});
+
+it('keeps the deck it opened when a sync takes a mistake away', () => {
+  localStorage.clear();
+  _resetProgressCache();
+  const key = (c: string) => `radical:${yan.id}:${c}`;
+  const chars = yan.chars.slice(0, 3).map(({ c }) => c);
+  _seedProgress({
+    mistakes: Object.fromEntries(chars.map((c, i) => [key(c), { at: i + 1 }])),
+  });
+  renderMistakeCards();
+  const seen = [current().c];
+  act(() => saveItemReviewed(`radical:${yan.id}`, chars[0]!));
+  for (let i = 1; i < chars.length; i++) {
+    next();
+    seen.push(current().c);
+  }
+  expect(seen.sort()).toEqual([...chars].sort());
 });

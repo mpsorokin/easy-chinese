@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
 import ThemeProvider from '@/app/theme/ThemeProvider.tsx';
 import '@/app/styles/base.css';
-import { reloadOnce } from '@/shared/lib/index.ts';
+import { isLoadingOptional, reloadOnce } from '@/shared/lib/index.ts';
 import { router } from '@/app/router.tsx';
 import { registerSW } from 'virtual:pwa-register';
 import { checkForUpdates, loadNextPageInFull } from '@/app/appUpdates.ts';
@@ -17,6 +17,7 @@ import {
 // can't (it just did), the error reaches the router's error page instead.
 // The reload opens the page that was being navigated to, so the tap isn't lost.
 window.addEventListener('vite:preloadError', (event) => {
+  if (isLoadingOptional()) return;
   const next = router.state.navigation.location;
   if (reloadOnce(next && router.createHref(next))) event.preventDefault();
 });

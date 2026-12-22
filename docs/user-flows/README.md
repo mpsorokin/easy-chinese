@@ -12,7 +12,7 @@ state. Routes are relative to the app's base URL. A name in braces denotes a rou
 | Read a story, listen to Chinese or track a word | `/reading`, `/vocabulary` | [Reading and vocabulary](reading-and-vocabulary.md) |
 | Practice handwriting or download a worksheet | `/hsk/1?tab=chars`, `/write` | [Handwriting and worksheets](handwriting-and-worksheets.md) |
 | Check activity, streak and items due for review | `/stats` | [Stats and app settings](stats-and-settings.md) |
-| Log in to an account made by the owner, see it and log out. Every other page asks for the login first; logged out, the login page only offers **Export progress**; `/register` is shown but creates nothing | `/login`, `/register`, `/account` | The session. Every finished exercise, or **Sync now**, merges results, mistakes, reviews, words and activity with the account and shows when this device last synced; unfinished rounds, handwriting and settings stay on the device |
+| Log in to an account made by the owner, see it and log out. Every other page asks for the login first; logged out, the login page only offers **Export progress**; `/register` is shown but creates nothing | `/login`, `/register`, `/account` | The session. Every finished exercise, or **Sync now**, merges results, mistakes, reviews, words and activity with the account and shows when this device last synced; unfinished rounds, handwriting and settings stay on the device. Logging out first sends what is left and turns this device's reminders off |
 
 ## Home and navigation
 

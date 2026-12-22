@@ -177,7 +177,7 @@ it('puts flashcards first in each part of a story with example sentences', () =>
     expect(
       screen
         .getByRole('link', {
-          name: t.classTranslationPart(t.radicalCards.title, numeral),
+          name: t.classTranslationPart(t.flashcards.title, numeral),
         })
         .getAttribute('href'),
     ).toBe(`${story}/cards/${part + 1}`);

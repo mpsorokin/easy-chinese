@@ -19,8 +19,6 @@ import QuizHeader from '@/widgets/quiz/ui/QuizHeader.tsx';
 import QuizRunner from '@/widgets/quiz/ui/QuizRunner.tsx';
 import { useRoundClock } from '@/widgets/quiz/model/useRoundClock.ts';
 
-// getRandomValues is also available on plain HTTP on the local network.
-
 const startRound = (build: () => Question[]) => ({
   questions: build(),
   answers: [] as QuizAnswer[],
@@ -29,6 +27,22 @@ const startRound = (build: () => Question[]) => ({
   // Time spent before this page was opened, in ms (see useRoundClock).
   elapsed: 0 as number | undefined,
 });
+
+type Round = ReturnType<typeof startRound>;
+
+const saveRound = (
+  session: string,
+  round: Round,
+  elapsed: number | undefined,
+) =>
+  saveQuiz(
+    session,
+    round.questions,
+    round.answers,
+    round.roundId,
+    round.pendingReveal,
+    elapsed,
+  );
 
 // Give this page a key that changes with the exercise so that route changes start a new round.
 export default function QuizPage({
@@ -67,12 +81,13 @@ export default function QuizPage({
   mistakes?: boolean;
 }) {
   const navigate = useNavigate();
-  const [round, setRound] = useState(() => {
+  const [round, setRound] = useState((): Round => {
     const saved = loadQuiz(session);
     if (!saved) return startRound(build);
     return {
       ...saved,
       roundId: saved.roundId ?? newRoundId(),
+      pendingReveal: saved.pendingReveal,
       elapsed: saved.elapsed,
     };
   });
@@ -81,29 +96,15 @@ export default function QuizPage({
   // The round last written to storage. Answers are saved in the event handler itself (a
   // finished round may navigate away before any effect runs); the effect then only saves a
   // round no handler has: a new or resumed one.
-  const savedRound = useRef<typeof round | undefined>(undefined);
-  const persist = (next: typeof round) => {
-    saveQuiz(
-      session,
-      next.questions,
-      next.answers,
-      next.roundId,
-      next.pendingReveal,
-      elapsed(),
-    );
+  const savedRound = useRef<Round | undefined>(undefined);
+  const persist = (next: Round) => {
+    saveRound(session, next, elapsed());
     savedRound.current = next;
   };
 
   useEffect(() => {
     if (!round.questions.length || savedRound.current === round) return;
-    saveQuiz(
-      session,
-      round.questions,
-      round.answers,
-      round.roundId,
-      round.pendingReveal,
-      elapsed(),
-    );
+    saveRound(session, round, elapsed());
     savedRound.current = round;
   }, [session, round, elapsed]);
 

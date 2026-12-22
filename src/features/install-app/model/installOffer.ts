@@ -4,7 +4,7 @@
 // `beforeinstallprompt` event, which may fire before the Home page has loaded, so it is
 // caught from the start (src/app/main.tsx) and kept here until the Home card uses it.
 // Safari has no such event: on iPhone and iPad the app is added by hand from the Share menu.
-import { appStore } from '@/shared/lib/index.ts';
+import { appStore, createSignal } from '@/shared/lib/index.ts';
 
 export type InstallOfferEvent = Event & {
   prompt: () => Promise<void>;
@@ -12,8 +12,7 @@ export type InstallOfferEvent = Event & {
 };
 
 let offer: InstallOfferEvent | undefined;
-const listeners = new Set<() => void>();
-const emit = () => listeners.forEach((listener) => listener());
+const { subscribe, emit } = createSignal();
 
 export function listenForInstallOffer(target: Window = window): void {
   target.addEventListener('beforeinstallprompt', (event) => {
@@ -29,12 +28,7 @@ export function listenForInstallOffer(target: Window = window): void {
 }
 
 export const getInstallOffer = () => offer;
-export const subscribeInstallOffer = (listener: () => void) => {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-};
+export const subscribeInstallOffer = subscribe;
 
 // Shows the browser's install dialog. An offer can be shown only once. True if accepted.
 export async function promptInstall(): Promise<boolean> {

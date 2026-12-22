@@ -116,7 +116,7 @@ export const t = {
   radicalCardsHint: (n: number) => `${count(n, 'character')}, 3 sentences each`,
   radicalExercisesDone: (done: number, total: number) =>
     `${done}/${total} exercises`,
-  radicalCards: {
+  flashcards: {
     title: 'Flashcards',
     flipButton: '↻ Flip card',
     tapToFlip: 'Tap to flip',

@@ -1,6 +1,10 @@
 // Views derived from learning progress: best grades, lesson results and statuses.
 // Pure data, no React or storage.
-import { gradeToStars, quizStars } from '@/entities/practice/model/grading.ts';
+import {
+  averageGrade,
+  gradeToStars,
+  quizStars,
+} from '@/entities/practice/model/grading.ts';
 import type { BestGrades, Grade } from '@/entities/practice/model/grading.ts';
 import { medalProgress } from '@/entities/practice/model/medals.ts';
 import { EXERCISES } from '@/entities/exercise/@x/practice.ts';
@@ -30,9 +34,8 @@ export function writeResult(
   const results = chars.map((c) => p.chars[c]);
   if (!results.length || results.some((r) => !r)) return undefined;
   const done = results as CharProgress[];
-  const avg = done.reduce((a, r) => a + r.best, 0) / done.length;
   return {
-    best: avg >= 2.8 ? 3 : avg >= 2 ? 2 : 1,
+    best: averageGrade(done.map((r) => r.best)),
     at: Math.max(...done.map((r) => r.lastAt)),
   };
 }

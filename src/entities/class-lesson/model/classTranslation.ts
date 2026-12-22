@@ -11,31 +11,19 @@ import { HSK1_LEVEL } from '@/entities/hanzi/@x/class-lesson.ts';
 import type { HskWord } from '@/shared/content/index.ts';
 import type { ClassLesson } from '@/entities/class-lesson/model/classLessons.ts';
 import { classGlosses } from '@/entities/class-lesson/model/classGlosses.ts';
+import { vocabularyRows } from '@/entities/class-lesson/model/classVocabulary.ts';
 import { wordSpeech } from '@/entities/class-lesson/model/classPronunciation.ts';
 import { type TranslationDirection } from '@/shared/config/index.ts';
 
 const hskGloss = new Map(HSK1_LEVEL.words.map((word) => [word.w, word.en]));
-const BOLD_HAN = /^\*\*(\p{Script=Han}+)\*\*$/u;
 
 // The words of a lesson's vocabulary tables that have an English gloss: classGlosses.ts
 // (made to tell the words of a lesson apart) or else the HSK list's.
 export function classTranslationWords(lesson: ClassLesson): HskWord[] {
   const words = new Map<string, HskWord>();
-  for (const section of lesson.sections) {
-    if (section.kind !== 'vocabulary') continue;
-    for (const block of section.blocks) {
-      if (block.type !== 'table') continue;
-      const { columns, rows } = block.table;
-      const hanzi = columns.indexOf('hanzi');
-      const pinyin = columns.indexOf('pinyin');
-      if (hanzi < 0 || pinyin < 0) continue;
-      for (const row of rows) {
-        const w = BOLD_HAN.exec(row[hanzi] ?? '')?.[1];
-        const py = row[pinyin];
-        const en = w && (classGlosses[w] ?? hskGloss.get(w));
-        if (w && py && en && !words.has(w)) words.set(w, { w, py, en });
-      }
-    }
+  for (const { w, py } of vocabularyRows(lesson)) {
+    const en = classGlosses[w] ?? hskGloss.get(w);
+    if (py && en && !words.has(w)) words.set(w, { w, py, en });
   }
   return [...words.values()];
 }

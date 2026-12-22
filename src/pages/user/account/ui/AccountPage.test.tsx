@@ -16,15 +16,47 @@ import {
 import { t } from '@/shared/i18n/en.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 
-const api = vi.hoisted(() => ({ SESSION_KEY: 'session' }));
+const api = vi.hoisted(() => ({
+  SESSION_KEY: 'session',
+  calls: [] as string[], // what the server is asked, in order
+}));
 vi.mock('@/shared/api/index.ts', () => ({
   hasAccounts: true,
   SESSION_KEY: api.SESSION_KEY,
   loadSupabase: () =>
-    Promise.resolve({ auth: { signOut: () => Promise.resolve({}) } }),
+    Promise.resolve({
+      auth: {
+        getSession: () =>
+          Promise.resolve({ data: { session: { user: { id: 'u1' } } } }),
+        signOut: () => {
+          api.calls.push('signOut');
+          return Promise.resolve({});
+        },
+      },
+      rpc: (name: string, args: { changes?: { doc: string }[] }) => ({
+        abortSignal: () => {
+          api.calls.push(name);
+          return Promise.resolve(
+            name === 'sync_progress'
+              ? {
+                  data: {
+                    accepted: Object.fromEntries(
+                      (args.changes ?? []).map(({ doc }) => [doc, 1]),
+                    ),
+                    docs: [],
+                  },
+                  error: null,
+                  status: 200,
+                }
+              : { data: { daily: false, testAt: null }, error: null },
+          );
+        },
+      }),
+    }),
 }));
 
 afterEach(() => {
+  api.calls.length = 0;
   cleanup();
   localStorage.clear();
   _resetProgressCache();
@@ -67,6 +99,36 @@ it('shows the signed-in account and logs out', async () => {
   expect(
     await screen.findByRole('heading', { name: t.account.guest }),
   ).toBeTruthy();
+});
+
+it('sends the last progress and stops the reminders before it logs out', async () => {
+  const unsubscribe = vi.fn(() => Promise.resolve(true));
+  const subscription = { endpoint: 'https://push.example/1', unsubscribe };
+  Object.defineProperty(navigator, 'serviceWorker', {
+    configurable: true,
+    value: {
+      getRegistration: () =>
+        Promise.resolve({
+          pushManager: { getSubscription: () => Promise.resolve(subscription) },
+        }),
+    },
+  });
+  const user = { id: 'u1', email: 'mei@example.com' };
+  localStorage.setItem(api.SESSION_KEY, JSON.stringify({ user }));
+  _seedProgress({ classPractice: { '3:zh-en:1': 4 } });
+  open();
+  fireEvent.click(screen.getByRole('button', { name: t.account.logOut }));
+  expect(
+    await screen.findByRole('heading', { name: t.account.guest }),
+  ).toBeTruthy();
+  Reflect.deleteProperty(navigator, 'serviceWorker');
+  expect(unsubscribe).toHaveBeenCalledOnce();
+  expect(api.calls).toHaveLength(3);
+  expect(api.calls.slice(0, 2).sort()).toEqual([
+    'disable_reminders',
+    'sync_progress',
+  ]);
+  expect(api.calls[2]).toBe('signOut');
 });
 
 it('starts from zero for a new learner', () => {

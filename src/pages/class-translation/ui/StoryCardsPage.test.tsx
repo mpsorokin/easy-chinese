@@ -29,15 +29,15 @@ it('turns a word over to its three sentences', () => {
       .getAttribute('href'),
   ).toBe(STORY);
   const card = screen.getByRole('button', {
-    description: new RegExp(t.radicalCards.tapToFlip),
+    description: new RegExp(t.flashcards.tapToFlip),
   });
   const word = card.querySelector(
-    '.radical-flashcard-front .radical-flashcard-char',
+    '.flashcard-front .flashcard-char',
   )!.textContent;
   fireEvent.click(card);
   const items = [
     ...screen
-      .getByRole('region', { name: t.radicalCards.examples })
+      .getByRole('region', { name: t.flashcards.examples })
       .querySelectorAll('li'),
   ];
   expect(items).toHaveLength(3);

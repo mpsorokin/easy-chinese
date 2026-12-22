@@ -127,7 +127,7 @@ export default defineConfig({
         // are used instead (runtimeCaching).
         globIgnores: [
           '**/*.webp',
-          '**/supabase-*.js',
+          '**/supabase-sdk-*.js',
           '**/pdf-lib-*.js',
           '**/worksheetPdf-*.js',
           '**/resultsPdf-*.js',
@@ -156,7 +156,7 @@ export default defineConfig({
           },
           {
             urlPattern: ({ url, sameOrigin }) =>
-              sameOrigin && /\/supabase-[^/]+\.js$/.test(url.pathname),
+              sameOrigin && /\/supabase-sdk-[^/]+\.js$/.test(url.pathname),
             handler: 'CacheFirst',
             options: {
               cacheName: 'supabase',
@@ -196,9 +196,11 @@ export default defineConfig({
             )
           )
             return 'pdf-lib';
-          // Named, so the service worker can leave it out of the precache.
+          // Named, so the service worker can leave it out of the precache. Not just
+          // 'supabase': the app's own shared/api/supabase.ts becomes a chunk of that name,
+          // and the app does not start without it.
           if (/[\\/]node_modules[\\/]@supabase[\\/]/.test(id))
-            return 'supabase';
+            return 'supabase-sdk';
           return undefined;
         },
       },

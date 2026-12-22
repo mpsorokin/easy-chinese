@@ -41,7 +41,8 @@ export function startAutoSync(): () => void {
     clearTimeout(timer);
     timer = undefined;
     itemsSince = undefined;
-    if (!getAccount() || !(pull || hasUnsent())) return;
+    // Offline, the `online` event brings it back.
+    if (!getAccount() || !navigator.onLine || !(pull || hasUnsent())) return;
     const result = await syncNow();
     if (result !== 'offline') {
       retries = 0;

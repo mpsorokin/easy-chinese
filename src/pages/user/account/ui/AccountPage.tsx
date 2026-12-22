@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
 import { useWordStatuses, vocabulary } from '@/entities/vocabulary/index.ts';
-import { signOut, SyncPanel, useAccount } from '@/features/account/index.ts';
+import { SyncPanel, useAccount } from '@/features/account/index.ts';
 import { reviewItems, useClassJourney } from '@/features/journey/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
@@ -12,20 +12,17 @@ import {
   statsPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
+import { formatMonth } from '@/shared/lib/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import {
   charStats,
   practiceAccuracy,
   wordStats,
 } from '@/widgets/stats/index.ts';
+import { leave } from '@/pages/user/account/model/leave.ts';
 import '@/pages/user/account/ui/account.css';
 
 const hsk1Chars = HSK1_LEVEL.chars.map(({ c }) => c);
-
-const monthYear = new Intl.DateTimeFormat('en', {
-  month: 'long',
-  year: 'numeric',
-});
 
 // The user's page: the signed-in account (a guest in a build without accounts), and the learner's own progress in
 // short (the statistics page has the rest).
@@ -75,15 +72,15 @@ export default function AccountPage() {
           {
             icon: 'calendar' as const,
             label: t.account.memberSince,
-            value: monthYear.format(account.createdAt),
+            value: formatMonth(account.createdAt),
           },
         ]
       : []),
   ];
 
-  const leave = async () => {
+  const logOut = async () => {
     setLeaving(true);
-    await signOut();
+    await leave();
     setLeaving(false);
   };
 
@@ -193,7 +190,7 @@ export default function AccountPage() {
             type="button"
             className="account-logout"
             disabled={leaving}
-            onClick={() => void leave()}
+            onClick={() => void logOut()}
           >
             {leaving ? t.account.loggingOut : t.account.logOut}
           </button>

@@ -27,15 +27,23 @@ export function gradeFor(mistakes: number, strokeCount: number): Grade {
   return mistakes <= Math.max(1, Math.ceil(strokeCount / 3)) ? 2 : 1;
 }
 
+// The better of a saved grade, if any, and another.
+export const betterGrade = (saved: Grade | undefined, other: Grade): Grade =>
+  saved !== undefined && saved > other ? saved : other;
+
+// The grade of several writings together, from the grade of each.
+export function averageGrade(grades: readonly Grade[]): Grade {
+  const average = grades.reduce((sum, grade) => sum + grade, 0) / grades.length;
+  return average >= 2.8 ? 3 : average >= 2 ? 2 : 1;
+}
+
 // Final grade for a whole copybook exercise, from per-step results ({ grade, mistakes }).
 export function finalGrade(
   results: readonly Pick<StepResult, 'grade' | 'mistakes'>[],
 ): FinalGrade {
   if (results.length === 0) throw new Error('finalGrade: no results');
   const total = results.reduce((a, r) => a + r.mistakes, 0);
-  const avg = results.reduce((a, r) => a + r.grade, 0) / results.length;
-  const grade: Grade = avg >= 2.8 ? 3 : avg >= 2 ? 2 : 1;
-  return { grade, total };
+  return { grade: averageGrade(results.map(({ grade }) => grade)), total };
 }
 
 // Share of right answers a round needs for four stars.

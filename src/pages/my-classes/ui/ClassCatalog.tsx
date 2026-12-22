@@ -98,7 +98,8 @@ function useScrollToLesson() {
 export default function ClassCatalog() {
   useScrollToLesson();
   const { progress } = useProgress();
-  const { regions, bosses } = useClassJourney(progress);
+  const { regions } = useClassJourney(progress);
+  const regionOf = new Map(regions.map((r) => [r.lesson.id, r]));
   return (
     <>
       <header className="classes-banner">
@@ -116,23 +117,22 @@ export default function ClassCatalog() {
       </header>
       {classLessons.length ? (
         <ul className="class-list" role="list">
-          {classLessons.map((lesson) => (
-            <Fragment key={lesson.id}>
-              <li>
-                <ClassCatalogCard
-                  lesson={lesson}
-                  progress={regions.find((r) => r.lesson.id === lesson.id)}
-                />
-              </li>
-              {bosses
-                .filter(({ boss }) => boss.lastLesson === lesson.id)
-                .map(({ boss, ...progress }) => (
-                  <li key={boss.id}>
-                    <BossCard boss={boss} progress={progress} />
+          {classLessons.map((lesson) => {
+            const region = regionOf.get(lesson.id);
+            const boss = region?.boss;
+            return (
+              <Fragment key={lesson.id}>
+                <li>
+                  <ClassCatalogCard lesson={lesson} progress={region} />
+                </li>
+                {boss && (
+                  <li>
+                    <BossCard boss={boss.unit} progress={boss} />
                   </li>
-                ))}
-            </Fragment>
-          ))}
+                )}
+              </Fragment>
+            );
+          })}
         </ul>
       ) : (
         <p>{t.noClasses}</p>

@@ -35,13 +35,11 @@ function written(
   mistakes = 0,
   when = NOW,
 ) {
-  return recordAttempt(p, {
-    char,
-    mode: 'copybook',
-    grade,
-    mistakes,
-    at: when,
-  });
+  return recordAttempt(
+    p,
+    { char, mode: 'copybook', grade, mistakes, at: when },
+    'a',
+  );
 }
 
 describe('day history', () => {

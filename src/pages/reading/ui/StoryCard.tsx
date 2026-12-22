@@ -3,6 +3,7 @@ import { storyPath, type ReadingStory } from '@/entities/story/index.ts';
 import type { MedalProgress } from '@/entities/practice/index.ts';
 import { storyCover } from '@/pages/reading/model/storyCovers.ts';
 import { t } from '@/shared/i18n/index.ts';
+import { pad } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { LessonProgress } from '@/widgets/medals/index.ts';
 
@@ -20,9 +21,7 @@ export default function StoryCard({
     <Link to={storyPath(story)} className="reading-card">
       <span className="reading-card-copy">
         <span className="reading-card-title">
-          <span className="reading-card-number">
-            {String(index + 1).padStart(2, '0')}
-          </span>{' '}
+          <span className="reading-card-number">{pad(index + 1)}</span>{' '}
           <span lang="zh-Hans">{story.titleZh}</span>
         </span>
         <span className="reading-card-english">{story.titleEn}</span>

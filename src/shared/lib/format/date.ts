@@ -1,4 +1,5 @@
-const pad = (n: number) => String(n).padStart(2, '0');
+// "05", for clocks, dates and numbered lists.
+export const pad = (n: number) => String(n).padStart(2, '0');
 
 // The local calendar date, "YYYY-MM-DD". Not toISOString(), which gives the UTC date: a
 // late-evening file in a time zone ahead of UTC would otherwise carry tomorrow's date.
@@ -14,6 +15,10 @@ const dateFormat = new Intl.DateTimeFormat(LOCALE, {
   month: 'short',
   year: 'numeric',
 });
+const monthFormat = new Intl.DateTimeFormat(LOCALE, {
+  month: 'long',
+  year: 'numeric',
+});
 const dateTimeFormat = new Intl.DateTimeFormat(LOCALE, {
   dateStyle: 'medium',
   timeStyle: 'short',
@@ -23,6 +28,9 @@ const weekdayFormat = new Intl.DateTimeFormat(LOCALE, { weekday: 'short' });
 // "16 Dec 2026".
 export const formatDate = (time: number | Date): string =>
   dateFormat.format(time);
+// "December 2026".
+export const formatMonth = (time: number | Date): string =>
+  monthFormat.format(time);
 // "16 Dec 2026, 14:05".
 export const formatDateTime = (time: number | Date): string =>
   dateTimeFormat.format(time);

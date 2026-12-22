@@ -31,34 +31,35 @@ const attempt = (over: Partial<AttemptResult> = {}): AttemptResult => ({
 
 describe('recordAttempt', () => {
   it('creates an entry on the first attempt', () => {
-    const p = recordAttempt(emptyProgress(), attempt());
+    const p = recordAttempt(emptyProgress(), attempt(), 'a');
     expect(p.chars['人']).toEqual({
       best: 2,
       attempts: 1,
       mistakes: 3,
       lastAt: 1000,
-      log: [[1000, 3]],
+      devices: { a: [1, 3] },
     });
   });
 
   it('keeps the best grade and accumulates attempts and mistakes', () => {
-    let p = recordAttempt(emptyProgress(), attempt({ grade: 3, mistakes: 0 }));
-    p = recordAttempt(p, attempt({ grade: 1, mistakes: 5, at: 2000 }));
+    let p = recordAttempt(
+      emptyProgress(),
+      attempt({ grade: 3, mistakes: 0 }),
+      'a',
+    );
+    p = recordAttempt(p, attempt({ grade: 1, mistakes: 5, at: 2000 }), 'a');
     expect(p.chars['人']).toEqual({
       best: 3,
       attempts: 2,
       mistakes: 5,
       lastAt: 2000,
-      log: [
-        [1000, 0],
-        [2000, 5],
-      ],
+      devices: { a: [2, 5] },
     });
   });
 
   it('does not mutate the input', () => {
     const p = emptyProgress();
-    recordAttempt(p, attempt());
+    recordAttempt(p, attempt(), 'a');
     expect(p).toEqual(emptyProgress());
   });
 });
@@ -181,7 +182,7 @@ describe('lesson progress', () => {
       started: false,
       complete: false,
     });
-    p = recordAttempt(p, attempt({ grade: 2, at: 1 }));
+    p = recordAttempt(p, attempt({ grade: 2, at: 1 }), 'a');
     p = recordLesson(p, '1:1', 'meaning', 3, 2);
     p = recordLesson(p, '1:1', 'pinyin', 1, 3);
     expect(lessonStatus(p, '1:1', ['人'])).toMatchObject({
@@ -202,6 +203,7 @@ describe('exerciseSummary', () => {
     let p = recordAttempt(
       emptyProgress(),
       attempt({ char: '人', grade: 3, at: 1 }),
+      'a',
     );
     p = recordLesson(p, 'radical:yan', 'meaning', 2, 2);
     p = recordLesson(p, 'radical:yan', 'pinyin', 1, 3);
@@ -228,9 +230,10 @@ describe('writeResult', () => {
     let p = recordAttempt(
       emptyProgress(),
       attempt({ char: '人', grade: 3, at: 5 }),
+      'a',
     );
     expect(writeResult(p, ['人', '大'])).toBeUndefined();
-    p = recordAttempt(p, attempt({ char: '大', grade: 2, at: 9 }));
+    p = recordAttempt(p, attempt({ char: '大', grade: 2, at: 9 }), 'a');
     expect(writeResult(p, ['人', '大'])).toEqual({ best: 2, at: 9 });
     expect(writeResult(p, [])).toBeUndefined();
   });

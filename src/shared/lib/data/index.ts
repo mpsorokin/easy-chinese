@@ -2,3 +2,4 @@
 export * from './guards.ts';
 export * from './loadOnce.ts';
 export * from './mergeRecords.ts';
+export * from './signal.ts';

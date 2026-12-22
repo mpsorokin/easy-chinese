@@ -1,7 +1,7 @@
 // The words missed in the rounds of a class, a story or a radical: one entry per word, kept
 // under '<scope>:<word>' ('class:5:做'). Why or how it was missed is not kept. A word leaves
 // the list once it has passed every type of exercise (pages/mistakes).
-import { isRecord } from '@/shared/lib/index.ts';
+import { isRecord, isTime, mergeRecords } from '@/shared/lib/index.ts';
 
 export type Mistake = {
   at: number; // when the word was put on the list
@@ -122,17 +122,7 @@ function mergeMistake(a: Mistake, b: Mistake): Mistake {
 export const mergeMistakes = (
   current: Mistakes | undefined,
   incoming: Mistakes,
-): Mistakes => {
-  const merged = { ...current };
-  for (const [key, entry] of Object.entries(incoming)) {
-    const saved = merged[key];
-    merged[key] = saved ? mergeMistake(saved, entry) : entry;
-  }
-  return merged;
-};
-
-const isTime = (time: unknown): time is number =>
-  typeof time === 'number' && Number.isFinite(time) && time >= 0;
+): Mistakes => mergeRecords(current, incoming, mergeMistake);
 
 // One stored entry. The older form kept every miss apart, under the id of its answer, with
 // the word, the source, the reason and the whole question inside.

@@ -2,7 +2,12 @@
 // it stays on the device whoever is signed in (sync.ts merges it with the account).
 import { useSyncExternalStore } from 'react';
 import { hasAccounts, loadSupabase, SESSION_KEY } from '@/shared/api/index.ts';
-import { isChunkLoadError, isRecord, reloadOnce } from '@/shared/lib/index.ts';
+import {
+  createSignal,
+  isChunkLoadError,
+  isRecord,
+  reloadOnce,
+} from '@/shared/lib/index.ts';
 
 export type Account = {
   id: string;
@@ -49,17 +54,16 @@ export function getAccount(): Account | undefined {
   return account;
 }
 
-const listeners = new Set<() => void>();
-const notify = () => listeners.forEach((listener) => listener());
+const changed = createSignal();
 
 // Calls the listener after signing in or out, here or in another tab; it may also be called
 // when nothing changed.
 export function subscribeAccount(listener: () => void) {
-  listeners.add(listener);
+  const unsubscribe = changed.subscribe(listener);
   // Signed in or out in another tab.
   window.addEventListener('storage', listener);
   return () => {
-    listeners.delete(listener);
+    unsubscribe();
     window.removeEventListener('storage', listener);
   };
 }
@@ -79,7 +83,7 @@ export async function signIn(
       password,
     });
     if (!error) {
-      notify();
+      changed.emit();
       return 'ok';
     }
     if (error.code === 'invalid_credentials') return 'credentials';
@@ -107,5 +111,5 @@ export async function signOut(): Promise<void> {
   } catch {
     // Storage is blocked: nothing was kept.
   }
-  notify();
+  changed.emit();
 }

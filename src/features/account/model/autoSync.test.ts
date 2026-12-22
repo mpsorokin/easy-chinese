@@ -158,6 +158,21 @@ it('sends what is left when the app is hidden', async () => {
   expect(api.calls).toHaveLength(1);
 });
 
+it('sends nothing offline, and what is left once back online', async () => {
+  await started();
+  const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+  const { loads } = api;
+  finishRound();
+  await wait(ROUND_DELAY_MS);
+  show('hidden');
+  await wait(0);
+  expect(api.loads).toBe(loads);
+  online.mockReturnValue(true);
+  window.dispatchEvent(new Event('online'));
+  await wait(0);
+  expect(api.calls).toEqual([['story:my-day']]);
+});
+
 it('looks for changes of other devices at most every five minutes', async () => {
   await started();
   show('visible');

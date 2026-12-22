@@ -5,7 +5,7 @@ export { default as Meter } from './Meter.tsx';
 export { default as Seg } from './Seg.tsx';
 export { default as SpeakButton } from './SpeakButton.tsx';
 export { default as Toast } from './Toast.tsx';
-export { default as WriteIcon } from './WriteIcon.tsx';
+export { default as WriteIcon, type IconName } from './WriteIcon.tsx';
 export * from './useElementSize.ts';
 export * from './useFocusOnMount.ts';
 export * from './useModalDialog.ts';

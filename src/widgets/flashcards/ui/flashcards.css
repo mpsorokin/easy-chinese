@@ -5,7 +5,7 @@
   text-wrap: balance;
 }
 
-.radical-deck-progress {
+.flashcards-progress {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -16,11 +16,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.radical-deck-progress .meter {
+.flashcards-progress .meter {
   flex: 1;
 }
 
-.radical-cards {
+.flashcards {
   display: grid;
   --card-width: 720px;
   --card-pad: clamp(14px, 2vw, 26px);
@@ -30,7 +30,7 @@
 
 /* The card: one frame for both sides, so turning it never changes its width. The flip
    button fills the front; on the back it is the part above the sentences. */
-.radical-flashcard {
+.flashcard {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -45,27 +45,27 @@
 }
 
 /* The turn: the new side swings in from edge-on. */
-.radical-flashcard.is-flipped {
-  animation: radical-turn 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+.flashcard.is-flipped {
+  animation: flashcard-turn 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
-.radical-flashcard.is-returned {
-  animation: radical-turn-back 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+.flashcard.is-returned {
+  animation: flashcard-turn-back 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
-@keyframes radical-turn {
+@keyframes flashcard-turn {
   from {
     transform: perspective(1400px) rotateY(-90deg);
   }
 }
 
-@keyframes radical-turn-back {
+@keyframes flashcard-turn-back {
   from {
     transform: perspective(1400px) rotateY(90deg);
   }
 }
 
-.radical-flashcard-flip {
+.flashcard-flip {
   display: grid;
   flex: 1;
   width: 100%;
@@ -77,11 +77,11 @@
   touch-action: pan-y;
 }
 
-.radical-flashcard.is-flipped .radical-flashcard-flip {
+.flashcard.is-flipped .flashcard-flip {
   flex: none;
 }
 
-.radical-flashcard-front {
+.flashcard-front {
   position: relative;
   display: grid;
   align-content: center;
@@ -92,13 +92,13 @@
   text-align: center;
 }
 
-.radical-flashcard.is-flipped .radical-flashcard-front {
+.flashcard.is-flipped .flashcard-front {
   display: none;
 }
 
 /* The back: the character in its square, what it means beside it. The room on the right
    is the play button's. */
-.radical-flashcard-back {
+.flashcard-back {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -107,14 +107,14 @@
   text-align: left;
 }
 
-.radical-flashcard-meaning {
+.flashcard-meaning {
   display: grid;
   justify-items: start;
   gap: 6px;
 }
 
 /* Hills in the bottom-left corner, faint in the dark. */
-.radical-flashcard-front::before {
+.flashcard-front::before {
   content: '';
   position: absolute;
   inset: auto auto 0 0;
@@ -127,31 +127,31 @@
   opacity: 0.7;
 }
 
-[data-theme='dark'] .radical-flashcard-front::before {
+[data-theme='dark'] .flashcard-front::before {
   opacity: 0.18;
 }
 
-.radical-char-grid,
-.radical-flashcard-parts {
+.flashcard-char-grid,
+.flashcard-parts {
   font-family: var(--r-hanzi);
 }
 
 /* The characters of the face in a row, each in a square of --side; a word's squares
    shrink so that all of them (--chars, from Flashcards.tsx) fit in --row. */
-.radical-flashcard-char {
+.flashcard-char {
   --side: clamp(200px, 19vw, 260px);
   --row: calc(min(var(--card-width), 100vw - 40px) - 48px);
   display: flex;
   font-size: min(var(--side), var(--row) / var(--chars));
 }
 
-.radical-char-grid + .radical-char-grid {
+.flashcard-char-grid + .flashcard-char-grid {
   border-left: 0;
 }
 
 /* The character in its practice square (CharacterGrid.tsx), on both sides of the card;
    the font size is the side of the square. */
-.radical-char-grid {
+.flashcard-char-grid {
   position: relative;
   display: grid;
   place-items: center;
@@ -161,36 +161,36 @@
   line-height: 1;
 }
 
-.radical-flashcard-back .radical-flashcard-char {
+.flashcard-back .flashcard-char {
   --side: clamp(104px, 11vw, 136px);
 }
 
-.is-word .radical-flashcard-back .radical-flashcard-char {
+.is-word .flashcard-back .flashcard-char {
   --row: 300px;
 }
 
-.radical-char-grid svg {
+.flashcard-char-grid svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.radical-flashcard-py {
+.flashcard-py {
   font: bold clamp(28px, 3vw, 40px)/1.1 var(--r-pinyin);
   color: var(--r-red);
 }
 
-.radical-flashcard-py.is-hidden {
+.flashcard-py.is-hidden {
   visibility: hidden;
 }
 
-.radical-flashcard-en {
+.flashcard-en {
   font: bold clamp(22px, 2.4vw, 32px)/1.15 var(--r-font);
   text-wrap: balance;
 }
 
-.radical-flashcard-parts {
+.flashcard-parts {
   white-space: nowrap;
   background: color-mix(in srgb, var(--r-edge) 34%, var(--r-paper));
   font-size: clamp(18px, 2vw, 24px);
@@ -199,22 +199,22 @@
   z-index: 1;
 }
 
-.radical-flashcard-tap {
+.flashcard-tap {
   position: absolute;
   bottom: 18px;
   color: var(--r-sub);
 }
 
 /* The play button top-right and the pinyin hint top-left, over both sides. */
-.radical-flashcard > .radical-audio,
-.radical-hint {
+.flashcard > .radical-audio,
+.flashcard-hint {
   position: absolute;
   top: 14px;
   right: 14px;
   z-index: 1;
 }
 
-.radical-hint {
+.flashcard-hint {
   left: 14px;
   right: auto;
   min-height: 44px;
@@ -226,17 +226,17 @@
   font-weight: 600;
 }
 
-.radical-hint[aria-pressed='true'] {
+.flashcard-hint[aria-pressed='true'] {
   background: var(--accent-soft);
 }
 
 /* Turned, the back shows the pinyin anyway. */
-.radical-hint:disabled {
+.flashcard-hint:disabled {
   visibility: hidden;
 }
 
 /* Previous at the start, Flip in the middle and Next at the end of the row. */
-.radical-cards-actions {
+.flashcards-actions {
   display: grid;
   width: 100%;
   max-width: var(--card-width);
@@ -245,25 +245,25 @@
   gap: 8px;
 }
 
-.radical-cards-actions .radical-btn {
+.flashcards-actions .radical-btn {
   min-width: min(100%, 184px);
   min-height: 50px;
 }
 
-.radical-cards-actions button:first-child {
+.flashcards-actions button:first-child {
   justify-self: start;
 }
 
-.radical-cards-actions button:nth-child(2) {
+.flashcards-actions button:nth-child(2) {
   justify-self: center;
 }
 
-.radical-cards-actions button:last-child {
+.flashcards-actions button:last-child {
   justify-self: end;
 }
 
 /* Example sentences: a heading with the Pinyin and English switches, then a row each. */
-.radical-examples {
+.flashcard-examples {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -271,7 +271,7 @@
   padding: 0 var(--card-pad) 6px;
 }
 
-.radical-examples-head {
+.flashcard-examples-head {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -279,11 +279,11 @@
   padding: 4px 0;
 }
 
-.radical-examples-head h2 {
+.flashcard-examples-head h2 {
   margin-right: auto;
 }
 
-.radical-examples-toggle {
+.flashcard-examples-toggle {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -296,7 +296,7 @@
 }
 
 /* The switch itself, drawn after the label: a knob on a track. */
-.radical-examples-toggle::after {
+.flashcard-examples-toggle::after {
   content: '';
   width: 42px;
   height: 24px;
@@ -309,7 +309,7 @@
     var(--r-switch);
 }
 
-.radical-examples-toggle[aria-pressed='true']::after {
+.flashcard-examples-toggle[aria-pressed='true']::after {
   background: radial-gradient(
       circle at 30px 50%,
       var(--r-switch-knob) 8px,
@@ -318,7 +318,7 @@
     var(--accent-fill);
 }
 
-.radical-examples ul {
+.flashcard-examples ul {
   display: grid;
   flex: 1;
   grid-auto-rows: 1fr;
@@ -327,7 +327,7 @@
   list-style: none;
 }
 
-.radical-examples li {
+.flashcard-examples li {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -336,29 +336,29 @@
   padding: 8px 0;
 }
 
-.radical-example-text {
+.flashcard-example-text {
   display: grid;
   min-width: 0;
   gap: 5px;
 }
 
-.radical-examples .radical-audio {
+.flashcard-examples .radical-audio {
   flex: none;
 }
 
-.radical-example-zh {
+.flashcard-example-zh {
   font: clamp(38.4px, 3.84vw, 48px)/1.3 var(--r-hanzi);
   overflow-wrap: anywhere;
 }
 
 /* Only the card's word is underlined, in red. */
-.radical-example-word {
+.flashcard-example-word {
   color: var(--r-red);
   text-decoration: underline 3px;
   text-underline-offset: 4px;
 }
 
-.radical-example-en {
+.flashcard-example-en {
   font-size: clamp(15px, 1.4vw, 17px);
   overflow-wrap: anywhere;
   color: var(--r-sub);
@@ -367,24 +367,24 @@
 /* Pinyin above each character, as in the course dialogues. The line-height leaves room for
    it on every line, as most sentences wrap on a phone; the negative margin takes back what
    that adds under the last line, over the English. */
-.radical-example-zh.with-pinyin {
+.flashcard-example-zh.with-pinyin {
   padding-top: 0.1em;
   margin-bottom: -0.3em;
   line-height: 2;
 }
 
-.radical-example-zh ruby {
+.flashcard-example-zh ruby {
   ruby-position: over;
   ruby-align: center;
 }
 
 /* Lifted a little off the characters (Chromium does not move an rt itself). */
-.radical-example-zh rt span {
+.flashcard-example-zh rt span {
   position: relative;
   bottom: 0.5em;
 }
 
-.radical-example-zh rt {
+.flashcard-example-zh rt {
   color: var(--r-red);
   font-family: system-ui, sans-serif;
   font-size: max(19.2px, 0.48em);
@@ -396,78 +396,78 @@
 
 /* Narrow: everything in one column, the buttons stuck to the bottom of the screen. */
 @media (width < 850px) {
-  .radical-deck-progress {
+  .flashcards-progress {
     width: 46%;
     min-width: 140px;
     margin-top: 4px;
   }
 
-  .radical-flashcard {
+  .flashcard {
     min-height: 248px;
   }
 
-  .radical-flashcard-front {
+  .flashcard-front {
     gap: 6px;
     /* Clear of the buttons above and the hint below. */
     padding: 54px 14px 42px;
   }
 
-  .radical-flashcard-back {
+  .flashcard-back {
     padding: 14px 62px 12px var(--card-pad);
   }
 
-  .radical-flashcard-back .radical-flashcard-char {
+  .flashcard-back .flashcard-char {
     --side: clamp(92px, 26vw, 124px);
   }
 
   /* A word takes the whole row, its meaning under it. */
-  .is-word .radical-flashcard-back {
+  .is-word .flashcard-back {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .is-word .radical-flashcard-back .radical-flashcard-char {
+  .is-word .flashcard-back .flashcard-char {
     --side: 92px;
     --row: calc(min(var(--card-width), 100vw - 40px) - 90px);
   }
 
-  .radical-flashcard-py {
+  .flashcard-py {
     font-size: 26px;
   }
 
-  .radical-flashcard-en {
+  .flashcard-en {
     font-size: 22px;
   }
 
-  .radical-flashcard > .radical-audio,
-  .radical-hint {
+  .flashcard > .radical-audio,
+  .flashcard-hint {
     top: 9px;
     right: 9px;
   }
 
-  .radical-hint {
+  .flashcard-hint {
     left: 9px;
     right: auto;
     font-size: 14px;
   }
 
-  .radical-examples-head {
+  .flashcard-examples-head {
     gap: 4px 12px;
   }
 
-  .radical-examples li {
+  .flashcard-examples li {
     gap: 6px;
   }
 
-  .radical-cards {
+  .flashcards {
     flex: 1;
     grid-template-rows: 1fr auto;
   }
 
-  .radical-flashcard-char {
+  .flashcard-char {
     --side: clamp(164px, 56vw, 300px);
   }
 
-  .radical-cards-actions {
+  .flashcards-actions {
     position: sticky;
     bottom: 0;
     z-index: 2;
@@ -475,62 +475,62 @@
     background: var(--page-background);
   }
 
-  .radical-cards-actions .radical-btn {
+  .flashcards-actions .radical-btn {
     min-width: 0;
     width: 100%;
     padding-inline: 2px;
     min-height: 44px;
   }
 
-  .radical-cards-page {
+  .flashcards-page {
     min-height: 100dvh;
     padding-bottom: 0;
   }
 }
 
 @media (width <= 620px) {
-  .radical-examples-head {
+  .flashcard-examples-head {
     gap: 3px 9px;
   }
 
-  .radical-examples-toggle {
+  .flashcard-examples-toggle {
     font-size: 13px;
     gap: 4px;
   }
 
-  .radical-examples-toggle::after {
+  .flashcard-examples-toggle::after {
     width: 36px;
     height: 22px;
     background-position: -1px 0;
   }
 
-  .radical-examples-toggle[aria-pressed='true']::after {
+  .flashcard-examples-toggle[aria-pressed='true']::after {
     background-position: -5px 0;
   }
 
-  .radical-examples-head h2 {
+  .flashcard-examples-head h2 {
     font-size: 20px;
   }
 
-  .radical-cards-actions {
+  .flashcards-actions {
     gap: 5px;
   }
 }
 
 @media (width <= 370px) {
-  .radical-examples-head h2 {
+  .flashcard-examples-head h2 {
     width: 100%;
     margin-top: 5px;
   }
 
-  .radical-examples-head {
+  .flashcard-examples-head {
     justify-content: space-between;
   }
 }
 
 /* A short laptop screen: tighter, so the card, the examples and the buttons fit. */
 @media (width >= 850px) and (height <= 820px) {
-  .radical-cards-page {
+  .flashcards-page {
     --r-gap: 12px;
     padding-bottom: 12px;
   }
@@ -545,30 +545,30 @@
     font-size: 42px;
   }
 
-  .radical-flashcard {
+  .flashcard {
     min-height: 408px;
   }
 
-  .radical-flashcard-back {
+  .flashcard-back {
     padding-block: 14px 12px;
   }
 
-  .radical-flashcard-char {
+  .flashcard-char {
     --side: 220px;
   }
 
-  .radical-flashcard-back .radical-flashcard-char {
+  .flashcard-back .flashcard-char {
     --side: 116px;
   }
 
-  .radical-examples li {
+  .flashcard-examples li {
     padding-block: 5px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .radical-flashcard.is-flipped,
-  .radical-flashcard.is-returned {
+  .flashcard.is-flipped,
+  .flashcard.is-returned {
     animation: none;
   }
 }

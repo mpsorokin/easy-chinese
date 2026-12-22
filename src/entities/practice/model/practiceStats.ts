@@ -1,6 +1,6 @@
 // The finished rounds kept per class practice round, for the printed lesson results:
 // reading them from storage or a backup, and merging two devices' history.
-import { isCount, isRecord } from '@/shared/lib/index.ts';
+import { isCount, isRecord, mergeRecords } from '@/shared/lib/index.ts';
 import {
   CLASS_PRACTICE_KEY,
   keyMatches,
@@ -47,20 +47,16 @@ export const normalizeClassPracticeStats = (raw: unknown) =>
   normalizeMap(raw, keyMatches(CLASS_PRACTICE_KEY), normalizePracticeStats);
 
 // The tries of both devices, each once (the same finish time means the same try).
-export function mergePracticeStats(
+export const mergePracticeStats = (
   current: Record<string, PracticeStats> | undefined,
   incoming: Record<string, PracticeStats>,
-): Record<string, PracticeStats> {
-  const merged = { ...current };
-  for (const [key, { tries }] of Object.entries(incoming)) {
-    const saved = merged[key]?.tries ?? [];
-    const known = new Set(saved.map((entry) => entry.at));
-    merged[key] = {
+): Record<string, PracticeStats> =>
+  mergeRecords(current, incoming, (a, b) => {
+    const known = new Set(a.tries.map(({ at }) => at));
+    return {
       tries: latestTries([
-        ...saved,
-        ...tries.filter((entry) => !known.has(entry.at)),
+        ...a.tries,
+        ...b.tries.filter(({ at }) => !known.has(at)),
       ]),
     };
-  }
-  return merged;
-}
+  });

@@ -5,6 +5,8 @@
 // that reads it: a write reaches every reader of the tab at once, a write from another tab
 // reaches them through the `storage` event, and nobody has to fake events or keep copies.
 
+import { createSignal } from './data/signal.ts';
+
 export type Normalizer<T> = (raw: unknown) => T;
 
 // One stored key: its normalized value, kept in memory while the stored text is unchanged.
@@ -65,23 +67,19 @@ function parse(text: string | null): unknown {
 // Keys whose last write the browser refused (quota, private mode, storage blocked). While
 // any is left, progress lives in this tab's memory only, and the app says so.
 const failedKeys = new Set<string>();
-const healthListeners = new Set<() => void>();
+const healthChanged = createSignal();
 
 function recordWrite(key: string, saved: boolean) {
   const before = failedKeys.size === 0;
   if (saved) failedKeys.delete(key);
   else failedKeys.add(key);
-  if (before !== (failedKeys.size === 0))
-    for (const onChange of healthListeners) onChange();
+  if (before !== (failedKeys.size === 0)) healthChanged.emit();
 }
 
 // Whether every write so far has reached storage (for useSyncExternalStore).
 export const storageHealth = {
   saved: (): boolean => failedKeys.size === 0,
-  subscribe: (onChange: () => void): (() => void) => {
-    healthListeners.add(onChange);
-    return () => healthListeners.delete(onChange);
-  },
+  subscribe: healthChanged.subscribe,
 };
 
 const registry = new Map<string, StoredValue<unknown>>();
@@ -152,7 +150,7 @@ export function _resetStoredValues(): void {
   for (const entry of registry.values()) entry.reset();
   if (failedKeys.size === 0) return;
   failedKeys.clear();
-  for (const onChange of healthListeners) onChange();
+  healthChanged.emit();
 }
 
 export function createStore<Schema extends Record<string, unknown>>(

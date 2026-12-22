@@ -1,6 +1,7 @@
 // The streak of days in a row with practice. Pure TypeScript; days are local
 // calendar dates.
 
+import { DAY_MS } from '@/entities/practice/model/srs.ts';
 import { isRecord, localDate } from '@/shared/lib/index.ts';
 
 export type Daily = {
@@ -24,7 +25,7 @@ export function addDay(prev: Daily | undefined, now: number): Daily {
 }
 
 // Day keys as whole numbers, so consecutive days differ by 1.
-const dayNumber = (day: string) => Math.round(Date.parse(day) / 86_400_000);
+const dayNumber = (day: string) => Math.round(Date.parse(day) / DAY_MS);
 
 // The streaks of two devices: the days in a row up to the later day, counting the days of
 // both streaks and of `history` (the merged calendar), each once. Without the calendar the

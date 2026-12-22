@@ -26,13 +26,11 @@ const level: LevelData = {
 };
 
 const finish = (p: Progress, id: number, char: string) => {
-  const next = recordAttempt(p, {
-    char,
-    mode: 'copybook',
-    grade: 2,
-    mistakes: 0,
-    at: 1,
-  });
+  const next = recordAttempt(
+    p,
+    { char, mode: 'copybook', grade: 2, mistakes: 0, at: 1 },
+    'a',
+  );
   return (['meaning', 'pinyin', 'words'] as const).reduce(
     (acc, ex) => recordLesson(acc, lessonKey(level.id, id), ex, 2, 1),
     next,

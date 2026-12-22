@@ -23,6 +23,7 @@ import {
   type Progress,
 } from '@/entities/practice/index.ts';
 import { addAttempt } from '@/entities/practice/model/charAttempts.ts';
+import { deviceId } from '@/entities/practice/model/deviceId.ts';
 import { RADICALS, radicalKey } from '@/entities/radical/index.ts';
 import { readingStories } from '@/entities/story/index.ts';
 import {
@@ -283,7 +284,7 @@ it('never mixes two accounts', async () => {
 });
 
 it('leaves documents of a newer app alone', async () => {
-  rows.set('words', { version: 7, schema: 3, data: { words: {} } });
+  rows.set('words', { version: 7, schema: 99, data: { words: {} } });
   setWordStatus('电脑', 'known');
   expect(await syncNow()).toBe('update');
   expect(rows.get('words')!.version).toBe(7);
@@ -297,6 +298,37 @@ it('sends everything again when the account lost its copy', async () => {
   setWordStatus('瓶子', 'learning');
   expect(await syncNow()).toBe('ok');
   expect(rows.get('words')!.data).toEqual({ words: wordMarksValue.get() });
+});
+
+it('writes only the kind of data that came', async () => {
+  rows.set('hsk', {
+    version: 1,
+    schema: 1,
+    data: { journey: { '1:c3:story': { best: 3, at: 5 } } },
+  });
+  const onWords = vi.fn();
+  const stop = wordStatusesValue.subscribe(onWords);
+  expect(await syncNow()).toBe('ok');
+  stop();
+  expect(progressValue.get().journey).toEqual({
+    '1:c3:story': { best: 3, at: 5 },
+  });
+  expect(onWords).not.toHaveBeenCalled();
+});
+
+it('tells a missing SDK from a bug', async () => {
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  server.before = () => {
+    throw new Error('error loading dynamically imported module');
+  };
+  expect(await syncNow()).toBe('offline');
+  expect(log).not.toHaveBeenCalled();
+  server.before = () => {
+    throw new TypeError('x is undefined');
+  };
+  expect(await syncNow()).toBe('other');
+  expect(log).toHaveBeenCalledOnce();
+  log.mockRestore();
 });
 
 it('changes nothing when the call fails', async () => {
@@ -358,6 +390,7 @@ function practise(random: () => number, now: number) {
     vi.setSystemTime(now);
     setWordStatus(item, pick(wordStatuses));
   }
+  const device = deviceId();
   progressValue.update((p): Progress => {
     const day = dayKey(now);
     const seen = p.history?.[day] ?? { chars: 0, answers: 0 };
@@ -369,7 +402,7 @@ function practise(random: () => number, now: number) {
         ...p.chars,
         [item]: {
           best: better(p.chars[item]?.best),
-          ...addAttempt(p.chars[item], now, n),
+          ...addAttempt(p.chars[item], device, n),
           lastAt: now,
         },
       },

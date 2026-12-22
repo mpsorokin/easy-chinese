@@ -38,8 +38,7 @@ export default function PracticeRound({
   saveScore: (score: number, result: RoundResult) => void;
 }) {
   const { search } = useLocation();
-  const isClass = isClassSource(session);
-  const journey = isClass && fromJourney(search);
+  const journey = isClassSource(session) && fromJourney(search);
   return (
     <QuizPage
       session={session}
@@ -56,7 +55,7 @@ export default function PracticeRound({
       exitLabel={journey ? t.classJourneyBack : exitLabel}
       build={build}
       manualNext={manualNext}
-      trackActivity={isClass ? 'daily' : false}
+      trackActivity="daily"
       mistakes
       onFinish={(_grade, stars, result) => saveScore(stars, result)}
     />

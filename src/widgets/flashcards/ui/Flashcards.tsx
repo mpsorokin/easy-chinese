@@ -52,7 +52,7 @@ function Sentence({
 }) {
   return exampleRuby(zh, py).map(({ ch, py: syllable }, i) => {
     const text = marks.has(i) ? (
-      <u className="radical-example-word">{ch}</u>
+      <u className="flashcard-example-word">{ch}</u>
     ) : (
       ch
     );
@@ -75,44 +75,44 @@ function Examples({ card }: { card: Flashcard }) {
   const [pinyin, setPinyin] = useState(false);
   const [english, setEnglish] = useState(false);
   return (
-    <section className="radical-examples" aria-label={t.radicalCards.examples}>
-      <div className="radical-examples-head">
-        <h2>{t.radicalCards.examples}</h2>
+    <section className="flashcard-examples" aria-label={t.flashcards.examples}>
+      <div className="flashcard-examples-head">
+        <h2>{t.flashcards.examples}</h2>
         <button
           type="button"
-          className="radical-examples-toggle"
+          className="flashcard-examples-toggle"
           aria-pressed={pinyin}
           onClick={() => setPinyin((s) => !s)}
         >
-          {t.radicalCards.examplesPinyin}
+          {t.flashcards.examplesPinyin}
         </button>
         <button
           type="button"
-          className="radical-examples-toggle"
+          className="flashcard-examples-toggle"
           aria-pressed={english}
           onClick={() => setEnglish((s) => !s)}
         >
-          {t.radicalCards.examplesEnglish}
+          {t.flashcards.examplesEnglish}
         </button>
       </div>
       <ul role="list">
         {card.examples.map((ex) => (
           <li key={ex.zh}>
-            <span className="radical-example-text">
+            <span className="flashcard-example-text">
               <span
                 className={
-                  'radical-example-zh' + (pinyin ? ' with-pinyin' : '')
+                  'flashcard-example-zh' + (pinyin ? ' with-pinyin' : '')
                 }
                 lang="zh-Hans"
               >
                 <Sentence example={ex} pinyin={pinyin} />
               </span>
-              {english && <span className="radical-example-en">{ex.en}</span>}
+              {english && <span className="flashcard-example-en">{ex.en}</span>}
             </span>
             <SpeakButton
               className="radical-audio"
               text={ex.zh}
-              label={t.radicalCards.listenSentence(ex.zh)}
+              label={t.flashcards.listenSentence(ex.zh)}
             />
           </li>
         ))}
@@ -132,12 +132,15 @@ function Characters({ card }: { card: Flashcard }) {
 // Previous, Flip, Next. `header` gets the deck's progress to show in the page's hero.
 // Practice only: nothing is written to progress.
 export default function Flashcards({
-  cards,
+  cards: given,
   header,
 }: {
   cards: readonly Flashcard[];
   header: (progress: ReactNode) => ReactNode;
 }) {
+  // The deck as it was opened: `given` can change under it (a sync brings mistakes made or
+  // worked through on another device), and `order` would then point past its end.
+  const [cards] = useState(given);
   // A new random order on every visit, and again after the last card.
   const [order, setOrder] = useState(() => shuffle(cards.map((_, i) => i)));
   const [index, setIndex] = useState(0);
@@ -183,20 +186,20 @@ export default function Flashcards({
   }, [go, index, flipped]);
 
   return (
-    <main className="app page-frame radical-screen radical-cards-page">
+    <main className="app page-frame radical-screen flashcards-page">
       {header(
-        <div className="radical-deck-progress">
+        <div className="flashcards-progress">
           <Meter value={index + 1} max={total} />
           <span>{t.stepOfTotal(index + 1, total)}</span>
         </div>,
       )}
-      <div className="radical-cards">
+      <div className="flashcards">
         {/* One frame for both sides, so the card keeps its width when it is turned. The
             swipe works all over it; the sentences have buttons of their own, so only the
             part above them is the flip button. */}
         <div
           className={
-            'radical-flashcard' +
+            'flashcard' +
             (flipped ? ' is-flipped' : side === 'front' ? ' is-returned' : '') +
             (length > 1 ? ' is-word' : '')
           }
@@ -205,9 +208,7 @@ export default function Flashcards({
             // A swipe that ended without a click must not swallow the next tap.
             swiped.current = false;
             swipe.current = undefined;
-            const button = (e.target as Element).closest(
-              '.radical-flashcard-flip',
-            );
+            const button = (e.target as Element).closest('.flashcard-flip');
             // Dragging a mouse over the sentences selects their text.
             if (!button && e.pointerType === 'mouse') return;
             swipe.current = { x: e.clientX, y: e.clientY };
@@ -238,45 +239,39 @@ export default function Flashcards({
         >
           <button
             type="button"
-            className="radical-flashcard-flip"
+            className="flashcard-flip"
             aria-pressed={flipped}
             aria-describedby={hintId}
             onClick={flip}
           >
-            <span className="radical-flashcard-front" aria-hidden={flipped}>
-              <span className="radical-flashcard-char">
+            <span className="flashcard-front" aria-hidden={flipped}>
+              <span className="flashcard-char">
                 <Characters card={card} />
               </span>
               {/* Always laid out, only hidden, so showing the pinyin does not move the card. */}
               <span
-                className={
-                  'radical-flashcard-py' + (pinyinShown ? '' : ' is-hidden')
-                }
+                className={'flashcard-py' + (pinyinShown ? '' : ' is-hidden')}
                 lang="zh-Latn"
               >
                 {card.py}
               </span>
               {/* Out of the card's name, which is its face, but read as its description. */}
-              <span
-                id={hintId}
-                className="radical-flashcard-tap"
-                aria-hidden="true"
-              >
-                ↻ {t.radicalCards.tapToFlip}
+              <span id={hintId} className="flashcard-tap" aria-hidden="true">
+                ↻ {t.flashcards.tapToFlip}
               </span>
             </span>
             {flipped && (
-              <span className="radical-flashcard-back">
-                <span className="radical-flashcard-char">
+              <span className="flashcard-back">
+                <span className="flashcard-char">
                   <Characters card={card} />
                 </span>
-                <span className="radical-flashcard-meaning">
-                  <span className="radical-flashcard-py" lang="zh-Latn">
+                <span className="flashcard-meaning">
+                  <span className="flashcard-py" lang="zh-Latn">
                     {card.py}
                   </span>
-                  <span className="radical-flashcard-en">{card.en}</span>
+                  <span className="flashcard-en">{card.en}</span>
                   {card.parts && (
-                    <span className="radical-flashcard-parts" lang="zh-Hans">
+                    <span className="flashcard-parts" lang="zh-Hans">
                       {card.parts}
                     </span>
                   )}
@@ -291,28 +286,26 @@ export default function Flashcards({
           />
           <button
             type="button"
-            className="radical-hint"
+            className="flashcard-hint"
             aria-pressed={pinyinShown}
             disabled={flipped}
             onClick={() => setPinyinShown((s) => !s)}
           >
-            {pinyinShown
-              ? t.radicalCards.hidePinyin
-              : t.radicalCards.showPinyin}
+            {pinyinShown ? t.flashcards.hidePinyin : t.flashcards.showPinyin}
           </button>
           {flipped && <Examples key={card.zh} card={card} />}
         </div>
-        <div className="radical-cards-actions">
+        <div className="flashcards-actions">
           <button
             type="button"
             className="radical-btn"
             onClick={() => go(index - 1)}
             disabled={index === 0}
           >
-            {t.radicalCards.prev}
+            {t.flashcards.prev}
           </button>
           <button type="button" className="radical-btn" onClick={flip}>
-            {t.radicalCards.flipButton}
+            {t.flashcards.flipButton}
           </button>
           <button
             type="button"

@@ -4,11 +4,7 @@ import { classCatalogCopy } from '@/entities/class-catalog/index.ts';
 import { PASS_STARS, useProgress } from '@/entities/practice/index.ts';
 import { BOSS_STARS, useClassJourney } from '@/features/journey/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
-import {
-  classesPath,
-  classPath,
-  type ClassOwner,
-} from '@/shared/config/index.ts';
+import { classesPath, classPath } from '@/shared/config/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { practiceIcons } from '@/widgets/exercise-grid/index.ts';
@@ -25,12 +21,10 @@ type Journey = ReturnType<typeof useClassJourney>;
 // and mistakes. Results can be printed, unless there are none to come:
 // a locked boss, or one without words.
 function JourneyRegion({
-  owner,
-  label,
+  unit: { id: owner, name: label, words, locked },
   cover,
   name,
   about,
-  locked = false,
   steps,
   done,
   total,
@@ -39,15 +33,12 @@ function JourneyRegion({
   reviewHref,
   next,
   onPrint,
-}: Omit<Journey['regions'][number], 'lesson'> & {
-  owner: ClassOwner;
-  label: string; // its plain name
+}: Omit<Journey['regions'][number], 'lesson' | 'boss'> & {
   cover: ReactNode;
   name: ReactNode;
   about?: string;
-  locked?: boolean;
   next: Journey['next'];
-  onPrint?: () => void;
+  onPrint: ReturnType<typeof useResultsPrint>['ask'];
 }) {
   return (
     <details className="cj-lesson" open={owner === next?.owner}>
@@ -109,11 +100,11 @@ function JourneyRegion({
           ))}
         </ol>
       )}
-      {onPrint && (
+      {!locked && words.length > 0 && (
         <div className="cj-print-row">
           <button
             className="accent-pill cj-print"
-            onClick={onPrint}
+            onClick={() => onPrint({ id: owner, name: label })}
             aria-label={`${t.results.print} · ${label}`}
           >
             <WriteIcon name="printer" />
@@ -139,7 +130,7 @@ function JourneyRegion({
 
 export default function ClassJourneyPage() {
   const { progress } = useProgress();
-  const { next, regions, bosses, done, total } = useClassJourney(progress);
+  const { next, regions, done, total } = useClassJourney(progress);
   const results = useResultsPrint();
   return (
     <main className="app page-frame my-classes class-journey">
@@ -179,51 +170,36 @@ export default function ClassJourneyPage() {
           <b>{total ? t.classJourneyDone : t.noClasses}</b>
         )}
       </header>
-      {regions.map(({ lesson, ...region }) => (
+      {regions.map(({ lesson, boss, ...region }) => (
         <Fragment key={lesson.id}>
           <JourneyRegion
             {...region}
-            owner={lesson.id}
-            label={t.lessonN(lesson.id)}
             cover={<ClassCover lesson={lesson} lazy />}
             name={
               <>
-                {t.lessonN(lesson.id)}{' '}
-                <span lang="zh-Hans">{lesson.hanzi}</span>
+                {region.unit.name} <span lang="zh-Hans">{lesson.hanzi}</span>
               </>
             }
             about={classCatalogCopy[lesson.id]?.title ?? lesson.chineseTitle}
             next={next}
-            onPrint={() =>
-              results.ask({ id: lesson.id, name: t.lessonN(lesson.id) })
-            }
+            onPrint={results.ask}
           />
-          {bosses
-            .filter(({ boss }) => boss.lastLesson === lesson.id)
-            .map(({ boss, ...place }) => (
-              <JourneyRegion
-                key={boss.id}
-                {...place}
-                owner={boss.id}
-                label={boss.name}
-                cover={<BossCover boss={boss} />}
-                name={boss.name}
-                about={
-                  boss.locked
-                    ? t.boss.rule(BOSS_STARS)
-                    : boss.words.length
-                      ? undefined
-                      : t.boss.empty
-                }
-                locked={boss.locked}
-                next={next}
-                onPrint={
-                  boss.locked || !boss.words.length
+          {boss && (
+            <JourneyRegion
+              {...boss}
+              cover={<BossCover boss={boss.unit} />}
+              name={boss.unit.name}
+              about={
+                boss.unit.locked
+                  ? t.boss.rule(BOSS_STARS)
+                  : boss.unit.words.length
                     ? undefined
-                    : () => results.ask({ id: boss.id, name: boss.name })
-                }
-              />
-            ))}
+                    : t.boss.empty
+              }
+              next={next}
+              onPrint={results.ask}
+            />
+          )}
         </Fragment>
       ))}
       {results.target && (

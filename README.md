@@ -37,13 +37,15 @@ shortcuts (Continue, Free writing, My Vocabulary) and screenshots for Chrome's i
 **Offline.** The service worker precaches the app shell, every page and the stroke-data
 packs in `public/hanzi/`, so an installed app works offline from the very first visit. The bigger
 things are cached the first time they're used: the artwork (`*.webp`) and the PDF code
-(the `pdf-lib` chunk and the worksheet and lesson-results builders).
+(the `pdf-lib` chunk and the worksheet and lesson-results builders), and the Supabase SDK
+(the `supabase-sdk` chunk).
 
 **Updates.** Updates are silent, with no "new version available" popup.
 `src/app/appUpdates.ts` checks for a new service worker every time the app comes back to the
 foreground, and once an hour. The next page the learner opens then loads with the new version.
 Sometimes an open tab tries to load a lazy chunk from an old build that was removed by a
-deploy. In that case the page reloads once (`src/shared/lib/staleBuild.ts`).
+deploy. In that case the page reloads once (`src/shared/lib/staleBuild.ts`). A chunk that loads
+in the background, for a sync, never reloads the page.
 
 **Install prompt.** The Home page offers to install the app (`features/install-app`). Browsers
 that have an install dialog get that dialog. On iPhone and iPad, where there isn't one, the card
@@ -58,7 +60,8 @@ pressed it, and turns them on for the device it was pressed on. Only one test wa
 The reminders are Web Push messages sent from Supabase, so no computer has to stay on. A cron
 job in the database looks for due reminders every minute and calls the Edge Function
 `send-reminders`. Devices are kept in `push_devices`; one is removed when its push service
-reports it gone. No lesson data is sent.
+reports it gone. No lesson data is sent. Logging out turns the reminders of that device off, even
+without a connection; after the next login they have to be turned on again.
 
 Everybody has to turn reminders on once per device, because browsers ask for permission. On
 iPhone the app must be on the Home Screen and opened from there. Delivery can be delayed by
@@ -101,7 +104,7 @@ Accounts are optional and live in Supabase. The owner creates them in the dashbo
 (Authentication > Users); sign-ups are closed, and the
 register form only waits and reports an error. Learning progress is kept on the device
 and merged with the account's copy after every finished exercise, when the app is opened,
-hidden or back online, and with **Sync now** on the account page. Logged out, only the
+hidden or back online, before logging out, and with **Sync now** on the account page. Logged out, only the
 export of the progress on the device is left, on the login page.
 
 1. Run the SQL in `supabase/migrations/` in the project's SQL Editor.
@@ -234,6 +237,8 @@ src/
                             reader toggles; shared by stories and course dialogues
     progress-backup/      — export and import of all learning progress as one file (merged
                             into what is saved), on Stats and My Classes
+    reminders/            — practice reminders of this device: Web Push, or calendar files
+                            in a build without a sender
     word-status/          — mark a word as new / learning / known, and the status legend
     install-app/          — install offer (beforeinstallprompt, iOS Share-menu steps)
     toggle-theme/         — ThemeControl and PageToolbar (back link + theme control)
@@ -259,7 +264,8 @@ src/
                             progressKeys.ts, loading in progress.ts, changes in
                             progressUpdates.ts, views in progressQueries.ts), SRS (Leitner
                             boxes), daily
-                            streak, unfinished rounds (sessionStore), the last 20 tries of
+                            streak, writing attempts counted per device
+                            (charAttempts.ts), unfinished rounds (sessionStore), the last 20 tries of
                             each class practice round (practiceStats.ts, for the printed
                             results); save* functions write
                             progress, useProgress() reads it
@@ -283,7 +289,8 @@ src/
                             across components and tabs), appStore (the app's `hanzi:`
                             store; refuses keys missing from STORAGE_KEYS; storageHealth and
                             useStorageSaved report a write the browser refused), data/ (guards,
-                            mergeRecords, loadOnce for React's use()), downloadFile,
+                            mergeRecords, createSignal for listeners, loadOnce for React's
+                            use()), downloadFile,
                             format/ (local dates, plurals, Roman numerals), haptics, speech,
                             staleBuild, usePersistentState, useTheme
     config/               — paths.ts (every app URL, safe to import from the entry chunk),

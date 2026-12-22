@@ -38,7 +38,11 @@ function partial(quiz: Sessions['quiz'][string] | undefined) {
 }
 
 // Where one lesson or boss stands: its steps, mistakes and medal.
-function placeUnit(unit: ClassUnit, progress: Progress, sessions: Sessions) {
+function placeUnit<Unit extends ClassUnit>(
+  unit: Unit,
+  progress: Progress,
+  sessions: Sessions,
+) {
   const { path } = classPracticePlan(unit);
   const several = unit.parts.length > 1;
   const steps = unitRounds(unit).map(({ mode, part, key }) => {
@@ -57,6 +61,7 @@ function placeUnit(unit: ClassUnit, progress: Progress, sessions: Sessions) {
     };
   });
   return {
+    unit,
     steps,
     pending: pendingEntries(
       progress.mistakes,
@@ -74,26 +79,24 @@ function placeUnit(unit: ClassUnit, progress: Progress, sessions: Sessions) {
   };
 }
 
+// A region is a lesson, with the boss that follows it, if any.
 // Writing steps are extra: a lesson is done (gold) without them, and with them it is platinum.
 // They are left out of the counts and offered last, once every other step is complete.
 // A saved repeat still resumes, even when the previous best score already passed.
 // Only current class rounds are eligible; those of a boss once it is open.
 export function placeClassJourney(progress: Progress, sessions: Sessions) {
-  const regions = lessons.map(({ lesson, unit }) => ({
-    lesson,
-    ...placeUnit(unit, progress, sessions),
-  }));
-  const bosses = classBosses(progress).map((boss) => ({
-    boss,
-    ...placeUnit(boss, progress, sessions),
-  }));
-  const steps = regions.flatMap((region) => [
-    ...region.steps,
-    ...bosses
-      .filter(
-        ({ boss }) => !boss.locked && boss.lastLesson === region.lesson.id,
-      )
-      .flatMap((boss) => boss.steps),
+  const bosses = classBosses(progress);
+  const regions = lessons.map(({ lesson, unit }) => {
+    const boss = bosses.find(({ lastLesson }) => lastLesson === lesson.id);
+    return {
+      lesson,
+      ...placeUnit(unit, progress, sessions),
+      boss: boss && placeUnit(boss, progress, sessions),
+    };
+  });
+  const steps = regions.flatMap(({ steps, boss }) => [
+    ...steps,
+    ...(boss && !boss.unit.locked ? boss.steps : []),
   ]);
   const saved = steps
     .filter((step) => step.partial)
@@ -120,7 +123,6 @@ export function placeClassJourney(progress: Progress, sessions: Sessions) {
     unfinished[0];
   return {
     regions,
-    bosses,
     next,
     done: main.length - mainLeft.length,
     total: main.length,

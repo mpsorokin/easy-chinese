@@ -4,6 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import { isQuestion } from '@/entities/exercise/@x/practice.ts';
 import type { Question } from '@/entities/exercise/@x/practice.ts';
+import { DAY_MS } from '@/entities/practice/model/srs.ts';
 import {
   appStore,
   isCount,
@@ -32,8 +33,8 @@ type SessionStorage = { sessions: Sessions };
 
 // Unfinished work older than this is forgotten. A round with "Write the word" questions
 // lives longer: its words keep their saved series (see wordWriting.ts) that long.
-export const SESSION_TTL_MS = 14 * 86_400_000;
-export const WRITING_SESSION_TTL_MS = 90 * 86_400_000;
+export const SESSION_TTL_MS = 14 * DAY_MS;
+export const WRITING_SESSION_TTL_MS = 90 * DAY_MS;
 const MAX_QUIZZES = 30;
 // Longer keys are not stored (nor read back).
 const MAX_KEY_LENGTH = 64;

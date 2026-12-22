@@ -11,6 +11,22 @@ const CHUNK_ERROR =
 export const isChunkLoadError = (error: unknown): boolean =>
   error instanceof Error && CHUNK_ERROR.test(error.message);
 
+let optional = 0;
+
+// Loads a chunk the page can do without: while it loads, a failure is only thrown to the
+// caller, and main.tsx does not reload the page for it. Used for what loads in the
+// background, where a reload would throw away a character half written.
+export async function loadOptional<T>(load: () => Promise<T>): Promise<T> {
+  optional++;
+  try {
+    return await load();
+  } finally {
+    optional--;
+  }
+}
+
+export const isLoadingOptional = () => optional > 0;
+
 let reloading = false;
 
 // A reload is under way: there is no point in showing an error page.

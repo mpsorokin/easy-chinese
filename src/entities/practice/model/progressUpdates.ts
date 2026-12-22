@@ -1,6 +1,7 @@
 // Changes to learning progress: each takes progress and returns a new copy. Pure data,
 // no React or storage (see useProgress.ts for the saved versions).
 import { addAttempt } from '@/entities/practice/model/charAttempts.ts';
+import { betterGrade } from '@/entities/practice/model/grading.ts';
 import type { Grade } from '@/entities/practice/model/grading.ts';
 import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import { DAY_MS, srsAnswer } from '@/entities/practice/model/srs.ts';
@@ -19,11 +20,16 @@ import type {
   RoundResult,
 } from '@/entities/practice/model/progress.ts';
 
-export function recordAttempt(p: Progress, r: AttemptResult): Progress {
+// `device`: the one the character was written on (deviceId.ts).
+export function recordAttempt(
+  p: Progress,
+  r: AttemptResult,
+  device: string,
+): Progress {
   const prev = p.chars[r.char];
   const next: CharProgress = {
-    best: prev && prev.best > r.grade ? prev.best : r.grade,
-    ...addAttempt(prev, r.at, r.mistakes),
+    best: betterGrade(prev?.best, r.grade),
+    ...addAttempt(prev, device, r.mistakes),
     lastAt: r.at,
   };
   return { ...p, chars: { ...p.chars, [r.char]: next } };
@@ -40,7 +46,7 @@ export function recordLesson(
 ): Progress {
   const lesson = p.lessons[key] ?? {};
   const prev = lesson[ex];
-  const best = prev && prev.best > grade ? prev.best : grade;
+  const best = betterGrade(prev?.best, grade);
   const bestStars = Math.max(prev?.stars ?? -1, stars ?? -1);
   const next = bestStars >= 0 ? { best, at, stars: bestStars } : { best, at };
   return {
@@ -56,8 +62,7 @@ export function recordJourney(
   grade: Grade,
   at: number,
 ): Progress {
-  const prev = p.journey?.[key];
-  const best = prev && prev.best > grade ? prev.best : grade;
+  const best = betterGrade(p.journey?.[key]?.best, grade);
   return { ...p, journey: { ...p.journey, [key]: { best, at } } };
 }
 

@@ -13,6 +13,7 @@ export const STORAGE_KEYS = [
   'lastLesson', // entities/course
   'hskSelection', // entities/hanzi: characters chosen on the HSK 1 list
   'progress', // entities/practice
+  'device', // entities/practice: the name this browser counts its attempts under
   'classMistakes', // entities/practice: legacy, read for migration only
   'best', // entities/practice: legacy, read for migration only
   'sessions', // entities/practice

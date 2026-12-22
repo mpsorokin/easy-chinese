@@ -1,11 +1,11 @@
 import { useId, useState } from 'react';
 import type { ComponentProps } from 'react';
 import { t } from '@/shared/i18n/index.ts';
-import { WriteIcon } from '@/shared/ui/index.ts';
+import { WriteIcon, type IconName } from '@/shared/ui/index.ts';
 
 type FieldProps = Omit<ComponentProps<'input'>, 'id' | 'className'> & {
   label: string;
-  icon: ComponentProps<typeof WriteIcon>['name'];
+  icon: IconName;
   hint?: string;
 };
 

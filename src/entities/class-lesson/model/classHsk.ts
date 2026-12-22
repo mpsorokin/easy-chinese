@@ -7,26 +7,12 @@ import {
   classLessons,
   type ClassLesson,
 } from '@/entities/class-lesson/model/classLessons.ts';
+import { vocabularyRows } from '@/entities/class-lesson/model/classVocabulary.ts';
 
-const BOLD_HAN = /^\*\*(\p{Script=Han}+)\*\*$/u;
-
-// Every word of a lesson's vocabulary tables (bold characters of the hanzi column), once.
-export function classVocabularyWords(lesson: ClassLesson): string[] {
-  const words = new Set<string>();
-  for (const section of lesson.sections) {
-    if (section.kind !== 'vocabulary') continue;
-    for (const block of section.blocks) {
-      if (block.type !== 'table') continue;
-      const hanzi = block.table.columns.indexOf('hanzi');
-      if (hanzi < 0) continue;
-      for (const row of block.table.rows) {
-        const word = BOLD_HAN.exec(row[hanzi] ?? '')?.[1];
-        if (word) words.add(word);
-      }
-    }
-  }
-  return [...words];
-}
+// Every word of a lesson's vocabulary tables, once.
+export const classVocabularyWords = (lesson: ClassLesson): string[] => [
+  ...new Set(vocabularyRows(lesson).map(({ w }) => w)),
+];
 
 const HSK_WORDS = [
   { id: '1', words: HSK1_LEVEL.words.map(({ w }) => w) },

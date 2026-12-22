@@ -45,13 +45,11 @@ const node = (id: string) =>
 const writeAll = (p: Progress, chars: readonly string[], grade: 1 | 2 | 3) =>
   chars.reduce(
     (acc, c) =>
-      recordAttempt(acc, {
-        char: c,
-        mode: 'copybook',
-        grade,
-        mistakes: 0,
-        at: 1,
-      }),
+      recordAttempt(
+        acc,
+        { char: c, mode: 'copybook', grade, mistakes: 0, at: 1 },
+        'a',
+      ),
     p,
   );
 

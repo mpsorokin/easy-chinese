@@ -1,6 +1,7 @@
 import {
   appStore,
   isRecord,
+  isTime,
   mergeRecords,
   useStoredValue,
 } from '@/shared/lib/index.ts';
@@ -25,9 +26,6 @@ export function normalizeWordStatuses(raw: unknown): WordStatuses {
 // When each status was last changed. A time without a status is a word set back to new;
 // a status without a time was set before times were kept and counts as 0.
 export type WordTimes = Record<string, number>;
-
-const isTime = (x: unknown): x is number =>
-  typeof x === 'number' && Number.isFinite(x) && x >= 0;
 
 export const normalizeWordTimes = (raw: unknown): WordTimes =>
   isRecord(raw)

@@ -1,9 +1,9 @@
 // Two devices' progress as one, for importing a backup and for syncing. The better or the later of two
-// entries stays, and only what has its own time (character attempts, practice tries) is put
-// together, so importing the same file again changes nothing.
+// entries stays, and only what can be told apart (character attempts by device, practice tries
+// by time) is put together, so importing the same file again changes nothing.
 import { mergeAttempts } from '@/entities/practice/model/charAttempts.ts';
 import { mergeDaily } from '@/entities/practice/model/daily.ts';
-import type { Grade } from '@/entities/practice/model/grading.ts';
+import { betterGrade } from '@/entities/practice/model/grading.ts';
 import { mergeMistakes } from '@/entities/practice/model/mistakes.ts';
 import {
   mergePracticeStats,
@@ -18,10 +18,8 @@ import type {
 import { mergeSrs } from '@/entities/practice/model/srs.ts';
 import { mergeRecords } from '@/shared/lib/index.ts';
 
-const better = (a: Grade, b: Grade): Grade => (a >= b ? a : b);
-
 const mergeChar = (a: CharProgress, b: CharProgress): CharProgress => ({
-  best: better(a.best, b.best),
+  best: betterGrade(a.best, b.best),
   ...mergeAttempts(a, b),
   lastAt: Math.max(a.lastAt, b.lastAt),
 });
@@ -32,7 +30,7 @@ function mergeExercise(
 ): ExerciseProgress {
   const stars = Math.max(a.stars ?? -1, b.stars ?? -1);
   return {
-    best: better(a.best, b.best),
+    best: betterGrade(a.best, b.best),
     at: Math.max(a.at, b.at),
     ...(stars >= 0 && { stars }),
   };

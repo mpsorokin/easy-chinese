@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { isInstalled, isIos } from '@/features/install-app/index.ts';
-import { t } from '@/shared/i18n/index.ts';
 import {
   changeReminders,
   hasSender,
   saveCalendar,
-  type Action,
+  type ReminderAction,
   type ReminderState,
-} from '../model/reminders.ts';
+} from '@/features/reminders/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 
 const copy = t.reminders;
 
@@ -52,7 +52,7 @@ export default function PracticeReminders() {
     return () => clearTimeout(timer);
   }, [state.testAt]);
 
-  async function run(action: Action) {
+  async function run(action: ReminderAction) {
     if (!hasSender) {
       saveCalendar(action === 'test');
       setMessage(action === 'test' ? copy.calendarTest : copy.calendarDaily);

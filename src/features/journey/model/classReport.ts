@@ -11,7 +11,6 @@ import {
 } from '@/entities/practice/index.ts';
 import type { ClassOwner, PracticeMode } from '@/shared/config/index.ts';
 import { placeClassJourney } from '@/features/journey/model/classJourney.ts';
-import { classUnit } from '@/features/journey/model/classUnits.ts';
 import { t } from '@/shared/i18n/index.ts';
 
 export type StepStatus = 'complete' | 'needsWork' | 'inProgress' | 'notStarted';
@@ -76,13 +75,13 @@ export function buildLessonReport(
   id: ClassOwner,
   at = Date.now(),
 ): LessonReport | undefined {
-  const { regions, bosses } = placeClassJourney(progress, sessions);
-  const region =
-    regions.find(({ lesson }) => lesson.id === id) ??
-    bosses.find(({ boss }) => boss.id === id && !boss.locked);
-  const unit = classUnit(String(id), progress);
-  if (!region || !unit?.words.length) return undefined;
-  const { words } = unit;
+  const { regions } = placeClassJourney(progress, sessions);
+  const lesson = regions.find(({ unit }) => unit.id === id);
+  const boss = regions.find(({ boss }) => boss?.unit.id === id)?.boss;
+  const region = lesson ?? boss;
+  if (!region || region.unit.locked) return undefined;
+  const { name, words } = region.unit;
+  if (!words.length) return undefined;
   const scope = classMistakeSource(id);
   const known = new Set(words.map(({ w }) => w));
   const inLesson = (items: readonly string[], pending: boolean) =>
@@ -107,18 +106,17 @@ export function buildLessonReport(
   return {
     at,
     id,
-    name: unit.name,
-    hanzi: 'lesson' in region ? region.lesson.hanzi : '',
+    name,
+    hanzi: lesson?.lesson.hanzi ?? '',
     words: words.map(({ w, py }) => ({
       hanzi: w,
       pinyin: py,
     })),
-    title:
-      'lesson' in region
-        ? (classCatalogCopy[region.lesson.id]?.title ??
-          region.lesson.chineseTitle ??
-          '')
-        : t.boss.about(region.boss.gates.map(({ lesson }) => lesson)),
+    title: boss
+      ? t.boss.about(boss.unit.gates.map(({ lesson }) => lesson))
+      : (classCatalogCopy[region.unit.lastLesson]?.title ??
+        lesson?.lesson.chineseTitle ??
+        ''),
     status: region.medal
       ? 'complete'
       : steps.some((s) => s.status !== 'notStarted')

@@ -15,7 +15,7 @@ export default function CharacterGrid({
 }) {
   const { data } = useCharData(c);
   return (
-    <span className="radical-char-grid" lang="zh-Hans">
+    <span className="flashcard-char-grid" lang="zh-Hans">
       <svg viewBox="0 0 1024 1024" aria-hidden="true">
         <path
           d="M0 0L1024 1024M0 1024L1024 0M512 0V1024M0 512H1024"

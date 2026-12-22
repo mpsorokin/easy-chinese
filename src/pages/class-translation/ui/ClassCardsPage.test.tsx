@@ -32,11 +32,11 @@ const part = parts.length;
 const words = parts[part - 1]!;
 const card = () =>
   screen.getByRole('button', {
-    description: new RegExp(t.radicalCards.tapToFlip),
+    description: new RegExp(t.flashcards.tapToFlip),
   });
 const current = () => {
   const face = card().querySelector(
-    '.radical-flashcard-front .radical-flashcard-char',
+    '.flashcard-front .flashcard-char',
   )!.textContent;
   return words.find(({ w }) => w === face)!;
 };
@@ -64,7 +64,7 @@ it('shows the meaning and three sentences with the word underlined on the back',
   fireEvent.click(card());
   expect(screen.getByText(word.en)).toBeTruthy();
   const items = screen
-    .getByRole('region', { name: t.radicalCards.examples })
+    .getByRole('region', { name: t.flashcards.examples })
     .querySelectorAll('li');
   expect(items).toHaveLength(3);
   classExamples(word.w, lesson.id).forEach(({ zh }, i) => {

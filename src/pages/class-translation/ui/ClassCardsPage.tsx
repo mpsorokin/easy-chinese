@@ -1,51 +1,29 @@
 import { Navigate, useParams } from 'react-router';
-import { classExamples, wordSpeech } from '@/entities/class-lesson/index.ts';
+import { classExamples } from '@/entities/class-lesson/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
 import { classUnit } from '@/features/journey/index.ts';
-import { Flashcards } from '@/widgets/flashcards/index.ts';
-import { ScreenHeader } from '@/widgets/radical-header/index.ts';
 import { classPath, classesPath } from '@/shared/config/index.ts';
-import { t } from '@/shared/i18n/index.ts';
-import { romanNumeral } from '@/shared/lib/index.ts';
 import { partIndex } from '@/pages/class-translation/model/partIndex.ts';
+import WordCards from '@/pages/class-translation/ui/WordCards.tsx';
 
 // '/my-classes/<n>/cards[/<part>]': flashcards over a part of the words of a class or a boss (the
-// same parts as the rounds') in a random order.
-// Practice only: nothing is written to progress.
+// same parts as the rounds').
 export default function ClassCardsPage() {
   const { lesson: id, part } = useParams();
-  const { progress: saved } = useProgress();
-  const unit = classUnit(id, saved);
+  const { progress } = useProgress();
+  const unit = classUnit(id, progress);
   if (!unit) return <Navigate to={classesPath} replace />;
-  const { parts } = unit;
   const index = partIndex(part);
-  const words = parts[index];
-  if (!words || unit.locked)
+  if (!unit.parts[index] || unit.locked)
     return <Navigate to={classPath(unit.id)} replace />;
   return (
-    <Flashcards
+    <WordCards
       key={`${unit.id}:${index}`}
-      cards={words.map((word) => ({
-        zh: word.w,
-        py: word.py,
-        en: word.en,
-        speech: wordSpeech(word),
-        examples: classExamples(word.w, unit.lastLesson),
-      }))}
-      header={(progress) => (
-        <ScreenHeader
-          view="cards"
-          back={unit.back}
-          kicker={
-            parts.length > 1
-              ? `${unit.name} · ${t.classJourneyPart(romanNumeral(index + 1))}`
-              : unit.name
-          }
-        >
-          <h1>{t.radicalCards.title}</h1>
-          {progress}
-        </ScreenHeader>
-      )}
+      name={unit.name}
+      back={unit.back}
+      parts={unit.parts}
+      index={index}
+      examples={(word) => classExamples(word, unit.lastLesson)}
     />
   );
 }

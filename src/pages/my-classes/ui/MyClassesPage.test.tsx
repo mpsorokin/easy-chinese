@@ -227,7 +227,7 @@ it('splits the practice of a long class into numbered parts', () => {
   expect(links).toContain(classTranslationPath(long.id, 'zh-en', parts.length));
   parts.forEach((words, i) => {
     const cards = screen.getByRole('link', {
-      name: t.classTranslationPart(t.radicalCards.title, romanNumeral(i + 1)),
+      name: t.classTranslationPart(t.flashcards.title, romanNumeral(i + 1)),
     });
     expect(cards.getAttribute('href')).toBe(classCardsPath(long.id, i + 1));
     expect(cards.textContent).toContain(t.lessonWords(words.length));

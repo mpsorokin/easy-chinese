@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { t } from '@/shared/i18n/index.ts';
 
 const rpc = vi.hoisted(() => vi.fn());
@@ -43,6 +43,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.stubEnv('VITE_VAPID_PUBLIC_KEY', '-_8');
   vi.stubGlobal('navigator', {
+    onLine: true,
     serviceWorker: {
       getRegistration: () =>
         Promise.resolve({ active: {}, pushManager: manager }),
@@ -98,4 +99,38 @@ it('asks the server nothing without permission', async () => {
   expect(await change('status')).toEqual({ daily: false, testAt: 0 });
   await expect(change('test')).rejects.toThrow(t.reminders.denied);
   expect(rpc).not.toHaveBeenCalled();
+});
+
+describe('stopReminders', () => {
+  const stop = async () => {
+    const { stopReminders } = await import('./reminders.ts');
+    await stopReminders();
+  };
+
+  it('tells the server and removes the subscription', async () => {
+    await stop();
+    expect(called()).toEqual(['disable_reminders']);
+    expect(subscription.unsubscribe).toHaveBeenCalledOnce();
+  });
+
+  it('removes the subscription when the server cannot be told', async () => {
+    rpc.mockImplementation(() => ({
+      abortSignal: () => Promise.resolve({ data: null, error: {} }),
+    }));
+    await stop();
+    expect(subscription.unsubscribe).toHaveBeenCalledOnce();
+    vi.clearAllMocks();
+    Object.assign(navigator, { onLine: false });
+    await stop();
+    expect(rpc).not.toHaveBeenCalled();
+    expect(subscription.unsubscribe).toHaveBeenCalledOnce();
+  });
+
+  it('does nothing on a device without reminders', async () => {
+    manager.getSubscription.mockResolvedValue(null);
+    await stop();
+    vi.stubGlobal('navigator', {});
+    await stop();
+    expect(rpc).not.toHaveBeenCalled();
+  });
 });

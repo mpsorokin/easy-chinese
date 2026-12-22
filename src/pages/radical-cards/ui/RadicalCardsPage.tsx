@@ -84,7 +84,7 @@ export default function RadicalCardsPage() {
         key={r.id}
         r={r}
         chars={r.chars}
-        title={t.radicalCards.title}
+        title={t.flashcards.title}
         back={radicalPath(r.id)}
         exitLabel={t.radicalBack}
       />

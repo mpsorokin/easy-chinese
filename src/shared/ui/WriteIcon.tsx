@@ -4,7 +4,7 @@ import { iconPaths as paths } from '@/shared/ui/iconPaths.ts';
 // Solid shapes: filled; the lock has no outline at all.
 const filled: ReadonlySet<string> = new Set(['play', 'lock']);
 
-type IconName = keyof typeof paths;
+export type IconName = keyof typeof paths;
 
 export default function WriteIcon({
   name,

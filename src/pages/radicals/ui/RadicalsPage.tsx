@@ -121,11 +121,11 @@ const illustrations: Record<RadicalExercise, string> = {
 const cardsTile = (r: Radical): ExerciseTile => ({
   key: 'cards',
   to: radicalCardsPath(r.id),
-  title: t.radicalCards.title,
+  title: t.flashcards.title,
   icon: 'layers',
   hint: t.radicalCardsHint(r.chars.length),
   art: <img alt="" src={flashcards} />,
-  label: t.radicalCards.title,
+  label: t.flashcards.title,
 });
 
 function RadicalList() {

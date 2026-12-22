@@ -1,4 +1,3 @@
-import type { ComponentProps } from 'react';
 import { Link, matchPath, useLocation } from 'react-router';
 import {
   accountPath,
@@ -7,13 +6,13 @@ import {
   readingPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { WriteIcon } from '@/shared/ui/index.ts';
+import { WriteIcon, type IconName } from '@/shared/ui/index.ts';
 import '@/app/styles/tabBar.css';
 
 type Tab = {
   to: string;
   label: string;
-  icon: ComponentProps<typeof WriteIcon>['name'];
+  icon: IconName;
 };
 
 const home: Tab = { to: '/', label: t.homeLabel, icon: 'home' };

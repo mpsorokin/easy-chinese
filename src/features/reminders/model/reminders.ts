@@ -1,7 +1,7 @@
 import { hasAccounts, loadSupabase } from '@/shared/api/index.ts';
 import { reminderHours } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { downloadFile, isRecord } from '@/shared/lib/index.ts';
+import { downloadFile, isRecord, pad } from '@/shared/lib/index.ts';
 
 const vapidKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
 export const hasSender =
@@ -10,7 +10,7 @@ export const hasSender =
   import.meta.env.PROD &&
   globalThis.isSecureContext;
 export type ReminderState = { daily: boolean; testAt: number };
-export type Action = 'status' | 'enable' | 'disable' | 'test';
+export type ReminderAction = 'status' | 'enable' | 'disable' | 'test';
 const copy = t.reminders;
 
 async function call(name: string, args: object): Promise<ReminderState> {
@@ -36,7 +36,15 @@ function madeWith(subscription: PushSubscription, key: string) {
   );
 }
 
-export async function changeReminders(action: Action): Promise<ReminderState> {
+// How the server knows this device.
+const deviceOf = ({ endpoint }: PushSubscription) => ({
+  p_endpoint: endpoint,
+  p_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+});
+
+export async function changeReminders(
+  action: ReminderAction,
+): Promise<ReminderState> {
   const off = { daily: false, testAt: 0 };
   if (
     !vapidKey ||
@@ -76,10 +84,7 @@ export async function changeReminders(action: Action): Promise<ReminderState> {
       applicationServerKey: vapidKey,
     });
   }
-  const device = {
-    p_endpoint: subscription.endpoint,
-    p_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-  };
+  const device = deviceOf(subscription);
   if (action === 'status') return call('reminder_state', device);
   if (action === 'disable') return call('disable_reminders', device);
   // The test goes to every device with reminders on, so it turns them on here too.
@@ -92,8 +97,24 @@ export async function changeReminders(action: Action): Promise<ReminderState> {
   return action === 'test' ? call('schedule_test_reminder', device) : state;
 }
 
+// For logging out, while the session is still there. Never fails: the subscription is removed
+// from the browser even when the server cannot be told, so nothing can be delivered here. The
+// server then drops the device itself at its next try to send.
+export async function stopReminders(): Promise<void> {
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    const registration = await navigator.serviceWorker.getRegistration();
+    const subscription = await registration?.pushManager?.getSubscription();
+    if (!subscription) return;
+    if (navigator.onLine)
+      await call('disable_reminders', deviceOf(subscription)).catch(() => {});
+    await subscription.unsubscribe();
+  } catch (error) {
+    console.error('Reminders were not turned off:', error);
+  }
+}
+
 // For a build without a sender. Floating calendar times follow the phone's clock.
-const pad = (n: number) => String(n).padStart(2, '0');
 const local = (d: Date) =>
   String(d.getFullYear()) +
   pad(d.getMonth() + 1) +

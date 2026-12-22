@@ -23,6 +23,7 @@
 1. On a story's menu, **Exercises** lists Chinese → English, English → Chinese, Audio → English
    and Hanzi → Pinyin over the words picked as new in that story (no writing). A set holds up to
    15 words; longer lists are split into parts I, II, … Each round keeps its best stars.
+   Its answers count as practice of the day, for the streak and the activity calendar.
 2. Wrong or skipped answers go to the story's own **Mistakes**
    (`/reading/{folder}/{story}/practice/mistakes`), apart from the classes and other stories. A word
    leaves the list once it has passed every type of exercise of the story.

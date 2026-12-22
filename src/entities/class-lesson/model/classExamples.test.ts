@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { classSentences } from '@/entities/class-lesson/data/classSentences.ts';
+import { classExamples } from '@/entities/class-lesson/model/classExamples.ts';
 import {
   EXAMPLES_PER_WORD,
-  classExamples,
   parseSentence,
-} from '@/entities/class-lesson/model/classExamples.ts';
+} from '@/entities/class-lesson/model/sentence.ts';
 import { classLessons } from '@/entities/class-lesson/model/classLessons.ts';
 import { classTranslationWords } from '@/entities/class-lesson/model/classTranslation.ts';
 

@@ -1,7 +1,7 @@
 // Tiles of the exercise grid: one builder for class and story rounds, one for the
 // exercises of topic lessons, course parts and radicals, so every lesson shows the same
 // cards with the same 0 to 5 stars.
-import type { ComponentProps, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import {
   exerciseStars,
   practiceKey,
@@ -15,9 +15,7 @@ import {
 } from '@/shared/config/index.ts';
 import { practiceTitles, t } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
-import type { WriteIcon } from '@/shared/ui/index.ts';
-
-type IconName = ComponentProps<typeof WriteIcon>['name'];
+import type { IconName } from '@/shared/ui/index.ts';
 
 export type ExerciseTile = {
   key: string;
@@ -90,7 +88,7 @@ export function practiceTiles<M extends PracticeMode>({
               : t.classTranslationPart(title, numeral),
         };
       });
-      const title = t.radicalCards.title;
+      const title = t.flashcards.title;
       const tiles: ExerciseTile[] = cards
         ? [
             {

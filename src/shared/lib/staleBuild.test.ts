@@ -1,6 +1,11 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { isChunkLoadError, reloadOnce } from '@/shared/lib/staleBuild.ts';
+import {
+  isChunkLoadError,
+  isLoadingOptional,
+  loadOptional,
+  reloadOnce,
+} from '@/shared/lib/staleBuild.ts';
 
 describe('isChunkLoadError', () => {
   it('knows the browsers’ chunk load messages', () => {
@@ -19,6 +24,16 @@ describe('isChunkLoadError', () => {
       isChunkLoadError('Failed to fetch dynamically imported module'),
     ).toBe(false);
   });
+});
+
+it('knows while a chunk the page can do without is loading', async () => {
+  const failure = new Error('Importing a module script failed.');
+  const load = loadOptional(() => {
+    expect(isLoadingOptional()).toBe(true);
+    return Promise.reject(failure);
+  });
+  await expect(load).rejects.toBe(failure);
+  expect(isLoadingOptional()).toBe(false);
 });
 
 describe('reloadOnce', () => {

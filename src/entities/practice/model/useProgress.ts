@@ -14,6 +14,7 @@ import type {
   RoundResult,
   PracticeKind,
 } from '@/entities/practice/model/progress.ts';
+import { deviceId } from '@/entities/practice/model/deviceId.ts';
 import { announceFinished } from '@/entities/practice/model/finished.ts';
 import {
   markItemReviewed,
@@ -40,7 +41,10 @@ export function useProgress() {
 
 // A character finished in the copybook.
 export function saveAttempt(r: AttemptResult) {
-  updateProgress((p) => logActivity(recordAttempt(p, r), r.at, { chars: 1 }));
+  const device = deviceId();
+  updateProgress((p) =>
+    logActivity(recordAttempt(p, r, device), r.at, { chars: 1 }),
+  );
   announceFinished('item');
 }
 
@@ -72,7 +76,8 @@ export function saveQuizAnswer(
       mistakes === progress.mistakes ? progress : { ...progress, mistakes };
     if (!trackActivity || outcome === 'skipped') return next;
     return logActivity(
-      // Class practice counts as the day's activity without scheduling HSK reviews.
+      // 'daily': class and story practice counts as the day's activity without
+      // scheduling HSK reviews.
       trackActivity === true && item
         ? recordAnswer(next, item, outcome === 'right', now)
         : next,

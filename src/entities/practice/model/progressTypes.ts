@@ -17,7 +17,7 @@ export type AttemptResult = {
   at: number; // Date.now()
 };
 
-// Finished exercises and their mistakes, in all and one by one (see charAttempts.ts).
+// Finished exercises and their mistakes, in all and by device (see charAttempts.ts).
 export type CharProgress = AttemptHistory & {
   best: Grade;
   lastAt: number; // time of the last attempt, 0 if unknown (migrated data)

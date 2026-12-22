@@ -4,6 +4,7 @@ import { afterEach, expect, it } from 'vitest';
 import { readingStory } from '@/entities/story/index.ts';
 import {
   _resetProgressCache,
+  dayKey,
   getProgress,
   pendingItems,
 } from '@/entities/practice/index.ts';
@@ -48,6 +49,16 @@ it('asks the words of one part and keeps a wrong answer with the story only', ()
   expect(pendingItems(mistakes, 'story:my-new-friend')).toEqual([word.w]);
   expect(pendingItems(mistakes, 'story:my-new-classmate')).toEqual([]);
   expect(pendingItems(mistakes, 'class:1')).toEqual([]);
+});
+
+it('counts as practice of the day without planning HSK reviews', () => {
+  renderPractice('/reading/hsk-0/my-new-friend/practice/zh-en');
+  fireEvent.click(document.querySelector('.quiz-option')!);
+  const { daily, history, srs } = getProgress();
+  const today = dayKey(Date.now());
+  expect(daily).toEqual({ day: today, streak: 1 });
+  expect(history?.[today]).toEqual({ chars: 0, answers: 1 });
+  expect(srs ?? {}).toEqual({});
 });
 
 it('sends an unknown round to the story menu and a wrong folder to the right one', () => {
