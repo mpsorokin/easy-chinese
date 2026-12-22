@@ -98,11 +98,11 @@ Delivery can be delayed by connectivity and device settings. Run
 
 `.github/workflows/ci.yml` runs lint, lint:fsd, format:check, typecheck and build on every
 push and pull request. It runs no tests: run `npm test` (and `npm run e2e`) locally.
-
-### Versioning
 On `main` the same build, made with `--base /<repo>/` and `404.html` as the router fallback,
 is then published to GitHub Pages by a separate `deploy` job. Only that job may publish, and
 it runs no npm code. Actions are pinned to commits, so update them by hand.
+
+### Versioning
 
 A git `post-commit` hook (`.githooks/post-commit` → `scripts/bump-version.ts`) bumps
 `"version"` in `package.json` and `package-lock.json` and amends it into the commit you just
@@ -212,10 +212,10 @@ src/
     word-writing/         — writing a word by hand (WordWritingPractice, history)
     read-aloud/           — sentence player and word pronunciation (speech synthesis),
                             reader toggles; shared by stories and course dialogues
-    word-status/          — mark a word as new / learning / known, and the status legend
-    install-app/          — install offer (beforeinstallprompt, iOS Share-menu steps)
     progress-backup/      — export and import of all learning progress as one file (merged
                             into what is saved), on Stats and My Classes
+    word-status/          — mark a word as new / learning / known, and the status legend
+    install-app/          — install offer (beforeinstallprompt, iOS Share-menu steps)
     toggle-theme/         — ThemeControl and PageToolbar (back link + theme control)
   entities/               — business data and its stores
     hanzi/                — characters: types, decks (data/decks/*.json, edit these), HSK
