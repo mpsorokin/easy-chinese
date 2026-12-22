@@ -1,5 +1,5 @@
-/* The flashcards of a radical: the hero with the deck's progress, the card (and once it is
-   turned, the example sentences beside it on a wide screen), then Previous, Flip, Next. */
+/* The flashcards of a radical: the hero with the deck's progress, the card (its
+   back holds the meaning and the example sentences), then Previous, Flip, Next. */
 .radical-hero-cards h1 {
   max-width: max(175px, 52%);
   text-wrap: balance;
@@ -22,61 +22,99 @@
 
 .radical-cards {
   display: grid;
-  grid-template-columns: 1fr;
+  --card-width: 720px;
+  --card-pad: clamp(14px, 2vw, 26px);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--r-gap);
 }
 
-/* The card: a flip button the size of the card, both faces in one grid cell so the card
-   is as tall as the taller face. */
+/* The card: one frame for both sides, so turning it never changes its width. The flip
+   button fills the front; on the back it is the part above the sentences. */
 .radical-flashcard {
   position: relative;
-  perspective: 1400px;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 680px;
+  max-width: var(--card-width);
+  min-height: clamp(392px, 38vw, 480px);
   justify-self: center;
+  border: 1px solid var(--r-edge);
+  border-radius: var(--r-radius);
+  background: var(--r-paper);
+  touch-action: pan-y;
+}
+
+/* The turn: the new side swings in from edge-on. */
+.radical-flashcard.is-flipped {
+  animation: radical-turn 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.radical-flashcard.is-returned {
+  animation: radical-turn-back 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes radical-turn {
+  from {
+    transform: perspective(1400px) rotateY(-90deg);
+  }
+}
+
+@keyframes radical-turn-back {
+  from {
+    transform: perspective(1400px) rotateY(90deg);
+  }
 }
 
 .radical-flashcard-flip {
   display: grid;
+  flex: 1;
   width: 100%;
-  height: 100%;
   padding: 0;
   border: 0;
-  border-radius: var(--r-radius);
+  border-radius: inherit;
   background: none;
   cursor: pointer;
   touch-action: pan-y;
 }
 
-.radical-flashcard-inner {
-  display: grid;
-  width: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+.radical-flashcard.is-flipped .radical-flashcard-flip {
+  flex: none;
 }
 
-.radical-flashcard.is-flipped .radical-flashcard-inner {
-  transform: rotateY(180deg);
-}
-
-.radical-flashcard-face {
+.radical-flashcard-front {
   position: relative;
   display: grid;
-  grid-area: 1/1;
-  min-height: clamp(392px, 38vw, 480px);
   align-content: center;
   justify-items: center;
   gap: 10px;
   padding: 24px;
-  border: 1px solid var(--r-edge);
-  border-radius: var(--r-radius);
-  background: var(--r-paper);
-  backface-visibility: hidden;
+  border-radius: inherit;
   text-align: center;
 }
 
+.radical-flashcard.is-flipped .radical-flashcard-front {
+  display: none;
+}
+
+/* The back: the character in its square, what it means beside it. The room on the right
+   is the play button's. */
+.radical-flashcard-back {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  padding: 20px 70px 16px var(--card-pad);
+  text-align: left;
+}
+
+.radical-flashcard-meaning {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
 /* Hills in the bottom-left corner, faint in the dark. */
-.radical-flashcard-face::before {
+.radical-flashcard-front::before {
   content: '';
   position: absolute;
   inset: auto auto 0 0;
@@ -89,37 +127,36 @@
   opacity: 0.7;
 }
 
-[data-theme='dark'] .radical-flashcard-face::before {
+[data-theme='dark'] .radical-flashcard-front::before {
   opacity: 0.18;
 }
 
-.radical-flashcard-back {
-  transform: rotateY(180deg);
-}
-
-.radical-flashcard-char,
-.radical-flashcard-char-small,
+.radical-char-grid,
 .radical-flashcard-parts {
   font-family: var(--r-hanzi);
 }
 
 .radical-flashcard-char {
-  font-size: clamp(128px, 16vw, 196px);
-  line-height: 1.1;
+  font-size: clamp(200px, 19vw, 260px);
 }
 
-/* The turned card's character in its practice square (CharacterGrid.tsx). */
-.radical-flashcard-char-small {
+/* The character in its practice square (CharacterGrid.tsx), on both sides of the card;
+   the font size is the side of the square. */
+.radical-char-grid {
   position: relative;
   display: grid;
   place-items: center;
   width: 1em;
   aspect-ratio: 1;
   border: 1px solid var(--r-edge);
-  font-size: clamp(174px, 18vw, 232px);
+  line-height: 1;
 }
 
-.radical-flashcard-char-small svg {
+.radical-flashcard-back .radical-char-grid {
+  font-size: clamp(104px, 11vw, 136px);
+}
+
+.radical-char-grid svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -141,6 +178,7 @@
 }
 
 .radical-flashcard-parts {
+  white-space: nowrap;
   background: color-mix(in srgb, var(--r-edge) 34%, var(--r-paper));
   font-size: clamp(18px, 2vw, 24px);
   padding: 4px 16px;
@@ -154,8 +192,8 @@
   color: var(--r-sub);
 }
 
-/* The play button top-right and the pinyin hint top-left, over both faces. */
-.radical-flashcard .radical-audio,
+/* The play button top-right and the pinyin hint top-left, over both sides. */
+.radical-flashcard > .radical-audio,
 .radical-hint {
   position: absolute;
   top: 14px;
@@ -186,8 +224,10 @@
 
 /* Previous at the start, Flip in the middle and Next at the end of the row. */
 .radical-cards-actions {
-  grid-column: 1/-1;
   display: grid;
+  width: 100%;
+  max-width: var(--card-width);
+  justify-self: center;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
@@ -213,10 +253,9 @@
 .radical-examples {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--r-edge);
-  border-radius: var(--r-radius);
-  background: var(--r-paper);
-  padding: 0 clamp(16px, 2vw, 26px);
+  flex: 1;
+  border-top: 1px solid var(--r-edge);
+  padding: 0 var(--card-pad) 6px;
 }
 
 .radical-examples-head {
@@ -224,7 +263,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 18px;
-  padding: 10px 0;
+  padding: 4px 0;
 }
 
 .radical-examples-head h2 {
@@ -281,7 +320,7 @@
   justify-content: space-between;
   gap: 12px;
   border-top: 1px solid var(--r-edge);
-  padding: 14px 0;
+  padding: 8px 0;
 }
 
 .radical-example-text {
@@ -295,7 +334,7 @@
 }
 
 .radical-example-zh {
-  font: clamp(27px, 3vw, 38px)/1.3 var(--r-hanzi);
+  font: clamp(24px, 2.4vw, 30px)/1.3 var(--r-hanzi);
   overflow-wrap: anywhere;
 }
 
@@ -307,7 +346,7 @@
 }
 
 .radical-example-en {
-  font-size: clamp(16px, 1.6vw, 20px);
+  font-size: clamp(15px, 1.4vw, 17px);
   overflow-wrap: anywhere;
   color: var(--r-sub);
 }
@@ -341,13 +380,6 @@
   padding-inline: 0.12em;
 }
 
-/* Wide: the turned card and its examples side by side. */
-@media (width >= 850px) {
-  .radical-cards.is-open {
-    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
-  }
-}
-
 /* Narrow: everything in one column, the buttons stuck to the bottom of the screen. */
 @media (width < 850px) {
   .radical-deck-progress {
@@ -357,17 +389,21 @@
   }
 
   .radical-flashcard {
-    max-width: none;
+    min-height: 248px;
   }
 
-  .radical-flashcard-face {
-    min-height: clamp(270px, 48vw, 340px);
+  .radical-flashcard-front {
     gap: 6px;
-    padding: 14px;
+    /* Clear of the buttons above and the hint below. */
+    padding: 54px 14px 42px;
   }
 
-  .radical-flashcard-char-small {
-    font-size: clamp(116px, 23vw, 158px);
+  .radical-flashcard-back {
+    padding: 14px 62px 12px var(--card-pad);
+  }
+
+  .radical-flashcard-back .radical-char-grid {
+    font-size: clamp(92px, 26vw, 124px);
   }
 
   .radical-flashcard-py {
@@ -378,7 +414,7 @@
     font-size: 22px;
   }
 
-  .radical-flashcard .radical-audio,
+  .radical-flashcard > .radical-audio,
   .radical-hint {
     top: 9px;
     right: 9px;
@@ -392,20 +428,10 @@
 
   .radical-examples-head {
     gap: 4px 12px;
-    padding: 4px 0;
   }
 
   .radical-examples li {
-    padding: 10px 0;
     gap: 6px;
-  }
-
-  .radical-examples ul {
-    grid-auto-rows: auto;
-  }
-
-  .radical-examples {
-    padding-inline: 12px;
   }
 
   .radical-cards {
@@ -413,12 +439,8 @@
     grid-template-rows: 1fr auto;
   }
 
-  .radical-cards.is-open {
-    grid-template-rows: auto 1fr auto;
-  }
-
-  .radical-cards:not(.is-open) .radical-flashcard-char {
-    font-size: clamp(128px, 38vw, 192px);
+  .radical-flashcard-char {
+    font-size: clamp(164px, 56vw, 300px);
   }
 
   .radical-cards-actions {
@@ -466,18 +488,6 @@
     font-size: 20px;
   }
 
-  .radical-example-zh {
-    font-size: 24px;
-  }
-
-  .radical-example-en {
-    font-size: 15px;
-  }
-
-  .radical-flashcard-face {
-    min-height: 248px;
-  }
-
   .radical-cards-actions {
     gap: 5px;
   }
@@ -511,31 +521,30 @@
     font-size: 42px;
   }
 
-  .radical-flashcard-face {
+  .radical-flashcard {
     min-height: 408px;
-    gap: 6px;
-    padding-block: 16px;
   }
 
-  .radical-flashcard-char-small {
-    font-size: 190px;
+  .radical-flashcard-back {
+    padding-block: 14px 12px;
+  }
+
+  .radical-flashcard-char {
+    font-size: 220px;
+  }
+
+  .radical-flashcard-back .radical-char-grid {
+    font-size: 116px;
   }
 
   .radical-examples li {
-    padding-block: 8px;
-  }
-
-  .radical-example-zh {
-    font-size: 30px;
-  }
-
-  .radical-example-en {
-    font-size: 17px;
+    padding-block: 5px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .radical-flashcard-inner {
-    transition: none;
+  .radical-flashcard.is-flipped,
+  .radical-flashcard.is-returned {
+    animation: none;
   }
 }

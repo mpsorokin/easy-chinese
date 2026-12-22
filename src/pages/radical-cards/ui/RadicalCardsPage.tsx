@@ -63,7 +63,7 @@ function Sentence({
   });
 }
 
-// Three sentences with the character, shown once the card is turned. Pinyin and English
+// Three sentences with the character, on the back of the card. Pinyin and English
 // stay hidden until their switch is pressed; give it a key per card so they hide again.
 function Examples({ entry }: { entry: RadicalChar }) {
   const [pinyin, setPinyin] = useState(false);
@@ -131,7 +131,10 @@ function RadicalCards({
   // A new random order on every visit, and again after the last card.
   const [order, setOrder] = useState(() => shuffle(chars.map((_, i) => i)));
   const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(false);
+  // 'new' is a card not turned yet: face up like 'front', but without the turning animation.
+  const [side, setSide] = useState<'new' | 'front' | 'back'>('new');
+  const flipped = side === 'back';
+  const flip = () => setSide((s) => (s === 'back' ? 'front' : 'back'));
   const [pinyinShown, setPinyinShown] = useState(false);
   const swipe = useRef<{ x: number; y: number } | undefined>(undefined);
   const swiped = useRef(false);
@@ -144,7 +147,7 @@ function RadicalCards({
     (next: number) => {
       if (next < 0 || next >= total) return;
       setIndex(next);
-      setFlipped(false);
+      setSide('new');
       setPinyinShown(false);
     },
     [total],
@@ -181,89 +184,93 @@ function RadicalCards({
           <span>{t.stepOfTotal(index + 1, total)}</span>
         </div>
       </RadicalHeader>
-      <div className={'radical-cards' + (flipped ? ' is-open' : '')}>
-        <div className={'radical-flashcard' + (flipped ? ' is-flipped' : '')}>
+      <div className="radical-cards">
+        {/* One frame for both sides, so the card keeps its width when it is turned. The
+            swipe works all over it; the sentences have buttons of their own, so only the
+            part above them is the flip button. */}
+        <div
+          className={
+            'radical-flashcard' +
+            (flipped ? ' is-flipped' : side === 'front' ? ' is-returned' : '')
+          }
+          onPointerDown={(e) => {
+            // A swipe that ended without a click must not swallow the next tap.
+            swiped.current = false;
+            swipe.current = undefined;
+            const button = (e.target as Element).closest(
+              '.radical-flashcard-flip',
+            );
+            // Dragging a mouse over the sentences selects their text.
+            if (!button && e.pointerType === 'mouse') return;
+            swipe.current = { x: e.clientX, y: e.clientY };
+            // Its pointerup comes here even if the pointer leaves the card.
+            button?.setPointerCapture?.(e.pointerId);
+          }}
+          onPointerCancel={() => {
+            swipe.current = undefined;
+          }}
+          onPointerUp={(e) => {
+            const start = swipe.current;
+            swipe.current = undefined;
+            if (!start) return;
+            const dx = e.clientX - start.x;
+            if (
+              Math.abs(dx) < SWIPE ||
+              Math.abs(dx) < Math.abs(e.clientY - start.y)
+            )
+              return;
+            swiped.current = true;
+            go(dx < 0 ? index + 1 : index - 1);
+          }}
+          onClickCapture={(e) => {
+            if (!swiped.current) return;
+            swiped.current = false;
+            e.stopPropagation();
+          }}
+        >
           <button
             type="button"
             className="radical-flashcard-flip"
             aria-pressed={flipped}
             aria-describedby={hintId}
-            onPointerDown={(e) => {
-              // A swipe that ended without a click must not swallow the next tap.
-              swiped.current = false;
-              swipe.current = { x: e.clientX, y: e.clientY };
-              // Its pointerup comes here even if the finger leaves the card.
-              e.currentTarget.setPointerCapture?.(e.pointerId);
-            }}
-            onPointerCancel={() => {
-              swipe.current = undefined;
-            }}
-            onPointerUp={(e) => {
-              const start = swipe.current;
-              swipe.current = undefined;
-              if (!start) return;
-              const dx = e.clientX - start.x;
-              if (
-                Math.abs(dx) < SWIPE ||
-                Math.abs(dx) < Math.abs(e.clientY - start.y)
-              )
-                return;
-              swiped.current = true;
-              go(dx < 0 ? index + 1 : index - 1);
-            }}
-            onClick={() => {
-              if (swiped.current) {
-                swiped.current = false;
-                return;
-              }
-              setFlipped((f) => !f);
-            }}
+            onClick={flip}
           >
-            <span className="radical-flashcard-inner">
-              <span
-                className="radical-flashcard-face radical-flashcard-front"
-                aria-hidden={flipped}
-              >
-                <span className="radical-flashcard-char" lang="zh-Hans">
-                  {entry.c}
-                </span>
-                {/* Always laid out, only hidden, so showing the pinyin does not move the card. */}
-                <span
-                  className={
-                    'radical-flashcard-py' + (pinyinShown ? '' : ' is-hidden')
-                  }
-                  lang="zh-Latn"
-                >
-                  {entry.py}
-                </span>
-                {/* Out of the card's name, which is its face, but read as its description. */}
-                <span
-                  id={hintId}
-                  className="radical-flashcard-tap"
-                  aria-hidden="true"
-                >
-                  ↻ {t.radicalCards.tapToFlip}
-                </span>
+            <span className="radical-flashcard-front" aria-hidden={flipped}>
+              <span className="radical-flashcard-char">
+                <CharacterGrid c={entry.c} leading={r.leadingStrokes} />
               </span>
+              {/* Always laid out, only hidden, so showing the pinyin does not move the card. */}
               <span
-                className="radical-flashcard-face radical-flashcard-back"
-                aria-hidden={!flipped}
+                className={
+                  'radical-flashcard-py' + (pinyinShown ? '' : ' is-hidden')
+                }
+                lang="zh-Latn"
               >
-                {/* Filled only when turned, so the meaning never shows through. */}
-                {flipped && (
-                  <>
-                    <CharacterGrid c={entry.c} leading={r.leadingStrokes} />
-                    <span className="radical-flashcard-py" lang="zh-Latn">
-                      {entry.py}
-                    </span>
-                    <span className="radical-flashcard-en">{entry.en}</span>
-                    <span className="radical-flashcard-parts" lang="zh-Hans">
-                      {decomposition(r, entry)}
-                    </span>
-                  </>
-                )}
+                {entry.py}
+              </span>
+              {/* Out of the card's name, which is its face, but read as its description. */}
+              <span
+                id={hintId}
+                className="radical-flashcard-tap"
+                aria-hidden="true"
+              >
+                ↻ {t.radicalCards.tapToFlip}
               </span>
             </span>
+            {flipped && (
+              <span className="radical-flashcard-back">
+                <CharacterGrid c={entry.c} leading={r.leadingStrokes} />
+                <span className="radical-flashcard-meaning">
+                  <span className="radical-flashcard-py" lang="zh-Latn">
+                    {entry.py}
+                  </span>
+                  <span className="radical-flashcard-en">{entry.en}</span>
+                  <span className="radical-flashcard-parts" lang="zh-Hans">
+                    {decomposition(r, entry)}
+                  </span>
+                </span>
+              </span>
+            )}
           </button>
 
           <SpeakButton className="radical-audio" text={entry.c} />
@@ -278,8 +285,8 @@ function RadicalCards({
               ? t.radicalCards.hidePinyin
               : t.radicalCards.showPinyin}
           </button>
+          {flipped && <Examples key={entry.c} entry={entry} />}
         </div>
-        {flipped && <Examples key={entry.c} entry={entry} />}
         <div className="radical-cards-actions">
           <button
             type="button"
@@ -289,11 +296,7 @@ function RadicalCards({
           >
             {t.radicalCards.prev}
           </button>
-          <button
-            type="button"
-            className="radical-btn"
-            onClick={() => setFlipped((f) => !f)}
-          >
+          <button type="button" className="radical-btn" onClick={flip}>
             {t.radicalCards.flipButton}
           </button>
           <button
