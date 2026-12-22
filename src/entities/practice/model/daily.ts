@@ -25,6 +25,26 @@ export function addXp(prev: Daily | undefined, xp: number, now: number): Daily {
   return { day, xp, streak };
 }
 
+// Whole days from one day key to a later one.
+const daysBetween = (from: string, to: string) =>
+  Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+
+// The daily totals of two devices: the later day, and one streak when the two runs of days
+// touch or overlap. The same day on both counts once (its larger XP), so importing a
+// backup twice adds nothing.
+export function mergeDaily(a: Daily, b: Daily): Daily {
+  const [last, first] = a.day >= b.day ? [a, b] : [b, a];
+  const gap = daysBetween(first.day, last.day);
+  return {
+    day: last.day,
+    xp: gap === 0 ? Math.max(a.xp, b.xp) : last.xp,
+    streak:
+      gap <= last.streak
+        ? Math.max(last.streak, first.streak + gap)
+        : last.streak,
+  };
+}
+
 // The streak still counts until the end of the day after the last practice.
 export const currentStreak = (d: Daily | undefined, now: number) =>
   d && (d.day === dayKey(now) || d.day === yesterdayKey(now)) ? d.streak : 0;

@@ -298,16 +298,17 @@ export const t = {
   },
   myClassesDescription: 'Materials from lessons with your teacher',
   noClasses: 'No class materials yet.',
-  classBackup: {
+  backup: {
+    title: 'Backup',
     export: 'Export progress',
     import: 'Import progress',
     description:
-      'Save or transfer your class stars and review queue. Import keeps your best scores and completed repetitions.',
+      'Save all your progress to a file or move it to another device. Import adds the file to what is here and keeps the best results.',
     exported: 'Progress exported.',
     exportFailed: 'Could not export progress. Please check browser storage.',
-    imported: 'Progress imported. Best scores and mistakes were combined.',
+    imported: 'Progress imported and combined with what was here.',
     importFailed:
-      'Could not import progress. Check that this is a valid My Classes backup.',
+      'Could not import progress. Check that this is an Easy Chinese backup.',
   },
   classHsk: {
     label: 'Class vocabulary and HSK',

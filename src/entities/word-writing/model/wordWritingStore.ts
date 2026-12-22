@@ -1,6 +1,7 @@
 // The "Write the word" journal of every word, stored under `hanzi:wordWriting` and shared
 // by every reader of the tab (see storage.ts).
 import {
+  mergeJournals,
   openWriting,
   updateWriting,
   WORD_WRITING_MODES,
@@ -14,6 +15,7 @@ import {
   appStore,
   isCount,
   isRecord,
+  mergeRecords,
   useStoredValue,
 } from '@/shared/lib/index.ts';
 
@@ -46,7 +48,7 @@ function isAttempt(x: unknown): x is WordWritingAttempt {
 }
 
 // A journal with a broken attempt is dropped whole: its positions would not line up.
-function normalize(raw: unknown): WordWritingJournals {
+export function normalizeWordWriting(raw: unknown): WordWritingJournals {
   if (!isRecord(raw)) return {};
   return Object.fromEntries(
     Object.entries(raw).filter(
@@ -61,8 +63,16 @@ function normalize(raw: unknown): WordWritingJournals {
 
 const journals = appStore<{ wordWriting: WordWritingJournals }>().key(
   'wordWriting',
-  normalize,
+  normalizeWordWriting,
 );
+
+export const wordWritingValue = journals;
+
+// The journals of two devices, each word's attempts together.
+export const mergeWordWriting = (
+  current: WordWritingJournals,
+  incoming: WordWritingJournals,
+): WordWritingJournals => mergeRecords(current, incoming, mergeJournals);
 
 export const useWordWritingJournals = () => useStoredValue(journals);
 

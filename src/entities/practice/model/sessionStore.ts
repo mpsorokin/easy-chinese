@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import { isQuestion } from '@/entities/exercise/@x/practice.ts';
 import type { Question } from '@/entities/exercise/@x/practice.ts';
-import { appStore, isRecord } from '@/shared/lib/index.ts';
+import { appStore, isRecord, mergeRecords } from '@/shared/lib/index.ts';
 
 export type QuizAnswer = { right: boolean; reveal: string; skipped?: true };
 
@@ -92,18 +92,20 @@ const pick = <T>(
   return Object.fromEntries(out);
 };
 
-const normalizeSessions =
-  (now: number) =>
-  (raw: unknown): Sessions => ({
+export function normalizeSessions(raw: unknown, now = Date.now()): Sessions {
+  return {
     quiz: pick(isRecord(raw) ? raw.quiz : undefined, normalizeQuiz, now),
     story: pick(isRecord(raw) ? raw.story : undefined, normalizeStory, now),
-  });
+  };
+}
 
 // One copy per tab (see storage.ts). Entries expire with time, not only with writes, so
 // every read checks them against the current time again.
 const sessions = appStore<SessionStorage>().key('sessions', (raw) =>
-  normalizeSessions(Date.now())(raw),
+  normalizeSessions(raw),
 );
+
+export const sessionsValue = sessions;
 
 const filterValues = <T>(
   record: Record<string, T>,
@@ -118,6 +120,23 @@ export function loadSessions(now = Date.now()): Sessions {
   return {
     quiz: filterValues(quiz, (entry) => isFresh(entry, now)),
     story: filterValues(story, (entry) => now - entry.at <= SESSION_TTL_MS),
+  };
+}
+
+// Only the most recent rounds are kept.
+const latestQuizzes = (quiz: Sessions['quiz']): Sessions['quiz'] =>
+  Object.fromEntries(
+    Object.entries(quiz)
+      .sort((a, b) => b[1].at - a[1].at)
+      .slice(0, MAX_QUIZZES),
+  );
+
+// The unfinished work of two devices; of the same round or story, the later one.
+export function mergeSessions(current: Sessions, incoming: Sessions): Sessions {
+  const later = <T extends { at: number }>(a: T, b: T) => (b.at > a.at ? b : a);
+  return {
+    quiz: latestQuizzes(mergeRecords(current.quiz, incoming.quiz, later)),
+    story: mergeRecords(current.story, incoming.story, later),
   };
 }
 
@@ -162,11 +181,7 @@ export function saveQuiz(
         ...(roundId && { roundId }),
         ...(pendingReveal && { pendingReveal }),
       };
-    // Keep only the most recent rounds.
-    const kept = Object.entries(quiz)
-      .sort((a, b) => b[1].at - a[1].at)
-      .slice(0, MAX_QUIZZES);
-    return { ...s, quiz: Object.fromEntries(kept) };
+    return { ...s, quiz: latestQuizzes(quiz) };
   });
 }
 

@@ -110,6 +110,54 @@ function prune(journal: WordWritingJournal) {
   );
 }
 
+// How far an attempt got: a finished one beats an abandoned one, then the writing done.
+const reached = (attempt: WordWritingAttempt) => [
+  Number(attempt.completedAt !== undefined),
+  Number(attempt.abandonedAt !== undefined),
+  attempt.passes.length,
+  attempt.current.mistakes.length,
+];
+
+function gotFurther(a: WordWritingAttempt, b: WordWritingAttempt) {
+  const other = reached(b);
+  const at = reached(a).findIndex((value, i) => value !== other[i]);
+  return at >= 0 && reached(a)[at]! > other[at]!;
+}
+
+// The journals of one word from two devices: every attempt once, in time order. An attempt
+// is known by its mode and start. Of several unfinished ones in a mode only the last goes
+// on; the others are abandoned.
+export function mergeJournals(
+  current: WordWritingJournal,
+  incoming: WordWritingJournal,
+): WordWritingJournal {
+  const byStart = new Map<string, WordWritingAttempt>();
+  for (const attempt of [...current.attempts, ...incoming.attempts]) {
+    const key = `${attempt.mode}:${attempt.startedAt}`;
+    const saved = byStart.get(key);
+    if (!saved || gotFurther(attempt, saved)) byStart.set(key, attempt);
+  }
+  const attempts = [...byStart.values()].sort(
+    (a, b) => a.startedAt - b.startedAt,
+  );
+  const active = new Map(
+    attempts.filter(isActive).map((attempt) => [attempt.mode, attempt]),
+  );
+  const journal: WordWritingJournal = {
+    word: current.word,
+    attempts: attempts.map((attempt) =>
+      isActive(attempt) && active.get(attempt.mode) !== attempt
+        ? { ...attempt, abandonedAt: attempt.startedAt }
+        : attempt,
+    ),
+  };
+  prune(journal);
+  return {
+    ...journal,
+    attempts: journal.attempts.map((attempt, i) => ({ ...attempt, id: i + 1 })),
+  };
+}
+
 export const activeWriting = (
   journal: WordWritingJournal,
   mode: WordWritingMode = 'standard',

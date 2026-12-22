@@ -193,8 +193,8 @@ src/
     vocabulary/           — My Vocabulary
     vocabulary-writing/   — "Write the word" for one vocabulary word
     stats/                — practice statistics
-    my-classes/           — teacher's lessons, class journey, progress backup and printed
-                            lesson results (lib/resultsPdf, loaded on demand)
+    my-classes/           — teacher's lessons, class journey and printed lesson results
+                            (lib/resultsPdf, loaded on demand)
     class-translation/    — practice rounds and the copybook of a class
   widgets/                — composite blocks used by several pages
     quiz/                 — QuizPage, QuizRunner and the question types
@@ -212,6 +212,8 @@ src/
                             reader toggles; shared by stories and course dialogues
     word-status/          — mark a word as new / learning / known, and the status legend
     install-app/          — install offer (beforeinstallprompt, iOS Share-menu steps)
+    progress-backup/      — export and import of all learning progress as one file (merged
+                            into what is saved), on Stats and My Classes
     toggle-theme/         — ThemeControl and PageToolbar (back link + theme control)
   entities/               — business data and its stores
     hanzi/                — characters: types, decks (data/decks/*.json, edit these), HSK
@@ -329,8 +331,8 @@ the right answer at a random place. Tests in `src/entities/class-lesson/model/` 
 for every lesson.
 
 Each lesson on the class journey has **Print results**: an A4 PDF with the status, best score,
-grade, last attempt and tries of every exercise, and the words missed in each. The class
-progress backup (export/import) carries these tries too.
+grade, last attempt and tries of every exercise, and the words missed in each. The progress
+backup (export/import) carries these tries too.
 
 ### Add a course lesson or exercise
 

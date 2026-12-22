@@ -44,14 +44,18 @@ playback again when the control is available.
 
 ## Export and import progress
 
-1. At the top of the catalog, select **Export progress**. The download is a JSON file named
-   `my-classes-progress-YYYY-MM-DD.json` and contains the class stars and mistakes.
-2. On the destination browser, open **My Classes**, select **Import progress** and choose that
-   file. Import keeps the higher score for each activity and part and combines the mistake lists
-   without duplicates.
-3. Confirm that the success message appears and that the lesson's exercise cards reflect the merged progress.
-   An invalid file shows an error. The backup covers My Classes stars and mistakes only.
+1. At the top of the catalog, or at the bottom of **Stats**, select **Export progress**. The
+   download is a JSON file named `easy-chinese-progress-YYYY-MM-DD.json`. It contains all learning
+   progress: results of the course, classes and stories, review schedule, XP and streak,
+   mistakes, unfinished rounds, word statuses and handwriting. Settings such as the theme stay
+   on the device.
+2. On the destination browser, open either page, select **Import progress** and choose that
+   file. Import merges it into what is there: the better result of each activity stays, and
+   importing the same file again changes nothing.
+3. Confirm that the success message appears and that the exercise cards reflect the merged progress.
+   An invalid file shows an error and changes nothing. Older `my-classes-progress-*.json` files
+   can still be imported.
 
 Verification: [class navigation and practice](../../e2e/my-classes.spec.ts),
 [mistake controls](../../src/pages/class-translation/ui/ClassTranslationPage.test.tsx) and
-[backup handling](../../src/pages/my-classes/model/classProgressBackup.test.ts).
+[backup handling](../../src/features/progress-backup/model/progressBackup.test.ts).

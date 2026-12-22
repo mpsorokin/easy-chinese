@@ -1,0 +1,83 @@
+// Two devices' progress as one, for importing a backup. Nothing is added up: the better or
+// the later of two entries stays, so importing the same file again changes nothing.
+import { mergeDaily } from '@/entities/practice/model/daily.ts';
+import type { Grade } from '@/entities/practice/model/grading.ts';
+import { mergeMistakes } from '@/entities/practice/model/mistakes.ts';
+import {
+  mergePracticeStats,
+  normalizeProgress,
+} from '@/entities/practice/model/progress.ts';
+import type {
+  CharProgress,
+  DayActivity,
+  ExerciseProgress,
+  Progress,
+} from '@/entities/practice/model/progress.ts';
+import { mergeSrs } from '@/entities/practice/model/srs.ts';
+import { mergeRecords } from '@/shared/lib/index.ts';
+
+const better = (a: Grade, b: Grade): Grade => (a >= b ? a : b);
+
+function mergeChar(a: CharProgress, b: CharProgress): CharProgress {
+  // Attempts and mistakes belong together: both from the longer history.
+  const { attempts, mistakes } = b.attempts > a.attempts ? b : a;
+  return {
+    best: better(a.best, b.best),
+    attempts,
+    mistakes,
+    lastAt: Math.max(a.lastAt, b.lastAt),
+  };
+}
+
+function mergeExercise(
+  a: ExerciseProgress,
+  b: ExerciseProgress,
+): ExerciseProgress {
+  const stars = Math.max(a.stars ?? -1, b.stars ?? -1);
+  return {
+    best: better(a.best, b.best),
+    at: Math.max(a.at, b.at),
+    ...(stars >= 0 && { stars }),
+  };
+}
+
+const mergeDay = (a: DayActivity, b: DayActivity): DayActivity => ({
+  xp: Math.max(a.xp, b.xp),
+  chars: Math.max(a.chars, b.chars),
+  answers: Math.max(a.answers, b.answers),
+});
+
+export function mergeProgress(current: Progress, incoming: Progress): Progress {
+  const merged = {
+    version: 2,
+    chars: mergeRecords(current.chars, incoming.chars, mergeChar),
+    lessons: mergeRecords(current.lessons, incoming.lessons, (a, b) =>
+      mergeRecords(a, b, mergeExercise),
+    ),
+    lastClassPractice: current.lastClassPractice ?? incoming.lastClassPractice,
+    classPractice: mergeRecords(
+      current.classPractice,
+      incoming.classPractice,
+      Math.max,
+    ),
+    classPracticeStats: mergePracticeStats(
+      current.classPracticeStats,
+      incoming.classPracticeStats ?? {},
+    ),
+    storyPractice: mergeRecords(
+      current.storyPractice,
+      incoming.storyPractice,
+      Math.max,
+    ),
+    journey: mergeRecords(current.journey, incoming.journey, mergeExercise),
+    srs: mergeRecords(current.srs, incoming.srs, mergeSrs),
+    daily:
+      current.daily && incoming.daily
+        ? mergeDaily(current.daily, incoming.daily)
+        : (current.daily ?? incoming.daily),
+    mistakes: mergeMistakes(current.mistakes, incoming.mistakes ?? {}),
+    history: mergeRecords(current.history, incoming.history, mergeDay),
+  };
+  // Leaves out the optional maps that are empty.
+  return normalizeProgress(merged) ?? current;
+}

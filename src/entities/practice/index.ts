@@ -7,6 +7,7 @@ export * from './model/progress.ts';
 export * from './model/progressQueries.ts';
 export * from './model/progressUpdates.ts';
 export * from './model/progressStore.ts';
+export * from './model/mergeProgress.ts';
 export * from './model/sessionStore.ts';
 export * from './model/srs.ts';
 export * from './model/useProgress.ts';

@@ -12,6 +12,7 @@ import {
   writingSummary,
 } from '@/entities/word-writing/index.ts';
 import { reviewItems } from '@/features/journey/index.ts';
+import { ProgressBackup } from '@/features/progress-backup/index.ts';
 import { StudyPageHeader } from '@/widgets/study-header/index.ts';
 import {
   activityCalendar,
@@ -215,6 +216,15 @@ export default function StatsPage() {
         <p className="stats-empty">
           {due ? t.stats.reviewCount(due) : t.stats.reviewEmpty}
         </p>
+      </section>
+
+      <section className="study-card stats-card" aria-labelledby="stats-backup">
+        <SectionHeading
+          id="stats-backup"
+          icon="download"
+          title={t.backup.title}
+        />
+        <ProgressBackup />
       </section>
     </main>
   );

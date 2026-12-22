@@ -11,8 +11,8 @@
    returns you to Journey.
 
 Progress, vocabulary statuses and writing history are stored in the browser. The
-[My Classes backup](my-classes.md#export-and-import-progress) transfers class stars and mistakes
-between browsers.
+**Backup** section at the bottom of Stats [saves all of it to a file](my-classes.md#export-and-import-progress)
+and imports it in another browser.
 
 ## Change appearance or install the app
 

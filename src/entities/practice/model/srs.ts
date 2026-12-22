@@ -25,6 +25,12 @@ export function srsAnswer(
   return { box, due: now + SRS_DAYS[box]! * DAY_MS };
 }
 
+// The entry of an item two devices have: the one answered last.
+export function mergeSrs(a: SrsEntry, b: SrsEntry): SrsEntry {
+  const answeredAt = ({ box, due }: SrsEntry) => due - SRS_DAYS[box]! * DAY_MS;
+  return answeredAt(b) > answeredAt(a) ? b : a;
+}
+
 // Items due for review, the longest overdue first.
 export function dueItems(
   srs: Readonly<Record<string, SrsEntry>>,

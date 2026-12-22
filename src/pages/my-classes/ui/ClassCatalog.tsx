@@ -18,8 +18,9 @@ import {
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { classCatalogCopy } from '@/entities/class-catalog/index.ts';
+import { ProgressBackup } from '@/features/progress-backup/index.ts';
 import ClassCover from './ClassCover.tsx';
-import ClassProgressBackup from './ClassProgressBackup.tsx';
+import ClassHskCoverage from './ClassHskCoverage.tsx';
 
 function ClassCatalogCard({ lesson }: { lesson: ClassLesson }) {
   const titleId = `class-title-${lesson.id}`;
@@ -92,7 +93,10 @@ export default function ClassCatalog() {
           <WriteIcon name="layers" /> {t.journey.viewJourney}{' '}
           <WriteIcon name="arrow" />
         </Link>
-        <ClassProgressBackup />
+        <div className="class-backup">
+          <ProgressBackup />
+          <ClassHskCoverage />
+        </div>
       </header>
       {classLessons.length ? (
         <ul className="class-list" role="list">

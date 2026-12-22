@@ -1,0 +1,28 @@
+.progress-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progress-backup-actions button {
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--accent-strong);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.progress-backup-actions button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.progress-backup p {
+  margin: 8px 0 0;
+  color: var(--warm-muted);
+  font-size: 0.875rem;
+}
