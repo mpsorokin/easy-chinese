@@ -27,7 +27,7 @@ const SCREENSHOT_LABELS = {
 };
 
 // Manifest URLs are relative: they resolve against the manifest's own address, so they
-// keep working when GitHub Pages builds with `--base /<repo>/` (.github/workflows/pages.yml).
+// keep working when GitHub Pages builds with `--base /<repo>/` (.github/workflows/ci.yml).
 const relative = (path: string) => path.replace(/^\//, '');
 
 // Long-press menu entry of the app icon; its icon is made by `npm run shortcut-icons`.

@@ -94,12 +94,13 @@ Delivery can be delayed by connectivity and device settings. Run
 
 ### Deploying
 
-Pushing to `main` deploys to GitHub Pages (`.github/workflows/pages.yml`). The site is built
-with `--base /<repo>/`, and `404.html` serves as the router fallback.
 `.github/workflows/ci.yml` runs lint, lint:fsd, format:check, typecheck and build on every
 push and pull request. It runs no tests: run `npm test` (and `npm run e2e`) locally.
 
 ### Versioning
+On `main` the same build, made with `--base /<repo>/` and `404.html` as the router fallback,
+is then published to GitHub Pages by a separate `deploy` job. Only that job may publish, and
+it runs no npm code. Actions are pinned to commits, so update them by hand.
 
 A git `post-commit` hook (`.githooks/post-commit` → `scripts/bump-version.ts`) bumps
 `"version"` in `package.json` and `package-lock.json` and amends it into the commit you just
