@@ -3,18 +3,12 @@ import { Link } from 'react-router';
 import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
 import { useWordStatuses, vocabulary } from '@/entities/vocabulary/index.ts';
-import {
-  hasAccounts,
-  signOut,
-  SyncPanel,
-  useAccount,
-} from '@/features/account/index.ts';
+import { signOut, SyncPanel, useAccount } from '@/features/account/index.ts';
 import { reviewItems, useClassJourney } from '@/features/journey/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   APP_VERSION,
   journeyReviewPath,
-  loginPath,
   statsPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
@@ -33,7 +27,7 @@ const monthYear = new Intl.DateTimeFormat('en', {
   year: 'numeric',
 });
 
-// The user's page: the signed-in account or a guest, and the learner's own progress in
+// The user's page: the signed-in account (a guest in a build without accounts), and the learner's own progress in
 // short (the statistics page has the rest).
 export default function AccountPage() {
   const account = useAccount();
@@ -117,11 +111,6 @@ export default function AccountPage() {
               {t.account.learner(HSK1_LEVEL.id)}
             </li>
           </ul>
-          {!account && hasAccounts && (
-            <Link className="accent-pill account-login" to={loginPath}>
-              {t.account.logIn}
-            </Link>
-          )}
         </div>
       </section>
 

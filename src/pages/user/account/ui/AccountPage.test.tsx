@@ -11,24 +11,20 @@ import {
   accountPath,
   APP_VERSION,
   journeyReviewPath,
-  loginPath,
   statsPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 
-const api = vi.hoisted(() => ({ hasAccounts: true, SESSION_KEY: 'session' }));
+const api = vi.hoisted(() => ({ SESSION_KEY: 'session' }));
 vi.mock('@/shared/api/index.ts', () => ({
-  get hasAccounts() {
-    return api.hasAccounts;
-  },
+  hasAccounts: true,
   SESSION_KEY: api.SESSION_KEY,
   loadSupabase: () =>
     Promise.resolve({ auth: { signOut: () => Promise.resolve({}) } }),
 }));
 
 afterEach(() => {
-  api.hasAccounts = true;
   cleanup();
   localStorage.clear();
   _resetProgressCache();
@@ -45,9 +41,6 @@ it('shows a guest, every section and the app version', () => {
   open();
   expect(screen.getByRole('heading', { name: t.account.title })).toBeTruthy();
   expect(screen.getByRole('heading', { name: t.account.guest })).toBeTruthy();
-  expect(
-    screen.getByRole('link', { name: t.account.logIn }).getAttribute('href'),
-  ).toBe(loginPath);
   for (const name of [t.account.learning, t.account.medals])
     expect(screen.getByRole('region', { name })).toBeTruthy();
   expect(screen.queryByRole('region', { name: t.account.details })).toBeNull();
@@ -57,12 +50,6 @@ it('shows a guest, every section and the app version', () => {
       .getAttribute('href'),
   ).toBe(statsPath);
   expect(screen.getByText(t.appVersion(APP_VERSION))).toBeTruthy();
-});
-
-it('offers no login in a build without accounts', () => {
-  api.hasAccounts = false;
-  open();
-  expect(screen.queryByRole('link', { name: t.account.logIn })).toBeNull();
 });
 
 it('shows the signed-in account and logs out', async () => {

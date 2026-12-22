@@ -64,6 +64,11 @@ async function capture(
     serviceWorkers: 'block',
   });
   await context.addInitScript((seed) => {
+    // Signed in (SESSION_KEY of src/shared/api), or every page would be the login.
+    localStorage.setItem(
+      'easy-chinese-auth',
+      JSON.stringify({ user: { id: 'demo', email: 'demo@example.com' } }),
+    );
     for (const [key, value] of Object.entries(seed))
       localStorage.setItem(`hanzi:${key}`, JSON.stringify(value));
   }, storage);

@@ -303,14 +303,6 @@ html:has(.account-page):not([data-theme='dark']) {
   font-weight: 650;
 }
 
-.account-login {
-  min-height: 44px;
-  margin-top: 14px;
-  padding-inline: 22px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
 .account-logout {
   width: 100%;
   min-height: 46px;

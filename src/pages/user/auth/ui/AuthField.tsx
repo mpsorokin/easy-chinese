@@ -6,18 +6,36 @@ import { WriteIcon } from '@/shared/ui/index.ts';
 type FieldProps = Omit<ComponentProps<'input'>, 'id' | 'className'> & {
   label: string;
   icon: ComponentProps<typeof WriteIcon>['name'];
+  hint?: string;
 };
 
-function AuthField({ label, icon, children, ...input }: FieldProps) {
+export function AuthField({
+  label,
+  icon,
+  hint,
+  children,
+  ...input
+}: FieldProps) {
   const id = useId();
+  const hintId = `${id}-hint`;
   return (
     <div className="auth-field">
       <label htmlFor={id}>{label}</label>
       <div className="auth-input">
         <WriteIcon name={icon} />
-        <input {...input} id={id} required />
+        <input
+          {...input}
+          id={id}
+          aria-describedby={hint ? hintId : undefined}
+          required
+        />
         {children}
       </div>
+      {hint && (
+        <p id={hintId} className="auth-hint">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }
@@ -35,7 +53,13 @@ export function EmailField() {
   );
 }
 
-export function PasswordField() {
+export function PasswordField({
+  autoComplete,
+  minLength,
+}: {
+  autoComplete: 'current-password' | 'new-password';
+  minLength?: number;
+}) {
   const [visible, setVisible] = useState(false);
   const toggle = visible ? t.auth.hidePassword : t.auth.showPassword;
   return (
@@ -44,9 +68,13 @@ export function PasswordField() {
       icon="lock"
       name="password"
       type={visible ? 'text' : 'password'}
-      autoComplete="current-password"
+      autoComplete={autoComplete}
       autoCapitalize="none"
       spellCheck={false}
+      minLength={minLength}
+      hint={
+        minLength === undefined ? undefined : t.auth.passwordHint(minLength)
+      }
     >
       <button
         type="button"

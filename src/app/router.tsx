@@ -6,7 +6,9 @@ import {
   loginPath,
   readingHskOnePath,
   readingHskZeroPath,
+  registerPath,
 } from '@/shared/config/index.ts';
+import RequireAccount from '@/app/RequireAccount.tsx';
 import RootLayout from '@/app/RootLayout.tsx';
 import RouteError from '@/app/RouteError.tsx';
 import {
@@ -37,12 +39,14 @@ const page =
     Component: (await load())[name] as ComponentType,
   });
 
+const auth = () => import('@/pages/user/auth/index.ts');
 const copybook = () => import('@/pages/copybook/index.ts');
 const journey = () => import('@/pages/journey/index.ts');
 const myClasses = () => import('@/pages/my-classes/index.ts');
 const reading = () => import('@/pages/reading/index.ts');
 const mistakes = () => import('@/pages/mistakes/index.ts');
 const classTranslation = () => import('@/pages/class-translation/index.ts');
+// Only login and register open without an account.
 // '/' home; '/write[/<level>]' the copybook; '/hsk' the level list;
 // '/hsk/<level>' a level with Journey, Lessons, Topics and All characters;
 // '/hsk/<level>/topics/<n>[/<exercise>|/write]' a themed topic;
@@ -56,163 +60,169 @@ export const router = createBrowserRouter(
       element: <RootLayout />,
       errorElement: <RouteError />,
       children: [
+        { path: loginPath, lazy: page(auth, 'LoginPage') },
+        { path: registerPath, lazy: page(auth, 'RegisterPage') },
         {
-          index: true,
-          lazy: page(() => import('@/pages/home/index.ts')),
-        },
-        {
-          path: 'my-classes',
-          lazy: page(myClasses),
-        },
-        {
-          path: 'my-classes/journey',
-          lazy: page(myClasses, 'ClassJourneyPage'),
-        },
-        {
-          path: 'my-classes/:lesson',
-          lazy: page(myClasses, 'ClassLessonPage'),
-        },
-        {
-          path: readingHskZeroPath,
-          lazy: page(reading, 'ReadingHskZeroPage'),
-        },
-        {
-          path: readingHskOnePath,
-          lazy: page(reading, 'ReadingHskOnePage'),
-        },
-        { path: 'reading/:folder/:story', lazy: page(reading) },
-        {
-          path: 'reading/:folder/:story/read',
-          lazy: page(reading, 'StoryTextPage'),
-        },
-        {
-          path: 'reading/:folder/:story/practice/mistakes/:format?',
-          lazy: page(mistakes, 'StoryMistakesPage'),
-        },
-        {
-          path: 'reading/:folder/:story/practice/:direction/:part?',
-          lazy: page(classTranslation, 'StoryTranslationPage'),
-        },
-        { path: 'reading/:story?', lazy: page(reading) },
-        {
-          path: 'vocabulary',
-          lazy: page(() => import('@/pages/vocabulary/index.ts')),
-        },
-        {
-          path: 'vocabulary/write/:word',
-          lazy: page(() => import('@/pages/vocabulary-writing/index.ts')),
-        },
-        {
-          path: 'radicals/:radical?',
-          lazy: page(() => import('@/pages/radicals/index.ts')),
-        },
-        {
-          path: 'radicals/:radical/write',
-          lazy: page(copybook, 'RadicalCopybookScreen'),
-        },
-        {
-          path: 'radicals/:radical/quiz/:exercise',
-          lazy: page(() => import('@/pages/radical-quiz/index.ts')),
-        },
-        {
-          path: 'radicals/:radical/cards',
-          lazy: page(() => import('@/pages/radical-cards/index.ts')),
-        },
-        {
-          path: 'radicals/:radical/mistakes/:format?',
-          lazy: page(mistakes, 'RadicalMistakesPage'),
-        },
-        {
-          path: 'stats',
-          lazy: page(() => import('@/pages/stats/index.ts')),
-        },
-        {
-          path: loginPath,
-          lazy: page(() => import('@/pages/user/auth/index.ts')),
-        },
-        {
-          path: accountPath,
-          lazy: page(() => import('@/pages/user/account/index.ts')),
-        },
-        {
-          path: 'my-classes/:lesson/practice/mistakes/:format?',
-          lazy: page(mistakes),
-        },
-        {
-          path: 'my-classes/:lesson/practice/:direction/:part?',
-          lazy: page(classTranslation),
-        },
-        {
-          path: 'my-classes/:lesson/write/:part?',
-          lazy: page(classTranslation, 'ClassWritingPage'),
-        },
-        {
-          path: 'my-classes/:lesson/cards/:part?',
-          lazy: page(classTranslation, 'ClassCardsPage'),
-        },
-        { path: 'write/:level?', lazy: page(copybook) },
-        {
-          path: hskPath,
-          lazy: page(() => import('@/pages/hsk-level/index.ts'), 'LevelsPage'),
-        },
-        {
-          path: 'hsk/:level',
-          lazy: page(() => import('@/pages/hsk-level/index.ts')),
-        },
+          element: <RequireAccount />,
+          children: [
+            {
+              index: true,
+              lazy: page(() => import('@/pages/home/index.ts')),
+            },
+            {
+              path: 'my-classes',
+              lazy: page(myClasses),
+            },
+            {
+              path: 'my-classes/journey',
+              lazy: page(myClasses, 'ClassJourneyPage'),
+            },
+            {
+              path: 'my-classes/:lesson',
+              lazy: page(myClasses, 'ClassLessonPage'),
+            },
+            {
+              path: readingHskZeroPath,
+              lazy: page(reading, 'ReadingHskZeroPage'),
+            },
+            {
+              path: readingHskOnePath,
+              lazy: page(reading, 'ReadingHskOnePage'),
+            },
+            { path: 'reading/:folder/:story', lazy: page(reading) },
+            {
+              path: 'reading/:folder/:story/read',
+              lazy: page(reading, 'StoryTextPage'),
+            },
+            {
+              path: 'reading/:folder/:story/practice/mistakes/:format?',
+              lazy: page(mistakes, 'StoryMistakesPage'),
+            },
+            {
+              path: 'reading/:folder/:story/practice/:direction/:part?',
+              lazy: page(classTranslation, 'StoryTranslationPage'),
+            },
+            { path: 'reading/:story?', lazy: page(reading) },
+            {
+              path: 'vocabulary',
+              lazy: page(() => import('@/pages/vocabulary/index.ts')),
+            },
+            {
+              path: 'vocabulary/write/:word',
+              lazy: page(() => import('@/pages/vocabulary-writing/index.ts')),
+            },
+            {
+              path: 'radicals/:radical?',
+              lazy: page(() => import('@/pages/radicals/index.ts')),
+            },
+            {
+              path: 'radicals/:radical/write',
+              lazy: page(copybook, 'RadicalCopybookScreen'),
+            },
+            {
+              path: 'radicals/:radical/quiz/:exercise',
+              lazy: page(() => import('@/pages/radical-quiz/index.ts')),
+            },
+            {
+              path: 'radicals/:radical/cards',
+              lazy: page(() => import('@/pages/radical-cards/index.ts')),
+            },
+            {
+              path: 'radicals/:radical/mistakes/:format?',
+              lazy: page(mistakes, 'RadicalMistakesPage'),
+            },
+            {
+              path: 'stats',
+              lazy: page(() => import('@/pages/stats/index.ts')),
+            },
+            {
+              path: accountPath,
+              lazy: page(() => import('@/pages/user/account/index.ts')),
+            },
+            {
+              path: 'my-classes/:lesson/practice/mistakes/:format?',
+              lazy: page(mistakes),
+            },
+            {
+              path: 'my-classes/:lesson/practice/:direction/:part?',
+              lazy: page(classTranslation),
+            },
+            {
+              path: 'my-classes/:lesson/write/:part?',
+              lazy: page(classTranslation, 'ClassWritingPage'),
+            },
+            {
+              path: 'my-classes/:lesson/cards/:part?',
+              lazy: page(classTranslation, 'ClassCardsPage'),
+            },
+            { path: 'write/:level?', lazy: page(copybook) },
+            {
+              path: hskPath,
+              lazy: page(
+                () => import('@/pages/hsk-level/index.ts'),
+                'LevelsPage',
+              ),
+            },
+            {
+              path: 'hsk/:level',
+              lazy: page(() => import('@/pages/hsk-level/index.ts')),
+            },
 
-        { path: 'hsk/:level/topics', element: <TopicsTab /> },
-        {
-          path: 'hsk/:level/topics/:lesson',
-          lazy: page(() => import('@/pages/topic-lesson/index.ts')),
-        },
-        {
-          path: 'hsk/:level/topics/:lesson/write',
-          lazy: page(copybook, 'TopicCopybookScreen'),
-        },
-        {
-          path: 'hsk/:level/topics/:lesson/:exercise',
-          lazy: page(() => import('@/pages/topic-exercise/index.ts')),
-        },
+            { path: 'hsk/:level/topics', element: <TopicsTab /> },
+            {
+              path: 'hsk/:level/topics/:lesson',
+              lazy: page(() => import('@/pages/topic-lesson/index.ts')),
+            },
+            {
+              path: 'hsk/:level/topics/:lesson/write',
+              lazy: page(copybook, 'TopicCopybookScreen'),
+            },
+            {
+              path: 'hsk/:level/topics/:lesson/:exercise',
+              lazy: page(() => import('@/pages/topic-exercise/index.ts')),
+            },
 
-        { path: 'hsk/:level/lessons', element: <LessonsTab /> },
-        {
-          path: 'hsk/:level/lessons/:lesson',
-          lazy: page(() => import('@/pages/course-lesson/index.ts')),
-        },
-        {
-          path: 'hsk/:level/lessons/:lesson/:exercise',
-          lazy: page(() => import('@/pages/course-exercise/index.ts')),
-        },
-        {
-          path: 'hsk/:level/lessons/:lesson/play/:step',
-          lazy: page(() => import('@/pages/course-lesson-run/index.ts')),
-        },
-        {
-          path: 'hsk/:level/lessons/:lesson/write/:part',
-          lazy: page(copybook, 'CourseCopybookScreen'),
-        },
-        {
-          path: 'hsk/:level/lessons/:lesson/quiz/:part/:exercise',
-          lazy: page(() => import('@/pages/course-quiz/index.ts')),
-        },
+            { path: 'hsk/:level/lessons', element: <LessonsTab /> },
+            {
+              path: 'hsk/:level/lessons/:lesson',
+              lazy: page(() => import('@/pages/course-lesson/index.ts')),
+            },
+            {
+              path: 'hsk/:level/lessons/:lesson/:exercise',
+              lazy: page(() => import('@/pages/course-exercise/index.ts')),
+            },
+            {
+              path: 'hsk/:level/lessons/:lesson/play/:step',
+              lazy: page(() => import('@/pages/course-lesson-run/index.ts')),
+            },
+            {
+              path: 'hsk/:level/lessons/:lesson/write/:part',
+              lazy: page(copybook, 'CourseCopybookScreen'),
+            },
+            {
+              path: 'hsk/:level/lessons/:lesson/quiz/:part/:exercise',
+              lazy: page(() => import('@/pages/course-quiz/index.ts')),
+            },
 
-        { path: 'hsk/:level/journey', element: <JourneyTab /> },
-        {
-          path: 'hsk/:level/journey/practice/:lesson/:part',
-          lazy: page(journey, 'JourneyPracticePage'),
-        },
-        {
-          path: 'hsk/:level/journey/checkpoint/:lesson',
-          lazy: page(journey, 'JourneyCheckpointPage'),
-        },
-        {
-          path: 'hsk/:level/journey/review',
-          lazy: page(journey, 'JourneyReviewPage'),
-        },
+            { path: 'hsk/:level/journey', element: <JourneyTab /> },
+            {
+              path: 'hsk/:level/journey/practice/:lesson/:part',
+              lazy: page(journey, 'JourneyPracticePage'),
+            },
+            {
+              path: 'hsk/:level/journey/checkpoint/:lesson',
+              lazy: page(journey, 'JourneyCheckpointPage'),
+            },
+            {
+              path: 'hsk/:level/journey/review',
+              lazy: page(journey, 'JourneyReviewPage'),
+            },
 
-        { path: 'hsk/:level/:lesson', element: <OldTopic /> },
-        { path: 'hsk/:level/:lesson/:exercise', element: <OldTopic /> },
-        { path: '*', element: <Navigate to="/" replace /> },
+            { path: 'hsk/:level/:lesson', element: <OldTopic /> },
+            { path: 'hsk/:level/:lesson/:exercise', element: <OldTopic /> },
+            { path: '*', element: <Navigate to="/" replace /> },
+          ],
+        },
       ],
     },
   ],

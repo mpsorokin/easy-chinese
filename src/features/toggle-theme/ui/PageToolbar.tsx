@@ -7,12 +7,12 @@ export default function PageToolbar({
   back,
   children,
 }: {
-  back: ComponentProps<typeof BackLink>;
+  back: ComponentProps<typeof BackLink> | undefined;
   children?: ReactNode;
 }) {
   return (
     <div className="theme-toolbar">
-      <BackLink {...back} />
+      {back && <BackLink {...back} />}
       {children}
       <ThemeControl />
     </div>
