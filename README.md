@@ -197,8 +197,9 @@ src/
     stats/                — practice statistics
     my-classes/           — teacher's lessons, class journey and printed lesson results
                             (lib/resultsPdf, loaded on demand)
-    class-translation/    — practice rounds and the copybook of a class
+    class-translation/    — practice rounds, the copybook and the flashcards of a class
   widgets/                — composite blocks used by several pages
+    flashcards/           — deck of flashcards (radicals, class words)
     quiz/                 — QuizPage, QuizRunner and the question types
     journey/              — journey map and the home-page journey card
     lesson-cards/         — exercise cards of a topic or lesson

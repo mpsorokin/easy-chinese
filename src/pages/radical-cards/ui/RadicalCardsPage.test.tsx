@@ -14,7 +14,7 @@ import {
   _seedProgress,
 } from '@/entities/practice/model/progressStore.ts';
 import { t } from '@/shared/i18n/en.ts';
-import { reshuffled } from '@/pages/radical-cards/model/order.ts';
+import { reshuffled } from '@/widgets/flashcards/model/order.ts';
 import RadicalCardsPage from './RadicalCardsPage.tsx';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 

@@ -5,10 +5,39 @@ import type { Radical } from '@/entities/radical/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import './radicalHeader.css';
 
+type Back = { to: string; children: string };
+
+// The toolbar and the banner of a `radical-screen` page.
+export function ScreenHeader({
+  view,
+  back,
+  kicker,
+  children,
+}: {
+  view: 'overview' | 'cards' | 'mistakes';
+  back: Back;
+  kicker: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <>
+      <PageToolbar back={back}>
+        <Link className="radical-brand" to="/">
+          {t.appTitle}
+        </Link>
+      </PageToolbar>
+      <header className={'radical-hero radical-hero-' + view}>
+        <div className="radical-kicker">{kicker}</div>
+        {children}
+      </header>
+    </>
+  );
+}
+
 type Props = {
   radical: Radical;
   view: 'overview' | 'cards' | 'mistakes';
-  back: { to: string; children: string };
+  back: Back;
   title?: string;
   children?: ReactNode;
 };
@@ -21,14 +50,11 @@ export default function RadicalHeader({
   children,
 }: Props) {
   return (
-    <>
-      <PageToolbar back={back}>
-        <Link className="radical-brand" to="/">
-          {t.appTitle}
-        </Link>
-      </PageToolbar>
-      <header className={'radical-hero radical-hero-' + view}>
-        <div className="radical-kicker">
+    <ScreenHeader
+      view={view}
+      back={back}
+      kicker={
+        <>
           {t.radicalLabel}
           {view !== 'overview' && (
             <>
@@ -37,22 +63,23 @@ export default function RadicalHeader({
               <span lang="zh-Latn">{r.py}</span>
             </>
           )}
-        </div>
-        {view === 'overview' ? (
-          <div className="radical-name">
-            <h1>
-              <span lang="zh-Hans">{r.form}</span>{' '}
-              <span lang="zh-Latn">{r.py}</span>
-            </h1>
-            <div>
-              <span lang="zh-Hans">{r.name}</span> · {r.en}
-            </div>
+        </>
+      }
+    >
+      {view === 'overview' ? (
+        <div className="radical-name">
+          <h1>
+            <span lang="zh-Hans">{r.form}</span>{' '}
+            <span lang="zh-Latn">{r.py}</span>
+          </h1>
+          <div>
+            <span lang="zh-Hans">{r.name}</span> · {r.en}
           </div>
-        ) : (
-          <h1>{title}</h1>
-        )}
-        {children}
-      </header>
-    </>
+        </div>
+      ) : (
+        <h1>{title}</h1>
+      )}
+      {children}
+    </ScreenHeader>
   );
 }

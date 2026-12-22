@@ -1,4 +1,4 @@
-/* The flashcards of a radical: the hero with the deck's progress, the card (its
+/* The flashcards of a radical or a class: the hero with the deck's progress, the card (its
    back holds the meaning and the example sentences), then Previous, Flip, Next. */
 .radical-hero-cards h1 {
   max-width: max(175px, 52%);
@@ -136,8 +136,17 @@
   font-family: var(--r-hanzi);
 }
 
+/* The characters of the face in a row, each in a square of --side; a word's squares
+   shrink so that all of them (--chars, from Flashcards.tsx) fit in --row. */
 .radical-flashcard-char {
-  font-size: clamp(200px, 19vw, 260px);
+  --side: clamp(200px, 19vw, 260px);
+  --row: calc(min(var(--card-width), 100vw - 40px) - 48px);
+  display: flex;
+  font-size: min(var(--side), var(--row) / var(--chars));
+}
+
+.radical-char-grid + .radical-char-grid {
+  border-left: 0;
 }
 
 /* The character in its practice square (CharacterGrid.tsx), on both sides of the card;
@@ -152,8 +161,12 @@
   line-height: 1;
 }
 
-.radical-flashcard-back .radical-char-grid {
-  font-size: clamp(104px, 11vw, 136px);
+.radical-flashcard-back .radical-flashcard-char {
+  --side: clamp(104px, 11vw, 136px);
+}
+
+.is-word .radical-flashcard-back .radical-flashcard-char {
+  --row: 300px;
 }
 
 .radical-char-grid svg {
@@ -338,7 +351,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Only the card's character is underlined, in red. */
+/* Only the card's word is underlined, in red. */
 .radical-example-word {
   color: var(--r-red);
   text-decoration: underline 2px;
@@ -402,8 +415,18 @@
     padding: 14px 62px 12px var(--card-pad);
   }
 
-  .radical-flashcard-back .radical-char-grid {
-    font-size: clamp(92px, 26vw, 124px);
+  .radical-flashcard-back .radical-flashcard-char {
+    --side: clamp(92px, 26vw, 124px);
+  }
+
+  /* A word takes the whole row, its meaning under it. */
+  .is-word .radical-flashcard-back {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .is-word .radical-flashcard-back .radical-flashcard-char {
+    --side: 92px;
+    --row: calc(min(var(--card-width), 100vw - 40px) - 90px);
   }
 
   .radical-flashcard-py {
@@ -440,7 +463,7 @@
   }
 
   .radical-flashcard-char {
-    font-size: clamp(164px, 56vw, 300px);
+    --side: clamp(164px, 56vw, 300px);
   }
 
   .radical-cards-actions {
@@ -530,11 +553,11 @@
   }
 
   .radical-flashcard-char {
-    font-size: 220px;
+    --side: 220px;
   }
 
-  .radical-flashcard-back .radical-char-grid {
-    font-size: 116px;
+  .radical-flashcard-back .radical-flashcard-char {
+    --side: 116px;
   }
 
   .radical-examples li {

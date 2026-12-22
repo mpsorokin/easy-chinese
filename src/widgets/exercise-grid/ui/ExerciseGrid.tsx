@@ -66,7 +66,7 @@ function ExerciseLink({ tile }: { tile: ExerciseTile }) {
 export function MistakesLink({ to, count }: { to: string; count: number }) {
   return (
     <Link
-      className="class-action class-action-mistakes"
+      className="class-action class-action-row class-action-mistakes"
       to={to}
       aria-label={mistakesLinkLabel(count)}
     >
@@ -74,7 +74,21 @@ export function MistakesLink({ to, count }: { to: string; count: number }) {
         <WriteIcon name="target" />
       </span>
       <span className="class-action-title">{t.classMistakes}</span>
-      <span className="class-mistakes-count">{mistakesStatus(count)}</span>
+      <span className="class-action-count">{mistakesStatus(count)}</span>
+      <WriteIcon name="chevron" />
+    </Link>
+  );
+}
+
+// The link to the flashcards of a lesson's words.
+export function CardsLink({ to, count }: { to: string; count: number }) {
+  return (
+    <Link className="class-action class-action-row" to={to}>
+      <span className="class-action-icon">
+        <WriteIcon name="layers" />
+      </span>
+      <span className="class-action-title">{t.radicalCards.title}</span>
+      <span className="class-action-count">{t.lessonWords(count)}</span>
       <WriteIcon name="chevron" />
     </Link>
   );

@@ -3,14 +3,15 @@ import { useCharData } from '@/entities/hanzi/index.ts';
 // The character in a 米字格 practice square, its first `leading` strokes (the radical) in
 // red. Drawn from the stroke paths rather than a font, so the radical is coloured stroke by
 // stroke, never by clipping the glyph at a fixed width. Every radical taught so far is
-// written first (entities/radical's test checks `leadingStrokes`). Until the strokes load,
+// written first (entities/radical's test checks `leadingStrokes`); without `leading` no
+// stroke is red. Until the strokes load,
 // and if they fail to, the character shows as text.
 export default function CharacterGrid({
   c,
-  leading,
+  leading = 0,
 }: {
   c: string;
-  leading: number;
+  leading?: number;
 }) {
   const { data } = useCharData(c);
   return (
