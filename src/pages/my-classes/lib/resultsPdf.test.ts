@@ -142,6 +142,39 @@ describe('lesson results PDF', () => {
     expect(texts.some((s) => /wrong|meaning|skipped/.test(s))).toBe(false);
   });
 
+  it('prints when each attempt was finished and how long it took', async () => {
+    const key = placeClassJourney(emptyProgress(), empty).regions[0]?.steps[0]
+      ?.key;
+    if (!key) throw new Error('no class rounds');
+    const at = new Date(2026, 11, 16, 14, 5).getTime();
+    let p = recordPractice(
+      emptyProgress(),
+      'class',
+      key,
+      4,
+      { right: 13, total: 16 },
+      at - 86_400_000,
+    );
+    // Finished before the time was measured: only the date.
+    texts.length = 0;
+    await buildResultsPdf(report(p), renderText);
+    expect(texts).toContain('15 Dec 2026, 14:05');
+    expect(texts.some((s) => /^\d+:\d\d$/.test(s))).toBe(false);
+
+    p = recordPractice(
+      p,
+      'class',
+      key,
+      5,
+      { right: 16, total: 16, seconds: 307 },
+      at,
+    );
+    texts.length = 0;
+    await buildResultsPdf(report(p), renderText);
+    expect(texts).toContain('16 Dec 2026, 14:05');
+    expect(texts).toContain('05:07');
+  });
+
   it('names the file by the lesson and the date', () => {
     const at = Date.UTC(2026, 11, 14, 12);
     expect(resultsFileName(report(emptyProgress(), at, 2))).toBe(

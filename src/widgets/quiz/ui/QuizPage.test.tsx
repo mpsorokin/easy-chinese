@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { loadQuiz } from '@/entities/practice/index.ts';
+import { loadQuiz, saveQuiz } from '@/entities/practice/index.ts';
 import type { Question } from '@/entities/exercise/model/exercises.ts';
 import { t } from '@/shared/i18n/en.ts';
 import QuizPage from '@/widgets/quiz/ui/QuizPage.tsx';
@@ -18,13 +18,19 @@ const choice = (prompt: string): Question => ({
 
 const build = () => [choice('a'), choice('b'), choice('c')];
 
-function renderQuiz() {
+function renderQuiz(onFinish?: (...args: unknown[]) => void) {
   renderRoute(
     [
       {
         path: '/quiz',
         element: (
-          <QuizPage session="test" title="Quiz" back="/" build={build} />
+          <QuizPage
+            session="test"
+            title="Quiz"
+            back="/"
+            build={build}
+            onFinish={onFinish}
+          />
         ),
       },
       { path: '/', element: <p>home</p> },
@@ -37,6 +43,7 @@ const resetButton = () => screen.queryByRole('button', { name: t.quizReset });
 const step = () => screen.getByText(/\d+ \/ \d+|\d+ of \d+/).textContent;
 
 beforeEach(() => {
+  localStorage.clear();
   vi.useFakeTimers();
 });
 afterEach(() => {
@@ -70,4 +77,66 @@ it('offers Reset lesson mid-round and starts the round over on confirm', () => {
   expect(step()).toBe(first);
   expect(resetButton()).toBeNull();
   expect(loadQuiz('test')?.answers ?? []).toHaveLength(0);
+});
+
+const wait = (ms: number) =>
+  act(() => {
+    vi.advanceTimersByTime(ms);
+  });
+const show = (state: 'hidden' | 'visible') => {
+  vi.spyOn(document, 'visibilityState', 'get').mockReturnValue(state);
+  fireEvent(document, new Event('visibilitychange'));
+};
+
+it('times a round from start to finish, only while it is on screen', () => {
+  const onFinish = vi.fn();
+  renderQuiz(onFinish);
+  wait(10_000 - AUTO_NEXT_MS);
+  answerFirst(); // 10 s
+  show('hidden');
+  wait(600_000);
+  show('visible');
+  wait(5_000);
+
+  // Left between two answers and resumed a day later.
+  cleanup();
+  expect(loadQuiz('test')?.elapsed).toBe(15_000);
+  vi.advanceTimersByTime(86_400_000);
+  renderQuiz(onFinish);
+  wait(20_000 - AUTO_NEXT_MS);
+  answerFirst(); // 35 s
+  wait(30_000);
+  answerFirst();
+
+  expect(onFinish).toHaveBeenCalledTimes(1);
+  expect(onFinish).toHaveBeenCalledWith(3, 5, {
+    right: 3,
+    total: 3,
+    seconds: 65,
+  });
+  cleanup();
+  expect(loadQuiz('test')).toBeUndefined();
+});
+
+it('starts the time over with Reset lesson', () => {
+  const onFinish = vi.fn();
+  renderQuiz(onFinish);
+  wait(60_000);
+  answerFirst();
+  vi.spyOn(window, 'confirm').mockReturnValue(true);
+  fireEvent.click(resetButton()!);
+  wait(9_000 - 2 * AUTO_NEXT_MS);
+  answerFirst();
+  answerFirst();
+  fireEvent.click(screen.getByRole('button', { name: 'one' }));
+  expect(onFinish.mock.lastCall?.[2]).toMatchObject({ seconds: 9 });
+});
+
+it('gives no time for a round begun before it was measured', () => {
+  saveQuiz('test', build(), [{ right: true, reveal: 'a' }], 'old');
+  const onFinish = vi.fn();
+  renderQuiz(onFinish);
+  answerFirst();
+  answerFirst();
+  expect(onFinish).toHaveBeenCalledWith(3, 5, { right: 3, total: 3 });
 });

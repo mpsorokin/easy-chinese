@@ -1,6 +1,7 @@
 // Builds the printed results of one lesson as an A4 PDF: a summary header, then the lesson
-// block with a table of its exercises (status, best score, grade, last attempt, tries,
-// mistakes), the words missed in each exercise as chips and a "still to review" box.
+// block with a table of its exercises (status and, for every attempt, score, grade, when
+// it was finished, time spent, mistakes), the words missed in each exercise as chips and a
+// "still to review" box.
 // All text is rendered by the browser (`renderText`, system fonts: hanzi, pinyin, stars)
 // and embedded as images; lines, bars and boxes are drawn with pdf-lib.
 import { PDFDocument, rgb } from 'pdf-lib';
@@ -14,7 +15,12 @@ import type {
 } from '@/features/journey/index.ts';
 import type { PracticeTry } from '@/entities/practice/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
-import { formatDate, localDate } from '@/shared/lib/index.ts';
+import {
+  formatDate,
+  formatDateTime,
+  formatDuration,
+  localDate,
+} from '@/shared/lib/index.ts';
 import {
   A4,
   pdfTextImages,
@@ -70,12 +76,13 @@ const lessonTone: Record<LessonStatus, [Tone, Tone]> = {
 
 // Table columns, widths in pt; they add up to the content width.
 const COLS = [
-  ['exercise', 146],
-  ['status', 90],
-  ['score', 80],
-  ['grade', 66],
-  ['date', 84],
-  ['mistakes', CW - 146 - 90 - 80 - 66 - 84],
+  ['exercise', 136],
+  ['status', 82],
+  ['score', 64],
+  ['grade', 56],
+  ['date', 88],
+  ['time', 38],
+  ['mistakes', CW - 136 - 82 - 64 - 56 - 88 - 38],
 ] as const;
 const ROW = 21;
 const HEAD_ROW = 18;
@@ -313,7 +320,13 @@ export async function buildResultsPdf(
         first ? text(stepStatus(step), 7.8, fg, 700) : undefined,
         score(attempt.stars),
         grade(attempt.stars),
-        'at' in attempt ? text(formatDate(attempt.at), 7.8, 'muted') : none(),
+        'at' in attempt
+          ? text(formatDateTime(attempt.at), 7.8, 'muted')
+          : none(),
+        // Attempts finished before the time was measured have none.
+        'at' in attempt && attempt.seconds !== undefined
+          ? text(formatDuration(attempt.seconds), 7.8, 'muted')
+          : none(),
         mistakesCell(
           // A kept attempt: the questions it did not get right. Older rounds without
           // attempts: every mistake saved for the exercise.

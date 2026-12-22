@@ -4,7 +4,12 @@
 import { useSyncExternalStore } from 'react';
 import { isQuestion } from '@/entities/exercise/@x/practice.ts';
 import type { Question } from '@/entities/exercise/@x/practice.ts';
-import { appStore, isRecord, mergeRecords } from '@/shared/lib/index.ts';
+import {
+  appStore,
+  isCount,
+  isRecord,
+  mergeRecords,
+} from '@/shared/lib/index.ts';
 
 export type QuizAnswer = { right: boolean; reveal: string; skipped?: true };
 
@@ -14,6 +19,7 @@ type SavedQuiz = {
   at: number;
   roundId?: string;
   pendingReveal?: true;
+  elapsed?: number; // ms spent on the round so far; none in rounds saved before it existed
 };
 type SavedStory = { step: number; total: number; at: number };
 
@@ -57,6 +63,7 @@ function normalizeQuiz(raw: unknown, now: number): SavedQuiz | undefined {
     at: raw.at,
     ...(roundId && { roundId }),
     ...(pendingReveal && { pendingReveal }),
+    ...(isCount(raw.elapsed) && { elapsed: raw.elapsed }),
   };
   return isFresh(quiz, now) ? quiz : undefined;
 }
@@ -163,6 +170,7 @@ export function saveQuiz(
   answers: QuizAnswer[],
   roundId?: string,
   pendingReveal?: true,
+  elapsed?: number,
 ): void {
   update((s) => {
     const quiz = { ...s.quiz };
@@ -180,12 +188,28 @@ export function saveQuiz(
         at: Date.now(),
         ...(roundId && { roundId }),
         ...(pendingReveal && { pendingReveal }),
+        ...(elapsed !== undefined && { elapsed }),
       };
     return { ...s, quiz: latestQuizzes(quiz) };
   });
 }
 
 export const clearQuiz = (key: string) => saveQuiz(key, [], []);
+
+// Only the time spent on a saved round, when it is left between two answers. Nothing is
+// written once the round is finished or replaced (also in another tab).
+export function saveQuizTime(
+  key: string,
+  roundId: string,
+  elapsed: number,
+): void {
+  const saved = loadQuiz(key);
+  if (saved?.roundId !== roundId || (saved.elapsed ?? 0) >= elapsed) return;
+  update((s) => ({
+    ...s,
+    quiz: { ...s.quiz, [key]: { ...saved, elapsed } },
+  }));
+}
 
 // The step reached in a lesson's dialogues (step 1 is not worth keeping).
 export function saveStory(key: string, step: number, total: number): void {

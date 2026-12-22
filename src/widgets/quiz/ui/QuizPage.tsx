@@ -15,6 +15,7 @@ import { WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import QuizHeader from '@/widgets/quiz/ui/QuizHeader.tsx';
 import QuizRunner from '@/widgets/quiz/ui/QuizRunner.tsx';
+import { useRoundClock } from '@/widgets/quiz/model/useRoundClock.ts';
 
 // getRandomValues is also available on plain HTTP on the local network.
 const newRoundId = () => crypto.getRandomValues(new Uint32Array(4)).join('-');
@@ -24,6 +25,8 @@ const startRound = (build: () => Question[]) => ({
   answers: [] as QuizAnswer[],
   roundId: newRoundId(),
   pendingReveal: undefined as true | undefined,
+  // Time spent before this page was opened, in ms (see useRoundClock).
+  elapsed: 0 as number | undefined,
 });
 
 // Give this page a key that changes with the exercise so that route changes start a new round.
@@ -49,7 +52,7 @@ export default function QuizPage({
   title: ReactNode;
   back: string;
   build: () => Question[];
-  // The grade (1 to 3) and stars (0 to 5) of the finished round.
+  // The grade (1 to 3), stars (0 to 5), right answers and time of the finished round.
   onFinish?: (grade: Grade, stars: number, result: RoundResult) => void;
   exitLabel?: string;
   resultNote?: (right: number, total: number, grade: Grade) => ReactNode;
@@ -69,9 +72,14 @@ export default function QuizPage({
   const [round, setRound] = useState(() => {
     const saved = loadQuiz(session);
     if (!saved || (canResume && !canResume(saved))) return startRound(build);
-    return { ...saved, roundId: saved.roundId ?? newRoundId() };
+    return {
+      ...saved,
+      roundId: saved.roundId ?? newRoundId(),
+      elapsed: saved.elapsed,
+    };
   });
   const { questions, roundId, answers, pendingReveal } = round;
+  const elapsed = useRoundClock(session, roundId, round.elapsed);
   // The round last written to storage. Answers are saved in the event handler itself (a
   // finished round may navigate away before any effect runs); the effect then only saves a
   // round no handler has: a new or resumed one.
@@ -83,6 +91,7 @@ export default function QuizPage({
       next.answers,
       next.roundId,
       next.pendingReveal,
+      elapsed(),
     );
     savedRound.current = next;
   };
@@ -95,9 +104,10 @@ export default function QuizPage({
       round.answers,
       round.roundId,
       round.pendingReveal,
+      elapsed(),
     );
     savedRound.current = round;
-  }, [session, round]);
+  }, [session, round, elapsed]);
 
   if (!questions.length) return <Navigate to={back} replace />;
 
@@ -165,7 +175,13 @@ export default function QuizPage({
           persist(updated);
           setRound(updated);
         }}
-        onFinish={onFinish}
+        onFinish={(grade, stars, result) => {
+          const ms = elapsed();
+          onFinish?.(grade, stars, {
+            ...result,
+            ...(ms !== undefined && { seconds: Math.round(ms / 1000) }),
+          });
+        }}
         onAnswer={(question, outcome, index) =>
           saveQuizAnswer(
             question,

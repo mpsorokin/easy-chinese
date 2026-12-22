@@ -15,7 +15,7 @@ import {
 
 function normalizePracticeTry(raw: unknown): PracticeTry | undefined {
   if (!isRecord(raw)) return undefined;
-  const { stars, right, total, at } = raw;
+  const { stars, right, total, at, seconds } = raw;
   if (
     !isStars(stars) ||
     !isCount(right) ||
@@ -24,7 +24,7 @@ function normalizePracticeTry(raw: unknown): PracticeTry | undefined {
     !isCount(at)
   )
     return undefined;
-  return { stars, right, total, at };
+  return { stars, right, total, at, ...(isCount(seconds) && { seconds }) };
 }
 
 // The latest PRACTICE_TRIES tries, oldest first.

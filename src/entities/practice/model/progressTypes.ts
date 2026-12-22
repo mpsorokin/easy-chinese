@@ -33,8 +33,9 @@ export const isStars = (x: unknown): x is number =>
 export type ExerciseProgress = { best: Grade; at: number; stars?: number };
 export type LessonProgress = Partial<Record<ExerciseId, ExerciseProgress>>;
 
-// Right answers out of all questions of a finished round.
-export type RoundResult = { right: number; total: number };
+// Right answers out of all questions of a finished round, and how long it took. Rounds
+// finished (or begun) before the time was measured have no `seconds`.
+export type RoundResult = { right: number; total: number; seconds?: number };
 // One finished round of a class practice round key.
 export type PracticeTry = RoundResult & {
   stars: number; // 0 to 5

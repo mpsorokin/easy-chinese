@@ -352,7 +352,8 @@ export const t = {
       status: 'Status',
       score: 'Score',
       grade: 'Grade',
-      date: 'Date',
+      date: 'Finished',
+      time: 'Time',
       mistakes: 'Mistakes',
     },
     status: {

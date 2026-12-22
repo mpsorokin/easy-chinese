@@ -332,9 +332,11 @@ its characters in turn) and Hanzi → Pinyin. Choice options are drawn anew ever
 the right answer at a random place. Tests in `src/entities/class-lesson/model/` check this
 for every lesson.
 
-Each lesson on the class journey has **Print results**: an A4 PDF with the status, best score,
-grade, last attempt and tries of every exercise, and the words missed in each. The progress
-backup (export/import) carries these tries too.
+Each lesson on the class journey has **Print results**: an A4 PDF with the status of every
+exercise, the score, grade, finish date and time and time spent (mm:ss) of each attempt, and
+the words missed. The time runs from the first question to the last answer, only while the
+exercise is on screen: leaving the page or the app pauses it. The progress backup
+(export/import) carries these attempts too.
 
 ### Add a course lesson or exercise
 

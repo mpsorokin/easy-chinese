@@ -250,15 +250,17 @@ describe('class practice stats', () => {
   });
 
   it('drops invalid stored stats', () => {
-    const good = { stars: 3, right: 5, total: 8, at: 2 };
+    const good = { stars: 3, right: 5, total: 8, at: 2, seconds: 95 };
     const early = { stars: 1, right: 1, total: 8, at: 1 };
     const p = normalizeProgress({
       version: 2,
       chars: {},
       lessons: {},
       classPracticeStats: {
-        // Invalid tries are dropped, the rest sorted by time.
-        '1:zh-en:1': { tries: [good, { ...good, right: 9 }, early] },
+        // Invalid tries are dropped (of an invalid time, only the time), the rest sorted.
+        '1:zh-en:1': {
+          tries: [good, { ...good, right: 9 }, { ...early, seconds: -1 }],
+        },
         '1:zh-en:2': { tries: [{ ...good, stars: 6 }] },
         '1:zh-en:3': { attempts: 1 },
         'story:zh-en:1': { tries: [good] },

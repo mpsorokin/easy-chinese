@@ -26,6 +26,9 @@ export const formatDate = (time: number | Date): string =>
 // "16 Dec 2026, 14:05".
 export const formatDateTime = (time: number | Date): string =>
   dateTimeFormat.format(time);
+// Minutes and seconds, "05:07"; an hour and more stays in minutes, "75:30".
+export const formatDuration = (seconds: number): string =>
+  `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
 // "Wed" for a "YYYY-MM-DD" day key (read at local noon, safe across DST changes).
 export const formatWeekday = (day: string): string =>
   weekdayFormat.format(new Date(`${day}T12:00`));
