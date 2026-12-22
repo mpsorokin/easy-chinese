@@ -21,6 +21,7 @@ import {
   ExerciseGrid,
   lessonTiles,
   mistakesLinkLabel,
+  type ExerciseTile,
 } from '@/widgets/exercise-grid/index.ts';
 import { RadicalHeader } from '@/widgets/radical-header/index.ts';
 import {
@@ -30,6 +31,7 @@ import {
 } from '@/widgets/medals/index.ts';
 import { Meter, SpeakButton, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
+import flashcards from '@/shared/art/radicals/flashcards.webp';
 import write from '@/shared/art/radicals/write.webp';
 import meaning from '@/shared/art/radicals/meaning.webp';
 import toChar from '@/shared/art/radicals/toChar.webp';
@@ -114,6 +116,17 @@ const illustrations: Record<RadicalExercise, string> = {
   listen,
   listenMeaning,
 };
+
+// The flashcards as the first tile, as in the classes: practice only, so without stars.
+const cardsTile = (r: Radical): ExerciseTile => ({
+  key: 'cards',
+  to: radicalCardsPath(r.id),
+  title: t.radicalCards.title,
+  icon: 'layers',
+  hint: t.radicalCardsHint(r.chars.length),
+  art: <img alt="" src={flashcards} />,
+  label: t.radicalCards.title,
+});
 
 function RadicalList() {
   return (
@@ -205,22 +218,25 @@ function RadicalView({ r }: { r: Radical }) {
         <h2>{t.exercisesLabel}</h2>
         <ExerciseGrid
           pictures
-          columns={RADICAL_EXERCISES.length}
-          tiles={lessonTiles({
-            exercises: RADICAL_EXERCISES,
-            results,
-            written,
-            totalChars: chars.length,
-            writeStart: copybookStart(progress, chars),
-            path: (ex) =>
-              ex === 'write'
-                ? radicalWritePath(r.id)
-                : radicalQuizPath(r.id, ex),
-            // The tiles are RADICAL_EXERCISES, so every one has a picture.
-            art: (ex) => (
-              <img alt="" src={illustrations[ex as RadicalExercise]} />
-            ),
-          })}
+          columns={RADICAL_EXERCISES.length + 1}
+          tiles={[
+            cardsTile(r),
+            ...lessonTiles({
+              exercises: RADICAL_EXERCISES,
+              results,
+              written,
+              totalChars: chars.length,
+              writeStart: copybookStart(progress, chars),
+              path: (ex) =>
+                ex === 'write'
+                  ? radicalWritePath(r.id)
+                  : radicalQuizPath(r.id, ex),
+              // The tiles are RADICAL_EXERCISES, so every one has a picture.
+              art: (ex) => (
+                <img alt="" src={illustrations[ex as RadicalExercise]} />
+              ),
+            }),
+          ]}
         />
       </section>
     </main>

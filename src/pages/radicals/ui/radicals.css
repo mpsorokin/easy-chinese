@@ -444,12 +444,28 @@ html:has(.radicals-page):not([data-theme='dark']) {
   }
 
   .radical-grid {
-    grid-template-columns: repeat(auto-fit, minmax(103px, 1fr));
-    gap: 7px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .radical-grid .lesson-card {
-    padding: 9px 3px;
+    padding: 11px 6px;
+  }
+
+  .radical-grid .lesson-c {
+    font-size: 44px;
+  }
+
+  .radical-grid .lesson-card .lesson-py {
+    font-size: 19px;
+  }
+
+  .radical-grid .lesson-card .lesson-en {
+    font-size: 15px;
+  }
+
+  .radical-parts {
+    font-size: 17px;
   }
 
   .radical-grid .radical-audio {
@@ -470,9 +486,9 @@ html:has(.radicals-page):not([data-theme='dark']) {
   }
 
   .radical-grid .lesson-stars {
-    top: 2px;
-    left: 4px;
-    font-size: 8px;
+    top: 4px;
+    left: 7px;
+    font-size: 10px;
   }
 
   .radical-hero-overview::before {

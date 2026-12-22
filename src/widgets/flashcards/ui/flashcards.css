@@ -347,14 +347,14 @@
 }
 
 .radical-example-zh {
-  font: clamp(24px, 2.4vw, 30px)/1.3 var(--r-hanzi);
+  font: clamp(38.4px, 3.84vw, 48px)/1.3 var(--r-hanzi);
   overflow-wrap: anywhere;
 }
 
 /* Only the card's word is underlined, in red. */
 .radical-example-word {
   color: var(--r-red);
-  text-decoration: underline 2px;
+  text-decoration: underline 3px;
   text-underline-offset: 4px;
 }
 
@@ -364,12 +364,13 @@
   color: var(--r-sub);
 }
 
-/* Pinyin above each character, as in the course dialogues. The room for it is added
-   above the line only (a taller line-height would add as much below, over the English);
-   a wrapped line gets a little more line-height so its pinyin clears the line above. */
+/* Pinyin above each character, as in the course dialogues. The line-height leaves room for
+   it on every line, as most sentences wrap on a phone; the negative margin takes back what
+   that adds under the last line, over the English. */
 .radical-example-zh.with-pinyin {
-  padding-top: 0.4em;
-  line-height: 1.4;
+  padding-top: 0.1em;
+  margin-bottom: -0.3em;
+  line-height: 2;
 }
 
 .radical-example-zh ruby {
@@ -386,7 +387,7 @@
 .radical-example-zh rt {
   color: var(--r-red);
   font-family: system-ui, sans-serif;
-  font-size: max(12px, 0.48em);
+  font-size: max(19.2px, 0.48em);
   font-weight: 600;
   line-height: 1.2;
   /* Long syllables (huan, shuō) are wider than their character: keep them apart. */

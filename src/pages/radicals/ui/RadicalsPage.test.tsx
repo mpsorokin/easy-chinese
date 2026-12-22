@@ -73,11 +73,14 @@ it('shows a radical, its characters and its exercises', () => {
     }),
   ).toBeNull();
   expect(screen.getByText(t.radicalExercisesDone(0, 4))).toBeTruthy();
-  expect(
-    screen
-      .getByRole('link', { name: t.radicalCards.title })
-      .getAttribute('href'),
-  ).toBe(radicalCardsPath(yan.id));
+  // The flashcards open from the header and from the first tile, which has a picture.
+  const cards = screen.getAllByRole('link', { name: t.radicalCards.title });
+  expect(cards.map((link) => link.getAttribute('href'))).toEqual([
+    radicalCardsPath(yan.id),
+    radicalCardsPath(yan.id),
+  ]);
+  expect(cards[1]!.querySelector('img')?.getAttribute('src')).toBeTruthy();
+  expect(cards[1]!.textContent).toContain(t.radicalCardsHint(yan.chars.length));
   expect(
     screen
       .getByRole('link', { name: `${t.classMistakes}: ${t.classNoMistakes}` })

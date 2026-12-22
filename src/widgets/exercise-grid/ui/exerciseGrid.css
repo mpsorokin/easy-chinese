@@ -212,7 +212,7 @@ a.class-action-row {
 }
 
 /* Two to a row: with an odd number of tiles the last row would have a gap, so the first
-   tile (for radicals, writing) takes the whole row, its picture beside the title. */
+   tile takes the whole row, its picture beside the title. */
 @container exercise-grid (width < 590px) {
   .exercise-grid-pictures .class-action:first-child:nth-last-child(odd) {
     grid-column: 1 / -1;

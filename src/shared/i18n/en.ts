@@ -113,6 +113,7 @@ export const t = {
   radicalBack: 'Back to the radical',
   radicalChars: (n: number) => `Characters (${n})`,
   radicalCharCount: (n: number) => count(n, 'character'),
+  radicalCardsHint: (n: number) => `${count(n, 'character')}, 3 sentences each`,
   radicalExercisesDone: (done: number, total: number) =>
     `${done}/${total} exercises`,
   radicalCards: {
