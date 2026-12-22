@@ -1,23 +1,21 @@
 import { Link } from 'react-router';
 import { storyPath, type ReadingStory } from '@/entities/story/index.ts';
-import type { WordStatuses } from '@/entities/vocabulary/index.ts';
+import type { MedalProgress } from '@/entities/practice/index.ts';
 import { storyCover } from '@/pages/reading/model/storyCovers.ts';
-import { storyCoverage } from '@/pages/reading/model/storyCoverage.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
+import { LessonProgress } from '@/widgets/medals/index.ts';
 
-// A story in a reading folder: its number, titles, size, cover and how much of its
-// vocabulary is already known.
+// A story in a reading folder: its number, titles, size, cover and the exercises passed.
 export default function StoryCard({
   story,
   index,
-  statuses,
+  progress,
 }: {
   story: ReadingStory;
   index: number;
-  statuses: WordStatuses;
+  progress?: MedalProgress; // none for a story without exercises
 }) {
-  const { knownPercent, fresh } = storyCoverage(story.id, statuses);
   return (
     <Link to={storyPath(story)} className="reading-card">
       <span className="reading-card-copy">
@@ -36,13 +34,7 @@ export default function StoryCard({
         </span>
       </span>
       <img src={storyCover(story.id)} alt="" loading="lazy" decoding="async" />
-      <span className="reading-progress">
-        <span>{t.readingKnown(knownPercent)}</span>
-        <span className="reading-track" aria-hidden="true">
-          <span style={{ width: `${knownPercent}%` }} />
-        </span>
-        <span>{t.readingFresh(fresh)}</span>
-      </span>
+      {progress && <LessonProgress progress={progress} />}
       <WriteIcon name="chevron" />
     </Link>
   );

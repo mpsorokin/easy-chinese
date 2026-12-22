@@ -108,6 +108,12 @@ export const readingStoryPracticePath = (
   part?: number,
 ) =>
   `${readingFolderPath(folder)}/${story}/practice/${direction}${partSuffix(part)}`;
+// Flashcards over the story's new words, by part: practice only, no stars.
+export const readingStoryCardsPath = (
+  folder: ReadingFolderId,
+  story: string,
+  part?: number,
+) => `${readingFolderPath(folder)}/${story}/cards${partSuffix(part)}`;
 export const readingStoryMistakesPath = (
   folder: ReadingFolderId,
   story: string,

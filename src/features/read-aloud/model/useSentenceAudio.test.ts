@@ -86,6 +86,29 @@ it('reads the sentences in order and stops after the last', () => {
   ]);
 });
 
+it('plays only the chosen sentence, also after a speed change', () => {
+  const { result } = render();
+  act(() => result.current.playOnly(1));
+  expect(result.current.playing).toBe(true);
+  expect(result.current.playingAll).toBe(false);
+  act(() => result.current.changeSpeed(0.8));
+  speech.finish();
+  expect(speech.texts()).toEqual(['二。', '二。']);
+  expect(result.current.playing).toBe(false);
+});
+
+it('plays all from the first sentence, wherever the reader is', () => {
+  const { result } = render();
+  act(() => result.current.playOnly(2));
+  act(() => result.current.playAll());
+  expect(result.current.playingAll).toBe(true);
+  speech.finish();
+  speech.finish();
+  speech.finish();
+  expect(speech.texts()).toEqual(['三。', ...sentences]);
+  expect(result.current.playingAll).toBe(false);
+});
+
 it('repeats the current sentence while repeat is on', () => {
   const { result } = render();
   act(() => result.current.toggleRepeat());

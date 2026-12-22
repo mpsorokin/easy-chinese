@@ -104,8 +104,6 @@ export const t = {
   readingFolders: 'Reading folders',
   readingChooseLevel: 'Choose a level',
   readingViewStories: 'View stories',
-  readingKnown: (percent: number) => `${percent}% known`,
-  readingFresh: (n: number) => count(n, 'new word'),
   readingEmpty: 'No stories yet',
   readingDescription:
     'Read short Chinese stories and listen sentence by sentence.',
@@ -143,13 +141,15 @@ export const t = {
   readingEnglish: 'English',
   readingSentence: (n: number, total: number) => `Sentence ${n} of ${total}`,
   readingSelectSentence: 'Go to sentence',
-  readingListenSentence: (n: number) => `Play from sentence ${n}`,
+  readingListenSentence: (n: number) => `Play sentence ${n}`,
   readingListenWord: 'Listen',
   readingBackToWord: 'Back to word',
   readingStopWord: 'Stop',
   readingWordAudioError: 'Pronunciation could not play. Try Listen again.',
   readingPlayer: 'Story audio',
   readingPlay: 'Play',
+  readingPlayAll: 'Play all',
+  readingStopAll: 'Stop',
   readingPause: 'Pause',
   readingPrevious: 'Previous sentence',
   readingNext: 'Next sentence',
@@ -395,19 +395,30 @@ export const t = {
     exercises: (done: number, total: number) => `${done}/${total} exercises`,
     writing: (done: number, total: number) => `Writing ${done}/${total}`,
     rulesTitle: 'How stars and medals work',
-    rules: (mistakes: number, share: number, pass: number) => [
+    rules: (
+      mistakes: number,
+      share: number,
+      pass: number,
+      writing: boolean,
+    ) => [
       {
         term: '5 stars:',
         text: `no more than ${count(mistakes, 'mistake')} in a round.`,
+      ...(writing
+        ? [
+            {
+              term: 'Platinum:',
+              text: `gold, and ${pass} stars or more in writing too.`,
+            },
+          ]
+        : []),
       },
       { term: '4 stars:', text: `at least ${share}% right answers.` },
       {
         term: 'Gold:',
-        text: `${pass} stars or more in every exercise except writing. The lesson is done.`,
-      },
-      {
-        term: 'Platinum:',
-        text: `gold, and ${pass} stars or more in writing too.`,
+        text: writing
+          ? `${pass} stars or more in every exercise except writing. The lesson is done.`
+          : `${pass} stars or more in every exercise. The story is done.`,
       },
     ],
   },

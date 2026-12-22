@@ -54,6 +54,7 @@ describe('TabBar', () => {
     '/hsk/1/lessons/2/exercise1',
     '/hsk/1/journey/review',
     '/reading/hsk-1/story/read',
+    '/reading/hsk-1/story/cards',
     '/radicals/water/write',
   ])('stays away from %s', (url) => {
     open(url);

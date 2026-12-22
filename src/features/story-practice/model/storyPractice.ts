@@ -3,6 +3,12 @@ import {
   canPracticeClassPronunciation,
   classTranslationParts,
 } from '@/entities/class-lesson/index.ts';
+import {
+  medalProgress,
+  practiceKey,
+  type MedalProgress,
+  type Progress,
+} from '@/entities/practice/index.ts';
 import { STORY_PART_MAX, type ReadingStory } from '@/entities/story/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import {
@@ -43,4 +49,23 @@ export function storyPractice(story: ReadingStory) {
     ),
   );
   return { words, parts: parts.length && modes.length ? parts : [], modes };
+}
+
+// Passed rounds and the medal of a story, by the same rules as a class lesson. Stories have
+// no writing, so gold is their top medal. Undefined for a story without exercises.
+export function storyProgress(
+  story: ReadingStory,
+  progress: Progress,
+): MedalProgress | undefined {
+  const { parts, modes } = storyPractice(story);
+  if (!parts.length) return undefined;
+  return medalProgress(
+    parts.flatMap((_, i) =>
+      modes.map((mode) => ({
+        stars:
+          progress.storyPractice?.[practiceKey(story.id, mode, i + 1)] ?? 0,
+        writing: false,
+      })),
+    ),
+  );
 }

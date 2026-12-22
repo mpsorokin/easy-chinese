@@ -1,12 +1,15 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { beforeEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, expect, it } from 'vitest';
 import {
   readingStories,
   storiesInFolder,
   storyPath,
 } from '@/entities/story/model/readingStories.ts';
-import { vocabularyEntry } from '@/entities/vocabulary/model/vocabulary.ts';
+import {
+  _resetProgressCache,
+  _seedProgress,
+} from '@/entities/practice/model/progressStore.ts';
 import ReadingPage, {
   ReadingHskZeroPage,
   StoryTextPage,
@@ -36,13 +39,42 @@ function renderReading(entry: string) {
 beforeEach(() => {
   stubDialog();
 });
+afterEach(() => {
+  cleanup();
+  _resetProgressCache();
+});
 
-it('opens the HSK-0 folder with every story and counts known words', () => {
+it('counts the exercises passed in each story and gives gold for all of them', () => {
+  // my-new-friend has four exercises in two parts.
+  const modes = ['zh-en', 'en-zh', 'listen-en', 'pronunciation'];
+  const rounds = modes.flatMap((mode) =>
+    [1, 2].map((part) => `my-new-friend:${mode}:${part}`),
+  );
+  const card = () =>
+    document.querySelector('a[href="/reading/hsk-0/my-new-friend"]')!;
+  const seed = (last: number) =>
+    _seedProgress({
+      storyPractice: Object.fromEntries(
+        rounds.map((key, i) => [key, i ? 4 : last]),
+      ),
+    });
+
+  seed(3); // three stars do not pass
+  renderReading(readingHskZeroPath);
+  expect(card().textContent).toContain(t.medals.exercises(7, 8));
+  expect(card().textContent).not.toContain(t.medals.gold);
+  expect(screen.getByText(t.medals.rulesTitle)).toBeTruthy();
+  expect(screen.queryByText('Platinum:')).toBeNull();
+
+  cleanup();
+  seed(4);
+  renderReading(readingHskZeroPath);
+  expect(card().textContent).toContain(t.medals.exercises(8, 8));
+  expect(card().textContent).toContain(t.medals.gold);
+});
+
+it('opens the HSK-0 folder with every story', () => {
   const withLessons = readingStories.find((story) => story.lessons)!;
-  const word = withLessons.lines
-    .flatMap((line) => line.tokens)
-    .find((token) => vocabularyEntry(token))!;
-  localStorage.setItem('hanzi:vocabulary', JSON.stringify({ [word]: 'known' }));
   renderReading('/reading');
   expect(screen.getByRole('heading', { name: /阅读/ })).toBeTruthy();
   expect(screen.queryByRole('link', { name: t.vocabulary })).toBeNull();
@@ -55,7 +87,7 @@ it('opens the HSK-0 folder with every story and counts known words', () => {
   expect(document.querySelector('.reading-card-number')?.textContent).toBe(
     '01',
   );
-  expect(screen.getAllByRole('listitem')).toHaveLength(
+  expect(document.querySelectorAll('a.reading-card')).toHaveLength(
     storiesInFolder('hsk-0').length,
   );
   const ranged = screen.getByRole('link', {
@@ -95,9 +127,7 @@ it('moves an old story link into its HSK folder', () => {
   const href = (link: HTMLElement) => link.getAttribute('href');
   renderReading('/reading/my-new-friend?lesson=2');
   expect(storyPath(story, 2)).toBe('/reading/hsk-0/my-new-friend?lesson=2');
-  const back = document.querySelector<HTMLElement>(
-    '.story-heading .back-link',
-  )!;
+  const back = document.querySelector<HTMLElement>('.back-link')!;
   expect(back.textContent).toContain(t.lessonN(2));
   cleanup();
   renderReading('/reading/hsk-1/my-new-friend');
@@ -140,15 +170,31 @@ it('opens a story menu with its text, rounds by part and mistakes', () => {
   expect(screen.queryByRole('link', { name: /Writing/ })).toBeNull();
 });
 
+it('puts flashcards first in each part of a story with example sentences', () => {
+  const story = '/reading/hsk-1/a-new-friend-in-shanghai';
+  renderReading(story);
+  for (const [part, numeral] of ['I', 'II'].entries())
+    expect(
+      screen
+        .getByRole('link', {
+          name: t.classTranslationPart(t.radicalCards.title, numeral),
+        })
+        .getAttribute('href'),
+    ).toBe(`${story}/cards/${part + 1}`);
+  expect(
+    document.querySelector('.class-exercise-grid a')!.getAttribute('href'),
+  ).toBe(`${story}/cards/1`);
+});
+
 it('opens a story from a lesson and toggles the readings', () => {
   renderReading('/reading/hsk-0/my-new-friend?lesson=2');
-  const menuBack = document.querySelector('.story-heading .back-link')!;
+  const menuBack = document.querySelector('.back-link')!;
   expect(menuBack.textContent).toContain(t.lessonN(2));
   expect(menuBack.getAttribute('href')).toBe(courseLessonPath('1', 2));
   fireEvent.click(
     screen.getByRole('link', { name: new RegExp(t.readingReadText) }),
   );
-  const back = document.querySelector('.story-heading .back-link')!;
+  const back = document.querySelector('.back-link')!;
   expect(back.getAttribute('href')).toBe(
     '/reading/hsk-0/my-new-friend?lesson=2',
   );
@@ -164,9 +210,9 @@ it('opens a story from a lesson and toggles the readings', () => {
 
 it('ignores a lesson number outside the story', () => {
   renderReading('/reading/hsk-0/my-new-friend/read?lesson=9');
-  expect(
-    document.querySelector('.story-heading .back-link')!.getAttribute('href'),
-  ).toBe('/reading/hsk-0/my-new-friend');
+  expect(document.querySelector('.back-link')!.getAttribute('href')).toBe(
+    '/reading/hsk-0/my-new-friend',
+  );
   cleanup();
   renderReading('/reading/hsk-0/my-new-friend?lesson=9');
   expect(

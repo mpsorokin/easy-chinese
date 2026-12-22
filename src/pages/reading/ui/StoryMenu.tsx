@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import {
+  storyCardsPath,
   storyFolder,
   storyMistakesPath,
   storyPracticePath,
@@ -11,7 +12,10 @@ import {
   storyMistakeSource,
   useProgress,
 } from '@/entities/practice/index.ts';
-import { storyPractice } from '@/features/story-practice/index.ts';
+import {
+  hasStoryCards,
+  storyPractice,
+} from '@/features/story-practice/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   COURSE_LEVEL,
@@ -22,8 +26,8 @@ import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { ExerciseGrid, practiceTiles } from '@/widgets/exercise-grid/index.ts';
 
-// What a story opens on: its text to read, then the rounds over its new words and the
-// mistakes made in them.
+// What a story opens on, laid out like a class lesson: its titles and picture, the text to
+// read, then the flashcards and rounds over its new words and the mistakes made in them.
 export default function StoryMenu({
   story,
   cover,
@@ -35,38 +39,40 @@ export default function StoryMenu({
 }) {
   const { progress } = useProgress();
   const { words, parts, modes } = storyPractice(story);
+  const cards = hasStoryCards(words);
   const folder = storyFolder(story);
+  const folderTitle = folder === 'hsk-1' ? t.readingHskOne : t.readingHskZero;
 
   return (
     <main className="app page-frame story-menu">
-      <header className="reading-header story-heading">
-        <PageToolbar
-          back={
-            fromLesson === undefined
-              ? {
-                  to: readingFolderPath(folder),
-                  children:
-                    folder === 'hsk-1' ? t.readingHskOne : t.readingHskZero,
-                }
-              : {
-                  to: courseLessonPath(COURSE_LEVEL, fromLesson),
-                  children: t.lessonN(fromLesson),
-                }
-          }
-        />
-        <h1 lang="zh-Hans">{story.titleZh}</h1>
-        <p className="story-pinyin" lang="zh-Latn-pinyin">
-          {story.titlePinyin}
-        </p>
-        <p className="story-subtitle">{story.titleEn}</p>
+      <PageToolbar
+        back={
+          fromLesson === undefined
+            ? { to: readingFolderPath(folder), children: folderTitle }
+            : {
+                to: courseLessonPath(COURSE_LEVEL, fromLesson),
+                children: t.lessonN(fromLesson),
+              }
+        }
+      />
+      <header className="story-intro">
+        <div>
+          <p className="story-intro-label">
+            {folderTitle}
+            <span lang="zh-Latn-pinyin">{story.titlePinyin}</span>
+          </p>
+          <h1 lang="zh-Hans">{story.titleZh}</h1>
+          <p className="story-intro-title">{story.titleEn}</p>
+        </div>
+        <img src={cover} alt="" decoding="async" />
       </header>
 
       <Link
         className="reading-folder story-menu-read"
         to={storyTextPath(story, fromLesson)}
       >
-        <span className="reading-folder-art">
-          <img src={cover} alt="" decoding="async" />
+        <span className="reading-folder-icon">
+          <WriteIcon name="book" />
         </span>
         <span className="reading-folder-copy">
           <strong>{t.readingReadText}</strong>
@@ -87,13 +93,19 @@ export default function StoryMenu({
             <span>{t.readingNewWords(words.length)}</span>
           </header>
           <ExerciseGrid
-            columns={modes.length}
+            columns={modes.length + (cards ? 1 : 0)}
             tiles={practiceTiles({
               owner: story.id,
               parts: parts.length,
               modes,
               results: progress.storyPractice ?? {},
               path: (mode, part) => storyPracticePath(story, mode, part),
+              cards: cards
+                ? {
+                    path: (part) => storyCardsPath(story, part),
+                    words: parts.map((part) => part.length),
+                  }
+                : undefined,
             })}
             mistakes={{
               to: storyMistakesPath(story),

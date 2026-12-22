@@ -102,6 +102,10 @@ export const router = createBrowserRouter(
               path: 'reading/:folder/:story/practice/:direction/:part?',
               lazy: page(classTranslation, 'StoryTranslationPage'),
             },
+            {
+              path: 'reading/:folder/:story/cards/:part?',
+              lazy: page(classTranslation, 'StoryCardsPage'),
+            },
             { path: 'reading/:story?', lazy: page(reading) },
             {
               path: 'vocabulary',

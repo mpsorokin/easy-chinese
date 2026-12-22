@@ -6,8 +6,9 @@ import {
 import { t } from '@/shared/i18n/index.ts';
 import '@/widgets/medals/ui/medals.css';
 
-// How stars and medals are earned, folded under its heading.
-export default function MedalRules() {
+// How stars and medals are earned, folded under its heading. `writing` is off where there is
+// no writing exercise, and so no platinum.
+export default function MedalRules({ writing = true }: { writing?: boolean }) {
   return (
     <details className="medal-rules">
       <summary>{t.medals.rulesTitle}</summary>
@@ -17,6 +18,7 @@ export default function MedalRules() {
             FIVE_STAR_MISTAKES,
             Math.round(FOUR_STAR_SHARE * 100),
             PASS_STARS,
+            writing,
           )
           .map(({ term, text }) => (
             <li key={term}>

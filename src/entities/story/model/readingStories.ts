@@ -1,6 +1,7 @@
 import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
 import { STORY_SOURCES } from '@/entities/story/model/storyContent.ts';
 import {
+  readingStoryCardsPath,
   readingStoryMistakesPath,
   readingStoryPath,
   readingStoryPracticePath,
@@ -55,6 +56,9 @@ export const storyPracticePath = (
   direction: TranslationDirection | typeof CLASS_PRONUNCIATION,
   part?: number,
 ) => readingStoryPracticePath(storyFolder(story), story.id, direction, part);
+
+export const storyCardsPath = (story: ReadingStory, part?: number) =>
+  readingStoryCardsPath(storyFolder(story), story.id, part);
 
 export const storyMistakesPath = (story: ReadingStory) =>
   readingStoryMistakesPath(storyFolder(story), story.id);

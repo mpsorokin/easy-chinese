@@ -54,7 +54,13 @@ function ExerciseLink({ tile }: { tile: ExerciseTile }) {
       </span>
       <span className="class-action-title">
         {title}
-        {numeral && <span className="class-action-part"> {numeral}</span>}
+        {numeral && (
+          // The space stays outside, so the numeral can wrap in a narrow tile.
+          <>
+            {' '}
+            <span className="class-action-part">{numeral}</span>
+          </>
+        )}
         {hint && <span className="class-action-hint">{hint}</span>}
       </span>
       {score !== undefined && <Stars score={score} />}

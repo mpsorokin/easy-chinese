@@ -1,7 +1,7 @@
 import { expect, readStorage, t, test } from './fixtures.ts';
 
 test.describe('reading', () => {
-  test('shows illustrated levels and story coverage in both themes', async ({
+  test('shows illustrated levels and story progress in both themes', async ({
     page,
   }) => {
     await page.goto('/reading');
@@ -14,7 +14,7 @@ test.describe('reading', () => {
     await page.getByRole('link', { name: /^HSK-1/ }).click();
     await expect(theme).toHaveAttribute('aria-checked', 'true');
     const stories = page.locator('.reading-card');
-    await expect(stories.first()).toContainText(t.readingKnown(0));
+    await expect(stories.first()).toContainText(/0\/\d+ exercises/);
     const covers = await page.evaluate(() =>
       Promise.all(
         Array.from(

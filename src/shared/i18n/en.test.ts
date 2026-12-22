@@ -129,7 +129,7 @@ test('the remaining formatters keep their wording', () => {
       "Character 1 of 4",
       "HSK Lessons 1–3",
       "Sentence 2 of 8",
-      "Play from sentence 3",
+      "Play sentence 3",
       "Status for 你好",
       "Quiz memory: 1 of 5",
       "4 in 8 weeks",

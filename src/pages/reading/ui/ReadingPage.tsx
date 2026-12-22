@@ -11,7 +11,9 @@ import { t } from '@/shared/i18n/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
 import StoryMenu from '@/pages/reading/ui/StoryMenu.tsx';
 import StoryCard from '@/pages/reading/ui/StoryCard.tsx';
-import { useWordStatuses } from '@/entities/vocabulary/index.ts';
+import { useProgress } from '@/entities/practice/index.ts';
+import { storyProgress } from '@/features/story-practice/index.ts';
+import { MedalRules } from '@/widgets/medals/index.ts';
 import { folderCovers, storyCover } from '@/pages/reading/model/storyCovers.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
@@ -83,6 +85,7 @@ function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
           }
         />
         <ReadingBanner folder={folder} />
+        {folder && <MedalRules writing={false} />}
       </header>
       {!folder ? (
         <nav className="reading-folders" aria-label={t.readingFolders}>
@@ -121,12 +124,16 @@ function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
 }
 
 function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
-  const statuses = useWordStatuses();
+  const { progress } = useProgress();
   return (
     <ul className="reading-list" role="list">
       {stories.map((story, index) => (
         <li key={story.id}>
-          <StoryCard story={story} index={index} statuses={statuses} />
+          <StoryCard
+            story={story}
+            index={index}
+            progress={storyProgress(story, progress)}
+          />
         </li>
       ))}
     </ul>

@@ -47,6 +47,12 @@ writing) practise only the words listed in `newWords`, in that order.
 
 `src/entities/story/model/storyNewWords.test.ts` checks these rules.
 
+## Flashcards
+
+A story has flashcards once each of its `newWords` has three example sentences in
+`src/features/story-practice/model/storySentences.ts` (`words|pinyin|English`, one syllable per
+character). `storyCards.test.ts` checks the sentences.
+
 ## Changing a story
 
 - Do not rename an `id`: its stars (`storyPractice`) and mistakes (`story:<id>:…`) are saved

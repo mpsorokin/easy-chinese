@@ -76,6 +76,15 @@ export default function StoryReader({
       </header>
 
       <div className="story-controls">
+        <button
+          type="button"
+          className="story-play-all"
+          disabled={!audio.supported}
+          onClick={audio.playingAll ? audio.pause : audio.playAll}
+        >
+          <WriteIcon name={audio.playingAll ? 'stop' : 'play'} />
+          {audio.playingAll ? t.readingStopAll : t.readingPlayAll}
+        </button>
         <WordStatusLegend />
         <ReaderToggles
           pinyin={showPinyin}
@@ -100,7 +109,7 @@ export default function StoryReader({
               className="story-line-play"
               aria-label={t.readingListenSentence(index + 1)}
               disabled={!audio.supported}
-              onClick={() => audio.playSentence(index)}
+              onClick={() => audio.playOnly(index)}
             >
               <WriteIcon name="volume" />
             </button>
