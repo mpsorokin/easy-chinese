@@ -5,7 +5,8 @@ test.describe('vocabulary', () => {
     page,
   }) => {
     await page.goto('/vocabulary');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    // The Chinese kicker in the heading is decorative (aria-hidden).
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
       t.vocabulary,
     );
     const search = page.getByRole('searchbox', { name: t.vocabularySearch });
