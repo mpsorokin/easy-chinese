@@ -80,9 +80,10 @@
 /* selection tray */
 .hsk-tray {
   position: sticky;
-  bottom: 0;
+  bottom: var(--tab-bar-height);
   margin: 8px calc(-1 * var(--page-gutter)) 0;
-  padding: 12px var(--page-gutter) calc(12px + env(safe-area-inset-bottom));
+  padding: 12px var(--page-gutter)
+    calc(12px + max(0px, env(safe-area-inset-bottom) - var(--tab-bar-height)));
   background: var(--card);
   border: 1px solid var(--line);
   border-bottom: 0;

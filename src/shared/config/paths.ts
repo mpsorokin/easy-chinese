@@ -117,7 +117,7 @@ export const vocabularyWritingPath = (word: string) =>
   `${vocabularyPath}/write/${encodeURIComponent(word)}`;
 export const statsPath = '/stats';
 
-// Accounts: the pages exist, but nothing links or redirects to them yet.
+// Accounts: the phone's tab bar opens the account; nothing links to the other two yet.
 export const loginPath = '/login';
 export const registerPath = '/register';
 export const accountPath = '/account';

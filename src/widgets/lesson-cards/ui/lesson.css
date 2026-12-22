@@ -11,7 +11,7 @@
   --page-mobile-gutter: clamp(14px, 5.5vw, 52px);
   position: relative;
   isolation: isolate;
-  min-height: 100svh;
+  min-height: calc(100svh - var(--tab-bar-height));
   gap: clamp(18px, 2.35vw, 22px);
   padding-block: 0 clamp(38px, 7.7vw, 72px);
   color: var(--lesson-ink);

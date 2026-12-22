@@ -1,7 +1,8 @@
 .toast-region {
   position: fixed;
   z-index: 50;
-  inset: auto 0 calc(20px + env(safe-area-inset-bottom)) 0;
+  inset: auto 0
+    calc(20px + max(env(safe-area-inset-bottom), var(--tab-bar-height))) 0;
   display: flex;
   justify-content: center;
   padding-inline: 16px;

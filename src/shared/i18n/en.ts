@@ -40,6 +40,8 @@ export const t = {
   characterOf: (i: number, n: number) => `Character ${i} of ${n}`,
   practiceExit: 'Exit set',
   homeLabel: 'Home',
+  // The phone's bottom menu (app/TabBar).
+  tabBar: { label: 'Main menu', classes: 'Classes' },
   // A page that failed to load
   errorTitle: 'Something went wrong',
   errorText:

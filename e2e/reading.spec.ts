@@ -53,7 +53,10 @@ test.describe('reading', () => {
     await expect(page).toHaveURL(/\/reading\/hsk-0\/my-new-friend$/);
     await page.getByRole('link', { name: t.readingHskZero }).click();
     await expect(page).toHaveURL(/\/reading\/hsk-0$/);
-    await page.getByRole('link', { name: t.reading, exact: true }).click();
+    await page
+      .getByRole('main')
+      .getByRole('link', { name: t.reading, exact: true })
+      .click();
     await expect(page).toHaveURL(/\/reading$/);
     await page.getByRole('link', { name: /^HSK-1/ }).click();
     await expect(page).toHaveURL(/\/reading\/hsk-1$/);

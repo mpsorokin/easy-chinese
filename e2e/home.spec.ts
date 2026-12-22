@@ -17,7 +17,7 @@ test.describe('home', () => {
       [t.homeStats, /\/stats$/, t.stats.title],
     ] as const;
     for (const [action, url, heading] of sections) {
-      await page.getByRole('link', { name: action }).click();
+      await page.getByRole('main').getByRole('link', { name: action }).click();
       await expect(page).toHaveURL(url);
       await expect(page.getByRole('heading', { level: 1 })).toContainText(
         heading,
@@ -42,7 +42,7 @@ test.describe('home', () => {
     page,
   }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: t.hsk }).click();
+    await page.getByRole('main').getByRole('link', { name: t.hsk }).click();
     await expect(page.getByText(t.otherLevels)).toBeVisible();
     await expect(page.getByRole('link', { name: /HSK 2/ })).toHaveCount(0);
     await page.getByRole('link', { name: t.viewCourse }).click();
@@ -75,7 +75,7 @@ test.describe('home', () => {
 
     await page.reload();
     await expect(html).toHaveAttribute('data-theme', 'dark');
-    await page.getByRole('link', { name: t.hsk }).click();
+    await page.getByRole('main').getByRole('link', { name: t.hsk }).click();
     await page.getByRole('link', { name: t.viewCourse }).click();
     await expect(page.getByRole('link', { name: t.freeWrite })).toBeVisible();
     await expect(page.getByRole('link', { name: t.printPdf })).toBeVisible();

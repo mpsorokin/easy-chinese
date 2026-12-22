@@ -49,7 +49,10 @@ test.describe('navigation', () => {
     await page.goto('/hsk/1');
     await page.getByRole('link', { name: t.allLevels, exact: true }).click();
     await expect(page).toHaveURL(/\/hsk$/);
-    await page.getByRole('link', { name: t.homeLabel, exact: true }).click();
+    await page
+      .getByRole('main')
+      .getByRole('link', { name: t.homeLabel, exact: true })
+      .click();
     await expect(page).toHaveURL(/\/$/);
   });
 

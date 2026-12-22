@@ -6,7 +6,7 @@
   --lesson-surface: #fffbf6;
   --lesson-shadow: 0 4px 12px rgb(110 57 24 / 6%);
   --page-mobile-gutter: clamp(14px, 4vw, 36px);
-  min-height: 100svh;
+  min-height: calc(100svh - var(--tab-bar-height));
   padding-bottom: 48px;
   color: var(--lesson-ink);
   container-type: inline-size;

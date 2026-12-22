@@ -14,7 +14,7 @@ html:has(.hsk-level):not([data-theme='dark']) {
   --level-brown: #784431;
   --level-red: #aa2511;
   --level-focus: #b83924;
-  min-height: 100svh;
+  min-height: calc(100svh - var(--tab-bar-height));
   padding-top: 0;
   color: var(--level-ink);
   container-type: inline-size;

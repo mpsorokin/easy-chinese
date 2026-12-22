@@ -1,0 +1,63 @@
+/* app/TabBar: the main menu of phones. --tab-bar-height (0 without the bar, see base.css)
+   lifts whatever else sticks to the bottom of the screen. */
+.tab-bar {
+  display: none;
+}
+
+@media (width < 760px) {
+  :root:has(.tab-bar) {
+    --tab-bar-height: calc(58px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: var(--tab-bar-height);
+  }
+
+  .tab-bar {
+    position: fixed;
+    z-index: 10;
+    inset: auto 0 0;
+    display: grid;
+    height: var(--tab-bar-height);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding: 0 max(6px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+      max(6px, env(safe-area-inset-left));
+    border-top: 1px solid var(--warm-edge);
+    background: var(--warm-surface);
+  }
+
+  .tab-bar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--warm-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+
+  .tab-bar a:focus-visible {
+    border-radius: 12px;
+    outline-offset: -3px;
+  }
+
+  .tab-bar-icon {
+    display: grid;
+    width: 52px;
+    height: 29px;
+    place-items: center;
+    border-radius: var(--radius-pill);
+    font-size: 20px;
+  }
+
+  .tab-bar [aria-current] {
+    color: var(--accent-strong);
+    font-weight: 700;
+  }
+
+  .tab-bar [aria-current] .tab-bar-icon {
+    background: var(--accent-soft);
+  }
+}
