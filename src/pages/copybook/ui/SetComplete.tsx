@@ -1,11 +1,16 @@
 import { Link } from 'react-router';
 import { stars, t } from '@/shared/i18n/index.ts';
-import type { BestGrades } from '@/entities/practice/index.ts';
+import {
+  averageGrade,
+  gradeToStars,
+  type BestGrades,
+} from '@/entities/practice/index.ts';
 import type { CharEntry } from '@/entities/hanzi/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
+import { ResultScreen } from '@/widgets/quiz/index.ts';
 import '@/pages/copybook/ui/copybook.css';
 
-// Shown instead of the writing cell once every character of a set is written, so the
-// copybook ends rather than starting over from the first character.
+// Copybook sets use each character's best grade, just like their exercise tile.
 export default function SetComplete({
   list,
   best,
@@ -17,10 +22,41 @@ export default function SetComplete({
   back: { to: string; label: string };
   onAgain: () => void;
 }) {
+  const grades = list.flatMap(({ c }) => best[c] ?? []);
+  const average =
+    grades.reduce<number>((sum, grade) => sum + grade, 0) /
+    Math.max(1, grades.length);
   return (
-    <section className="set-complete" aria-labelledby="set-complete-title">
-      <h2 id="set-complete-title">{t.setDoneTitle}</h2>
-      <p>{t.setDoneDetails(list.length)}</p>
+    <ResultScreen
+      heading={{
+        kicker: back.label,
+        title: t.classWriting,
+        description: t.setDoneDetails(list.length),
+      }}
+      back={back}
+      score={grades.length ? gradeToStars(averageGrade(grades)) : 0}
+      outcome={t.setDoneTitle}
+      stats={[
+        {
+          label: t.round.written,
+          value: t.quizScore(grades.length, list.length),
+        },
+        {
+          label: t.round.perfect,
+          value: String(grades.filter((grade) => grade === 3).length),
+        },
+        {
+          label: t.round.best,
+          value: grades.length ? `${average.toFixed(1)} / 3` : '—',
+        },
+      ]}
+    >
+      <Link className="result-action primary" to={back.to}>
+        {back.label} <WriteIcon name="arrow" />
+      </Link>
+      <button type="button" className="result-action" onClick={onAgain}>
+        <WriteIcon name="restart" /> {t.setWriteAgain}
+      </button>
       <ul className="set-complete-chars">
         {list.map((e) => (
           <li key={e.c}>
@@ -31,14 +67,6 @@ export default function SetComplete({
           </li>
         ))}
       </ul>
-      <div className="set-complete-actions">
-        <button type="button" className="btn" onClick={onAgain}>
-          {t.setWriteAgain}
-        </button>
-        <Link className="btn primary" to={back.to}>
-          {back.label}
-        </Link>
-      </div>
-    </section>
+    </ResultScreen>
   );
 }

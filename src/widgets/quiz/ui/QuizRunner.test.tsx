@@ -43,15 +43,18 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const run = (q: Question, canAddToMistakes = false) => {
+const run = (
+  q: Question,
+  canAddToMistakes = false,
+  onComplete?: () => void,
+) => {
   const onFinish = vi.fn();
   render(
     <QuizRunner
       questions={[q]}
       canAddToMistakes={canAddToMistakes}
+      onComplete={onComplete}
       onFinish={onFinish}
-      onAgain={() => {}}
-      onExit={() => {}}
     />,
   );
   return onFinish;
@@ -291,8 +294,6 @@ it('resumes a saved round at the first unanswered question', () => {
       initialAnswers={[{ right: false, reveal: '人' }]}
       onProgress={onProgress}
       onFinish={onFinish}
-      onAgain={() => {}}
-      onExit={() => {}}
     />,
   );
   expect(screen.getByText('2 / 2')).toBeTruthy();
@@ -308,12 +309,7 @@ it('resumes a saved round at the first unanswered question', () => {
 it('moves on after a right answer and waits after a wrong one', () => {
   vi.useFakeTimers();
   render(
-    <QuizRunner
-      questions={[choice('人'), choice('大')]}
-      onFinish={vi.fn()}
-      onAgain={() => {}}
-      onExit={() => {}}
-    />,
+    <QuizRunner questions={[choice('人'), choice('大')]} onFinish={vi.fn()} />,
   );
   tap('one');
   expect(screen.getByText('1 / 2')).toBeTruthy();
@@ -345,8 +341,6 @@ it('keeps a right answer on screen until Next when the round advances by hand', 
       questions={[choice('人'), choice('大')]}
       manualNext
       onFinish={vi.fn()}
-      onAgain={() => {}}
-      onExit={() => {}}
     />,
   );
   tap('one');
@@ -367,8 +361,6 @@ it('ignores a second tap on the same option', () => {
       questions={[choice('人')]}
       onAnswer={onAnswer}
       onFinish={vi.fn()}
-      onAgain={() => {}}
-      onExit={() => {}}
     />,
   );
   const option = screen.getByRole('button', { name: 'one' });
@@ -380,34 +372,6 @@ it('ignores a second tap on the same option', () => {
     'right',
     0,
   );
-});
-
-it('lists the misses and offers another round or the way out', () => {
-  const onAgain = vi.fn();
-  const onExit = vi.fn();
-  render(
-    <QuizRunner
-      questions={[choice('人'), choice('大')]}
-      manualNext
-      resultNote={(right, total) => `note ${right}/${total}`}
-      onFinish={vi.fn()}
-      onAgain={onAgain}
-      onExit={onExit}
-    />,
-  );
-  tap('two');
-  tap('Next ›');
-  tap('two');
-  tap('Next ›');
-  expect(screen.getByRole('heading', { name: 'Worth repeating' })).toBeTruthy();
-  expect(screen.getByText('Correct answers: 0 of 2')).toBeTruthy();
-  expect(screen.getByText('note 0/2')).toBeTruthy();
-  expect(screen.getByRole('heading', { name: 'Mistakes' })).toBeTruthy();
-  expect(screen.getByRole('list').textContent).toBe('人大');
-  tap('↺ Again');
-  tap('To lesson');
-  expect(onAgain).toHaveBeenCalledOnce();
-  expect(onExit).toHaveBeenCalledOnce();
 });
 
 it('skips the feedback of a written word and opens the next question', async () => {
@@ -427,8 +391,6 @@ it('skips the feedback of a written word and opens the next question', async () 
       ]}
       onAnswer={onAnswer}
       onFinish={vi.fn()}
-      onAgain={() => {}}
-      onExit={() => {}}
     />,
   );
   await screen.findByText('0/8 repetitions');
@@ -486,7 +448,8 @@ it('offers Add to Mistakes only when the round records mistakes', () => {
 it('reveals the last listening answer after a skip and moves to results automatically', () => {
   vi.useFakeTimers();
   vi.spyOn(speech, 'canSpeak').mockReturnValue(true);
-  const onFinish = run(listeningQuestion, true);
+  const onComplete = vi.fn();
+  const onFinish = run(listeningQuestion, true, onComplete);
   tap('Add to Mistakes');
   const feedback = within(screen.getByRole('status'));
   expect(feedback.getByText('你好')).toBeTruthy();
@@ -501,21 +464,13 @@ it('reveals the last listening answer after a skip and moves to results automati
   act(() => {
     vi.advanceTimersByTime(SKIP_REVEAL_MS);
   });
-  expect(screen.getByText('Correct answers: 0 of 1')).toBeTruthy();
-  expect(screen.getByText(/Skipped · 你好/)).toBeTruthy();
+  expect(onComplete).toHaveBeenCalledOnce();
 });
 
 it('hands the end of the round to onComplete instead of the result screen', () => {
   vi.useFakeTimers();
   const onComplete = vi.fn();
-  render(
-    <QuizRunner
-      questions={[choice('一')]}
-      onComplete={onComplete}
-      onAgain={() => {}}
-      onExit={() => {}}
-    />,
-  );
+  render(<QuizRunner questions={[choice('一')]} onComplete={onComplete} />);
   tap('one');
   expect(onComplete).not.toHaveBeenCalled();
   act(() => {

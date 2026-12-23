@@ -96,7 +96,9 @@ test.describe('quiz with a known round', () => {
       seeded: questions,
     });
     await expect(page.getByText(t.quizScore(2, 3))).toBeVisible();
-    await expect(page.locator('.quiz-mistakes')).toContainText(
+    await expect(page.getByText('67%')).toBeVisible();
+    await page.locator('.quiz-mistakes summary').click();
+    await expect(page.locator('.quiz-mistakes li')).toContainText(
       questions[1]?.reveal ?? '',
     );
   });
@@ -116,7 +118,7 @@ test.describe('quiz with a known round', () => {
   test('again starts a new round', async ({ page }) => {
     await page.goto(URL);
     await answerRound(page, KEY, { seeded: questions });
-    await page.getByRole('button', { name: t.again }).click();
+    await page.getByRole('button', { name: t.round.retry }).click();
     await expect(counter(page)).toHaveText(/^1 \/ \d+$/);
   });
 });

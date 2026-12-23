@@ -113,6 +113,13 @@ describe('course copybook', () => {
     });
 
     expect(screen.getByText(t.setDoneTitle)).toBeTruthy();
+    expect(
+      screen.getByText(t.quizScore(chars.length, chars.length)),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('img', { name: t.classJourneyStars(5) }),
+    ).toBeTruthy();
+    expect(screen.getByText('3.0 / 3')).toBeTruthy();
     expect(c.querySelector('.write-glyph')).toBeNull();
 
     // "Write again" starts a new pass at the first character.

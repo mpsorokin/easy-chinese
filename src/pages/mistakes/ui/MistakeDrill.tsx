@@ -9,7 +9,6 @@ import {
   mistakesSessions,
   newRoundId,
   pendingEntries,
-  quizStars,
   saveItemReviewed,
   saveMistakesTry,
   saveQuiz,
@@ -18,9 +17,14 @@ import {
 } from '@/entities/practice/index.ts';
 import { QUEUE_PARAM } from '@/shared/config/index.ts';
 import type { Question } from '@/entities/exercise/index.ts';
-import { stars, t } from '@/shared/i18n/index.ts';
-import { Toast, useFocusOnMount, WriteIcon } from '@/shared/ui/index.ts';
-import { QuizHeader, QuizRunner, useRoundClock } from '@/widgets/quiz/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { Toast, WriteIcon } from '@/shared/ui/index.ts';
+import {
+  QuizHeader,
+  QuizResult,
+  QuizRunner,
+  useRoundClock,
+} from '@/widgets/quiz/index.ts';
 import {
   itemsLeft,
   itemsOf,
@@ -104,45 +108,6 @@ function openQueue<Entry, Step>(
   };
 }
 
-function QueueResult({
-  answers,
-  more,
-  back,
-  onNext,
-}: {
-  answers: readonly QuizAnswer[];
-  more: boolean; // another queue is waiting
-  back: string;
-  onNext: () => void;
-}) {
-  const heading = useFocusOnMount<HTMLHeadingElement>();
-  const right = answers.filter((answer) => answer.right).length;
-  return (
-    <div className="quiz-result">
-      <div className="quiz-result-stars">
-        {stars(quizStars(right, answers.length), 5)}
-      </div>
-      <h2 ref={heading} tabIndex={-1}>
-        {more ? t.mistakes.queueDone : t.mistakes.allDone}
-      </h2>
-      <p>{t.quizScore(right, answers.length)}</p>
-      <div className="quiz-result-actions">
-        <Link className={more ? 'btn' : 'btn primary'} to={back}>
-          {t.classMistakes}
-        </Link>
-        {more && (
-          <button className="btn primary" onClick={onNext}>
-            {t.mistakes.nextQueue}
-          </button>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// '…/mistakes/drill?queue=2': the list a queue at a time, from the first by default. Each word answers every type of exercise,
-// mixed with the other words of the queue; a missed question comes back later in it. A word
-// leaves the list with its last exercise. A queue left midway resumes where it stopped.
 export default function MistakeDrill<Entry, Step>({
   title,
   back,
@@ -159,6 +124,7 @@ export default function MistakeDrill<Entry, Step>({
     openQueue(drill, Number(params.get(QUEUE_PARAM) ?? 1)),
   );
   const [showResult, setShowResult] = useState(false);
+  const [seconds, setSeconds] = useState<number>();
   const [toast, setToast] = useState({ message: '', id: 0 });
   const elapsed = useRoundClock(
     queue?.session ?? '',
@@ -198,21 +164,68 @@ export default function MistakeDrill<Entry, Step>({
     }
     if (answers.length < questions.length) return;
     // All answers of the queue, the repeated ones too.
+    const duration = ms === undefined ? undefined : Math.round(ms / 1000);
+    setSeconds(duration);
     saveMistakesTry(scope, {
       right: answers.filter((answer) => answer.right).length,
       total: answers.length,
-      ...(ms !== undefined && { seconds: Math.round(ms / 1000) }),
+      ...(duration !== undefined && { seconds: duration }),
     });
     announceFinished('round');
   };
 
+  const notice = <Toast message={toast.message || undefined} id={toast.id} />;
+  if (showResult) {
+    const more = queue.queues > 1;
+    const nextQueue = () => {
+      // The finished one is off the list, so the next has taken its number.
+      const number = queue.number < queue.queues ? queue.number : 1;
+      setQueue(openQueue(drill, number));
+      setShowResult(false);
+      setParams(
+        (now) => {
+          now.set(QUEUE_PARAM, String(number));
+          return now;
+        },
+        { replace: true },
+      );
+    };
+    return (
+      <>
+        <QuizResult
+          answers={queue.answers}
+          seconds={seconds}
+          heading={{ title }}
+          back={{ to: back, label: t.classMistakes }}
+          resultNote={() => (more ? t.mistakes.queueDone : t.mistakes.allDone)}
+        >
+          {more && (
+            <button
+              type="button"
+              className="result-action primary"
+              onClick={nextQueue}
+            >
+              {t.mistakes.nextQueue} <WriteIcon name="arrow" />
+            </button>
+          )}
+          <Link
+            className={more ? 'result-action' : 'result-action primary'}
+            to={back}
+          >
+            {t.classMistakes} <WriteIcon name="arrow" />
+          </Link>
+        </QuizResult>
+        {notice}
+      </>
+    );
+  }
   const words = itemsOf(queue.questions).size;
   return (
-    <main className="app page-frame quiz-page mistakes-quiz">
-      <QuizHeader
-        title={title}
-        subtitle={
-          !showResult && (
+    <>
+      <main className="app page-frame quiz-page mistakes-quiz">
+        <QuizHeader
+          title={title}
+          subtitle={
             <p className="mistakes-context">
               {t.mistakes.drillProgress(
                 queue.number,
@@ -221,47 +234,22 @@ export default function MistakeDrill<Entry, Step>({
                 words,
               )}
             </p>
-          )
-        }
-        closeIcon={<WriteIcon name="back" />}
-        back={back}
-        exitLabel={t.classMistakes}
-      />
-      {showResult ? (
-        <QueueResult
-          answers={queue.answers}
-          more={queue.queues > 1}
+          }
+          closeIcon={<WriteIcon name="back" />}
           back={back}
-          onNext={() => {
-            // The finished one is off the list, so the next has taken its number.
-            const number = queue.number < queue.queues ? queue.number : 1;
-            setQueue(openQueue(drill, number));
-            setShowResult(false);
-            setParams(
-              (now) => {
-                now.set(QUEUE_PARAM, String(number));
-                return now;
-              },
-              { replace: true },
-            );
-          }}
+          exitLabel={t.classMistakes}
         />
-      ) : (
-        <>
-          <p className="mistakes-review-rule">{t.mistakes.drillRule}</p>
-          <QuizRunner
-            key={queue.roundId}
-            roundId={queue.roundId}
-            questions={queue.questions}
-            initialAnswers={queue.answers}
-            onProgress={answered}
-            onComplete={() => setShowResult(true)}
-            onAgain={() => {}}
-            onExit={() => {}}
-          />
-        </>
-      )}
-      <Toast message={toast.message || undefined} id={toast.id} />
-    </main>
+        <p className="mistakes-review-rule">{t.mistakes.drillRule}</p>
+        <QuizRunner
+          key={queue.roundId}
+          roundId={queue.roundId}
+          questions={queue.questions}
+          initialAnswers={queue.answers}
+          onProgress={answered}
+          onComplete={() => setShowResult(true)}
+        />
+      </main>
+      {notice}
+    </>
   );
 }

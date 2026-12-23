@@ -5,45 +5,60 @@ import {
   type Grade,
   type QuizAnswer,
 } from '@/entities/practice/index.ts';
-import { stars, t } from '@/shared/i18n/index.ts';
-import { useFocusOnMount } from '@/shared/ui/index.ts';
+import { t } from '@/shared/i18n/index.ts';
+import { formatDuration } from '@/shared/lib/index.ts';
+import { WriteIcon } from '@/shared/ui/index.ts';
+import ResultScreen, { type ResultHeading } from './ResultScreen.tsx';
 
-// The end of a round: stars, score, the questions missed, and Again / exit.
-// Its heading takes focus, so keyboard and screen-reader users land on the result.
 export default function QuizResult({
   answers,
+  seconds,
+  heading,
+  back,
   resultNote,
-  exitLabel,
-  onAgain,
-  onExit,
+  children,
 }: {
-  answers: QuizAnswer[];
+  answers: readonly QuizAnswer[];
+  seconds: number | undefined;
+  heading: ResultHeading;
+  back: { to: string; label: string };
   resultNote?: (right: number, total: number, grade: Grade) => ReactNode;
-  exitLabel: string;
-  onAgain: () => void;
-  onExit: () => void;
+  children: ReactNode;
 }) {
-  const heading = useFocusOnMount<HTMLHeadingElement>();
-
-  const right = answers.filter((a) => a.right).length;
-  const grade = quizGrade(right, Math.max(1, answers.length));
-  const score = quizStars(right, answers.length);
+  const total = answers.length;
   const mistakes = answers.filter((a) => !a.right);
+  const right = total - mistakes.length;
+  const score = quizStars(right, total);
   return (
-    <div className="quiz-result">
-      <div className="quiz-result-stars">{stars(score, 5)}</div>
-      <h2 ref={heading} tabIndex={-1}>
-        {t.quizDone(score)}
-      </h2>
-      <p>{t.quizScore(right, answers.length)}</p>
-      {resultNote && (
-        <p className="quiz-result-note">
-          {resultNote(right, answers.length, grade)}
-        </p>
-      )}
+    <ResultScreen
+      heading={heading}
+      back={back}
+      score={score}
+      outcome={
+        resultNote?.(right, total, quizGrade(right, total)) ?? t.quizDone(score)
+      }
+      stats={[
+        { label: t.round.correct, value: t.quizScore(right, total) },
+        {
+          label: t.round.accuracy,
+          value: `${Math.round((100 * right) / total)}%`,
+        },
+        {
+          label: t.round.time,
+          value:
+            seconds === undefined
+              ? '—'
+              : formatDuration(seconds).replace(/^0/, ''),
+        },
+      ]}
+    >
+      {children}
       {mistakes.length > 0 && (
-        <div className="quiz-mistakes">
-          <h3 className="label">{t.quizMistakes}</h3>
+        <details className="quiz-mistakes">
+          <summary>
+            {t.quizMistakes} ({mistakes.length})
+            <WriteIcon name="chevron" />
+          </summary>
           <ul>
             {mistakes.map((a, k) => (
               <li key={k}>
@@ -52,16 +67,8 @@ export default function QuizResult({
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       )}
-      <div className="quiz-result-actions">
-        <button className="btn" onClick={onAgain}>
-          {t.again}
-        </button>
-        <button className="btn primary" onClick={onExit}>
-          {exitLabel}
-        </button>
-      </div>
-    </div>
+    </ResultScreen>
   );
 }

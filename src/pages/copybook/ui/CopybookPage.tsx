@@ -178,6 +178,11 @@ function CopybookPage({ set }: { set: CopybookSet }) {
     setComplete(false);
   };
 
+  if (complete)
+    return (
+      <SetComplete list={list} best={best} back={back} onAgain={writeAgain} />
+    );
+
   return (
     <main className="page-frame write-page">
       <div className="write-context">
@@ -188,11 +193,7 @@ function CopybookPage({ set }: { set: CopybookSet }) {
           {set.level && (
             <span className="write-level">{t.levelTitle(set.level)}</span>
           )}
-          <span>
-            {complete
-              ? t.writeProgress(list.length, list.length)
-              : t.characterOf(idx + 1, list.length)}
-          </span>
+          <span>{t.characterOf(idx + 1, list.length)}</span>
           {set.exitable && (
             // A set lives in the URL, so leaving it means opening the deck copybook.
             <Link className="write-exit" to="/write">
@@ -202,78 +203,71 @@ function CopybookPage({ set }: { set: CopybookSet }) {
         </div>
       </div>
 
-      {complete ? (
-        <SetComplete list={list} best={best} back={back} onAgain={writeAgain} />
-      ) : (
-        <>
-          <Header
-            item={item}
-            stars={best[item.c]}
-            onPrev={() => go(idx - 1)}
-            onNext={() => go(idx + 1)}
-            hasPrev={wrap || idx > 0}
-            hasNext={wrap || !isLast}
-          />
+      <Header
+        item={item}
+        stars={best[item.c]}
+        onPrev={() => go(idx - 1)}
+        onNext={() => go(idx + 1)}
+        hasPrev={wrap || idx > 0}
+        hasNext={wrap || !isLast}
+      />
 
-          <WordContext char={item.c} words={set.words} />
+      <WordContext char={item.c} words={set.words} />
 
-          <StrokeOrder
-            data={data}
-            current={copybook.curStroke}
-            onPick={(i) => writerRef.current?.highlight(i)}
-            shown={strokeOrderShown}
-            onToggle={() => setStrokeOrderShown((v) => !v)}
-          />
+      <StrokeOrder
+        data={data}
+        current={copybook.curStroke}
+        onPick={(i) => writerRef.current?.highlight(i)}
+        shown={strokeOrderShown}
+        onToggle={() => setStrokeOrderShown((v) => !v)}
+      />
 
-          <CopybookSteps
-            data={data}
-            step={copybook.step}
-            results={copybook.results}
-            gridKind={settings.grid}
-          />
+      <CopybookSteps
+        data={data}
+        step={copybook.step}
+        results={copybook.results}
+        gridKind={settings.grid}
+      />
 
-          <WritingCell
-            ref={writerRef}
-            char={item.c}
-            gridKind={settings.grid}
-            outline={copybook.outline}
-            active={copybook.active}
-            quizKey={copybook.quizKey}
-            strict={settings.strict}
-            hint={settings.hint}
-            speed={settings.speed}
-            {...copybook.handlers}
-          >
-            <SummaryOverlay
-              item={item}
-              summary={copybook.summary}
-              onAgain={copybook.reset}
-              onNext={advance}
-              nextLabel={'complete' in next ? t.finishSet : undefined}
-            />
-          </WritingCell>
+      <WritingCell
+        ref={writerRef}
+        char={item.c}
+        gridKind={settings.grid}
+        outline={copybook.outline}
+        active={copybook.active}
+        quizKey={copybook.quizKey}
+        strict={settings.strict}
+        hint={settings.hint}
+        speed={settings.speed}
+        {...copybook.handlers}
+      >
+        <SummaryOverlay
+          item={item}
+          summary={copybook.summary}
+          onAgain={copybook.reset}
+          onNext={advance}
+          nextLabel={'complete' in next ? t.finishSet : undefined}
+        />
+      </WritingCell>
 
-          {/* Only a failed load is reported here; stroke-by-stroke hints are not shown. */}
-          {charData.status === 'error' && (
-            <div className="status err" role="alert">
-              <WriteIcon name="info" />
-              <span>
-                {t.loadError}
-                <button className="retry" onClick={retryLoad}>
-                  {t.retry}
-                </button>
-              </span>
-            </div>
-          )}
-
-          <Controls
-            onShow={copybook.showAnimation}
-            onHint={copybook.showHint}
-            onRestart={copybook.reset}
-          />
-        </>
+      {/* Only a failed load is reported here; stroke-by-stroke hints are not shown. */}
+      {charData.status === 'error' && (
+        <div className="status err" role="alert">
+          <WriteIcon name="info" />
+          <span>
+            {t.loadError}
+            <button className="retry" onClick={retryLoad}>
+              {t.retry}
+            </button>
+          </span>
+        </div>
       )}
 
+      <Controls
+        onShow={copybook.showAnimation}
+        onHint={copybook.showHint}
+        onRestart={copybook.reset}
+      />
       <SettingsPanel settings={settings} onChange={setSettings} />
 
       {back.to !== '/' && (

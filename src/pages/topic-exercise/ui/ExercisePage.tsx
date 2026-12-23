@@ -22,6 +22,7 @@ export default function ExercisePage() {
       key={`${level.id}:${lesson.id}:${ex}`}
       progressKey={lessonKey(level.id, lesson.id)}
       exercise={ex}
+      resultContext={t.lessonN(lesson.id)}
       title={`${t.lessonN(lesson.id)} · ${t.exercises[ex].title}`}
       back={lessonPath(level.id, lesson.id)}
       // Distractors come from the lesson first, then the level; the word quiz's tiles

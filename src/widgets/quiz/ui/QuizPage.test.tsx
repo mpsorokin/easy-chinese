@@ -114,6 +114,14 @@ it('times a round from start to finish, only while it is on screen', () => {
     total: 3,
     seconds: 65,
   });
+  expect(screen.getByText('1:05')).toBeTruthy();
+  wait(30_000);
+  expect(screen.getByText('1:05')).toBeTruthy();
+  expect(screen.getByText(t.quizScore(3, 3))).toBeTruthy();
+  expect(screen.getByText('100%')).toBeTruthy();
+  expect(
+    screen.getByRole('img', { name: t.classJourneyStars(5) }),
+  ).toBeTruthy();
   cleanup();
   expect(loadQuiz('test')).toBeUndefined();
 });
@@ -151,4 +159,31 @@ it('gives no time for a round begun before it was measured', () => {
   answerFirst();
   answerFirst();
   expect(onFinish).toHaveBeenCalledWith(3, 5, { right: 3, total: 3 });
+  expect(screen.getByText('—')).toBeTruthy();
+});
+
+it('waits for feedback, lists missed answers, retries and exits', () => {
+  renderQuiz();
+  const miss = () => {
+    fireEvent.click(screen.getByRole('button', { name: 'two' }));
+    expect(screen.queryByText(t.round.title)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: t.nextArrow }));
+  };
+  miss();
+  miss();
+  miss();
+  expect(screen.getByRole('heading', { name: t.quizDone(0) })).toBeTruthy();
+  expect(screen.getByText(t.quizScore(0, 3))).toBeTruthy();
+  expect(screen.getByText('0%')).toBeTruthy();
+  const summary = document.querySelector('summary')!;
+  fireEvent.click(summary);
+  expect(screen.getByRole('list').textContent).toBe('abc');
+  fireEvent.click(screen.getByRole('button', { name: t.round.retry }));
+  expect(step()).toBe('1 / 3');
+  answerFirst();
+  answerFirst();
+  answerFirst();
+  expect(document.querySelector('summary')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: t.quizToLesson }));
+  expect(screen.getByText('home')).toBeTruthy();
 });

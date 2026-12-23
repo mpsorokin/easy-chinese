@@ -26,6 +26,7 @@ export default function CourseQuizPage() {
       key={`${level.id}:${lesson.id}:${part}:${ex}`}
       progressKey={courseLessonKey(level.id, lesson.id, part)}
       exercise={ex}
+      resultContext={`${t.lessonN(lesson.id)} · ${t.partN(part)}`}
       title={`${t.lessonN(lesson.id)} · ${t.partN(part)} · ${t.exercises[ex].title}`}
       back={courseLessonPath(level.id, lesson.id)}
       // Questions over one part; distractors come from the part first, then the level.

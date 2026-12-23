@@ -3,6 +3,7 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
@@ -19,7 +20,6 @@ import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import ChoiceQuestion from '@/widgets/quiz/ui/ChoiceQuestion.tsx';
 import BuildQuestion from '@/widgets/quiz/ui/BuildQuestion.tsx';
-import QuizResult from '@/widgets/quiz/ui/QuizResult.tsx';
 import '@/shared/ui/quiz.css';
 
 // Handwriting (hanzi-writer) loads only when a round has a word to write.
@@ -33,11 +33,10 @@ export const SKIP_REVEAL_MS = 4_000;
 
 type Answer = QuizAnswer;
 
-// Runs a list of questions one by one, then shows the score as 0 to 5 stars.
+// Runs a list of questions one by one, then hands off to the result screen.
 // onAnswer is called for every answer; onFinish once, when the last question is answered,
 // with the grade (1 to 3), the stars and the right answers out of all.
-// `resultNote` adds a line to the result screen (e.g. the checkpoint seal). A saved round resumes
-// from `initialAnswers`; `onProgress` gets all answers so far after each one.
+// The parent shows the results only after the learner leaves the final answer.
 export default function QuizRunner({
   questions,
   heading,
@@ -47,10 +46,6 @@ export default function QuizRunner({
   onProgress,
   onFinish,
   onAnswer,
-  onAgain,
-  onExit,
-  exitLabel = t.quizToLesson,
-  resultNote,
   manualNext = false,
   canAddToMistakes = false,
   onRevealComplete,
@@ -68,14 +63,10 @@ export default function QuizRunner({
     outcome: 'right' | 'wrong' | 'skipped',
     index: number,
   ) => void;
-  onAgain: () => void;
-  onExit: () => void;
-  exitLabel?: string;
-  resultNote?: (right: number, total: number, grade: Grade) => ReactNode;
   manualNext?: boolean;
   canAddToMistakes?: boolean;
   onRevealComplete?: (answers: Answer[]) => void;
-  // Called once past the last question, in place of the result screen. The parent may
+  // Called once past the last question. The parent may
   // insert questions after the current one from onAnswer (a retry): answers stay aligned.
   onComplete?: () => void;
 }) {
@@ -139,26 +130,13 @@ export default function QuizRunner({
   }, [current, manualNext, goNext]);
 
   const completed = useRef(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (q || !onComplete || completed.current) return;
     completed.current = true;
     onComplete();
   }, [q, onComplete]);
 
-  if (!q && onComplete) return null;
-  if (!q)
-    return (
-      <>
-        {heading}
-        <QuizResult
-          answers={answers}
-          resultNote={resultNote}
-          exitLabel={exitLabel}
-          onAgain={onAgain}
-          onExit={onExit}
-        />
-      </>
-    );
+  if (!q) return null;
   const listening =
     q.kind === 'choice' && q.mode === 'listenOnly' ? q : undefined;
 

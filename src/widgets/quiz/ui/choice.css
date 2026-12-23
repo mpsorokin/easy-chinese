@@ -65,10 +65,6 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
     color: var(--quiz-accent);
     background: transparent;
   }
-  .quiz-result {
-    width: min(100%, 660px);
-    align-self: center;
-  }
 }
 
 .quiz-heading {

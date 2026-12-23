@@ -15,6 +15,8 @@ import { type Question } from '@/entities/exercise/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import QuizHeader from '@/widgets/quiz/ui/QuizHeader.tsx';
+import QuizResult from './QuizResult.tsx';
+import type { ResultHeading } from './ResultScreen.tsx';
 import QuizRunner from '@/widgets/quiz/ui/QuizRunner.tsx';
 import { useRoundClock } from '@/widgets/quiz/model/useRoundClock.ts';
 
@@ -52,6 +54,8 @@ export default function QuizPage({
   onFinish,
   exitLabel = t.quizToLesson,
   resultNote,
+  resultHeading,
+  journeyLabel,
   className,
   subtitle,
   instructions,
@@ -69,6 +73,8 @@ export default function QuizPage({
   onFinish?: (grade: Grade, stars: number, result: RoundResult) => void;
   exitLabel?: string;
   resultNote?: (right: number, total: number, grade: Grade) => ReactNode;
+  resultHeading?: ResultHeading;
+  journeyLabel?: string;
   className?: string;
   subtitle?: ReactNode;
   instructions?: ReactNode;
@@ -91,6 +97,10 @@ export default function QuizPage({
     };
   });
   const { questions, roundId, answers, pendingReveal } = round;
+  const [complete, setComplete] = useState(false);
+  const [seconds, setSeconds] = useState(() =>
+    round.elapsed === undefined ? undefined : Math.round(round.elapsed / 1000),
+  );
   const elapsed = useRoundClock(session, roundId, round.elapsed);
   // The round last written to storage. Answers are saved in the event handler itself (a
   // finished round may navigate away before any effect runs); the effect then only saves a
@@ -111,8 +121,34 @@ export default function QuizPage({
 
   const restart = () => {
     clearQuiz(session);
+    if (complete) document.scrollingElement?.scrollTo(0, 0);
+    setComplete(false);
     setRound(startRound(build));
   };
+  if (complete)
+    return (
+      <QuizResult
+        heading={
+          resultHeading ?? { kicker: backLabel, title, description: subtitle }
+        }
+        back={{ to: back, label: journeyLabel ?? backLabel ?? exitLabel }}
+        answers={answers}
+        seconds={seconds}
+        resultNote={resultNote}
+      >
+        <button
+          type="button"
+          className="result-action primary"
+          onClick={() => void navigate(back)}
+        >
+          {journeyLabel ? t.round.continueJourney : exitLabel}{' '}
+          <WriteIcon name="arrow" />
+        </button>
+        <button type="button" className="result-action" onClick={restart}>
+          <WriteIcon name="restart" /> {t.round.retry}
+        </button>
+      </QuizResult>
+    );
   const choiceRound = questions.every((question) => question.kind === 'choice');
   const context = choiceRound ? backLabel : undefined;
   // Mid-round only: before the first answer there is nothing to reset, and the result
@@ -175,9 +211,11 @@ export default function QuizPage({
         }}
         onFinish={(grade, stars, result) => {
           const ms = elapsed();
+          const duration = ms === undefined ? undefined : Math.round(ms / 1000);
+          setSeconds(duration);
           onFinish?.(grade, stars, {
             ...result,
-            ...(ms !== undefined && { seconds: Math.round(ms / 1000) }),
+            ...(duration !== undefined && { seconds: duration }),
           });
           announceFinished('round');
         }}
@@ -189,12 +227,9 @@ export default function QuizPage({
             trackActivity,
           )
         }
-        exitLabel={exitLabel}
-        resultNote={resultNote}
+        onComplete={() => setComplete(true)}
         manualNext={manualNext}
         canAddToMistakes={mistakes}
-        onAgain={restart}
-        onExit={() => void navigate(back)}
       />
     </main>
   );

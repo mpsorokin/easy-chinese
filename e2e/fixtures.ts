@@ -291,8 +291,8 @@ export async function answerGeneratedRound(page: Page, key: string) {
     if (!q) throw new Error(`no question ${i}`);
     await goOn(page, await answer(page, q));
   }
-  await expect(page.locator('.quiz-result')).toContainText(
-    new RegExp(`of ${total}`),
+  await expect(page.locator('.result-stats dd').first()).toHaveText(
+    new RegExp(`/ ${total}$`),
   );
   return total;
 }

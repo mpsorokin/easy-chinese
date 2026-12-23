@@ -41,7 +41,7 @@ test.describe('journey', () => {
     expect(progress?.journey?.['1:c1p1:practice']).toBeTruthy();
     expect(progress?.daily).toBeTruthy();
 
-    await page.getByRole('button', { name: t.journey.toMap }).click();
+    await page.getByRole('button', { name: t.round.continueJourney }).click();
     await expect(page).toHaveURL(/\/hsk\/1\?tab=journey$/);
     await expect(
       page.locator('.journey-node.kind-practice').first(),

@@ -83,6 +83,7 @@ function UnitRound({
           ? t.classPronunciation
           : t.classTranslation[mode]
       }
+      name={unit.name}
       context={unit.context}
       contextLang={unit.contextLang}
       part={unit.parts.length > 1 ? romanNumeral(index + 1) : undefined}

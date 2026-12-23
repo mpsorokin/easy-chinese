@@ -38,6 +38,7 @@ function ClassWritingRound({
     <PracticeRound
       session={classMistakeSource(roundKey)}
       title={t.classWriting}
+      name={unit.name}
       context={unit.context}
       contextLang={unit.contextLang}
       part={part}

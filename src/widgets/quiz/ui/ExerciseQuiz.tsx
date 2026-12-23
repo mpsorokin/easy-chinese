@@ -1,4 +1,5 @@
 import { saveExercise } from '@/entities/practice/index.ts';
+import { t } from '@/shared/i18n/index.ts';
 import {
   buildQuiz,
   type QuizId,
@@ -14,6 +15,7 @@ export default function ExerciseQuiz({
   exercise,
   input,
   title,
+  resultContext,
   backLabel,
   back,
   exitLabel,
@@ -24,6 +26,7 @@ export default function ExerciseQuiz({
   // Built lazily: only a new round needs it, a resumed one has its questions.
   input: () => QuizInput;
   title: string;
+  resultContext?: string;
   backLabel?: string;
   back: string;
   exitLabel?: string;
@@ -35,6 +38,10 @@ export default function ExerciseQuiz({
       session={`${progressKey}:${exercise}`}
       backLabel={backLabel}
       title={title}
+      resultHeading={{
+        kicker: resultContext ?? backLabel,
+        title: t.exercises[exercise].title,
+      }}
       back={back}
       exitLabel={exitLabel}
       mistakes={mistakes}

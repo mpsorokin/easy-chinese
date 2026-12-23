@@ -152,7 +152,7 @@ test('the remaining formatters keep their wording', () => {
       "Continue · 1/3",
       "2 out of 3 stars",
       "2/3 clean repetitions · 1 stroke error",
-      "Correct answers: 4 of 5",
+      "4 / 5",
       "1/4",
       "3-day streak",
       "2 / 4 steps",

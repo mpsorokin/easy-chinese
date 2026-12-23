@@ -103,13 +103,11 @@
 }
 
 /* Focused by script only (QuizRunner, QuizResult), to keep the reading position. */
-.quiz:focus,
-.quiz-result h2:focus {
+.quiz:focus {
   outline: none;
 }
 
-.quiz,
-.quiz-result {
+.quiz {
   display: flex;
   flex-direction: column;
   gap: clamp(12px, 3.2vw, 20px);
@@ -142,7 +140,6 @@
 .quiz-speak,
 .quiz-tile,
 .quiz-undo,
-.quiz-result,
 .quiz-page .btn {
   border: 1px solid var(--quiz-edge);
   background: var(--quiz-surface);
@@ -169,8 +166,7 @@
 }
 
 .quiz-prompt .label,
-.quiz-prompt-hint,
-.quiz-result p {
+.quiz-prompt-hint {
   color: var(--quiz-muted);
 }
 
@@ -299,55 +295,10 @@
   color: var(--ink);
 }
 
-.quiz-result {
-  align-items: center;
-  padding: clamp(16px, 4vw, 26px);
-  border-radius: clamp(18px, 4.6vw, 30px);
-  text-align: center;
-}
-
-.quiz-result h2,
-.quiz-result p {
-  margin: 0;
-}
-
 .quiz-result-stars {
   color: #a45715;
   font-size: 40px;
   letter-spacing: 4px;
-}
-
-.quiz-mistakes,
-.quiz-result-actions {
-  align-self: stretch;
-}
-
-.quiz-mistakes {
-  text-align: left;
-}
-
-.quiz-mistakes ul {
-  margin: 0;
-  padding: 4px 12px;
-  list-style: none;
-  border: 1px solid var(--quiz-edge);
-  border-radius: var(--radius-sm);
-  background: #fff9f2;
-  overflow-wrap: anywhere;
-}
-
-.quiz-mistakes li {
-  padding-block: 5px;
-}
-
-.quiz-mistakes li + li {
-  border-top: 1px solid var(--quiz-edge);
-}
-
-.quiz-result-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
 }
 
 .quiz-page .btn.primary {
@@ -568,10 +519,6 @@
   color: var(--warn);
 }
 
-[data-theme='dark'] .quiz-mistakes ul {
-  background: var(--surface-inset);
-}
-
 [data-theme='dark'] .quiz-page .btn.primary {
   border-color: transparent;
   background: var(--accent-fill);
@@ -596,10 +543,4 @@
   background: var(--quiz-surface, var(--card));
   border: 1px solid var(--quiz-edge, var(--line));
   color: var(--quiz-ink, var(--text));
-}
-
-/* An extra line on the result screen, such as the seal of a checkpoint (resultNote). */
-.quiz-result-note {
-  color: var(--accent);
-  font-weight: 600;
 }

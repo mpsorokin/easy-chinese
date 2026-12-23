@@ -91,7 +91,7 @@ it('runs the meaning quiz under the radical session and saves the grade', () => 
   });
   expect(loadQuiz(session)).toBeUndefined();
 
-  fireEvent.click(screen.getByRole('button', { name: t.again }));
+  fireEvent.click(screen.getByRole('button', { name: t.round.retry }));
   expect(document.querySelector('.quiz-prompt-text')).toBeTruthy();
   fireEvent.click(
     screen.getByRole('link', {

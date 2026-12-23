@@ -26,7 +26,6 @@ import {
   practiceQuiz,
   reviewQuiz,
 } from '@/pages/journey/model/journeyQuiz.ts';
-import '@/pages/journey/ui/journeyQuiz.css';
 
 // '/hsk/<level>/journey/practice/<lesson>/<part>': a mixed round over one part.
 export function JourneyPracticePage() {
@@ -40,6 +39,12 @@ export function JourneyPracticePage() {
       key={`${level.id}:${lesson.id}:${part}`}
       session={journeyKey(level.id, lesson.id, 'practice', part)}
       title={t.journey.practiceTitle(lesson.id, part)}
+      resultHeading={{
+        kicker: t.lessonN(lesson.id),
+        title: t.journey.kinds.practice,
+        description: t.partN(part),
+      }}
+      journeyLabel={`${t.levelTitle(level.id)} · ${t.tabJourney}`}
       back={back}
       exitLabel={t.journey.toMap}
       build={() => practiceQuiz(level, lesson, part)}
@@ -72,6 +77,14 @@ function JourneyCheckpoint() {
       session={journeyKey(level.id, lesson.id, 'checkpoint')}
       className="journey-checkpoint"
       title={t.journey.checkpointTitle(lesson.id)}
+      resultHeading={{
+        kicker: t.lessonN(lesson.id),
+        title: t.journey.kinds.checkpoint,
+        description:
+          lesson.descriptions?.words ??
+          (lesson.id === 1 ? t.journey.greetings : t.journey.hints.checkpoint),
+      }}
+      journeyLabel={`${t.levelTitle(level.id)} · ${t.tabJourney}`}
       back={back}
       exitLabel={t.journey.toMap}
       build={() => checkpointQuiz(level, lesson, dialogues)}
@@ -79,9 +92,7 @@ function JourneyCheckpoint() {
         saveStep(journeyKey(level.id, lesson.id, 'checkpoint'), ...round)
       }
       resultNote={(_right, _total, grade) => (
-        <span
-          className={'journey-seal' + (grade >= PASS_GRADE ? ' sealed' : '')}
-        >
+        <span className="journey-seal">
           {grade >= PASS_GRADE ? t.journey.sealed : t.journey.notSealed}
         </span>
       )}
@@ -98,6 +109,11 @@ export function JourneyReviewPage() {
       key={level.id}
       session={reviewKey(level.id)}
       title={t.journey.review}
+      resultHeading={{
+        kicker: t.levelTitle(level.id),
+        title: t.journey.review,
+      }}
+      journeyLabel={`${t.levelTitle(level.id)} · ${t.tabJourney}`}
       back={journeyPath(level.id)}
       exitLabel={t.journey.toMap}
       // Items due now (read at build time, so "again" takes the ones still due).

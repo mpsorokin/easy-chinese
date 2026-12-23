@@ -12,6 +12,7 @@ export default function PracticeRound({
   session,
   title,
   context,
+  name,
   contextLang,
   part,
   instructions,
@@ -26,6 +27,7 @@ export default function PracticeRound({
   title: string;
   // The class or story the words come from, shown above the title.
   context: string;
+  name: string;
   contextLang?: string;
   // Roman numeral of the part, when the words are practised in several.
   part?: string;
@@ -43,6 +45,18 @@ export default function PracticeRound({
     <QuizPage
       session={session}
       title={title}
+      resultHeading={{
+        kicker: (
+          <>
+            <span lang={isClassSource(session) ? 'en' : contextLang}>
+              {name}
+            </span>
+            {part && ` · ${part}`}
+          </>
+        ),
+        title,
+      }}
+      journeyLabel={journey ? t.classJourney : undefined}
       subtitle={
         <p className="class-translation-lesson" lang={contextLang}>
           {context}

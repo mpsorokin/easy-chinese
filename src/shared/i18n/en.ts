@@ -715,8 +715,18 @@ export const t = {
   // The heading of a quiz result, from its stars (0 to 5).
   quizDone: (stars: number) =>
     stars >= 5 ? 'Excellent!' : stars >= 4 ? 'Good job!' : 'Worth repeating',
-  quizScore: (right: number, total: number) =>
-    `Correct answers: ${right} of ${total}`,
+  quizScore: (right: number, total: number) => `${right} / ${total}`,
+  round: {
+    title: 'Results',
+    correct: 'Correct',
+    accuracy: 'Accuracy',
+    time: 'Time',
+    retry: 'Try again',
+    continueJourney: 'Continue journey',
+    written: 'Written',
+    best: 'Avg. grade',
+    perfect: 'Three stars',
+  },
   quizToLesson: 'To lesson',
   quizMistakes: 'Mistakes',
   quizExit: '✕',
@@ -763,8 +773,9 @@ export const t = {
     practiceTitle: (lesson: number, part: number) =>
       `Lesson ${lesson} · Part ${part} · Practice`,
     checkpointTitle: (lesson: number) => `Lesson ${lesson} · Checkpoint`,
-    sealed: 'Lesson sealed 印',
-    notSealed: 'Four of five stars seal the lesson — try again soon',
+    greetings: 'Greetings',
+    sealed: 'Lesson sealed',
+    notSealed: 'Aim for four stars',
   },
 
   // Character picker
@@ -793,7 +804,7 @@ export const t = {
   setDoneTitle: 'All characters written!',
   setDoneDetails: (n: number) =>
     `You wrote all ${n} character${n === 1 ? '' : 's'} of this set.`,
-  setWriteAgain: '↺ Write again',
+  setWriteAgain: 'Write again',
   summaryTitle: (grade: Grade) =>
     grade === 3
       ? 'Excellent, your hand remembers it!'
