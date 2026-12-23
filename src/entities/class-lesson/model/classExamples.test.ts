@@ -74,6 +74,7 @@ describe('the sentences of the class flashcards', () => {
       zh: '他不是好人。',
       py: 'a',
       en: 'b',
+      tokens: ['他', '不是', '好', '人', '。'],
       words: [
         { w: '他', start: 0 },
         { w: '不是', start: 1 },

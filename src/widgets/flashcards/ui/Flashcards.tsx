@@ -11,8 +11,13 @@ import {
 import { exampleRuby } from '@/entities/radical/index.ts';
 import { Meter, SpeakButton } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { shuffle } from '@/shared/lib/index.ts';
+import type { HskWord } from '@/shared/content/index.ts';
+import { shuffle, stopSpeaking } from '@/shared/lib/index.ts';
 import { drawExamples, reshuffled } from '@/widgets/flashcards/model/order.ts';
+import {
+  exampleWord,
+  sentenceParts,
+} from '@/widgets/flashcards/model/words.ts';
 import CharacterGrid from '@/widgets/flashcards/ui/CharacterGrid.tsx';
 import '@/widgets/flashcards/ui/flashcards.css';
 
@@ -20,6 +25,8 @@ export type FlashcardExample = {
   zh: string;
   py: string;
   en: string;
+  // Its words and punctuation marks, when it comes divided into them.
+  tokens?: readonly string[];
   // Indexes of the characters to underline: where the card's word stands.
   marks: ReadonlySet<number>;
 };
@@ -42,15 +49,20 @@ export type Flashcard = {
 const SWIPE = 50;
 
 // The sentence with the card's word underlined wherever it stands; with `pinyin`,
-// each character carries its syllable above it, as in the course dialogues.
+// each character carries its syllable above it, as in the course dialogues. A tap on a word
+// opens its card.
 function Sentence({
-  example: { zh, py, marks },
+  example: { zh, py, marks, tokens = [zh] },
+  word,
   pinyin,
+  onWord,
 }: {
   example: FlashcardExample;
+  word: HskWord; // the card's own
   pinyin: boolean;
+  onWord: (entry: HskWord) => void;
 }) {
-  return exampleRuby(zh, py).map(({ ch, py: syllable }, i) => {
+  const chars = exampleRuby(zh, py).map(({ ch, py: syllable }, i) => {
     const text = marks.has(i) ? (
       <u className="flashcard-example-word">{ch}</u>
     ) : (
@@ -64,14 +76,52 @@ function Sentence({
         </rt>
       </ruby>
     ) : (
-      <Fragment key={i}>{text}</Fragment>
+      <span key={i}>{text}</span>
+    );
+  });
+  const parts = sentenceParts(tokens, (w) =>
+    w === word.w ? word : exampleWord(w),
+  );
+  return parts.map(({ start, length, entry }, i) => {
+    if (!entry && i > 0 && parts[i - 1]!.entry) return null; // drawn with the word before
+    const end = start + length;
+    const after = entry && parts[i + 1];
+    return (
+      // A mark stays on the line of the word it follows; the line may break before a word
+      // (Chromium needs the <wbr> to break between two nowrap spans).
+      <Fragment key={start}>
+        <wbr />
+        <span className="flashcard-example-part">
+          {entry ? (
+            <button
+              type="button"
+              className="flashcard-example-button"
+              aria-haspopup="dialog"
+              onClick={() => onWord(entry)}
+            >
+              {chars.slice(start, end)}
+            </button>
+          ) : (
+            chars.slice(start, end)
+          )}
+          {after && !after.entry && chars.slice(end, end + after.length)}
+        </span>
+      </Fragment>
     );
   });
 }
 
 // Sentences with the word, on the back of the card. Pinyin and English
 // stay hidden until their switch is pressed; give it a key per card so they hide again.
-function Examples({ examples }: { examples: readonly FlashcardExample[] }) {
+function Examples({
+  examples,
+  word,
+  onWord,
+}: {
+  examples: readonly FlashcardExample[];
+  word: HskWord;
+  onWord: (entry: HskWord) => void;
+}) {
   const [pinyin, setPinyin] = useState(false);
   const [english, setEnglish] = useState(false);
   return (
@@ -105,7 +155,15 @@ function Examples({ examples }: { examples: readonly FlashcardExample[] }) {
                 }
                 lang="zh-Hans"
               >
-                <Sentence example={ex} pinyin={pinyin} />
+                <Sentence
+                  example={ex}
+                  word={word}
+                  pinyin={pinyin}
+                  onWord={(entry) => {
+                    stopSpeaking();
+                    onWord(entry);
+                  }}
+                />
               </span>
               {english && <span className="flashcard-example-en">{ex.en}</span>}
             </span>
@@ -136,10 +194,13 @@ export default function Flashcards({
   cards: given,
   examplesShown,
   header,
+  onWord,
 }: {
   cards: readonly Flashcard[];
   examplesShown?: number;
   header: (progress: ReactNode) => ReactNode;
+  // Opens the card of a word tapped in a sentence.
+  onWord: (entry: HskWord) => void;
 }) {
   // The deck as it was opened: `given` can change under it (a sync brings mistakes made or
   // worked through on another device), and `order` would then point past its end.
@@ -183,6 +244,8 @@ export default function Flashcards({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
+      // The keys belong to the word opened over the deck.
+      if (document.querySelector('dialog[open]')) return;
       if (e.key === 'ArrowLeft') go(index - 1);
       else if (e.key === 'ArrowRight') go(index + 1);
       else if (e.code === 'KeyP' && !e.repeat && !flipped)
@@ -301,7 +364,12 @@ export default function Flashcards({
             {pinyinShown ? t.flashcards.hidePinyin : t.flashcards.showPinyin}
           </button>
           {flipped && (
-            <Examples key={card.zh} examples={examples[order[index]!]!} />
+            <Examples
+              key={card.zh}
+              examples={examples[order[index]!]!}
+              word={{ w: card.zh, py: card.py, en: card.en }}
+              onWord={onWord}
+            />
           )}
         </div>
         <div className="flashcards-actions">

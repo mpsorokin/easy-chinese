@@ -295,14 +295,15 @@
   font-size: clamp(14px, 1.4vw, 17px);
 }
 
-/* The switch itself, drawn after the label: a knob on a track. */
+/* The switch itself, drawn after the label: a knob on a track, --knob from its left end. */
 .flashcard-examples-toggle::after {
+  --knob: 12px;
   content: '';
   width: 42px;
   height: 24px;
   border-radius: 20px;
   background: radial-gradient(
-      circle at 12px 50%,
+      circle at var(--knob) 50%,
       var(--r-switch-knob) 8px,
       transparent 9px
     )
@@ -310,18 +311,13 @@
 }
 
 .flashcard-examples-toggle[aria-pressed='true']::after {
-  background: radial-gradient(
-      circle at 30px 50%,
-      var(--r-switch-knob) 8px,
-      transparent 9px
-    )
-    var(--accent-fill);
+  --knob: calc(100% - 12px);
+  background-color: var(--accent-fill);
 }
 
 .flashcard-examples ul {
   display: grid;
-  flex: 1;
-  grid-auto-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -338,6 +334,7 @@
 
 .flashcard-example-text {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   gap: 5px;
 }
@@ -349,6 +346,24 @@
 .flashcard-example-zh {
   font: clamp(38.4px, 3.84vw, 48px)/1.3 var(--r-hanzi);
   overflow-wrap: anywhere;
+}
+
+/* A word and the punctuation mark after it. */
+.flashcard-example-part {
+  white-space: nowrap;
+}
+
+.flashcard-example-button {
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.flashcard-example-button:hover {
+  background: var(--accent-soft);
 }
 
 /* Only the card's word is underlined, in red. */
@@ -501,11 +516,6 @@
   .flashcard-examples-toggle::after {
     width: 36px;
     height: 22px;
-    background-position: -1px 0;
-  }
-
-  .flashcard-examples-toggle[aria-pressed='true']::after {
-    background-position: -5px 0;
   }
 
   .flashcard-examples-head h2 {

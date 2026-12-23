@@ -3,6 +3,7 @@ import {
   type ClassExample,
 } from '@/entities/class-lesson/index.ts';
 import { Flashcards } from '@/widgets/flashcards/index.ts';
+import { useWordDialog, WordDialog } from '@/widgets/dialogue-reader/index.ts';
 import { ScreenHeader } from '@/widgets/radical-header/index.ts';
 import type { HskWord } from '@/shared/content/index.ts';
 import { t } from '@/shared/i18n/index.ts';
@@ -26,6 +27,7 @@ export default function WordCards({
   // How many of them a card shows, at random; all by default.
   examplesShown?: number;
 }) {
+  const word = useWordDialog();
   const cards = (parts[index] ?? []).map((word) => ({
     zh: word.w,
     py: word.py,
@@ -34,23 +36,27 @@ export default function WordCards({
     examples: examples(word.w),
   }));
   return (
-    <Flashcards
-      cards={cards}
-      examplesShown={examplesShown}
-      header={(progress) => (
-        <ScreenHeader
-          view="cards"
-          back={back}
-          kicker={
-            parts.length > 1
-              ? `${name} · ${t.classJourneyPart(romanNumeral(index + 1))}`
-              : name
-          }
-        >
-          <h1>{t.flashcards.title}</h1>
-          {progress}
-        </ScreenHeader>
-      )}
-    />
+    <>
+      <Flashcards
+        onWord={word.open}
+        cards={cards}
+        examplesShown={examplesShown}
+        header={(progress) => (
+          <ScreenHeader
+            view="cards"
+            back={back}
+            kicker={
+              parts.length > 1
+                ? `${name} · ${t.classJourneyPart(romanNumeral(index + 1))}`
+                : name
+            }
+          >
+            <h1>{t.flashcards.title}</h1>
+            {progress}
+          </ScreenHeader>
+        )}
+      />
+      <WordDialog {...word.dialog} />
+    </>
   );
 }

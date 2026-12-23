@@ -12,6 +12,7 @@ import { collectVocabulary } from '../src/entities/course/model/collectVocabular
 import { COURSE_LESSONS } from '../src/entities/course/model/courseContent.ts';
 import { RADICALS } from '../src/entities/radical/model/radicals.ts';
 import { storyGlosses } from '../src/entities/story/model/storyGlosses.ts';
+import { exampleGlosses } from '../src/widgets/flashcards/data/exampleGlosses.ts';
 
 const require = createRequire(import.meta.url);
 const dataDir = path.dirname(require.resolve('hanzi-writer-data/package.json'));
@@ -114,6 +115,7 @@ const chars = new Set([
     ...collectVocabulary(COURSE_LESSONS, [
       ...readHskWords(),
       ...storyGlosses,
+      ...exampleGlosses,
     ]).keys(),
   ].flatMap((word) => [...word]),
 ]);

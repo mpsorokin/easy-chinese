@@ -32,6 +32,10 @@ An invalid part or practice direction for a valid lesson returns to its material
 If listening is unavailable or playback fails, the round shows an audio message. You can try
 playback again when the control is available.
 
+**Flashcards** have example sentences on the back of each card. Tap a word in a sentence to open
+its reading, meaning and status, listen to it or write it, as in the stories. Flashcards of stories
+and radicals work the same way.
+
 ## Stars, gold and platinum
 
 - **5 stars**: no more than one mistake in the round. **4 stars**: at least 74% right answers.

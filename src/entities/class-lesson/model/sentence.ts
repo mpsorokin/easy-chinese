@@ -11,9 +11,13 @@ export type ClassSentence = {
   // Its words with the index of their first character; of a joined word ("不+是") the
   // whole and every part.
   words: readonly SentenceWord[];
+  // `zh` cut into whole words and punctuation marks.
+  tokens: readonly string[];
 };
 
 export type ClassExample = Pick<ClassSentence, 'zh' | 'py' | 'en'> & {
+  // The sentence cut into its words, a joined one whole, and punctuation marks.
+  tokens: readonly string[];
   // Indexes of the characters of the word the example is for.
   marks: ReadonlySet<number>;
 };
@@ -21,6 +25,7 @@ export type ClassExample = Pick<ClassSentence, 'zh' | 'py' | 'en'> & {
 export function parseSentence(line: string): ClassSentence {
   const [source = '', py = '', en = ''] = line.split('|');
   let zh = '';
+  const tokens: string[] = [];
   const words: SentenceWord[] = [];
   for (const [token] of source.matchAll(
     /[\p{Script=Han}+]+|[^\p{Script=Han}+]/gu,
@@ -38,18 +43,20 @@ export function parseSentence(line: string): ClassSentence {
         }
     }
     zh += whole;
+    tokens.push(whole);
   }
-  return { zh, py, en, words };
+  return { zh, py, en, words, tokens };
 }
 
 // The sentence as the back of a card shows it for `word`.
 export const exampleOf = (
-  { zh, py, en, words }: ClassSentence,
+  { zh, py, en, words, tokens }: ClassSentence,
   word: string,
 ): ClassExample => ({
   zh,
   py,
   en,
+  tokens,
   marks: new Set(
     words.flatMap(({ w, start }) =>
       w === word ? Array.from(w, (_, i) => start + i) : [],

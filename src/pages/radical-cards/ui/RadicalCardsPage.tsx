@@ -2,6 +2,7 @@ import { Navigate, useParams, useSearchParams } from 'react-router';
 import { decomposition, radicalById } from '@/entities/radical/index.ts';
 import type { Radical, RadicalChar } from '@/entities/radical/index.ts';
 import { Flashcards, type Flashcard } from '@/widgets/flashcards/index.ts';
+import { useWordDialog, WordDialog } from '@/widgets/dialogue-reader/index.ts';
 import { RadicalHeader } from '@/widgets/radical-header/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import {
@@ -41,20 +42,25 @@ function RadicalCards({
   back: string;
   exitLabel: string;
 }) {
+  const word = useWordDialog();
   return (
-    <Flashcards
-      cards={chars.map((entry) => flashcard(r, entry))}
-      header={(progress) => (
-        <RadicalHeader
-          view="cards"
-          radical={r}
-          title={title}
-          back={{ to: back, children: exitLabel }}
-        >
-          {progress}
-        </RadicalHeader>
-      )}
-    />
+    <>
+      <Flashcards
+        onWord={word.open}
+        cards={chars.map((entry) => flashcard(r, entry))}
+        header={(progress) => (
+          <RadicalHeader
+            view="cards"
+            radical={r}
+            title={title}
+            back={{ to: back, children: exitLabel }}
+          >
+            {progress}
+          </RadicalHeader>
+        )}
+      />
+      <WordDialog {...word.dialog} />
+    </>
   );
 }
 

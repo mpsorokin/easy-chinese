@@ -1,9 +1,16 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  within,
+} from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { saveItemReviewed } from '@/entities/practice/index.ts';
 import { yan } from '@/entities/radical/data/yan.ts';
 import { exampleSyllables } from '@/entities/radical/index.ts';
+import { stubDialog } from '@/shared/lib/test/dom.ts';
 import { seeded } from '@/shared/lib/test/rng.ts';
 import {
   radicalCardsPath,
@@ -146,6 +153,20 @@ it('shows three sentences with only the character underlined once turned', () =>
   expect(nextExamples.querySelector('rt')).toBeNull();
   for (const ex of current().examples)
     expect(screen.queryByText(ex.en)).toBeNull();
+});
+
+it('opens the card of a word tapped in a sentence, and keeps the deck where it is', () => {
+  stubDialog();
+  renderCards(radicalCardsPath(yan.id));
+  const { c } = current();
+  fireEvent.click(card());
+  const word = document.querySelector('.flashcard-example-button')!;
+  fireEvent.click(word);
+  const dialog = screen.getByRole('dialog');
+  expect(dialog.querySelector('h2')!.textContent).toBe(word.textContent);
+  expect(within(dialog).getByText(t.readingListenWord)).toBeTruthy();
+  fireEvent.keyDown(dialog, { key: 'ArrowRight' });
+  expect(current().c).toBe(c);
 });
 
 it('goes through every character once, face up, then starts again', () => {
