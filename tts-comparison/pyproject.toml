@@ -1,0 +1,49 @@
+# One environment for every voice that is compared. `uv run` creates it in .venv.
+[project]
+name = "tts-comparison"
+version = "1.0.0"
+description = "The same reading story in the voices of several open TTS models"
+requires-python = "==3.11.*"
+dependencies = [
+  "torch==2.8.0",
+  "torchaudio==2.8.0",
+  "torchcodec==0.7.*",
+  # The voices
+  "qwen-tts==0.1.1",
+  "voxcpm==2.0.3",
+  "kokoro==0.9.4",
+  "misaki[zh]==0.9.4",
+  # CosyVoice is not a package: voices.py clones it, this is what its inference imports.
+  "conformer==0.3.2",
+  "diffusers==0.29.0",
+  "gdown",
+  "hydra-core",
+  "hyperpyyaml",
+  "inflect",
+  "lightning",
+  "matplotlib",
+  "modelscope",
+  "omegaconf",
+  "onnxruntime",
+  "openai-whisper",
+  "pyarrow",
+  "pyworld",
+  "ruamel-yaml<0.18",
+  "wetext",
+  "wget",
+  "x-transformers==2.11.24",
+  "setuptools<81",
+]
+
+[tool.uv]
+package = false
+build-constraint-dependencies = ["setuptools<81"]
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchaudio = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

@@ -1,0 +1,7 @@
+# Environments, models, cloned projects and raw takes: 45 GB
+.venv/
+.models/
+.cosyvoice/
+.indextts/
+.takes/
+__pycache__/

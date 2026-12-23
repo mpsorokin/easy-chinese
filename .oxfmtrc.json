@@ -17,6 +17,7 @@
     ".vscode/settings.json",
     "pdf-exports/worksheet-pdf-rules.md",
     "private-lesson-content",
+    "tts-comparison/index.html",
     "test-results",
     "playwright-report"
   ]

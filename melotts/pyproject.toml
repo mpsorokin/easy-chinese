@@ -1,0 +1,17 @@
+# Environment of generate.py. `uv run` creates it in melotts/.venv from uv.lock.
+[project]
+name = "story-audio-generator"
+version = "1.0.0"
+description = "Reads the Easy Chinese stories aloud with MeloTTS"
+requires-python = "==3.10.*"
+# setuptools: librosa 0.9 imports pkg_resources, which newer releases removed.
+dependencies = ["melotts", "setuptools<81"]
+
+[tool.uv]
+package = false
+# MeloTTS loads its Japanese module even for Chinese. That module works with the small
+# unidic-lite dictionary; without `unidic` there is no extra 500 MB download.
+override-dependencies = ["unidic ; sys_platform == 'never'"]
+
+[tool.uv.sources]
+melotts = { git = "https://github.com/myshell-ai/MeloTTS.git", rev = "209145371cff8fc3bd60d7be902ea69cbdb7965a" }
