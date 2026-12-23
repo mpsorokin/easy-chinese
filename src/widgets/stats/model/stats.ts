@@ -1,6 +1,6 @@
 // Cross-app statistics, derived from stored progress and word statuses. Pure TypeScript:
 // nothing here is stored, so it never gets out of step with the data it reads.
-import { TOP_BOX, dayKey } from '@/entities/practice/index.ts';
+import { TOP_BOX, dayKey, isMistakesKey } from '@/entities/practice/index.ts';
 import type { Grade } from '@/entities/practice/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 import type { DayActivity, Progress } from '@/entities/practice/index.ts';
@@ -224,11 +224,11 @@ const ratio = (tries: readonly { right: number; total: number }[]) => {
   return total ? tries.reduce((sum, t) => sum + t.right, 0) / total : undefined;
 };
 
-// Right answers out of all questions in the class practice rounds kept, and how the latest
+// Right answers out of all questions in the class practice rounds kept (repeated mistakes aside), and how the latest
 // rounds compare with the first ones (undefined until there are enough rounds to compare).
 export function practiceAccuracy(p: Progress) {
-  const tries = Object.values(p.classPracticeStats ?? {})
-    .flatMap((s) => s.tries)
+  const tries = Object.entries(p.classPracticeStats ?? {})
+    .flatMap(([key, s]) => (isMistakesKey(key) ? [] : s.tries))
     .sort((a, b) => a.at - b.at);
   const first = ratio(tries.slice(0, TREND_ROUNDS));
   const latest = ratio(tries.slice(-TREND_ROUNDS));

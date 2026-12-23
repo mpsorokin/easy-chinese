@@ -5,7 +5,8 @@ import { textImage, usePdfJob } from '@/shared/pdf/index.ts';
 
 // The PDF code (pdf-lib) loads only when the results are printed. Kept outside the hook:
 // React Compiler cannot compile a hook with an import() expression in it.
-const loadResultsPdf = () => import('@/pages/my-classes/lib/resultsPdf.ts');
+const loadResultsPdf = () =>
+  import('@/widgets/class-results/lib/resultsPdf.ts');
 
 // Reads the latest progress and saved rounds at the moment of printing.
 async function buildResults({ id }: { id: ClassOwner; name: string }) {

@@ -52,10 +52,15 @@ The catalog card of each lesson shows its progress and medal. Radicals follow th
    also select **Add to Mistakes** before answering. This saves the word, reveals the correct
    answer and advances to the next question.
 2. Return to the lesson and open **Mistakes** under **Exercises**
-   (`/my-classes/{lesson}/practice/mistakes`), then **Work through mistakes**. Each word goes through
-   every type of exercise of the lesson, writing too. A wrong answer brings the same exercise back.
-3. A word that has passed them all leaves the list. Leaving midway starts that word over next time.
-   A new miss in a lesson exercise puts it back on the list.
+   (`/my-classes/{lesson}/practice/mistakes`), then **Work through mistakes**. The words are split
+   into queues of up to 6, each with its own **Start**, in any order. Each word goes through every type of exercise of the lesson except
+   writing, with the words and exercises of the queue in random order. A missed question comes
+   back later in the queue. The wrong options always include words that are not on the list.
+3. A word that has passed them all leaves the list. A queue left midway resumes on this device.
+   A new miss in a lesson exercise puts the word back on the list.
+4. **Print results** on the same page, above the lesson's **Exercises** or in the class journey
+   prints the lesson's exercises and, in a table of its own, every run through a queue of
+   mistakes: score, date, time and wrong answers.
 
 ## Boss after every second lesson
 

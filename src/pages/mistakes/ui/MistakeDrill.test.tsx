@@ -56,7 +56,6 @@ function renderDrill() {
 const progressLine = () =>
   document.querySelector('.quiz-head .mistakes-context')?.textContent;
 const toast = () => document.querySelector('.toast')?.textContent;
-const prompt = (text: string) => expect(screen.getByText(text)).toBeTruthy();
 const answer = (option: 'right' | 'wrong') => {
   fireEvent.click(screen.getByRole('button', { name: option }));
   if (option === 'right')
@@ -74,7 +73,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-it('takes each character through every step, repeating a missed one, then moves on', () => {
+it('takes a character off once every step is right, a missed one repeated', () => {
   _seedProgress({
     mistakes: {
       'radical:yan:说': { at: 1 },
@@ -82,41 +81,35 @@ it('takes each character through every step, repeating a missed one, then moves 
     },
   });
   renderDrill();
-  expect(progressLine()).toBe(t.mistakes.drillProgress(1, 2));
+  expect(progressLine()).toBe(t.mistakes.drillProgress(1, 1, 0, 2));
+  const left = new Set(
+    ['说', '话'].flatMap((c) =>
+      ['meaning', 'toChar', 'listen', 'listenMeaning'].map((s) => `${c}:${s}`),
+    ),
+  );
+  const isDone = (c: string) =>
+    getProgress().mistakes?.[`radical:yan:${c}`]?.doneAt !== undefined;
+  const asked = () => document.querySelector('.quiz-prompt-text')!.textContent;
 
-  prompt('说:meaning');
   answer('wrong');
-  prompt('说:meaning');
-  answer('right');
-  prompt('说:toChar');
-  answer('right');
-  prompt('说:listen');
-  answer('right');
-  prompt('说:listenMeaning');
-  // Nothing is closed before the last step.
-  expect(getProgress().mistakes?.['radical:yan:说']?.doneAt).toBeUndefined();
-  answer('right');
-
-  expect(toast()).toBe(t.mistakes.wordDone('说'));
-  const mistakes = getProgress().mistakes!;
-  expect(mistakes['radical:yan:说']?.doneAt).toBeDefined();
-  expect(mistakes['radical:yan:话']?.doneAt).toBeUndefined();
-
-  prompt('话:meaning');
-  expect(progressLine()).toBe(t.mistakes.drillProgress(2, 2));
-  for (const step of ['meaning', 'toChar', 'listen', 'listenMeaning']) {
-    prompt(`话:${step}`);
+  while (left.size) {
+    const now = asked();
+    expect(left.delete(now)).toBe(true);
     answer('right');
+    for (const c of ['说', '话'])
+      expect(isDone(c)).toBe(![...left].some((key) => key.startsWith(c)));
+    const c = now[0]!;
+    if (isDone(c)) expect(toast()).toBe(t.mistakes.wordDone(c));
   }
   expect(
     screen.getByRole('heading', { name: t.mistakes.allDone }),
   ).toBeTruthy();
-  expect(toast()).toBe(t.mistakes.wordDone('话'));
   act(() => {
     vi.advanceTimersByTime(3_000);
   });
   expect(toast()).toBeUndefined();
-  expect(getProgress().mistakes?.['radical:yan:话']?.doneAt).toBeDefined();
+  // Only classes have printed results.
+  expect(getProgress().classPracticeStats).toBeUndefined();
 });
 
 it('sends an empty pile back to the mistakes page', () => {

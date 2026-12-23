@@ -22,6 +22,18 @@ export const storyMistakeSource = (story: string) => `story:${story}`;
 // The same as entities/radical's radicalKey: radical quiz rounds are kept under it.
 export const radicalMistakeSource = (radical: string) => `radical:${radical}`;
 
+// Where the unfinished queues of a scope's mistakes are saved (sessionStore.ts): each in a
+// slot of its own, whatever its number on the list, which changes as others are finished.
+export const mistakesSession = (scope: string, slot = 1) =>
+  `${scope}:mistakes${slot > 1 ? `:${slot}` : ''}`;
+// The saved ones, by session key.
+export const mistakesSessions = <T>(quiz: Record<string, T>, scope: string) =>
+  Object.entries(quiz).filter(
+    ([key]) =>
+      key === mistakesSession(scope) ||
+      key.startsWith(`${mistakesSession(scope)}:`),
+  );
+
 const KEY =
   /^((?:class:(?:boss-)?\d+|story:[a-z\d-]+|radical:[a-z\d-]+)):(\p{Script=Han}+(?:、\p{Script=Han}+)*)$/u;
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import {
   emptyProgress,
+  recordMistakesTry,
   recordPractice,
   type Progress,
 } from '@/entities/practice/index.ts';
@@ -150,6 +151,29 @@ describe('lesson results PDF', () => {
     await buildResultsPdf(report(p), renderText);
     expect(texts).toContain('16 Dec 2026, 14:05');
     expect(texts).toContain('05:07');
+  });
+
+  it('prints the runs through the mistakes as a table of their own', async () => {
+    let p = recordMistakesTry(emptyProgress(), 1, {
+      stars: 4,
+      right: 30,
+      total: 47,
+      at: 1,
+    });
+    p = recordMistakesTry(p, 1, { stars: 4, right: 25, total: 38, at: 2 });
+    texts.length = 0;
+    await buildResultsPdf(report(p), renderText);
+    const title = texts.indexOf(t.results.runs.toUpperCase());
+    expect(title).toBeGreaterThan(texts.indexOf('Chinese → English · I'));
+    const table = texts.slice(title);
+    expect(table).toContain('Mistakes 1');
+    expect(table).toContain('Mistakes 2');
+    expect(texts).toContain('17');
+    expect(texts).toContain('13');
+
+    texts.length = 0;
+    await buildResultsPdf(report(emptyProgress()), renderText);
+    expect(texts).not.toContain(t.results.runs.toUpperCase());
   });
 
   it('prints an open boss with the words missed and its own mistakes', async () => {

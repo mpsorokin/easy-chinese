@@ -53,6 +53,14 @@ export const fromJourney = (search: string) =>
   new URLSearchParams(search).get('from') === 'journey';
 export const withJourney = (path: string, journey = true) =>
   journey ? `${path}?${FROM_JOURNEY}` : path;
+// Which queue of a list of mistakes to work through, from 1.
+export const QUEUE_PARAM = 'queue';
+export const mistakesQueuePath = (
+  mistakesPath: string,
+  queue: number,
+  journey = false,
+) =>
+  `${mistakesPath}/drill?${QUEUE_PARAM}=${queue}${journey ? `&${FROM_JOURNEY}` : ''}`;
 export const journeyPracticePath = (
   level: string,
   lesson: number,
@@ -193,9 +201,12 @@ export const classTranslationPath = (
   part?: number,
 ) => `${classPath(owner)}/practice/${direction}${partSuffix(part)}`;
 
+// Working through the mistakes of a class keeps its finished queues beside the rounds'
+// (practiceKey) as this.
+export const CLASS_MISTAKES = 'mistakes';
 // A review of the pending repetitions recorded in one class.
 export const classMistakesPath = (owner: ClassOwner) =>
-  `${classPath(owner)}/practice/mistakes`;
+  `${classPath(owner)}/practice/${CLASS_MISTAKES}`;
 
 export const CLASS_PRONUNCIATION = 'pronunciation';
 export const classPronunciationPath = (owner: ClassOwner, part?: number) =>

@@ -3,6 +3,7 @@ import {
   emptyProgress,
   normalizeProgress,
   PRACTICE_TRIES,
+  recordMistakesTry,
   recordPractice,
   type Progress,
   type Sessions,
@@ -92,6 +93,45 @@ describe('lesson results report', () => {
     expect(lesson.done).toBe(1);
     expect(lesson.average).toBe(4);
     expect(lesson.pending).toBe(1);
+  });
+
+  it('keeps the runs through the mistakes apart from the exercises', () => {
+    const id = first.lesson.id;
+    expect(report(emptyProgress()).runs).toEqual([]);
+    const attempt = { stars: 4, right: 30, total: 36, at: 5, seconds: 90 };
+    const p: Progress = {
+      ...recordMistakesTry(emptyProgress(), id, attempt),
+      mistakes: { [`class:${id}:${wordA}`]: { at: 1 } },
+    };
+    const stored = normalizeProgress(JSON.parse(JSON.stringify(p)))!;
+    const lesson = report(stored);
+    expect(lesson.runs).toMatchObject([
+      { title: 'Mistakes 1', status: 'complete', tries: [attempt] },
+    ]);
+    expect(lesson).toMatchObject({ done: 0, status: 'notStarted' });
+    expect(lesson.average).toBeUndefined();
+    const saved = {
+      questions: [question('人'), question('大')],
+      answers: [{ right: true, reveal: 'a' }],
+      at: 5,
+    };
+    const quiz = {
+      [`class:${id}:mistakes`]: { ...saved, at: 9 },
+      [`class:${id}:mistakes:2`]: { ...saved, answers: [], at: 8 },
+    };
+    expect(report(p, { story: {}, quiz }).runs).toMatchObject([
+      { title: 'Mistakes 1', tries: [attempt] },
+      {
+        title: 'Mistakes 2',
+        status: 'inProgress',
+        partial: { done: 0, total: 2 },
+      },
+      {
+        title: 'Mistakes 3',
+        status: 'inProgress',
+        partial: { done: 1, total: 2 },
+      },
+    ]);
   });
 
   it('shows saved rounds as in progress', () => {

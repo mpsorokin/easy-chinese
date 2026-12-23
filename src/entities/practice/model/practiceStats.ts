@@ -2,7 +2,7 @@
 // reading them from storage or a backup, and merging two devices' history.
 import { isCount, isRecord, mergeRecords } from '@/shared/lib/index.ts';
 import {
-  CLASS_PRACTICE_KEY,
+  CLASS_STATS_KEY,
   keyMatches,
   normalizeMap,
 } from '@/entities/practice/model/progressKeys.ts';
@@ -44,7 +44,7 @@ function normalizePracticeStats(raw: unknown): PracticeStats | undefined {
 
 // The tries of every class practice round key; undefined when none.
 export const normalizeClassPracticeStats = (raw: unknown) =>
-  normalizeMap(raw, keyMatches(CLASS_PRACTICE_KEY), normalizePracticeStats);
+  normalizeMap(raw, keyMatches(CLASS_STATS_KEY), normalizePracticeStats);
 
 // The tries of both devices, each once (the same finish time means the same try).
 export const mergePracticeStats = (

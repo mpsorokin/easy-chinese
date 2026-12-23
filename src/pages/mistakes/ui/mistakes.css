@@ -143,15 +143,27 @@
   line-height: 1.3;
 }
 
-.mistakes-drill:hover .mistakes-start {
+.mistakes-queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mistakes-queue-start {
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+:is(a.mistakes-drill, .mistakes-queue-start):hover .mistakes-start {
   background: var(--accent-fill-hover);
 }
 
-.mistakes-drill:hover {
+a.mistakes-drill:hover {
   border-color: var(--accent);
 }
 
-.mistakes-drill:focus-visible {
+:is(.mistakes-drill, .mistakes-queue-start):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }

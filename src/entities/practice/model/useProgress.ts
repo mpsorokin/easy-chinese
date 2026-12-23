@@ -8,6 +8,7 @@ import {
   recordPractice,
   recordJourney,
   recordLesson,
+  recordMistakesTry,
 } from '@/entities/practice/model/progressUpdates.ts';
 import type {
   AttemptResult,
@@ -16,6 +17,7 @@ import type {
 } from '@/entities/practice/model/progress.ts';
 import { deviceId } from '@/entities/practice/model/deviceId.ts';
 import { announceFinished } from '@/entities/practice/model/finished.ts';
+import { quizStars } from '@/entities/practice/model/grading.ts';
 import {
   markItemReviewed,
   recordMistake,
@@ -121,4 +123,11 @@ export function savePractice(
 ) {
   const now = Date.now();
   updateProgress((p) => recordPractice(p, kind, key, score, result, now));
+}
+
+// One queue of the mistakes of a class or boss worked through, for the printed results.
+export function saveMistakesTry(owner: number | string, result: RoundResult) {
+  const at = Date.now();
+  const stars = quizStars(result.right, result.total);
+  updateProgress((p) => recordMistakesTry(p, owner, { stars, ...result, at }));
 }

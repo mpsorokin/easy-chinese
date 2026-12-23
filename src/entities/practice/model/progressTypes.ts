@@ -64,7 +64,7 @@ export type Progress = {
   lessons: Record<string, LessonProgress>; // by lessonKey
   lastClassPractice?: string; // last completed round, for continuing within its lesson
   classPractice?: Record<string, number>; // best score, 0 to 5, per class/direction/part
-  classPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys
+  classPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys and mistakesKey
   storyPractice?: Record<string, number>; // best score, 0 to 5, per story/direction/part
   journey?: Record<string, ExerciseProgress>; // by journeyKey
   srs?: Record<string, SrsEntry>; // by character or word

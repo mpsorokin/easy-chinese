@@ -7,12 +7,14 @@ import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { classesPath, classPath } from '@/shared/config/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
+import {
+  PrintResultsDialog,
+  useResultsPrint,
+} from '@/widgets/class-results/index.ts';
 import { practiceIcons } from '@/widgets/exercise-grid/index.ts';
 import { MedalBadge } from '@/widgets/medals/index.ts';
 import { BossCover } from './BossView.tsx';
 import ClassCover from './ClassCover.tsx';
-import PrintResultsDialog from './PrintResultsDialog.tsx';
-import { useResultsPrint } from '@/pages/my-classes/model/useResultsPrint.ts';
 import './classJourney.css';
 
 type Journey = ReturnType<typeof useClassJourney>;

@@ -1,4 +1,5 @@
 // Public API of widgets/quiz.
+export { useRoundClock } from './model/useRoundClock.ts';
 export { default as ExerciseQuiz } from './ui/ExerciseQuiz.tsx';
 export { default as QuizHeader } from './ui/QuizHeader.tsx';
 export { default as QuizPage } from './ui/QuizPage.tsx';

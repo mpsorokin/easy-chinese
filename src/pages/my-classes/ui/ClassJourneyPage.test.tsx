@@ -11,7 +11,7 @@ import ClassJourneyPage from './ClassJourneyPage.tsx';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 const print = vi.fn();
-vi.mock('@/pages/my-classes/lib/resultsPdf.ts', () => ({
+vi.mock('@/widgets/class-results/lib/resultsPdf.ts', () => ({
   buildResultsPdf: (...args: unknown[]) => {
     print(...args);
     return Promise.resolve({ bytes: new Uint8Array([1]), pages: 3 });

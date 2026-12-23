@@ -4,12 +4,18 @@ import { classCatalogCopy } from '@/entities/class-catalog/index.ts';
 import {
   classMistakeSource,
   doneItems,
+  mistakesKey,
+  mistakesSessions,
   pendingItems,
   type PracticeTry,
   type Progress,
   type Sessions,
 } from '@/entities/practice/index.ts';
-import type { ClassOwner, PracticeMode } from '@/shared/config/index.ts';
+import {
+  CLASS_MISTAKES,
+  type ClassOwner,
+  type PracticeMode,
+} from '@/shared/config/index.ts';
 import { placeClassJourney } from '@/features/journey/model/classJourney.ts';
 import { t } from '@/shared/i18n/index.ts';
 
@@ -24,7 +30,7 @@ export type ReportMistake = {
 
 export type ReportStep = {
   key: string;
-  mode: PracticeMode;
+  mode: PracticeMode | typeof CLASS_MISTAKES;
   title: string;
   part?: string;
   status: StepStatus;
@@ -48,6 +54,9 @@ export type LessonReport = {
   done: number;
   total: number;
   steps: ReportStep[];
+  // The runs through its queues of mistakes: every finished one, oldest first, then those
+  // under way. They are not among the exercises counted above.
+  runs: ReportStep[];
   average?: number; // mean best stars of the exercises tried
   // The lesson's words missed: those still to work through, then those done.
   mistakes: ReportMistake[];
@@ -66,6 +75,34 @@ const stepStatus = (step: JourneyStep): StepStatus =>
       : step.score !== undefined
         ? 'needsWork'
         : 'notStarted';
+
+function mistakeRuns(
+  progress: Progress,
+  sessions: Sessions,
+  id: ClassOwner,
+): ReportStep[] {
+  const key = mistakesKey(id);
+  const finished = progress.classPracticeStats?.[key]?.tries ?? [];
+  const saved = mistakesSessions(sessions.quiz, classMistakeSource(id))
+    .map(([, quiz]) => quiz)
+    .sort((a, b) => a.at - b.at);
+  return [
+    ...finished.map((attempt) => ({
+      status: 'complete' as const,
+      tries: [attempt],
+    })),
+    ...saved.map(({ answers, questions }) => ({
+      status: 'inProgress' as const,
+      partial: { done: answers.length, total: questions.length },
+      tries: [],
+    })),
+  ].map((run, i) => ({
+    key: `${key}:${i + 1}`,
+    mode: CLASS_MISTAKES,
+    title: t.results.run(i + 1),
+    ...run,
+  }));
+}
 
 // The results of class lesson or boss `id`; undefined when the journey has none, and for a
 // boss that is locked or has no words.
@@ -102,6 +139,10 @@ export function buildLessonReport(
       tries: progress.classPracticeStats?.[step.key]?.tries ?? [],
     };
   });
+  const mistakes = [
+    ...inLesson(pendingItems(progress.mistakes, scope), true),
+    ...inLesson(doneItems(progress.mistakes, scope), false),
+  ];
   const tried = steps.flatMap((s) => (s.best === undefined ? [] : [s.best]));
   return {
     at,
@@ -128,10 +169,8 @@ export function buildLessonReport(
     ...(tried.length
       ? { average: tried.reduce((a, b) => a + b, 0) / tried.length }
       : {}),
-    mistakes: [
-      ...inLesson(pendingItems(progress.mistakes, scope), true),
-      ...inLesson(doneItems(progress.mistakes, scope), false),
-    ],
+    runs: mistakeRuns(progress, sessions, id),
+    mistakes,
     pending: region.pending,
   };
 }

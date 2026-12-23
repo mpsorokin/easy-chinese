@@ -10,12 +10,14 @@ import {
   HISTORY_DAYS,
   isSrsKey,
   latestTries,
+  mistakesKey,
 } from '@/entities/practice/model/progress.ts';
 import type {
   AttemptResult,
   CharProgress,
   DayActivity,
   PracticeKind,
+  PracticeTry,
   Progress,
   RoundResult,
 } from '@/entities/practice/model/progress.ts';
@@ -101,6 +103,27 @@ export function logActivity(
   return { ...p, daily: addDay(p.daily, at), history };
 }
 
+const addTry = (p: Progress, key: string, attempt: PracticeTry): Progress => ({
+  ...p,
+  classPracticeStats: {
+    ...p.classPracticeStats,
+    [key]: {
+      tries: latestTries([
+        ...(p.classPracticeStats?.[key]?.tries ?? []),
+        attempt,
+      ]),
+    },
+  },
+});
+
+// One finished queue of the mistakes of a class or boss. Only the attempt is kept: it is no
+// exercise of the lesson, so it has no best score and does not move the journey.
+export const recordMistakesTry = (
+  p: Progress,
+  owner: number | string,
+  attempt: PracticeTry,
+): Progress => addTry(p, mistakesKey(owner), attempt);
+
 // Keeps the best score of a practice round (see practiceKey).
 // Class rounds also keep each finished attempt (`result`, at `at`).
 export function recordPractice(
@@ -119,14 +142,5 @@ export function recordPractice(
     [field]: { ...scores, [key]: Math.max(scores?.[key] ?? 0, score) },
   };
   if (kind !== 'class' || !result) return next;
-  const tries = p.classPracticeStats?.[key]?.tries ?? [];
-  return {
-    ...next,
-    classPracticeStats: {
-      ...p.classPracticeStats,
-      [key]: {
-        tries: latestTries([...tries, { stars: score, ...result, at }]),
-      },
-    },
-  };
+  return addTry(next, key, { stars: score, ...result, at });
 }

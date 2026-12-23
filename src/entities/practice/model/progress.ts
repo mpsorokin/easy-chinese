@@ -36,9 +36,11 @@ export * from '@/entities/practice/model/progressTypes.ts';
 export {
   CLASS_PRACTICE_KEY,
   courseLessonKey,
+  isMistakesKey,
   isSrsKey,
   journeyKey,
   lessonKey,
+  mistakesKey,
   practiceKey,
   type PracticeKind,
 } from '@/entities/practice/model/progressKeys.ts';

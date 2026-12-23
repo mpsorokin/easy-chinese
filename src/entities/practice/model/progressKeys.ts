@@ -1,5 +1,6 @@
 // The keys of the maps in stored progress, and the patterns that check them on load.
 import {
+  CLASS_MISTAKES,
   CLASS_PRONUNCIATION,
   CLASS_WRITING,
   translationDirections,
@@ -49,6 +50,14 @@ const WORD_ROUNDS = [...translationDirections, CLASS_PRONUNCIATION].join('|');
 export const CLASS_PRACTICE_KEY = new RegExp(
   `^(?:boss-)?\\d+:(${WORD_ROUNDS}|${CLASS_WRITING}):\\d+$`,
 );
+// The finished tries are also kept for the queues of mistakes, which have no best score.
+export const CLASS_STATS_KEY = new RegExp(
+  `${CLASS_PRACTICE_KEY.source}|^(?:boss-)?\\d+:${CLASS_MISTAKES}:1$`,
+);
+export const mistakesKey = (owner: number | string) =>
+  practiceKey(owner, CLASS_MISTAKES, 1);
+export const isMistakesKey = (key: string) =>
+  key.split(':')[1] === CLASS_MISTAKES;
 // "<story>:<round>:<part>".
 export const STORY_PRACTICE_KEY = new RegExp(
   `^[a-z\\d-]+:(${WORD_ROUNDS}):\\d+$`,

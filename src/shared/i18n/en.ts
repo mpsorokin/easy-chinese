@@ -490,6 +490,9 @@ export const t = {
     bossWords: (n: number) => `Words you missed (${n})`,
     word: (hanzi: string, pinyin: string, last: boolean) =>
       `${hanzi} (${pinyin})${last ? '' : ','}`,
+    // The table of the queues of mistakes worked through.
+    runs: 'Mistakes review',
+    run: (n: number) => `Mistakes ${n}`,
     noMistakes: 'No mistakes here.',
     toReview: (n: number) => `Still to review (${n})`,
     reviewed: 'Mistakes, all reviewed',
@@ -525,18 +528,23 @@ export const t = {
     pending: (n: number) => `${n} pending`,
     total: (n: number) => `${count(n, 'word')} to review`,
     queue: 'Review queue',
+    queueN: (k: number) => `Queue ${k}`,
     empty: 'Nothing to review',
     emptyHint: 'Words you miss in the exercises will appear here.',
     drill: 'Work through mistakes',
     drillChars: (n: number) => count(n, 'character') + ' to review',
     drillHint: 'Pass every type of exercise and it leaves the list.',
     drillStart: 'Start',
+    drillResume: 'Resume',
     drillEmpty:
       'Characters you miss in the radical exercises will appear here.',
     drillRule:
-      'Pass every type of exercise to take it off the list. A wrong answer comes back until it is right.',
-    // Never the word itself: some exercises ask for it.
-    drillProgress: (k: number, n: number) => `Mistake ${k} of ${n}`,
+      'Words and exercises come in random order. A word leaves the list once all its exercises are right; a missed one comes back later.',
+    drillProgress: (queue: number, queues: number, done: number, n: number) =>
+      (queues > 1 ? `Queue ${queue} of ${queues} · ` : '') +
+      `${done} of ${n} worked through`,
+    queueDone: 'Queue worked through',
+    nextQueue: 'Next queue',
     wordDone: (item: string) => `${item} worked through`,
     allDone: 'All mistakes worked through',
     cards: 'Flashcards',

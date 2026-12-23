@@ -56,6 +56,10 @@ export default function MistakesPage() {
           ? { to: classJourneyPath, children: t.classJourneyBack }
           : unit.back,
         context: unit.name,
+        // A boss without missed words has no results.
+        ...(unit.words.length > 0 && {
+          results: { id: unit.id, name: unit.name },
+        }),
       }}
     />
   );

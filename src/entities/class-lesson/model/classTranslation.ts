@@ -54,7 +54,8 @@ export function classTranslationParts(
 
 type PracticeWord = HskWord & { variants?: string };
 
-const soundOf = ({ py }: HskWord) =>
+// Two words with the same one cannot be told apart by ear.
+export const soundOf = ({ py }: HskWord) =>
   py
     .toLowerCase()
     .normalize()

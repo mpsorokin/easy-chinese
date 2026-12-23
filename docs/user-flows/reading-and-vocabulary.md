@@ -26,7 +26,8 @@
    Its answers count as practice of the day, for the streak and the activity calendar.
 2. Wrong or skipped answers go to the story's own **Mistakes**
    (`/reading/{folder}/{story}/practice/mistakes`), apart from the classes and other stories. A word
-   leaves the list once it has passed every type of exercise of the story.
+   leaves the list once it has passed every type of exercise of the story, in the same queues of
+   up to 6 words as in the classes.
 
 Playback uses the browser's speech synthesis. The reader shows a message if speech is
 unavailable. The word card can report a missing Chinese voice or a playback failure.

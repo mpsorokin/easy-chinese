@@ -1,6 +1,7 @@
 import { t } from '@/shared/i18n/index.ts';
 import type { PdfJobState } from '@/shared/pdf/index.ts';
 import { useModalDialog, WriteIcon } from '@/shared/ui/index.ts';
+import './printResultsDialog.css';
 
 // Asks before printing the results of a lesson or boss. A native modal <dialog> (see useModalDialog).
 export default function PrintResultsDialog({

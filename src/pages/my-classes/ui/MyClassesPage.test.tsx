@@ -30,7 +30,11 @@ import MyClassesPage, {
   ClassLessonPage,
 } from '@/pages/my-classes/ui/MyClassesPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
-import { nextFrame, stubScrollIntoView } from '@/shared/lib/test/dom.ts';
+import {
+  nextFrame,
+  stubDialog,
+  stubScrollIntoView,
+} from '@/shared/lib/test/dom.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 // The lesson page shows the full notes, loaded per lesson: load them all before rendering,
@@ -272,4 +276,15 @@ it('links the copybook from the lesson page', () => {
       .getAllByRole('link', { name: t.classWriting })
       .map((link) => link.getAttribute('href')),
   ).toContain(classWritingPath(first.id));
+});
+
+it('offers to print the results above the exercises of a lesson', () => {
+  stubDialog();
+  renderClasses('/my-classes/3');
+  const button = screen.getByRole('button', { name: t.results.print });
+  expect(button.nextElementSibling?.className).toContain('class-exercises');
+  fireEvent.click(button);
+  expect(screen.getByRole('dialog').textContent).toContain(
+    t.results.hint(t.lessonN(3)),
+  );
 });

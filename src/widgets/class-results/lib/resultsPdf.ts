@@ -1,6 +1,6 @@
 // Builds the printed results of one lesson or boss as an A4 PDF: a summary header, then the lesson
 // block with a table of its exercises (status and, for every attempt, score, grade, when
-// it was finished, time spent, mistakes) and the words missed as chips: those still to
+// it was finished, time spent, mistakes), a table of the runs through its mistakes and the words missed as chips: those still to
 // review, then those done, with a tick.
 // All text is rendered by the browser (`renderText`, system fonts: hanzi, pinyin, stars)
 // and embedded as images; lines, bars and boxes are drawn with pdf-lib.
@@ -459,6 +459,16 @@ export async function buildResultsPdf(
     await tableHead();
     for (const [i, step] of lesson.steps.entries()) await stepRows(step, i);
     top += 12;
+
+    if (lesson.runs.length) {
+      ensure(18 + HEAD_ROW + ROW);
+      top += 4;
+      place(await text(r.runs.toUpperCase(), 7, 'muted', 700, 1), ML, top);
+      top += 14;
+      await tableHead();
+      for (const [i, run] of lesson.runs.entries()) await stepRows(run, i);
+      top += 12;
+    }
 
     if (lesson.mistakes.length) {
       const title = lesson.pending ? r.toReview(lesson.pending) : r.reviewed;
