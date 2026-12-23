@@ -48,7 +48,14 @@ const answer = (option: 'right' | 'wrong') => {
     });
   else fireEvent.click(screen.getByRole('button', { name: t.nextArrow }));
 };
-const MODES = ['zh-en', 'en-zh', 'listen-en', 'write', 'pronunciation'];
+const MODES = [
+  'zh-en',
+  'en-zh',
+  'listen-zh',
+  'listen-en',
+  'write',
+  'pronunciation',
+];
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });

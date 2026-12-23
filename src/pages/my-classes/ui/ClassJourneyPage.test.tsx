@@ -82,7 +82,7 @@ it('prints a boss only once it is open and has words', async () => {
   expect(screen.queryByRole('button', { name })).toBeNull();
   unmount();
 
-  const modes = ['zh-en', 'en-zh', 'listen-en', 'pronunciation'];
+  const modes = ['zh-en', 'en-zh', 'listen-zh', 'listen-en', 'pronunciation'];
   _seedProgress({
     classPractice: Object.fromEntries(
       [1, 2].flatMap((lesson) =>

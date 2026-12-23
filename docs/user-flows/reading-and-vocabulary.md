@@ -20,8 +20,8 @@
 
 ## Practise a story's new words
 
-1. On a story's menu, **Exercises** lists Chinese → English, English → Chinese, Audio → English
-   and Hanzi → Pinyin over the words picked as new in that story (no writing). A set holds up to
+1. On a story's menu, **Exercises** lists Chinese → English, English → Chinese, Audio → Chinese,
+   Audio → English and Hanzi → Pinyin over the words picked as new in that story (no writing). A set holds up to
    15 words; longer lists are split into parts I, II, … Each round keeps its best stars.
    Its answers count as practice of the day, for the streak and the activity calendar.
 2. Wrong or skipped answers go to the story's own **Mistakes**

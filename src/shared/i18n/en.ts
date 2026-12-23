@@ -508,6 +508,7 @@ export const t = {
   classTranslation: {
     'zh-en': 'Chinese → English',
     'en-zh': 'English → Chinese',
+    'listen-zh': 'Audio → Chinese',
     'listen-en': 'Audio → English',
   },
   classTranslationPart: (direction: string, part: string) =>

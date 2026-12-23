@@ -172,7 +172,13 @@ export const classesScrollLesson = (state: unknown): number | undefined =>
     : undefined;
 export const classCardId = (lesson: number) => `class-${lesson}`;
 
-export const translationDirections = ['zh-en', 'en-zh', 'listen-en'] as const;
+// 'listen-…' rounds only play the word: pick its characters or its meaning.
+export const translationDirections = [
+  'zh-en',
+  'en-zh',
+  'listen-zh',
+  'listen-en',
+] as const;
 export type TranslationDirection = (typeof translationDirections)[number];
 
 export const isTranslationDirection = (

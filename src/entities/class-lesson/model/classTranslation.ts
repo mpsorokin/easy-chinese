@@ -54,14 +54,17 @@ export function classTranslationParts(
 
 type PracticeWord = HskWord & { variants?: string };
 
+const soundOf = ({ py }: HskWord) =>
+  py
+    .toLowerCase()
+    .normalize()
+    .replace(/[\s'’]+/gu, '');
+
 // Homophones make one audible prompt and share a single answer option.
 function listeningWords(words: readonly HskWord[]): PracticeWord[] {
   const groups = new Map<string, [HskWord, ...HskWord[]]>();
   for (const word of words) {
-    const pronunciation = word.py
-      .toLowerCase()
-      .normalize()
-      .replace(/[\s'’]+/gu, '');
+    const pronunciation = soundOf(word);
     const group = groups.get(pronunciation);
     if (group) group.push(word);
     else groups.set(pronunciation, [word]);
@@ -91,16 +94,54 @@ function listeningWords(words: readonly HskWord[]): PracticeWord[] {
   });
 }
 
-// A round needs enough distinct meanings for the wrong options of every question.
+// A round needs enough distinct meanings (or sounds, to pick a heard word) for the wrong
+// options of every question.
 export const canPracticeClass = (
   words: readonly HskWord[],
   direction?: TranslationDirection,
 ) =>
   new Set(
-    (direction === 'listen-en' ? listeningWords(words) : words).map(
-      ({ en }) => en,
-    ),
+    direction === 'listen-zh'
+      ? words.map(soundOf)
+      : (direction === 'listen-en' ? listeningWords(words) : words).map(
+          ({ en }) => en,
+        ),
   ).size >= OPTIONS;
+
+// Sound → word: the word is only heard; pick its characters. Words that sound the same are
+// left out of the options: the ear cannot tell them apart.
+function heardWordQuestions(
+  words: readonly HskWord[],
+  pool: readonly HskWord[],
+  rng: Rng,
+): ChoiceQuestion[] {
+  return shuffle(words, rng).flatMap((word): ChoiceQuestion[] => {
+    const wrong = pick(
+      [
+        pool
+          .filter((other) => soundOf(other) !== soundOf(word))
+          .map(({ w }) => w),
+      ],
+      OPTIONS - 1,
+      new Set([word.w]),
+      rng,
+    );
+    if (wrong.length < OPTIONS - 1) return [];
+    return [
+      {
+        kind: 'choice',
+        mode: 'listen',
+        optionLang: 'zh',
+        prompt: word.w,
+        hint: word.py,
+        ...choice(word.w, wrong, rng),
+        reveal: formatReveal(word.w, word.py, word.en),
+        audio: { text: wordSpeech(word) },
+        item: word.w,
+      },
+    ];
+  });
+}
 
 // Asks every word once; the wrong options come from `pool` (by default the same words),
 // which holds the asked words too.
@@ -111,6 +152,7 @@ export function classTranslationQuestions(
   pool: readonly HskWord[] = words,
   rng: Rng = Math.random,
 ): ChoiceQuestion[] {
+  if (direction === 'listen-zh') return heardWordQuestions(words, pool, rng);
   const toChinese = direction === 'en-zh';
   const listening = direction === 'listen-en';
   const others: readonly PracticeWord[] = listening

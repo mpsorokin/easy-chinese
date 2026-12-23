@@ -40,6 +40,7 @@ export type ExerciseTile = {
 export const practiceIcons: Record<PracticeMode, IconName> = {
   'zh-en': 'book',
   'en-zh': 'book',
+  'listen-zh': 'play',
   'listen-en': 'volume',
   [CLASS_WRITING]: 'brush',
   [CLASS_PRONUNCIATION]: 'volume',

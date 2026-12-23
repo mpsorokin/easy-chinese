@@ -179,6 +179,27 @@ test.describe('my classes', () => {
     ).toBeVisible();
   });
 
+  test('listening hides the word and asks for its characters', async ({
+    page,
+  }) => {
+    await page.goto('/my-classes/1');
+    await page
+      .getByRole('link', { name: t.classTranslation['listen-zh'] })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/my-classes\/1\/practice\/listen-zh/);
+    await expect(page.locator('.class-translation-instruction')).toHaveText(
+      t.quizListenChoose,
+    );
+    await expect(page.locator('.quiz-prompt-text')).toHaveCount(0);
+    const options = page.locator('.quiz-option');
+    await expect(options).toHaveCount(4);
+    await expect(options.first()).toHaveText(/\p{Script=Han}/u);
+    await options.first().click();
+    await expect(page.locator('.quiz-prompt-text')).toBeVisible();
+    await expect(page.getByRole('button', { name: t.nextArrow })).toBeVisible();
+  });
+
   test('pronunciation previews the options and saves stars after answering', async ({
     page,
   }) => {

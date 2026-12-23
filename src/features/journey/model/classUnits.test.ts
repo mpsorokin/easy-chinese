@@ -71,6 +71,7 @@ describe('class bosses', () => {
     expect(modes).toEqual([
       'zh-en',
       'en-zh',
+      'listen-zh',
       'listen-en',
       'write',
       'pronunciation',
@@ -129,7 +130,7 @@ describe('class bosses', () => {
       place: `Boss ${two.id}`,
       href: `/my-classes/boss-${two.id}/practice/zh-en?from=journey`,
     });
-    expect(open.total).toBe(locked.total + 4);
+    expect(open.total).toBe(locked.total + 5);
     // Nothing was missed: nothing to do, on to the next lesson.
     const clean = placeClassJourney(
       { ...emptyProgress(), classPractice: main(4) },

@@ -11,9 +11,10 @@ describe('fromJourney', () => {
 });
 
 describe('isTranslationDirection', () => {
-  it('accepts the three practice directions', () => {
+  it('accepts the practice directions', () => {
     expect(isTranslationDirection('zh-en')).toBe(true);
     expect(isTranslationDirection('en-zh')).toBe(true);
+    expect(isTranslationDirection('listen-zh')).toBe(true);
     expect(isTranslationDirection('listen-en')).toBe(true);
     expect(isTranslationDirection('zh')).toBe(false);
     expect(isTranslationDirection(1)).toBe(false);

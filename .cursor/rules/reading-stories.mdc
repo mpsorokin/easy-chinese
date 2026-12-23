@@ -32,8 +32,8 @@ only.
 
 ## New words (`newWords`)
 
-The exercises (Chinese → English, English → Chinese, Audio → English, Hanzi → Pinyin, no
-writing) practise only the words listed in `newWords`, in that order.
+The exercises (Chinese → English, English → Chinese, Audio → Chinese, Audio → English,
+Hanzi → Pinyin, no writing) practise only the words listed in `newWords`, in that order.
 
 - Pick them by hand: the nouns, verbs, adjectives and set phrases that carry the story.
 - Do not list pronouns, particles, numbers and the most basic words (我, 你, 他, 的, 了, 吗,

@@ -3,8 +3,8 @@ import { expect, t, test } from './fixtures.ts';
 // Three stars in every exercise and part of lessons 1 and 2, writing aside.
 const threeStars = Object.fromEntries(
   [1, 2].flatMap((lesson) =>
-    ['zh-en', 'en-zh', 'listen-en', 'pronunciation'].flatMap((mode) =>
-      [1, 2, 3, 4].map((part) => [`${lesson}:${mode}:${part}`, 3]),
+    ['zh-en', 'en-zh', 'listen-zh', 'listen-en', 'pronunciation'].flatMap(
+      (mode) => [1, 2, 3, 4].map((part) => [`${lesson}:${mode}:${part}`, 3]),
     ),
   ),
 );

@@ -53,7 +53,6 @@ function TranslationRound({
   exitLabel: string;
   saveScore: (score: number, result: RoundResult) => void;
 }) {
-  const listening = direction === 'listen-en';
   const pronunciation = direction === CLASS_PRONUNCIATION;
   return (
     <PracticeRound
@@ -62,11 +61,14 @@ function TranslationRound({
         pronunciation ? t.classPronunciation : t.classTranslation[direction]
       }
       instructions={
-        !listening && (
+        // The prompt of 'listen-en' carries its own.
+        direction !== 'listen-en' && (
           <p className="class-translation-instruction">
             {pronunciation
               ? t.classChoosePronunciation
-              : t.classChooseTranslation}
+              : direction === 'listen-zh'
+                ? t.quizListenChoose
+                : t.classChooseTranslation}
           </p>
         )
       }

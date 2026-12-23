@@ -19,6 +19,7 @@ asks each of its words once.
 | --- | --- | --- |
 | Chinese → English | Read the Chinese word and select its English meaning. | `/practice/zh-en` |
 | English → Chinese | Read the English prompt and select the Chinese answer. Use the pronunciation control beside the prompt if you want to hear the Chinese word. | `/practice/en-zh` |
+| Audio → Chinese | Listen to the word and select its characters. No other option sounds the same. | `/practice/listen-zh` |
 | Audio → English | Play the Chinese audio prompt. When playback finishes, the English choices become selectable. | `/practice/listen-en` |
 | Writing | Write each word of the part four times, its characters in turn, with the outline fading. | `/write` |
 | Hanzi → Pinyin | Read the word and choose its pinyin. The speaker beside each option plays that option without submitting it. | `/practice/pronunciation` |

@@ -149,6 +149,29 @@ describe('classTranslationQuestions', () => {
     expect(they[0]?.options[they[0].answer]).toBe('they');
   });
 
+  it('plays a word to pick its characters, never offering a homophone', () => {
+    const heard = [
+      { w: '他', py: 'tā', en: 'he' },
+      { w: '她', py: 'tā', en: 'she' },
+      { w: '好', py: 'hǎo', en: 'good' },
+      { w: '水', py: 'shuǐ', en: 'water' },
+      { w: '茶', py: 'chá', en: 'tea' },
+    ];
+    const questions = classTranslationQuestions(heard, 'listen-zh');
+    expect(questions).toHaveLength(heard.length);
+    for (const q of questions) {
+      expect(q).toMatchObject({ mode: 'listen', optionLang: 'zh' });
+      expect(q.options[q.answer]).toBe(q.item);
+      expect(new Set(q.options).size).toBe(OPTIONS);
+      if (q.item === '他') expect(q.options).not.toContain('她');
+      if (q.item === '她') expect(q.options).not.toContain('他');
+    }
+    // Spoken through a homophone: the voice reads 好 alone in another tone.
+    expect(questions.find(({ item }) => item === '好')?.audio?.text).toBe('郝');
+    expect(canPracticeClass(heard, 'listen-zh')).toBe(true);
+    expect(canPracticeClass(heard.slice(0, 4), 'listen-zh')).toBe(false);
+  });
+
   it('keeps the full gloss when the short one is already an answer', () => {
     const questions = classTranslationQuestions(
       [
@@ -172,6 +195,7 @@ it('every class lesson with vocabulary can be practised', () => {
     if (!lesson.sections.some(({ kind }) => kind === 'vocabulary')) continue;
     for (const words of classTranslationParts(classTranslationWords(lesson))) {
       expect(canPracticeClass(words)).toBe(true);
+      expect(canPracticeClass(words, 'listen-zh')).toBe(true);
       expect(canPracticeClass(words, 'listen-en')).toBe(true);
     }
   }
@@ -199,7 +223,7 @@ it('lists every vocabulary word once, in one lesson only', () => {
     }
 });
 
-it.each(['zh-en', 'en-zh', 'listen-en'] as const)(
+it.each(['zh-en', 'en-zh', 'listen-zh', 'listen-en'] as const)(
   'draws new options and a new place for the answer from round to round (%s)',
   (direction) => {
     for (const lesson of classLessons) {
@@ -287,6 +311,9 @@ describe('classTranslationParts', () => {
         part.length,
       );
       expect(classTranslationQuestions(part, 'en-zh')).toHaveLength(
+        part.length,
+      );
+      expect(classTranslationQuestions(part, 'listen-zh')).toHaveLength(
         part.length,
       );
       expect(classWritingQuestions(part)).toHaveLength(part.length);

@@ -171,7 +171,7 @@ describe('lesson results PDF', () => {
       'boss-2',
       Date.UTC(2026, 11, 14, 12),
     )!;
-    expect(boss).toMatchObject({ pending: 1, done: 0, total: 4 });
+    expect(boss).toMatchObject({ pending: 1, done: 0, total: 5 });
     texts.length = 0;
     await buildResultsPdf(boss, renderText);
     expect(texts).toContain('Boss 2 results');

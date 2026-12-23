@@ -45,8 +45,8 @@ afterEach(() => {
 });
 
 it('counts the exercises passed in each story and gives gold for all of them', () => {
-  // my-new-friend has four exercises in two parts.
-  const modes = ['zh-en', 'en-zh', 'listen-en', 'pronunciation'];
+  // my-new-friend has five exercises in two parts.
+  const modes = ['zh-en', 'en-zh', 'listen-zh', 'listen-en', 'pronunciation'];
   const rounds = modes.flatMap((mode) =>
     [1, 2].map((part) => `my-new-friend:${mode}:${part}`),
   );
@@ -61,7 +61,7 @@ it('counts the exercises passed in each story and gives gold for all of them', (
 
   seed(3); // three stars do not pass
   renderReading(readingHskZeroPath);
-  expect(card().textContent).toContain(t.medals.exercises(7, 8));
+  expect(card().textContent).toContain(t.medals.exercises(9, 10));
   expect(card().textContent).not.toContain(t.medals.gold);
   expect(screen.getByText(t.medals.rulesTitle)).toBeTruthy();
   expect(screen.queryByText('Platinum:')).toBeNull();
@@ -69,7 +69,7 @@ it('counts the exercises passed in each story and gives gold for all of them', (
   cleanup();
   seed(4);
   renderReading(readingHskZeroPath);
-  expect(card().textContent).toContain(t.medals.exercises(8, 8));
+  expect(card().textContent).toContain(t.medals.exercises(10, 10));
   expect(card().textContent).toContain(t.medals.gold);
 });
 
@@ -161,7 +161,7 @@ it('opens a story menu with its text, rounds by part and mistakes', () => {
   ).toBe('/reading/hsk-0/my-new-friend/practice/pronunciation/2');
   expect(
     document.querySelectorAll('.class-action:not(.class-action-mistakes)'),
-  ).toHaveLength(8);
+  ).toHaveLength(10);
   expect(
     screen
       .getByRole('link', { name: `${t.classMistakes}: ${t.classNoMistakes}` })
