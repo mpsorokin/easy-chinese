@@ -32,6 +32,21 @@ import { aMonthInPhuket } from '../data/a-month-in-phuket.ts';
 import { aWeekInPattaya } from '../data/a-week-in-pattaya.ts';
 import { myNewHomeInBangkok } from '../data/my-new-home-in-bangkok.ts';
 import { myDailyLife } from '../data/my-daily-life.ts';
+import { theStudentWhoIsntAStudent } from '../data/the-student-who-isnt-a-student.ts';
+import { theCoffeeNobodyWants } from '../data/the-coffee-nobody-wants.ts';
+import { theWrongChineseNotebook } from '../data/the-wrong-chinese-notebook.ts';
+import { aStrangerAtMyDoor } from '../data/a-stranger-at-my-door.ts';
+import { room204DoesntExist } from '../data/room-204-doesnt-exist.ts';
+import { thePerfectPlanForABadDay } from '../data/the-perfect-plan-for-a-bad-day.ts';
+import { fiveMinutesLateOrOneHourEarly } from '../data/five-minutes-late-or-one-hour-early.ts';
+import { theAppleChallenge } from '../data/the-apple-challenge.ts';
+import { theElevatorThatGoesNowhere } from '../data/the-elevator-that-goes-nowhere.ts';
+import { aDayWithoutMyPhone } from '../data/a-day-without-my-phone.ts';
+import { theInvitationICantAccept } from '../data/the-invitation-i-cant-accept.ts';
+import { theGiftWithTheWrongName } from '../data/the-gift-with-the-wrong-name.ts';
+import { myTeachersSecretChallenge } from '../data/my-teachers-secret-challenge.ts';
+import { theTrainTicketSurprise } from '../data/the-train-ticket-surprise.ts';
+import { theWeekIChangedMyLife } from '../data/the-week-i-changed-my-life.ts';
 
 export const STORY_SOURCES: readonly StorySource[] = [
   whatTimeShallWeMeet,
@@ -64,4 +79,19 @@ export const STORY_SOURCES: readonly StorySource[] = [
   aWeekInPattaya,
   myNewHomeInBangkok,
   myDailyLife,
+  theStudentWhoIsntAStudent,
+  theCoffeeNobodyWants,
+  theWrongChineseNotebook,
+  aStrangerAtMyDoor,
+  room204DoesntExist,
+  thePerfectPlanForABadDay,
+  fiveMinutesLateOrOneHourEarly,
+  theAppleChallenge,
+  theElevatorThatGoesNowhere,
+  aDayWithoutMyPhone,
+  theInvitationICantAccept,
+  theGiftWithTheWrongName,
+  myTeachersSecretChallenge,
+  theTrainTicketSurprise,
+  theWeekIChangedMyLife,
 ];

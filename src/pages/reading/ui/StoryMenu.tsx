@@ -21,10 +21,17 @@ import {
   COURSE_LEVEL,
   courseLessonPath,
   readingFolderPath,
+  type ReadingFolderId,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { ExerciseGrid, practiceTiles } from '@/widgets/exercise-grid/index.ts';
+
+const folderTitles: Record<ReadingFolderId, string> = {
+  'hsk-0': t.readingHskZero,
+  'hsk-0-plus': t.readingHskZeroPlus,
+  'hsk-1': t.readingHskOne,
+};
 
 // What a story opens on, laid out like a class lesson: its titles and picture, the text to
 // read, then the flashcards and rounds over its new words and the mistakes made in them.
@@ -41,14 +48,13 @@ export default function StoryMenu({
   const { words, parts, modes } = storyPractice(story);
   const cards = hasStoryCards(words);
   const folder = storyFolder(story);
-  const folderTitle = folder === 'hsk-1' ? t.readingHskOne : t.readingHskZero;
 
   return (
     <main className="app page-frame story-menu">
       <PageToolbar
         back={
           fromLesson === undefined
-            ? { to: readingFolderPath(folder), children: folderTitle }
+            ? { to: readingFolderPath(folder), children: folderTitles[folder] }
             : {
                 to: courseLessonPath(COURSE_LEVEL, fromLesson),
                 children: t.lessonN(fromLesson),
@@ -58,7 +64,7 @@ export default function StoryMenu({
       <header className="story-intro">
         <div>
           <p className="story-intro-label">
-            {folderTitle}
+            {folderTitles[folder]}
             <span lang="zh-Latn-pinyin">{story.titlePinyin}</span>
           </p>
           <h1 lang="zh-Hans">{story.titleZh}</h1>

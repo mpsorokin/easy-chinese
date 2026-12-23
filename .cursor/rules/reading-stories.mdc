@@ -28,7 +28,7 @@ only.
 - Write pinyin with the standard readings, including tone sandhi (一 as yí/yì, 不 as bú).
 - `lessons: [first, last]` links the story to HSK 1 lessons, which also link back to it.
   `level` is an optional label shown on the card.
-- `folder`: `'hsk-0'` (the default when left out) or `'hsk-1'`. It is part of the story's URL.
+- `folder`: `'hsk-0'` (the default when left out), `'hsk-0-plus'` (HSK-0+) or `'hsk-1'`. It is part of the story's URL.
 
 ## New words (`newWords`)
 

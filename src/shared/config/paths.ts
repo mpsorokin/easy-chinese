@@ -80,7 +80,7 @@ const partSuffix = (part?: number) => (part === undefined ? '' : `/${part}`);
 // Reading: short stories.
 export const readingPath = '/reading';
 // Stories live in HSK folders: '/reading/<folder>' lists them, '/reading/<folder>/<story>' reads one.
-export const readingFolderIds = ['hsk-0', 'hsk-1'] as const;
+export const readingFolderIds = ['hsk-0', 'hsk-0-plus', 'hsk-1'] as const;
 export type ReadingFolderId = (typeof readingFolderIds)[number];
 export const readingFolderPath = (folder: ReadingFolderId) =>
   `${readingPath}/${folder}`;
@@ -92,6 +92,7 @@ export const isReadingFolderId = (
 export const missingStoryPath = (folder: string | undefined) =>
   isReadingFolderId(folder) ? readingFolderPath(folder) : readingPath;
 export const readingHskZeroPath = readingFolderPath('hsk-0');
+export const readingHskZeroPlusPath = readingFolderPath('hsk-0-plus');
 export const readingHskOnePath = readingFolderPath('hsk-1');
 // A story opens on its menu; '/read' is its text, '/practice/…' the rounds over its new words.
 // `lesson` (an HSK lesson the story was opened from) leads the back links there.

@@ -100,6 +100,7 @@ export const t = {
   myClasses: 'My Classes',
   reading: 'Reading',
   readingHskZero: 'HSK-0',
+  readingHskZeroPlus: 'HSK-0+',
   readingHskOne: 'HSK-1',
   readingFolders: 'Reading folders',
   readingChooseLevel: 'Choose a level',

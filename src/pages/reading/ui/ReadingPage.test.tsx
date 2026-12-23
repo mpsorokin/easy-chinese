@@ -13,9 +13,14 @@ import {
 import { storyAudio } from '@/pages/reading/model/storyAudio.ts';
 import ReadingPage, {
   ReadingHskZeroPage,
+  ReadingHskZeroPlusPage,
   StoryTextPage,
 } from '@/pages/reading/ui/ReadingPage.tsx';
-import { courseLessonPath, readingHskZeroPath } from '@/shared/config/paths.ts';
+import {
+  courseLessonPath,
+  readingHskZeroPath,
+  readingHskZeroPlusPath,
+} from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { stubDialog } from '@/shared/lib/test/dom.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
@@ -24,6 +29,7 @@ function renderReading(entry: string) {
   return renderRoute(
     [
       { path: readingHskZeroPath, element: <ReadingHskZeroPage /> },
+      { path: readingHskZeroPlusPath, element: <ReadingHskZeroPlusPage /> },
       { path: '/reading/:folder/:story', element: <ReadingPage /> },
       { path: '/reading/:folder/:story/read', element: <StoryTextPage /> },
       {
@@ -90,9 +96,9 @@ it('opens the HSK-0 folder with every story', () => {
   expect(screen.getByRole('heading', { name: /阅读/ })).toBeTruthy();
   expect(screen.queryByRole('link', { name: t.vocabulary })).toBeNull();
   expect(screen.queryByRole('listitem')).toBeNull();
-  fireEvent.click(screen.getByRole('link', { name: /^HSK-0/ }));
+  fireEvent.click(screen.getByRole('link', { name: /^HSK-0(?!\+)/ }));
   expect(
-    screen.getByRole('heading', { level: 1, name: /^HSK-0/ }),
+    screen.getByRole('heading', { level: 1, name: /^HSK-0(?!\+)/ }),
   ).toBeTruthy();
   expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
   expect(document.querySelector('.reading-card-number')?.textContent).toBe(
@@ -131,6 +137,30 @@ it('lists the HSK-1 stories and moves one under HSK-0 back to HSK-1', () => {
       .getByRole('link', { name: new RegExp(t.readingReadText) })
       .getAttribute('href'),
   ).toBe('/reading/hsk-1/a-new-friend-in-shanghai/read');
+});
+
+it('opens the HSK-0+ folder and leads its stories back to it', () => {
+  const stories = storiesInFolder('hsk-0-plus');
+  renderReading('/reading');
+  fireEvent.click(screen.getByRole('link', { name: /^HSK-0\+/ }));
+  expect(
+    screen.getByRole('heading', { level: 1, name: /^HSK-0\+/ }),
+  ).toBeTruthy();
+  const cards = [...document.querySelectorAll('a.reading-card')];
+  expect(cards.map((card) => card.getAttribute('href'))).toEqual(
+    stories.map((story) => storyPath(story)),
+  );
+  const covers = cards.map((card) =>
+    card.querySelector('img')!.getAttribute('src'),
+  );
+  expect(new Set(covers).size).toBe(stories.length);
+  cleanup();
+  renderReading(storyPath(stories[0]!));
+  expect(
+    screen
+      .getByRole('link', { name: t.readingHskZeroPlus })
+      .getAttribute('href'),
+  ).toBe(readingHskZeroPlusPath);
 });
 
 it('moves an old story link into its HSK folder', () => {

@@ -9,6 +9,7 @@ import groceries from '@/shared/art/lesson/exercises/groceries.webp';
 import shopping from '@/shared/art/lesson/level/shopping.webp';
 import home from '@/shared/art/lesson/level/home.webp';
 import hskZero from '@/shared/art/reading/hsk-0.webp';
+import hskZeroPlus from '@/shared/art/home/classes.webp';
 import hskOne from '@/shared/art/reading/hsk-1.webp';
 import shanghai from '@/shared/art/reading/a-new-friend-in-shanghai.webp';
 import thailand from '@/shared/art/reading/a-trip-to-thailand.webp';
@@ -32,6 +33,20 @@ import readingCover5 from '@/shared/art/reading/little-kitten.webp';
 import readingCover6 from '@/shared/art/reading/why-i-learn-chinese.webp';
 import readingCover7 from '@/shared/art/reading/a-rainy-morning.webp';
 import readingCover8 from '@/shared/art/reading/first-time-in-beijing.webp';
+import teacherCover from '@/shared/art/lesson/exercises/teacher.webp';
+import teaCup from '@/shared/art/lesson/level/politeness.webp';
+import notebook from '@/shared/art/lesson/exercises/name-card.webp';
+import greeting from '@/shared/art/lesson/level/people.webp';
+import signpost from '@/shared/art/lesson/level/where.webp';
+import rain from '@/shared/art/lesson/level/clothes.webp';
+import alarmClock from '@/shared/art/lesson/level/alarm-clock.webp';
+import apple from '@/shared/art/lesson/level/animals.webp';
+import telephone from '@/shared/art/lesson/lesson-3/telephone.webp';
+import letter from '@/shared/art/lesson/lesson-3/letter.webp';
+import speaking from '@/shared/art/lesson/level/speaking.webp';
+import train from '@/shared/art/lesson/exercises/travel.webp';
+import plan from '@/shared/art/lesson/level/activities.webp';
+import pavilion from '@/shared/art/home/pavilion.webp';
 
 const covers = new Map([
   ['what-time-shall-we-meet', meetingCover],
@@ -64,8 +79,23 @@ const covers = new Map([
   ['a-week-in-pattaya', pattaya],
   ['my-new-home-in-bangkok', home],
   ['my-daily-life', computer],
+  ['the-student-who-isnt-a-student', teacherCover],
+  ['the-coffee-nobody-wants', teaCup],
+  ['the-wrong-chinese-notebook', notebook],
+  ['a-stranger-at-my-door', greeting],
+  ['room-204-doesnt-exist', signpost],
+  ['the-perfect-plan-for-a-bad-day', rain],
+  ['five-minutes-late-or-one-hour-early', alarmClock],
+  ['the-apple-challenge', apple],
+  ['the-elevator-that-goes-nowhere', pavilion],
+  ['a-day-without-my-phone', telephone],
+  ['the-invitation-i-cant-accept', letter],
+  ['the-gift-with-the-wrong-name', shopping],
+  ['my-teachers-secret-challenge', speaking],
+  ['the-train-ticket-surprise', train],
+  ['the-week-i-changed-my-life', plan],
 ]);
 
 export const storyCover = (id: string) => covers.get(id) ?? shopping;
 
-export const folderCovers = { hskZero, hskOne };
+export const folderCovers = { hskZero, hskZeroPlus, hskOne };

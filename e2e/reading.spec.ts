@@ -40,7 +40,7 @@ test.describe('reading', () => {
 
   test('opens a story from HSK-0 and the HSK-1 folder', async ({ page }) => {
     await page.goto('/reading');
-    await page.getByRole('link', { name: /^HSK-0/ }).click();
+    await page.getByRole('link', { name: /^HSK-0(?!\+)/ }).click();
     await expect(page).toHaveURL(/\/reading\/hsk-0$/);
     await page.locator('a[href$="/reading/hsk-0/my-new-friend"]').click();
     await expect(page).toHaveURL(/\/reading\/hsk-0\/my-new-friend$/);

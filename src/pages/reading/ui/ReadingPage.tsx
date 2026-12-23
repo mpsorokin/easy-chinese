@@ -20,6 +20,7 @@ import {
   missingStoryPath,
   readingHskOnePath,
   readingHskZeroPath,
+  readingHskZeroPlusPath,
   readingPath,
 } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -38,6 +39,12 @@ const readingFolders = {
     title: t.readingHskZero,
     cover: folderCovers.hskZero,
     stories: storiesInFolder('hsk-0'),
+  },
+  hskZeroPlus: {
+    path: readingHskZeroPlusPath,
+    title: t.readingHskZeroPlus,
+    cover: folderCovers.hskZeroPlus,
+    stories: storiesInFolder('hsk-0-plus'),
   },
   hskOne: {
     path: readingHskOnePath,
@@ -142,6 +149,10 @@ function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
 
 export function ReadingHskZeroPage() {
   return <ReadingLibrary folder={readingFolders.hskZero} />;
+}
+
+export function ReadingHskZeroPlusPage() {
+  return <ReadingLibrary folder={readingFolders.hskZeroPlus} />;
 }
 
 export function ReadingHskOnePage() {

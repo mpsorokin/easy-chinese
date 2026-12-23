@@ -6,6 +6,7 @@ import {
   loginPath,
   readingHskOnePath,
   readingHskZeroPath,
+  readingHskZeroPlusPath,
   registerPath,
 } from '@/shared/config/index.ts';
 import RequireAccount from '@/app/RequireAccount.tsx';
@@ -84,6 +85,10 @@ export const router = createBrowserRouter(
             {
               path: readingHskZeroPath,
               lazy: page(reading, 'ReadingHskZeroPage'),
+            },
+            {
+              path: readingHskZeroPlusPath,
+              lazy: page(reading, 'ReadingHskZeroPlusPage'),
             },
             {
               path: readingHskOnePath,

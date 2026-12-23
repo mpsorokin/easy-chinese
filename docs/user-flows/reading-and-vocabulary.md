@@ -2,7 +2,8 @@
 
 ## Read and listen to a story
 
-1. Open **Reading** (`/reading`) from Home, enter **HSK-0** (`/reading/hsk-0`), and choose
+1. Open **Reading** (`/reading`) from Home, enter a level: **HSK-0** (`/reading/hsk-0`),
+   **HSK-0+** (`/reading/hsk-0-plus`) or **HSK-1** (`/reading/hsk-1`), and choose
    a story from a themed group. Its card shows reading details and how much of its dictionary
    vocabulary you have marked as known. Stories also open from related HSK lessons.
 2. A story opens on its menu at `/reading/{folder}/{story}` (for example
