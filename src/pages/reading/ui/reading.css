@@ -323,9 +323,7 @@ html:has(.reading-catalog):not([data-theme='dark']) {
     grid-area: 2 / 1 / auto / -1;
     padding-bottom: 0;
   }
-}
 
-@media (width < 700px) {
   .reading-banner {
     min-height: 138px;
   }

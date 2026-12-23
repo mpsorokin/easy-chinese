@@ -356,7 +356,7 @@
   color: var(--error);
 }
 /* Narrow phones: icon-only button so the title and preview keep their room. */
-@media (width <= 360px) {
+@media (width < 370px) {
   .hsk-preset-print {
     width: 44px;
     padding: 0;

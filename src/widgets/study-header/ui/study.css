@@ -147,7 +147,7 @@
   outline-color: var(--study-action);
 }
 
-@media (width <= 670px) {
+@media (width < 760px) {
   .study-hero p {
     width: min(88%, 29rem);
   }

@@ -259,7 +259,7 @@
   outline-offset: 3px;
 }
 
-@media (width < 560px) {
+@media (width < 620px) {
   .class-card {
     grid-template:
       'cover heading arrow' auto
@@ -688,9 +688,7 @@
   .class-pager a > span > span {
     display: none;
   }
-}
 
-@media (width < 620px) {
   .class-table-phrases table,
   .class-table-phrases tbody,
   .class-table-phrases tr {

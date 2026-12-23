@@ -247,7 +247,7 @@ html:has(.radical-screen):not([data-theme='dark']) {
   }
 }
 
-@media (width <= 370px) {
+@media (width < 370px) {
   .radical-hero::before {
     left: 52%;
   }

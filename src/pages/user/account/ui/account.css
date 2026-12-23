@@ -391,7 +391,7 @@ html:has(.account-page):not([data-theme='dark']) {
 .reminder-hint:empty {
   display: none;
 }
-@media (width < 660px) {
+@media (width < 760px) {
   .account-reminders {
     grid-template-columns: auto minmax(0, 1fr);
   }
@@ -416,7 +416,7 @@ html:has(.account-page):not([data-theme='dark']) {
   text-align: center;
 }
 
-@media (width >= 600px) {
+@media (width >= 620px) {
   .account-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

@@ -156,7 +156,7 @@
 }
 
 /* Phones: the meaning under the pinyin, beside the character. */
-@media (width <= 620px) {
+@media (width < 620px) {
   .radical-review-actions a {
     padding: 12px 10px;
     gap: 9px;
@@ -208,7 +208,7 @@
   }
 }
 
-@media (width <= 420px) {
+@media (width < 420px) {
   .radical-review-actions a:first-child > svg:first-child {
     display: none;
   }

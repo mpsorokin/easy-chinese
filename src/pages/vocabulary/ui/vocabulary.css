@@ -161,6 +161,7 @@
 }
 
 .vocabulary-list {
+  container-type: inline-size;
   display: grid;
   gap: clamp(8px, 1.6vw, 13px);
   margin: 0;
@@ -194,6 +195,18 @@
   overflow-wrap: anywhere;
 }
 
+.vocabulary-hanzi,
+.vocabulary-cell {
+  border: 1px solid
+    color-mix(in srgb, var(--tile-tone) 46%, var(--study-panel-edge));
+  border-radius: var(--tile-radius);
+  background-color: color-mix(
+    in srgb,
+    var(--tile-tone) 12%,
+    var(--study-panel)
+  );
+}
+
 .vocabulary-hanzi {
   --tile-tone: var(--vocabulary-tone);
   /* A character's tile: a one-character word and each cell of a longer one. */
@@ -207,14 +220,6 @@
   grid-area: hanzi;
   place-items: center;
   padding: 5px 8px;
-  border: 1px solid
-    color-mix(in srgb, var(--tile-tone) 46%, var(--study-panel-edge));
-  border-radius: var(--tile-radius);
-  background-color: color-mix(
-    in srgb,
-    var(--tile-tone) 12%,
-    var(--study-panel)
-  );
   color: var(--study-ink);
   font-size: clamp(1.29rem, 3.5vw, 1.75rem);
   line-height: 1.25;
@@ -244,14 +249,6 @@
   width: var(--tile-size);
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid
-    color-mix(in srgb, var(--tile-tone) 46%, var(--study-panel-edge));
-  border-radius: var(--tile-radius);
-  background-color: color-mix(
-    in srgb,
-    var(--tile-tone) 12%,
-    var(--study-panel)
-  );
   font-size: var(--tile-font);
 }
 
@@ -759,7 +756,8 @@
 }
 
 /* Keep the actions side by side even when two characters take most of the row. */
-@media (width < 360px) {
+/* Phones under about 350 px. The list, not the screen: 360 px phones keep the full row. */
+@container (width < 330px) {
   .vocabulary-list > li {
     grid-template-areas:
       'hanzi pinyin pinyin'

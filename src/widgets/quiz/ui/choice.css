@@ -401,7 +401,7 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
 }
 
 /* Keep the correction and Next on screen together on shorter phones. */
-@media (width < 820px) and (height < 800px) {
+@media (width < 850px) and (height < 800px) {
   .quiz.quiz-choice:has(> .btn.primary) {
     grid-template-columns: minmax(0, 1fr) auto;
     > :not(.quiz-feedback, .btn.primary) {
@@ -419,7 +419,7 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
   }
 }
 
-@media (width < 820px) and (height < 670px) {
+@media (width < 850px) and (height < 670px) {
   .quiz-choice .quiz-question :is(.quiz-prompt, .quiz-listening-prompt) {
     min-height: 122px;
     padding-block: 14px;
@@ -436,7 +436,7 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
   }
 }
 
-@media (width >= 820px) {
+@media (width >= 850px) {
   .quiz.quiz-choice {
     --choice-height: clamp(125px, 20svh, 185px);
     grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);

@@ -529,7 +529,7 @@
   background: var(--stats-heat);
 }
 
-@media (width <= 480px) {
+@media (width < 620px) {
   /* The stars go under the text, so that long titles keep their width. */
   .stats-stars {
     grid-row: 2;
@@ -545,7 +545,7 @@
   }
 }
 
-@media (width >= 900px) {
+@media (width >= 850px) {
   .stats-columns {
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     align-items: start;

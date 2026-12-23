@@ -385,7 +385,7 @@ html:has(.radicals-page):not([data-theme='dark']) {
   border-color: var(--r-red);
 }
 
-@media (width <= 1000px) {
+@media (width < 850px) {
   .radical-grid {
     grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
   }
@@ -465,7 +465,7 @@ html:has(.radicals-page):not([data-theme='dark']) {
 }
 
 /* Small phones: the buttons drop their decorative icons to keep to one line. */
-@media (width <= 420px) {
+@media (width < 420px) {
   .radical-misses .write-icon-chevron {
     display: none;
   }
@@ -481,7 +481,7 @@ html:has(.radicals-page):not([data-theme='dark']) {
   }
 }
 
-@media (width <= 370px) {
+@media (width < 370px) {
   .radical-misses .write-icon-restart {
     display: none;
   }

@@ -503,7 +503,7 @@
   }
 }
 
-@media (width <= 620px) {
+@media (width < 620px) {
   .flashcard-examples-head {
     gap: 3px 9px;
   }
@@ -527,7 +527,7 @@
   }
 }
 
-@media (width <= 370px) {
+@media (width < 370px) {
   .flashcard-examples-head h2 {
     width: 100%;
     margin-top: 5px;
