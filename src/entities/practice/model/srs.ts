@@ -25,10 +25,13 @@ export function srsAnswer(
   return { box, due: now + SRS_DAYS[box]! * DAY_MS };
 }
 
+// When the answer that put an item in its box was given.
+export const answeredAt = ({ box, due }: SrsEntry) =>
+  due - SRS_DAYS[box]! * DAY_MS;
+
 // The entry of an item two devices have: the one answered last, or of two answered at the
 // same moment the one to review sooner. The same from either side.
 export function mergeSrs(a: SrsEntry, b: SrsEntry): SrsEntry {
-  const answeredAt = ({ box, due }: SrsEntry) => due - SRS_DAYS[box]! * DAY_MS;
   const later = answeredAt(b) - answeredAt(a);
   return later > 0 || (later === 0 && b.box < a.box) ? b : a;
 }

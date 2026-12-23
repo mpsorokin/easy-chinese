@@ -44,12 +44,18 @@ unavailable. The word card can report a missing Chinese voice or a playback fail
 1. Open **My Vocabulary** (`/vocabulary`) from Home or Reading. Search by Chinese, pinyin or
    English and filter by word status and writing activity. If you already have words marked
    **Learning**, that filter is selected when the page opens.
-2. Change a word's status in its row. If it disappears from the current filter, switch to its
+2. Statuses follow your practice in classes, stories, HSK lessons and radicals, a moment after
+   each answer or finished exercise. Any answer about a word, a wrong one too, moves it from
+   **New** to **Learning**. It moves to **Known** once every exercise of its lesson part is
+   finished, writing aside, and it no longer waits in the mistakes of that lesson; an HSK word
+   also once it has passed every review box. Practice never moves a word back.
+3. Change a word's status in its row. A status set by hand stays until you practise the word
+   again. If it disappears from the current filter, switch to its
    new status or **All**. The status survives reload and is shared with Reading and Stats.
-3. Select **Write** or **Continue** on a word (`/vocabulary/write/{word}`). Complete the series
+4. Select **Write** or **Continue** on a word (`/vocabulary/write/{word}`). Complete the series
    or resume the unfinished repetitions when you return. The writing result and history are
    saved for that word.
-4. If there are no results, follow the empty-state action to clear your search or broaden the
+5. If there are no results, follow the empty-state action to clear your search or broaden the
    filter that is hiding matches.
 
 Verification: [story navigation, audio and statuses](../../e2e/reading.spec.ts) and

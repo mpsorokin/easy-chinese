@@ -7,6 +7,7 @@ import { isLoadingOptional, reloadOnce } from '@/shared/lib/index.ts';
 import { router } from '@/app/router.tsx';
 import { registerSW } from 'virtual:pwa-register';
 import { checkForUpdates, loadNextPageInFull } from '@/app/appUpdates.ts';
+import { startAutoWordStatuses } from '@/app/autoWordStatuses.ts';
 import { startAutoSync } from '@/features/account/index.ts';
 import {
   keepStorageWhenInstalled,
@@ -26,6 +27,7 @@ window.addEventListener('vite:preloadError', (event) => {
 listenForInstallOffer();
 keepStorageWhenInstalled();
 startAutoSync();
+startAutoWordStatuses();
 
 // Installed app: look for a new version on every return to it (see appUpdates.ts).
 // Registered on the window's `load` event (no `immediate`), so the precache downloads

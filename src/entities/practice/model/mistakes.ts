@@ -76,6 +76,13 @@ export const missedItems = (
   scope: string,
 ): string[] => entriesOf(mistakes, scope).map(({ item }) => item);
 
+// Every word ever missed, in any scope, and when its entry last changed.
+export const missedTimes = (mistakes: Mistakes | undefined) =>
+  entriesOf(mistakes).map(({ item, at, doneAt }) => ({
+    item,
+    at: Math.max(at, doneAt ?? 0),
+  }));
+
 // The entries of a lesson waiting in its mistakes, the longest waiting first. Words no
 // longer among the entries (the lesson's data changed) are left out, so every count and
 // list of the lesson agrees.

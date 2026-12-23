@@ -180,7 +180,8 @@ export const t = {
   recordingError:
     'The recording could not play. Check your connection and press Play again.',
   vocabulary: 'My Vocabulary',
-  vocabularyDescription: 'Track words as you read stories and study HSK.',
+  vocabularyDescription:
+    'Words move to Learning and Known as you practise them.',
   vocabularySearch: 'Search Chinese, pinyin, or English',
   vocabularySearchPlaceholder: 'Chinese, pinyin, or English',
   vocabularyFilter: 'Filter by word status',
@@ -197,8 +198,8 @@ export const t = {
   vocabularyEmptyHint: {
     all: 'Words from stories and lessons will appear here.',
     new: 'Every word in your vocabulary has a status.',
-    learning: 'Set a word to Learning here, in a story, or in a lesson.',
-    known: 'Set a word to Known when you can recognize it.',
+    learning: 'A word comes here with its first answer in an exercise.',
+    known: 'A word comes here once every exercise of its part is finished.',
   },
   vocabularySearchOtherFilters:
     'Matching words are available under other statuses.',

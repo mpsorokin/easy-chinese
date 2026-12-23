@@ -65,3 +65,52 @@ it.each([null, '[]', '"x"', '{bad json'])(
     expect(saved()).toEqual({ 朋友: 'known' });
   },
 );
+
+it('raises words to the statuses practice has earned, never back', async () => {
+  const { raiseWordStatuses, wordTimesValue } = await load();
+  localStorage.setItem(
+    KEY,
+    JSON.stringify({ 老师: 'known', 学生: 'learning' }),
+  );
+  raiseWordStatuses(
+    new Map([
+      ['朋友', { learning: 5 }],
+      ['老师', { learning: 9 }],
+      ['学生', { learning: 5, known: 9 }],
+      ['中文', { learning: 0, known: 0 }],
+    ]),
+  );
+  expect(saved()).toEqual({
+    老师: 'known',
+    学生: 'known',
+    朋友: 'learning',
+    中文: 'known',
+  });
+  // Only a change by hand has a time.
+  expect(wordTimesValue.get()).toEqual({});
+});
+
+it('leaves a status set by hand until the word is practised again', async () => {
+  const { raiseWordStatuses, setWordStatus, wordTimesValue } = await load();
+  setWordStatus('朋友', 'new');
+  setWordStatus('老师', 'learning');
+  const before = wordTimesValue.get();
+  const at = Math.max(...Object.values(before));
+  const earned = (time: number) =>
+    new Map(['朋友', '老师'].map((w) => [w, { learning: time, known: time }]));
+  raiseWordStatuses(earned(Math.min(...Object.values(before))));
+  expect(saved()).toEqual({ 老师: 'learning' });
+  raiseWordStatuses(earned(at + 1));
+  expect(saved()).toEqual({ 朋友: 'known', 老师: 'known' });
+  expect(wordTimesValue.get()).toEqual(before);
+});
+
+it('keeps a known word known when a device with less practice syncs', async () => {
+  const { mergeWordMarks, raiseWordStatuses, wordMarksValue } = await load();
+  raiseWordStatuses(new Map([['朋友', { learning: 9 }]]));
+  const other = wordMarksValue.get();
+  raiseWordStatuses(new Map([['朋友', { known: 5 }]]));
+  const here = wordMarksValue.get();
+  expect(mergeWordMarks(here, other)).toEqual(here);
+  expect(mergeWordMarks(other, here)).toEqual(here);
+});

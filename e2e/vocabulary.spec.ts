@@ -1,4 +1,11 @@
-import { expect, readStorage, t, test, writeWord } from './fixtures.ts';
+import {
+  expect,
+  readStorage,
+  savedQuestions,
+  t,
+  test,
+  writeWord,
+} from './fixtures.ts';
 
 test.describe('vocabulary', () => {
   test('search, mark a word as learning and find it under its status', async ({
@@ -31,6 +38,18 @@ test.describe('vocabulary', () => {
 
     await filters.getByRole('button', { name: t.wordStatus.known }).click();
     await expect(page.getByText(t.vocabularyEmptyStatus.known)).toBeVisible();
+  });
+
+  test('an answer, a wrong one too, moves its word to Learning', async ({
+    page,
+  }) => {
+    await page.goto('/hsk/1/lessons/1/quiz/1/meaning');
+    await page.locator('.quiz-option').first().click();
+    const item = (await savedQuestions(page, '1:c1p1:meaning'))?.[0]?.item;
+    if (!item) throw new Error('no word asked');
+    await expect
+      .poll(() => readStorage(page, 'vocabulary'))
+      .toEqual({ [item]: 'learning' });
   });
 
   test('an unknown search offers to clear it', async ({ page }) => {

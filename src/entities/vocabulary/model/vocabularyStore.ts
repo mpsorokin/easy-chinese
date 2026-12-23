@@ -124,3 +124,28 @@ export function setWordStatus(word: string, status: WordStatus) {
     return next;
   });
 }
+
+// The statuses a word has earned by practice, each with the time of the practice behind it.
+export type EarnedStatus = Partial<Record<'learning' | 'known', number>>;
+
+// Moves words up to the statuses they have earned, never down: a known word stays known. One
+// set by hand (it has a time) only moves for practice done after that. The time stays as it
+// is, so it always means a change by hand: of the same word on two devices such a change
+// still wins, and of two earned statuses the one further along (mergeWordMarks).
+export function raiseWordStatuses(earned: ReadonlyMap<string, EarnedStatus>) {
+  const now = statuses.get();
+  const changed = times.get();
+  const raised: WordStatuses = {};
+  for (const [word, practice] of earned) {
+    const setAt = changed[word];
+    const has = (status: 'learning' | 'known') => {
+      const at = practice[status];
+      return at !== undefined && (setAt === undefined || at > setAt);
+    };
+    if (now[word] === 'known') continue;
+    if (has('known')) raised[word] = 'known';
+    else if (!now[word] && has('learning')) raised[word] = 'learning';
+  }
+  if (Object.keys(raised).length)
+    statuses.update((all) => ({ ...all, ...raised }));
+}
