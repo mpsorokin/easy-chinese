@@ -15,6 +15,7 @@ import {
 } from '@/entities/hanzi/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import {
+  dayKey,
   dueItems,
   PASS_GRADE,
   courseLessonKey,
@@ -179,6 +180,19 @@ const canReview = (item: string) =>
 // The items due that a review can ask about, longest overdue first.
 export const reviewItems = (p: Progress, now: number) =>
   dueItems(p.srs ?? {}, now).filter(canReview);
+
+// The next day a review comes due after `now`, and how many items it brings.
+export function nextReview(
+  p: Progress,
+  now: number,
+): { day: string; count: number } | undefined {
+  const later = Object.entries(p.srs ?? {})
+    .filter(([item, { due }]) => due > now && canReview(item))
+    .map(([, { due }]) => due);
+  if (!later.length) return undefined;
+  const day = dayKey(Math.min(...later));
+  return { day, count: later.filter((due) => dayKey(due) === day).length };
+}
 
 export const reviewKey = (level: string) => `${level}:review`;
 

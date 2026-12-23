@@ -5,7 +5,8 @@ import { stars, t } from '@/shared/i18n/index.ts';
 import { formatDuration, formatTime } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 
-// One activity of the list: what it was, where, when and how it went, and its Delete.
+// One activity of the list: what it was, where, when and how it went. Its Delete shows only
+// while the list is edited.
 export default function ActivityRow({
   activity,
   name,
@@ -13,7 +14,7 @@ export default function ActivityRow({
 }: {
   activity: Activity;
   name: ActivityName;
-  onDelete: () => void;
+  onDelete?: () => void;
 }) {
   const { title, icon, place, to } = name;
   const round =
@@ -56,15 +57,17 @@ export default function ActivityRow({
           {stars(round.stars, 5)}
         </span>
       )}
-      <button
-        type="button"
-        className="stats-delete"
-        aria-label={t.stats.deleteOne(title)}
-        title={t.stats.delete}
-        onClick={onDelete}
-      >
-        <WriteIcon name="trash" />
-      </button>
+      {onDelete && (
+        <button
+          type="button"
+          className="stats-delete"
+          aria-label={t.stats.deleteOne(title)}
+          title={t.stats.delete}
+          onClick={onDelete}
+        >
+          <WriteIcon name="trash" />
+        </button>
+      )}
     </li>
   );
 }

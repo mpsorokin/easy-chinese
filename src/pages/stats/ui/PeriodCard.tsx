@@ -9,35 +9,38 @@ import {
   activitySummary,
   byDay,
 } from '@/pages/stats/model/activityLog.ts';
-import {
-  dayTime,
-  periodLabel,
-  type PeriodState,
-} from '@/pages/stats/model/period.ts';
+import { dayTime, periodLabel } from '@/pages/stats/model/period.ts';
 import { useActivityPrint } from '@/pages/stats/model/useActivityPrint.ts';
+import { DAYS_PAGE, type StatsView } from '@/pages/stats/model/useStatsView.ts';
 import ActivityRow from '@/pages/stats/ui/ActivityRow.tsx';
+import DayGroup from '@/pages/stats/ui/DayGroup.tsx';
 import { SectionHeading, Stat } from '@/pages/stats/ui/StatsParts.tsx';
 import { t } from '@/shared/i18n/index.ts';
 import { formatDay } from '@/shared/lib/index.ts';
 import { PdfDialog } from '@/shared/pdf/index.ts';
 import { ConfirmDialog, Toast, WriteIcon } from '@/shared/ui/index.ts';
 
-const PAGE = 20;
-
 // What the delete dialog asks about.
 type Deletion = { ids: string[]; question: string; dayOnly: boolean };
 
-// The activities of the chosen period: their totals, the list, Print and Delete.
+// The activities of the chosen period: their totals, Print, and the list by day. Deleting is
+// behind Edit, as it takes results away.
 export default function PeriodCard({
   progress,
-  period,
+  view: { period, shown, toggled },
+  today,
   activities,
+  onShowMore,
+  onToggleDay,
 }: {
   progress: Progress;
-  period: PeriodState;
+  view: StatsView;
+  today: string;
   activities: readonly Activity[]; // the latest first
+  onShowMore: () => void;
+  onToggleDay: (day: string, open: boolean) => void;
 }) {
-  const [shown, setShown] = useState(PAGE);
+  const [editing, setEditing] = useState(false);
   const [deletion, setDeletion] = useState<Deletion>();
   const [failed, setFailed] = useState(false);
   const [toast, setToast] = useState({ message: '', id: 0 });
@@ -45,6 +48,7 @@ export default function PeriodCard({
 
   const label = periodLabel(period);
   const summary = activitySummary(activities);
+  const days = [...byDay(activities)];
   const nameOf = activityNamer(progress);
   const isDayOnly = ({ kind }: Activity) => kind === 'day';
   const ask = (list: readonly Activity[], question: string) => {
@@ -119,18 +123,33 @@ export default function PeriodCard({
             </button>
             <button
               type="button"
-              className="stats-delete-all"
-              onClick={() => ask(activities, t.stats.deletePeriod(label))}
+              className="stats-pill"
+              onClick={() => setEditing(!editing)}
             >
-              <WriteIcon name="trash" />
-              {t.stats.deleteAll}
+              <WriteIcon name={editing ? 'check' : 'pencil'} />
+              {editing ? t.stats.editDone : t.stats.edit}
             </button>
+            {editing && (
+              <button
+                type="button"
+                className="stats-pill"
+                onClick={() => ask(activities, t.stats.deletePeriod(label))}
+              >
+                <WriteIcon name="trash" />
+                {t.stats.deleteAll}
+              </button>
+            )}
           </div>
 
-          {[...byDay(activities.slice(0, shown))].map(([day, list]) => (
-            <div key={day} className="stats-day">
-              <h3>{formatDay(dayTime(day))}</h3>
-              <ul role="list">
+          <div className="stats-log">
+            {days.slice(0, shown).map(([day, list]) => (
+              <DayGroup
+                key={day}
+                day={day}
+                activities={list}
+                open={toggled[day] ?? (day === today || days.length === 1)}
+                onToggle={(open) => onToggleDay(day, open)}
+              >
                 {list.map((activity) => {
                   const name = nameOf(activity);
                   return (
@@ -138,25 +157,24 @@ export default function PeriodCard({
                       key={activity.id}
                       activity={activity}
                       name={name}
-                      onDelete={() =>
-                        ask(
-                          [activity],
-                          `${name.title} · ${name.place} · ${formatDay(dayTime(day))}`,
-                        )
+                      onDelete={
+                        editing
+                          ? () =>
+                              ask(
+                                [activity],
+                                `${name.title} · ${name.place} · ${formatDay(dayTime(day))}`,
+                              )
+                          : undefined
                       }
                     />
                   );
                 })}
-              </ul>
-            </div>
-          ))}
-          {activities.length > shown && (
-            <button
-              type="button"
-              className="stats-more"
-              onClick={() => setShown(shown + PAGE)}
-            >
-              {t.stats.showMore(Math.min(PAGE, activities.length - shown))}
+              </DayGroup>
+            ))}
+          </div>
+          {days.length > shown && (
+            <button type="button" className="stats-pill" onClick={onShowMore}>
+              {t.stats.showMore(Math.min(DAYS_PAGE, days.length - shown))}
             </button>
           )}
         </>

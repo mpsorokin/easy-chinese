@@ -76,7 +76,7 @@ The catalog card of each lesson shows its progress and medal. Radicals follow th
 
 ## Export and import progress
 
-1. At the top of the catalog, or at the bottom of **Stats**, select **Export progress**. The
+1. At the top of the catalog, or on the account page, select **Export progress**. The
    download is a JSON file named `easy-chinese-progress-YYYY-MM-DD.json`. It contains all learning
    progress: results of the course, classes and stories, review schedule, streak,
    mistakes, unfinished rounds, word statuses and handwriting. Settings such as the theme stay

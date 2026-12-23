@@ -140,6 +140,32 @@ it('keeps dates and scores for laoshi without timestamps, daily or period durati
   }
 });
 
+it('prints the skills, for laoshi too', async () => {
+  let p = emptyProgress();
+  const good = { right: 19, total: 20 };
+  p = recordPractice(p, 'class', '3:zh-en:1', 5, good, at(2));
+  p = recordPractice(
+    p,
+    'class',
+    '3:listen-en:1',
+    3,
+    { ...good, right: 12 },
+    at(3),
+  );
+  for (const audience of ['standard', 'laoshi'] as const) {
+    const { texts } = await printed(p, audience);
+    for (const text of [
+      t.stats.skills,
+      t.stats.skillNames.reading,
+      '95%',
+      `${t.stats.skillNames.listening} · ${t.stats.weakest}`,
+      '60%',
+      t.stats.right(12, 20),
+    ])
+      expect(texts, text).toContain(text);
+  }
+});
+
 it('goes on to further pages, and prints an empty period', async () => {
   let p = emptyProgress();
   for (let i = 0; i < 80; i++)
@@ -155,4 +181,5 @@ it('goes on to further pages, and prints an empty period', async () => {
   const empty = await printed(emptyProgress());
   expect(empty.pages).toBe(1);
   expect(empty.texts).toContain(t.stats.empty);
+  expect(empty.texts).not.toContain(t.stats.skills);
 });

@@ -54,6 +54,9 @@ test.describe('stats', () => {
         .getByRole('button', { name: t.stats.dayLabel('15 Jun 2026', 1) })
         .click();
       await page
+        .getByRole('button', { name: t.stats.edit, exact: true })
+        .click();
+      await page
         .getByRole('button', { name: t.stats.deleteOne(t.stats.dayOnly) })
         .click();
       const dialog = page.getByRole('dialog', { name: t.stats.deleteTitle(1) });

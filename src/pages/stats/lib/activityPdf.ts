@@ -1,5 +1,6 @@
-// The printed activity of a period as an A4 PDF: the totals, then every activity in a table,
-// day by day from the first. The pages, palette and drawing are shared/pdf's sheet.
+// The printed activity of a period as an A4 PDF: the totals and the skills, then every
+// activity in a table, day by day from the first. The pages, palette and drawing are
+// shared/pdf's sheet.
 import { PDFDocument, rgb } from 'pdf-lib';
 import {
   activityNamer,
@@ -7,6 +8,7 @@ import {
   byDay,
 } from '@/pages/stats/model/activityLog.ts';
 import { dayTime } from '@/pages/stats/model/period.ts';
+import { skillStats, weakestSkill } from '@/pages/stats/model/skills.ts';
 import type { ActivityReport } from '@/pages/stats/model/useActivityPrint.ts';
 import type { Activity } from '@/entities/practice/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
@@ -42,6 +44,8 @@ const DAY_ROW = 24;
 const ROW = 20;
 const LINE = 12; // each further line of characters
 const CHARS_PER_LINE = 12;
+const SECTION = 20; // the heading of the skills
+const SKILL_ROW = 17;
 
 // The characters of a copybook day, a few to a line.
 const charLines = (chars: readonly string[]) =>
@@ -89,6 +93,57 @@ export async function buildActivityPdf(
       label: s.accuracy,
     },
   ]);
+
+  const skills = skillStats(activities);
+  if (skills.length) {
+    const weakest = weakestSkill(skills);
+    placeMiddle(
+      await text(s.skills, 11, 'ink', 700),
+      left,
+      cursor.top,
+      SECTION,
+    );
+    cursor.top += SECTION;
+    for (const { skill, right: correct, total, accuracy } of skills) {
+      const weak = skill === weakest;
+      const put = async (im: ReturnType<typeof text>, x: number) =>
+        placeMiddle(await im, left + x, cursor.top, SKILL_ROW);
+      const name = s.skillNames[skill];
+      await put(
+        text(
+          weak ? `${name} · ${s.weakest}` : name,
+          8.6,
+          weak ? 'accent' : 'ink',
+          600,
+        ),
+        0,
+      );
+      const bar = 220;
+      const y = cursor.top + SKILL_ROW / 2 - 2.5;
+      if (accuracy !== undefined) {
+        box(left + 160, y, bar, 5, 'line', undefined, 2.5);
+        if (accuracy > 0)
+          box(
+            left + 160,
+            y,
+            bar * accuracy,
+            5,
+            weak ? 'accent' : 'muted',
+            undefined,
+            2.5,
+          );
+      }
+      await put(
+        accuracy === undefined
+          ? text(s.fewAnswers, 8, 'muted')
+          : text(s.accuracyValue(Math.round(100 * accuracy)), 8.6, 'ink', 700),
+        accuracy === undefined ? 160 : 392,
+      );
+      await put(text(s.right(correct, total), 8, 'muted'), 430);
+      cursor.top += SKILL_ROW;
+    }
+    cursor.top += 14;
+  }
 
   const tableHead = async () => {
     let x: number = left;

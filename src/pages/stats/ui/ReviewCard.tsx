@@ -1,7 +1,16 @@
 import { Link } from 'react-router';
 import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
-import { mistakesByArea, type Progress } from '@/entities/practice/index.ts';
-import { reviewItems } from '@/features/journey/index.ts';
+import {
+  dayKey,
+  mistakesByArea,
+  type Progress,
+} from '@/entities/practice/index.ts';
+import {
+  nextReview,
+  REVIEW_MAX,
+  reviewItems,
+} from '@/features/journey/index.ts';
+import { dayTime } from '@/pages/stats/model/period.ts';
 import { SectionHeading } from '@/pages/stats/ui/StatsParts.tsx';
 import {
   classesPath,
@@ -10,6 +19,7 @@ import {
   readingPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
+import { formatDay } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 
 const areaPaths = {
@@ -18,7 +28,17 @@ const areaPaths = {
   radical: radicalsPath,
 } as const;
 
-// What waits: the items due for review and the mistakes still to work through.
+// The day of the next review as the learner would say it.
+function dayName(day: string, now: number) {
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  if (day === dayKey(now)) return t.stats.laterToday;
+  if (day === dayKey(tomorrow.getTime())) return t.stats.tomorrow;
+  return t.stats.onDay(formatDay(dayTime(day)));
+}
+
+// What waits: the items due for review, or when the next ones are, and the mistakes still to
+// work through.
 export default function ReviewCard({
   progress,
   now,
@@ -28,6 +48,7 @@ export default function ReviewCard({
 }) {
   // The same items the review asks about, so "Review now" always has a question.
   const due = reviewItems(progress, now).length;
+  const next = due ? undefined : nextReview(progress, now);
   const mistakes = mistakesByArea(progress.mistakes);
   return (
     <section
@@ -36,6 +57,14 @@ export default function ReviewCard({
     >
       <SectionHeading id="stats-review" icon="restart" title={t.stats.review} />
       <p>{due ? t.stats.reviewCount(due) : t.stats.reviewEmpty}</p>
+      {next && (
+        <p className="stats-note">
+          {t.stats.reviewNext(next.count, dayName(next.day, now))}
+        </p>
+      )}
+      {due > REVIEW_MAX && (
+        <p className="stats-note">{t.stats.reviewRound(REVIEW_MAX)}</p>
+      )}
       {due > 0 && (
         <Link
           className="accent-pill stats-review-start"

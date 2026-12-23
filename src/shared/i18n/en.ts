@@ -306,6 +306,7 @@ export const t = {
     streakValue: (n: number) => count(n, 'day'),
     bestStreak: 'Best streak',
     activeDays: 'Active days',
+    keepStreak: (n: number) => `Practise today to keep your ${n}-day streak.`,
     // The calendar and its period.
     calendar: 'Calendar',
     previousMonth: 'Previous month',
@@ -332,7 +333,13 @@ export const t = {
     empty: 'No practice in this period.',
     emptyHint:
       'Finished exercises, reviews and copybook characters appear here.',
-    showMore: (n: number) => `Show ${n} more`,
+    showMore: (n: number) => `Show ${count(n, 'more day')}`,
+    daySummary: (activities: number, seconds: number, pct?: number): string =>
+      [
+        count(activities, 'activity', 'activities'),
+        ...(seconds ? [t.stats.timeValue(seconds)] : []),
+        ...(pct === undefined ? [] : [t.stats.accuracyValue(pct)]),
+      ].join(' · '),
     right: (right: number, total: number) => `${right}/${total} right`,
     starsLabel: (n: number) => `${n} of 5 stars`,
     copybook: 'Copybook',
@@ -345,6 +352,8 @@ export const t = {
       ].join(', ') || 'Reading or an unfinished round',
     mistakes: 'Mistakes review',
     print: 'Print',
+    edit: 'Edit',
+    editDone: 'Done',
     delete: 'Delete',
     deleteAll: 'Delete all',
     deleteOne: (name: string) => `Delete ${name}`,
@@ -358,11 +367,28 @@ export const t = {
     deleted: (n: number) =>
       n === 1 ? 'Activity deleted' : `${n} activities deleted`,
     deleteFailed: 'Could not delete. Please check browser storage.',
+    // How each skill went in the period.
+    skills: 'Skills',
+    skillNames: {
+      reading: 'Reading',
+      recall: 'English → Chinese',
+      listening: 'Listening',
+      pronunciation: 'Pinyin',
+    },
+    weakest: 'Weakest',
+    fewAnswers: 'Too few answers yet',
+    practiseSkill: {
+      reading: 'Practise reading',
+      recall: 'Practise English → Chinese',
+      listening: 'Practise listening',
+      pronunciation: 'Practise pinyin',
+    },
     // The printed activity (pages/stats/lib/activityPdf.ts).
     printTitle: 'Print activity?',
     printQuestion: (period: string, n: number) =>
       `${period}: ${count(n, 'activity', 'activities')}.`,
-    printHint: 'A PDF with the totals and every activity of the period.',
+    printHint:
+      'A PDF with the totals, the skills and every activity of the period.',
     pdf: {
       title: 'Easy Chinese · Activity',
       heading: 'Activity report',
@@ -383,6 +409,11 @@ export const t = {
     review: 'Review',
     reviewCount: (n: number) => `${count(n, 'item')} ready to review`,
     reviewEmpty: 'Nothing to review right now.',
+    reviewNext: (n: number, day: string) => `Next: ${count(n, 'item')} ${day}.`,
+    laterToday: 'later today',
+    tomorrow: 'tomorrow',
+    onDay: (day: string) => `on ${day}`,
+    reviewRound: (n: number) => `Up to ${n} in one round.`,
     reviewStart: 'Review now',
     openMistakes: 'Mistakes to review',
     mistakesEmpty: 'No mistakes waiting for review.',

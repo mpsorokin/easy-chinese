@@ -3,15 +3,21 @@
 ## Check progress and start review
 
 1. Open **Stats** (`/stats`) from Home. Check the current streak, the best streak and
-   active days. Switch the activity calendar between 4, 8 and 12 weeks.
-2. Scroll to vocabulary status counts, handwriting, HSK 1 coverage and character activity.
-   Use the links to open **My Vocabulary** and inspect word-level progress.
-3. If there are due items, choose **Review now** to start a Journey review. On a fresh browser,
+   active days. While today has no practice yet, a line reminds you to keep the streak.
+2. If there are due items, choose **Review now** to start a Journey review, up to 12 items in
+   one round. With nothing due, the card says when the next review is. On a fresh browser,
    Stats shows empty states for activity and review. Opening the review route without due items
    returns you to Journey.
+3. In **Calendar** choose a day, a week, a month or a range. **Skills** shows the accuracy of
+   reading, English → Chinese, listening and pinyin over that period. A skill needs 20 answers
+   to be compared; the weakest one offers its worst recent exercise.
+4. Below, open a day to see its activities. **Print** makes a PDF with the totals, the skills
+   and every activity, with a copy for laoshi. **Edit** shows the buttons
+   that delete one activity or all of the period, together with their results.
+5. **Lessons** shows how far each class lesson, the radicals and the stories have come.
 
 Progress, vocabulary statuses and writing history are stored in the browser. The
-**Backup** section at the bottom of Stats [saves all of it to a file](my-classes.md#export-and-import-progress)
+**Backup** section of the account page and of My Classes [saves all of it to a file](my-classes.md#export-and-import-progress)
 and imports it in another browser.
 
 ## Change appearance or install the app

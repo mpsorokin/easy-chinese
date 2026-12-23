@@ -93,6 +93,21 @@
   line-height: 1.2;
 }
 
+/* The time needs more room than the counts beside it. */
+.stats-period .stats-figures {
+  grid-auto-columns: minmax(max-content, 1fr);
+}
+
+.stats-period .stats-figure dd {
+  font-size: clamp(1.05rem, 4.8vw, 1.6rem);
+  white-space: nowrap;
+}
+
+.stats-page .stats-keep {
+  margin-block-start: -4px;
+  text-align: center;
+}
+
 .stats-streak dd {
   font-size: clamp(1.45rem, 6vw, 2rem);
 }
@@ -313,8 +328,7 @@
 }
 
 .stats-page .accent-pill,
-.stats-delete-all,
-.stats-more {
+.stats-pill {
   min-height: 44px;
   justify-content: center;
   padding: 0 18px;
@@ -322,8 +336,7 @@
   font-weight: 650;
 }
 
-.stats-delete-all,
-.stats-more {
+.stats-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -331,14 +344,16 @@
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--study-action);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.stats-delete-all .write-icon {
+.stats-pill .write-icon {
   width: 18px;
   height: 18px;
 }
 
-:is(.stats-delete-all, .stats-more):hover {
+.stats-pill:hover {
   border-color: var(--accent);
 }
 
@@ -435,6 +450,79 @@
   color: var(--accent-strong);
 }
 
+/* The days of the list: a line of totals that opens to the activities. */
+.stats-day + .stats-day {
+  border-top: 1px solid var(--study-line);
+}
+
+.stats-day summary {
+  display: grid;
+  min-height: 48px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  list-style: none;
+}
+
+.stats-day summary::-webkit-details-marker {
+  display: none;
+}
+
+.stats-day summary span {
+  color: var(--study-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.stats-day summary .write-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--study-muted);
+}
+
+.stats-day[open] summary .write-icon {
+  transform: rotate(90deg);
+}
+
+/* Skills */
+.stats-skills li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding-block: 8px;
+  font-size: 0.9375rem;
+}
+
+.stats-skill-value {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-inline-start: auto;
+  color: var(--study-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-skill-value strong {
+  color: var(--study-ink);
+  font-size: 0.9375rem;
+}
+
+.stats-skill-value small {
+  font-size: inherit;
+}
+
+.stats-skill-practice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
 /* Review */
 .stats-page .stats-review-start {
   text-decoration: none;
@@ -520,12 +608,19 @@
 
 .stats-lessons .meter {
   grid-column: 1 / -1;
+}
+
+.stats-skills .meter {
+  flex-basis: 100%;
+}
+
+:is(.stats-lessons, .stats-skills) .meter {
   height: 6px;
   border-radius: var(--radius-pill);
   background: var(--stats-heat-empty);
 }
 
-.stats-lessons .meter span {
+:is(.stats-lessons, .stats-skills) .meter span {
   background: var(--stats-heat);
 }
 
@@ -547,7 +642,17 @@
 
 @media (width >= 850px) {
   .stats-columns {
+    grid-template-rows: auto 1fr;
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     align-items: start;
+  }
+
+  .stats-columns > div {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .stats-columns > section {
+    grid-column: 2;
   }
 }

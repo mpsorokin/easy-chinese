@@ -24,6 +24,7 @@ import {
   REVIEW_MAX,
   REVIEW_MIN,
   buildJourney,
+  nextReview,
   nodeStatus,
   placeJourney,
   reviewItems,
@@ -270,5 +271,20 @@ describe('reviewItems', () => {
       p = recordAnswer(p, `龘${String.fromCodePoint(0x4e00 + k)}龘`, false, k);
     p = recordAnswer(p, '以后', false, 100);
     expect(reviewItems(p, DAY_MS * 10)).toEqual(['以后']);
+  });
+
+  it('counts what the next day of review brings', () => {
+    const noon = (d: number) => new Date(2026, 11, d, 12).getTime();
+    const srs = {
+      人: { box: 0, due: noon(23) },
+      大: { box: 1, due: noon(25) },
+      小: { box: 1, due: noon(25) + 60_000 },
+      龘龘: { box: 1, due: noon(24) }, // nothing to ask about it
+      中: { box: 2, due: noon(27) },
+    };
+    const p: Progress = { ...emptyProgress(), srs };
+    expect(nextReview(p, noon(23))).toEqual({ day: '2026-12-25', count: 2 });
+    expect(nextReview(p, noon(28))).toBeUndefined();
+    expect(nextReview(emptyProgress(), 0)).toBeUndefined();
   });
 });
