@@ -94,7 +94,6 @@ export const t = {
     iosEnd: 'Share, then “Add to Home Screen”.',
     dismiss: 'Not now',
   },
-  latestClass: 'Latest class',
   openLesson: 'Open lesson',
   viewCourse: 'View course',
   myClasses: 'My Classes',
@@ -178,7 +177,6 @@ export const t = {
   vocabularySearch: 'Search Chinese, pinyin, or English',
   vocabularySearchPlaceholder: 'Chinese, pinyin, or English',
   vocabularyFilter: 'Filter by word status',
-  vocabularyAll: 'All words',
   vocabularyAllFilter: 'All',
   vocabularyResultCount: (n: number, searching: boolean) =>
     count(n, searching ? 'result' : 'word'),
@@ -788,12 +786,6 @@ export const t = {
   strokeTitle: (i: number) => `Stroke ${i}`,
   strokeOrderHide: 'Hide',
   copybook: 'Copybook',
-  // Copybook steps by id (pages/copybook/model/steps.ts): badge in the cell.
-  steps: {
-    faint: { badge: 'Trace the faint outline' },
-    barely: { badge: 'Barely visible outline' },
-    free: { badge: 'On your own, no outline' },
-  },
   stepOf: (i: number, n: number) => `Step ${i} of ${n}`,
   done: 'Done',
 
@@ -836,23 +828,6 @@ export const t = {
     strict: { 1.5: 'lenient', 1: 'normal', 0.7: 'strict' },
     hint: { 1: '1', 2: '2', 3: '3', 0: 'off' },
     speed: { 0.5: '0.5×', 1: '1×' },
-  },
-
-  // Status line
-  status: {
-    initial: 'Write with your finger right in the cell',
-    step: (i: number, badge: string) => `Step ${i}: ${badge.toLowerCase()}`,
-    correct: (i: number, n: number) =>
-      `Stroke ${i} of ${n} ✓ — next is stroke ${i + 1}`,
-    lastCorrect: 'Last stroke ✓',
-    backwards: 'Wrong direction — draw the stroke from the other end',
-    mistake: (i: number) => `Not quite — repeat stroke ${i}`,
-    seeHint: ' · see the hint',
-    clean: 'Clean, no mistakes! ★★★',
-    finished: (n: number) => `Done. Mistakes: ${n}`,
-    summary: 'The “Copybook” strip above shows all your attempts',
-    watching: 'Watch the stroke order…',
-    hintFor: (i: number) => `Hint: stroke ${i}`,
   },
 
   // HSK character selection and worksheet printing

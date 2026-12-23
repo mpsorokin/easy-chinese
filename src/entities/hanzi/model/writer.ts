@@ -17,6 +17,5 @@ export type AttemptComplete = {
 export type QuizCallbacks = {
   onStart?: () => void;
   onCorrect?: (sd: StrokeData) => void;
-  onMistake?: (sd: StrokeData) => void;
   onComplete?: (summary: AttemptComplete) => void;
 };

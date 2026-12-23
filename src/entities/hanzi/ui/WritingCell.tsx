@@ -4,21 +4,23 @@ import {
   useImperativeHandle,
   useLayoutEffect,
   useRef,
+  type ReactNode,
+  type Ref,
 } from 'react';
-import type { ReactNode, Ref } from 'react';
 import type HanziWriter from 'hanzi-writer';
 import { CanvasCell, useElementSize } from '@/shared/ui/index.ts';
-import { drawGrid } from '@/shared/lib/index.ts';
+import { drawGrid, vibrate, useTheme } from '@/shared/lib/index.ts';
 import { loadCharData } from '@/entities/hanzi/api/charData.ts';
 import {
   createWriter,
   setWriterOptions,
 } from '@/entities/hanzi/lib/hanziWriterAdapter.ts';
 import type { GridKind, StrokePaths } from '@/entities/hanzi/model/types.ts';
-import { rgba, writingColors } from '@/shared/config/index.ts';
-import type { WritingColors } from '@/shared/config/index.ts';
-import { vibrate } from '@/shared/lib/index.ts';
-import { useTheme } from '@/shared/lib/index.ts';
+import {
+  rgba,
+  writingColors,
+  type WritingColors,
+} from '@/shared/config/index.ts';
 import type {
   QuizCallbacks,
   WriterHandle,
@@ -65,7 +67,7 @@ const animationSpeeds = (speed: number) => ({
  *  quizKey   — changing it restarts the quiz
  *  strict, hint — quiz settings (numbers, see config/settings.ts)
  *  speed     — Show / Hint animation speed, 1 = normal
- *  onStart(), onCorrect(sd), onMistake(sd), onComplete({ totalMistakes, paths })
+ *  onStart(), onCorrect(sd), onComplete({ totalMistakes, paths })
  *
  *  If stroke data fails to load, the cell stays empty; changing quizKey retries.
  *
@@ -86,7 +88,6 @@ export default function WritingCell(props: WritingCellProps) {
     children,
     onStart,
     onCorrect,
-    onMistake,
     onComplete,
   } = props;
   const colors = writingColors[useTheme().resolved];
@@ -105,11 +106,10 @@ export default function WritingCell(props: WritingCellProps) {
   const cb = useRef<QuizCallbacks>({
     onStart,
     onCorrect,
-    onMistake,
     onComplete,
   });
   useLayoutEffect(() => {
-    cb.current = { onStart, onCorrect, onMistake, onComplete };
+    cb.current = { onStart, onCorrect, onComplete };
   });
 
   // Change colors in place so switching theme preserves the active quiz and its paths.
@@ -225,7 +225,7 @@ export default function WritingCell(props: WritingCellProps) {
           paths[sd.strokeNum] = sd.drawnPath?.points;
           cb.current.onCorrect?.(sd);
         },
-        onMistake(sd) {
+        onMistake() {
           const el = cellRef.current;
           if (el) {
             el.classList.remove('shake');
@@ -233,7 +233,6 @@ export default function WritingCell(props: WritingCellProps) {
             el.classList.add('shake');
           }
           vibrate(40);
-          cb.current.onMistake?.(sd);
         },
         onComplete(sum) {
           cb.current.onComplete?.({

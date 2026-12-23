@@ -1,5 +1,4 @@
-import { useCallback } from 'react';
-import type { CSSProperties } from 'react';
+import { useCallback, type CSSProperties } from 'react';
 import type { CharacterJson } from 'hanzi-writer';
 import { CanvasCell } from '@/shared/ui/index.ts';
 import {
@@ -7,12 +6,15 @@ import {
   toCharSpace,
   fillStrokes,
   drawUserPaths,
+  useTheme,
 } from '@/shared/lib/index.ts';
 import { STEPS } from '@/pages/copybook/model/steps.ts';
 import type { GridKind } from '@/entities/hanzi/index.ts';
-import { rgba, writingColors } from '@/shared/config/index.ts';
-import type { WritingColors } from '@/shared/config/index.ts';
-import { useTheme } from '@/shared/lib/index.ts';
+import {
+  rgba,
+  writingColors,
+  type WritingColors,
+} from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import type { StepResult } from '@/entities/practice/index.ts';
 import '@/pages/copybook/ui/copybook.css';

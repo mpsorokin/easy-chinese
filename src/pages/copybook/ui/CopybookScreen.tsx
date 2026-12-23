@@ -7,23 +7,23 @@ import {
   useSearchParams,
 } from 'react-router';
 import Copybook from '@/pages/copybook/ui/CopybookPage.tsx';
-import { ALL } from '@/entities/hanzi/index.ts';
 import {
+  ALL,
   hskCharEntry,
   lessonChars,
   lessonWords,
   levelData,
   normalizeHskChars,
   selectableEntry,
+  type HskChar,
 } from '@/entities/hanzi/index.ts';
 import {
   coursePart,
   useCourseParams,
   useTopicParams,
+  toHskWord,
 } from '@/entities/course/index.ts';
-import { toHskWord } from '@/entities/course/index.ts';
 import { radicalById } from '@/entities/radical/index.ts';
-import type { HskChar } from '@/entities/hanzi/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import {
   courseLessonPath,

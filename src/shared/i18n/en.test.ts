@@ -53,7 +53,7 @@ test('grades choose the summary wording', () => {
   expect(t.setDoneDetails(2)).toContain('2 characters');
 });
 
-test('journey, print and status formatters', () => {
+test('journey and print formatters', () => {
   expect(t.journey.streak(1)).toBe('1 day');
   expect(t.journey.streak(4)).toBe('4 days');
   expect(t.journey.nodeTitle('Learn', 2)).toBe('Learn · Part 2');
@@ -63,7 +63,6 @@ test('journey, print and status formatters', () => {
     t.printWords(['一', '二', '三', '四', '五', '六', '七'], '1'),
   ).toContain('…');
   expect(t.presetTitle('1-2')).toBe('HSK 1–2 basics');
-  expect(t.status.step(2, 'TRACE')).toBe('Step 2: trace');
   expect(stars(2)).toBe('★★☆');
   expect(stars(1, 1)).toBe('★');
 });
@@ -109,10 +108,6 @@ test('the remaining formatters keep their wording', () => {
     t.strokeTitle(3),
     t.stepOf(1, 3),
     t.summaryDetails({ c: '你', py: 'nǐ', en: 'you' }, 0),
-    t.status.correct(1, 4),
-    t.status.mistake(2),
-    t.status.finished(0),
-    t.status.hintFor(2),
     t.hintChars(12),
     t.hintWritingChars(12),
     t.addAll(5),
@@ -168,10 +163,6 @@ test('the remaining formatters keep their wording', () => {
       "Stroke 3",
       "Step 1 of 3",
       "你 · nǐ — you. Total mistakes: 0.",
-      "Stroke 1 of 4 ✓ — next is stroke 2",
-      "Not quite — repeat stroke 2",
-      "Done. Mistakes: 0",
-      "Hint: stroke 2",
       "Tap characters to choose 1–12, then write or print them.",
       "Choose 1–12 characters, then tap Write.",
       "+ Add all 5",

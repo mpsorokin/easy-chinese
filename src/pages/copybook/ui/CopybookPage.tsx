@@ -3,25 +3,34 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import Header from '@/pages/copybook/ui/Header.tsx';
-import { StrokeOrder } from '@/entities/hanzi/index.ts';
+import {
+  StrokeOrder,
+  WritingCell,
+  normalizeLastChar,
+  wrapAt,
+  useCharData,
+  type WriterHandle,
+  type CharEntry,
+  type HskWord,
+} from '@/entities/hanzi/index.ts';
 import CopybookSteps from '@/pages/copybook/ui/CopybookSteps.tsx';
-import { WritingCell } from '@/entities/hanzi/index.ts';
-import type { WriterHandle } from '@/entities/hanzi/index.ts';
 import SummaryOverlay from '@/pages/copybook/ui/SummaryOverlay.tsx';
 import SetComplete from '@/pages/copybook/ui/SetComplete.tsx';
 import WordContext from '@/pages/copybook/ui/WordContext.tsx';
 import Controls from '@/pages/copybook/ui/Controls.tsx';
 import SettingsPanel from '@/pages/copybook/ui/SettingsPanel.tsx';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
-import { normalizeLastChar, wrapAt } from '@/entities/hanzi/index.ts';
-import type { CharEntry, HskWord } from '@/entities/hanzi/index.ts';
-import type { FinalGrade } from '@/entities/practice/index.ts';
-import { copybookStore } from '@/entities/copybook/index.ts';
-import type { LastKey } from '@/entities/copybook/index.ts';
-import { saveAttempt, useProgress } from '@/entities/practice/index.ts';
-import { normalizeSettings } from '@/entities/copybook/index.ts';
+import {
+  saveAttempt,
+  useProgress,
+  type FinalGrade,
+} from '@/entities/practice/index.ts';
+import {
+  copybookStore,
+  normalizeSettings,
+  type LastKey,
+} from '@/entities/copybook/index.ts';
 import { usePersistentState } from '@/shared/lib/index.ts';
-import { useCharData } from '@/entities/hanzi/index.ts';
 import { useCopybook } from '@/pages/copybook/model/useCopybook.ts';
 import {
   firstOpenIndex,
@@ -138,7 +147,6 @@ function CopybookPage({ set }: { set: CopybookSet }) {
   const copybook = useCopybook({
     item,
     data,
-    settings,
     writerRef,
     onFinish,
   });
