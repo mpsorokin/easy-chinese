@@ -170,4 +170,39 @@ test.describe('reading', () => {
     await expect(slider).not.toHaveValue('1');
     await expect(page.getByText(t.readingNoSpeech)).toHaveCount(0);
   });
+
+  test('Play Pro plays the recording with its own player', async ({ page }) => {
+    await page.goto('/reading/hsk-0/my-new-friend/read');
+    await expect(page.locator('.story-word').first()).toBeVisible();
+    const playPro = page.getByRole('button', { name: t.recordingPlay });
+    await expect(playPro).toHaveCount(0); // no recording of this story
+
+    await page.goto('/reading/hsk-0/what-time-shall-we-meet/read');
+    await playPro.click();
+    const player = page.getByRole('region', { name: t.recordingPlayer });
+    const slider = player.getByRole('slider', { name: t.recordingSeek });
+    const position = async () => Number(await slider.inputValue());
+    await expect(slider).toBeEnabled();
+    await expect.poll(position).toBeGreaterThan(0.5);
+
+    await player.getByRole('button', { name: t.readingPause }).click();
+    await slider.fill('20');
+    await player.getByRole('button', { name: t.recordingForward(5) }).click();
+    await expect(slider).toHaveValue('25');
+    await player.getByRole('button', { name: t.recordingBack(5) }).click();
+    await expect(slider).toHaveValue('20');
+    await player
+      .getByRole('combobox', { name: t.readingSpeed })
+      .selectOption('1.5');
+    await player.getByRole('button', { name: t.readingPlay }).click();
+    await expect.poll(position).toBeGreaterThan(20.5);
+
+    // The browser's voice takes over: its player comes back.
+    await page.getByRole('button', { name: t.readingPlayAll }).click();
+    await expect(player).toHaveCount(0);
+    await expect(
+      page.getByRole('region', { name: t.readingPlayer }),
+    ).toBeVisible();
+    await expect(playPro).toBeVisible();
+  });
 });

@@ -234,6 +234,7 @@ src/
                             and the printed lesson report of a class (classReport)
     word-writing/         — writing a word by hand (WordWritingPractice, history)
     read-aloud/           — sentence player and word pronunciation (speech synthesis),
+                            player of recorded stories,
                             reader toggles; shared by stories and course dialogues
     progress-backup/      — export and import of all learning progress as one file (merged
                             into what is saved), on Stats and My Classes
@@ -307,6 +308,9 @@ scripts/import-hsk.ts     — one-off import of an HSK level from the official s
 scripts/screenshots.ts    — manifest screenshots of a seeded learner, from a preview build
 scripts/shortcut-icons.ts — shortcut icons from shared/ui/iconPaths.ts
 private-lesson-content/   — teacher's lesson notes (Markdown) for My Classes
+story-audio/              — recordings of the Reading stories (<story id>.ogg)
+tts-comparison/           — makes those recordings (record.py, Python) and compares TTS models
+melotts/                  — the first voice, MeloTTS; tts-comparison/ uses its generate.py
 pdf-exports/              — printed worksheets for the lessons and their layout rules
 e2e/                      — Playwright tests
 ```
@@ -410,7 +414,13 @@ Stories live in `src/entities/story/model/readingStories.ts`:
 If a story uses words that aren't in the HSK or course lists, add them to
 `src/entities/vocabulary/model/vocabulary.ts`.
 
-Stories don't come with audio files. The player reads each sentence aloud with the browser's
+A story can have a recording, `story-audio/<story id>.ogg`: its text then gets a **Play Pro**
+button with a scrubber, 5-second skips and speeds from 0.5× to 1.5×. Recordings are made with
+the Serena voice of Qwen3-TTS; how to make one is in
+[`tts-comparison/README.md`](tts-comparison/README.md). They are streamed, so
+they need a connection.
+
+Everything else is read by the browser. The player reads each sentence aloud with the browser's
 own speech synthesis (`speechSynthesis`, via `src/shared/lib/speech.ts`; the player is in
 `src/features/read-aloud/`, and course dialogues use it too), and the speed menu
 sets the speech rate. So the voice depends on the browser and the OS. Without a Chinese voice

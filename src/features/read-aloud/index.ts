@@ -4,6 +4,8 @@ export {
   useSentenceAudio,
   type SentenceAudio,
 } from './model/useSentenceAudio.ts';
+export { useRecording } from './model/useRecording.ts';
 export { useWordPronunciation } from './model/useWordPronunciation.ts';
 export { default as ReaderToggles } from './ui/ReaderToggles.tsx';
+export { default as RecordingPlayer } from './ui/RecordingPlayer.tsx';
 export { default as SentencePlayer } from './ui/SentencePlayer.tsx';

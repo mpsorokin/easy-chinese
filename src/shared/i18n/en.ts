@@ -160,6 +160,18 @@ export const t = {
   readingNoSpeech: 'This browser cannot read text aloud.',
   readingNoChineseVoice:
     'This browser has no Chinese voice. Add the Chinese (Simplified) voice in your system speech settings, then restart the browser.',
+  recordingBadge: 'PRO',
+  recordingBadgeLabel: 'Pro recording',
+  recordingPlay: 'Play Pro',
+  recordingPause: 'Pause Pro',
+  recordingPlayer: 'Story recording',
+  recordingTime: (time: string, total: string) => `${time} / ${total}`,
+  recordingSeek: 'Position in the recording',
+  recordingBack: (seconds: number) => `Back ${seconds} seconds`,
+  recordingForward: (seconds: number) => `Forward ${seconds} seconds`,
+  recordingClose: 'Close the recording',
+  recordingError:
+    'The recording could not play. Check your connection and press Play again.',
   vocabulary: 'My Vocabulary',
   vocabularyDescription: 'Track words as you read stories and study HSK.',
   vocabularySearch: 'Search Chinese, pinyin, or English',

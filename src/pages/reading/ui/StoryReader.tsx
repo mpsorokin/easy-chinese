@@ -4,7 +4,9 @@ import type { HskWord } from '@/entities/hanzi/index.ts';
 import { storyPath, type ReadingStory } from '@/entities/story/index.ts';
 import {
   ReaderToggles,
+  RecordingPlayer,
   SentencePlayer,
+  useRecording,
   useSentenceAudio,
 } from '@/features/read-aloud/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
@@ -14,6 +16,7 @@ import {
   WordDialog,
   useWordDialog,
 } from '@/widgets/dialogue-reader/index.ts';
+import { storyAudio } from '@/pages/reading/model/storyAudio.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { COURSE_LEVEL, courseLessonPath } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -33,11 +36,27 @@ export default function StoryReader({
     story.lines.map((line) => line.spoken ?? line.zh),
     (index) => rows.current[index]?.scrollIntoView({ block: 'nearest' }),
   );
+  const recordingFile = storyAudio(story.id);
+  const recording = useRecording(recordingFile);
+  // Which bar is at the bottom: the recording's or the one of the browser's voice.
+  const [showRecording, setShowRecording] = useState(false);
   const lessons = story.lessons;
   const word = useWordDialog();
 
+  function playRecording() {
+    if (audio.playing) audio.pause();
+    setShowRecording(true);
+    recording.play();
+  }
+
+  function closeRecording() {
+    recording.pause();
+    setShowRecording(false);
+  }
+
   function openWord(entry: HskWord) {
     if (audio.playing) audio.pause();
+    recording.pause();
     word.open(entry);
   }
 
@@ -76,15 +95,31 @@ export default function StoryReader({
       </header>
 
       <div className="story-controls">
-        <button
-          type="button"
-          className="story-play-all"
-          disabled={!audio.supported}
-          onClick={audio.playingAll ? audio.pause : audio.playAll}
-        >
-          <WriteIcon name={audio.playingAll ? 'stop' : 'play'} />
-          {audio.playingAll ? t.readingStopAll : t.readingPlayAll}
-        </button>
+        <div className="story-play-buttons">
+          <button
+            type="button"
+            className="story-play-all"
+            disabled={!audio.supported}
+            onClick={() => {
+              closeRecording();
+              if (audio.playingAll) audio.pause();
+              else audio.playAll();
+            }}
+          >
+            <WriteIcon name={audio.playingAll ? 'stop' : 'play'} />
+            {audio.playingAll ? t.readingStopAll : t.readingPlayAll}
+          </button>
+          {recordingFile && (
+            <button
+              type="button"
+              className="story-play-all story-play-pro"
+              onClick={recording.playing ? recording.pause : playRecording}
+            >
+              <WriteIcon name={recording.playing ? 'pause' : 'play'} />
+              {recording.playing ? t.recordingPause : t.recordingPlay}
+            </button>
+          )}
+        </div>
         <WordStatusLegend />
         <ReaderToggles
           pinyin={showPinyin}
@@ -99,7 +134,9 @@ export default function StoryReader({
           <li
             key={index}
             className="story-sentence"
-            aria-current={index === audio.index ? 'true' : undefined}
+            aria-current={
+              !showRecording && index === audio.index ? 'true' : undefined
+            }
             ref={(row) => {
               if (row) rows.current[index] = row;
             }}
@@ -109,7 +146,10 @@ export default function StoryReader({
               className="story-line-play"
               aria-label={t.readingListenSentence(index + 1)}
               disabled={!audio.supported}
-              onClick={() => audio.playOnly(index)}
+              onClick={() => {
+                closeRecording();
+                audio.playOnly(index);
+              }}
             >
               <WriteIcon name="volume" />
             </button>
@@ -132,7 +172,11 @@ export default function StoryReader({
         ))}
       </ol>
 
-      <SentencePlayer audio={audio} count={count} />
+      {showRecording ? (
+        <RecordingPlayer recording={recording} onClose={closeRecording} />
+      ) : (
+        <SentencePlayer audio={audio} count={count} />
+      )}
 
       <WordDialog {...word.dialog} />
     </main>

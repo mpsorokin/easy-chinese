@@ -10,6 +10,9 @@
    **Read text** opens the story at `/reading/{folder}/{story}/read`. Toggle **Pinyin** and
    **English** independently. Use the audio player to play or pause, jump to a sentence, repeat
    a sentence or change speed. You can also start playback from an individual sentence.
+   A story with a recording also has **Play Pro**: it plays the recorded voice, and the bar at
+   the bottom becomes its player, with a scrubber, 5-second skips and speed. Closing it, or
+   playing sentences, brings the sentence player back.
 3. Select a dictionary word to open its card. Review the Chinese, pinyin and English gloss.
    Choose **Listen** for Chinese pronunciation or **Write** to practice the word inside the
    card. **Back to word** returns from writing to the word details.
@@ -29,7 +32,8 @@
    leaves the list once it has passed every type of exercise of the story, in the same queues of
    up to 6 words as in the classes.
 
-Playback uses the browser's speech synthesis. The reader shows a message if speech is
+Playback uses the browser's speech synthesis, except for **Play Pro**, which streams an audio
+file and needs a connection. The reader shows a message if speech is
 unavailable. The word card can report a missing Chinese voice or a playback failure.
 
 ## Find, mark or write a word

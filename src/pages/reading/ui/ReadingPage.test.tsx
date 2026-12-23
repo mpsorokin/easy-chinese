@@ -10,6 +10,7 @@ import {
   _resetProgressCache,
   _seedProgress,
 } from '@/entities/practice/model/progressStore.ts';
+import { storyAudio } from '@/pages/reading/model/storyAudio.ts';
 import ReadingPage, {
   ReadingHskZeroPage,
   StoryTextPage,
@@ -71,6 +72,16 @@ it('counts the exercises passed in each story and gives gold for all of them', (
   renderReading(readingHskZeroPath);
   expect(card().textContent).toContain(t.medals.exercises(10, 10));
   expect(card().textContent).toContain(t.medals.gold);
+});
+
+it('marks only the stories that have a recording', () => {
+  renderReading(readingHskZeroPath);
+  const marked = screen
+    .getAllByRole('img', { name: t.recordingBadgeLabel })
+    .map((badge) => badge.closest('a')?.getAttribute('href'));
+  const recorded = storiesInFolder('hsk-0').filter(({ id }) => storyAudio(id));
+  expect(marked).toEqual(recorded.map((story) => storyPath(story)));
+  expect(marked).toContain('/reading/hsk-0/what-time-shall-we-meet');
 });
 
 it('opens the HSK-0 folder with every story', () => {

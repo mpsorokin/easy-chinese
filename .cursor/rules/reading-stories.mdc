@@ -53,6 +53,13 @@ A story has flashcards once each of its `newWords` has three example sentences i
 `src/features/story-practice/model/storySentences.ts` (`words|pinyin|English`, one syllable per
 character). `storyCards.test.ts` checks the sentences.
 
+## Recording (Play Pro)
+
+Optional: `story-audio/<id>.ogg` in the chosen voice, Qwen3-TTS Serena. Make it with
+`uv run record.py <id>` in `tts-comparison/` (see its README); the app finds the file by itself.
+Not with `melotts/generate.py`: it writes the old voice to the same place. Record a story again
+after changing its Chinese text.
+
 ## Changing a story
 
 - Do not rename an `id`: its stars (`storyPractice`) and mistakes (`story:<id>:…`) are saved

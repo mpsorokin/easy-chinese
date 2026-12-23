@@ -171,6 +171,10 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  // The Python environments and models of the story voices: tens of thousands of files.
+  server: {
+    watch: { ignored: ['**/melotts/**', '**/tts-comparison/**'] },
+  },
   build: {
     // Raster images stay separate files: inlined as base64 into CSS they are copied once per
     // url() (lesson.css uses hills.webp three times) and cannot be cached on their own.

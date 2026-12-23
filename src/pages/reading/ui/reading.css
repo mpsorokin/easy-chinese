@@ -220,7 +220,8 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   grid-template-columns: 29% minmax(0, 1fr) auto;
   gap: 0 clamp(14px, 2.5vw, 32px);
   padding: 6px clamp(14px, 2vw, 24px) 6px 10px;
-  border-radius: 20px;
+  --reading-card-radius: 20px;
+  border-radius: var(--reading-card-radius);
   box-shadow: none;
 }
 
@@ -288,7 +289,12 @@ html:has(.reading-catalog):not([data-theme='dark']) {
     grid-template-columns: 34% minmax(0, 1fr) auto;
     gap: 10px;
     padding: 12px;
-    border-radius: 16px;
+    --reading-card-radius: 16px;
+  }
+
+  /* The title keeps clear of the microphone in the corner. */
+  .reading-card:has(.reading-card-pro) .reading-card-title {
+    padding-right: 28px;
   }
 
   .reading-catalog .reading-card img {
@@ -438,6 +444,7 @@ html:has(.reading-catalog):not([data-theme='dark']) {
 }
 
 .reading-card {
+  position: relative;
   display: grid;
   height: 100%;
   min-height: 126px;
@@ -455,6 +462,24 @@ html:has(.reading-catalog):not([data-theme='dark']) {
 
 .reading-card:hover {
   border-color: var(--accent);
+}
+
+/* In the top right corner of the card, following its rounded corner. */
+.reading-card-pro {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px 4px 7px;
+  border-radius: 0 var(--reading-card-radius, var(--radius)) 0 12px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
 }
 
 .reading-card-copy {
@@ -537,6 +562,12 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   gap: 8px 16px;
 }
 
+.story-play-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .story-play-all {
   display: inline-flex;
   align-items: center;
@@ -549,6 +580,11 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   color: var(--on-accent);
   font-size: 0.875rem;
   font-weight: 650;
+}
+
+.story-play-pro {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .story-play-all:disabled {

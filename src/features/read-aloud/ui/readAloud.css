@@ -84,6 +84,11 @@
   box-shadow: var(--shadow-accent);
 }
 
+.story-player-controls .story-player-skip {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
 .story-player-controls select {
   justify-self: end;
   max-width: 100%;

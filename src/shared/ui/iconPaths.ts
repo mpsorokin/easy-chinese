@@ -32,6 +32,8 @@ export const iconPaths = {
   printer:
     'M7 9V4h10v5M5 9h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM7 14h10v6H7z',
   volume: 'M15 8a5 5 0 0 1 0 8m2.7-11a9 9 0 0 1 0 14M5 9v6h4l5 4V5L9 9z',
+  microphone:
+    'M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M8 21h8m-4-4v4',
   layers: 'm12 3 9 5-9 5-9-5 9-5m-9 9 9 5 9-5M3 16l9 5 9-5',
   info: 'M12 11v5m0-8h.01M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0',
   search: 'M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m10.5 4.5L20 20',

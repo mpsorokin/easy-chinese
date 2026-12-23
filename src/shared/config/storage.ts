@@ -24,6 +24,7 @@ export const STORAGE_KEYS = [
   'sync', // features/account: what the account already has
   'printOptions', // pages/hsk-level
   'readingSpeed', // pages/reading: story playback speed
+  'recordingSpeed', // pages/reading: playback speed of the recorded stories
 ] as const;
 
 // Families of keys with a variable part, such as 'last:t1:3'.
