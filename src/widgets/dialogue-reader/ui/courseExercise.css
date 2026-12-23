@@ -95,7 +95,7 @@
     clamp(12px, 4.2cqi, 22px);
   border: 1px solid transparent;
   border-radius: clamp(12px, 4cqi, 20px);
-  scroll-margin-block-end: 170px;
+  scroll-margin-block-end: calc(175px + env(safe-area-inset-bottom));
 }
 
 /* The line the player is on. */
@@ -218,15 +218,13 @@
   color: var(--exercise-brown);
 }
 
-.course-exercise .story-toggles button,
-.course-exercise .story-player :is(button, select) {
+.course-exercise .story-toggles button {
   border-color: #efd9cc;
   background-color: #fff9f4;
   color: #662f20;
 }
 
-.course-exercise .story-toggles button[aria-pressed='true'],
-.course-exercise .story-player button[aria-pressed='true'] {
+.course-exercise .story-toggles button[aria-pressed='true'] {
   border-color: #f3c6b4;
   background-color: #ffded1;
   color: var(--exercise-red);
@@ -234,22 +232,6 @@
 
 .course-exercise .story-player {
   margin-top: clamp(14px, 4.6cqi, 24px);
-  border-color: #fffaf7;
-  background-color: #fff9f4;
-}
-
-.course-exercise .story-player-scrubber {
-  accent-color: var(--exercise-red);
-}
-
-.course-exercise .story-player-controls .story-play {
-  border-color: var(--exercise-red);
-  background-color: var(--exercise-red);
-  color: var(--on-accent);
-}
-
-.course-exercise .story-player p {
-  color: var(--exercise-red);
 }
 
 .course-exercise-back:focus-visible,
@@ -376,10 +358,7 @@
   background-color: var(--accent-soft);
 }
 
-/* In the dark theme the player and switches use the app's own colours. */
-[data-theme='dark']
-  .course-exercise
-  :is(.story-toggles button, .story-player :is(button, select)) {
+[data-theme='dark'] .course-exercise .story-toggles button {
   border-color: var(--line);
   background-color: var(--card);
   color: var(--ink);
@@ -387,21 +366,11 @@
 
 [data-theme='dark']
   .course-exercise
-  :is(.story-toggles, .story-player)
+  .story-toggles
   button[aria-pressed='true'] {
   border-color: var(--accent);
   background-color: var(--accent-soft);
   color: var(--accent-strong);
-}
-
-[data-theme='dark'] .course-exercise .story-player {
-  border-color: var(--line);
-  background-color: var(--card);
-}
-
-[data-theme='dark'] .course-exercise .story-player-controls .story-play {
-  border-color: var(--accent-fill);
-  background-color: var(--accent-fill);
 }
 
 [data-theme='dark'] .course-dialogue {

@@ -165,10 +165,46 @@ test.describe('reading', () => {
     await player.getByRole('button', { name: t.readingPrevious }).click();
     await expect(slider).toHaveValue('1');
 
-    await player.getByRole('button', { name: t.readingPlay }).click();
+    await player
+      .getByRole('button', { name: t.readingPlay, exact: true })
+      .click();
     // The fake speech engine reads each sentence in 50 ms, so playback moves on.
     await expect(slider).not.toHaveValue('1');
     await expect(page.getByText(t.readingNoSpeech)).toHaveCount(0);
+  });
+
+  test('changes sentence speed by preset, ruler and keyboard without switching the audio source', async ({
+    page,
+  }) => {
+    await page.goto('/reading/hsk-0/my-new-friend/read');
+    const player = page.getByRole('region', { name: t.readingPlayer });
+    const speed = player.getByRole('button', { name: t.readingSpeed });
+    const repeat = player.getByRole('button', { name: t.readingRepeat });
+    await expect(player.getByText(t.readingPlayer)).toBeVisible();
+    await repeat.click();
+    await expect(repeat).toHaveAttribute('aria-pressed', 'true');
+    await expect(player.getByText(t.readingPlayer)).toBeVisible();
+    await speed.click();
+    const sheet = page.getByRole('dialog', { name: t.readingSpeed });
+    await sheet.getByRole('button', { name: '0.7×' }).click();
+    const ruler = sheet.getByRole('slider', { name: t.readingSpeed });
+    await expect(ruler).toHaveAttribute('aria-valuetext', '0.7×');
+    await ruler.press('ArrowRight');
+    await expect(ruler).toHaveAttribute('aria-valuetext', '0.75×');
+    const box = (await ruler.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(box.x + (box.width * 5) / 14, box.y + 20, {
+      steps: 4,
+    });
+    await expect(ruler).toHaveAttribute('aria-valuetext', '0.85×');
+    expect(await readStorage(page, 'readingSpeed')).toBe(0.75);
+    await page.mouse.up();
+    await sheet.getByRole('button', { name: t.done }).click();
+    await expect(speed).toBeFocused();
+    await expect(speed).toHaveText('0.85×');
+    await page.reload();
+    await expect(speed).toHaveText('0.85×');
   });
 
   test('Play Pro plays the recording with its own player', async ({ page }) => {
@@ -176,6 +212,7 @@ test.describe('reading', () => {
     const playPro = page.getByRole('button', { name: t.recordingPlay });
     await playPro.click();
     const player = page.getByRole('region', { name: t.recordingPlayer });
+    await expect(player.getByText(t.recordingPlayer)).toBeVisible();
     const slider = player.getByRole('slider', { name: t.recordingSeek });
     const position = async () => Number(await slider.inputValue());
     await expect(slider).toBeEnabled();
@@ -187,10 +224,15 @@ test.describe('reading', () => {
     await expect(slider).toHaveValue('25');
     await player.getByRole('button', { name: t.recordingBack(5) }).click();
     await expect(slider).toHaveValue('20');
+    await player.getByRole('button', { name: t.readingSpeed }).click();
+    const sheet = page.getByRole('dialog', { name: t.readingSpeed });
+    await sheet.getByRole('button', { name: '1.5×' }).click();
+    await sheet.getByRole('button', { name: t.done }).click();
+    expect(await readStorage(page, 'recordingSpeed')).toBe(1.5);
+    await expect(slider).toHaveValue('20');
     await player
-      .getByRole('combobox', { name: t.readingSpeed })
-      .selectOption('1.5');
-    await player.getByRole('button', { name: t.readingPlay }).click();
+      .getByRole('button', { name: t.readingPlay, exact: true })
+      .click();
     await expect.poll(position).toBeGreaterThan(20.5);
 
     // The browser's voice takes over: its player comes back.

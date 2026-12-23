@@ -616,7 +616,7 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   padding: 12px clamp(4px, 2.2vw, 12px);
   border: 1px solid transparent;
   border-bottom-color: var(--line);
-  scroll-margin-block-end: 155px;
+  scroll-margin-block-end: calc(175px + env(safe-area-inset-bottom));
 }
 
 .story-sentence:last-child {

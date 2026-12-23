@@ -1,0 +1,124 @@
+.action-sheet:has(.speed-picker) .sheet-heading {
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.action-sheet:has(.speed-picker) .sheet-heading h2 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.action-sheet:has(.speed-picker) .sheet-heading button {
+  display: none;
+}
+
+.speed-picker {
+  min-width: 0;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.speed-value {
+  color: var(--sheet-accent);
+  font:
+    2.75rem/1.22 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.speed-ruler {
+  position: relative;
+  height: 66px;
+  margin: 4px -18px 18px;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  mask-image: linear-gradient(90deg, transparent, black 17% 83%, transparent);
+}
+
+.speed-ruler:active {
+  cursor: grabbing;
+}
+
+/* Native keyboard and screen-reader control, with pointer gestures on the ruler. */
+.speed-ruler input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.speed-ruler:has(:focus-visible) {
+  outline: 2px solid var(--sheet-accent);
+  outline-offset: -2px;
+}
+
+.speed-tick {
+  position: absolute;
+  top: 40px;
+  transform: translateX(-50%);
+  color: var(--sheet-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.speed-tick::before {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  width: 2px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: currentColor;
+  content: '';
+}
+
+.speed-tick[data-major='true']::before {
+  height: 23px;
+}
+
+.speed-tick[data-current='true']::before {
+  bottom: calc(100% + 5px);
+  width: 4px;
+  height: 35px;
+  border-radius: 2px;
+  background: var(--sheet-accent);
+}
+
+.speed-presets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.speed-presets button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: var(--sheet-soft);
+  color: var(--sheet-ink);
+  font-size: clamp(0.75rem, 3.6vw, 0.875rem);
+  font-weight: 650;
+}
+
+[data-theme='dark'] .speed-presets button {
+  background: #201e1c;
+}
+
+.action-sheet .speed-presets button[aria-pressed='true'] {
+  background: var(--sheet-tint);
+  color: var(--sheet-accent);
+}
+
+@media (hover: hover) {
+  .speed-presets button:hover {
+    color: var(--sheet-accent);
+  }
+}

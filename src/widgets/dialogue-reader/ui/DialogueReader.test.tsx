@@ -40,7 +40,10 @@ it('shows ruby and English behind their own switches', () => {
 it('has the sentence player, with the first line current', () => {
   const { container } = renderReader();
   const player = screen.getByRole('region', { name: t.readingPlayer });
-  expect(within(player).getByText(t.readingSentence(1, 2))).toBeTruthy();
+  expect(within(player).getByText('1 / 2')).toBeTruthy();
+  expect(
+    within(player).getByRole('slider').getAttribute('aria-valuetext'),
+  ).toBe(t.readingSentence(1, 2));
   const rows = container.querySelectorAll('.course-dialogue-row');
   expect(rows[0]!.getAttribute('aria-current')).toBe('true');
   expect(rows[1]!.getAttribute('aria-current')).toBeNull();
