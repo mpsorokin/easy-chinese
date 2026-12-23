@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { classSentences } from '@/entities/class-lesson/data/classSentences.ts';
-import { classExamples } from '@/entities/class-lesson/model/classExamples.ts';
 import {
   EXAMPLES_PER_WORD,
-  parseSentence,
-} from '@/entities/class-lesson/model/sentence.ts';
+  classExamples,
+} from '@/entities/class-lesson/model/classExamples.ts';
+import { parseSentence } from '@/entities/class-lesson/model/sentence.ts';
 import { classLessons } from '@/entities/class-lesson/model/classLessons.ts';
 import { classTranslationWords } from '@/entities/class-lesson/model/classTranslation.ts';
 
@@ -54,7 +54,7 @@ describe('the sentences of the class flashcards', () => {
     }
   });
 
-  it('give every word of every lesson three examples with the word marked', () => {
+  it('give every word of every lesson eight examples with the word marked', () => {
     const missing = lessonWords.flatMap(({ w, lesson }) => {
       const examples = classExamples(w, lesson);
       for (const { zh, marks } of examples) {

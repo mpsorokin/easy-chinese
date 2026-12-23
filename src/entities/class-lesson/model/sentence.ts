@@ -1,6 +1,5 @@
 // The lines of the flashcards' example sentences: "word word|pinyin|English". Apart from the
 // sentences of the classes themselves, so the stories can read their own without them.
-export const EXAMPLES_PER_WORD = 3;
 
 // `part`: it stands inside a longer class word.
 type SentenceWord = { w: string; start: number; part?: true };

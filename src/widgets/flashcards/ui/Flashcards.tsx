@@ -12,7 +12,7 @@ import { exampleRuby } from '@/entities/radical/index.ts';
 import { Meter, SpeakButton } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { shuffle } from '@/shared/lib/index.ts';
-import { reshuffled } from '@/widgets/flashcards/model/order.ts';
+import { drawExamples, reshuffled } from '@/widgets/flashcards/model/order.ts';
 import CharacterGrid from '@/widgets/flashcards/ui/CharacterGrid.tsx';
 import '@/widgets/flashcards/ui/flashcards.css';
 
@@ -71,7 +71,7 @@ function Sentence({
 
 // Sentences with the word, on the back of the card. Pinyin and English
 // stay hidden until their switch is pressed; give it a key per card so they hide again.
-function Examples({ card }: { card: Flashcard }) {
+function Examples({ examples }: { examples: readonly FlashcardExample[] }) {
   const [pinyin, setPinyin] = useState(false);
   const [english, setEnglish] = useState(false);
   return (
@@ -96,7 +96,7 @@ function Examples({ card }: { card: Flashcard }) {
         </button>
       </div>
       <ul role="list">
-        {card.examples.map((ex) => (
+        {examples.map((ex) => (
           <li key={ex.zh}>
             <span className="flashcard-example-text">
               <span
@@ -130,12 +130,15 @@ function Characters({ card }: { card: Flashcard }) {
 
 // A deck of flashcards in a random order, for a `radical-screen` page: the card, then
 // Previous, Flip, Next. `header` gets the deck's progress to show in the page's hero.
+// With `examplesShown` a card shows that many of its sentences, drawn anew for every round.
 // Practice only: nothing is written to progress.
 export default function Flashcards({
   cards: given,
+  examplesShown,
   header,
 }: {
   cards: readonly Flashcard[];
+  examplesShown?: number;
   header: (progress: ReactNode) => ReactNode;
 }) {
   // The deck as it was opened: `given` can change under it (a sync brings mistakes made or
@@ -143,6 +146,9 @@ export default function Flashcards({
   const [cards] = useState(given);
   // A new random order on every visit, and again after the last card.
   const [order, setOrder] = useState(() => shuffle(cards.map((_, i) => i)));
+  const [examples, setExamples] = useState(() =>
+    drawExamples(cards, examplesShown),
+  );
   const [index, setIndex] = useState(0);
   // 'new' is a card not turned yet: face up like 'front', but without the turning animation.
   const [side, setSide] = useState<'new' | 'front' | 'back'>('new');
@@ -168,6 +174,7 @@ export default function Flashcards({
   );
   const again = () => {
     setOrder((o) => reshuffled(o));
+    setExamples(drawExamples(cards, examplesShown));
     go(0);
   };
 
@@ -293,7 +300,9 @@ export default function Flashcards({
           >
             {pinyinShown ? t.flashcards.hidePinyin : t.flashcards.showPinyin}
           </button>
-          {flipped && <Examples key={card.zh} card={card} />}
+          {flipped && (
+            <Examples key={card.zh} examples={examples[order[index]!]!} />
+          )}
         </div>
         <div className="flashcards-actions">
           <button

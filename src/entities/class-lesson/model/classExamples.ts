@@ -3,12 +3,14 @@ import { classSentences } from '@/entities/class-lesson/data/classSentences.ts';
 import { classLessons } from '@/entities/class-lesson/model/classLessons.ts';
 import { classTranslationWords } from '@/entities/class-lesson/model/classTranslation.ts';
 import {
-  EXAMPLES_PER_WORD,
   exampleOf,
   parseSentence,
   type ClassExample,
   type ClassSentence,
 } from '@/entities/class-lesson/model/sentence.ts';
+
+// How many sentences a word has to draw its card's from.
+export const EXAMPLES_PER_WORD = 8;
 
 function readSentences() {
   const taught = new Map<string, number>();
@@ -24,8 +26,8 @@ function readSentences() {
 // Parsed on first use: only the flashcards need them.
 let cached: ReturnType<typeof readSentences> | undefined;
 
-// Three sentences with the word: first those where it stands by itself (看电影 before 看书 for
-// 看), then those with the fewest words not taught by `lesson`.
+// The EXAMPLES_PER_WORD best sentences with the word: first those where it stands by itself
+// (看电影 before 看书 for 看), then those with the fewest words not taught by `lesson`.
 export function classExamples(word: string, lesson: number): ClassExample[] {
   const { sentences, taught } = (cached ??= readSentences());
   const unknown = ({ words }: ClassSentence) =>

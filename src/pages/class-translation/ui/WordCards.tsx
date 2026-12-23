@@ -16,12 +16,15 @@ export default function WordCards({
   parts,
   index,
   examples,
+  examplesShown,
 }: {
   name: string;
   back: { to: string; children: string };
   parts: readonly (readonly HskWord[])[];
   index: number;
   examples: (word: string) => ClassExample[];
+  // How many of them a card shows, at random; all by default.
+  examplesShown?: number;
 }) {
   const cards = (parts[index] ?? []).map((word) => ({
     zh: word.w,
@@ -33,6 +36,7 @@ export default function WordCards({
   return (
     <Flashcards
       cards={cards}
+      examplesShown={examplesShown}
       header={(progress) => (
         <ScreenHeader
           view="cards"

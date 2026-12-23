@@ -2,8 +2,9 @@
 // "words of the sentence | pinyin | English". Words are separated by spaces; '+' joins the
 // parts of a longer word when both are class words (不+是 is an example of 不是, 不 and 是).
 // Pinyin by syllable, with the spoken readings of 一 and 不 and neutral tones, as in the
-// radicals' examples. A word needs three sentences (classExamples.test.ts); of more, the
-// card takes those where it stands by itself, with the fewest words not taught yet.
+// radicals' examples. A word needs eight sentences (classExamples.test.ts); of more, the
+// eight where it stands by itself, with the fewest words not taught yet, are used. The card
+// shows a few of them at random.
 export const classSentences = `
 你 好 吗？|nǐ hǎo ma?|How are you?
 我 很 好，你 呢？|wǒ hěn hǎo, nǐ ne?|I am fine, and you?
@@ -780,4 +781,817 @@ export const classSentences = `
 你 会 骑 自行车 吗？|nǐ huì qí zì xíng chē ma?|Can you ride a bicycle?
 他 会 骑 马。|tā huì qí mǎ.|He can ride a horse.
 这 是 我 的 自行车。|zhè shì wǒ de zì xíng chē.|This is my bicycle.
+你好，你 好 吗？|nǐ hǎo, nǐ hǎo ma?|Hello, how are you?
+你好！我 很 好。|nǐ hǎo! wǒ hěn hǎo.|Hello! I am fine.
+你好，我 很 忙。|nǐ hǎo, wǒ hěn máng.|Hello, I am busy.
+你好，你 是 老师 吗？|nǐ hǎo, nǐ shì lǎo shī ma?|Hello, are you a teacher?
+你好，请 坐。|nǐ hǎo, qǐng zuò.|Hello, please sit down.
+她 很 好，你 呢？|tā hěn hǎo, nǐ ne?|She is fine, and you?
+他 很 忙，你们 呢？|tā hěn máng, nǐ men ne?|He is busy, and you?
+你 呢？你 好 吗？|nǐ ne? nǐ hǎo ma?|And you? How are you?
+我们 都 很 好，他们 呢？|wǒ men dōu hěn hǎo, tā men ne?|We are all fine, and they?
+它 好 吗？|tā hǎo ma?|Is it good?
+它 也 很 好。|tā yě hěn hǎo.|It is good too.
+它 不 好。|tā bù hǎo.|It is not good.
+它 很 小。|tā hěn xiǎo.|It is small.
+它 要 喝 水 吗？|tā yào hē shuǐ ma?|Does it want to drink water?
+她们 好 吗？|tā men hǎo ma?|How are they?
+她们 也 很 好。|tā men yě hěn hǎo.|They are fine too.
+她们 忙 吗？|tā men máng ma?|Are they busy?
+她们 都 很 忙。|tā men dōu hěn máng.|They are all busy.
+我 很 好，她们 呢？|wǒ hěn hǎo, tā men ne?|I am fine, and they?
+它们 好 吗？|tā men hǎo ma?|Are they good?
+它们 也 很 好。|tā men yě hěn hǎo.|They are good too.
+它们 都 很 好。|tā men dōu hěn hǎo.|They are all good.
+它们 要 喝 水。|tā men yào hē shuǐ.|They want to drink water.
+它们 不 大。|tā men bú dà.|They are not big.
+我 没有 男+朋友。|wǒ méi yǒu nán péng you.|I do not have a boyfriend.
+他 是 我 男+朋友。|tā shì wǒ nán péng you.|He is my boyfriend.
+你 有 男+朋友 吗？|nǐ yǒu nán péng you ma?|Do you have a boyfriend?
+你们 是 哪 国 人？|nǐ men shì nǎ guó rén?|What country are you all from?
+陈 老师 是 哪 国 人？|chén lǎo shī shì nǎ guó rén?|What country is Teacher Chen from?
+这 位 医生 是 哪 国 人？|zhè wèi yī shēng shì nǎ guó rén?|What country is this doctor from?
+他们 都 是 哪 国 人？|tā men dōu shì nǎ guó rén?|What countries are they all from?
+这 是 哪 国 的 咖啡？|zhè shì nǎ guó de kā fēi?|What country is this coffee from?
+我 妈妈 也 学 外语。|wǒ mā ma yě xué wài yǔ.|My mom studies a foreign language too.
+她 不 学 外语。|tā bù xué wài yǔ.|She does not study a foreign language.
+他 要 学 外语。|tā yào xué wài yǔ.|He wants to study a foreign language.
+谁 是 外语 老师？|shéi shì wài yǔ lǎo shī?|Who is the foreign language teacher?
+外婆 不 忙。|wài pó bù máng.|Grandma is not busy.
+外婆 要 喝 水。|wài pó yào hē shuǐ.|Grandma wants to drink water.
+我 外婆 也 是 医生。|wǒ wài pó yě shì yī shēng.|My grandmother is a doctor too.
+奶奶 和 外婆 都 很 好。|nǎi nai hé wài pó dōu hěn hǎo.|Both of my grandmothers are well.
+工人 要 喝 水。|gōng rén yào hē shuǐ.|The worker wants to drink water.
+我 弟弟 也 是 工人。|wǒ dì di yě shì gōng rén.|My younger brother is a worker too.
+谁 是 工人？|shéi shì gōng rén?|Who is a worker?
+那 个 工人 是 我 朋友。|nà gè gōng rén shì wǒ péng you.|That worker is my friend.
+你 爸爸 是 工人 吗？|nǐ bà ba shì gōng rén ma?|Is your dad a worker?
+他 也 是 商人。|tā yě shì shāng rén.|He is a businessman too.
+您 是 商人 吗？|nín shì shāng rén ma?|Are you a businessman?
+我 不+是 商人。|wǒ bú shì shāng rén.|I am not a businessman.
+商人 要 喝 咖啡。|shāng rén yào hē kā fēi.|The businessman wants to drink coffee.
+他们 都 是 商人。|tā men dōu shì shāng rén.|They are all businessmen.
+律师 都 很 忙。|lǜ shī dōu hěn máng.|Lawyers are all busy.
+我 朋友 也 是 律师。|wǒ péng you yě shì lǜ shī.|My friend is a lawyer too.
+陈 律师 喝 咖啡。|chén lǜ shī hē kā fēi.|Lawyer Chen drinks coffee.
+谁 是 律师？|shéi shì lǜ shī?|Who is a lawyer?
+您 是 干部 吗？|nín shì gàn bù ma?|Are you an official?
+她 不+是 干部。|tā bú shì gàn bù.|She is not an official.
+我 奶奶 是 干部。|wǒ nǎi nai shì gàn bù.|My grandmother is an official.
+那 个 人 是 干部。|nà gè rén shì gàn bù.|That person is an official.
+他们 都 是 干部。|tā men dōu shì gàn bù.|They are all officials.
+您 是 厂长 吗？|nín shì chǎng zhǎng ma?|Are you the factory director?
+他 不+是 厂长。|tā bú shì chǎng zhǎng.|He is not the factory director.
+厂长 要 喝 咖啡。|chǎng zhǎng yào hē kā fēi.|The factory director wants to drink coffee.
+陈 厂长 很 好。|chén chǎng zhǎng hěn hǎo.|Director Chen is very good.
+那 是 我们 的 厂长。|nà shì wǒ men de chǎng zhǎng.|That is our factory director.
+我 不+是 农民。|wǒ bú shì nóng mín.|I am not a farmer.
+她 爸爸 也 是 农民。|tā bà ba yě shì nóng mín.|Her dad is a farmer too.
+谁 是 农民？|shéi shì nóng mín?|Who is a farmer?
+那 个 农民 很 忙。|nà gè nóng mín hěn máng.|That farmer is busy.
+农民 要 喝 水。|nóng mín yào hē shuǐ.|The farmer wants to drink water.
+陈 老师 是 中国+人。|chén lǎo shī shì zhōng guó rén.|Teacher Chen is Chinese.
+我 不+是 中国+人。|wǒ bú shì zhōng guó rén.|I am not Chinese.
+谁 是 中国+人？|shéi shì zhōng guó rén?|Who is Chinese?
+我 妈妈 也 是 中国+人。|wǒ mā ma yě shì zhōng guó rén.|My mom is Chinese too.
+中国+人 爱 喝 茶。|zhōng guó rén ài hē chá.|The Chinese love drinking tea.
+你 是 英国+人 吗？|nǐ shì yīng guó rén ma?|Are you British?
+那 个 英国+人 是 律师。|nà gè yīng guó rén shì lǜ shī.|That Briton is a lawyer.
+他们 都 是 英国+人。|tā men dōu shì yīng guó rén.|They are all British.
+我 朋友 也 是 英国+人。|wǒ péng you yě shì yīng guó rén.|My friend is British too.
+我 男+朋友 是 英国+人。|wǒ nán péng you shì yīng guó rén.|My boyfriend is British.
+他 不+是 德国+人。|tā bú shì dé guó rén.|He is not German.
+我 爸爸 是 德国+人。|wǒ bà ba shì dé guó rén.|My dad is German.
+她 也 是 德国+人。|tā yě shì dé guó rén.|She is German too.
+谁 是 德国+人？|shéi shì dé guó rén?|Who is German?
+那 个 商人 是 德国+人。|nà gè shāng rén shì dé guó rén.|That businessman is German.
+你 是 美国+人 吗？|nǐ shì měi guó rén ma?|Are you American?
+我 也 是 美国+人。|wǒ yě shì měi guó rén.|I am American too.
+那 个 美国+人 是 商人。|nà gè měi guó rén shì shāng rén.|That American is a businessman.
+我们 老师 是 美国+人。|wǒ men lǎo shī shì měi guó rén.|Our teacher is American.
+他们 都 是 美国+人。|tā men dōu shì měi guó rén.|They are all American.
+我 朋友 是 法国+人。|wǒ péng you shì fǎ guó rén.|My friend is French.
+他 不+是 法国+人。|tā bú shì fǎ guó rén.|He is not French.
+那 个 法国+人 是 谁？|nà gè fǎ guó rén shì shéi?|Who is that French person?
+我们 都 是 法国+人。|wǒ men dōu shì fǎ guó rén.|We are all French.
+你 是 俄国+人 吗？|nǐ shì é guó rén ma?|Are you Russian?
+她 不+是 俄国+人。|tā bú shì é guó rén.|She is not Russian.
+他们 都 是 俄国+人。|tā men dōu shì é guó rén.|They are all Russian.
+我 朋友 也 是 俄国+人。|wǒ péng you yě shì é guó rén.|My friend is Russian too.
+那 个 俄国+人 是 医生。|nà gè é guó rén shì yī shēng.|That Russian is a doctor.
+我 是 俄罗斯+人。|wǒ shì é luó sī rén.|I am Russian.
+他 爸爸 是 俄罗斯+人。|tā bà ba shì é luó sī rén.|His dad is Russian.
+他们 都 是 俄罗斯+人。|tā men dōu shì é luó sī rén.|They are all Russian.
+我 不+是 俄罗斯+人。|wǒ bú shì é luó sī rén.|I am not Russian.
+那 个 俄罗斯+人 要 咖啡。|nà gè é luó sī rén yào kā fēi.|That Russian wants coffee.
+你 是 日本+人 吗？|nǐ shì rì běn rén ma?|Are you Japanese?
+她 妈妈 是 日本+人。|tā mā ma shì rì běn rén.|Her mom is Japanese.
+那 个 日本+人 是 商人。|nà gè rì běn rén shì shāng rén.|That Japanese person is a businessman.
+他们 也 是 日本+人。|tā men yě shì rì běn rén.|They are Japanese too.
+谁 是 日本+人？|shéi shì rì běn rén?|Who is Japanese?
+你 是 乌克兰+人 吗？|nǐ shì wū kè lán rén ma?|Are you Ukrainian?
+他 不+是 乌克兰+人。|tā bú shì wū kè lán rén.|He is not Ukrainian.
+我 外婆 也 是 乌克兰+人。|wǒ wài pó yě shì wū kè lán rén.|My grandmother is Ukrainian too.
+那 个 医生 是 乌克兰+人。|nà gè yī shēng shì wū kè lán rén.|That doctor is Ukrainian.
+谁 是 乌克兰+人？|shéi shì wū kè lán rén?|Who is Ukrainian?
+你 同屋 叫 什么？|nǐ tóng wū jiào shén me?|What is your roommate called?
+我 同屋 也 是 留学生。|wǒ tóng wū yě shì liú xué shēng.|My roommate is an international student too.
+我 有 两 个 同屋。|wǒ yǒu liǎng gè tóng wū.|I have two roommates.
+你 同屋 在 哪儿？|nǐ tóng wū zài nǎ ér?|Where is your roommate?
+你 是 留学生 吗？|nǐ shì liú xué shēng ma?|Are you an international student?
+我们 都 是 留学生。|wǒ men dōu shì liú xué shēng.|We are all international students.
+留学生 宿舍 在 那儿。|liú xué shēng sù shè zài nà ér.|The international students' dormitory is over there.
+那 个 留学生 叫 什么 名字？|nà gè liú xué shēng jiào shén me míng zi?|What is that international student's name?
+我 同屋 会 说 日语。|wǒ tóng wū huì shuō rì yǔ.|My roommate can speak Japanese.
+日语 老师 在 学校。|rì yǔ lǎo shī zài xué xiào.|The Japanese teacher is at school.
+这 本 日语 词典 是 谁 的？|zhè běn rì yǔ cí diǎn shì shéi de?|Whose Japanese dictionary is this?
+他 在 宿舍 学 日语。|tā zài sù shè xué rì yǔ.|He is studying Japanese in the dormitory.
+你 学 英语 吗？|nǐ xué yīng yǔ ma?|Do you study English?
+我 的 英语 书 在 哪儿？|wǒ de yīng yǔ shū zài nǎ ér?|Where is my English book?
+英语 老师 在 图书馆。|yīng yǔ lǎo shī zài tú shū guǎn.|The English teacher is in the library.
+那 本 英语 杂志 是 我 的。|nà běn yīng yǔ zá zhì shì wǒ de.|That English magazine is mine.
+他 不 会 说 英语。|tā bú huì shuō yīng yǔ.|He cannot speak English.
+你 会 说 法语 吗？|nǐ huì shuō fǎ yǔ ma?|Can you speak French?
+法语 词典 在 宿舍。|fǎ yǔ cí diǎn zài sù shè.|The French dictionary is in the dormitory.
+我 不 学 法语，我 学 汉语。|wǒ bù xué fǎ yǔ, wǒ xué hàn yǔ.|I do not study French, I study Chinese.
+谁 是 你 的 法语 老师？|shéi shì nǐ de fǎ yǔ lǎo shī?|Who is your French teacher?
+这 本 法语 书 很 好。|zhè běn fǎ yǔ shū hěn hǎo.|This French book is good.
+我 同学 也 学 韩语。|wǒ tóng xué yě xué hán yǔ.|My classmate studies Korean too.
+这 是 韩语 杂志 吗？|zhè shì hán yǔ zá zhì ma?|Is this a Korean magazine?
+他 不 会 说 韩语。|tā bú huì shuō hán yǔ.|He cannot speak Korean.
+韩语 词典 在 图书馆。|hán yǔ cí diǎn zài tú shū guǎn.|The Korean dictionary is in the library.
+这 个 用 韩语 叫 什么？|zhè gè yòng hán yǔ jiào shén me?|What is this called in Korean?
+你 的 课本 在 这儿。|nǐ de kè běn zài zhè ér.|Your textbook is here.
+这 本 课本 是 我 同屋 的。|zhè běn kè běn shì wǒ tóng wū de.|This textbook is my roommate's.
+对不起，我 没有 课本。|duì bu qǐ, wǒ méi yǒu kè běn.|Sorry, I do not have a textbook.
+图书馆 有 什么 杂志？|tú shū guǎn yǒu shén me zá zhì?|What magazines does the library have?
+你 的 杂志 在 左边。|nǐ de zá zhì zài zuǒ bian.|Your magazine is on the left.
+你 听 什么 音乐？|nǐ tīng shén me yīn yuè?|What music do you listen to?
+这 就是 我 的 书。|zhè jiù shì wǒ de shū.|This is exactly my book.
+他 就是 我 同屋。|tā jiù shì wǒ tóng wū.|He is the one who is my roommate.
+那 就是 教学+楼。|nà jiù shì jiào xué lóu.|That is the teaching building right there.
+我 就是 陈 老师。|wǒ jiù shì chén lǎo shī.|I am Teacher Chen.
+你 的 书包 在 那儿。|nǐ de shū bāo zài nà ér.|Your schoolbag is over there.
+教学+楼 在 左边。|jiào xué lóu zài zuǒ bian.|The teaching building is on the left.
+我 不 知道 教学+楼 在 哪儿。|wǒ bù zhī dào jiào xué lóu zài nǎ ér.|I do not know where the teaching building is.
+教学+楼 的 右边 是 图书馆。|jiào xué lóu de yòu bian shì tú shū guǎn.|To the right of the teaching building is the library.
+图书馆 在 宿舍 的 北边。|tú shū guǎn zài sù shè de běi bian.|The library is to the north of the dormitory.
+北边 是 什么 楼？|běi bian shì shén me lóu?|What building is on the north side?
+教学+楼 不 在 北边。|jiào xué lóu bú zài běi bian.|The teaching building is not on the north side.
+我们 学校 在 北边。|wǒ men xué xiào zài běi bian.|Our school is on the north side.
+左边 的 楼 是 宿舍。|zuǒ bian de lóu shì sù shè.|The building on the left is the dormitory.
+左边 那 个 人 是 谁？|zuǒ bian nà gè rén shì shéi?|Who is that person on the left?
+右边 是 什么？|yòu bian shì shén me?|What is on the right?
+右边 的 同学 叫 什么？|yòu bian de tóng xué jiào shén me?|What is the classmate on the right called?
+请问，宿舍 在 哪儿？|qǐng wèn, sù shè zài nǎ ér?|Excuse me, where is the dormitory?
+请问，您 是 医生 吗？|qǐng wèn, nín shì yī shēng ma?|Excuse me, are you a doctor?
+请问，这 是 教学+楼 吗？|qǐng wèn, zhè shì jiào xué lóu ma?|Excuse me, is this the teaching building?
+请问，这 是 谁 的 书？|qǐng wèn, zhè shì shéi de shū?|Excuse me, whose book is this?
+对不起，老师 不 在。|duì bu qǐ, lǎo shī bú zài.|Sorry, the teacher is not here.
+对不起，我 不+是 老师。|duì bu qǐ, wǒ bú shì lǎo shī.|Sorry, I am not a teacher.
+没关系，我 有 词典。|méi guān xi, wǒ yǒu cí diǎn.|It is all right, I have a dictionary.
+没关系，我 在 这儿 休息。|méi guān xi, wǒ zài zhè ér xiū xi.|It is all right, I will rest here.
+没关系，我们 都 不 忙。|méi guān xi, wǒ men dōu bù máng.|It does not matter, none of us is busy.
+没关系，我 不 累。|méi guān xi, wǒ bú lèi.|It is all right, I am not tired.
+不用谢，休息 吧。|bú yòng xiè, xiū xi ba.|You are welcome, have a rest.
+不用谢，这 是 你 的 书。|bú yòng xiè, zhè shì nǐ de shū.|You are welcome, this is your book.
+不用谢，我 也 要 去 图书馆。|bú yòng xiè, wǒ yě yào qù tú shū guǎn.|You are welcome, I am going to the library too.
+不用谢，我 不 累。|bú yòng xiè, wǒ bú lèi.|You are welcome, I am not tired.
+不用谢，我们 是 朋友。|bú yòng xiè, wǒ men shì péng you.|You are welcome, we are friends.
+你 不用 去 图书馆。|nǐ bú yòng qù tú shū guǎn.|You do not need to go to the library.
+不用，我 有 词典。|bú yòng, wǒ yǒu cí diǎn.|No need, I have a dictionary.
+我们 不用 学 英语。|wǒ men bú yòng xué yīng yǔ.|We do not need to study English.
+不用，谢谢！|bú yòng, xiè xie!|No need, thank you!
+你 不用 知道。|nǐ bú yòng zhī dào.|You do not need to know.
+请问，哪边 是 北？|qǐng wèn, nǎ biān shì běi?|Excuse me, which way is north?
+南 在 哪儿？|nán zài nǎ ér?|Where is south?
+东 在 哪儿？|dōng zài nǎ ér?|Where is east?
+西 在 哪儿？|xī zài nǎ ér?|Where is west?
+你 知道 哪边 是 东 吗？|nǐ zhī dào nǎ biān shì dōng ma?|Do you know which way is east?
+你 知道 哪边 是 西 吗？|nǐ zhī dào nǎ biān shì xī ma?|Do you know which way is west?
+我 不 知道 哪边 是 南。|wǒ bù zhī dào nǎ biān shì nán.|I do not know which way is south.
+北 在 左边，南 在 右边。|běi zài zuǒ bian, nán zài yòu bian.|North is on the left, south is on the right.
+东 在 左边，西 在 右边。|dōng zài zuǒ bian, xī zài yòu bian.|East is on the left, west is on the right.
+不要 往 东 走，往 北 走。|bú yào wǎng dōng zǒu, wǎng běi zǒu.|Do not go east, go north.
+学校 在 南，宿舍 在 北。|xué xiào zài nán, sù shè zài běi.|The school is in the south, the dormitory is in the north.
+请 往 西 走。|qǐng wǎng xī zǒu.|Please go west.
+请 往 东 走。|qǐng wǎng dōng zǒu.|Please go east.
+请 往 南 走。|qǐng wǎng nán zǒu.|Please go south.
+这 是 西，不+是 东。|zhè shì xī, bú shì dōng.|This is west, not east.
+宿舍 在 图书馆 的 东北。|sù shè zài tú shū guǎn de dōng běi.|The dormitory is to the northeast of the library.
+我 同学 是 东北 人。|wǒ tóng xué shì dōng běi rén.|My classmate is from the Northeast.
+他 在 东北 学习。|tā zài dōng běi xué xí.|He studies in the Northeast.
+我 没 去过 东北。|wǒ méi qù guo dōng běi.|I have not been to the Northeast.
+教学+楼 在 东北，不 在 西北。|jiào xué lóu zài dōng běi, bú zài xī běi.|The teaching building is in the northeast, not in the northwest.
+教学+楼 在 图书馆 的 东南。|jiào xué lóu zài tú shū guǎn de dōng nán.|The teaching building is to the southeast of the library.
+他 住 在 中国 东南。|tā zhù zài zhōng guó dōng nán.|He lives in the southeast of China.
+东南 是 宿舍。|dōng nán shì sù shè.|In the southeast is the dormitory.
+图书馆 在 东南 还是 西南？|tú shū guǎn zài dōng nán hái shi xī nán?|Is the library in the southeast or in the southwest?
+西北 的 冬天 很 冷。|xī běi de dōng tiān hěn lěng.|Winters in the Northwest are cold.
+宿舍 在 图书馆 的 西北。|sù shè zài tú shū guǎn de xī běi.|The dormitory is to the northwest of the library.
+我 想 去 西北 玩。|wǒ xiǎng qù xī běi wán.|I want to go to the Northwest for fun.
+他 不+是 西北 人。|tā bú shì xī běi rén.|He is not from the Northwest.
+公园 在 学校 的 西南。|gōng yuán zài xué xiào de xī nán.|The park is to the southwest of the school.
+我 朋友 在 西南 工作。|wǒ péng you zài xī nán gōng zuò.|My friend works in the Southwest.
+你 去过 西南 吗？|nǐ qù guo xī nán ma?|Have you been to the Southwest?
+宿舍 不 在 西南。|sù shè bú zài xī nán.|The dormitory is not in the southwest.
+这儿 不 卖 书。|zhè ér bú mài shū.|They do not sell books here.
+他们 卖 笔 吗？|tā men mài bǐ ma?|Do they sell pens?
+服务员，这儿 卖 什么？|fú wù yuán, zhè ér mài shén me?|Waiter, what do you sell here?
+图书馆 在 哪里？|tú shū guǎn zài nǎ lǐ?|Where is the library?
+那 个 服务员 在 哪里？|nà gè fú wù yuán zài nǎ lǐ?|Where is that waiter?
+这 不+是 我 的 笔。|zhè bú shì wǒ de bǐ.|This is not my pen.
+你 喜欢 哪 支 笔？|nǐ xǐ huan nǎ zhī bǐ?|Which pen do you like?
+他 的 职业 是 医生。|tā de zhí yè shì yī shēng.|His profession is doctor.
+我 不 喜欢 这 个 职业。|wǒ bù xǐ huan zhè gè zhí yè.|I do not like this profession.
+你 喜欢 什么 职业？|nǐ xǐ huan shén me zhí yè?|What profession do you like?
+护士 是 很 好 的 职业。|hù shi shì hěn hǎo de zhí yè.|Nursing is a good profession.
+演员 这 个 职业 很 累。|yǎn yuán zhè gè zhí yè hěn lèi.|Acting is a tiring profession.
+那 个 护士 叫 什么 名字？|nà gè hù shi jiào shén me míng zi?|What is that nurse's name?
+护士 在 工作。|hù shi zài gōng zuò.|The nurse is working.
+我 奶奶 以前 是 护士。|wǒ nǎi nai yǐ qián shì hù shi.|My grandmother used to be a nurse.
+你 是 护士 还是 医生？|nǐ shì hù shi hái shi yī shēng?|Are you a nurse or a doctor?
+陈 大夫 在 哪里 工作？|chén dài fu zài nǎ lǐ gōng zuò?|Where does Doctor Chen work?
+大夫，我 爸爸 好 吗？|dài fu, wǒ bà ba hǎo ma?|Doctor, is my dad all right?
+这 位 大夫 很 好。|zhè wèi dài fu hěn hǎo.|This doctor is very good.
+我 哥哥 也 是 大夫。|wǒ gē ge yě shì dài fu.|My older brother is a doctor too.
+大夫 很 忙，也 很 累。|dài fu hěn máng, yě hěn lèi.|The doctor is busy and tired too.
+我 爸爸 是 军人。|wǒ bà ba shì jūn rén.|My dad is a soldier.
+那 个 军人 叫 什么 名字？|nà gè jūn rén jiào shén me míng zi?|What is that soldier's name?
+他 不+是 军人。|tā bú shì jūn rén.|He is not a soldier.
+军人 住 在 哪里？|jūn rén zhù zài nǎ lǐ?|Where do the soldiers live?
+弟弟 想 做 军人。|dì di xiǎng zuò jūn rén.|My younger brother wants to be a soldier.
+他 是 飞行员 吗？|tā shì fēi xíng yuán ma?|Is he a pilot?
+飞行员 的 工作 很 累。|fēi xíng yuán de gōng zuò hěn lèi.|A pilot's work is tiring.
+她 男+朋友 也 是 飞行员。|tā nán péng you yě shì fēi xíng yuán.|Her boyfriend is a pilot too.
+那 个 飞行员 喜欢 喝 咖啡。|nà gè fēi xíng yuán xǐ huan hē kā fēi.|That pilot likes drinking coffee.
+这 个 飞行员 住 在 美国。|zhè gè fēi xíng yuán zhù zài měi guó.|This pilot lives in the United States.
+我 朋友 想 做 演员。|wǒ péng you xiǎng zuò yǎn yuán.|My friend wants to be an actor.
+他 是 演员，也 是 音乐家。|tā shì yǎn yuán, yě shì yīn yuè jiā.|He is an actor and a musician too.
+这 个 演员 没有 工作。|zhè gè yǎn yuán méi yǒu gōng zuò.|This actor does not have a job.
+她 是 明星 吗？|tā shì míng xīng ma?|Is she a star?
+那 个 明星 住 在 哪里？|nà gè míng xīng zhù zài nǎ lǐ?|Where does that star live?
+我 不 认识 这 个 明星。|wǒ bú rèn shi zhè gè míng xīng.|I do not know this star.
+妹妹 想 做 明星。|mèi mei xiǎng zuò míng xīng.|My younger sister wants to be a star.
+大家 都 爱 这 个 明星。|dà jiā dōu ài zhè gè míng xīng.|Everyone loves this star.
+你 喜欢 哪 个 音乐家？|nǐ xǐ huan nǎ gè yīn yuè jiā?|Which musician do you like?
+这 位 音乐家 住 在 法国。|zhè wèi yīn yuè jiā zhù zài fǎ guó.|This musician lives in France.
+我 同屋 是 音乐家。|wǒ tóng wū shì yīn yuè jiā.|My roommate is a musician.
+他 不+是 音乐家，他 是 演员。|tā bú shì yīn yuè jiā, tā shì yǎn yuán.|He is not a musician, he is an actor.
+农夫 在 工作。|nóng fū zài gōng zuò.|The farmer is working.
+他 爷爷 是 农夫。|tā yé ye shì nóng fū.|His grandfather is a farmer.
+农夫 有 两 只 狗。|nóng fū yǒu liǎng zhī gǒu.|The farmer has two dogs.
+那 个 农夫 没有 车。|nà gè nóng fū méi yǒu chē.|That farmer does not have a car.
+农夫 喜欢 他 的 工作。|nóng fū xǐ huan tā de gōng zuò.|The farmer likes his work.
+服务员，我 要 一 杯 茶。|fú wù yuán, wǒ yào yì bēi chá.|Waiter, I would like a cup of tea.
+我 弟弟 在 餐厅 做 服务员。|wǒ dì di zài cān tīng zuò fú wù yuán.|My younger brother works as a waiter in a restaurant.
+这儿 没有 服务员。|zhè ér méi yǒu fú wù yuán.|There are no waiters here.
+你 认识 那 个 拳击手 吗？|nǐ rèn shi nà gè quán jī shǒu ma?|Do you know that boxer?
+我 哥哥 喜欢 这 个 拳击手。|wǒ gē ge xǐ huan zhè gè quán jī shǒu.|My older brother likes this boxer.
+她 男+朋友 是 拳击手。|tā nán péng you shì quán jī shǒu.|Her boyfriend is a boxer.
+拳击手 在 休息。|quán jī shǒu zài xiū xi.|The boxer is resting.
+他 想 做 拳击手。|tā xiǎng zuò quán jī shǒu.|He wants to be a boxer.
+我们 的 厨师 很 好。|wǒ men de chú shī hěn hǎo.|Our cook is very good.
+厨师 的 工作 很 累。|chú shī de gōng zuò hěn lèi.|A cook's work is tiring.
+你 想 做 厨师 吗？|nǐ xiǎng zuò chú shī ma?|Do you want to be a chef?
+这 位 厨师 叫 什么 名字？|zhè wèi chú shī jiào shén me míng zi?|What is this chef's name?
+厨师 去 买 水果 了。|chú shī qù mǎi shuǐ guǒ le.|The cook has gone to buy fruit.
+我 不 认识 那 位 先生。|wǒ bú rèn shi nà wèi xiān sheng.|I do not know that gentleman.
+你们 认识 吗？|nǐ men rèn shi ma?|Do you know each other?
+我 很 高兴 认识 您。|wǒ hěn gāo xìng rèn shi nín.|I am very glad to meet you.
+爸爸 今天 不 高兴。|bà ba jīn tiān bù gāo xìng.|Dad is not happy today.
+你 为什么 不 高兴？|nǐ wèi shén me bù gāo xìng?|Why are you unhappy?
+她 收到 花，很 高兴。|tā shōu dào huā, hěn gāo xìng.|She received flowers and is happy.
+见到 你 很 高兴。|jiàn dào nǐ hěn gāo xìng.|I am glad to see you.
+我 来 介绍 一下。|wǒ lái jiè shào yí xià.|Let me introduce you.
+你 给 我们 介绍 一下 吧。|nǐ gěi wǒ men jiè shào yí xià ba.|Introduce us, please.
+他 介绍 他 的 学校。|tā jiè shào tā de xué xiào.|He introduces his school.
+朋友 介绍 我 来 这儿 工作。|péng you jiè shào wǒ lái zhè ér gōng zuò.|A friend recommended me for work here.
+请问 您 贵姓？|qǐng wèn nín guì xìng?|May I ask your surname?
+老师，您 贵姓？|lǎo shī, nín guì xìng?|What is your surname, teacher?
+您 贵姓？您 是 记者 吗？|nín guì xìng? nín shì jì zhě ma?|What is your surname? Are you a journalist?
+大夫，您 贵姓？|dài fu, nín guì xìng?|What is your surname, doctor?
+我 姓 陈，你 呢？|wǒ xìng chén, nǐ ne?|My surname is Chen, and yours?
+他 不 姓 王。|tā bú xìng wáng.|His surname is not Wang.
+那 个 记者 姓 什么？|nà gè jì zhě xìng shén me?|What is that journalist's surname?
+你 男+朋友 姓 什么？|nǐ nán péng you xìng shén me?|What is your boyfriend's surname?
+先生，请 进。|xiān sheng, qǐng jìn.|Please come in, sir.
+王 先生 是 律师。|wáng xiān sheng shì lǜ shī.|Mr. Wang is a lawyer.
+先生，您 要 喝 什么？|xiān sheng, nín yào hē shén me?|Sir, what would you like to drink?
+那 位 先生 姓 王。|nà wèi xiān sheng xìng wáng.|That gentleman's surname is Wang.
+他 是 有名 的 记者。|tā shì yǒu míng de jì zhě.|He is a famous journalist.
+记者 每天 都 很 忙。|jì zhě měi tiān dōu hěn máng.|Journalists are busy every day.
+记者 在 外面 等 您。|jì zhě zài wài miàn děng nín.|The journalist is waiting for you outside.
+我 可以 问 你 吗？|wǒ kě yǐ wèn nǐ ma?|May I ask you?
+你 去 问 妈妈 吧。|nǐ qù wèn mā ma ba.|Go and ask Mom.
+他 问 我 几 点 上课。|tā wèn wǒ jǐ diǎn shàng kè.|He asks me what time class starts.
+我 可以 进 你 的 宿舍 吗？|wǒ kě yǐ jìn nǐ de sù shè ma?|May I enter your dormitory room?
+他们 进 餐厅 了。|tā men jìn cān tīng le.|They went into the canteen.
+你 不 可以 进 厨房。|nǐ bù kě yǐ jìn chú fáng.|You may not go into the kitchen.
+妹妹 进 商店 了。|mèi mei jìn shāng diàn le.|My younger sister went into the shop.
+你们 都 进来 吧。|nǐ men dōu jìn lai ba.|Come in, all of you.
+谁 进来 了？|shéi jìn lai le?|Who came in?
+外面 冷，快 进来！|wài miàn lěng, kuài jìn lai!|It is cold outside, come in quickly!
+他 没 进来。|tā méi jìn lai.|He did not come in.
+学生 可以 进来 吗？|xué sheng kě yǐ jìn lai ma?|May the students come in?
+你 吃+饭 了 吗？|nǐ chī fàn le ma?|Have you eaten?
+你 喜欢 看+书 吗？|nǐ xǐ huan kàn shū ma?|Do you like reading?
+上午 她 在 宿舍 看+书。|shàng wǔ tā zài sù shè kàn shū.|In the morning she reads in the dormitory.
+昨天 天气 很 好。|zuó tiān tiān qì hěn hǎo.|The weather was good yesterday.
+昨天 你 做 什么 了？|zuó tiān nǐ zuò shén me le?|What did you do yesterday?
+我 昨天 没 去 学校。|wǒ zuó tiān méi qù xué xiào.|I did not go to school yesterday.
+昨天 上午 他 在 学校。|zuó tiān shàng wǔ tā zài xué xiào.|He was at school yesterday morning.
+昨天 是 我 的 生日。|zuó tiān shì wǒ de shēng rì.|Yesterday was my birthday.
+你 上午 有 时间 吗？|nǐ shàng wǔ yǒu shí jiān ma?|Do you have time in the morning?
+上午 我们 学 汉语。|shàng wǔ wǒ men xué hàn yǔ.|We study Chinese in the morning.
+明天 上午 他 来 吗？|míng tiān shàng wǔ tā lái ma?|Is he coming tomorrow morning?
+中午 我们 去 餐厅 吃+饭。|zhōng wǔ wǒ men qù cān tīng chī fàn.|At noon we go to the canteen to eat.
+今天 中午 我 没 休息。|jīn tiān zhōng wǔ wǒ méi xiū xi.|I did not rest at noon today.
+你们 中午 几 点 吃+饭？|nǐ men zhōng wǔ jǐ diǎn chī fàn?|What time do you eat at midday?
+明天 中午 见！|míng tiān zhōng wǔ jiàn!|See you at noon tomorrow!
+他 中午 在 学校 吃+饭。|tā zhōng wǔ zài xué xiào chī fàn.|He eats at school at noon.
+下午 我 没有 课。|xià wǔ wǒ méi yǒu kè.|I do not have classes in the afternoon.
+你 下午 来 我 宿舍 吧。|nǐ xià wǔ lái wǒ sù shè ba.|Come to my dormitory in the afternoon.
+今天 下午 他 很 忙。|jīn tiān xià wǔ tā hěn máng.|He is busy this afternoon.
+昨天 下午 下雨 了。|zuó tiān xià wǔ xià yǔ le.|It rained yesterday afternoon.
+你 会 说 几 种 语言？|nǐ huì shuō jǐ zhǒng yǔ yán?|How many languages can you speak?
+他 是 语言 老师。|tā shì yǔ yán lǎo shī.|He is a language teacher.
+学 语言 很 有意思。|xué yǔ yán hěn yǒu yì si.|Learning languages is interesting.
+你 喜欢 学习 语言 吗？|nǐ xǐ huan xué xí yǔ yán ma?|Do you like studying languages?
+这 是 什么 语言？|zhè shì shén me yǔ yán?|What language is this?
+我们 学院 很 大。|wǒ men xué yuàn hěn dà.|Our college is big.
+这 个 学院 有 多少 老师？|zhè gè xué yuàn yǒu duō shao lǎo shī?|How many teachers does this college have?
+语言 学院 在 哪儿？|yǔ yán xué yuàn zài nǎ ér?|Where is the language institute?
+他 在 音乐 学院 学习。|tā zài yīn yuè xué yuàn xué xí.|He studies at a music college.
+你 去过 加拿大 吗？|nǐ qù guo jiā ná dà ma?|Have you been to Canada?
+加拿大 的 冬天 很 冷。|jiā ná dà de dōng tiān hěn lěng.|Winters in Canada are cold.
+她 在 加拿大 学习。|tā zài jiā ná dà xué xí.|She studies in Canada.
+我 男+朋友 是 加拿大 人。|wǒ nán péng you shì jiā ná dà rén.|My boyfriend is Canadian.
+他们 从 加拿大 来。|tā men cóng jiā ná dà lái.|They come from Canada.
+那 个 女 学生 是 谁？|nà gè nǚ xué sheng shì shéi?|Who is that female student?
+我们 的 老师 是 女 的。|wǒ men de lǎo shī shì nǚ de.|Our teacher is a woman.
+这儿 有 两 个 女 服务员。|zhè ér yǒu liǎng gè nǚ fú wù yuán.|There are two waitresses here.
+他 有 女 朋友 吗？|tā yǒu nǚ péng you ma?|Does he have a girlfriend?
+我们 坐 这儿 吧。|wǒ men zuò zhè ér ba.|Let's sit here.
+谢谢 您，老师！|xiè xie nín, lǎo shī!|Thank you, teacher!
+谢谢，不用 了。|xiè xie, bú yòng le.|Thank you, there is no need.
+谢谢 大家！|xiè xie dà jiā!|Thank you, everyone!
+我 很 好，谢谢！|wǒ hěn hǎo, xiè xie!|I am fine, thank you!
+谢谢 你 的 礼物。|xiè xie nǐ de lǐ wù.|Thank you for your present.
+再见，谢谢 您！|zài jiàn, xiè xie nín!|Goodbye, thank you!
+陈 小姐，再见！|chén xiǎo jiě, zài jiàn!|Goodbye, Miss Chen!
+妈妈，再见！|mā ma, zài jiàn!|Goodbye, Mom!
+再见，下 个 星期 见！|zài jiàn, xià gè xīng qī jiàn!|Goodbye, see you next week!
+请 再 来！|qǐng zài lái!|Please come again!
+我们 明天 再 说 吧。|wǒ men míng tiān zài shuō ba.|Let's talk again tomorrow.
+再 喝 一 杯 茶 吧。|zài hē yì bēi chá ba.|Have another cup of tea.
+小姐，请 坐。|xiǎo jiě, qǐng zuò.|Please sit down, miss.
+王 小姐 在 吗？|wáng xiǎo jiě zài ma?|Is Miss Wang in?
+小姐，这 是 您 的 咖啡。|xiǎo jiě, zhè shì nín de kā fēi.|Miss, this is your coffee.
+这 位 小姐 姓 什么？|zhè wèi xiǎo jiě xìng shén me?|What is this young lady's surname?
+图书馆 在 三 层。|tú shū guǎn zài sān céng.|The library is on the third floor.
+你 住 几 层？|nǐ zhù jǐ céng?|Which floor do you live on?
+语言 学院 在 五 层。|yǔ yán xué yuàn zài wǔ céng.|The language institute is on the fifth floor.
+王 老师 住 八 号 楼。|wáng lǎo shī zhù bā hào lóu.|Teacher Wang lives in building number eight.
+请问，六 号 房间 在 哪儿？|qǐng wèn, liù hào fáng jiān zài nǎ ér?|Excuse me, where is room number six?
+太 晚 了，睡觉 吧。|tài wǎn le, shuì jiào ba.|It is too late, go to sleep.
+他 昨天 来 得 很 晚。|tā zuó tiān lái de hěn wǎn.|He came late yesterday.
+你 为什么 来 晚 了？|nǐ wèi shén me lái wǎn le?|Why are you late?
+今天 太 晚 了，明天 去 吧。|jīn tiān tài wǎn le, míng tiān qù ba.|It is too late today, go tomorrow.
+我 住 二 号 楼。|wǒ zhù èr hào lóu.|I live in building number two.
+二 层 有 商店。|èr céng yǒu shāng diàn.|There is a shop on the second floor.
+现在 十 二 点。|xiàn zài shí èr diǎn.|It is twelve o'clock now.
+四 号 楼 在 那儿。|sì hào lóu zài nà ér.|Building number four is over there.
+四 个 学生 在 图书馆。|sì gè xué sheng zài tú shū guǎn.|Four students are in the library.
+现在 四 点。|xiàn zài sì diǎn.|It is four o'clock now.
+他 有 五 本 词典。|tā yǒu wǔ běn cí diǎn.|He has five dictionaries.
+我 有 六 本 书。|wǒ yǒu liù běn shū.|I have six books.
+明天 六 点 见！|míng tiān liù diǎn jiàn!|See you at six tomorrow!
+他 住 在 六 层。|tā zhù zài liù céng.|He lives on the sixth floor.
+现在 七 点。|xiàn zài qī diǎn.|It is seven o'clock now.
+七 个 学生 在 学习 汉语。|qī gè xué sheng zài xué xí hàn yǔ.|Seven students are studying Chinese.
+宿舍 在 七 层。|sù shè zài qī céng.|The dormitory is on the seventh floor.
+我 早上 七 点 吃+饭。|wǒ zǎo shang qī diǎn chī fàn.|I eat at seven in the morning.
+妹妹 七 岁 了。|mèi mei qī suì le.|My younger sister is seven years old now.
+现在 八 点 了。|xiàn zài bā diǎn le.|It is eight o'clock already.
+这儿 有 八 张 桌子。|zhè ér yǒu bā zhāng zhuō zi.|There are eight tables here.
+餐厅 八 点 开 门。|cān tīng bā diǎn kāi mén.|The canteen opens at eight.
+弟弟 今年 八 岁。|dì di jīn nián bā suì.|My younger brother is eight years old this year.
+我 住 在 九 层。|wǒ zhù zài jiǔ céng.|I live on the ninth floor.
+现在 九 点。|xiàn zài jiǔ diǎn.|It is nine o'clock now.
+我们 有 九 个 老师。|wǒ men yǒu jiǔ gè lǎo shī.|We have nine teachers.
+商店 晚上 九 点 关 门。|shāng diàn wǎn shang jiǔ diǎn guān mén.|The shop closes at nine in the evening.
+这儿 有 十 本 书。|zhè ér yǒu shí běn shū.|There are ten books here.
+我 买 十 个 苹果。|wǒ mǎi shí gè píng guǒ.|I am buying ten apples.
+图书馆 十 点 开 门。|tú shū guǎn shí diǎn kāi mén.|The library opens at ten.
+我 妹妹 今年 十 岁。|wǒ mèi mei jīn nián shí suì.|My younger sister is ten years old this year.
+这 个 楼 有 一 百 个 房间。|zhè gè lóu yǒu yì bǎi gè fáng jiān.|This building has a hundred rooms.
+我 有 一 百 本 书。|wǒ yǒu yì bǎi běn shū.|I have a hundred books.
+这 件 衣服 三 百 块。|zhè jiàn yī fu sān bǎi kuài.|This piece of clothing costs three hundred yuan.
+我们 学院 有 四 百 个 留学生。|wǒ men xué yuàn yǒu sì bǎi gè liú xué shēng.|Our college has four hundred international students.
+他 住 三 零 二 号。|tā zhù sān líng èr hào.|He lives in number 302.
+我 的 房间 是 六 零 五 号。|wǒ de fáng jiān shì liù líng wǔ hào.|My room is number 605.
+外面 零 度，很 冷。|wài miàn líng dù, hěn lěng.|It is zero degrees outside, very cold.
+请问，四 零 八 号 在 哪儿？|qǐng wèn, sì líng bā hào zài nǎ ér?|Excuse me, where is number 408?
+我们 学院 有 一 百 零 八 个 学生。|wǒ men xué yuàn yǒu yì bǎi líng bā gè xué sheng.|Our college has one hundred and eight students.
+你 会 游泳 吗？|nǐ huì yóu yǒng ma?|Can you swim?
+夏天 我们 去 河边 游泳。|xià tiān wǒ men qù hé biān yóu yǒng.|In summer we go swimming by the river.
+你 看过 京剧 吗？|nǐ kàn guo jīng jù ma?|Have you seen Peking opera?
+我 不 喜欢 京剧。|wǒ bù xǐ huan jīng jù.|I do not like Peking opera.
+她 会 唱 京剧。|tā huì chàng jīng jù.|She can sing Peking opera.
+我们 周末 去 看 京剧 吧。|wǒ men zhōu mò qù kàn jīng jù ba.|Let's go to see Peking opera at the weekend.
+他 是 京剧 演员。|tā shì jīng jù yǎn yuán.|He is a Peking opera actor.
+爸爸 在 厨房 做+饭。|bà ba zài chú fáng zuò fàn.|Dad is cooking in the kitchen.
+我们 的 厨房 很 小。|wǒ men de chú fáng hěn xiǎo.|Our kitchen is small.
+厨房 里 有 什么？|chú fáng lǐ yǒu shén me?|What is there in the kitchen?
+猫 在 厨房 睡觉。|māo zài chú fáng shuì jiào.|The cat is sleeping in the kitchen.
+河边 有 很 多 花。|hé biān yǒu hěn duō huā.|There are many flowers by the river.
+周末 河边 人 很 多。|zhōu mò hé biān rén hěn duō.|There are many people by the river at the weekend.
+爷爷 喜欢 坐 在 河边。|yé ye xǐ huan zuò zài hé biān.|Grandpa likes sitting by the river.
+你 喜欢 爬山 吗？|nǐ xǐ huan pá shān ma?|Do you like hiking?
+爬山 很 累。|pá shān hěn lèi.|Climbing mountains is tiring.
+我们 明天 一起 去 爬山 吧。|wǒ men míng tiān yì qǐ qù pá shān ba.|Let's go hiking together tomorrow.
+天气 太 冷，我 不 想 爬山。|tiān qì tài lěng, wǒ bù xiǎng pá shān.|The weather is too cold, I do not want to go hiking.
+爬山 很 有意思，也 很 累。|pá shān hěn yǒu yì si, yě hěn lèi.|Hiking is interesting, and tiring too.
+你 想 唱 什么？|nǐ xiǎng chàng shén me?|What do you want to sing?
+我 唱，你 听。|wǒ chàng, nǐ tīng.|I sing, you listen.
+妈妈 看 着 我 笑。|mā ma kàn zhe wǒ xiào.|Mom looks at me and smiles.
+别 笑 了！|bié xiào le!|Stop laughing!
+爷爷 笑 了。|yé ye xiào le.|Grandpa smiled.
+你 为什么 笑？|nǐ wèi shén me xiào?|Why are you laughing?
+她 笑 得 很 开心。|tā xiào de hěn kāi xīn.|She is laughing happily.
+画画 很 有意思。|huà huà hěn yǒu yì si.|Drawing is interesting.
+我 不 会 画画。|wǒ bú huì huà huà.|I cannot draw.
+妹妹 在 房间 里 画画。|mèi mei zài fáng jiān lǐ huà huà.|My younger sister is drawing in her room.
+你 喜欢 画画 还是 唱+歌？|nǐ xǐ huan huà huà hái shi chàng gē?|Do you like drawing or singing?
+周末 我 在 公园 画画。|zhōu mò wǒ zài gōng yuán huà huà.|I paint in the park at the weekend.
+妈妈 生病 了，在 休息。|mā ma shēng bìng le, zài xiū xi.|Mom is ill and is resting.
+你 生病 了 吗？|nǐ shēng bìng le ma?|Are you ill?
+猫 生病 了。|māo shēng bìng le.|The cat is ill.
+老师 生病 了，今天 不 上课。|lǎo shī shēng bìng le, jīn tiān bú shàng kè.|The teacher is ill, there is no class today.
+他 昨天 生病 了。|tā zuó tiān shēng bìng le.|He fell ill yesterday.
+你 觉得 怎么样？|nǐ jué de zěn me yàng?|What do you think?
+我 觉得 很 累。|wǒ jué de hěn lèi.|I feel tired.
+妈妈 觉得 这 件 衣服 很 好看。|mā ma jué de zhè jiàn yī fu hěn hǎo kàn.|Mom thinks this piece of clothing is pretty.
+你 觉得 冷 吗？|nǐ jué de lěng ma?|Do you feel cold?
+他 觉得 游泳 很 有意思。|tā jué de yóu yǒng hěn yǒu yì si.|He thinks swimming is fun.
+这 个 苹果 怎么样？|zhè gè píng guǒ zěn me yàng?|How is this apple?
+他 的 汉语 怎么样？|tā de hàn yǔ zěn me yàng?|How is his Chinese?
+周末 去 爬山，怎么样？|zhōu mò qù pá shān, zěn me yàng?|How about going hiking at the weekend?
+你 爷爷 现在 怎么样？|nǐ yé ye xiàn zài zěn me yàng?|How is your grandfather now?
+你 今天 开心 吗？|nǐ jīn tiān kāi xīn ma?|Are you happy today?
+妹妹 玩 得 很 开心。|mèi mei wán de hěn kāi xīn.|My younger sister is having a great time.
+他 不 开心。|tā bù kāi xīn.|He is not happy.
+祝 你 每天 都 开心！|zhù nǐ měi tiān dōu kāi xīn!|I wish you happiness every day!
+你 的 名字 很 好听。|nǐ de míng zi hěn hǎo tīng.|Your name sounds nice.
+京剧 好听 吗？|jīng jù hǎo tīng ma?|Does Peking opera sound nice?
+爷爷 唱 得 很 好听。|yé ye chàng de hěn hǎo tīng.|Grandpa sings beautifully.
+这 个 音乐 真 好听！|zhè gè yīn yuè zhēn hǎo tīng!|This music is so pleasant to hear!
+这 件 衣服 好看 吗？|zhè jiàn yī fu hǎo kàn ma?|Is this piece of clothing pretty?
+你 的 衣服 真 好看！|nǐ de yī fu zhēn hǎo kàn!|Your clothes are so pretty!
+她 画 的 花 很 好看。|tā huà de huā hěn hǎo kàn.|The flowers she draws are pretty.
+你 妈妈 很 好看。|nǐ mā ma hěn hǎo kàn.|Your mom is good-looking.
+水果 都 很 甜。|shuǐ guǒ dōu hěn tián.|The fruit is all sweet.
+蛋糕 甜 吗？|dàn gāo tián ma?|Is the cake sweet?
+我 不 喜欢 甜 的 咖啡。|wǒ bù xǐ huan tián de kā fēi.|I do not like sweet coffee.
+今天 的 天 很 蓝。|jīn tiān de tiān hěn lán.|The sky is blue today.
+他 生病 三 天 了。|tā shēng bìng sān tiān le.|He has been ill for three days.
+明天 天气 怎么样？|míng tiān tiān qì zěn me yàng?|How will the weather be tomorrow?
+他 每天 工作 八 个 小时。|tā měi tiān gōng zuò bā gè xiǎo shí.|He works eight hours every day.
+我 睡 了 十 个 小时。|wǒ shuì le shí gè xiǎo shí.|I slept for ten hours.
+我们 玩 了 两 个 小时。|wǒ men wán le liǎng gè xiǎo shí.|We played for two hours.
+我 等 了 你 一 个 小时！|wǒ děng le nǐ yí gè xiǎo shí!|I waited an hour for you!
+一 天 有 二 十 四 个 小时。|yì tiān yǒu èr shí sì gè xiǎo shí.|A day has twenty-four hours.
+你 热 吗？|nǐ rè ma?|Are you hot?
+我 觉得 很 热。|wǒ jué de hěn rè.|I feel hot.
+热 茶 很 好喝。|rè chá hěn hǎo hē.|Hot tea is tasty.
+外面 太 热 了。|wài miàn tài rè le.|It is too hot outside.
+我 的 衣服 是 蓝 的。|wǒ de yī fu shì lán de.|My clothes are blue.
+白云 真 好看！|bái yún zhēn hǎo kàn!|The white clouds are so pretty!
+你 看，白云 很 大！|nǐ kàn, bái yún hěn dà!|Look, the white cloud is big!
+妹妹 画 了 三 朵 白云。|mèi mei huà le sān duǒ bái yún.|My younger sister drew three white clouds.
+河边 的 天 很 蓝，白云 很 多。|hé biān de tiān hěn lán, bái yún hěn duō.|By the river the sky is blue and there are many white clouds.
+谁 吃 了 我 的 蛋糕？|shéi chī le wǒ de dàn gāo?|Who ate my cake?
+我 会 做 蛋糕。|wǒ huì zuò dàn gāo.|I can make cakes.
+谁 关 的 门？|shéi guān de mén?|Who closed the door?
+别 关 灯，我 在 看+书。|bié guān dēng, wǒ zài kàn shū.|Do not turn off the light, I am reading.
+图书馆 几 点 关 门？|tú shū guǎn jǐ diǎn guān mén?|What time does the library close?
+门 关 了 吗？|mén guān le ma?|Is the door closed?
+你 会 开+车 吗？|nǐ huì kāi chē ma?|Can you drive?
+别 开+车，外面 下雪 了。|bié kāi chē, wài miàn xià xuě le.|Do not drive, it is snowing outside.
+他 每天 开+车 三 个 小时。|tā měi tiān kāi chē sān gè xiǎo shí.|He drives for three hours every day.
+我 想 学 开+车。|wǒ xiǎng xué kāi chē.|I want to learn to drive.
+你 在 听 什么？|nǐ zài tīng shén me?|What are you listening to?
+他 上课 不 听 老师 说。|tā shàng kè bù tīng lǎo shī shuō.|He does not listen to the teacher in class.
+妈妈 喜欢 听 我 唱+歌。|mā ma xǐ huan tīng wǒ chàng gē.|Mom likes listening to me sing.
+你 闻 一下，香 吗？|nǐ wén yí xià, xiāng ma?|Smell it, does it smell good?
+我 喜欢 闻 花。|wǒ xǐ huan wén huā.|I like smelling flowers.
+猫 在 闻 我 的 衣服。|māo zài wén wǒ de yī fu.|The cat is smelling my clothes.
+你 闻，蛋糕 好 了！|nǐ wén, dàn gāo hǎo le!|Smell that, the cake is ready!
+别 闻 那 个！|bié wén nà gè!|Do not smell that!
+老师 在 写 字。|lǎo shī zài xiě zì.|The teacher is writing characters.
+我 会 写 一点 汉字。|wǒ huì xiě yì diǎn hàn zì.|I can write a few Chinese characters.
+你 的 作业 写 完 了 吗？|nǐ de zuò yè xiě wán le ma?|Have you finished writing your homework?
+妈妈 在 找 你。|mā ma zài zhǎo nǐ.|Mom is looking for you.
+我 找 陈 老师。|wǒ zhǎo chén lǎo shī.|I am looking for Teacher Chen.
+你 在 找 什么？|nǐ zài zhǎo shén me?|What are you looking for?
+我 在 找 我 的 课本。|wǒ zài zhǎo wǒ de kè běn.|I am looking for my textbook.
+弟弟 在 找 他 的 球。|dì di zài zhǎo tā de qiú.|My younger brother is looking for his ball.
+你 需要 休息 一下。|nǐ xū yào xiū xi yí xià.|You need to rest a bit.
+我 不 需要 词典。|wǒ bù xū yào cí diǎn.|I do not need a dictionary.
+妈妈 需要 一点 时间。|mā ma xū yào yì diǎn shí jiān.|Mom needs a little time.
+明天 你 能 来 上课 吗？|míng tiān nǐ néng lái shàng kè ma?|Can you come to class tomorrow?
+我 生病 了，不 能 去。|wǒ shēng bìng le, bù néng qù.|I am ill and cannot go.
+她 唱+歌 很 好听。|tā chàng gē hěn hǎo tīng.|Her singing is pleasant to hear.
+我 不 会 唱+歌。|wǒ bú huì chàng gē.|I cannot sing.
+下课 以后 我们 去 唱+歌 吧。|xià kè yǐ hòu wǒ men qù chàng gē ba.|Let's go and sing after class.
+你 喝 可乐 还是 茶？|nǐ hē kě lè hái shi chá?|Do you drink cola or tea?
+别 喝 可乐 了。|bié hē kě lè le.|Stop drinking cola.
+我 要 一 杯 可乐。|wǒ yào yì bēi kě lè.|I would like a glass of cola.
+可乐 多少 钱？|kě lè duō shao qián?|How much is the cola?
+我 不 喜欢 可乐。|wǒ bù xǐ huan kě lè.|I do not like cola.
+今天 没有 作业。|jīn tiān méi yǒu zuò yè.|There is no homework today.
+作业 太 多 了！|zuò yè tài duō le!|There is too much homework!
+弟弟 在 写 作业。|dì di zài xiě zuò yè.|My younger brother is writing his homework.
+我 忘 了 带 作业。|wǒ wàng le dài zuò yè.|I forgot to bring my homework.
+你 想 看 什么 电影？|nǐ xiǎng kàn shén me diàn yǐng?|What film do you want to watch?
+电影 几 点 开始？|diàn yǐng jǐ diǎn kāi shǐ?|What time does the film start?
+我 不 喜欢 这 个 电影。|wǒ bù xǐ huan zhè gè diàn yǐng.|I do not like this film.
+昨天 的 电影 怎么样？|zuó tiān de diàn yǐng zěn me yàng?|How was yesterday's film?
+你 有 狗 吗？|nǐ yǒu gǒu ma?|Do you have a dog?
+狗 在 门 外面。|gǒu zài mén wài miàn.|The dog is outside the door.
+我 的 狗 很 小。|wǒ de gǒu hěn xiǎo.|My dog is small.
+这 个 苹果 太 小 了。|zhè gè píng guǒ tài xiǎo le.|This apple is too small.
+我 的 笔 坏 了。|wǒ de bǐ huài le.|My pen is broken.
+爸爸 的 车 坏 了。|bà ba de chē huài le.|Dad's car has broken down.
+蛋糕 坏 了，别 吃！|dàn gāo huài le, bié chī!|The cake has gone bad, do not eat it!
+灯 坏 了。|dēng huài le.|The lamp is broken.
+电话 坏 了。|diàn huà huài le.|The telephone is broken.
+你 来 得 太 早 了！|nǐ lái de tài zǎo le!|You came too early!
+爷爷 每天 很 早 去 公园。|yé ye měi tiān hěn zǎo qù gōng yuán.|Grandpa goes to the park early every day.
+时间 还 早，别 走。|shí jiān hái zǎo, bié zǒu.|It is still early, do not go.
+明天 早 一点 来。|míng tiān zǎo yì diǎn lái.|Come a little earlier tomorrow.
+他 每天 很 早 睡觉。|tā měi tiān hěn zǎo shuì jiào.|He goes to bed early every day.
+今天 作业 很 少。|jīn tiān zuò yè hěn shǎo.|There is not much homework today.
+他 说 得 很 少。|tā shuō de hěn shǎo.|He speaks little.
+冬天 河边 人 很 少。|dōng tiān hé biān rén hěn shǎo.|There are few people by the river in winter.
+水 太 少 了。|shuǐ tài shǎo le.|There is too little water.
+他 的 朋友 很 少。|tā de péng you hěn shǎo.|He has few friends.
+你 有 多少 本 书？|nǐ yǒu duō shao běn shū?|How many books do you have?
+这 个 蛋糕 多少 钱？|zhè gè dàn gāo duō shao qián?|How much is this cake?
+我 想 吃 一点 水果。|wǒ xiǎng chī yì diǎn shuǐ guǒ.|I want to eat a little fruit.
+你 要 喝 一点 茶 吗？|nǐ yào hē yì diǎn chá ma?|Do you want to drink a little tea?
+他 为什么 没 来 上课？|tā wèi shén me méi lái shàng kè?|Why did he not come to class?
+你 为什么 喜欢 冬天？|nǐ wèi shén me xǐ huan dōng tiān?|Why do you like winter?
+夏天 常 下雨。|xià tiān cháng xià yǔ.|It often rains in summer.
+昨天 晚上 下雪 了。|zuó tiān wǎn shang xià xuě le.|It snowed yesterday evening.
+上课 了，请 坐。|shàng kè le, qǐng zuò.|Class has started, please sit down.
+你们 几 点 下课？|nǐ men jǐ diǎn xià kè?|What time does your class finish?
+下课 以后 我 去 图书馆。|xià kè yǐ hòu wǒ qù tú shū guǎn.|After class I go to the library.
+现在 还 没 下课。|xiàn zài hái méi xià kè.|Class is not over yet.
+老师，可以 下课 了 吗？|lǎo shī, kě yǐ xià kè le ma?|Teacher, may we finish class now?
+一 个 星期 有 几 天？|yí gè xīng qī yǒu jǐ tiān?|How many days are there in a week?
+这 个 星期 我 很 累。|zhè gè xīng qī wǒ hěn lèi.|I am tired this week.
+我 两 个 星期 没 看 电影 了。|wǒ liǎng gè xīng qī méi kàn diàn yǐng le.|I have not watched a film for two weeks.
+下 个 星期 我们 去 爬山。|xià gè xīng qī wǒ men qù pá shān.|We are going hiking next week.
+夏天 我 喜欢 吃 水果。|xià tiān wǒ xǐ huan chī shuǐ guǒ.|I like eating fruit in summer.
+你 喜欢 夏天 还是 冬天？|nǐ xǐ huan xià tiān hái shi dōng tiān?|Do you like summer or winter?
+夏天 天气 太 热。|xià tiān tiān qì tài rè.|The weather is too hot in summer.
+元旦 我们 去 滑雪。|yuán dàn wǒ men qù huá xuě.|We are going skiing on New Year's Day.
+元旦 你 放假 吗？|yuán dàn nǐ fàng jià ma?|Do you have a day off on New Year's Day?
+元旦 晚上 有 烟花。|yuán dàn wǎn shang yǒu yān huā.|There are fireworks on the evening of New Year's Day.
+祝 您 元旦 快乐！|zhù nín yuán dàn kuài lè!|I wish you a happy New Year's Day!
+元旦 我 在 家 休息。|yuán dàn wǒ zài jiā xiū xi.|I am resting at home on New Year's Day.
+春节 的 烟花 真 漂亮！|chūn jié de yān huā zhēn piào liang!|The Spring Festival fireworks are so beautiful!
+春节 你 回 家 吗？|chūn jié nǐ huí jiā ma?|Are you going home for the Spring Festival?
+祝 您 春节 快乐！|zhù nín chūn jié kuài lè!|I wish you a happy Spring Festival!
+这 是 谁 送 的 礼物？|zhè shì shéi sòng de lǐ wù?|Who gave this present?
+你 想 收到 什么 礼物？|nǐ xiǎng shōu dào shén me lǐ wù?|What present do you want to receive?
+我 有 三 个 愿望。|wǒ yǒu sān gè yuàn wàng.|I have three wishes.
+她 的 愿望 是 做 明星。|tā de yuàn wàng shì zuò míng xīng.|Her wish is to be a star.
+说 一下 你 的 新年 愿望。|shuō yí xià nǐ de xīn nián yuàn wàng.|Tell us your New Year wish.
+我 的 生日 愿望 是 有 一 只 狗。|wǒ de shēng rì yuàn wàng shì yǒu yì zhī gǒu.|My birthday wish is to have a dog.
+你 有 愿望 吗？|nǐ yǒu yuàn wàng ma?|Do you have a wish?
+我 最 喜欢 看 烟花。|wǒ zuì xǐ huan kàn yān huā.|I like watching fireworks most.
+你 看，外面 有 烟花！|nǐ kàn, wài miàn yǒu yān huā!|Look, there are fireworks outside!
+倒计时 开始 了！|dào jì shí kāi shǐ le!|The countdown has started!
+倒计时 的 时候 我们 一起 许愿。|dào jì shí de shí hou wǒ men yì qǐ xǔ yuàn.|We make a wish together during the countdown.
+我 喜欢 新年 倒计时。|wǒ xǐ huan xīn nián dào jì shí.|I like the New Year countdown.
+你 听，他们 在 倒计时！|nǐ tīng, tā men zài dào jì shí!|Listen, they are counting down!
+跨年 的 时候 有 倒计时。|kuà nián de shí hou yǒu dào jì shí.|There is a countdown when seeing in the New Year.
+我们 一起 做 饺子 吧。|wǒ men yì qǐ zuò jiǎo zi ba.|Let's make dumplings together.
+你 吃 了 几 个 饺子？|nǐ chī le jǐ gè jiǎo zi?|How many dumplings did you eat?
+我 最 喜欢 吃 饺子。|wǒ zuì xǐ huan chī jiǎo zi.|I like eating dumplings most.
+新年 派对 几 点 开始？|xīn nián pài duì jǐ diǎn kāi shǐ?|What time does the New Year party start?
+谁 来 你 的 派对？|shéi lái nǐ de pài duì?|Who is coming to your party?
+我 不 喜欢 派对。|wǒ bù xǐ huan pài duì.|I do not like parties.
+派对 上 的 蛋糕 很 甜。|pài duì shàng de dàn gāo hěn tián.|The cake at the party is sweet.
+周末 我们 有 一 个 派对。|zhōu mò wǒ men yǒu yí gè pài duì.|We are having a party at the weekend.
+聚会 在 哪儿？|jù huì zài nǎ ér?|Where is the get-together?
+我 不 能 去 聚会。|wǒ bù néng qù jù huì.|I cannot go to the get-together.
+今天 的 聚会 很 有意思。|jīn tiān de jù huì hěn yǒu yì si.|Today's get-together is interesting.
+你 带 什么 去 聚会？|nǐ dài shén me qù jù huì?|What are you bringing to the get-together?
+春节 我们 家 有 聚会。|chūn jié wǒ men jiā yǒu jù huì.|My family has a gathering at the Spring Festival.
+你 的 生日 怎么 过？|nǐ de shēng rì zěn me guò?|How do you celebrate your birthday?
+我们 一起 过 春节 吧。|wǒ men yì qǐ guò chūn jié ba.|Let's celebrate the Spring Festival together.
+爷爷 不 喜欢 过 生日。|yé ye bù xǐ huan guò shēng rì.|Grandpa does not like celebrating his birthday.
+周末 过 得 怎么样？|zhōu mò guò de zěn me yàng?|How did you spend the weekend?
+我们 新年 过 得 很 开心。|wǒ men xīn nián guò de hěn kāi xīn.|We had a happy New Year.
+他 送 她 一 条 围巾。|tā sòng tā yì tiáo wéi jīn.|He gives her a scarf.
+哥哥 送 我 一 个 书包。|gē ge sòng wǒ yí gè shū bāo.|My older brother gives me a schoolbag.
+我 收到 了 两 张 电影 票。|wǒ shōu dào le liǎng zhāng diàn yǐng piào.|I received two film tickets.
+奶奶 收到 了 我 的 礼物。|nǎi nai shōu dào le wǒ de lǐ wù.|Grandma has received my present.
+你 收到 我 的 礼物 了 吗？|nǐ shōu dào wǒ de lǐ wù le ma?|Have you received my present?
+祝 爷爷 生日 快乐！|zhù yé ye shēng rì kuài lè!|Happy birthday to Grandpa!
+祝 您 周末 快乐！|zhù nín zhōu mò kuài lè!|I wish you a happy weekend!
+明天 学校 放假。|míng tiān xué xiào fàng jià.|The school has a day off tomorrow.
+放假 的 时候 你 做 什么？|fàng jià de shí hou nǐ zuò shén me?|What do you do on holiday?
+我们 放假 三 天。|wǒ men fàng jià sān tiān.|We have three days off.
+放假 了，大家 都 很 开心。|fàng jià le, dà jiā dōu hěn kāi xīn.|The holiday has started, and everyone is happy.
+你 许愿 了 吗？|nǐ xǔ yuàn le ma?|Did you make a wish?
+别 忘 了 许愿！|bié wàng le xǔ yuàn!|Do not forget to make a wish!
+妹妹 看 着 蛋糕 许愿。|mèi mei kàn zhe dàn gāo xǔ yuàn.|My younger sister looks at the cake and makes a wish.
+新年 的 时候 大家 都 许愿。|xīn nián de shí hou dà jiā dōu xǔ yuàn.|Everyone makes a wish at New Year.
+我 和 朋友 一起 跨年。|wǒ hé péng you yì qǐ kuà nián.|I see in the New Year with friends.
+跨年 那 天 你 做 什么？|kuà nián nà tiān nǐ zuò shén me?|What are you doing on New Year's Eve?
+他们 在 河边 跨年。|tā men zài hé biān kuà nián.|They are seeing in the New Year by the river.
+我 想 在 北京 跨年。|wǒ xiǎng zài běi jīng kuà nián.|I want to see in the New Year in Beijing.
+我们 堆 一 个 大 雪人 吧。|wǒ men duī yí gè dà xuě rén ba.|Let's build a big snowman.
+妹妹 想 堆 雪人。|mèi mei xiǎng duī xuě rén.|My younger sister wants to build a snowman.
+他们 堆 的 雪人 很 可爱。|tā men duī de xuě rén hěn kě ài.|The snowman they built is cute.
+谁 堆 了 这 个 雪人？|shéi duī le zhè gè xuě rén?|Who built this snowman?
+下雪 了，可以 堆 雪人 了！|xià xuě le, kě yǐ duī xuě rén le!|It has snowed, now we can build a snowman!
+我 不 会 滑雪。|wǒ bú huì huá xuě.|I cannot ski.
+他 滑雪 滑 得 很 好。|tā huá xuě huá de hěn hǎo.|He skis well.
+我 想 学 滑雪。|wǒ xiǎng xué huá xuě.|I want to learn to ski.
+你 会 滑冰 吗？|nǐ huì huá bīng ma?|Can you ice-skate?
+周末 我们 去 滑冰 吧。|zhōu mò wǒ men qù huá bīng ba.|Let's go ice-skating at the weekend.
+妹妹 在 学 滑冰。|mèi mei zài xué huá bīng.|My younger sister is learning to ice-skate.
+滑冰 很 好玩。|huá bīng hěn hǎo wán.|Ice-skating is fun.
+冬天 我 喜欢 滑冰。|dōng tiān wǒ xǐ huan huá bīng.|I like ice-skating in winter.
+你 喜欢 打雪仗 吗？|nǐ xǐ huan dǎ xuě zhàng ma?|Do you like snowball fights?
+打雪仗 很 好玩。|dǎ xuě zhàng hěn hǎo wán.|Snowball fights are fun.
+爸爸 和 我们 一起 打雪仗。|bà ba hé wǒ men yì qǐ dǎ xuě zhàng.|Dad is having a snowball fight with us.
+别 在 这儿 打雪仗！|bié zài zhè ér dǎ xuě zhàng!|Do not have a snowball fight here!
+冬天 我们 常 打雪仗。|dōng tiān wǒ men cháng dǎ xuě zhàng.|We often have snowball fights in winter.
+你 喜欢 吃 火锅 吗？|nǐ xǐ huan chī huǒ guō ma?|Do you like eating hot pot?
+火锅 太 热 了，等 一下。|huǒ guō tài rè le, děng yí xià.|The hot pot is too hot, wait a moment.
+这儿 的 火锅 很 好吃。|zhè ér de huǒ guō hěn hǎo chī.|The hot pot here is delicious.
+今天 晚上 我们 吃 火锅。|jīn tiān wǎn shang wǒ men chī huǒ guō.|We are eating hot pot this evening.
+冬天 我 最 爱 吃 火锅。|dōng tiān wǒ zuì ài chī huǒ guō.|In winter I love eating hot pot most.
+你 为什么 不 戴 手套？|nǐ wèi shén me bú dài shǒu tào?|Why are you not wearing gloves?
+妹妹 戴 着 蓝 手套。|mèi mei dài zhe lán shǒu tào.|My younger sister is wearing blue gloves.
+她 喜欢 戴 围巾。|tā xǐ huan dài wéi jīn.|She likes wearing scarves.
+外面 冷，戴 围巾 吧。|wài miàn lěng, dài wéi jīn ba.|It is cold outside, put on a scarf.
+妈妈 给 弟弟 戴 手套。|mā ma gěi dì di dài shǒu tào.|Mom puts gloves on my younger brother.
+这 是 谁 的 围巾？|zhè shì shéi de wéi jīn?|Whose scarf is this?
+你 的 围巾 真 漂亮！|nǐ de wéi jīn zhēn piào liang!|Your scarf is so beautiful!
+这 双 手套 很 暖和。|zhè shuāng shǒu tào hěn nuǎn huo.|This pair of gloves is warm.
+我 忘 了 带 手套。|wǒ wàng le dài shǒu tào.|I forgot to bring my gloves.
+宿舍 里 很 暖和。|sù shè lǐ hěn nuǎn huo.|It is warm in the dormitory.
+你 暖和 吗？|nǐ nuǎn huo ma?|Are you warm?
+今天 很 暖和，我们 去 公园 吧。|jīn tiān hěn nuǎn huo, wǒ men qù gōng yuán ba.|It is warm today, let's go to the park.
+这 件 衣服 很 暖和。|zhè jiàn yī fu hěn nuǎn huo.|This piece of clothing is warm.
+妹妹 喜欢 看 天空。|mèi mei xǐ huan kàn tiān kōng.|My younger sister likes looking at the sky.
+今天 的 天空 没有 白云。|jīn tiān de tiān kōng méi yǒu bái yún.|There are no white clouds in the sky today.
+天空 真 蓝！|tiān kōng zhēn lán!|The sky is so blue!
+晚上 的 天空 很 漂亮。|wǎn shang de tiān kōng hěn piào liang.|The evening sky is beautiful.
+天空 中 有 很 多 烟花。|tiān kōng zhōng yǒu hěn duō yān huā.|There are many fireworks in the sky.
+你 今天 很 漂亮。|nǐ jīn tiān hěn piào liang.|You are beautiful today.
+你 最 喜欢 什么 水果？|nǐ zuì xǐ huan shén me shuǐ guǒ?|What fruit do you like most?
+你 一般 几 点 吃+饭？|nǐ yì bān jǐ diǎn chī fàn?|What time do you usually eat?
+我 一般 不 喝 咖啡。|wǒ yì bān bù hē kā fēi.|I do not usually drink coffee.
+爸爸 一般 开+车 去 上班。|bà ba yì bān kāi chē qù shàng bān.|Dad usually drives to work.
+周末 他们 一般 去 打+球。|zhōu mò tā men yì bān qù dǎ qiú.|They usually go to play ball at the weekend.
+我 早上 一般 喝 茶。|wǒ zǎo shang yì bān hē chá.|I usually drink tea in the morning.
+以前 我 不 喜欢 冬天。|yǐ qián wǒ bù xǐ huan dōng tiān.|I did not like winter before.
+上课 以前 我 喝 咖啡。|shàng kè yǐ qián wǒ hē kā fēi.|I drink coffee before class.
+三 年 以前 我 在 中国。|sān nián yǐ qián wǒ zài zhōng guó.|Three years ago I was in China.
+这 个 怎么 吃？|zhè gè zěn me chī?|How do you eat this?
+你 怎么 来 的？|nǐ zěn me lái de?|How did you get here?
+饺子 怎么 做？|jiǎo zi zěn me zuò?|How do you make dumplings?
+你们 开学 了 吗？|nǐ men kāi xué le ma?|Has your school term started?
+开学 的 时候 我 买 了 书包。|kāi xué de shí hou wǒ mǎi le shū bāo.|I bought a schoolbag when the term started.
+我们 下 个 星期 开学。|wǒ men xià gè xīng qī kāi xué.|Our term starts next week.
+开学 以后 我 很 忙。|kāi xué yǐ hòu wǒ hěn máng.|I am busy after the term starts.
+我 不 想 开学！|wǒ bù xiǎng kāi xué!|I do not want the term to start!
+你 在 准备 什么？|nǐ zài zhǔn bèi shén me?|What are you preparing?
+我们 准备 去 北京。|wǒ men zhǔn bèi qù běi jīng.|We are getting ready to go to Beijing.
+大家 都 准备 好 了。|dà jiā dōu zhǔn bèi hǎo le.|Everyone is ready.
+爸爸 在 厨房 准备 饺子。|bà ba zài chú fáng zhǔn bèi jiǎo zi.|Dad is preparing dumplings in the kitchen.
+我 没 准备 礼物。|wǒ méi zhǔn bèi lǐ wù.|I did not prepare a present.
+吃+饭 以后 我们 去 散步。|chī fàn yǐ hòu wǒ men qù sàn bù.|We go for a walk after eating.
+你 想 去 散步 吗？|nǐ xiǎng qù sàn bù ma?|Do you want to go for a walk?
+她 和 狗 在 公园 散步。|tā hé gǒu zài gōng yuán sàn bù.|She is walking in the park with her dog.
+下雨 了，不 能 散步。|xià yǔ le, bù néng sàn bù.|It is raining, we cannot go for a walk.
+爷爷 和 奶奶 一起 散步。|yé ye hé nǎi nai yì qǐ sàn bù.|Grandpa and Grandma take a walk together.
+我 没 带 伞。|wǒ méi dài sǎn.|I did not bring an umbrella.
+你 的 伞 很 漂亮。|nǐ de sǎn hěn piào liang.|Your umbrella is beautiful.
+我 有 两 把 伞。|wǒ yǒu liǎng bǎ sǎn.|I have two umbrellas.
+伞 在 门 外面。|sǎn zài mén wài miàn.|The umbrella is outside the door.
+请 给 我 一 把 伞。|qǐng gěi wǒ yì bǎ sǎn.|Please give me an umbrella.
+你 会 打+球 吗？|nǐ huì dǎ qiú ma?|Can you play ball?
+我们 几 点 去 打+球？|wǒ men jǐ diǎn qù dǎ qiú?|What time are we going to play ball?
+他 打+球 打 得 很 好。|tā dǎ qiú dǎ de hěn hǎo.|He plays ball well.
+下雨 了，不 能 打+球。|xià yǔ le, bù néng dǎ qiú.|It is raining, we cannot play ball.
+狗 喜欢 玩 球。|gǒu xǐ huan wán qiú.|The dog likes playing with the ball.
+这 个 球 太 小 了。|zhè gè qiú tài xiǎo le.|This ball is too small.
+抱歉，我 不 能 去。|bào qiàn, wǒ bù néng qù.|Sorry, I cannot go.
+很 抱歉，老师 不 在。|hěn bào qiàn, lǎo shī bú zài.|I am very sorry, the teacher is not here.
+抱歉，我 不 知道。|bào qiàn, wǒ bù zhī dào.|Sorry, I do not know.
+抱歉，请 等 一下。|bào qiàn, qǐng děng yí xià.|Sorry, please wait a moment.
+抱歉，我 没 带 名片。|bào qiàn, wǒ méi dài míng piàn.|Sorry, I did not bring a business card.
+他 恐怕 不 会 来 了。|tā kǒng pà bú huì lái le.|I am afraid he will not come.
+恐怕 我 没有 时间。|kǒng pà wǒ méi yǒu shí jiān.|I am afraid I do not have time.
+外面 恐怕 很 冷。|wài miàn kǒng pà hěn lěng.|I am afraid it is cold outside.
+恐怕 他 生病 了。|kǒng pà tā shēng bìng le.|I am afraid he has fallen ill.
+商店 恐怕 关 门 了。|shāng diàn kǒng pà guān mén le.|I am afraid the shop has closed.
+今天 不 行，明天 行 吗？|jīn tiān bù xíng, míng tiān xíng ma?|Today will not do, is tomorrow all right?
+行，没 问题！|xíng, méi wèn tí!|OK, no problem!
+我 坐 这儿，行 吗？|wǒ zuò zhè ér, xíng ma?|Is it all right if I sit here?
+你 自己 去，行 吗？|nǐ zì jǐ qù, xíng ma?|Is it all right if you go by yourself?
+行，明天 见！|xíng, míng tiān jiàn!|OK, see you tomorrow!
+我 读 了 三 遍。|wǒ dú le sān biàn.|I read it aloud three times.
+你 再 听 一 遍。|nǐ zài tīng yí biàn.|Listen to it once more.
+这 个 电影 我 看 了 五 遍。|zhè gè diàn yǐng wǒ kàn le wǔ biàn.|I have watched this film five times.
+请 再 写 一 遍。|qǐng zài xiě yí biàn.|Please write it once more.
+我们 在 等 火车。|wǒ men zài děng huǒ chē.|We are waiting for the train.
+陈 教授 在 哪儿？|chén jiào shòu zài nǎ ér?|Where is Professor Chen?
+我 爷爷 是 教授。|wǒ yé ye shì jiào shòu.|My grandfather is a professor.
+教授 请 我们 喝 茶。|jiào shòu qǐng wǒ men hē chá.|The professor invites us to have tea.
+你 教 我 做 饺子 吧。|nǐ jiāo wǒ zuò jiǎo zi ba.|Teach me to make dumplings.
+王 老师 教 英语。|wáng lǎo shī jiāo yīng yǔ.|Teacher Wang teaches English.
+妈妈 教 我 做+饭。|mā ma jiāo wǒ zuò fàn.|Mom is teaching me to cook.
+我 教 弟弟 骑 自行车。|wǒ jiāo dì di qí zì xíng chē.|I am teaching my younger brother to ride a bicycle.
+谁 教 你们 汉语？|shéi jiāo nǐ men hàn yǔ?|Who teaches you Chinese?
+这 张 名片 是 谁 的？|zhè zhāng míng piàn shì shéi de?|Whose business card is this?
+你 的 名片 很 漂亮。|nǐ de míng piàn hěn piào liang.|Your business card is beautiful.
+请 给 我 一 张 名片。|qǐng gěi wǒ yì zhāng míng piàn.|Please give me a business card.
+我 没有 名片。|wǒ méi yǒu míng piàn.|I do not have a business card.
+他 问 了 三 个 问题。|tā wèn le sān gè wèn tí.|He asked three questions.
+你 有 什么 问题？|nǐ yǒu shén me wèn tí?|What questions do you have?
+谁 有 问题？|shéi yǒu wèn tí?|Who has a question?
+这 个 问题 怎么 回答？|zhè gè wèn tí zěn me huí dá?|How do you answer this question?
+请 你 回答。|qǐng nǐ huí dá.|Please answer.
+我 不 想 回答。|wǒ bù xiǎng huí dá.|I do not want to answer.
+他 没 回答 老师 的 问题。|tā méi huí dá lǎo shī de wèn tí.|He did not answer the teacher's question.
+这 个 问题 我 可以 回答。|zhè gè wèn tí wǒ kě yǐ huí dá.|I can answer this question.
+请 跟 我 读。|qǐng gēn wǒ dú.|Please read aloud after me.
+他 读 得 很 好。|tā dú de hěn hǎo.|He reads aloud well.
+老师 读，我们 听。|lǎo shī dú, wǒ men tīng.|The teacher reads aloud, we listen.
+你 会 读 这 个 字 吗？|nǐ huì dú zhè gè zì ma?|Can you read this character aloud?
+你 的 书包 很 大。|nǐ de shū bāo hěn dà.|Your schoolbag is big.
+猫 在 桌子 上。|māo zài zhuō zi shang.|The cat is on the table.
+我 的 桌子 很 大。|wǒ de zhuō zi hěn dà.|My desk is big.
+你 哥哥 真 高！|nǐ gē ge zhēn gāo!|Your older brother is so tall!
+他 比 我 高。|tā bǐ wǒ gāo.|He is taller than me.
+爸爸 很 高，妈妈 不 高。|bà ba hěn gāo, mā ma bù gāo.|Dad is tall, Mom is not.
+这 张 桌子 太 高 了。|zhè zhāng zhuō zi tài gāo le.|This table is too high.
+我 比 哥哥 矮。|wǒ bǐ gē ge ǎi.|I am shorter than my older brother.
+妹妹 很 矮。|mèi mei hěn ǎi.|My younger sister is short.
+这 个 雪人 太 矮 了。|zhè gè xuě rén tài ǎi le.|This snowman is too short.
+他 不 矮。|tā bù ǎi.|He is not short.
+奶奶 很 矮，爷爷 很 高。|nǎi nai hěn ǎi, yé ye hěn gāo.|Grandma is short, Grandpa is tall.
+你 的 狗 真 可爱！|nǐ de gǒu zhēn kě ài!|Your dog is so cute!
+它 很 可爱。|tā hěn kě ài.|It is cute.
+那 只 小 猫 很 可爱。|nà zhī xiǎo māo hěn kě ài.|That kitten is cute.
+她 画 的 猫 很 可爱。|tā huà de māo hěn kě ài.|The cat she drew is cute.
+他 有名 吗？|tā yǒu míng ma?|Is he famous?
+这 个 明星 很 有名。|zhè gè míng xīng hěn yǒu míng.|This star is famous.
+那 位 音乐家 不 太 有名。|nà wèi yīn yuè jiā bú tài yǒu míng.|That musician is not very famous.
+这 是 一 本 有名 的 书。|zhè shì yì běn yǒu míng de shū.|This is a famous book.
+我 自己 去。|wǒ zì jǐ qù.|I will go by myself.
+这 是 你 自己 写 的 吗？|zhè shì nǐ zì jǐ xiě de ma?|Did you write this yourself?
+蛋糕 是 她 自己 做 的。|dàn gāo shì tā zì jǐ zuò de.|She made the cake herself.
+弟弟 会 自己 戴 手套 了。|dì di huì zì jǐ dài shǒu tào le.|My younger brother can put on his gloves by himself now.
+我 喜欢 自己 学习。|wǒ xǐ huan zì jǐ xué xí.|I like studying by myself.
+啊，下雪 了！|à, xià xuě le!|Oh, it is snowing!
+啊，是 你！|à, shì nǐ!|Ah, it is you!
+啊，八 点 了！|à, bā diǎn le!|Oh, it is eight o'clock already!
+啊，我 的 书包 呢？|à, wǒ de shū bāo ne?|Oh, where is my schoolbag?
+啊，我 忘 了 她 的 生日！|à, wǒ wàng le tā de shēng rì!|Oh, I forgot her birthday!
+今天 谁 做+饭？|jīn tiān shéi zuò fàn?|Who is cooking today?
+今天 我 不 想 做+饭。|jīn tiān wǒ bù xiǎng zuò fàn.|I do not want to cook today.
+妈妈 做+饭，我 写 作业。|mā ma zuò fàn, wǒ xiě zuò yè.|Mom cooks and I write my homework.
+你 要 几 个 鸡蛋？|nǐ yào jǐ gè jī dàn?|How many eggs do you want?
+我 不 吃 鸡蛋。|wǒ bù chī jī dàn.|I do not eat eggs.
+厨房 里 有 十 个 鸡蛋。|chú fáng lǐ yǒu shí gè jī dàn.|There are ten eggs in the kitchen.
+弟弟 早上 吃 两 个 鸡蛋。|dì di zǎo shang chī liǎng gè jī dàn.|My younger brother eats two eggs in the morning.
+我 去 买 面包。|wǒ qù mǎi miàn bāo.|I am going to buy bread.
+面包 在 桌子 上。|miàn bāo zài zhuō zi shang.|The bread is on the table.
+你 吃 面包 还是 鸡蛋？|nǐ chī miàn bāo hái shi jī dàn?|Do you eat bread or eggs?
+我 会 做 面包。|wǒ huì zuò miàn bāo.|I can make bread.
+这 是 谁 的 电话？|zhè shì shéi de diàn huà?|Whose telephone is this?
+请 给 我 打 电话。|qǐng gěi wǒ dǎ diàn huà.|Please phone me.
+我 忘 了 带 电话。|wǒ wàng le dài diàn huà.|I forgot to bring my phone.
+你 有 他 的 电话 吗？|nǐ yǒu tā de diàn huà ma?|Do you have his phone number?
+火车 上 人 很 多。|huǒ chē shang rén hěn duō.|There are many people on the train.
+你 坐 火车 来 吗？|nǐ zuò huǒ chē lái ma?|Are you coming by train?
+火车 晚上 八 点 开。|huǒ chē wǎn shang bā diǎn kāi.|The train leaves at eight in the evening.
+火车 来 了！|huǒ chē lái le!|The train is coming!
+我 不 会 骑 马。|wǒ bú huì qí mǎ.|I cannot ride a horse.
+爸爸 骑 自行车 去 上班。|bà ba qí zì xíng chē qù shàng bān.|Dad goes to work by bicycle.
+妹妹 在 学 骑 自行车。|mèi mei zài xué qí zì xíng chē.|My younger sister is learning to ride a bicycle.
+我们 骑 自行车 去 公园 吧。|wǒ men qí zì xíng chē qù gōng yuán ba.|Let's go to the park by bicycle.
+我 的 自行车 坏 了。|wǒ de zì xíng chē huài le.|My bicycle is broken.
 `;

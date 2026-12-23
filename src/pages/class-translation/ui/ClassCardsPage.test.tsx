@@ -57,7 +57,7 @@ it('goes through every word of the part and no others', () => {
   expect(screen.getByRole('button', { name: t.again })).toBeTruthy();
 });
 
-it('shows the meaning and three sentences with the word underlined on the back', () => {
+it('shows the meaning and four of the sentences with the word underlined on the back', () => {
   render(classCardsPath(lesson.id, part));
   const word = current();
   expect(screen.queryByText(word.en)).toBeNull();
@@ -66,10 +66,15 @@ it('shows the meaning and three sentences with the word underlined on the back',
   const items = screen
     .getByRole('region', { name: t.flashcards.examples })
     .querySelectorAll('li');
-  expect(items).toHaveLength(3);
-  classExamples(word.w, lesson.id).forEach(({ zh }, i) => {
-    expect(items[i]!.textContent).toContain(zh);
-    const marked = [...items[i]!.querySelectorAll('u')]
+  expect(items).toHaveLength(4);
+  const sentences = classExamples(word.w, lesson.id).map(({ zh }) => zh);
+  const shown = [...items].map(
+    (item) => item.querySelector('.flashcard-example-zh')!.textContent,
+  );
+  expect(new Set(shown).size).toBe(4);
+  for (const zh of shown) expect(sentences).toContain(zh);
+  items.forEach((item) => {
+    const marked = [...item.querySelectorAll('u')]
       .map((u) => u.textContent)
       .join('');
     expect(marked).toBe(word.w);
