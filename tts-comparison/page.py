@@ -49,18 +49,47 @@ PAGE = """<!doctype html>
   dl div {{ display: flex; gap: 6px; }}
   dt {{ color: var(--muted); }}
   dd {{ margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }}
+  [role=tablist] {{ display: flex; gap: 8px; margin-bottom: 16px; }}
+  [role=tab] {{ padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+    background: none; color: inherit; font: inherit; cursor: pointer; }}
+  [role=tab][aria-selected=true] {{ background: var(--card); font-weight: 650;
+    border-color: currentColor; }}
+  .pair {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }}
+  .pair audio {{ margin: 2px 0 6px; }}
 </style>
+<div role="tablist" aria-label="Voices">
+<button type="button" role="tab" id="tab-all" aria-controls="all">All voices</button>
+<button type="button" role="tab" id="tab-rtx2050" aria-controls="rtx2050">RTX 2050, 4 GB</button>
+</div>
+<section id="all" role="tabpanel" aria-labelledby="tab-all">
 <h1>Story voices <span lang="zh">我们几点见？</span></h1>
 <p>The same story, equally loud, liveliest voice first. Starting one stops the others.</p>
 <p>Pitch range: how far the melody moves, more is livelier. Misheard: syllables of {total}
 that speech recognition got wrong, in silence and in loud noise, fewer is clearer.</p>
 {cards}
+</section>
+{rtx2050}
 <script>
   const players = document.querySelectorAll('audio');
   for (const player of players)
     player.addEventListener('play', () => {{
       for (const other of players) if (other !== player) other.pause();
     }});
+  const tabs = document.querySelectorAll('[role=tab]');
+  const show = (name) => {{
+    for (const tab of tabs) {{
+      const chosen = tab.getAttribute('aria-controls') === name;
+      tab.setAttribute('aria-selected', chosen);
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !chosen;
+    }}
+  }};
+  for (const tab of tabs)
+    tab.addEventListener('click', () => {{
+      for (const player of players) player.pause();
+      show(tab.getAttribute('aria-controls'));
+      history.replaceState(null, '', `#${{tab.id}}`);
+    }});
+  show(location.hash === '#tab-rtx2050' ? 'rtx2050' : 'all');
 </script>
 </html>
 """
@@ -102,7 +131,9 @@ def main() -> None:
     for voice, r in sorted(chosen.items(), key=lambda item: -item[1]["range"]):
         title, about, licence = (html.escape(text) for text in VOICES[voice])
         cards.append(CARD.format(voice=voice, title=title, about=about, licence=licence, **r))
-    page = PAGE.format(total=140, cards="\n".join(cards))
+    # The second tab is written by hand, with recordings of its own in samples/rtx2050/.
+    rtx2050 = (HERE / "rtx2050.html").read_text(encoding="utf8").rstrip()
+    page = PAGE.format(total=140, cards="\n".join(cards), rtx2050=rtx2050)
     (HERE / "index.html").write_text(page, encoding="utf8", newline="\n")
 
 

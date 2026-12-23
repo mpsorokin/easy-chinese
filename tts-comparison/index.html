@@ -19,7 +19,19 @@
   dl div { display: flex; gap: 6px; }
   dt { color: var(--muted); }
   dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+  [role=tablist] { display: flex; gap: 8px; margin-bottom: 16px; }
+  [role=tab] { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+    background: none; color: inherit; font: inherit; cursor: pointer; }
+  [role=tab][aria-selected=true] { background: var(--card); font-weight: 650;
+    border-color: currentColor; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .pair audio { margin: 2px 0 6px; }
 </style>
+<div role="tablist" aria-label="Voices">
+<button type="button" role="tab" id="tab-all" aria-controls="all">All voices</button>
+<button type="button" role="tab" id="tab-rtx2050" aria-controls="rtx2050">RTX 2050, 4 GB</button>
+</div>
+<section id="all" role="tabpanel" aria-labelledby="tab-all">
 <h1>Story voices <span lang="zh">我们几点见？</span></h1>
 <p>The same story, equally loud, liveliest voice first. Starting one stops the others.</p>
 <p>Pitch range: how far the melody moves, more is livelier. Misheard: syllables of 140
@@ -114,11 +126,350 @@ that speech recognition got wrong, in silence and in loud noise, fewer is cleare
 <div><dt>Speed</dt><dd>5.5 syllables/s</dd></div>
 </dl>
 </article>
+</section>
+<section id="rtx2050" role="tabpanel" aria-labelledby="tab-rtx2050" hidden>
+  <h1>Voices for an RTX 2050 with 4 GB</h1>
+  <p>
+    The voices that fit into 4 GB, and the voice of the app to compare them
+    with. Memory was measured on another card: see RTX-2050-4GB.md.
+  </p>
+  <article>
+    <h2>Qwen3-TTS 0.6B, Serena</h2>
+    <p>
+      Recommended for 4 GB, takes 2.24 GB. The small version of the voice in the
+      app · Apache 2.0
+    </p>
+    <audio
+      controls
+      preload="none"
+      src="samples/rtx2050/qwen3-0.6b-serena.ogg"
+      aria-label="Qwen3-TTS 0.6B, Serena"
+    ></audio>
+    <dl>
+      <div>
+        <dt>Pitch range</dt>
+        <dd>13.1 semitones</dd>
+      </div>
+      <div>
+        <dt>Misheard</dt>
+        <dd>0 / 2</dd>
+      </div>
+      <div>
+        <dt>Speed</dt>
+        <dd>5.0 syllables/s</dd>
+      </div>
+    </dl>
+  </article>
+  <article>
+    <h2>Qwen3-TTS 1.7B, Serena</h2>
+    <p>
+      To compare with: in the app now, takes 4.12 GB and does not fit · Apache
+      2.0
+    </p>
+    <audio
+      controls
+      preload="none"
+      src="samples/qwen3-serena.ogg"
+      aria-label="Qwen3-TTS 1.7B, Serena"
+    ></audio>
+    <dl>
+      <div>
+        <dt>Pitch range</dt>
+        <dd>12.5 semitones</dd>
+      </div>
+      <div>
+        <dt>Misheard</dt>
+        <dd>0 / 6</dd>
+      </div>
+      <div>
+        <dt>Speed</dt>
+        <dd>5.0 syllables/s</dd>
+      </div>
+    </dl>
+  </article>
+  <article>
+    <h2>CosyVoice 3 RL, half precision</h2>
+    <p>Takes 3.13 GB, copies a sample voice · Apache 2.0</p>
+    <audio
+      controls
+      preload="none"
+      src="samples/rtx2050/cosyvoice3-rl-half.ogg"
+      aria-label="CosyVoice 3 RL, half precision"
+    ></audio>
+    <dl>
+      <div>
+        <dt>Pitch range</dt>
+        <dd>15.7 semitones</dd>
+      </div>
+      <div>
+        <dt>Misheard</dt>
+        <dd>0 / 5</dd>
+      </div>
+      <div>
+        <dt>Speed</dt>
+        <dd>5.5 syllables/s</dd>
+      </div>
+    </dl>
+  </article>
+  <article>
+    <h2>Kokoro 82M</h2>
+    <p>Takes 0.78 GB, voice zf_001 · Apache 2.0</p>
+    <audio
+      controls
+      preload="none"
+      src="samples/kokoro.ogg"
+      aria-label="Kokoro 82M"
+    ></audio>
+    <dl>
+      <div>
+        <dt>Pitch range</dt>
+        <dd>8.9 semitones</dd>
+      </div>
+      <div>
+        <dt>Misheard</dt>
+        <dd>0 / 4</dd>
+      </div>
+      <div>
+        <dt>Speed</dt>
+        <dd>5.0 syllables/s</dd>
+      </div>
+    </dl>
+  </article>
+  <h1 style="margin-top: 32px">Serena, sentence by sentence</h1>
+  <p>
+    The same sentence by the 1.7B model, in the app now, and by the 0.6B model.
+  </p>
+  <article>
+    <h2 lang="zh">今天下午，李月想和安娜一起看电影。</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-01.ogg"
+          aria-label="1.7B, sentence 1"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-01.ogg"
+          aria-label="0.6B, sentence 1"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">她给安娜打电话：“你今天下午忙吗？”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-02.ogg"
+          aria-label="1.7B, sentence 2"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-02.ogg"
+          aria-label="0.6B, sentence 2"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">安娜说：“我两点有课，四点半下课。”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-03.ogg"
+          aria-label="1.7B, sentence 3"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-03.ogg"
+          aria-label="0.6B, sentence 3"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">李月问：“那我们五点见，好吗？”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-04.ogg"
+          aria-label="1.7B, sentence 4"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-04.ogg"
+          aria-label="0.6B, sentence 4"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">安娜说：“好！我们在哪儿见？”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-05.ogg"
+          aria-label="1.7B, sentence 5"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-05.ogg"
+          aria-label="0.6B, sentence 5"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">李月说：“电影院在学校后边。我们在电影院见吧。”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-06.ogg"
+          aria-label="1.7B, sentence 6"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-06.ogg"
+          aria-label="0.6B, sentence 6"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">下午四点半，安娜下课了。可是外面下雨了。</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-07.ogg"
+          aria-label="1.7B, sentence 7"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-07.ogg"
+          aria-label="0.6B, sentence 7"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">她给李月打电话：“我没有伞，今天不能去了。”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-08.ogg"
+          aria-label="1.7B, sentence 8"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-08.ogg"
+          aria-label="0.6B, sentence 8"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">李月说：“没关系！我们明天下午去吧。”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-09.ogg"
+          aria-label="1.7B, sentence 9"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-09.ogg"
+          aria-label="0.6B, sentence 9"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">安娜说：“好的，明天五点见！”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-10.ogg"
+          aria-label="1.7B, sentence 10"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-10.ogg"
+          aria-label="0.6B, sentence 10"
+        ></audio>
+      </div>
+    </div>
+  </article>
+</section>
 <script>
   const players = document.querySelectorAll('audio');
   for (const player of players)
     player.addEventListener('play', () => {
       for (const other of players) if (other !== player) other.pause();
     });
+  const tabs = document.querySelectorAll('[role=tab]');
+  const show = (name) => {
+    for (const tab of tabs) {
+      const chosen = tab.getAttribute('aria-controls') === name;
+      tab.setAttribute('aria-selected', chosen);
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !chosen;
+    }
+  };
+  for (const tab of tabs)
+    tab.addEventListener('click', () => {
+      for (const player of players) player.pause();
+      show(tab.getAttribute('aria-controls'));
+      history.replaceState(null, '', `#${tab.id}`);
+    });
+  show(location.hash === '#tab-rtx2050' ? 'rtx2050' : 'all');
 </script>
 </html>

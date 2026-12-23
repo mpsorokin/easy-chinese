@@ -1,0 +1,323 @@
+<section id="rtx2050" role="tabpanel" aria-labelledby="tab-rtx2050" hidden>
+  <h1>Voices for an RTX 2050 with 4 GB</h1>
+  <p>
+    The voices that fit into 4 GB, and the voice of the app to compare them
+    with. Memory was measured on another card: see RTX-2050-4GB.md.
+  </p>
+  <article>
+    <h2>Qwen3-TTS 0.6B, Serena</h2>
+    <p>
+      Recommended for 4 GB, takes 2.24 GB. The small version of the voice in the
+      app · Apache 2.0
+    </p>
+    <audio
+      controls
+      preload="none"
+      src="samples/rtx2050/qwen3-0.6b-serena.ogg"
+      aria-label="Qwen3-TTS 0.6B, Serena"
+    ></audio>
+    <dl>
+      <div>
+        <dt>Pitch range</dt>
+        <dd>13.1 semitones</dd>
+      </div>
+      <div>
+        <dt>Misheard</dt>
+        <dd>0 / 2</dd>
+      </div>
+      <div>
+        <dt>Speed</dt>
+        <dd>5.0 syllables/s</dd>
+      </div>
+    </dl>
+  </article>
+  <article>
+    <h2>Qwen3-TTS 1.7B, Serena</h2>
+    <p>
+      To compare with: in the app now, takes 4.12 GB and does not fit · Apache
+      2.0
+    </p>
+    <audio
+      controls
+      preload="none"
+      src="samples/qwen3-serena.ogg"
+      aria-label="Qwen3-TTS 1.7B, Serena"
+    ></audio>
+    <dl>
+      <div>
+        <dt>Pitch range</dt>
+        <dd>12.5 semitones</dd>
+      </div>
+      <div>
+        <dt>Misheard</dt>
+        <dd>0 / 6</dd>
+      </div>
+      <div>
+        <dt>Speed</dt>
+        <dd>5.0 syllables/s</dd>
+      </div>
+    </dl>
+  </article>
+  <article>
+    <h2>CosyVoice 3 RL, half precision</h2>
+    <p>Takes 3.13 GB, copies a sample voice · Apache 2.0</p>
+    <audio
+      controls
+      preload="none"
+      src="samples/rtx2050/cosyvoice3-rl-half.ogg"
+      aria-label="CosyVoice 3 RL, half precision"
+    ></audio>
+    <dl>
+      <div>
+        <dt>Pitch range</dt>
+        <dd>15.7 semitones</dd>
+      </div>
+      <div>
+        <dt>Misheard</dt>
+        <dd>0 / 5</dd>
+      </div>
+      <div>
+        <dt>Speed</dt>
+        <dd>5.5 syllables/s</dd>
+      </div>
+    </dl>
+  </article>
+  <article>
+    <h2>Kokoro 82M</h2>
+    <p>Takes 0.78 GB, voice zf_001 · Apache 2.0</p>
+    <audio
+      controls
+      preload="none"
+      src="samples/kokoro.ogg"
+      aria-label="Kokoro 82M"
+    ></audio>
+    <dl>
+      <div>
+        <dt>Pitch range</dt>
+        <dd>8.9 semitones</dd>
+      </div>
+      <div>
+        <dt>Misheard</dt>
+        <dd>0 / 4</dd>
+      </div>
+      <div>
+        <dt>Speed</dt>
+        <dd>5.0 syllables/s</dd>
+      </div>
+    </dl>
+  </article>
+  <h1 style="margin-top: 32px">Serena, sentence by sentence</h1>
+  <p>
+    The same sentence by the 1.7B model, in the app now, and by the 0.6B model.
+  </p>
+  <article>
+    <h2 lang="zh">今天下午，李月想和安娜一起看电影。</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-01.ogg"
+          aria-label="1.7B, sentence 1"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-01.ogg"
+          aria-label="0.6B, sentence 1"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">她给安娜打电话：“你今天下午忙吗？”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-02.ogg"
+          aria-label="1.7B, sentence 2"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-02.ogg"
+          aria-label="0.6B, sentence 2"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">安娜说：“我两点有课，四点半下课。”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-03.ogg"
+          aria-label="1.7B, sentence 3"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-03.ogg"
+          aria-label="0.6B, sentence 3"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">李月问：“那我们五点见，好吗？”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-04.ogg"
+          aria-label="1.7B, sentence 4"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-04.ogg"
+          aria-label="0.6B, sentence 4"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">安娜说：“好！我们在哪儿见？”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-05.ogg"
+          aria-label="1.7B, sentence 5"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-05.ogg"
+          aria-label="0.6B, sentence 5"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">李月说：“电影院在学校后边。我们在电影院见吧。”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-06.ogg"
+          aria-label="1.7B, sentence 6"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-06.ogg"
+          aria-label="0.6B, sentence 6"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">下午四点半，安娜下课了。可是外面下雨了。</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-07.ogg"
+          aria-label="1.7B, sentence 7"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-07.ogg"
+          aria-label="0.6B, sentence 7"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">她给李月打电话：“我没有伞，今天不能去了。”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-08.ogg"
+          aria-label="1.7B, sentence 8"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-08.ogg"
+          aria-label="0.6B, sentence 8"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">李月说：“没关系！我们明天下午去吧。”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-09.ogg"
+          aria-label="1.7B, sentence 9"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-09.ogg"
+          aria-label="0.6B, sentence 9"
+        ></audio>
+      </div>
+    </div>
+  </article>
+  <article>
+    <h2 lang="zh">安娜说：“好的，明天五点见！”</h2>
+    <div class="pair">
+      <div>
+        1.7B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/1.7b-10.ogg"
+          aria-label="1.7B, sentence 10"
+        ></audio>
+      </div>
+      <div>
+        0.6B<audio
+          controls
+          preload="none"
+          src="samples/rtx2050/0.6b-10.ogg"
+          aria-label="0.6B, sentence 10"
+        ></audio>
+      </div>
+    </div>
+  </article>
+</section>
