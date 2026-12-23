@@ -508,6 +508,11 @@
 }
 
 @media (width >= 620px) {
+  /* The 汉字 heading stays as large as the other columns'. */
+  .class-table th [lang='zh-Hans'] {
+    font-size: inherit;
+  }
+
   .class-table th[data-column='pinyin'] {
     white-space: nowrap;
   }
@@ -567,8 +572,19 @@
   gap: 8px;
 }
 
+/* Chinese and its pinyin read small next to the Russian text. */
+.class-section [lang='zh-Hans'] {
+  font-size: 1.25em;
+}
+
 .class-table [lang='zh-Latn-pinyin'] {
   color: var(--class-muted);
+  font-size: 1.15em;
+}
+
+/* The column is at least as wide as its longest word, so none is cut in two. */
+.class-table td[data-column='pinyin'] {
+  overflow-wrap: break-word;
 }
 
 .class-answers {
@@ -713,9 +729,9 @@
     font-size: 1.125rem;
   }
 
-  /* Chinese reads small next to Latin text on a phone: the 汉字 column, examples and notes. */
+  /* Larger still on a phone: the 汉字 column, examples and notes. */
   .class-section [lang='zh-Hans'] {
-    font-size: 1.35em;
+    font-size: 1.6em;
   }
 
   .class-table-phrases [data-column='example'] {
