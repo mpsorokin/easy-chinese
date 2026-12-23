@@ -9,12 +9,14 @@ import {
   recordJourney,
   recordLesson,
   recordMistakesTry,
+  recordReview,
 } from '@/entities/practice/model/progressUpdates.ts';
 import type {
   AttemptResult,
   RoundResult,
   PracticeKind,
 } from '@/entities/practice/model/progress.ts';
+import { removeActivities } from '@/entities/practice/model/activities.ts';
 import { deviceId } from '@/entities/practice/model/deviceId.ts';
 import { announceFinished } from '@/entities/practice/model/finished.ts';
 import { quizStars } from '@/entities/practice/model/grading.ts';
@@ -50,14 +52,16 @@ export function saveAttempt(r: AttemptResult) {
   announceFinished('item');
 }
 
-// The grade and stars (0 to 5) of a lesson, course part or radical exercise.
+// The grade, stars (0 to 5) and round of a lesson, course part or radical exercise.
 export function saveExercise(
   key: string,
   ex: ExerciseId,
   grade: Grade,
   stars?: number,
+  result?: RoundResult,
 ) {
-  updateProgress((p) => recordLesson(p, key, ex, grade, Date.now(), stars));
+  const now = Date.now();
+  updateProgress((p) => recordLesson(p, key, ex, grade, now, stars, result));
 }
 
 // A wrong or skipped answer puts the word on the mistakes of the round's `source`, if it has one.
@@ -90,9 +94,22 @@ export function saveQuizAnswer(
 }
 
 // A finished journey round.
-export function saveStep(key: string, grade: Grade) {
+export function saveStep(
+  key: string,
+  grade: Grade,
+  stars?: number,
+  result?: RoundResult,
+) {
   const now = Date.now();
-  updateProgress((p) => logActivity(recordJourney(p, key, grade, now), now));
+  updateProgress((p) =>
+    logActivity(recordJourney(p, key, grade, now, stars, result), now),
+  );
+}
+
+// A finished review round of the journey.
+export function saveReview(key: string, stars: number, result: RoundResult) {
+  const at = Date.now();
+  updateProgress((p) => recordReview(p, key, { stars, ...result, at }));
 }
 
 // A lesson's dialogues read to the end.
@@ -125,9 +142,17 @@ export function savePractice(
   updateProgress((p) => recordPractice(p, kind, key, score, result, now));
 }
 
-// One queue of the mistakes of a class or boss worked through, for the printed results.
-export function saveMistakesTry(owner: number | string, result: RoundResult) {
+// One queue of a list of mistakes worked through; `scope` as in mistakes.ts.
+export function saveMistakesTry(scope: string, result: RoundResult) {
   const at = Date.now();
   const stars = quizStars(result.right, result.total);
-  updateProgress((p) => recordMistakesTry(p, owner, { stars, ...result, at }));
+  updateProgress((p) => recordMistakesTry(p, scope, { stars, ...result, at }));
+}
+
+// Takes activities out of the statistics and the results (see activities.ts). False when
+// storage refused it.
+export function deleteActivities(ids: readonly string[]): boolean {
+  const saved = updateProgress((p) => removeActivities(p, ids, Date.now()));
+  announceFinished('round'); // the account learns of it as soon as of a finished round
+  return saved;
 }

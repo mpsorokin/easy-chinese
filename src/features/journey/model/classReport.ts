@@ -22,6 +22,9 @@ import { t } from '@/shared/i18n/index.ts';
 export type StepStatus = 'complete' | 'needsWork' | 'inProgress' | 'notStarted';
 export type LessonStatus = 'complete' | 'inProgress' | 'notStarted';
 
+// The latest attempts of an exercise that fit a printed page; progress keeps more of them.
+export const PRINTED_TRIES = 20;
+
 // One word missed in the lesson.
 export type ReportMistake = {
   item: string;
@@ -36,7 +39,7 @@ export type ReportStep = {
   status: StepStatus;
   best?: number; // stars, 0 to 5
   partial?: { done: number; total: number };
-  // Every finished attempt kept, oldest first; none for rounds played before they were kept.
+  // The latest PRINTED_TRIES attempts, oldest first; none for rounds played before they were kept.
   tries: PracticeTry[];
 };
 
@@ -82,7 +85,9 @@ function mistakeRuns(
   id: ClassOwner,
 ): ReportStep[] {
   const key = mistakesKey(id);
-  const finished = progress.classPracticeStats?.[key]?.tries ?? [];
+  const finished = (progress.classPracticeStats?.[key]?.tries ?? []).slice(
+    -PRINTED_TRIES,
+  );
   const saved = mistakesSessions(sessions.quiz, classMistakeSource(id))
     .map(([, quiz]) => quiz)
     .sort((a, b) => a.at - b.at);
@@ -136,7 +141,9 @@ export function buildLessonReport(
       ...(step.partial
         ? { partial: { done: step.partial.done, total: step.partial.total } }
         : {}),
-      tries: progress.classPracticeStats?.[step.key]?.tries ?? [],
+      tries: (progress.classPracticeStats?.[step.key]?.tries ?? []).slice(
+        -PRINTED_TRIES,
+      ),
     };
   });
   const mistakes = [

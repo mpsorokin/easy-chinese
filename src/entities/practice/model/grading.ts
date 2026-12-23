@@ -67,11 +67,14 @@ export function quizStars(right: number, total: number): number {
 export const gradeToStars = (grade: Grade) =>
   grade === 3 ? 5 : grade === 2 ? 4 : 1;
 
-// Grade for a quiz exercise, on the same scale as its stars (see gradeToStars).
+// The grade of a round with these stars (see gradeToStars).
+export const starsToGrade = (stars: number): Grade =>
+  stars === 5 ? 3 : stars === 4 ? 2 : 1;
+
+// Grade for a quiz exercise, on the same scale as its stars.
 export function quizGrade(right: number, total: number): Grade {
   if (total <= 0) throw new Error('quizGrade: no questions');
-  const stars = quizStars(right, total);
-  return stars === 5 ? 3 : stars === 4 ? 2 : 1;
+  return starsToGrade(quizStars(right, total));
 }
 
 // Best grade per character from storage: drops anything that is not a valid grade.

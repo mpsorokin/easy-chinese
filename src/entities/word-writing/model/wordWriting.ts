@@ -309,16 +309,3 @@ export function writingStatus(
     ? 'known'
     : 'new';
 }
-
-// Counts for the stats page.
-export function writingSummary(journals: Iterable<WordWritingJournal>) {
-  const summary = { known: 0, learned: 0, completed: 0 };
-  for (const journal of journals) {
-    const status = writingStatus(journal);
-    if (status !== 'new') summary[status]++;
-    summary.completed += journal.attempts.filter(
-      (attempt) => attempt.completedAt !== undefined,
-    ).length;
-  }
-  return summary;
-}

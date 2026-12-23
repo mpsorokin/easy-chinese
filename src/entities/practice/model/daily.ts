@@ -54,6 +54,25 @@ export function mergeDaily(
   return { day, streak: last - Math.min(first, ...own) + 1 };
 }
 
+// The streak once the days in `gone` no longer count: the last run of days left in it.
+export function withoutDays(
+  daily: Daily,
+  gone: Iterable<string>,
+): Daily | undefined {
+  const lost = new Set([...gone].map(dayNumber));
+  const end = dayNumber(daily.day);
+  const start = end - daily.streak + 1;
+  let last = end;
+  while (last >= start && lost.has(last)) last--;
+  if (last < start) return undefined;
+  let first = last;
+  while (first > start && !lost.has(first - 1)) first--;
+  return {
+    day: new Date(last * DAY_MS).toISOString().slice(0, 10),
+    streak: last - first + 1,
+  };
+}
+
 // The streak still counts until the end of the day after the last practice.
 export const currentStreak = (d: Daily | undefined, now: number) =>
   d && (d.day === dayKey(now) || d.day === yesterdayKey(now)) ? d.streak : 0;

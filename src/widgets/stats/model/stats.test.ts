@@ -10,16 +10,9 @@ import {
   recordAttempt,
 } from '@/entities/practice/model/progressUpdates.ts';
 import {
-  activityCalendar,
-  activityLevel,
-  activityTotals,
   bestStreak,
   charStats,
   practiceAccuracy,
-  recentChars,
-  reviewForecast,
-  srsBoxes,
-  weakChars,
   wordPractice,
   wordStats,
 } from '@/widgets/stats/model/stats.ts';
@@ -126,87 +119,6 @@ describe('characters', () => {
       levelTotal: 3,
     });
   });
-
-  it('lists the newest first and the weakest first', () => {
-    expect(recentChars(p, 2).map((c) => c.char)).toEqual(['小', '大']);
-    expect(weakChars(p, 5).map((c) => c.char)).toEqual(['中', '大', '小']);
-  });
-});
-
-describe('activity', () => {
-  const p = logActivity(
-    logActivity(emptyProgress(), NOW - 2 * DAY_MS, { chars: 1 }),
-    NOW,
-    { answers: 40 },
-  );
-
-  it('lays out whole weeks from Monday up to today', () => {
-    const weeks = activityCalendar(p, NOW, 2);
-    expect(weeks).toHaveLength(2);
-    expect(weeks[0]![0]!.day).toBe('2026-11-16');
-    expect(weeks[0]).toHaveLength(7);
-    expect(weeks[1]!.map((d) => d.day)).toEqual([
-      '2026-11-23',
-      '2026-11-24',
-      '2026-11-25',
-    ]);
-    expect(weeks[1]![2]!.activity?.answers).toBe(40);
-  });
-
-  it('sums the days the calendar shows', () => {
-    expect(activityTotals(activityCalendar(p, NOW, 2))).toEqual({
-      activeDays: 2,
-      chars: 1,
-      answers: 40,
-    });
-    // This week only (Monday 23rd to today): the 18th is left out.
-    const thisWeek = activityCalendar(
-      logActivity(p, NOW - 7 * DAY_MS, { answers: 9 }),
-      NOW,
-      1,
-    );
-    expect(activityTotals(thisWeek).answers).toBe(40);
-  });
-
-  it('counts and shades a day without characters or answers', () => {
-    const story = logActivity(emptyProgress(), NOW);
-    expect(activityTotals(activityCalendar(story, NOW, 1)).activeDays).toBe(1);
-    expect(activityLevel(story.history?.['2026-11-25'])).toBe(1);
-  });
-
-  it('shades days by the characters and answers', () => {
-    expect(activityLevel(undefined)).toBe(0);
-    expect(
-      [0, 5, 15, 25, 45].map((answers) => activityLevel({ chars: 1, answers })),
-    ).toEqual([1, 1, 2, 3, 4]);
-  });
-});
-
-describe('memory strength', () => {
-  const p: Progress = {
-    ...emptyProgress(),
-    srs: {
-      人: { box: 0, due: NOW - DAY_MS },
-      大: { box: 3, due: NOW + 2 * DAY_MS },
-      你好: { box: 3, due: NOW + 20 * DAY_MS },
-      谢谢: { box: 5, due: NOW + DAY_MS },
-    },
-  };
-
-  it('counts characters and words in each box', () => {
-    const boxes = srsBoxes(p);
-    expect(boxes).toHaveLength(6);
-    expect(boxes[0]).toEqual({ chars: 1, words: 0 });
-    expect(boxes[3]).toEqual({ chars: 1, words: 1 });
-    expect(boxes[5]).toEqual({ chars: 0, words: 1 });
-  });
-
-  it('forecasts reviews per day, overdue ones today, beyond the week left out', () => {
-    expect(reviewForecast(p, NOW).map((f) => f.count)).toEqual([
-      1, 1, 1, 0, 0, 0, 0,
-    ]);
-    expect(reviewForecast(p, NOW)[0]!.day).toBe('2026-11-25');
-  });
 });
 
 describe('best streak', () => {
@@ -233,29 +145,15 @@ describe('best streak', () => {
   });
 });
 
-describe('accuracy and mistakes', () => {
-  it('has no accuracy before any round', () => {
-    expect(practiceAccuracy(emptyProgress())).toEqual({
-      rounds: 0,
-      accuracy: undefined,
-      trend: undefined,
-    });
-  });
-
-  it('compares the latest rounds with the first ones', () => {
-    const tries = Array.from({ length: 10 }, (_, i) => ({
-      right: i < 5 ? 5 : 9,
-      total: 10,
-      stars: 3,
-      at: NOW + i,
-    }));
-    const p: Progress = {
-      ...emptyProgress(),
-      classPracticeStats: { '1:zh-en:1': { tries } },
-    };
-    const result = practiceAccuracy(p);
-    expect(result.rounds).toBe(10);
-    expect(result.accuracy).toBeCloseTo(0.7);
-    expect(result.trend).toBeCloseTo(0.4);
-  });
+it('counts the right answers of the class rounds, repeated mistakes aside', () => {
+  expect(practiceAccuracy(emptyProgress())).toBeUndefined();
+  const round = (right: number) => ({ right, total: 10, stars: 3, at: NOW });
+  const p: Progress = {
+    ...emptyProgress(),
+    classPracticeStats: {
+      '1:zh-en:1': { tries: [round(5), round(9)] },
+      '1:mistakes:1': { tries: [round(1)] },
+    },
+  };
+  expect(practiceAccuracy(p)).toBeCloseTo(0.7);
 });

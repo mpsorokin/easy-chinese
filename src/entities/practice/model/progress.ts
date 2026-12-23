@@ -12,20 +12,28 @@ import { isDaily } from '@/entities/practice/model/daily.ts';
 import { normalizeMistakes } from '@/entities/practice/model/mistakes.ts';
 import { isCount, isRecord } from '@/shared/lib/index.ts';
 import {
+  ACTIVITY_ID,
   CLASS_PRACTICE_KEY,
   DAY_KEY,
   JOURNEY_KEY,
   LESSON_KEY,
+  RESULT_REF,
   SINGLE_CHAR,
   SRS_KEY,
   STORY_PRACTICE_KEY,
   keyMatches,
   normalizeMap,
 } from '@/entities/practice/model/progressKeys.ts';
-import { normalizeClassPracticeStats } from '@/entities/practice/model/practiceStats.ts';
+import {
+  normalizeClassPracticeStats,
+  normalizeExerciseStats,
+  normalizeStoryPracticeStats,
+} from '@/entities/practice/model/practiceStats.ts';
 import {
   isStars,
   type CharProgress,
+  type CopybookDay,
+  type CopybookEntry,
   type DayActivity,
   type ExerciseProgress,
   type LessonProgress,
@@ -36,6 +44,7 @@ export * from '@/entities/practice/model/progressTypes.ts';
 export {
   CLASS_PRACTICE_KEY,
   courseLessonKey,
+  exerciseKey,
   isMistakesKey,
   isSrsKey,
   journeyKey,
@@ -43,6 +52,7 @@ export {
   mistakesKey,
   practiceKey,
   type PracticeKind,
+  type RoundStore,
 } from '@/entities/practice/model/progressKeys.ts';
 export {
   latestTries,
@@ -97,6 +107,20 @@ const normalizeSrs = (raw: unknown) =>
     isSrsEntry(v) ? { box: v.box, due: v.due } : undefined,
   );
 
+function normalizeCopybookEntry(raw: unknown): CopybookEntry | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const [times, best, mistakes, at] = raw as unknown[];
+  return isCount(times) && isGrade(best) && isCount(mistakes) && isCount(at)
+    ? [times, best, mistakes, at]
+    : undefined;
+}
+const normalizeCopybook = (raw: unknown) =>
+  normalizeMap(raw, keyMatches(DAY_KEY), (day): CopybookDay | undefined =>
+    normalizeMap(day, keyMatches(SINGLE_CHAR), normalizeCopybookEntry),
+  );
+
+const countOf = (value: unknown) => (isCount(value) ? value : undefined);
+
 const stars = (value: unknown) => (isStars(value) ? value : undefined);
 
 // Stored progress → valid Progress. Invalid entries are dropped; v1 data gets empty lessons.
@@ -130,6 +154,13 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
   const journey = normalizeJourney(raw.journey);
   const srs = normalizeSrs(raw.srs);
   const history = normalizeHistory(raw.history);
+  const storyPracticeStats = normalizeStoryPracticeStats(
+    raw.storyPracticeStats,
+  );
+  const exerciseStats = normalizeExerciseStats(raw.exerciseStats);
+  const copybook = normalizeCopybook(raw.copybook);
+  const removed = normalizeMap(raw.removed, keyMatches(ACTIVITY_ID), countOf);
+  const unlogged = normalizeMap(raw.unlogged, keyMatches(RESULT_REF), stars);
   return {
     version: 2,
     chars,
@@ -142,6 +173,9 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
       : {}),
     ...(classPracticeStats ? { classPracticeStats } : {}),
     ...(storyPractice ? { storyPractice } : {}),
+    ...(storyPracticeStats ? { storyPracticeStats } : {}),
+    ...(exerciseStats ? { exerciseStats } : {}),
+    ...(copybook ? { copybook } : {}),
     ...(journey ? { journey } : {}),
     ...(Object.keys(mistakes).length ? { mistakes } : {}),
     ...(srs ? { srs } : {}),
@@ -149,6 +183,8 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
       ? { daily: { day: raw.daily.day, streak: raw.daily.streak } }
       : {}),
     ...(history ? { history } : {}),
+    ...(removed ? { removed } : {}),
+    ...(unlogged ? { unlogged } : {}),
   };
 }
 

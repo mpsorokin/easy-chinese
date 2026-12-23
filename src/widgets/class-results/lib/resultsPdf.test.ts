@@ -154,13 +154,18 @@ describe('lesson results PDF', () => {
   });
 
   it('prints the runs through the mistakes as a table of their own', async () => {
-    let p = recordMistakesTry(emptyProgress(), 1, {
+    let p = recordMistakesTry(emptyProgress(), 'class:1', {
       stars: 4,
       right: 30,
       total: 47,
       at: 1,
     });
-    p = recordMistakesTry(p, 1, { stars: 4, right: 25, total: 38, at: 2 });
+    p = recordMistakesTry(p, 'class:1', {
+      stars: 4,
+      right: 25,
+      total: 38,
+      at: 2,
+    });
     texts.length = 0;
     await buildResultsPdf(report(p), renderText);
     const title = texts.indexOf(t.results.runs.toUpperCase());

@@ -7,7 +7,7 @@ import { journeyPath } from '@/shared/config/index.ts';
 import { useCourseParams, useLevelParam } from '@/entities/course/index.ts';
 import { PASS_GRADE, journeyKey } from '@/entities/practice/index.ts';
 import { getProgress } from '@/entities/practice/index.ts';
-import { saveStep } from '@/entities/practice/index.ts';
+import { saveReview, saveStep } from '@/entities/practice/index.ts';
 import {
   REVIEW_MAX,
   reviewItems,
@@ -35,8 +35,8 @@ export function JourneyPracticePage() {
       back={back}
       exitLabel={t.journey.toMap}
       build={() => practiceQuiz(level, lesson, part)}
-      onFinish={(grade) =>
-        saveStep(journeyKey(level.id, lesson.id, 'practice', part), grade)
+      onFinish={(...round) =>
+        saveStep(journeyKey(level.id, lesson.id, 'practice', part), ...round)
       }
     />
   );
@@ -67,8 +67,8 @@ function JourneyCheckpoint() {
       back={back}
       exitLabel={t.journey.toMap}
       build={() => checkpointQuiz(level, lesson, dialogues)}
-      onFinish={(grade) =>
-        saveStep(journeyKey(level.id, lesson.id, 'checkpoint'), grade)
+      onFinish={(...round) =>
+        saveStep(journeyKey(level.id, lesson.id, 'checkpoint'), ...round)
       }
       resultNote={(_right, _total, grade) => (
         <span
@@ -99,7 +99,9 @@ export function JourneyReviewPage() {
           reviewItems(getProgress(), Date.now()).slice(0, REVIEW_MAX),
         )
       }
-      onFinish={() => {}}
+      onFinish={(_grade, stars, result) =>
+        saveReview(reviewKey(level.id), stars, result)
+      }
     />
   );
 }

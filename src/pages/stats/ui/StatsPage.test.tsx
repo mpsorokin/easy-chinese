@@ -1,10 +1,50 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { expect, it } from 'vitest';
-import { dayKey } from '@/entities/practice/model/daily.ts';
+import { beforeEach, expect, it, vi } from 'vitest';
+import {
+  _seedProgress,
+  dayKey,
+  emptyProgress,
+  getProgress,
+  logActivity,
+  recordPractice,
+  type Progress,
+} from '@/entities/practice/index.ts';
 import StatsPage from '@/pages/stats/ui/StatsPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
+import { formatDate } from '@/shared/lib/index.ts';
+import { stubDialog } from '@/shared/lib/test/dom.ts';
+
+const build = vi.hoisted(() => vi.fn());
+vi.mock('@/pages/stats/lib/activityPdf.ts', () => ({
+  buildActivityPdf: build,
+  activityFileName: () => 'activity',
+}));
+vi.mock('@/shared/lib/downloadFile.ts', () => ({ downloadFile: vi.fn() }));
+
+const NOW = new Date(2026, 11, 23, 15).getTime();
+const at = (day: number) => new Date(2026, 11, day, 12).getTime();
+
+beforeEach(() => {
+  stubDialog();
+  vi.useFakeTimers({ toFake: ['Date'], now: NOW });
+  build.mockReset().mockResolvedValue({ bytes: new Uint8Array(), pages: 1 });
+});
+
+const round = (p: Progress, day: number, stars: number) =>
+  logActivity(
+    recordPractice(
+      p,
+      'class',
+      '3:zh-en:1',
+      stars,
+      { right: stars * 2, total: 10, seconds: 60 },
+      at(day),
+    ),
+    at(day),
+    { answers: 10 },
+  );
 
 const page = () =>
   render(
@@ -12,76 +52,109 @@ const page = () =>
       <StatsPage />
     </MemoryRouter>,
   );
+const press = (name: string | RegExp) =>
+  fireEvent.click(screen.getByRole('button', { name }));
+const day = (n: number, activities: number) =>
+  t.stats.dayLabel(formatDate(at(n)), activities);
+const rows = () => document.querySelectorAll('.stats-activity');
 
 it('shows empty statistics for a new learner', () => {
   page();
   expect(screen.getByRole('heading', { name: t.stats.title })).toBeTruthy();
-  expect(screen.getByText(t.stats.historyNote)).toBeTruthy();
+  expect(screen.getByText(t.stats.empty)).toBeTruthy();
   expect(screen.getByText(t.stats.reviewEmpty)).toBeTruthy();
-  expect(screen.getAllByText(t.stats.recentEmpty)).toHaveLength(2);
-  for (const title of [t.stats.memory, t.stats.accuracy, t.stats.lessons])
-    expect(screen.getByRole('heading', { name: title })).toBeTruthy();
-  expect(screen.getByText(t.stats.memoryEmpty)).toBeTruthy();
-  expect(screen.getByText(t.stats.accuracyEmpty)).toBeTruthy();
   expect(screen.getByText(t.stats.mistakesEmpty)).toBeTruthy();
+  expect(screen.queryByRole('button', { name: t.stats.print })).toBeNull();
 });
 
-it('uses the selected activity period in both the calendar and the summary', () => {
-  const sixWeeksAgo = new Date();
-  sixWeeksAgo.setDate(sixWeeksAgo.getDate() - 42);
-  localStorage.setItem(
-    'hanzi:progress',
-    JSON.stringify({
-      version: 2,
-      chars: {},
-      lessons: {},
-      history: {
-        [dayKey(sixWeeksAgo.getTime())]: { chars: 0, answers: 1 },
-      },
-    }),
-  );
+it('lists the activities of the period chosen in the calendar', () => {
+  _seedProgress(round(round(round(emptyProgress(), 2, 3), 20, 5), 22, 4));
   page();
-  expect(screen.getByText(t.stats.activeDaysValue(1, 12))).toBeTruthy();
-  expect(
-    screen.getByRole('img', { name: t.stats.activityLabel(1, 12) }),
-  ).toBeTruthy();
+  expect(rows()).toHaveLength(3);
+  press(day(20, 1));
+  expect(rows()).toHaveLength(1);
+  expect(screen.getByRole('heading', { name: '20 Dec 2026' })).toBeTruthy();
+  expect(screen.getByRole('img', { name: t.stats.starsLabel(5) })).toBeTruthy();
 
-  fireEvent.change(
-    screen.getByRole('combobox', { name: t.stats.activityPeriod }),
-    {
-      target: { value: '4' },
-    },
-  );
+  press(t.stats.periods.week);
+  press(day(22, 1));
+  expect(rows()).toHaveLength(1);
+  press(t.stats.periods.range);
+  press(day(20, 1));
+  expect(screen.getByText(t.stats.rangeEnd)).toBeTruthy();
+  press(day(22, 1));
+  expect(rows()).toHaveLength(2);
 
-  expect(screen.getByText(t.stats.activeDaysValue(0, 4))).toBeTruthy();
-  expect(
-    screen.getByRole('img', { name: t.stats.activityLabel(0, 4) }),
-  ).toBeTruthy();
+  press(t.stats.periods.month);
+  press(t.stats.previousMonth);
+  expect(screen.getByText(t.stats.empty)).toBeTruthy();
 });
 
-it('shows written characters, word statuses and the review link', () => {
-  const now = Date.now();
-  localStorage.setItem(
-    'hanzi:progress',
-    JSON.stringify({
-      version: 2,
-      chars: { 人: { best: 3, attempts: 2, mistakes: 0, lastAt: now } },
-      lessons: {},
-      srs: { 人: { box: 0, due: now - 1000 } },
-      history: { '2026-11-25': { chars: 1, answers: 0 } },
+it('deletes an activity and its result only once confirmed', () => {
+  _seedProgress(round(round(emptyProgress(), 20, 3), 22, 5));
+  page();
+  const [latest] = screen.getAllByRole('button', { name: /^Delete Chinese/ });
+  fireEvent.click(latest!);
+  let dialog = screen.getByRole('dialog', { name: t.stats.deleteTitle(1) });
+  fireEvent.click(within(dialog).getByRole('button', { name: t.cancel }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(rows()).toHaveLength(2);
+
+  fireEvent.click(latest!);
+  dialog = screen.getByRole('dialog');
+  fireEvent.click(within(dialog).getByRole('button', { name: t.stats.delete }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(rows()).toHaveLength(1);
+  expect(screen.getByText(t.stats.deleted(1))).toBeTruthy();
+  expect(getProgress().classPractice).toEqual({ '3:zh-en:1': 3 });
+  expect(screen.getByRole('button', { name: day(22, 0) })).toBeTruthy();
+});
+
+it('deletes everything in the period and nothing outside it', () => {
+  _seedProgress(round(round(emptyProgress(), 2, 3), 22, 5));
+  page();
+  press(t.stats.periods.week);
+  press(t.stats.deleteAll);
+  fireEvent.click(
+    within(screen.getByRole('dialog')).getByRole('button', {
+      name: t.stats.delete,
     }),
   );
-  localStorage.setItem('hanzi:vocabulary', JSON.stringify({ 人: 'known' }));
+  expect(screen.getByText(t.stats.empty)).toBeTruthy();
+  expect(Object.keys(getProgress().history!)).toEqual([dayKey(at(2))]);
+});
+
+it('prints the period', async () => {
+  _seedProgress(round(round(emptyProgress(), 2, 3), 22, 5));
   page();
-  expect(screen.getByLabelText(t.stats.charLabel('人', 3, 2))).toBeTruthy();
+  press(day(22, 1));
+  press(t.stats.print);
+  const dialog = screen.getByRole('dialog', { name: t.stats.printTitle });
+  expect(dialog.textContent).toContain('22 Dec 2026');
+  fireEvent.click(within(dialog).getByRole('button', { name: t.results.yes }));
+  expect(await screen.findByText(new RegExp(t.results.done))).toBeTruthy();
+  expect(build.mock.calls[0]![0]).toMatchObject({
+    from: '2026-12-22',
+    to: '2026-12-22',
+    activities: [{ key: '3:zh-en:1', stars: 5 }],
+  });
+});
+
+it('links to the review and to the mistakes', () => {
+  _seedProgress({
+    srs: { 人: { box: 0, due: NOW - 1000 } },
+    mistakes: { 'story:my-day:今天': { at: 1 } },
+  });
+  page();
   expect(screen.getByText(t.stats.reviewCount(1))).toBeTruthy();
   expect(
     screen
       .getByRole('link', { name: t.stats.reviewStart })
       .getAttribute('href'),
   ).toBe('/hsk/1/journey/review');
-  expect(screen.queryByText(t.stats.historyNote)).toBeNull();
   expect(
-    screen.getByRole('img', { name: t.stats.memoryLabel(1, 0) }),
-  ).toBeTruthy();
+    screen
+      .getByRole('link', { name: `${t.stats.mistakeAreas.story}1` })
+      .getAttribute('href'),
+  ).toBe('/reading');
 });

@@ -39,8 +39,8 @@ export default function ExerciseQuiz({
       exitLabel={exitLabel}
       mistakes={mistakes}
       build={() => buildQuiz(exercise, input())}
-      onFinish={(grade, stars) =>
-        saveExercise(progressKey, exercise, grade, stars)
+      onFinish={(grade, stars, result) =>
+        saveExercise(progressKey, exercise, grade, stars, result)
       }
     />
   );

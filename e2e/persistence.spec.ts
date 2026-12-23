@@ -43,10 +43,10 @@ test.describe('stored data', () => {
     const vocabulary = { 你好: 'known' };
     test.use({ storage: { progress, vocabulary } });
 
-    test('a file from Stats brings all progress to an empty device', async ({
+    test('a file from My Classes brings all progress to an empty device', async ({
       page,
     }) => {
-      await page.goto('/stats');
+      await page.goto('/my-classes');
       const download = page.waitForEvent('download');
       await page.getByRole('button', { name: t.backup.export }).click();
       const file = await download;

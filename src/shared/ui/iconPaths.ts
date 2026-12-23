@@ -25,6 +25,8 @@ export const iconPaths = {
   hourglass:
     'M5 3h14M5 21h14M7 3v3c0 3 1.6 4.4 5 6-3.4 1.6-5 3-5 6v3m10-18v3c0 3-1.6 4.4-5 6 3.4 1.6 5 3 5 6v3',
   close: 'm6 6 12 12M18 6 6 18',
+  trash:
+    'M4 7h16M10 11v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3',
   pencil: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
   download: 'M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12',
   share:

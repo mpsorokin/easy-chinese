@@ -1,6 +1,7 @@
 .my-classes {
   --class-muted: #755544;
   --exercise-muted: var(--class-muted);
+  --dialog-muted: var(--class-muted);
   --class-art-surface: #f9ecdc;
   --class-accent-wash: #fff3e6;
   --class-pad: clamp(14px, 3.1vw, 26px);

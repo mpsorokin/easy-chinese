@@ -11,7 +11,7 @@ test.describe('stats', () => {
       t.stats.title,
     );
     await expect(page.getByText(t.stats.reviewEmpty)).toBeVisible();
-    await expect(page.getByText(t.stats.recentEmpty).first()).toBeVisible();
+    await expect(page.getByText(t.stats.empty)).toBeVisible();
   });
 
   test.describe('with progress', () => {
@@ -33,22 +33,50 @@ test.describe('stats', () => {
       },
     });
 
-    test('shows streak, characters and the review', async ({ page }) => {
+    test('shows the streak, the days practised and the review', async ({
+      page,
+    }) => {
       await page.clock.setFixedTime(NOW);
       await page.goto('/stats');
       const main = page.locator('main');
       await expect(main).toContainText(t.stats.streakValue(3));
-      await expect(
-        page.getByRole('img', { name: t.stats.activityLabel(3, 12) }),
-      ).toBeVisible();
-      await expect(page.getByText(t.stats.weakEmpty)).toHaveCount(0);
-      await expect(
-        page.getByRole('heading', { name: t.stats.recent }),
-      ).toBeVisible();
+      await expect(page.getByText(t.stats.dayOnly)).toHaveCount(3);
       await expect(page.getByText(t.stats.reviewCount(2))).toBeVisible();
 
       await page.getByRole('link', { name: t.stats.reviewStart }).click();
       await expect(page).toHaveURL(/\/hsk\/1\/journey\/review$/);
+    });
+
+    test('deletes a day after asking, for good', async ({ page }) => {
+      await page.clock.setFixedTime(NOW);
+      await page.goto('/stats');
+      await page
+        .getByRole('button', { name: t.stats.dayLabel('15 Jun 2026', 1) })
+        .click();
+      await page
+        .getByRole('button', { name: t.stats.deleteOne(t.stats.dayOnly) })
+        .click();
+      const dialog = page.getByRole('dialog', { name: t.stats.deleteTitle(1) });
+      await dialog.getByRole('button', { name: t.stats.delete }).click();
+      await expect(dialog).toHaveCount(0);
+      await expect(page.getByText(t.stats.empty)).toBeVisible();
+      await page.reload();
+      await expect(page.getByText(t.stats.dayOnly)).toHaveCount(2);
+      await expect(page.locator('main')).toContainText(t.stats.streakValue(2));
+    });
+
+    test('prints the month', async ({ page }) => {
+      await page.clock.setFixedTime(NOW);
+      await page.goto('/stats');
+      await page.getByRole('button', { name: t.stats.print }).click();
+      const download = page.waitForEvent('download');
+      await page
+        .getByRole('dialog', { name: t.stats.printTitle })
+        .getByRole('button', { name: t.results.yes })
+        .click();
+      expect((await download).suggestedFilename()).toBe(
+        'easy-chinese-activity-2026-06-01-to-2026-06-30.pdf',
+      );
     });
 
     test('the home header shows the streak', async ({ page }) => {

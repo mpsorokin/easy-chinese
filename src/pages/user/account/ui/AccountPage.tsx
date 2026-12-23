@@ -39,7 +39,7 @@ export default function AccountPage() {
   // The same items the review asks about, so its link always leads to a question.
   const due = reviewItems(progress, now).length;
   const hsk1 = wordStats(progress, statuses, HSK1_LEVEL.words);
-  const { accuracy } = practiceAccuracy(progress);
+  const accuracy = practiceAccuracy(progress);
   const medals = (medal: 'gold' | 'platinum') =>
     regions.filter((region) => region.medal === medal).length;
 

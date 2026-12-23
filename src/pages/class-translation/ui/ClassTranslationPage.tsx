@@ -159,7 +159,9 @@ export function StoryTranslationPage() {
       part={parts.length > 1 ? romanNumeral(index + 1) : undefined}
       back={storyPath(story)}
       exitLabel={t.readingBackToStory}
-      saveScore={(score) => savePractice('story', roundKey, score)}
+      saveScore={(score, result) =>
+        savePractice('story', roundKey, score, result)
+      }
     />
   );
 }

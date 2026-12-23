@@ -63,7 +63,7 @@ it('asks before printing a lesson and prints only it on Yes', async () => {
   const dialog = screen.getByRole('dialog');
   expect(dialog.textContent).toContain(t.results.question);
   expect(dialog.textContent).toContain(t.results.hint(t.lessonN(2)));
-  fireEvent.click(screen.getByRole('button', { name: t.results.cancel }));
+  fireEvent.click(screen.getByRole('button', { name: t.cancel }));
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(print).not.toHaveBeenCalled();
 

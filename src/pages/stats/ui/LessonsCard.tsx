@@ -3,9 +3,9 @@ import { RADICALS, radicalKey } from '@/entities/radical/index.ts';
 import { readingStories } from '@/entities/story/index.ts';
 import type { Progress } from '@/entities/practice/index.ts';
 import { useClassJourney } from '@/features/journey/index.ts';
-import { SectionHeading, Stat } from '@/widgets/stats/index.ts';
+import { SectionHeading, Stat } from '@/pages/stats/ui/StatsParts.tsx';
 import { t } from '@/shared/i18n/index.ts';
-import { classesPath } from '@/shared/config/index.ts';
+import { classesPath, classPath } from '@/shared/config/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 
 // Steps done in each class lesson, with its mistakes to review; radicals and stories tried.
@@ -27,33 +27,25 @@ export default function LessonsCard({ progress }: { progress: Progress }) {
         id="stats-lessons"
         icon="graduation-cap"
         title={t.stats.lessons}
-        action={{
-          to: classesPath,
-          label: t.stats.lessonsDone(journey.done, journey.total),
-        }}
-      />
-      <ul className="stats-meters stats-lesson-rows" role="list">
+      >
+        <Link className="stats-link" to={classesPath}>
+          {t.stats.lessonsDone(journey.done, journey.total)}
+          <WriteIcon name="chevron" />
+        </Link>
+      </SectionHeading>
+      <ul role="list">
         {journey.regions.map(({ lesson, total, done, pending, reviewHref }) => (
           <li key={lesson.id}>
-            <span className="stats-meter-label">
-              <span className="stats-lesson-number">{lesson.id}</span>
-              <span className="stats-lesson-title">
-                <span lang="zh-Hans">{lesson.hanzi}</span>
-                <small>{lesson.title}</small>
-              </span>
-            </span>
-            <span className="stats-meter-progress">
-              <span>
-                {pending > 0 && (
-                  <Link className="stats-badge" to={reviewHref}>
-                    {t.stats.lessonPending(pending)}
-                  </Link>
-                )}
-                {t.stats.coverageValue(done, total)}
-              </span>
-              <Meter value={done} max={total} />
-            </span>
-            <b>
+            <Link className="stats-lesson" to={classPath(lesson.id)}>
+              <b>{t.lessonN(lesson.id)}</b>
+              <span lang="zh-Hans">{lesson.hanzi}</span>
+            </Link>
+            {pending > 0 && (
+              <Link className="stats-badge" to={reviewHref}>
+                {t.stats.lessonPending(pending)}
+              </Link>
+            )}
+            <span className="stats-lesson-done">
               {total > 0 && done === total ? (
                 <span title={t.stats.lessonComplete}>
                   <WriteIcon name="circle-check" />
@@ -62,24 +54,21 @@ export default function LessonsCard({ progress }: { progress: Progress }) {
                   </span>
                 </span>
               ) : (
-                `${total ? Math.round((done / total) * 100) : 0}%`
+                t.stats.coverageValue(done, total)
               )}
-            </b>
+            </span>
+            <Meter value={done} max={total} />
           </li>
         ))}
       </ul>
-      <dl className="stats-tiles stats-counts stats-extras">
+      <dl className="stats-figures">
         <Stat
-          icon="character"
-          tone="slate"
           label={t.stats.radicals}
-          value={t.stats.triedValue(radicals, RADICALS.length)}
+          value={t.stats.coverageValue(radicals, RADICALS.length)}
         />
         <Stat
-          icon="book"
-          tone="slate"
           label={t.stats.stories}
-          value={t.stats.triedValue(stories, readingStories.length)}
+          value={t.stats.coverageValue(stories, readingStories.length)}
         />
       </dl>
     </section>

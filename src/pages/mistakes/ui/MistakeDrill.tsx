@@ -11,10 +11,10 @@ import {
   pendingEntries,
   quizStars,
   saveItemReviewed,
+  saveMistakesTry,
   saveQuiz,
   saveQuizAnswer,
   type QuizAnswer,
-  type RoundResult,
 } from '@/entities/practice/index.ts';
 import { QUEUE_PARAM } from '@/shared/config/index.ts';
 import type { Question } from '@/entities/exercise/index.ts';
@@ -147,14 +147,11 @@ export default function MistakeDrill<Entry, Step>({
   title,
   back,
   trackActivity = true,
-  onQueueDone,
   ...drill
 }: Drill<Entry, Step> & {
   title: ReactNode;
   back: string;
   trackActivity?: boolean | 'daily';
-  // All answers of a finished queue, the repeated ones too.
-  onQueueDone?: (result: RoundResult) => void;
 }) {
   const { scope } = drill;
   const [params, setParams] = useSearchParams();
@@ -200,7 +197,8 @@ export default function MistakeDrill<Entry, Step>({
       }));
     }
     if (answers.length < questions.length) return;
-    onQueueDone?.({
+    // All answers of the queue, the repeated ones too.
+    saveMistakesTry(scope, {
       right: answers.filter((answer) => answer.right).length,
       total: answers.length,
       ...(ms !== undefined && { seconds: Math.round(ms / 1000) }),

@@ -2,6 +2,7 @@
 export { default as ExerciseGrid, MistakesLink } from './ui/ExerciseGrid.tsx';
 export { mistakesLinkLabel } from './model/mistakesLabel.ts';
 export {
+  exerciseIcons,
   lessonTiles,
   practiceIcons,
   practiceTiles,

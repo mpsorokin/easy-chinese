@@ -1,24 +1,24 @@
-.cj-print-dialog {
+.confirm-dialog {
   width: min(calc(100% - 32px), 400px);
   margin: auto;
   padding: 0;
-  border: 1px solid var(--cj-line, var(--line));
+  border: 1px solid var(--dialog-line, var(--line));
   border-radius: 22px;
-  background: var(--cj-card, var(--card));
+  background: var(--dialog-surface, var(--card));
   color: var(--ink);
   box-shadow: 0 24px 60px rgb(0 0 0 / 28%);
 }
-.cj-print-dialog::backdrop {
+.confirm-dialog::backdrop {
   background: var(--backdrop);
 }
-.cj-print-panel {
+.confirm-panel {
   display: grid;
   justify-items: center;
   gap: 8px;
   padding: 24px 20px 20px;
   text-align: center;
 }
-.cj-print-badge {
+.confirm-badge {
   display: grid;
   place-items: center;
   width: 52px;
@@ -27,33 +27,33 @@
   background: var(--accent-soft);
   color: var(--accent);
 }
-.cj-print-badge svg {
+.confirm-badge svg {
   width: 26px;
   height: 26px;
 }
-.cj-print-panel h2 {
+.confirm-panel h2 {
   margin: 4px 0 0;
   font:
     bold 21px/1.2 Georgia,
     serif;
 }
-.cj-print-panel p {
+.confirm-panel p {
   margin: 0;
   font-size: 15px;
 }
-.cj-print-panel .cj-print-hint {
-  color: var(--class-muted, var(--muted));
+.confirm-panel .confirm-hint {
+  color: var(--dialog-muted, var(--muted));
   font-size: 13px;
 }
-.cj-print-panel .cj-print-msg {
-  color: var(--class-muted, var(--muted));
+.confirm-panel .confirm-message {
+  color: var(--dialog-muted, var(--muted));
   font-weight: 600;
   font-size: 14px;
 }
-.cj-print-panel .cj-print-error {
+.confirm-panel .confirm-error {
   color: var(--error);
 }
-.cj-print-actions {
+.confirm-actions {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -61,17 +61,17 @@
   width: 100%;
   margin-top: 10px;
 }
-.cj-print-actions .btn {
+.confirm-actions .btn {
   font-weight: 600;
 }
-.cj-print-yes {
+.confirm-yes {
   border-color: var(--accent-fill);
   background: var(--accent-fill);
   color: var(--on-accent);
 }
-.cj-print-yes:hover {
+.confirm-yes:hover {
   background: var(--accent-fill-hover);
 }
-.cj-print-yes:disabled {
+.confirm-yes:disabled {
   opacity: 0.7;
 }

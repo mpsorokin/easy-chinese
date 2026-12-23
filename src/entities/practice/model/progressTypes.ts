@@ -36,15 +36,25 @@ export type LessonProgress = Partial<Record<ExerciseId, ExerciseProgress>>;
 // Right answers out of all questions of a finished round, and how long it took. Rounds
 // finished (or begun) before the time was measured have no `seconds`.
 export type RoundResult = { right: number; total: number; seconds?: number };
-// One finished round of a class practice round key.
+// One finished round of an exercise.
 export type PracticeTry = RoundResult & {
   stars: number; // 0 to 5
   at: number;
 };
-// Finished rounds of one class practice round key, oldest first, for the printed results.
+// Finished rounds of one exercise, oldest first, for the statistics and the printed results.
 // Only the latest PRACTICE_TRIES are kept; rounds finished before it existed have none.
 export type PracticeStats = { tries: PracticeTry[] };
-export const PRACTICE_TRIES = 20;
+export const PRACTICE_TRIES = 100;
+
+// A character written in the copybook on one day: how many times, its best grade, all
+// mistakes and when it was last finished. A tuple, as a year of them is stored.
+export type CopybookEntry = [
+  times: number,
+  best: Grade,
+  mistakes: number,
+  at: number,
+];
+export type CopybookDay = Record<string, CopybookEntry>; // by character
 
 // What was done on one day, for the statistics calendar. A day with an entry was practised,
 // even when both counts are 0 (only a story read, for example).
@@ -66,11 +76,21 @@ export type Progress = {
   classPractice?: Record<string, number>; // best score, 0 to 5, per class/direction/part
   classPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys and mistakesKey
   storyPractice?: Record<string, number>; // best score, 0 to 5, per story/direction/part
+  storyPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys and mistakesKey
+  // Finished rounds of lessons, radicals and the HSK journey, by exerciseKey.
+  exerciseStats?: Record<string, PracticeStats>;
+  copybook?: Record<string, CopybookDay>; // by dayKey, the last HISTORY_DAYS days
   journey?: Record<string, ExerciseProgress>; // by journeyKey
   srs?: Record<string, SrsEntry>; // by character or word
   daily?: Daily;
   mistakes?: Mistakes;
   history?: Record<string, DayActivity>; // by dayKey, the last HISTORY_DAYS days
+  // Activities taken out of the statistics, by activity id, and when. They stay here, so that
+  // a device or a backup that still has one does not bring it back (see activities.ts).
+  removed?: Record<string, number>;
+  // The best stars (a character's best grade) made before finished rounds were kept, by
+  // resultRef: what is left of a result once its rounds are removed.
+  unlogged?: Record<string, number>;
 };
 
 export const emptyProgress = (): Progress => ({

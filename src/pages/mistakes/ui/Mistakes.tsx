@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router';
-import { isClassSource, saveMistakesTry } from '@/entities/practice/index.ts';
+import { isClassSource } from '@/entities/practice/index.ts';
 import {
   withJourney,
   type ClassOwner,
@@ -22,7 +22,7 @@ export type MistakesScope = {
   back: { to: string; children: string };
   context: string;
   contextLang?: string;
-  // Whose printed results count the finished queues; stories have none.
+  // Whose results can be printed; stories have none.
   results?: { id: ClassOwner; name: string };
 };
 
@@ -34,15 +34,7 @@ export default function Mistakes({
   scope: MistakesScope;
   format: string | undefined;
 }) {
-  const {
-    source,
-    words,
-    pool = words,
-    modes,
-    context,
-    contextLang,
-    results,
-  } = scope;
+  const { source, words, pool = words, modes, context, contextLang } = scope;
   const path = withJourney(scope.path, scope.journey);
   if (format === undefined) return <MistakesList key={path} scope={scope} />;
   if (format !== 'drill') return <Navigate to={path} replace />;
@@ -60,7 +52,6 @@ export default function Mistakes({
       itemOf={({ w }) => w}
       steps={drillModes(modes)}
       ask={(mode, word, waiting) => wordQuestion(mode, word, pool, waiting)}
-      onQueueDone={results && ((result) => saveMistakesTry(results.id, result))}
       trackActivity={isClassSource(source) ? 'daily' : true}
     />
   );

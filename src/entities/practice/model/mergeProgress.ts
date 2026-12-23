@@ -1,6 +1,11 @@
 // Two devices' progress as one, for importing a backup and for syncing. The better or the later of two
 // entries stays, and only what can be told apart (character attempts by device, practice tries
-// by time) is put together, so importing the same file again changes nothing.
+// by time) is put together, so importing the same file again changes nothing. An activity
+// removed on either device is taken out of both.
+import {
+  applyRemoved,
+  keepUnlogged,
+} from '@/entities/practice/model/activities.ts';
 import { mergeAttempts } from '@/entities/practice/model/charAttempts.ts';
 import { mergeDaily } from '@/entities/practice/model/daily.ts';
 import { betterGrade } from '@/entities/practice/model/grading.ts';
@@ -11,6 +16,7 @@ import {
 } from '@/entities/practice/model/progress.ts';
 import type {
   CharProgress,
+  CopybookEntry,
   DayActivity,
   ExerciseProgress,
   Progress,
@@ -41,7 +47,18 @@ const mergeDay = (a: DayActivity, b: DayActivity): DayActivity => ({
   answers: Math.max(a.answers, b.answers),
 });
 
-export function mergeProgress(current: Progress, incoming: Progress): Progress {
+// The same character on the same day: the fuller entry, as both may hold the same writing.
+const mergeCopybook = (a: CopybookEntry, b: CopybookEntry): CopybookEntry => [
+  Math.max(a[0], b[0]),
+  betterGrade(a[1], b[1]),
+  Math.max(a[2], b[2]),
+  Math.max(a[3], b[3]),
+];
+
+export function mergeProgress(here: Progress, other: Progress): Progress {
+  const removed = mergeRecords(here.removed, other.removed, Math.max);
+  const current = keepUnlogged(here, removed);
+  const incoming = keepUnlogged(other, removed);
   const history = mergeRecords(current.history, incoming.history, mergeDay);
   const merged = {
     version: 2,
@@ -57,12 +74,23 @@ export function mergeProgress(current: Progress, incoming: Progress): Progress {
     ),
     classPracticeStats: mergePracticeStats(
       current.classPracticeStats,
-      incoming.classPracticeStats ?? {},
+      incoming.classPracticeStats,
     ),
     storyPractice: mergeRecords(
       current.storyPractice,
       incoming.storyPractice,
       Math.max,
+    ),
+    storyPracticeStats: mergePracticeStats(
+      current.storyPracticeStats,
+      incoming.storyPracticeStats,
+    ),
+    exerciseStats: mergePracticeStats(
+      current.exerciseStats,
+      incoming.exerciseStats,
+    ),
+    copybook: mergeRecords(current.copybook, incoming.copybook, (a, b) =>
+      mergeRecords(a, b, mergeCopybook),
     ),
     journey: mergeRecords(current.journey, incoming.journey, mergeExercise),
     srs: mergeRecords(current.srs, incoming.srs, mergeSrs),
@@ -72,7 +100,9 @@ export function mergeProgress(current: Progress, incoming: Progress): Progress {
         : (current.daily ?? incoming.daily),
     mistakes: mergeMistakes(current.mistakes, incoming.mistakes ?? {}),
     history,
+    removed,
+    unlogged: mergeRecords(current.unlogged, incoming.unlogged, Math.max),
   };
   // Leaves out the optional maps that are empty.
-  return normalizeProgress(merged) ?? current;
+  return applyRemoved(normalizeProgress(merged) ?? current);
 }

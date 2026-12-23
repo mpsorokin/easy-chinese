@@ -296,70 +296,89 @@ export const t = {
   },
   stats: {
     title: 'Statistics',
-    description: 'Your words, characters and practice across the app.',
-    view: 'View statistics',
+    description: 'What you practised, day by day.',
     streak: 'Streak',
     streakValue: (n: number) => count(n, 'day'),
     bestStreak: 'Best streak',
     activeDays: 'Active days',
-    activeDaysValue: (n: number, weeks: number) => `${n} in ${weeks} weeks`,
-    activity: 'Activity',
-    activityPeriod: 'Activity period',
-    lastWeeks: (weeks: number) => `Last ${weeks} weeks`,
-    activityLabel: (days: number, weeks: number) =>
-      `${count(days, 'active day')} in the last ${weeks} weeks`,
-    dayTitle: (day: string, chars: number, answers: number) =>
-      `${day}: ${count(chars, 'character')} written, ${count(answers, 'answer')}`,
+    // The calendar and its period.
+    calendar: 'Calendar',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    period: 'Period',
+    periods: { day: 'Day', week: 'Week', month: 'Month', range: 'Range' },
+    rangeHint: 'Choose the first day, then the last.',
+    rangeEnd: 'Now choose the last day.',
+    dayLabel: (day: string, activities: number) =>
+      `${day}: ${activities ? count(activities, 'activity', 'activities') : 'no practice'}`,
     less: 'Less',
     more: 'More',
-    historyNote:
-      'Activity is recorded from the first practice after this update.',
-    words: 'Words',
-    wordDetails: 'View details',
-    wordsKnown: 'Known',
-    wordsLearning: 'Learning',
-    wordsNew: 'New',
-    wordsWritten: 'Written',
-    wordsWrittenHint: 'Every character of the word written',
-    wordsRemembered: 'Remembered',
-    wordsRememberedHint: 'Held in quizzes for a week or more',
-    characters: 'Characters',
-    charsWritten: 'Written',
-    charsMastered: 'Three stars',
-    viewPractice: 'View practice',
-    hsk1: 'HSK 1 coverage',
-    viewHsk1: 'View HSK 1',
-    hsk1Words: 'Words known',
-    hsk1WordsWritten: 'Words written',
-    hsk1Chars: 'Characters written',
-    coverageValue: (n: number, total: number) => `${n} / ${total}`,
-    recent: 'Recently written',
-    weak: 'Needs work',
-    weakEmpty: 'Every character you wrote has three stars.',
-    recentEmpty: 'Characters you write in the copybook appear here.',
-    review: 'Due for review',
+    // The activities of the period.
+    activities: 'Activities',
+    time: 'Time',
+    timeValue: (seconds: number) => {
+      const minutes = Math.max(1, Math.round(seconds / 60));
+      const hours = Math.floor(minutes / 60);
+      return hours ? `${hours} h ${minutes % 60} min` : `${minutes} min`;
+    },
+    accuracy: 'Accuracy',
+    accuracyValue: (pct: number) => `${pct}%`,
+    none: '–',
+    empty: 'No practice in this period.',
+    emptyHint:
+      'Finished exercises, reviews and copybook characters appear here.',
+    showMore: (n: number) => `Show ${n} more`,
+    right: (right: number, total: number) => `${right}/${total} right`,
+    starsLabel: (n: number) => `${n} of 5 stars`,
+    copybook: 'Copybook',
+    copybookChars: (n: number) => count(n, 'character'),
+    dayOnly: 'Practice without details',
+    dayOnlyCounts: (chars: number, answers: number) =>
+      [
+        ...(chars ? [`${count(chars, 'character')} written`] : []),
+        ...(answers ? [count(answers, 'answer')] : []),
+      ].join(', ') || 'Reading or an unfinished round',
+    mistakes: 'Mistakes review',
+    print: 'Print',
+    delete: 'Delete',
+    deleteAll: 'Delete all',
+    deleteOne: (name: string) => `Delete ${name}`,
+    deleteTitle: (n: number) =>
+      n === 1 ? 'Delete this activity?' : `Delete ${n} activities?`,
+    deletePeriod: (period: string) => `Everything you did: ${period}.`,
+    deleteHint:
+      'Its result goes too: stars are counted again from your other rounds, so a medal or an open boss may be lost. A day left empty leaves your streak. This cannot be undone.',
+    deleteDayHint:
+      'The rounds of this day were not kept, so your stars stay. The day leaves your streak. This cannot be undone.',
+    deleted: (n: number) =>
+      n === 1 ? 'Activity deleted' : `${n} activities deleted`,
+    deleteFailed: 'Could not delete. Please check browser storage.',
+    // The printed activity (pages/stats/lib/activityPdf.ts).
+    printTitle: 'Print activity?',
+    printQuestion: (period: string, n: number) =>
+      `${period}: ${count(n, 'activity', 'activities')}.`,
+    printHint: 'A PDF with the totals and every activity of the period.',
+    pdf: {
+      title: 'Easy Chinese · Activity',
+      heading: 'Activity report',
+      footer: (page: number, pages: number) =>
+        `Easy Chinese · Activity · page ${page} of ${pages}`,
+      columns: {
+        at: 'Finished',
+        activity: 'Activity',
+        place: 'Where',
+        score: 'Score',
+        right: 'Right',
+        time: 'Duration',
+      },
+      fileName: (from: string, to: string) =>
+        `easy-chinese-activity-${from === to ? from : `${from}-to-${to}`}`,
+    },
+    // What waits for review.
+    review: 'Review',
     reviewCount: (n: number) => `${count(n, 'item')} ready to review`,
     reviewEmpty: 'Nothing to review right now.',
     reviewStart: 'Review now',
-    reviewOpen: 'Open review',
-    charLabel: (char: string, stars: number, attempts: number) =>
-      `${char}: ${stars} of 3 stars, ${count(attempts, 'attempt')}`,
-    memory: 'Memory strength',
-    memoryLabel: (items: number, held: number) =>
-      `${count(items, 'item')} in review, ${held} held for a week or more`,
-    memoryEmpty: 'Words and characters from quizzes appear here.',
-    boxes: ['Again', '1 day', '3 days', '1 week', '2 weeks', '1 month'],
-    boxTitle: (box: string, words: number, chars: number) =>
-      `${box}: ${count(words, 'word')}, ${count(chars, 'character')}`,
-    forecast: 'Reviews ahead',
-    forecastTitle: (day: string, n: number) => `${day}: ${count(n, 'review')}`,
-    todayShort: 'Today',
-    accuracy: 'Accuracy',
-    accuracyValue: (pct: number) => `${pct}%`,
-    accuracyRounds: (n: number) => `over ${count(n, 'class round')}`,
-    accuracyTrend: (points: number) =>
-      `${points >= 0 ? '+' : '−'}${Math.abs(points)} points since your first rounds`,
-    accuracyEmpty: 'Finish a class practice round to see your accuracy.',
     openMistakes: 'Mistakes to review',
     mistakesEmpty: 'No mistakes waiting for review.',
     mistakeAreas: { class: 'Classes', story: 'Stories', radical: 'Radicals' },
@@ -367,9 +386,9 @@ export const t = {
     lessonsDone: (done: number, total: number) => `${done} / ${total} steps`,
     lessonPending: (n: number) => `${n} to review`,
     lessonComplete: 'Complete',
+    coverageValue: (n: number, total: number) => `${n} / ${total}`,
     radicals: 'Radicals',
     stories: 'Stories',
-    triedValue: (n: number, total: number) => `${n} / ${total} tried`,
   },
   myClassesDescription: 'Materials from lessons with your teacher',
   noClasses: 'No class materials yet.',
@@ -461,7 +480,6 @@ export const t = {
     hint: (name: string) =>
       `A PDF of ${name}: exercises done, scores, mistakes and what is left to review.`,
     yes: 'Yes',
-    cancel: 'Cancel',
     done: 'The PDF is ready.',
     pdfTitle: 'Easy Chinese · Class results',
     heading: (name: string) => `${name} results`,
@@ -698,7 +716,6 @@ export const t = {
   wordWritingKnown: 'Known by writing',
   wordWritingLearned: 'Learned by writing',
   wordWritingHistory: 'Writing history',
-  wordWritingCompleted: 'Completed series',
   quizUndo: '⌫',
   quizUndoLabel: 'Undo',
   quizListen: 'Listen',
@@ -763,6 +780,7 @@ export const t = {
 
   // Character picker
   close: 'Close',
+  cancel: 'Cancel',
 
   // Strips
   strokeOrder: 'Stroke order',

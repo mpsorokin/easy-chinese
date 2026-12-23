@@ -100,7 +100,7 @@ describe('lesson results report', () => {
     expect(report(emptyProgress()).runs).toEqual([]);
     const attempt = { stars: 4, right: 30, total: 36, at: 5, seconds: 90 };
     const p: Progress = {
-      ...recordMistakesTry(emptyProgress(), id, attempt),
+      ...recordMistakesTry(emptyProgress(), `class:${id}`, attempt),
       mistakes: { [`class:${id}:${wordA}`]: { at: 1 } },
     };
     const stored = normalizeProgress(JSON.parse(JSON.stringify(p)))!;

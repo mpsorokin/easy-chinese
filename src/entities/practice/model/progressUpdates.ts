@@ -1,17 +1,33 @@
 // Changes to learning progress: each takes progress and returns a new copy. Pure data,
 // no React or storage (see useProgress.ts for the saved versions).
 import { addAttempt } from '@/entities/practice/model/charAttempts.ts';
-import { betterGrade } from '@/entities/practice/model/grading.ts';
+import {
+  betterGrade,
+  gradeToStars,
+} from '@/entities/practice/model/grading.ts';
 import type { Grade } from '@/entities/practice/model/grading.ts';
 import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
+import { CLASS_MISTAKES } from '@/shared/config/index.ts';
 import { DAY_MS, srsAnswer } from '@/entities/practice/model/srs.ts';
 import { addDay, dayKey } from '@/entities/practice/model/daily.ts';
 import {
+  exerciseKey,
   HISTORY_DAYS,
   isSrsKey,
   latestTries,
   mistakesKey,
 } from '@/entities/practice/model/progress.ts';
+import {
+  resultRef,
+  type RoundStore,
+} from '@/entities/practice/model/progressKeys.ts';
+import {
+  roundsOf,
+  STATS_FIELD,
+  unloggedGrade,
+  unloggedStars,
+  withUnlogged,
+} from '@/entities/practice/model/results.ts';
 import type {
   AttemptResult,
   CharProgress,
@@ -21,6 +37,42 @@ import type {
   Progress,
   RoundResult,
 } from '@/entities/practice/model/progress.ts';
+
+// The oldest day kept in the calendar and the copybook on the day of `at`.
+const oldestDay = (at: number) => dayKey(at - (HISTORY_DAYS - 1) * DAY_MS);
+
+// One more character in the copybook of its day. The best grades of the days dropped for
+// their age stay in `unlogged`.
+function logCopybook(p: Progress, r: AttemptResult): Progress {
+  const { char, grade, mistakes, at } = r;
+  const day = dayKey(at);
+  const oldest = oldestDay(at);
+  const days = Object.entries(p.copybook ?? {});
+  const kept = Object.fromEntries(days.filter(([d]) => d >= oldest));
+  const current = { ...p, copybook: kept };
+  const dropped = days
+    .filter(([d]) => d < oldest)
+    .flatMap(([, chars]) => Object.keys(chars));
+  const [times, best, before] = kept[day]?.[char] ?? [0, undefined, 0];
+  return {
+    ...withUnlogged(
+      p,
+      Object.fromEntries(
+        [char, ...dropped].map((c) => [
+          resultRef('char', c),
+          unloggedGrade(current, c),
+        ]),
+      ),
+    ),
+    copybook: {
+      ...kept,
+      [day]: {
+        ...kept[day],
+        [char]: [times + 1, betterGrade(best, grade), before + mistakes, at],
+      },
+    },
+  };
+}
 
 // `device`: the one the character was written on (deviceId.ts).
 export function recordAttempt(
@@ -34,10 +86,37 @@ export function recordAttempt(
     ...addAttempt(prev, device, r.mistakes),
     lastAt: r.at,
   };
-  return { ...p, chars: { ...p.chars, [r.char]: next } };
+  return { ...logCopybook(p, r), chars: { ...p.chars, [r.char]: next } };
 }
 
-// Keeps the best grade and the best stars (0 to 5) of a lesson exercise.
+// One more finished round of an exercise. Call it before saving the best result: one that no
+// round kept explains is remembered as `unlogged`.
+function addTry(
+  p: Progress,
+  store: RoundStore,
+  key: string,
+  attempt: PracticeTry,
+): Progress {
+  const field = STATS_FIELD[store];
+  return {
+    ...withUnlogged(p, {
+      [resultRef(store, key)]: unloggedStars(p, store, key),
+    }),
+    [field]: {
+      ...p[field],
+      [key]: { tries: latestTries([...roundsOf(p, store, key), attempt]) },
+    },
+  };
+}
+
+const roundTry = (
+  stars: number,
+  result: RoundResult,
+  at: number,
+): PracticeTry => ({ stars, ...result, at });
+
+// Keeps the best grade and the best stars (0 to 5) of a lesson exercise, and the finished
+// round (`result`).
 export function recordLesson(
   p: Progress,
   key: string,
@@ -45,28 +124,49 @@ export function recordLesson(
   grade: Grade,
   at: number,
   stars?: number,
+  result?: RoundResult,
 ): Progress {
+  const base = result
+    ? addTry(
+        p,
+        'exercise',
+        exerciseKey(key, ex),
+        roundTry(stars ?? gradeToStars(grade), result, at),
+      )
+    : p;
   const lesson = p.lessons[key] ?? {};
   const prev = lesson[ex];
   const best = betterGrade(prev?.best, grade);
   const bestStars = Math.max(prev?.stars ?? -1, stars ?? -1);
   const next = bestStars >= 0 ? { best, at, stars: bestStars } : { best, at };
   return {
-    ...p,
+    ...base,
     lessons: { ...p.lessons, [key]: { ...lesson, [ex]: next } },
   };
 }
 
-// Keeps the best result of a journey step.
+// Keeps the best result of a journey step, and the finished round of a quiz (`result`).
 export function recordJourney(
   p: Progress,
   key: string,
   grade: Grade,
   at: number,
+  stars = gradeToStars(grade),
+  result?: RoundResult,
 ): Progress {
   const best = betterGrade(p.journey?.[key]?.best, grade);
-  return { ...p, journey: { ...p.journey, [key]: { best, at } } };
+  return {
+    ...(result ? addTry(p, 'exercise', key, roundTry(stars, result, at)) : p),
+    journey: { ...p.journey, [key]: { best, at } },
+  };
 }
+
+// A finished round of the journey's review, which keeps no score.
+export const recordReview = (
+  p: Progress,
+  key: string,
+  attempt: PracticeTry,
+): Progress => addTry(p, 'exercise', key, attempt);
 
 // One quiz answer about a character or word: moves it in the review boxes.
 export function recordAnswer(
@@ -91,7 +191,7 @@ export function logActivity(
   add: Partial<DayActivity> = {},
 ): Progress {
   const day = dayKey(at);
-  const oldest = dayKey(at - (HISTORY_DAYS - 1) * DAY_MS);
+  const oldest = oldestDay(at);
   const prev = p.history?.[day] ?? { chars: 0, answers: 0 };
   const history = Object.fromEntries(
     Object.entries(p.history ?? {}).filter(([d]) => d >= oldest),
@@ -103,29 +203,22 @@ export function logActivity(
   return { ...p, daily: addDay(p.daily, at), history };
 }
 
-const addTry = (p: Progress, key: string, attempt: PracticeTry): Progress => ({
-  ...p,
-  classPracticeStats: {
-    ...p.classPracticeStats,
-    [key]: {
-      tries: latestTries([
-        ...(p.classPracticeStats?.[key]?.tries ?? []),
-        attempt,
-      ]),
-    },
-  },
-});
-
-// One finished queue of the mistakes of a class or boss. Only the attempt is kept: it is no
-// exercise of the lesson, so it has no best score and does not move the journey.
-export const recordMistakesTry = (
+// One finished queue of the mistakes of a class, boss, story or radical, by its scope
+// ('class:3', see mistakes.ts). Only the attempt is kept: it is no exercise of the lesson, so
+// it has no best score and does not move the journey.
+export function recordMistakesTry(
   p: Progress,
-  owner: number | string,
+  scope: string,
   attempt: PracticeTry,
-): Progress => addTry(p, mistakesKey(owner), attempt);
+): Progress {
+  const [kind = '', owner = ''] = scope.split(':');
+  return kind === 'class' || kind === 'story'
+    ? addTry(p, kind, mistakesKey(owner), attempt)
+    : addTry(p, 'exercise', exerciseKey(scope, CLASS_MISTAKES), attempt);
+}
 
-// Keeps the best score of a practice round (see practiceKey).
-// Class rounds also keep each finished attempt (`result`, at `at`).
+// Keeps the best score of a practice round (see practiceKey) and the finished round
+// (`result`, at `at`).
 export function recordPractice(
   p: Progress,
   kind: PracticeKind,
@@ -136,11 +229,9 @@ export function recordPractice(
 ): Progress {
   const field = `${kind}Practice` as const;
   const scores = p[field];
-  const next: Progress = {
-    ...p,
+  return {
+    ...(result ? addTry(p, kind, key, roundTry(score, result, at)) : p),
     ...(kind === 'class' ? { lastClassPractice: key } : {}),
     [field]: { ...scores, [key]: Math.max(scores?.[key] ?? 0, score) },
   };
-  if (kind !== 'class' || !result) return next;
-  return addTry(next, key, { stars: score, ...result, at });
 }

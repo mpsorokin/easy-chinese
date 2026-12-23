@@ -5,7 +5,6 @@ import {
   openWriting,
   updateWriting,
   writingStatus,
-  writingSummary,
 } from '@/entities/word-writing/model/wordWriting.ts';
 import type { WordWritingJournal } from '@/entities/word-writing/model/wordWriting.ts';
 
@@ -128,7 +127,7 @@ it('remembers only the latest quiz rounds of an attempt', () => {
   );
 });
 
-it('summarises known, learned and completed series', () => {
+it('tells known words from learned ones', () => {
   const learned: WordWritingJournal = { word, attempts: [] };
   const { id } = openWriting(learned, undefined, 1, false);
   for (let pass = 0; pass < 8; pass++) writePass(learned, id, pass, 2);
@@ -136,11 +135,11 @@ it('summarises known, learned and completed series', () => {
   writePass(known, openWriting(known, undefined, 1, false).id, 0, 2);
   const untouched: WordWritingJournal = { word, attempts: [] };
   openWriting(untouched, undefined, 1, false);
-  expect(writingSummary([learned, known, untouched])).toEqual({
-    known: 1,
-    learned: 1,
-    completed: 1,
-  });
+  expect([learned, known, untouched].map(writingStatus)).toEqual([
+    'learned',
+    'known',
+    'new',
+  ]);
   expect(bestWritingGrade(known)).toBeUndefined();
 });
 

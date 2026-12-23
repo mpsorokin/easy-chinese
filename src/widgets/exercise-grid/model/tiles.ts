@@ -112,7 +112,7 @@ export function practiceTiles<M extends PracticeMode>({
   );
 }
 
-const exerciseIcons: Record<ExerciseId, IconName> = {
+export const exerciseIcons: Record<ExerciseId, IconName> = {
   write: 'brush',
   wordWrite: 'brush',
   pick: 'target',

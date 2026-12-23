@@ -23,6 +23,12 @@ const dateTimeFormat = new Intl.DateTimeFormat(LOCALE, {
   dateStyle: 'medium',
   timeStyle: 'short',
 });
+const dayFormat = new Intl.DateTimeFormat(LOCALE, {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+});
+const timeFormat = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short' });
 const weekdayFormat = new Intl.DateTimeFormat(LOCALE, { weekday: 'short' });
 
 // "16 Dec 2026".
@@ -34,6 +40,17 @@ export const formatMonth = (time: number | Date): string =>
 // "16 Dec 2026, 14:05".
 export const formatDateTime = (time: number | Date): string =>
   dateTimeFormat.format(time);
+// "Wed, 16 Dec".
+export const formatDay = (time: number | Date): string =>
+  dayFormat.format(time);
+// "14:05".
+export const formatTime = (time: number | Date): string =>
+  timeFormat.format(time);
+// "14–20 Dec 2026"; one date when both are the same day.
+export const formatDateRange = (
+  from: number | Date,
+  to: number | Date,
+): string => dateFormat.formatRange(from, to);
 // Minutes and seconds, "05:07"; an hour and more stays in minutes, "75:30".
 export const formatDuration = (seconds: number): string =>
   `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;

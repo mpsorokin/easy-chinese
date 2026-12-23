@@ -1,6 +1,7 @@
 // Public API of shared/ui.
 export { default as BackLink } from './BackLink.tsx';
 export { default as CanvasCell } from './CanvasCell.tsx';
+export { default as ConfirmDialog } from './ConfirmDialog.tsx';
 export { default as Meter } from './Meter.tsx';
 export { default as Seg } from './Seg.tsx';
 export { default as SpeakButton } from './SpeakButton.tsx';

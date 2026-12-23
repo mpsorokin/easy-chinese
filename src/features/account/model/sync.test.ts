@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { beforeEach, expect, it, vi } from 'vitest';
 import {
+  activitiesOf,
+  deleteActivities,
   emptyProgress,
   courseLessonKey,
   journeyKey,
@@ -259,6 +261,30 @@ it.each(practice)(
     expect(wordMarksValue.get()).toEqual(words);
   },
 );
+
+it('carries a deletion to another device, which cannot bring it back', async () => {
+  const use = devices(2);
+  const key = practiceKey(3, 'zh-en', 1);
+  savePractice('class', key, 5, { right: 10, total: 10 });
+  expect(await syncNow()).toBe('ok');
+  use(1);
+  expect(await syncNow()).toBe('ok');
+  expect(activitiesOf(progressValue.get())).toHaveLength(1);
+
+  use(0);
+  const ids = activitiesOf(progressValue.get()).map(({ id }) => id);
+  expect(deleteActivities(ids)).toBe(true);
+  expect(await syncNow()).toBe('ok');
+
+  use(1);
+  expect(await syncNow()).toBe('ok');
+  expect(activitiesOf(progressValue.get())).toEqual([]);
+  expect(progressValue.get().classPractice?.[key]).toBeUndefined();
+
+  use(0);
+  expect(await syncNow()).toBe('ok');
+  expect(activitiesOf(progressValue.get())).toEqual([]);
+});
 
 it('keeps an answer given while a sync is on its way', async () => {
   setWordStatus('电脑', 'known');

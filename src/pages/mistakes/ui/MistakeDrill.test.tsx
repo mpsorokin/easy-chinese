@@ -108,8 +108,10 @@ it('takes a character off once every step is right, a missed one repeated', () =
     vi.advanceTimersByTime(3_000);
   });
   expect(toast()).toBeUndefined();
-  // Only classes have printed results.
-  expect(getProgress().classPracticeStats).toBeUndefined();
+  // The finished queue is kept for the statistics.
+  expect(getProgress().exerciseStats?.['radical:yan:mistakes']?.tries).toEqual([
+    expect.objectContaining({ at: expect.any(Number) }),
+  ]);
 });
 
 it('sends an empty pile back to the mistakes page', () => {

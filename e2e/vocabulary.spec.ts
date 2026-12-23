@@ -31,9 +31,6 @@ test.describe('vocabulary', () => {
 
     await filters.getByRole('button', { name: t.wordStatus.known }).click();
     await expect(page.getByText(t.vocabularyEmptyStatus.known)).toBeVisible();
-
-    await page.goto('/stats');
-    await expect(page.locator('main')).toContainText(t.stats.words);
   });
 
   test('an unknown search offers to clear it', async ({ page }) => {

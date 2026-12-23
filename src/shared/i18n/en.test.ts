@@ -32,9 +32,13 @@ test('counts pick the singular or the plural', () => {
   expect(t.vocabularyResultCount(3, false)).toBe('3 words');
 
   expect(t.stats.streakValue(1)).toBe('1 day');
-  expect(t.stats.dayTitle('Mon', 1, 2)).toContain('1 character');
+  expect(t.stats.dayLabel('1 Dec', 1)).toBe('1 Dec: 1 activity');
+  expect(t.stats.dayLabel('1 Dec', 2)).toBe('1 Dec: 2 activities');
+  expect(t.stats.dayLabel('1 Dec', 0)).toBe('1 Dec: no practice');
+  expect(t.stats.dayOnlyCounts(1, 2)).toBe('1 character written, 2 answers');
   expect(t.stats.reviewCount(2)).toBe('2 items ready to review');
-  expect(t.stats.charLabel('你', 2, 1)).toContain('1 attempt');
+  expect(t.stats.timeValue(20)).toBe('1 min');
+  expect(t.stats.timeValue(3900)).toBe('1 h 5 min');
 });
 
 test('grades choose the summary wording', () => {
@@ -73,9 +77,9 @@ test('the remaining formatters keep their wording', () => {
     t.readingListenSentence(3),
     t.wordStatusLabel('你好'),
     t.wordMemory(1, 5),
-    t.stats.activeDaysValue(4, 8),
-    t.stats.lastWeeks(8),
-    t.stats.activityLabel(4, 8),
+    t.stats.deleteTitle(4),
+    t.stats.deleted(4),
+    t.stats.printQuestion('December 2026', 4),
     t.stats.coverageValue(3, 10),
     t.levelMeta(5, 2),
     t.topicsDone(1, 4),
@@ -132,9 +136,9 @@ test('the remaining formatters keep their wording', () => {
       "Play sentence 3",
       "Status for 你好",
       "Quiz memory: 1 of 5",
-      "4 in 8 weeks",
-      "Last 8 weeks",
-      "4 active days in the last 8 weeks",
+      "Delete 4 activities?",
+      "4 activities deleted",
+      "December 2026: 4 activities.",
       "3 / 10",
       "5 characters · 2 words",
       "1 of 4 topics",

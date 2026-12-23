@@ -45,11 +45,26 @@ export function toDocs(p: Progress, words: WordMarks): Docs {
     owner(`class:${key}`),
   );
   put('storyPractice', p.storyPractice, (key) => owner(`story:${key}`));
+  put('storyPracticeStats', p.storyPracticeStats, (key) =>
+    owner(`story:${key}`),
+  );
   put('mistakes', p.mistakes, owner);
 
   const whole = {
-    hsk: { chars: p.chars, lessons: p.lessons, journey: p.journey, srs: p.srs },
-    activity: { daily: p.daily, history: p.history },
+    hsk: {
+      chars: p.chars,
+      lessons: p.lessons,
+      journey: p.journey,
+      srs: p.srs,
+      exerciseStats: p.exerciseStats,
+      copybook: p.copybook,
+    },
+    activity: {
+      daily: p.daily,
+      history: p.history,
+      removed: p.removed,
+      unlogged: p.unlogged,
+    },
     words: { words },
   };
   return Object.fromEntries([

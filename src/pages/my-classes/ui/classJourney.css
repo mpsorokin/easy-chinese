@@ -3,6 +3,8 @@
   --cj-art: url('../../../shared/art/home/canal-day.webp');
   --cj-line: #e2cdb9;
   --cj-card: #fffaf3;
+  --dialog-line: var(--cj-line);
+  --dialog-surface: var(--cj-card);
 }
 
 html:has(.class-journey):not([data-theme='dark']) {
