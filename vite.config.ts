@@ -18,7 +18,7 @@ const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as {
   version: string;
 };
 
-const PAPER = '#f7f2e8'; // --paper in src/styles/base.css
+const PAPER = '#f7f2e8'; // --paper in src/app/styles/base.css
 
 const SCREENSHOT_LABELS = {
   home: 'Home: the current lesson, daily streak',

@@ -1,12 +1,13 @@
 ---
-description: Никогда не создавать git-коммиты в этом репозитории
+description: Commit or push only when the user explicitly asks for it
 alwaysApply: true
 ---
 
-# Без коммитов
+# No commits unless asked
 
-Не создавай git-коммиты и не отправляй изменения в удалённый репозиторий.
+Leave changes in the working copy, unstaged and uncommitted. The user decides when to commit.
 
-- Не вызывай `git add`, `git commit`, `git push`, `git commit --amend` и не создавай коммиты никаким другим способом.
-- Оставляй правки только в рабочей копии. Коммит делает пользователь.
-- Это правило не ослабляет явная просьба закоммитить в том же разговоре: всё равно не коммитить.
+- Do not run `git add`, `git commit`, `git push` or `git commit --amend` on your own. An approved
+  plan or a finished step is not a request to commit.
+- When the user explicitly asks for a commit, make that one and nothing more; follow
+  `commit-messages.mdc`. A request to commit is not a request to push.

@@ -1,9 +1,7 @@
 # HSK 1 design QA
 
-- Source: `C:/Users/alex_/AppData/Local/Temp/hsk-level-reference.png`
-- Browser capture: `C:/Users/alex_/AppData/Local/Temp/hsk-level-mobile.jpg`
-- Topic detail: `C:/Users/alex_/AppData/Local/Temp/hsk-level-topic-detail.jpg`
-- Reference detail: `C:/Users/alex_/AppData/Local/Temp/hsk-level-reference-detail.png`
+A log of past visual checks. The screenshots they compared were temporary and are not kept.
+
 - State: Topics selected, Me and you marked Up next. The browser data has one completed exercise in Numbers.
 - Comparison: The 941 × 1672 px reference was viewed at about 50% scale. The browser used a 470 × 836 CSS-pixel viewport at DPR 1, with 455 CSS pixels of content width. Its screenshot is 455 × 809 px. Layout was also checked at 360 CSS pixels and at the default desktop size.
 ## Findings
@@ -55,7 +53,7 @@ final result: blocked
 ## Copybook home design QA
 
 - Source: Copybook HSK calligraphy home screen.png, the selected 1103 × 1426 dark mock in the conversation.
-- Implementation: `C:/Users/alex_/AppData/Local/Temp/copybook-home-qa/implementation.jpg`. Browser viewport 1103 × 1426 CSS px, capture 1073 × 1426 px. Also reviewed the mobile layout at 320 and 390 CSS px and light mode at 390 CSS px.
+- Implementation: browser viewport 1103 × 1426 CSS px, capture 1073 × 1426 px. Also reviewed the mobile layout at 320 and 390 CSS px and light mode at 390 CSS px.
 - The live state has Introductions as its current topic. The mock shows Politeness. Both show Lesson 1 as the next Journey step and zero progress.
 - Full-view review: The layout follows the hero, current lesson, course progress, and upcoming levels. The tools appear immediately after the upcoming levels on desktop and mobile. The application retains its shared page width.
 - Focused review: The hero has a serif headline, cinnabar action, warm lantern scene, and compact step and streak row. The current-lesson card has four gridded glyph previews. Course progress appears once.
