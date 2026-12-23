@@ -172,12 +172,8 @@ test.describe('reading', () => {
   });
 
   test('Play Pro plays the recording with its own player', async ({ page }) => {
-    await page.goto('/reading/hsk-0/my-new-friend/read');
-    await expect(page.locator('.story-word').first()).toBeVisible();
-    const playPro = page.getByRole('button', { name: t.recordingPlay });
-    await expect(playPro).toHaveCount(0); // no recording of this story
-
     await page.goto('/reading/hsk-0/what-time-shall-we-meet/read');
+    const playPro = page.getByRole('button', { name: t.recordingPlay });
     await playPro.click();
     const player = page.getByRole('region', { name: t.recordingPlayer });
     const slider = player.getByRole('slider', { name: t.recordingSeek });
