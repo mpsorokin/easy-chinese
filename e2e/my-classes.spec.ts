@@ -50,6 +50,21 @@ async function withFirstClass<T>(
 // Class notes come from private-lesson-content/: only the page structure is checked here,
 // not the teacher's text.
 test.describe('my classes', () => {
+  test('closes the medal rules from the backdrop and returns focus', async ({
+    page,
+  }) => {
+    await page.goto('/my-classes');
+    const rules = page.getByRole('button', { name: t.medals.rulesTitle });
+    await rules.click();
+    const dialog = page.getByRole('dialog', { name: t.medals.rulesTitle });
+    await expect(
+      dialog.getByText(t.medals.platinum, { exact: true }),
+    ).toBeVisible();
+    await page.mouse.click(5, 5);
+    await expect(dialog).toBeHidden();
+    await expect(rules).toBeFocused();
+  });
+
   test('lists the classes and opens one', async ({ page }) => {
     await page.goto('/my-classes');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(

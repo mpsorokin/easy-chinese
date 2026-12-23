@@ -8,6 +8,7 @@ import {
 import { classPracticePlan, type ClassUnit } from '@/features/journey/index.ts';
 import { PrintResultsButton } from '@/widgets/class-results/index.ts';
 import { ExerciseGrid, practiceTiles } from '@/widgets/exercise-grid/index.ts';
+import { MedalRules } from '@/widgets/medals/index.ts';
 
 // Print results, the exercises of a lesson or a boss, and the link to its mistakes.
 export default function ClassExercises({ unit }: { unit: ClassUnit }) {
@@ -22,6 +23,7 @@ export default function ClassExercises({ unit }: { unit: ClassUnit }) {
       >
         <header className="class-section-head">
           <h2 id="class-exercises-title">{t.exercisesLabel}</h2>
+          <MedalRules />
         </header>
         <ExerciseGrid
           columns={unit.modes.length + 1}

@@ -96,7 +96,13 @@ it('shows the progress of each lesson on its card', () => {
   renderClasses('/my-classes');
   const progress = document.getElementById('class-progress-1');
   expect(progress?.textContent).toMatch(/^1\/\d+ exercisesWriting 0\/\d+$/);
-  expect(screen.getByText(t.medals.rulesTitle)).toBeTruthy();
+  stubDialog();
+  fireEvent.click(screen.getByRole('button', { name: t.medals.rulesTitle }));
+  const rules = screen.getByRole('dialog', { name: t.medals.rulesTitle });
+  expect(rules.textContent).toContain(t.medals.fourRule(74));
+  expect(rules.textContent).toContain(t.medals.platinumRule(4));
+  fireEvent.click(screen.getByRole('button', { name: t.medals.gotIt }));
+  expect(screen.queryByRole('dialog')).toBeNull();
 });
 
 it('shows how many class words each HSK level lists', () => {

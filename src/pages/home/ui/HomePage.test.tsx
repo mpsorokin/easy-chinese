@@ -60,7 +60,9 @@ it('shows the streak in the header', () => {
 it('asks the theme provider for the other theme', () => {
   const setPreference = vi.fn();
   render(
-    <ThemeContext.Provider value={{ resolved: 'light', setPreference }}>
+    <ThemeContext.Provider
+      value={{ preference: 'light', resolved: 'light', setPreference }}
+    >
       <MemoryRouter>
         <HomePage />
       </MemoryRouter>

@@ -60,23 +60,39 @@
 }
 
 .medal-rules {
-  max-width: 62ch;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.medal-rules summary {
-  width: fit-content;
-  padding-block: 10px;
-  color: var(--accent-strong);
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.medal-rules ul {
-  display: grid;
-  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.medal-rules li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 59px;
+  padding-block: 7px;
+}
+
+.medal-rules li + li {
+  border-top: 1px solid var(--sheet-line);
+}
+
+.medal-rules li > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  color: var(--sheet-accent);
+  background: var(--sheet-tint);
+  font-size: 1.125rem;
+}
+
+.medal-rules strong {
+  font-weight: 600;
+}
+
+.medal-rules .write-icon-star {
+  fill: currentColor;
 }

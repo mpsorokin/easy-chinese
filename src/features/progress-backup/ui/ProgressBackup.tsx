@@ -5,6 +5,7 @@ import {
 } from '@/features/progress-backup/model/progressBackup.ts';
 import { downloadFile, localDate } from '@/shared/lib/index.ts';
 import { t } from '@/shared/i18n/index.ts';
+import { ActionSheet, WriteIcon } from '@/shared/ui/index.ts';
 import '@/features/progress-backup/ui/progressBackup.css';
 
 // Saves all learning progress to a file, or merges such a file into it. With `exportOnly` it
@@ -14,6 +15,15 @@ export default function ProgressBackup({
 }: {
   exportOnly?: boolean;
 }) {
+  if (exportOnly) return <BackupActions exportOnly />;
+  return (
+    <ActionSheet title={t.backup.title} icon="download">
+      <BackupActions exportOnly={false} />
+    </ActionSheet>
+  );
+}
+
+function BackupActions({ exportOnly }: { exportOnly: boolean }) {
   const input = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
 
@@ -41,29 +51,42 @@ export default function ProgressBackup({
     if (input.current) input.current.value = '';
   }
 
-  return (
-    <div className="progress-backup">
-      <div className="progress-backup-actions">
+  const status = message && <p role="status">{message}</p>;
+  if (exportOnly) {
+    return (
+      <div className="progress-backup">
         <button type="button" onClick={download}>
           {t.backup.export}
         </button>
-        {!exportOnly && (
-          <>
-            <button type="button" onClick={() => input.current?.click()}>
-              {t.backup.import}
-            </button>
-            <input
-              ref={input}
-              type="file"
-              accept=".json,application/json"
-              hidden
-              onChange={(event) => void upload(event.target.files?.[0])}
-            />
-          </>
-        )}
+        <p>{t.backup.exportOnly}</p>
+        {status}
       </div>
-      <p>{exportOnly ? t.backup.exportOnly : t.backup.description}</p>
-      {message && <p role="status">{message}</p>}
-    </div>
+    );
+  }
+  return (
+    <>
+      <p>{t.backup.description}</p>
+      <button type="button" className="sheet-action" onClick={download}>
+        {t.backup.export}
+        <WriteIcon name="download" />
+      </button>
+      <button
+        type="button"
+        className="sheet-action sheet-action-secondary"
+        onClick={() => input.current?.click()}
+      >
+        <WriteIcon name="folder" />
+        {t.backup.import}
+      </button>
+      <input
+        ref={input}
+        type="file"
+        accept=".json,application/json"
+        hidden
+        onChange={(event) => void upload(event.target.files?.[0])}
+      />
+      <p>{t.backup.hint}</p>
+      {status}
+    </>
   );
 }

@@ -8,8 +8,9 @@ export function normalizeTheme(raw: unknown): ThemePreference {
 }
 
 export const ThemeContext = createContext<{
+  preference: ThemePreference;
   resolved: ColorScheme;
   setPreference: (preference: ThemePreference) => void;
-}>({ resolved: 'light', setPreference: () => {} });
+}>({ preference: 'system', resolved: 'light', setPreference: () => {} });
 
 export const useTheme = () => useContext(ThemeContext);

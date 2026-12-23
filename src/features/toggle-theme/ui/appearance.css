@@ -1,0 +1,75 @@
+.appearance-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.appearance-choices button {
+  display: grid;
+  padding: 6px;
+  border: 1px solid var(--sheet-line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--sheet-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.appearance-choices button[aria-pressed='true'] {
+  border-color: var(--sheet-accent);
+  background: var(--sheet-tint);
+}
+
+.appearance-choices img {
+  width: 100%;
+  min-width: 0;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.appearance-follow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-block: -8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+}
+
+.appearance-follow span {
+  flex: none;
+  width: 46px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--sheet-soft);
+}
+
+.appearance-follow span::after {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sheet-muted);
+  content: '';
+}
+
+.appearance-follow[aria-checked='true'] span {
+  background: var(--sheet-fill);
+}
+
+.appearance-follow[aria-checked='true'] span::after {
+  transform: translateX(18px);
+  background: var(--sheet-on-fill);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .appearance-follow span::after {
+    transition: transform 160ms ease;
+  }
+}

@@ -1,6 +1,38 @@
 import { expect, readStorage, t, test } from './fixtures.ts';
 
 test.describe('stored data', () => {
+  test('appearance follows the device until a theme is selected', async ({
+    page,
+  }) => {
+    await page.goto('/account');
+    const html = page.locator('html');
+    const trigger = page.getByRole('button', { name: t.appearance.title });
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: t.appearance.title });
+    const follow = dialog.getByRole('switch', { name: t.appearance.follow });
+    await expect(follow).toBeChecked();
+    await dialog.getByRole('button', { name: t.appearance.dark }).click();
+    await expect(follow).not.toBeChecked();
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await dialog.getByRole('button', { name: t.done }).click();
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await page.reload();
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await trigger.click();
+    await follow.click();
+    await expect(html).toHaveAttribute('data-theme', 'light');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await follow.click();
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await dialog.getByRole('button', { name: t.appearance.light }).click();
+    expect(await readStorage(page, 'theme')).toBe('light');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
+
   test.describe('corrupted', () => {
     test.use({
       storage: {
@@ -47,6 +79,7 @@ test.describe('stored data', () => {
       page,
     }) => {
       await page.goto('/my-classes');
+      await page.getByRole('button', { name: t.backup.title }).click();
       const download = page.waitForEvent('download');
       await page.getByRole('button', { name: t.backup.export }).click();
       const file = await download;
@@ -57,6 +90,7 @@ test.describe('stored data', () => {
 
       await page.evaluate(() => localStorage.clear());
       await page.goto('/my-classes');
+      await page.getByRole('button', { name: t.backup.title }).click();
       await page.locator('input[type="file"]').setInputFiles(path);
       await expect(page.getByRole('status')).toHaveText(t.backup.imported);
       expect(await readStorage(page, 'progress')).toEqual(progress);

@@ -74,8 +74,11 @@ it('counts the exercises passed in each story and gives gold for all of them', (
   renderReading(readingHskZeroPath);
   expect(card().textContent).toContain(t.medals.exercises(9, 10));
   expect(card().textContent).not.toContain(t.medals.gold);
-  expect(screen.getByText(t.medals.rulesTitle)).toBeTruthy();
-  expect(screen.queryByText('Platinum:')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: t.medals.rulesTitle }));
+  const rules = screen.getByRole('dialog', { name: t.medals.rulesTitle });
+  expect(rules.textContent).toContain(t.medals.gold);
+  expect(rules.textContent).not.toContain(t.medals.platinum);
+  expect(rules.textContent).not.toContain('writing');
 
   cleanup();
   seed(4);

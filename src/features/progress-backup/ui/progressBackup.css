@@ -1,10 +1,4 @@
-.progress-backup-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.progress-backup-actions button {
+.progress-backup button {
   min-height: 44px;
   padding: 8px 15px;
   border: 1px solid var(--line);
@@ -16,7 +10,7 @@
   cursor: pointer;
 }
 
-.progress-backup-actions button:hover {
+.progress-backup button:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
 }

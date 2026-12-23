@@ -253,10 +253,6 @@ html:has(.auth-page):not([data-theme='dark']) {
   text-align: center;
 }
 
-.auth-backup .progress-backup-actions {
-  justify-content: center;
-}
-
 @media (width >= 760px) {
   .auth-card {
     min-height: 600px;

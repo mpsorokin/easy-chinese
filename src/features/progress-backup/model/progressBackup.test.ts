@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { t } from '@/shared/i18n/en.ts';
+import { stubDialog } from '@/shared/lib/test/dom.ts';
 import {
   _resetProgressCache,
   getProgress,
@@ -68,7 +69,10 @@ it('round trips class progress and merges without touching other progress', () =
 });
 
 it('tells the learner when a backup was exported or imported', async () => {
+  stubDialog();
   render(createElement(ProgressBackup));
+  fireEvent.click(screen.getByRole('button', { name: t.backup.title }));
+  expect(screen.getByRole('dialog', { name: t.backup.title })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: t.backup.export }));
   expect(screen.getByRole('status').textContent).toBe(t.backup.exported);
 

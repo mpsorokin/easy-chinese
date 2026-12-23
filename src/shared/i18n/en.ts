@@ -31,6 +31,13 @@ const count = (n: number, one: string, many?: string) =>
 
 export const t = {
   darkTheme: 'Dark theme',
+  appearance: {
+    title: 'Appearance',
+    light: 'Light',
+    dark: 'Dark',
+    system: 'System',
+    follow: 'Follow device appearance',
+  },
   // Header
   prev: 'Previous',
   next: 'Next',
@@ -391,11 +398,12 @@ export const t = {
   myClassesDescription: 'Materials from lessons with your teacher',
   noClasses: 'No class materials yet.',
   backup: {
-    title: 'Backup',
+    title: 'Progress backup',
     export: 'Export progress',
     import: 'Import progress',
     description:
-      'Save all your progress to a file or move it to another device. Import adds the file to what is here and keeps the best results.',
+      'Export your progress to a file or import a backup on this device.',
+    hint: 'Import keeps the best result for each exercise.',
     exportOnly:
       'Your progress stays in this browser. You can save it to a file without logging in.',
     exported: 'Progress exported.',
@@ -417,33 +425,18 @@ export const t = {
     platinum: 'Platinum',
     exercises: (done: number, total: number) => `${done}/${total} exercises`,
     writing: (done: number, total: number) => `Writing ${done}/${total}`,
-    rulesTitle: 'How stars and medals work',
-    rules: (
-      mistakes: number,
-      share: number,
-      pass: number,
-      writing: boolean,
-    ) => [
-      {
-        term: '5 stars:',
-        text: `no more than ${count(mistakes, 'mistake')} in a round.`,
-      },
-      { term: '4 stars:', text: `at least ${share}% right answers.` },
-      {
-        term: 'Gold:',
-        text: writing
-          ? `${pass} stars or more in every exercise except writing. The lesson is done.`
-          : `${pass} stars or more in every exercise. The story is done.`,
-      },
-      ...(writing
-        ? [
-            {
-              term: 'Platinum:',
-              text: `gold, and ${pass} stars or more in writing too.`,
-            },
-          ]
-        : []),
-    ],
+    rulesTitle: 'Stars & medals',
+    gotIt: 'Got it',
+    five: '5 stars',
+    four: '4 stars',
+    fiveRule: (mistakes: number) =>
+      `At most ${mistakes === 1 ? 'one mistake' : count(mistakes, 'mistake')} per round.`,
+    fourRule: (share: number) => `At least ${share}% correct.`,
+    goldRule: (pass: number, writing: boolean) =>
+      writing
+        ? `Earn ${pass}+ stars in every exercise except writing.`
+        : `Earn ${pass}+ stars in every exercise.`,
+    platinumRule: (pass: number) => `Earn gold and ${pass}+ stars in writing.`,
   },
   // A boss closes every second lesson of My Classes.
   boss: {

@@ -29,6 +29,47 @@ html:has(.account-page):not([data-theme='dark']) {
   background: var(--warm-surface);
 }
 
+.account-preferences {
+  padding-block: 4px;
+}
+
+.account-preferences .sheet-trigger {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 10px 0;
+  gap: 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.account-preferences .sheet-trigger + .sheet-trigger {
+  border-top: 1px solid var(--warm-edge);
+}
+
+.account-preferences .sheet-trigger .write-icon:first-child {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: 12px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.account-preferences .sheet-trigger span:first-of-type {
+  flex: 1;
+  text-align: start;
+}
+
+.account-preferences .sheet-value {
+  color: var(--warm-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
 /* A name card: a red seal, the name and a blossom branch over misty hills. */
 .account-profile {
   position: relative;

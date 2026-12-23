@@ -5,7 +5,8 @@ import { useProgress } from '@/entities/practice/index.ts';
 import { useWordStatuses, vocabulary } from '@/entities/vocabulary/index.ts';
 import { SyncPanel, useAccount } from '@/features/account/index.ts';
 import { reviewItems, useClassJourney } from '@/features/journey/index.ts';
-import { PageToolbar } from '@/features/toggle-theme/index.ts';
+import { ProgressBackup } from '@/features/progress-backup/index.ts';
+import { Appearance, PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   APP_VERSION,
   journeyReviewPath,
@@ -197,6 +198,11 @@ export default function AccountPage() {
           </button>
         </section>
       )}
+
+      <div className="account-panel account-preferences">
+        <Appearance />
+        <ProgressBackup />
+      </div>
 
       {account && (
         <section className="account-panel" aria-labelledby="account-sync">

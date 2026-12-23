@@ -1,4 +1,5 @@
 // Public API of shared/ui.
+export { default as ActionSheet } from './ActionSheet.tsx';
 export { default as BackLink } from './BackLink.tsx';
 export { default as CanvasCell } from './CanvasCell.tsx';
 export { default as ConfirmDialog } from './ConfirmDialog.tsx';

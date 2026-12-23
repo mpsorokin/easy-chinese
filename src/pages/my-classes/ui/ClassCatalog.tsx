@@ -109,11 +109,11 @@ export default function ClassCatalog() {
           <WriteIcon name="layers" /> {t.journey.viewJourney}{' '}
           <WriteIcon name="arrow" />
         </Link>
-        <MedalRules />
         <div className="class-backup">
+          <MedalRules />
           <ProgressBackup />
-          <ClassHskCoverage />
         </div>
+        <ClassHskCoverage />
       </header>
       {classLessons.length ? (
         <ul className="class-list" role="list">
