@@ -72,10 +72,15 @@ test.describe('stats', () => {
       const download = page.waitForEvent('download');
       await page
         .getByRole('dialog', { name: t.stats.printTitle })
-        .getByRole('button', { name: t.results.yes })
+        .getByRole('button', { name: t.printGo })
         .click();
       expect((await download).suggestedFilename()).toBe(
         'easy-chinese-activity-2026-06-01-to-2026-06-30.pdf',
+      );
+      const teacherCopy = page.waitForEvent('download');
+      await page.getByRole('button', { name: t.printLaoshi }).click();
+      expect((await teacherCopy).suggestedFilename()).toBe(
+        'easy-chinese-activity-2026-06-01-to-2026-06-30-laoshi.pdf',
       );
     });
 

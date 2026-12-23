@@ -53,7 +53,7 @@ it('puts Print results in every lesson, under its last exercise', () => {
   }
 });
 
-it('asks before printing a lesson and prints only it on Yes', async () => {
+it('asks before printing a lesson and prints only the selected lesson', async () => {
   renderPage();
   const button = screen.getByRole('button', {
     name: `${t.results.print} · ${t.lessonN(2)}`,
@@ -61,18 +61,19 @@ it('asks before printing a lesson and prints only it on Yes', async () => {
 
   fireEvent.click(button);
   const dialog = screen.getByRole('dialog');
-  expect(dialog.textContent).toContain(t.results.question);
-  expect(dialog.textContent).toContain(t.results.hint(t.lessonN(2)));
+  expect(dialog.textContent).toContain(t.results.hint);
+  expect(dialog.textContent).toContain(t.lessonN(2));
   fireEvent.click(screen.getByRole('button', { name: t.cancel }));
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(print).not.toHaveBeenCalled();
 
   fireEvent.click(button);
-  fireEvent.click(screen.getByRole('button', { name: t.results.yes }));
+  fireEvent.click(screen.getByRole('button', { name: t.printGo }));
   expect(await screen.findByRole('status')).toBeTruthy();
   expect(print).toHaveBeenCalledOnce();
   const [report] = print.mock.calls[0] as [{ id: number }];
   expect(report.id).toBe(2);
+  expect(print.mock.calls[0]![2]).toBe('standard');
   expect(screen.getByRole('status').textContent).toContain(t.printDone(3));
 });
 
@@ -95,11 +96,10 @@ it('prints a boss only once it is open and has words', async () => {
   });
   renderPage();
   fireEvent.click(screen.getByRole('button', { name }));
-  expect(screen.getByRole('dialog').textContent).toContain(
-    t.results.hint(t.boss.name(2)),
-  );
-  fireEvent.click(screen.getByRole('button', { name: t.results.yes }));
+  expect(screen.getByRole('dialog').textContent).toContain(t.boss.name(2));
+  fireEvent.click(screen.getByRole('button', { name: t.printLaoshi }));
   expect(await screen.findByRole('status')).toBeTruthy();
+  expect(print.mock.calls[0]![2]).toBe('laoshi');
   expect(print.mock.calls[0]![0]).toMatchObject({
     id: 'boss-2',
     name: 'Boss 2',

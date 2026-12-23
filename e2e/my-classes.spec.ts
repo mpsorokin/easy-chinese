@@ -50,6 +50,23 @@ async function withFirstClass<T>(
 // Class notes come from private-lesson-content/: only the page structure is checked here,
 // not the teacher's text.
 test.describe('my classes', () => {
+  test('prints a separate lesson PDF for laoshi', async ({ page }) => {
+    await page.goto('/my-classes');
+    await page.getByRole('link', { name: t.classOpenLesson }).first().click();
+    const button = page.getByRole('button', { name: t.results.print });
+    await button.click();
+    const dialog = page.getByRole('dialog', { name: t.results.dialogTitle });
+    await dialog.getByRole('button', { name: t.cancel }).click();
+    await expect(button).toBeFocused();
+    await button.click();
+    const download = page.waitForEvent('download');
+    await dialog.getByRole('button', { name: t.printLaoshi }).click();
+    expect((await download).suggestedFilename()).toMatch(
+      /^easy-chinese-lesson-\d+-results-\d{4}-\d{2}-\d{2}-laoshi\.pdf$/,
+    );
+    await expect(dialog.getByRole('status')).toContainText(t.results.done);
+  });
+
   test('closes the medal rules from the backdrop and returns focus', async ({
     page,
   }) => {

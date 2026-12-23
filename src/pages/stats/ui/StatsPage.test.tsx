@@ -131,7 +131,7 @@ it('prints the period', async () => {
   press(t.stats.print);
   const dialog = screen.getByRole('dialog', { name: t.stats.printTitle });
   expect(dialog.textContent).toContain('22 Dec 2026');
-  fireEvent.click(within(dialog).getByRole('button', { name: t.results.yes }));
+  fireEvent.click(within(dialog).getByRole('button', { name: t.printGo }));
   expect(await screen.findByText(new RegExp(t.results.done))).toBeTruthy();
   expect(build.mock.calls[0]![0]).toMatchObject({
     from: '2026-12-22',

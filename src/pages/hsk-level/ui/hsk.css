@@ -166,52 +166,7 @@
   font-size: 14px;
 }
 
-/* print dialog (bottom sheet) */
-.print-dialog {
-  /* modal <dialog> pinned to the bottom of the screen as a sheet */
-  width: 100%;
-  max-width: 520px;
-  max-height: 85vh;
-  margin: auto auto 0;
-  padding: 0;
-  border: 0;
-  border-radius: 20px 20px 0 0;
-  background: var(--card);
-  color: var(--ink);
-  overflow: hidden;
-}
-.print-dialog::backdrop {
-  background: var(--backdrop);
-}
-.print-dialog-panel {
-  max-height: 85vh;
-  overflow-y: auto;
-}
-.print-dialog-top {
-  padding: 14px 16px 12px;
-  background: var(--paper);
-}
-.print-dialog-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.print-dialog-head b {
-  font-size: 17px;
-}
-.print-dialog-close {
-  border: 0;
-  background: transparent;
-  font-size: 24px;
-  color: var(--muted);
-  width: 40px;
-  height: 40px;
-}
-.print-dialog-meta {
-  margin: 4px 0 6px;
-  color: var(--muted);
-  font-size: 14px;
-}
+/* Worksheet options */
 .print-dialog-chars {
   font-size: 28px;
   line-height: 1.3;
@@ -219,14 +174,9 @@
   max-height: 7.8em; /* six lines; long ready-made sets scroll */
   overflow-y: auto;
 }
-.print-dialog-body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
-}
 .print-dialog-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -236,21 +186,11 @@
   padding: 9px 12px;
   font-size: 15px;
 }
-.print-dialog-go {
-  width: 100%;
-  margin-top: 4px;
-}
-.print-dialog-msg {
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-}
-.print-dialog-msg.hsk-error {
-  color: var(--accent);
-}
-.print-dialog-go:disabled {
-  opacity: 0.6;
-  cursor: default;
+
+@media (height < 680px) {
+  .print-dialog-chars {
+    max-height: 3.9em;
+  }
 }
 
 /* Ready-made set (e.g. HSK 1–2 basics): one-click print card above the search,
@@ -342,14 +282,6 @@
 
 [data-theme='dark'] .hsk-preset-cell {
   background: var(--surface-inset);
-}
-
-[data-theme='dark'] .print-dialog {
-  border: 1px solid var(--line);
-}
-
-[data-theme='dark'] .print-dialog-top {
-  background: var(--surface-raised);
 }
 
 [data-theme='dark'] .hsk-error {

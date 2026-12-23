@@ -151,6 +151,27 @@ describe('lesson results PDF', () => {
     await buildResultsPdf(report(p), renderText);
     expect(texts).toContain('16 Dec 2026, 14:05');
     expect(texts).toContain('05:07');
+
+    p = recordMistakesTry(p, 'class:1', {
+      stars: 4,
+      right: 30,
+      total: 47,
+      at: at + 86_400_000,
+      seconds: 91,
+    });
+    texts.length = 0;
+    await buildResultsPdf(report(p), renderText, 'laoshi');
+    expect(texts).toEqual(
+      expect.arrayContaining([
+        '15 Dec 2026',
+        '16 Dec 2026',
+        '17 Dec 2026',
+        'Mistakes 1',
+        '17',
+      ]),
+    );
+    expect(texts).not.toContain(t.results.columns.time.toUpperCase());
+    expect(texts.join(' ')).not.toMatch(/\d+:\d\d/);
   });
 
   it('prints the runs through the mistakes as a table of their own', async () => {

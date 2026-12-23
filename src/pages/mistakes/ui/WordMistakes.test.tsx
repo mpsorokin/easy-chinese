@@ -241,9 +241,7 @@ it('offers to print the results of the class', () => {
   seedWords(words);
   renderPage(path);
   fireEvent.click(screen.getByRole('button', { name: t.results.print }));
-  expect(screen.getByRole('dialog').textContent).toContain(
-    t.results.hint(t.lessonN(5)),
-  );
+  expect(screen.getByRole('dialog').textContent).toContain(t.lessonN(5));
 });
 
 it('sends the older review addresses to the list', () => {

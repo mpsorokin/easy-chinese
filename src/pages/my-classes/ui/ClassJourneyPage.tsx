@@ -206,9 +206,9 @@ export default function ClassJourneyPage() {
       ))}
       {results.target && (
         <PrintResultsDialog
-          name={results.target.name}
+          {...results.target}
           state={results.state}
-          onConfirm={() => void results.print()}
+          onConfirm={(audience) => void results.print(audience)}
           onClose={results.close}
         />
       )}

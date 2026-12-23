@@ -22,6 +22,7 @@ import {
 import {
   createPdfSheet,
   SHEET,
+  type PdfAudience,
   type PlacedImage,
   type RenderText,
   type Tone,
@@ -44,15 +45,16 @@ const lessonTone: Record<LessonStatus, [Tone, Tone]> = {
 };
 
 // Table columns, widths in pt; they add up to the content width.
-const COLS = [
-  ['exercise', 136],
-  ['status', 82],
-  ['score', 64],
-  ['grade', 56],
-  ['date', 88],
-  ['time', 38],
-  ['mistakes', CW - 136 - 82 - 64 - 56 - 88 - 38],
-] as const;
+const tableColumns = (datesOnly: boolean) =>
+  [
+    ['exercise', datesOnly ? 136 + 38 : 136],
+    ['status', 82],
+    ['score', 64],
+    ['grade', 56],
+    ['date', 88],
+    ...(datesOnly ? [] : [['time', 38] as const]),
+    ['mistakes', CW - 136 - 82 - 64 - 56 - 88 - 38],
+  ] as const;
 const ROW = 21;
 const HEAD_ROW = 18;
 const CHIP_H = 19;
@@ -70,7 +72,11 @@ const stepLabel = (step: ReportStep) =>
 export async function buildResultsPdf(
   report: LessonReport,
   renderText: RenderText,
+  audience: PdfAudience = 'standard',
 ): Promise<{ bytes: Uint8Array; pages: number }> {
+  const datesOnly = audience === 'laoshi';
+  const columns = tableColumns(datesOnly);
+  const finished = datesOnly ? formatDate : formatDateTime;
   const sheet = await createPdfSheet({ PDFDocument, rgb }, renderText, {
     title: r.pdfTitle,
     brand: r.brand,
@@ -125,7 +131,7 @@ export async function buildResultsPdf(
   // ---- The lesson ----
   const tableHead = async () => {
     let x = ML;
-    for (const [key, width] of COLS) {
+    for (const [key, width] of columns) {
       const im = await text(
         r.columns[key].toUpperCase(),
         6.4,
@@ -171,13 +177,15 @@ export async function buildResultsPdf(
         first ? text(stepStatus(step), 7.8, fg, 700) : undefined,
         score(attempt.stars),
         grade(attempt.stars),
-        'at' in attempt
-          ? text(formatDateTime(attempt.at), 7.8, 'muted')
-          : none(),
+        'at' in attempt ? text(finished(attempt.at), 7.8, 'muted') : none(),
         // Attempts finished before the time was measured have none.
-        'at' in attempt && attempt.seconds !== undefined
-          ? text(formatDuration(attempt.seconds), 7.8, 'muted')
-          : none(),
+        ...(datesOnly
+          ? []
+          : [
+              'at' in attempt && attempt.seconds !== undefined
+                ? text(formatDuration(attempt.seconds), 7.8, 'muted')
+                : none(),
+            ]),
         mistakesCell(
           // The questions it did not get right; unknown for rounds without attempts.
           'at' in attempt ? attempt.total - attempt.right : 0,
@@ -185,7 +193,7 @@ export async function buildResultsPdf(
         ),
       ]);
       let x = ML;
-      for (const [i, [, width]] of COLS.entries()) {
+      for (const [i, [, width]] of columns.entries()) {
         const im = cells[i];
         if (im) placeMiddle(im, x + 6, cursor.top, ROW, width - 10);
         x += width;

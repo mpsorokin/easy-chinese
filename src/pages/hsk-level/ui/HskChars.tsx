@@ -156,6 +156,7 @@ export default function HskChars({
 
       {printer.job && printer.job.chars.length > 0 && (
         <PrintDialog
+          level={printer.job.level}
           selection={printer.job.chars}
           meta={printer.job.meta}
           options={printer.printOptions}

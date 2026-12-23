@@ -182,15 +182,18 @@ export default function PeriodCard({
       {printing.target && (
         <PdfDialog
           title={t.stats.printTitle}
-          question={t.stats.printQuestion(
+          kind="report"
+          name={t.stats.pdf.heading}
+          detail={t.stats.printQuestion(
             printing.target.period,
             printing.target.activities.length,
           )}
-          hint={t.stats.printHint}
           state={printing.state}
-          onConfirm={() => void printing.print()}
+          onConfirm={(audience) => void printing.print(audience)}
           onClose={printing.close}
-        />
+        >
+          <p>{t.stats.printHint}</p>
+        </PdfDialog>
       )}
       <Toast {...toast} />
     </section>

@@ -466,11 +466,9 @@ export const t = {
   results: {
     print: 'Print results',
     dialogTitle: 'Print results?',
-    question: 'Do you want to print these results?',
-    // `name`: 'Lesson 3' or 'Boss 4'.
-    hint: (name: string) =>
-      `A PDF of ${name}: exercises done, scores, mistakes and what is left to review.`,
-    yes: 'Yes',
+    hint: 'Create a PDF of your practice results for this lesson.',
+    bossHint: 'Create a PDF of your results for this review.',
+    bossDetail: 'Mistake review',
     done: 'The PDF is ready.',
     pdfTitle: 'Easy Chinese · Class results',
     heading: (name: string) => `${name} results`,
@@ -840,7 +838,7 @@ export const t = {
   write: '✍ Write',
   print: '🖨 Print PDF',
   preparing: 'Preparing…',
-  printTitle: 'Print worksheet (PDF)',
+  printTitle: 'Print worksheet?',
   // One character has no order to keep.
   printMeta: (n: number) =>
     n === 1
@@ -848,7 +846,10 @@ export const t = {
       : `${count(n, 'character')}, in the order you picked them`,
   printRows: 'Practice rows',
   printGrid: 'Grid',
-  printGo: 'Download PDF',
+  printGo: 'Create PDF',
+  printFormat: 'PDF',
+  printLaoshi: 'Print for laoshi',
+  printLaoshiHint: 'Dates only · No times or durations',
   pdfTitle: (level: string) => `HSK ${level} Writing Worksheet`,
   printStrokeOrder: 'Stroke order',
   printTag: (strokes: number, level: string) =>

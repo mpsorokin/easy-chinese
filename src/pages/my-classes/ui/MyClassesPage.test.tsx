@@ -290,7 +290,5 @@ it('offers to print the results above the exercises of a lesson', () => {
   const button = screen.getByRole('button', { name: t.results.print });
   expect(button.nextElementSibling?.className).toContain('class-exercises');
   fireEvent.click(button);
-  expect(screen.getByRole('dialog').textContent).toContain(
-    t.results.hint(t.lessonN(3)),
-  );
+  expect(screen.getByRole('dialog').textContent).toContain(t.lessonN(3));
 });

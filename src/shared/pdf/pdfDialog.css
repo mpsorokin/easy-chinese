@@ -1,0 +1,62 @@
+.pdf-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--sheet-line);
+  overflow-wrap: anywhere;
+}
+
+.pdf-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--sheet-tint);
+  color: var(--sheet-accent);
+  font-size: 19px;
+}
+
+.pdf-summary strong {
+  font-weight: 650;
+}
+
+.pdf-format {
+  color: var(--sheet-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pdf-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pdf-actions .sheet-action {
+  padding-inline: 5px;
+  font-size: 0.875rem;
+}
+
+.pdf-laoshi {
+  text-align: left;
+}
+
+.pdf-laoshi small {
+  display: block;
+  color: var(--sheet-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.action-sheet .pdf-error {
+  color: var(--sheet-accent);
+}
+
+.pdf-actions button:disabled,
+.pdf-laoshi:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

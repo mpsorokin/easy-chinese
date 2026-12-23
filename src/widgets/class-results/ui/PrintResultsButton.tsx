@@ -25,9 +25,9 @@ export default function PrintResultsButton({
       </button>
       {target && (
         <PrintResultsDialog
-          name={target.name}
+          {...target}
           state={state}
-          onConfirm={() => void print()}
+          onConfirm={(audience) => void print(audience)}
           onClose={close}
         />
       )}

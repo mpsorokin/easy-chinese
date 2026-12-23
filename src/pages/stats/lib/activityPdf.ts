@@ -16,21 +16,27 @@ import {
   formatDuration,
   formatWeekday,
 } from '@/shared/lib/index.ts';
-import { createPdfSheet, SHEET, type RenderText } from '@/shared/pdf/index.ts';
+import {
+  createPdfSheet,
+  SHEET,
+  type PdfAudience,
+  type RenderText,
+} from '@/shared/pdf/index.ts';
 
 const s = t.stats;
 const { left, right, width: CW } = SHEET;
 
 // Table columns, widths in pt; they add up to the content width.
 const PLACE = CW - 86 - 134 - 62 - 44 - 50;
-const COLS = [
-  ['at', 86],
-  ['activity', 134],
-  ['place', PLACE],
-  ['score', 62],
-  ['right', 44],
-  ['time', 50],
-] as const;
+const tableColumns = (datesOnly: boolean) =>
+  [
+    ['at', 86],
+    ['activity', 134],
+    ['place', datesOnly ? PLACE + 50 : PLACE],
+    ['score', 62],
+    ['right', 44],
+    ...(datesOnly ? [] : [['time', 50] as const]),
+  ] as const;
 const HEAD_ROW = 18;
 const DAY_ROW = 24;
 const ROW = 20;
@@ -46,8 +52,12 @@ const charLines = (chars: readonly string[]) =>
 export async function buildActivityPdf(
   { progress, activities, period }: ActivityReport,
   renderText: RenderText,
+  audience: PdfAudience = 'standard',
   now = Date.now(),
 ): Promise<{ bytes: Uint8Array; pages: number }> {
+  const datesOnly = audience === 'laoshi';
+  const columns = tableColumns(datesOnly);
+  const finished = datesOnly ? formatDate : formatDateTime;
   const sheet = await createPdfSheet({ PDFDocument, rgb }, renderText, {
     title: s.pdf.title,
     brand: t.results.brand,
@@ -63,10 +73,14 @@ export async function buildActivityPdf(
   await sheet.tiles([
     { value: String(summary.days), label: s.activeDays },
     { value: String(summary.activities), label: s.activities },
-    {
-      value: summary.seconds ? s.timeValue(summary.seconds) : s.none,
-      label: s.time,
-    },
+    ...(datesOnly
+      ? []
+      : [
+          {
+            value: summary.seconds ? s.timeValue(summary.seconds) : s.none,
+            label: s.time,
+          },
+        ]),
     {
       value:
         summary.accuracy === undefined
@@ -78,7 +92,7 @@ export async function buildActivityPdf(
 
   const tableHead = async () => {
     let x: number = left;
-    for (const [key, width] of COLS) {
+    for (const [key, width] of columns) {
       const label = s.pdf.columns[key].toUpperCase();
       placeMiddle(
         await text(label, 6.4, 'faint', 700, 0.7),
@@ -110,7 +124,7 @@ export async function buildActivityPdf(
       text(
         activity.kind === 'day'
           ? formatDate(dayTime(activity.day))
-          : formatDateTime(activity.at),
+          : finished(activity.at),
         7.8,
         'muted',
       ),
@@ -121,12 +135,12 @@ export async function buildActivityPdf(
       round &&
         text(stars(round.stars, 5), 9.5, round.stars >= 4 ? 'accent' : 'amber'),
       round && text(`${round.right}/${round.total}`, 8, 'ink'),
-      round?.seconds !== undefined
+      !datesOnly && round?.seconds !== undefined
         ? text(formatDuration(round.seconds), 7.8, 'muted')
         : undefined,
     ]);
     let x: number = left;
-    for (const [i, [, width]] of COLS.entries()) {
+    for (const [i, [, width]] of columns.entries()) {
       const im = cells[i];
       if (im) placeMiddle(im, x + 6, cursor.top, height, width - 10);
       x += width;
@@ -150,7 +164,7 @@ export async function buildActivityPdf(
       DAY_ROW,
     );
     const { seconds } = activitySummary(list);
-    if (seconds) {
+    if (!datesOnly && seconds) {
       const total = await text(s.timeValue(seconds), 8, 'muted');
       placeMiddle(total, right - total.width - 6, cursor.top, DAY_ROW);
     }

@@ -1,5 +1,5 @@
 import type { Activity, Progress } from '@/entities/practice/index.ts';
-import { textImage, usePdfJob } from '@/shared/pdf/index.ts';
+import { textImage, usePdfJob, type PdfAudience } from '@/shared/pdf/index.ts';
 
 export type ActivityReport = {
   progress: Progress; // for the names of its lessons
@@ -13,9 +13,9 @@ export type ActivityReport = {
 // Compiler cannot compile a hook with an import() expression in it.
 const loadActivityPdf = () => import('@/pages/stats/lib/activityPdf.ts');
 
-async function buildActivity(report: ActivityReport) {
+async function buildActivity(report: ActivityReport, audience: PdfAudience) {
   const pdf = await loadActivityPdf();
-  const built = await pdf.buildActivityPdf(report, textImage);
+  const built = await pdf.buildActivityPdf(report, textImage, audience);
   return { ...built, fileName: pdf.activityFileName(report) };
 }
 

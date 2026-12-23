@@ -11,7 +11,7 @@ type SheetContent = {
   doneLabel?: string;
 };
 
-function SheetDialog({
+export function SheetDialog({
   title,
   children,
   doneLabel,

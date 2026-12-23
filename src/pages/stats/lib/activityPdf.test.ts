@@ -17,7 +17,7 @@ import {
   buildActivityPdf,
 } from '@/pages/stats/lib/activityPdf.ts';
 import { stars, t } from '@/shared/i18n/en.ts';
-import type { RenderText } from '@/shared/pdf/index.ts';
+import type { PdfAudience, RenderText } from '@/shared/pdf/index.ts';
 
 // renderText runs in the browser (canvas); a 1x1 PNG stands in for it here.
 const PNG = Uint8Array.from(
@@ -27,7 +27,7 @@ const PNG = Uint8Array.from(
   (c) => c.charCodeAt(0),
 );
 
-async function printed(progress: Progress) {
+async function printed(progress: Progress, audience: PdfAudience = 'standard') {
   const texts: string[] = [];
   const renderText: RenderText = (lines) => {
     texts.push(...lines.map(({ text }) => text));
@@ -40,7 +40,7 @@ async function printed(progress: Progress) {
     from: '2026-12-01',
     to: '2026-12-31',
   };
-  const { bytes, pages } = await buildActivityPdf(report, renderText);
+  const { bytes, pages } = await buildActivityPdf(report, renderText, audience);
   const doc = await PDFDocument.load(bytes);
   expect(doc.getPageCount()).toBe(pages);
   expect(activityFileName(report)).toBe(
@@ -107,6 +107,37 @@ it('prints the totals and every activity, day by day', async () => {
   const days = texts.filter((text) => /^\w{3}, \d+ Dec 2026$/.test(text));
   expect(days).toHaveLength(9);
   expect(days[0]).toBe('Tue, 1 Dec 2026');
+});
+
+it('keeps dates and scores for laoshi without timestamps, daily or period durations', async () => {
+  let p = recordPractice(
+    emptyProgress(),
+    'class',
+    '3:zh-en:1',
+    4,
+    result,
+    at(2, 0),
+  );
+  p = recordPractice(p, 'story', 'my-day:zh-en:1', 3, result, at(3));
+  const { texts } = await printed(p, 'laoshi');
+  expect(texts).toEqual(
+    expect.arrayContaining([
+      '2 Dec 2026',
+      '3 Dec 2026',
+      'My Day',
+      '8/10',
+      '80%',
+    ]),
+  );
+  expect(texts.join(' ')).not.toMatch(/\d+:\d\d/);
+  for (const hidden of [
+    t.stats.time,
+    t.stats.pdf.columns.time.toUpperCase(),
+    t.stats.timeValue(90),
+    t.stats.timeValue(180),
+  ]) {
+    expect(texts).not.toContain(hidden);
+  }
 });
 
 it('goes on to further pages, and prints an empty period', async () => {

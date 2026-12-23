@@ -1,47 +1,91 @@
+import { useId, type ReactNode } from 'react';
 import { t } from '@/shared/i18n/index.ts';
-import { ConfirmDialog } from '@/shared/ui/index.ts';
-import type { PdfJobState } from './pdfJob.ts';
+import { SheetDialog, WriteIcon } from '@/shared/ui/index.ts';
+import type { PdfAudience, PdfJobState } from './pdfJob.ts';
+import './pdfDialog.css';
 
-// Asks before making a PDF (see usePdfJob) and shows how it went.
 export default function PdfDialog({
   title,
-  question,
-  hint,
+  name,
+  detail,
+  kind,
+  children,
   state,
   onConfirm,
   onClose,
 }: {
   title: string;
-  question: string;
-  hint: string;
+  name: string;
+  detail: string;
+  kind: 'report' | 'worksheet';
+  children: ReactNode;
   state: PdfJobState;
-  onConfirm: () => void;
+  onConfirm: (audience: PdfAudience) => void;
   onClose: () => void;
 }) {
+  const hintId = useId();
   const loading = state.status === 'loading';
   const done = state.status === 'done';
   return (
-    <ConfirmDialog
-      icon="printer"
-      title={title}
-      question={question}
-      hint={hint}
-      confirmLabel={loading ? t.preparing : t.results.yes}
-      closeLabel={done ? t.close : t.cancel}
-      busy={loading}
-      onConfirm={done ? undefined : onConfirm}
-      onClose={onClose}
-    >
+    <SheetDialog title={title} onClose={onClose}>
+      <div className="pdf-summary">
+        <span className="pdf-icon">
+          <WriteIcon name="printer" />
+        </span>
+        <div>
+          <strong>{name}</strong>
+          <p>{detail}</p>
+        </div>
+        <span className="pdf-format">{t.printFormat}</span>
+      </div>
+      {children}
       {state.status === 'error' && (
-        <p className="confirm-message confirm-error" role="alert">
+        <p className="pdf-error" role="alert">
           {t.printError}
         </p>
       )}
       {done && (
-        <p className="confirm-message" role="status">
-          {t.results.done} {t.printDone(state.pages)}
+        <p role="status">
+          {kind === 'report' && t.results.done + ' '}
+          {t.printDone(state.pages)}
         </p>
       )}
-    </ConfirmDialog>
+      <div className="pdf-actions">
+        <button
+          type="button"
+          className="sheet-action sheet-action-secondary"
+          onClick={(event) => event.currentTarget.closest('dialog')?.close()}
+        >
+          {done ? t.done : t.cancel}
+        </button>
+        <button
+          type="button"
+          className="sheet-action"
+          disabled={loading}
+          onClick={() => onConfirm('standard')}
+        >
+          {loading && state.audience === 'standard' ? t.preparing : t.printGo}
+          <WriteIcon name="download" />
+        </button>
+      </div>
+      {kind === 'report' && (
+        <button
+          type="button"
+          className="sheet-action sheet-action-secondary pdf-laoshi"
+          aria-label={t.printLaoshi}
+          aria-describedby={hintId}
+          disabled={loading}
+          onClick={() => onConfirm('laoshi')}
+        >
+          <WriteIcon name="graduation-cap" />
+          <span>
+            {loading && state.audience === 'laoshi'
+              ? t.preparing
+              : t.printLaoshi}
+            <small id={hintId}>{t.printLaoshiHint}</small>
+          </span>
+        </button>
+      )}
+    </SheetDialog>
   );
 }
