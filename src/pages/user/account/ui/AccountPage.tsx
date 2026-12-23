@@ -22,6 +22,7 @@ import {
 } from '@/widgets/stats/index.ts';
 import { leave } from '@/pages/user/account/model/leave.ts';
 import PracticeReminders from '@/pages/user/account/ui/PracticeReminders.tsx';
+import StorageUsage from '@/pages/user/account/ui/StorageUsage.tsx';
 import '@/pages/user/account/ui/account.css';
 
 const hsk1Chars = HSK1_LEVEL.chars.map(({ c }) => c);
@@ -203,6 +204,8 @@ export default function AccountPage() {
         <Appearance />
         <ProgressBackup />
       </div>
+
+      <StorageUsage />
 
       {account && (
         <section className="account-panel" aria-labelledby="account-sync">

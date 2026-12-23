@@ -69,11 +69,15 @@ function parse(text: string | null): unknown {
 const failedKeys = new Set<string>();
 const healthChanged = createSignal();
 
+// Announces every write of this tab, a refused one too.
+export const storageWritten = createSignal();
+
 function recordWrite(key: string, saved: boolean) {
   const before = failedKeys.size === 0;
   if (saved) failedKeys.delete(key);
   else failedKeys.add(key);
   if (before !== (failedKeys.size === 0)) healthChanged.emit();
+  storageWritten.emit();
 }
 
 // Whether every write so far has reached storage (for useSyncExternalStore).

@@ -29,6 +29,14 @@ const chineseNumber = (n: number): string => {
 const count = (n: number, one: string, many?: string) =>
   `${n} ${plural(n, one, many)}`;
 
+// 5242880 → "5 MB", 300 → "1 KB".
+const fileSize = (bytes: number) => {
+  const kb = Math.ceil(bytes / 1024);
+  return kb < 1024
+    ? `${kb} KB`
+    : `${Number((bytes / 1024 ** 2).toFixed(1))} MB`;
+};
+
 export const t = {
   darkTheme: 'Dark theme',
   appearance: {
@@ -299,6 +307,16 @@ export const t = {
     details: 'Details',
     email: 'Email',
     memberSince: 'Member since',
+  },
+  // How full the browser's storage is (account page).
+  storage: {
+    title: 'Browser storage',
+    used: (used: number, limit: number) =>
+      `${fileSize(used)} of ${fileSize(limit)} used`,
+    percent: (pct: number) =>
+      pct > 0 && pct < 0.1
+        ? '<0.1%'
+        : `${Number(pct.toFixed(pct < 10 ? 1 : 0))}%`,
   },
   stats: {
     title: 'Statistics',

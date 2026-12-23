@@ -14,6 +14,7 @@ import {
   statsPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/en.ts';
+import { STORAGE_LIMIT } from '@/pages/user/account/model/storageUsage.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 const api = vi.hoisted(() => ({
@@ -183,4 +184,12 @@ it("counts the learner's own practice", () => {
   expect(value(t.account.learning, t.account.characters)).toBe('1');
   expect(value(t.account.learning, t.account.activeDays)).toBe('1');
   expect(value(t.account.learning, t.account.accuracy)).toBe('90%');
+});
+
+it('shows how full the browser storage is', () => {
+  localStorage.setItem('x', 'a'.repeat(STORAGE_LIMIT / 4 - 1));
+  open();
+  const storage = within(screen.getByRole('region', { name: t.storage.title }));
+  expect(storage.getByText('25%')).toBeTruthy();
+  expect(storage.getByText('1.3 MB of 5 MB used')).toBeTruthy();
 });
