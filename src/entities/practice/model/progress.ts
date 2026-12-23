@@ -3,11 +3,9 @@
 // round history in practiceStats.ts; changes are in progressUpdates.ts, derived views in
 // progressQueries.ts.
 import { normalizeAttempts } from '@/entities/practice/model/charAttempts.ts';
-import { isGrade } from '@/entities/practice/model/grading.ts';
-import type { BestGrades } from '@/entities/practice/model/grading.ts';
+import { isGrade, type BestGrades } from '@/entities/practice/model/grading.ts';
 import { isExercise } from '@/entities/exercise/@x/practice.ts';
-import { isSrsEntry } from '@/entities/practice/model/srs.ts';
-import type { SrsEntry } from '@/entities/practice/model/srs.ts';
+import { isSrsEntry, type SrsEntry } from '@/entities/practice/model/srs.ts';
 import { isDaily } from '@/entities/practice/model/daily.ts';
 import { normalizeMistakes } from '@/entities/practice/model/mistakes.ts';
 import { isCount, isRecord } from '@/shared/lib/index.ts';

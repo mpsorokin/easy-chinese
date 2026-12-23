@@ -4,8 +4,14 @@
 // the page (`t`), as the layout code thinks of them.
 // Node runs the script straight from this file: runtime imports must stay relative or
 // packages (no '@/' aliases), and types only from type imports.
-import { rgb } from 'pdf-lib';
-import type { PDFDocument, PDFFont, PDFImage, PDFPage, RGB } from 'pdf-lib';
+import {
+  rgb,
+  type PDFDocument,
+  type PDFFont,
+  type PDFImage,
+  type PDFPage,
+  type RGB,
+} from 'pdf-lib';
 
 export type GridKind = 'mi' | 'tian';
 export type Placed = { img: PDFImage; width: number; height: number };

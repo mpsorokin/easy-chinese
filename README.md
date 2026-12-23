@@ -219,7 +219,8 @@ src/
     stats/                — practice statistics
     my-classes/           — teacher's lessons, class journey and printed lesson results
                             (lib/resultsPdf, loaded on demand)
-    class-translation/    — practice rounds, the copybook and the flashcards of a class
+    class-translation/    — practice rounds and flashcards of a class, a boss or a story
+                            (one PracticeUnit for all three), and the copybook of a class
   widgets/                — composite blocks used by several pages
     flashcards/           — deck of flashcards (radicals, class words)
     quiz/                 — QuizPage, QuizRunner and the question types
@@ -270,7 +271,8 @@ src/
                             progress, useProgress() reads it
     vocabulary/           — vocabulary list and word statuses
     word-writing/         — handwriting attempts and their store
-    story/                — Reading stories and their glosses
+    story/                — Reading stories and their glosses; the text of each is a chunk of
+                            its own (loadStoryLines); useStoryRoute reads a story's address
     class-lesson/         — teacher's notes from private-lesson-content/ (every page gets
                             only each lesson's heading and vocabulary, lib/classSummary.ts;
                             the lesson page loads the full notes, loadClassLesson), class
@@ -354,7 +356,7 @@ Practice uses the words and pinyin from the `Основная лексика` se
 shows up there once it has an English gloss. Add precise glosses in
 `src/entities/class-lesson/model/classGlosses.ts`.
 
-A lesson with more than 20 words is split into parts of equal size (I, II, III). Every exercise
+A lesson with 20 words or more is split into even parts (I, II, III) of 10 to 15. Every exercise
 of a part asks each of its words once, in random order: Chinese → English, English → Chinese,
 Audio → Chinese, Audio → English (homophones share one question), Writing (each word written four times,
 its characters in turn) and Hanzi → Pinyin. Choice options are drawn anew every round, with
@@ -403,7 +405,11 @@ with no words has no practice at all. Card art is optional too
 
 ### Add a Reading story
 
-Stories live in `src/entities/story/model/readingStories.ts`:
+A story is two files in `src/entities/story/data/`: `<id>.ts` has its titles, new words and
+number of lines, `<id>.lines.ts` its text, which only the story's own page loads. List the story
+in `readingStories` in `src/entities/story/model/storyContent.ts`. The full steps, with the cover
+and the flashcard sentences, are in
+[`.cursor/rules/reading-stories.mdc`](.cursor/rules/reading-stories.mdc).
 
 - Separate words and punctuation with `|`.
 - Give each sentence its pinyin and an English translation.
@@ -411,8 +417,8 @@ Stories live in `src/entities/story/model/readingStories.ts`:
   the Chinese, use `spoken`.
 - The `lessons` range links the story to the course.
 
-If a story uses words that aren't in the HSK or course lists, add them to
-`src/entities/vocabulary/model/vocabulary.ts`.
+If a story uses words that aren't in the HSK, course or class lists, add them to
+`src/entities/story/model/storyGlosses.ts`.
 
 A story can have a recording, `story-audio/<story id>.ogg`: its text then gets a **Play Pro**
 button with a scrubber, 5-second skips and speeds from 0.5× to 1.5×. Recordings are made with
@@ -442,12 +448,14 @@ about 9000 characters.
 
 ## Quick tweaks
 
-- **Copybook steps and how the outline fades**: `src/pages/copybook/model/steps.ts` (labels in
-  `en.ts`, under `t.steps`).
+- **Copybook steps and how the outline fades**: `src/pages/copybook/model/steps.ts`.
 - **Star scoring**: `src/entities/practice/model/grading.ts`; gold and platinum medals:
   `src/entities/practice/model/medals.ts`.
 - **Any interface text**: `src/shared/i18n/en.ts`.
 - **Colors**: interface colors are the variables at the top of `src/app/styles/base.css`.
   Canvas and writing-cell colors are in `src/shared/config/theme.ts`.
+- **Screen widths**: the layout changes at 370, 420, 620, 760 and 850 px and nowhere else
+  (`src/app/styles/breakpoints.test.ts` checks this). Write them as `(width < 760px)` or
+  `(width >= 760px)`; a component that depends on its own width uses `@container`.
 - **Quiz writing feel** (stroke width, animation speed): the `new HanziWriter(...)` call in
   `src/entities/hanzi/ui/WritingCell.tsx`.

@@ -5,8 +5,8 @@ import {
   WORD_WRITING_OUTLINES,
   activeWriting,
   writingStatus,
+  type WordWritingJournal,
 } from '@/entities/word-writing/index.ts';
-import type { WordWritingJournal } from '@/entities/word-writing/index.ts';
 import type { WordPractice } from '@/widgets/stats/index.ts';
 import { WordStatusControl } from '@/features/word-status/index.ts';
 import type { WordStatus } from '@/entities/vocabulary/index.ts';

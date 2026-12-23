@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   EXAMPLES_PER_WORD,
-  parsedClassSentences,
+  loadClassSentences,
   parseSentence,
 } from '@/entities/class-lesson/index.ts';
 import { readingStories } from '@/entities/story/index.ts';
-import { storyExamples } from './storyCards.ts';
+import { loadStoryExamples } from './storyCards.ts';
 import { storyPracticeWords } from './storyPractice.ts';
 import { storySentences } from './storySentences.ts';
 
@@ -17,6 +17,8 @@ const syllables = (py: string) =>
     .filter(Boolean);
 const hanCount = (text: string) => [...text].filter((c) => HAN.test(c)).length;
 
+const storyExamples = await loadStoryExamples();
+const classSentences = await loadClassSentences();
 const lines = storySentences.trim().split('\n');
 const words = new Map(
   readingStories.flatMap(storyPracticeWords).map((word) => [word.w, word]),
@@ -24,7 +26,7 @@ const words = new Map(
 
 describe('the sentences of the story flashcards', () => {
   it('are complete, unique and carry one syllable per character', () => {
-    const taken = new Set(parsedClassSentences().map(({ zh }) => zh));
+    const taken = new Set(classSentences.map(({ zh }) => zh));
     for (const line of lines) {
       const { zh, py, en } = parseSentence(line);
       expect(line.split('|'), zh).toHaveLength(3);

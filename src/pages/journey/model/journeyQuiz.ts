@@ -1,23 +1,25 @@
 // Question sets of the journey's own rounds: a part's practice, a lesson's checkpoint and
 // the review of due characters and words. Built from course data with the pure
 // generators of entities/exercise.
-import type { LevelData } from '@/entities/hanzi/index.ts';
+import type { LevelData, HskWord } from '@/entities/hanzi/index.ts';
 import { reviewChar, reviewWord } from '@/features/journey/index.ts';
-import { COURSE_LESSONS } from '@/entities/course/index.ts';
 import {
+  COURSE_LESSONS,
   courseParts,
   courseWords,
   isDialogueExercise,
+  type CourseDialogues,
+  type CourseLesson,
 } from '@/entities/course/index.ts';
-import type { CourseDialogues, CourseLesson } from '@/entities/course/index.ts';
 import {
   mixedQuiz,
   sentenceQuiz,
   wordWriteQuiz,
+  type Question,
+  type Rng,
+  type SentenceLine,
 } from '@/entities/exercise/index.ts';
 import { shuffle } from '@/shared/lib/index.ts';
-import type { Question, Rng, SentenceLine } from '@/entities/exercise/index.ts';
-import type { HskWord } from '@/entities/hanzi/index.ts';
 
 export const PRACTICE_SIZE = 14;
 export const CHECKPOINT = { chars: 12, words: 5, sentences: 3 } as const;

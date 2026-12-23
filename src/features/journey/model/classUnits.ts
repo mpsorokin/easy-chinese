@@ -13,6 +13,7 @@ import {
   classMistakeSource,
   missedItems,
   practiceKey,
+  type PracticeUnit,
   type Progress,
 } from '@/entities/practice/index.ts';
 import {
@@ -34,18 +35,8 @@ import { t } from '@/shared/i18n/index.ts';
 // The stars every exercise of a boss's two lessons needs, writing aside, to open it.
 export const BOSS_STARS = 3;
 
-export type ClassUnit = {
+export type ClassUnit = PracticeUnit & {
   id: ClassOwner;
-  name: string;
-  // The heading of its rounds, in the language of the class notes.
-  context: string;
-  contextLang: string;
-  back: { to: string; children: string };
-  words: readonly HskWord[];
-  // Where the wrong options come from when it is not just the words of the round.
-  pool?: readonly HskWord[];
-  parts: readonly HskWord[][];
-  modes: readonly PracticeMode[];
   lastLesson: number; // the words are known up to here
   locked: boolean;
 };

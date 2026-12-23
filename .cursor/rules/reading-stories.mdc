@@ -12,9 +12,10 @@ only.
 
 ## Adding a story
 
-1. Create `src/entities/story/data/<id>.ts` exporting a `StorySource`. The `id` is kebab-case
-   and the same as the file name.
-2. Import it and add it to `STORY_SOURCES` in `src/entities/story/model/storyContent.ts`. The
+1. Create two files in `src/entities/story/data/`: `<id>.ts` exporting a `ReadingStory`, and
+   `<id>.lines.ts` exporting its text as `lines`. The `id` is kebab-case and the same as the
+   file name.
+2. Import the first and add it to `readingStories` in `src/entities/story/model/storyContent.ts`. The
    order of that list is the order of the stories: a folder numbers them 1., 2., … before the title
 3. In `src/pages/reading/model/storyCovers.ts`, add a cover to `covers` (an image in
    `src/shared/art/reading/<id>.webp`).
@@ -23,8 +24,10 @@ only.
 ## Fields
 
 - `titleZh`, `titlePinyin`, `titleEn`.
-- `lines`: each line has `segmented` (the Chinese with words split by `|`, punctuation as its
-  own token), `pinyin` and `en`. Optional `spoken` is what the speech voice reads instead.
+- `lineCount`: how many lines the text has (a test compares them).
+- `lines` (in `<id>.lines.ts`): each line has `segmented` (the Chinese with words split by
+  `|`, punctuation as its own token), `pinyin` and `en`. Optional `spoken` is what the speech
+  voice reads instead.
 - Write pinyin with the standard readings, including tone sandhi (一 as yí/yì, 不 as bú).
 - `lessons: [first, last]` links the story to HSK 1 lessons, which also link back to it.
   `level` is an optional label shown on the card.

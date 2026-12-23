@@ -1,7 +1,11 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { HskWord } from '@/entities/hanzi/index.ts';
-import { storyPath, type ReadingStory } from '@/entities/story/index.ts';
+import {
+  storyPath,
+  type ReadingLine,
+  type ReadingStory,
+} from '@/entities/story/index.ts';
 import {
   ReaderToggles,
   RecordingPlayer,
@@ -23,17 +27,19 @@ import { WriteIcon } from '@/shared/ui/index.ts';
 
 export default function StoryReader({
   story,
+  lines,
   fromLesson,
 }: {
   story: ReadingStory;
+  lines: readonly ReadingLine[];
   fromLesson?: number;
 }) {
   const [showPinyin, setPinyin] = useState(false);
   const [showEnglish, setEnglish] = useState(false);
   const rows = useRef<HTMLLIElement[]>([]);
-  const count = story.lines.length;
+  const count = lines.length;
   const audio = useSentenceAudio(
-    story.lines.map((line) => line.spoken ?? line.zh),
+    lines.map((line) => line.spoken ?? line.zh),
     (index) => rows.current[index]?.scrollIntoView({ block: 'nearest' }),
   );
   const recordingFile = storyAudio(story.id);
@@ -130,7 +136,7 @@ export default function StoryReader({
       </div>
 
       <ol className="story-sentences" role="list">
-        {story.lines.map((line, index) => (
+        {lines.map((line, index) => (
           <li
             key={index}
             className="story-sentence"

@@ -4,3 +4,9 @@ export function partIndex(part: string | undefined) {
   const partId = part ?? '1';
   return /^[1-9]\d*$/.test(partId) ? Number(partId) - 1 : -1;
 }
+
+// The part to put in another address of the same page: undefined when this one names none.
+export function partNumber(part: string | undefined) {
+  const index = partIndex(part);
+  return part === undefined || index < 0 ? undefined : index + 1;
+}

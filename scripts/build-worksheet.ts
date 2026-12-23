@@ -9,8 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { PDFDocument, StandardFonts } from 'pdf-lib';
-import type { PDFPage } from 'pdf-lib';
+import { PDFDocument, StandardFonts, type PDFPage } from 'pdf-lib';
 import { chromium } from 'playwright';
 import {
   CELL,
@@ -35,10 +34,9 @@ import {
   headerLines,
   labelLines,
   spacingFor,
+  type Placed,
 } from '../src/pages/hsk-level/lib/worksheetDraw.ts';
-import type { Placed } from '../src/pages/hsk-level/lib/worksheetDraw.ts';
-import { drawTextLines } from '../src/shared/pdf/textImage.ts';
-import type { TextLine } from '../src/shared/pdf/textImage.ts';
+import { drawTextLines, type TextLine } from '../src/shared/pdf/textImage.ts';
 
 type CharItem = string | { c: string; py: string; en: string };
 type WordItem = { w: string; py: string; en: string };

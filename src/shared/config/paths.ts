@@ -113,7 +113,7 @@ export const readingStoryTextPath = (
 export const readingStoryPracticePath = (
   folder: ReadingFolderId,
   story: string,
-  direction: TranslationDirection | typeof CLASS_PRONUNCIATION,
+  direction: ChoiceMode,
   part?: number,
 ) =>
   `${readingFolderPath(folder)}/${story}/practice/${direction}${partSuffix(part)}`;
@@ -190,11 +190,6 @@ export const translationDirections = [
 ] as const;
 export type TranslationDirection = (typeof translationDirections)[number];
 
-export const isTranslationDirection = (
-  value: unknown,
-): value is TranslationDirection =>
-  translationDirections.includes(value as TranslationDirection);
-
 // A lesson with more words than one round takes is practised in numbered parts (from 1).
 export const classTranslationPath = (
   owner: ClassOwner,
@@ -224,8 +219,14 @@ export const classWritingPath = (owner: ClassOwner, part?: number) =>
 export const classCardsPath = (owner: ClassOwner, part?: number) =>
   `${classPath(owner)}/cards${partSuffix(part)}`;
 
+// The rounds that pick an answer, at '…/practice/<mode>'; the copybook is the only other one.
+export const choiceModes = [
+  ...translationDirections,
+  CLASS_PRONUNCIATION,
+] as const;
+export type ChoiceMode = (typeof choiceModes)[number];
+export const isChoiceMode = (value: unknown): value is ChoiceMode =>
+  choiceModes.some((mode) => mode === value);
+
 // Rounds over the words of a class or a story.
-export type PracticeMode =
-  | TranslationDirection
-  | typeof CLASS_WRITING
-  | typeof CLASS_PRONUNCIATION;
+export type PracticeMode = ChoiceMode | typeof CLASS_WRITING;

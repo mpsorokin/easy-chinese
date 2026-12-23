@@ -1,11 +1,11 @@
 // Questions about words and dialogue lines: tiles, dictation, readings and writing.
 import type { HskWord } from '@/shared/content/index.ts';
-import { OPTIONS } from '@/entities/exercise/model/types.ts';
-import type {
-  BuildQuestion,
-  Question,
-  Rng,
-  WriteQuestion,
+import {
+  OPTIONS,
+  type BuildQuestion,
+  type Question,
+  type Rng,
+  type WriteQuestion,
 } from '@/entities/exercise/model/types.ts';
 import { choice, pick, shuffle } from '@/entities/exercise/model/random.ts';
 import {

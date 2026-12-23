@@ -1,11 +1,15 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
+import { loadStoryExamples } from '@/features/story-practice/index.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 import StoryCardsPage from './StoryCardsPage.tsx';
 
 const STORY = '/reading/hsk-1/a-new-friend-in-shanghai';
+// Loaded before the first render, so no page here waits for them.
+await loadStoryExamples();
+
 const render = (entry: string) =>
   renderRoute(
     [

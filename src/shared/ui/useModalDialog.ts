@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react';
-import type { MouseEvent } from 'react';
+import { useEffect, useRef, type MouseEvent } from 'react';
 
 // Whether a click on a <dialog> landed on its backdrop. The backdrop belongs to the dialog
 // element, so a click on the dialog itself counts only outside its box, not on its padding.

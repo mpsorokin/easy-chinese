@@ -1,5 +1,7 @@
-import { writingOutlines } from '@/entities/word-writing/index.ts';
-import type { WordWritingJournal } from '@/entities/word-writing/index.ts';
+import {
+  writingOutlines,
+  type WordWritingJournal,
+} from '@/entities/word-writing/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
 import { formatDateTime } from '@/shared/lib/index.ts';
 

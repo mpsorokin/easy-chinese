@@ -9,7 +9,7 @@ import {
 } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, it, vi } from 'vitest';
-import { readingStories } from '@/entities/story/model/readingStories.ts';
+import { loadStoryLines, readingStory } from '@/entities/story/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
 
 afterEach(() => {
@@ -17,8 +17,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it('speaks the selected word and stops its audio when the word dialog closes', () => {
-  const story = readingStories.find((entry) => entry.id === 'my-new-friend')!;
+it('speaks the selected word and stops its audio when the word dialog closes', async () => {
+  const story = readingStory('my-new-friend')!;
+  const lines = await loadStoryLines(story.id);
   const monday = '\u661f\u671f\u4e00';
   class Utterance {
     onend?: () => void;
@@ -44,7 +45,7 @@ it('speaks the selected word and stops its audio when the word dialog closes', (
 
   const { container } = render(
     <MemoryRouter>
-      <StoryReader story={story} />
+      <StoryReader story={story} lines={lines} />
     </MemoryRouter>,
   );
   const dialog = container.querySelector('dialog')!;

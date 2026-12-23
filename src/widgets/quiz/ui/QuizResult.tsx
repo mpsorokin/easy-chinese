@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react';
-import { quizGrade, quizStars } from '@/entities/practice/index.ts';
-import type { Grade, QuizAnswer } from '@/entities/practice/index.ts';
+import {
+  quizGrade,
+  quizStars,
+  type Grade,
+  type QuizAnswer,
+} from '@/entities/practice/index.ts';
 import { stars, t } from '@/shared/i18n/index.ts';
 import { useFocusOnMount } from '@/shared/ui/index.ts';
 

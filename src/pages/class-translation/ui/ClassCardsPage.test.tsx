@@ -2,15 +2,18 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
 import {
-  classExamples,
   classLessons,
   classTranslationParts,
   classTranslationWords,
+  loadClassExamples,
 } from '@/entities/class-lesson/index.ts';
 import { classCardsPath, classPath } from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 import ClassCardsPage from './ClassCardsPage.tsx';
+
+// Loaded before the first render, so no page here waits for them.
+const classExamples = await loadClassExamples();
 
 const render = (entry: string) =>
   renderRoute(

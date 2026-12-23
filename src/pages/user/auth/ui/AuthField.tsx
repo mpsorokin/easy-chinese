@@ -1,5 +1,4 @@
-import { useId, useState } from 'react';
-import type { ComponentProps } from 'react';
+import { useId, useState, type ComponentProps } from 'react';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon, type IconName } from '@/shared/ui/index.ts';
 

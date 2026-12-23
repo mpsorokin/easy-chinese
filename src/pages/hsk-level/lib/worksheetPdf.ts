@@ -7,8 +7,12 @@
 // Layout follows the original single-file worksheet: three characters with three
 // practice rows fit one page. With one or two practice rows the spacing tightens
 // (cells keep their size), so five or four characters fit a page.
-import { PDFDocument, StandardFonts } from 'pdf-lib';
-import type { PDFFont, PDFPage } from 'pdf-lib';
+import {
+  PDFDocument,
+  StandardFonts,
+  type PDFFont,
+  type PDFPage,
+} from 'pdf-lib';
 import type { HskChar } from '@/entities/hanzi/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import type { PrintOptions } from '@/pages/hsk-level/model/printOptions.ts';

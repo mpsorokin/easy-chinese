@@ -48,6 +48,10 @@ export function parseSentence(line: string): ClassSentence {
   return { zh, py, en, words, tokens };
 }
 
+// The sentences of a data file, one per line.
+export const parseSentences = (text: string): ClassSentence[] =>
+  text.trim().split('\n').map(parseSentence);
+
 // The sentence as the back of a card shows it for `word`.
 export const exampleOf = (
   { zh, py, en, words, tokens }: ClassSentence,

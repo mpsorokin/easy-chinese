@@ -4,11 +4,11 @@ import {
   averageGrade,
   gradeToStars,
   quizStars,
+  type BestGrades,
+  type Grade,
 } from '@/entities/practice/model/grading.ts';
-import type { BestGrades, Grade } from '@/entities/practice/model/grading.ts';
 import { medalProgress } from '@/entities/practice/model/medals.ts';
-import { EXERCISES } from '@/entities/exercise/@x/practice.ts';
-import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
+import { EXERCISES, type ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import type {
   CharProgress,
   ExerciseProgress,

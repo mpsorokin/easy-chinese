@@ -1,9 +1,11 @@
-import { useLayoutEffect, useSyncExternalStore } from 'react';
-import type { ReactNode } from 'react';
-import { usePersistentState } from '@/shared/lib/index.ts';
-import { appStore } from '@/shared/lib/index.ts';
-import { normalizeTheme, ThemeContext } from '@/shared/lib/index.ts';
-import type { ThemePreference } from '@/shared/lib/index.ts';
+import { useLayoutEffect, useSyncExternalStore, type ReactNode } from 'react';
+import {
+  usePersistentState,
+  appStore,
+  normalizeTheme,
+  ThemeContext,
+  type ThemePreference,
+} from '@/shared/lib/index.ts';
 
 const store = appStore<{ theme: ThemePreference }>();
 const systemScheme = '(prefers-color-scheme: dark)';

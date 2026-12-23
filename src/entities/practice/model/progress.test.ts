@@ -10,6 +10,7 @@ import {
   emptyProgress,
   migrateBestGrades,
   normalizeProgress,
+  type AttemptResult,
 } from '@/entities/practice/model/progress.ts';
 import {
   recordAnswer,
@@ -17,7 +18,6 @@ import {
   recordJourney,
   recordLesson,
 } from '@/entities/practice/model/progressUpdates.ts';
-import type { AttemptResult } from '@/entities/practice/model/progress.ts';
 import { loadProgress } from '@/entities/practice/model/progressStore.ts';
 
 const attempt = (over: Partial<AttemptResult> = {}): AttemptResult => ({

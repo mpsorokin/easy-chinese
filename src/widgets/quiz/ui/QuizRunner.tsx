@@ -5,15 +5,18 @@ import {
   useEffect,
   useRef,
   useState,
+  type ReactNode,
 } from 'react';
-import type { ReactNode } from 'react';
-import type { Question } from '@/entities/exercise/index.ts';
-import { quizGrade, quizStars } from '@/entities/practice/index.ts';
-import { OPTIONS } from '@/entities/exercise/index.ts';
-import type { Grade, RoundResult } from '@/entities/practice/index.ts';
+import { OPTIONS, type Question } from '@/entities/exercise/index.ts';
+import {
+  quizGrade,
+  quizStars,
+  type Grade,
+  type RoundResult,
+  type QuizAnswer,
+} from '@/entities/practice/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import type { QuizAnswer } from '@/entities/practice/index.ts';
 import ChoiceQuestion from '@/widgets/quiz/ui/ChoiceQuestion.tsx';
 import BuildQuestion from '@/widgets/quiz/ui/BuildQuestion.tsx';
 import QuizResult from '@/widgets/quiz/ui/QuizResult.tsx';

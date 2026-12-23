@@ -78,7 +78,7 @@ export default function StoryMenu({
         </span>
         <span className="reading-folder-copy">
           <strong>{t.readingReadText}</strong>
-          <span>{t.readingReadTextHint(story.lines.length)}</span>
+          <span>{t.readingReadTextHint(story.lineCount)}</span>
         </span>
         <span className="reading-folder-arrow">
           <WriteIcon name="chevron" />

@@ -1,14 +1,30 @@
 // The journey map of a level: every course lesson as a region of steps (read the dialogues,
 // learn and practise each part, the checkpoint), each step's state from stored progress, and
 // the step to continue with. No React.
-import { COURSE_LESSONS } from '@/entities/course/index.ts';
-import { courseParts, storySteps } from '@/entities/course/index.ts';
-import type { CourseLesson } from '@/entities/course/index.ts';
-import { extraEntry, hskEntry } from '@/entities/hanzi/index.ts';
-import type { HskChar, HskWord } from '@/entities/hanzi/index.ts';
+import {
+  COURSE_LESSONS,
+  courseParts,
+  storySteps,
+  type CourseLesson,
+} from '@/entities/course/index.ts';
+import {
+  extraEntry,
+  hskEntry,
+  type HskChar,
+  type HskWord,
+} from '@/entities/hanzi/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
-import type { Grade } from '@/entities/practice/index.ts';
-import { dueItems } from '@/entities/practice/index.ts';
+import {
+  dueItems,
+  PASS_GRADE,
+  courseLessonKey,
+  journeyKey,
+  lessonResults,
+  writeResult,
+  type Grade,
+  type Progress,
+  type Sessions,
+} from '@/entities/practice/index.ts';
 import {
   courseRunPath,
   courseWritePath,
@@ -17,15 +33,6 @@ import {
   journeyPracticePath,
   journeyReviewPath,
 } from '@/shared/config/index.ts';
-import {
-  PASS_GRADE,
-  courseLessonKey,
-  journeyKey,
-  lessonResults,
-  writeResult,
-} from '@/entities/practice/index.ts';
-import type { Progress } from '@/entities/practice/index.ts';
-import type { Sessions } from '@/entities/practice/index.ts';
 
 export type NodeKind = 'story' | 'learn' | 'practice' | 'checkpoint' | 'review';
 

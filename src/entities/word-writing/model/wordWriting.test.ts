@@ -5,8 +5,8 @@ import {
   openWriting,
   updateWriting,
   writingStatus,
+  type WordWritingJournal,
 } from '@/entities/word-writing/model/wordWriting.ts';
-import type { WordWritingJournal } from '@/entities/word-writing/model/wordWriting.ts';
 
 const word = '你好';
 

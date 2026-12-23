@@ -1,14 +1,13 @@
 import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
-import { STORY_SOURCES } from '@/entities/story/model/storyContent.ts';
+import { readingStories } from '@/entities/story/model/storyContent.ts';
 import {
   readingStoryCardsPath,
   readingStoryMistakesPath,
   readingStoryPath,
   readingStoryPracticePath,
   readingStoryTextPath,
-  type CLASS_PRONUNCIATION,
+  type ChoiceMode,
   type ReadingFolderId,
-  type TranslationDirection,
 } from '@/shared/config/index.ts';
 
 export type {
@@ -16,16 +15,7 @@ export type {
   ReadingStory,
 } from '@/entities/story/model/storyTypes.ts';
 
-export const readingStories: readonly ReadingStory[] = STORY_SOURCES.map(
-  (story) => ({
-    ...story,
-    lines: story.lines.map(({ segmented, ...line }) => ({
-      ...line,
-      zh: segmented.replaceAll('|', ''),
-      tokens: segmented.split('|'),
-    })),
-  }),
-);
+export { readingStories };
 
 export function storiesForLesson(lesson: number): readonly ReadingStory[] {
   return readingStories.filter(
@@ -53,7 +43,7 @@ export const storyTextPath = (story: ReadingStory, lesson?: number) =>
 
 export const storyPracticePath = (
   story: ReadingStory,
-  direction: TranslationDirection | typeof CLASS_PRONUNCIATION,
+  direction: ChoiceMode,
   part?: number,
 ) => readingStoryPracticePath(storyFolder(story), story.id, direction, part);
 

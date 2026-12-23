@@ -1,12 +1,10 @@
-import { shownWriting } from '@/entities/word-writing/index.ts';
-import type {
-  WordWritingMode,
-  WritingAction,
-} from '@/entities/word-writing/index.ts';
 import {
+  shownWriting,
   restartWordWriting,
   saveWordWriting,
   useWordWritingJournals,
+  type WordWritingMode,
+  type WritingAction,
 } from '@/entities/word-writing/index.ts';
 
 // The attempt shown for `word` (resumed from the journal, or a new one that is stored with

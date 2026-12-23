@@ -1,15 +1,21 @@
 import { useEffect } from 'react';
 import { Link, Navigate } from 'react-router';
-import { lessonStore } from '@/entities/course/index.ts';
+import {
+  lessonStore,
+  copybookStart,
+  useTopicParams,
+} from '@/entities/course/index.ts';
 import { lessonChars, lessonWords } from '@/entities/hanzi/index.ts';
 import { availableExercises } from '@/entities/exercise/index.ts';
-import { exerciseSummary, lessonKey } from '@/entities/practice/index.ts';
-import { useProgress } from '@/entities/practice/index.ts';
+import {
+  exerciseSummary,
+  lessonKey,
+  useProgress,
+} from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { Meter, SpeakButton, WriteIcon } from '@/shared/ui/index.ts';
 import { LessonCharCard, LessonToolbar } from '@/widgets/lesson-cards/index.ts';
 import { ExerciseGrid, lessonTiles } from '@/widgets/exercise-grid/index.ts';
-import { copybookStart, useTopicParams } from '@/entities/course/index.ts';
 import {
   exercisePath,
   lessonPath,

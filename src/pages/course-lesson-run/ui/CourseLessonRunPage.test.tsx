@@ -2,8 +2,10 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { beforeAll, beforeEach, expect, it } from 'vitest';
 import { loadDialogues } from '@/entities/course/model/courseDialogues.ts';
-import { courseLesson } from '@/entities/course/model/courseLessons.ts';
-import { storySteps } from '@/entities/course/model/courseLessons.ts';
+import {
+  courseLesson,
+  storySteps,
+} from '@/entities/course/model/courseLessons.ts';
 import { getProgress } from '@/entities/practice/model/progressStore.ts';
 import { journeyKey } from '@/entities/practice/model/progress.ts';
 import { t } from '@/shared/i18n/en.ts';

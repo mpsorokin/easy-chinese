@@ -1,14 +1,20 @@
 import { Link, Navigate } from 'react-router';
-import { isExerciseReady } from '@/entities/course/index.ts';
+import {
+  isExerciseReady,
+  copybookStart,
+  useCourseParams,
+  courseExerciseArt,
+  coursePracticeArt,
+} from '@/entities/course/index.ts';
 import { lessonOverview } from '@/pages/course-lesson/model/lessonOverview.ts';
 import { storiesForLesson, storyPath } from '@/entities/story/index.ts';
 import {
   courseLessonKey,
   journeyKey,
   lessonResults,
+  useSavedStoryStep,
+  useProgress,
 } from '@/entities/practice/index.ts';
-import { useSavedStoryStep } from '@/entities/practice/index.ts';
-import { useProgress } from '@/entities/practice/index.ts';
 import {
   COURSE_LEVEL,
   courseExercisePath,
@@ -21,12 +27,7 @@ import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { CourseCardArt } from '@/widgets/lesson-cards/index.ts';
 import { ExerciseGrid, lessonTiles } from '@/widgets/exercise-grid/index.ts';
-import { copybookStart, useCourseParams } from '@/entities/course/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import {
-  courseExerciseArt,
-  coursePracticeArt,
-} from '@/entities/course/index.ts';
 import '@/pages/course-lesson/ui/courseLesson.css';
 
 export default function CourseLessonPage() {

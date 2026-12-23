@@ -1,11 +1,13 @@
 import { expect, it } from 'vitest';
 import { readingStories, STORY_PART_MAX } from './readingStories.ts';
+import { loadStoryLines } from './storyLines.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/model/vocabulary.ts';
 
-it('gives every story new words from its own text, each once, with a gloss', () => {
+it('gives every story new words from its own text, each once, with a gloss', async () => {
   for (const story of readingStories) {
     const words = story.newWords ?? [];
-    const tokens = new Set(story.lines.flatMap((line) => line.tokens));
+    const lines = await loadStoryLines(story.id);
+    const tokens = new Set(lines.flatMap((line) => line.tokens));
     expect(words.length, story.id).toBeGreaterThanOrEqual(10);
     expect(new Set(words).size, story.id).toBe(words.length);
     for (const word of words) {

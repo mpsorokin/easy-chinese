@@ -1,13 +1,21 @@
 import { Suspense, use } from 'react';
 import { Navigate } from 'react-router';
-import { coursePart, loadDialogues } from '@/entities/course/index.ts';
+import {
+  coursePart,
+  loadDialogues,
+  useCourseParams,
+  useLevelParam,
+} from '@/entities/course/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 import { journeyPath } from '@/shared/config/index.ts';
-import { useCourseParams, useLevelParam } from '@/entities/course/index.ts';
-import { PASS_GRADE, journeyKey } from '@/entities/practice/index.ts';
-import { getProgress } from '@/entities/practice/index.ts';
-import { saveReview, saveStep } from '@/entities/practice/index.ts';
+import {
+  PASS_GRADE,
+  journeyKey,
+  getProgress,
+  saveReview,
+  saveStep,
+} from '@/entities/practice/index.ts';
 import {
   REVIEW_MAX,
   reviewItems,

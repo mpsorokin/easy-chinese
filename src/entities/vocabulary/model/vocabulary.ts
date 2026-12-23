@@ -1,5 +1,7 @@
-import { collectVocabulary } from '@/entities/course/@x/vocabulary.ts';
-import { COURSE_LESSONS } from '@/entities/course/@x/vocabulary.ts';
+import {
+  collectVocabulary,
+  COURSE_LESSONS,
+} from '@/entities/course/@x/vocabulary.ts';
 import { HSK1_LEVEL, toneless } from '@/entities/hanzi/@x/vocabulary.ts';
 import { storyGlosses } from '@/entities/story/@x/vocabulary.ts';
 import {

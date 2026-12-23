@@ -4,8 +4,10 @@ import { PDFDocument } from 'pdf-lib';
 import type { CharacterJson } from 'hanzi-writer';
 import { hskEntry, wordsWith } from '@/entities/hanzi/model/hsk.ts';
 import { charPack } from '@/entities/hanzi/lib/charPack.ts';
-import { buildWorksheetPdf } from '@/pages/hsk-level/lib/worksheetPdf.ts';
-import type { WorksheetRow } from '@/pages/hsk-level/lib/worksheetPdf.ts';
+import {
+  buildWorksheetPdf,
+  type WorksheetRow,
+} from '@/pages/hsk-level/lib/worksheetPdf.ts';
 import type { RenderText } from '@/shared/pdf/index.ts';
 import type { PrintOptions } from '@/pages/hsk-level/model/printOptions.ts';
 import { t } from '@/shared/i18n/en.ts';

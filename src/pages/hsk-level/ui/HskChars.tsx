@@ -1,18 +1,18 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { hskSelectionKey, hskStore } from '@/entities/hanzi/index.ts';
 import {
+  hskSelectionKey,
+  hskStore,
   HSK_MAX,
   byLetter,
   normalizeHskChars,
   searchHsk,
   unknownChars,
+  PRINT_PRESETS,
+  type LevelData,
+  type HskChar,
 } from '@/entities/hanzi/index.ts';
-import type { LevelData } from '@/entities/hanzi/index.ts';
-import { PRINT_PRESETS } from '@/entities/hanzi/index.ts';
-import type { HskChar } from '@/entities/hanzi/index.ts';
-import type { BestGrades } from '@/entities/practice/index.ts';
-import { useProgress } from '@/entities/practice/index.ts';
+import { useProgress, type BestGrades } from '@/entities/practice/index.ts';
 import { usePersistentState } from '@/shared/lib/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import SelectionTray from '@/pages/hsk-level/ui/SelectionTray.tsx';

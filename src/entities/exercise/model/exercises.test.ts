@@ -21,11 +21,9 @@ import {
   buildQuiz,
   mixedQuiz,
   sentenceQuiz,
-} from '@/entities/exercise/model/exercises.ts';
-import type {
-  BuildQuestion,
-  ChoiceQuestion,
-  QuizId,
+  type BuildQuestion,
+  type ChoiceQuestion,
+  type QuizId,
 } from '@/entities/exercise/model/exercises.ts';
 import {
   HSK1_LEVEL,

@@ -2,8 +2,7 @@
 // answers of a quiz round, and the step reached in a lesson's dialogues. Stored under one
 // key, `hanzi:sessions`; old entries are dropped.
 import { useSyncExternalStore } from 'react';
-import { isQuestion } from '@/entities/exercise/@x/practice.ts';
-import type { Question } from '@/entities/exercise/@x/practice.ts';
+import { isQuestion, type Question } from '@/entities/exercise/@x/practice.ts';
 import { DAY_MS } from '@/entities/practice/model/srs.ts';
 import {
   appStore,

@@ -7,24 +7,18 @@ import {
   medalProgress,
   practiceKey,
   type MedalProgress,
+  type PracticeUnit,
   type Progress,
 } from '@/entities/practice/index.ts';
-import { STORY_PART_MAX, type ReadingStory } from '@/entities/story/index.ts';
-import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import {
-  CLASS_PRONUNCIATION,
-  translationDirections,
-} from '@/shared/config/index.ts';
+  STORY_PART_MAX,
+  storyPath,
+  type ReadingStory,
+} from '@/entities/story/index.ts';
+import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
+import { CLASS_PRONUNCIATION, choiceModes } from '@/shared/config/index.ts';
 import type { HskWord } from '@/shared/content/index.ts';
-
-export const storyModes = [
-  ...translationDirections,
-  CLASS_PRONUNCIATION,
-] as const;
-export type StoryMode = (typeof storyModes)[number];
-
-export const isStoryMode = (mode: unknown): mode is StoryMode =>
-  storyModes.some((item) => item === mode);
+import { t } from '@/shared/i18n/index.ts';
 
 // The story's new words with their dictionary readings and glosses, in the order picked.
 export function storyPracticeWords(story: ReadingStory): HskWord[] {
@@ -41,7 +35,7 @@ export function storyPractice(story: ReadingStory) {
   const parts = words.length
     ? classTranslationParts(words, STORY_PART_MAX)
     : [];
-  const modes = storyModes.filter((mode) =>
+  const modes = choiceModes.filter((mode) =>
     parts.every((part) =>
       mode === CLASS_PRONUNCIATION
         ? canPracticeClassPronunciation(part)
@@ -50,6 +44,17 @@ export function storyPractice(story: ReadingStory) {
   );
   return { words, parts: parts.length && modes.length ? parts : [], modes };
 }
+
+// The story as the practice pages take it, like a class lesson.
+export const storyUnit = (story: ReadingStory) =>
+  ({
+    id: story.id,
+    name: story.titleZh,
+    context: story.titleZh,
+    contextLang: 'zh-Hans',
+    back: { to: storyPath(story), children: t.readingBackToStory },
+    ...storyPractice(story),
+  }) satisfies PracticeUnit;
 
 // Passed rounds and the medal of a story, by the same rules as a class lesson. Stories have
 // no writing, so gold is their top medal. Undefined for a story without exercises.

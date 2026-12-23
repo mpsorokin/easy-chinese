@@ -4,8 +4,8 @@ import {
   gradeFor,
   normalizeBest,
   quizGrade,
+  type Grade,
 } from '@/entities/practice/model/grading.ts';
-import type { Grade } from '@/entities/practice/model/grading.ts';
 
 describe('gradeFor', () => {
   it('gives 3 stars when there are no mistakes', () => {

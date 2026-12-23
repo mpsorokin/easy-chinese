@@ -44,13 +44,13 @@ FILTERS = "highpass=f=70,treble=g=4:f=3000:w=0.7,alimiter=limit=0.84:level=false
 
 
 def story_lines(story_id: str) -> list[str]:
-    """The sentences of a story, from its data file (Node runs the TypeScript directly)."""
-    source = STORIES / f"{story_id}.ts"
+    """The sentences of a story, from its text file (Node runs the TypeScript directly)."""
+    source = STORIES / f"{story_id}.lines.ts"
     if not re.fullmatch(r"[a-z0-9-]+", story_id) or not source.is_file():
         sys.exit(f'No story "{story_id}" in {STORIES}')
     script = (
-        f"const [story] = Object.values(await import({json.dumps(source.as_uri())}));"
-        "console.log(JSON.stringify(story.lines.map("
+        f"const {{ lines }} = await import({json.dumps(source.as_uri())});"
+        "console.log(JSON.stringify(lines.map("
         "(line) => line.spoken ?? line.segmented.replaceAll('|', ''))));"
     )
     result = subprocess.run(

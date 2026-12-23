@@ -1,7 +1,9 @@
 import { Seg, useModalDialog } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { PRINT_ROWS } from '@/pages/hsk-level/model/printOptions.ts';
-import type { PrintOptions } from '@/pages/hsk-level/model/printOptions.ts';
+import {
+  PRINT_ROWS,
+  type PrintOptions,
+} from '@/pages/hsk-level/model/printOptions.ts';
 import type { GridKind } from '@/entities/hanzi/index.ts';
 import type { PdfJobState } from '@/shared/pdf/index.ts';
 

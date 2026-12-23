@@ -1,5 +1,4 @@
-import { useLayoutEffect, useState } from 'react';
-import type { RefObject } from 'react';
+import { useLayoutEffect, useState, type RefObject } from 'react';
 
 // The client size of the element in `ref`, kept up to date by a ResizeObserver. Starts at
 // 1×1 and ignores a zero size (a hidden element), so callers always get something to draw.

@@ -13,13 +13,11 @@ import { mergeMistakes } from '@/entities/practice/model/mistakes.ts';
 import {
   mergePracticeStats,
   normalizeProgress,
-} from '@/entities/practice/model/progress.ts';
-import type {
-  CharProgress,
-  CopybookEntry,
-  DayActivity,
-  ExerciseProgress,
-  Progress,
+  type CharProgress,
+  type CopybookEntry,
+  type DayActivity,
+  type ExerciseProgress,
+  type Progress,
 } from '@/entities/practice/model/progress.ts';
 import { mergeSrs } from '@/entities/practice/model/srs.ts';
 import { mergeRecords } from '@/shared/lib/index.ts';

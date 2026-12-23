@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it } from 'vitest';
+import { loadStoryLines } from '@/entities/story/model/storyLines.ts';
 import {
   readingStories,
   storiesInFolder,
@@ -24,6 +25,9 @@ import {
 import { t } from '@/shared/i18n/en.ts';
 import { stubDialog } from '@/shared/lib/test/dom.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
+
+// Loaded before the first render, so the text page does not wait for it.
+await loadStoryLines('my-new-friend');
 
 function renderReading(entry: string) {
   return renderRoute(

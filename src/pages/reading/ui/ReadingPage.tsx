@@ -1,10 +1,12 @@
-import { Link, Navigate, useParams, useSearchParams } from 'react-router';
+import { Suspense, use } from 'react';
+import { Link, Navigate, useParams } from 'react-router';
 import {
+  loadStoryLines,
   readingStories,
   storiesInFolder,
-  storyFolder,
   storyPath,
   storyTextPath,
+  useStoryRoute,
   type ReadingStory,
 } from '@/entities/story/index.ts';
 import { t } from '@/shared/i18n/index.ts';
@@ -17,7 +19,6 @@ import { MedalRules } from '@/widgets/medals/index.ts';
 import { folderCovers, storyCover } from '@/pages/reading/model/storyCovers.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
-  missingStoryPath,
   readingHskOnePath,
   readingHskZeroPath,
   readingHskZeroPlusPath,
@@ -56,7 +57,7 @@ const readingFolders = {
 
 function ReadingBanner({ folder }: { folder?: ReadingFolder }) {
   const sentences = folder?.stories.reduce(
-    (sum, story) => sum + story.lines.length,
+    (sum, story) => sum + story.lineCount,
     0,
   );
   return (
@@ -159,33 +160,6 @@ export function ReadingHskOnePage() {
   return <ReadingLibrary folder={readingFolders.hskOne} />;
 }
 
-// The story of a '/reading/<folder>/<story>' route and the HSK lesson it was opened from,
-// or where to go instead: an unknown story goes to its folder (or the library), and an
-// old '/reading/<story>' link or a story under the wrong folder moves to its own folder.
-function useStoryRoute(
-  path: (story: ReadingStory, lesson?: number) => string,
-):
-  | { story: ReadingStory; fromLesson?: number; redirect?: undefined }
-  | { redirect: string } {
-  const { folder, story: id } = useParams();
-  const [params] = useSearchParams();
-  const story = readingStories.find((item) => item.id === id);
-  if (!story) return { redirect: missingStoryPath(folder) };
-  const lesson = Number(params.get('lesson'));
-  if (folder !== storyFolder(story))
-    return {
-      redirect: path(story, params.has('lesson') ? lesson : undefined),
-    };
-  const fromLesson =
-    story.lessons &&
-    Number.isInteger(lesson) &&
-    lesson >= story.lessons[0] &&
-    lesson <= story.lessons[1]
-      ? lesson
-      : undefined;
-  return { story, fromLesson };
-}
-
 // '/reading' lists the folders; '/reading/<folder>/<story>' is a story's menu.
 export default function ReadingPage() {
   const { story: id } = useParams();
@@ -210,5 +184,14 @@ export function StoryTextPage() {
   if (route.redirect !== undefined)
     return <Navigate to={route.redirect} replace />;
   const { story, fromLesson } = route;
-  return <StoryReader key={story.id} story={story} fromLesson={fromLesson} />;
+  return (
+    <Suspense fallback={null}>
+      <StoryText key={story.id} story={story} fromLesson={fromLesson} />
+    </Suspense>
+  );
+}
+
+// The text comes in its own chunk (loadStoryLines).
+function StoryText(props: { story: ReadingStory; fromLesson?: number }) {
+  return <StoryReader {...props} lines={use(loadStoryLines(props.story.id))} />;
 }

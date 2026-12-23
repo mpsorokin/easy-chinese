@@ -9,6 +9,7 @@ export type ReadingLine = {
   spoken?: string;
 };
 
+// What the lists and the rounds need of a story. Its text is loaded apart (storyLines.ts).
 export type ReadingStory = {
   id: string;
   titleZh: string;
@@ -20,11 +21,11 @@ export type ReadingStory = {
   folder?: ReadingFolderId;
   // The story's words to practise, picked by hand (a word may be new in several stories).
   newWords?: readonly string[];
-  lines: readonly ReadingLine[];
+  // How many lines its text has, known without loading it.
+  lineCount: number;
 };
 
-export type StorySource = Omit<ReadingStory, 'lines'> & {
-  lines: readonly (Omit<ReadingLine, 'zh' | 'tokens'> & {
-    segmented: string;
-  })[];
+// A line of data/<id>.lines.ts: the Chinese with its words split by "|".
+export type StoryLineSource = Omit<ReadingLine, 'zh' | 'tokens'> & {
+  segmented: string;
 };

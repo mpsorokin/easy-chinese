@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HSK1_LEVEL } from '@/entities/hanzi/model/hsk.ts';
 import { isQuestion } from '@/entities/exercise/model/questionValidation.ts';
-import type { Question } from '@/entities/exercise/model/types.ts';
-import { OPTIONS } from '@/entities/exercise/model/types.ts';
+import { OPTIONS, type Question } from '@/entities/exercise/model/types.ts';
 import {
   PICK_TILES,
   WORD_WRITE_MAX,

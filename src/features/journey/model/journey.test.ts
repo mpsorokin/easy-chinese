@@ -12,6 +12,7 @@ import {
   courseLessonKey,
   emptyProgress,
   journeyKey,
+  type Progress,
 } from '@/entities/practice/model/progress.ts';
 import {
   recordAnswer,
@@ -19,7 +20,6 @@ import {
   recordJourney,
   recordLesson,
 } from '@/entities/practice/model/progressUpdates.ts';
-import type { Progress } from '@/entities/practice/model/progress.ts';
 import {
   REVIEW_MAX,
   REVIEW_MIN,

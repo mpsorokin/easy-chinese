@@ -5,8 +5,8 @@ import {
   radicalById,
   radicalChars,
   radicalKey,
+  type Radical,
 } from '@/entities/radical/index.ts';
-import type { Radical } from '@/entities/radical/index.ts';
 import {
   exerciseSummary,
   pendingEntries,

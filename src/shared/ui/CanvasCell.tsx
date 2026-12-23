@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react';
-import type { ComponentProps } from 'react';
+import { useEffect, useRef, type ComponentProps } from 'react';
 import { prepCanvas } from '@/shared/lib/index.ts';
 
 type CanvasCellProps = Omit<ComponentProps<'canvas'>, 'size' | 'height'> & {

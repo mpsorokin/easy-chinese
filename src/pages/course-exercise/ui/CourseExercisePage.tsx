@@ -4,14 +4,16 @@ import {
   isLinesExercise,
   loadDialogues,
   wordLines,
+  useCourseParams,
 } from '@/entities/course/index.ts';
-import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
+import {
+  vocabularyEntry,
+  useWordStatuses,
+} from '@/entities/vocabulary/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { courseLessonPath } from '@/shared/config/index.ts';
-import { useCourseParams } from '@/entities/course/index.ts';
 import { DialogueReader } from '@/widgets/dialogue-reader/index.ts';
 import { WordStatusControl } from '@/features/word-status/index.ts';
-import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 
 // The lesson's dialogues come in their own chunk (loadDialogues).
 export default function CourseExercisePage() {

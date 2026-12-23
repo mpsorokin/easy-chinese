@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { LevelData } from '@/entities/hanzi/index.ts';
-import { currentStreak } from '@/entities/practice/index.ts';
+import {
+  currentStreak,
+  loadSessions,
+  type Progress,
+} from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import type { Progress } from '@/entities/practice/index.ts';
-import { loadSessions } from '@/entities/practice/index.ts';
 import { placeJourney } from '@/features/journey/index.ts';
 import { continueLabel } from '@/widgets/journey/lib/journeyLabels.ts';
 import JourneyRegion from '@/widgets/journey/ui/JourneyRegion.tsx';

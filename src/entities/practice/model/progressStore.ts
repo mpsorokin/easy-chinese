@@ -1,13 +1,15 @@
 // localStorage keys owned by the progress feature (same `hanzi:` prefix as the rest of the app).
-import { normalizeBest } from '@/entities/practice/model/grading.ts';
-import type { BestGrades } from '@/entities/practice/model/grading.ts';
+import {
+  normalizeBest,
+  type BestGrades,
+} from '@/entities/practice/model/grading.ts';
 import { appStore } from '@/shared/lib/index.ts';
 import {
   emptyProgress,
   migrateBestGrades,
   normalizeProgress,
+  type Progress,
 } from '@/entities/practice/model/progress.ts';
-import type { Progress } from '@/entities/practice/model/progress.ts';
 
 import {
   legacyClassMistakes,

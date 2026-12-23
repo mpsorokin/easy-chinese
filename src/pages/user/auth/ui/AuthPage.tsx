@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation } from 'react-router';
 import { hasAccounts, useAccount } from '@/features/account/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';

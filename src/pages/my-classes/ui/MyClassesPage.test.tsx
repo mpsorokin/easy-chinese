@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import type { ClassBlock } from '@/entities/class-lesson/model/classLessons.ts';
 import {
   classLessons,
   loadClassLesson,
   type ClassLesson,
+  type ClassBlock,
 } from '@/entities/class-lesson/model/classLessons.ts';
 import { classHskCoverage } from '@/entities/class-lesson/model/classHsk.ts';
 import {

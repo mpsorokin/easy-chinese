@@ -1,12 +1,7 @@
 // The routes of the mistakes reviews: a class lesson, a story or a radical, each turned
 // into the scope Mistakes shows.
 import { Navigate, useLocation, useParams } from 'react-router';
-import {
-  readingStory,
-  storyFolder,
-  storyMistakesPath,
-  storyPath,
-} from '@/entities/story/index.ts';
+import { storyMistakesPath, useStoryRoute } from '@/entities/story/index.ts';
 import {
   classMistakeSource,
   radicalMistakeSource,
@@ -15,14 +10,13 @@ import {
 } from '@/entities/practice/index.ts';
 import { radicalById } from '@/entities/radical/index.ts';
 import { classUnit } from '@/features/journey/index.ts';
-import { storyPractice } from '@/features/story-practice/index.ts';
+import { storyUnit } from '@/features/story-practice/index.ts';
 import {
   classesPath,
   classJourneyPath,
   classMistakesPath,
   classPath,
   fromJourney,
-  missingStoryPath,
   radicalMistakesPath,
   radicalsPath,
 } from '@/shared/config/index.ts';
@@ -67,23 +61,18 @@ export default function MistakesPage() {
 
 // The review of the mistakes made in one story's rounds.
 export function StoryMistakesPage() {
-  const { folder, story: storyId, format } = useParams();
-  const story = readingStory(storyId);
-  if (!story) return <Navigate to={missingStoryPath(folder)} replace />;
-  if (folder !== storyFolder(story))
-    return <Navigate to={storyMistakesPath(story)} replace />;
-  const { words, modes } = storyPractice(story);
+  const { format } = useParams();
+  const route = useStoryRoute(storyMistakesPath);
+  if (route.redirect !== undefined)
+    return <Navigate to={route.redirect} replace />;
+  const { story } = route;
   return (
     <Mistakes
       format={format}
       scope={{
+        ...storyUnit(story),
         source: storyMistakeSource(story.id),
-        words,
-        modes,
         path: storyMistakesPath(story),
-        back: { to: storyPath(story), children: t.readingBackToStory },
-        context: story.titleZh,
-        contextLang: 'zh-Hans',
       }}
     />
   );

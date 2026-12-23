@@ -1,6 +1,10 @@
 import { Suspense, use, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router';
-import { loadDialogues, storySteps } from '@/entities/course/index.ts';
+import {
+  loadDialogues,
+  storySteps,
+  useCourseParams,
+} from '@/entities/course/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import {
   courseLessonPath,
@@ -9,9 +13,8 @@ import {
   fromJourney,
   journeyPath,
 } from '@/shared/config/index.ts';
-import { useCourseParams } from '@/entities/course/index.ts';
-import { journeyKey } from '@/entities/practice/index.ts';
 import {
+  journeyKey,
   clearStory,
   saveStory,
   saveStoryRead,

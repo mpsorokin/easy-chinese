@@ -1,5 +1,4 @@
-import { lazy, Suspense, useId, useRef, useState } from 'react';
-import type { Ref } from 'react';
+import { lazy, Suspense, useId, useRef, useState, type Ref } from 'react';
 import { flushSync } from 'react-dom';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 import { useWordPronunciation } from '@/features/read-aloud/index.ts';

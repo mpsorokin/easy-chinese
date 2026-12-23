@@ -1,10 +1,12 @@
 import type { CharacterJson } from 'hanzi-writer';
 import { worksheetStore } from '@/pages/hsk-level/model/worksheetStore.ts';
-import { wordsWith } from '@/entities/hanzi/index.ts';
-import type { LevelData } from '@/entities/hanzi/index.ts';
-import { presetEntry } from '@/entities/hanzi/index.ts';
+import {
+  wordsWith,
+  presetEntry,
+  loadCharData,
+  type LevelData,
+} from '@/entities/hanzi/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { loadCharData } from '@/entities/hanzi/index.ts';
 import { usePersistentState } from '@/shared/lib/index.ts';
 import { textImage, usePdfJob } from '@/shared/pdf/index.ts';
 import {

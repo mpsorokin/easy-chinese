@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fromJourney, isTranslationDirection } from '@/shared/config/paths.ts';
+import { fromJourney, isChoiceMode } from '@/shared/config/paths.ts';
 
 describe('fromJourney', () => {
   it('is true only when the page was opened from the journey map', () => {
@@ -10,13 +10,15 @@ describe('fromJourney', () => {
   });
 });
 
-describe('isTranslationDirection', () => {
-  it('accepts the practice directions', () => {
-    expect(isTranslationDirection('zh-en')).toBe(true);
-    expect(isTranslationDirection('en-zh')).toBe(true);
-    expect(isTranslationDirection('listen-zh')).toBe(true);
-    expect(isTranslationDirection('listen-en')).toBe(true);
-    expect(isTranslationDirection('zh')).toBe(false);
-    expect(isTranslationDirection(1)).toBe(false);
+describe('isChoiceMode', () => {
+  it('accepts the rounds that pick an answer', () => {
+    expect(isChoiceMode('zh-en')).toBe(true);
+    expect(isChoiceMode('en-zh')).toBe(true);
+    expect(isChoiceMode('listen-zh')).toBe(true);
+    expect(isChoiceMode('listen-en')).toBe(true);
+    expect(isChoiceMode('pronunciation')).toBe(true);
+    expect(isChoiceMode('write')).toBe(false);
+    expect(isChoiceMode('zh')).toBe(false);
+    expect(isChoiceMode(1)).toBe(false);
   });
 });

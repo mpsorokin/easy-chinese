@@ -1,19 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
-import { prefetchCharData } from '@/entities/hanzi/index.ts';
-import { useCharData } from '@/entities/hanzi/index.ts';
-import { writingOutlines } from '@/entities/word-writing/index.ts';
-import type { WordWritingMode } from '@/entities/word-writing/index.ts';
-import { copybookStore } from '@/entities/copybook/index.ts';
-import { normalizeSettings } from '@/entities/copybook/index.ts';
-import { WritingCell } from '@/entities/hanzi/index.ts';
-import type { WriterHandle } from '@/entities/hanzi/index.ts';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  prefetchCharData,
+  useCharData,
+  WritingCell,
+  type WriterHandle,
+} from '@/entities/hanzi/index.ts';
+import {
+  writingOutlines,
+  type WordWritingMode,
+} from '@/entities/word-writing/index.ts';
+import { copybookStore, normalizeSettings } from '@/entities/copybook/index.ts';
 import { useWordWritingSession } from '@/features/word-writing/model/useWordWritingSession.ts';
 import WordWritingProgress from '@/features/word-writing/ui/WordWritingProgress.tsx';
 import WordWritingResult from '@/features/word-writing/ui/WordWritingResult.tsx';
 import { t } from '@/shared/i18n/index.ts';
-import { vibrate } from '@/shared/lib/index.ts';
-import { usePersistentState } from '@/shared/lib/index.ts';
+import { vibrate, usePersistentState } from '@/shared/lib/index.ts';
 import '@/shared/ui/quiz.css';
 import '@/features/word-writing/ui/word-writing.css';
 

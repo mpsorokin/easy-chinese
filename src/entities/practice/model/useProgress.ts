@@ -19,14 +19,12 @@ import type {
 import { removeActivities } from '@/entities/practice/model/activities.ts';
 import { deviceId } from '@/entities/practice/model/deviceId.ts';
 import { announceFinished } from '@/entities/practice/model/finished.ts';
-import { quizStars } from '@/entities/practice/model/grading.ts';
+import { quizStars, type Grade } from '@/entities/practice/model/grading.ts';
 import {
   markItemReviewed,
   recordMistake,
 } from '@/entities/practice/model/mistakes.ts';
-import type { Question } from '@/entities/exercise/@x/practice.ts';
-import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
-import type { Grade } from '@/entities/practice/model/grading.ts';
+import type { Question, ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import {
   progressValue,
   updateProgress,

@@ -1,12 +1,9 @@
 import { useCallback, useEffect, useRef } from 'react';
 import type { CharacterJson } from 'hanzi-writer';
-import { CanvasCell } from '@/shared/ui/index.ts';
-import { toCharSpace, fillStrokes } from '@/shared/lib/index.ts';
-import { writingColors } from '@/shared/config/index.ts';
-import type { WritingColors } from '@/shared/config/index.ts';
-import { useTheme } from '@/shared/lib/index.ts';
+import { CanvasCell, WriteIcon } from '@/shared/ui/index.ts';
+import { toCharSpace, fillStrokes, useTheme } from '@/shared/lib/index.ts';
+import { writingColors, type WritingColors } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/entities/hanzi/ui/StrokeOrder.css';
 
 const CELL = 64;

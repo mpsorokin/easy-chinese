@@ -1,6 +1,10 @@
 import { Navigate, useParams, useSearchParams } from 'react-router';
-import { decomposition, radicalById } from '@/entities/radical/index.ts';
-import type { Radical, RadicalChar } from '@/entities/radical/index.ts';
+import {
+  decomposition,
+  radicalById,
+  type Radical,
+  type RadicalChar,
+} from '@/entities/radical/index.ts';
 import { Flashcards, type Flashcard } from '@/widgets/flashcards/index.ts';
 import { useWordDialog, WordDialog } from '@/widgets/dialogue-reader/index.ts';
 import { RadicalHeader } from '@/widgets/radical-header/index.ts';

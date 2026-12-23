@@ -1,7 +1,6 @@
-// Every reading story, in order. Each file of ../data is one story.
-// Keep the word boundaries in the teaching material so compounds, names and
-// punctuation stay consistent across devices.
-import type { StorySource } from '@/entities/story/model/storyTypes.ts';
+// Every reading story, in order. Each ../data/<id>.ts is one story; its text is in
+// <id>.lines.ts next to it (storyLines.ts).
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
 import { whatTimeShallWeMeet } from '../data/what-time-shall-we-meet.ts';
 import { canMyBrotherCook } from '../data/can-my-brother-cook.ts';
 import { eveningAfterWork } from '../data/evening-after-work.ts';
@@ -48,7 +47,7 @@ import { myTeachersSecretChallenge } from '../data/my-teachers-secret-challenge.
 import { theTrainTicketSurprise } from '../data/the-train-ticket-surprise.ts';
 import { theWeekIChangedMyLife } from '../data/the-week-i-changed-my-life.ts';
 
-export const STORY_SOURCES: readonly StorySource[] = [
+export const readingStories: readonly ReadingStory[] = [
   whatTimeShallWeMeet,
   canMyBrotherCook,
   eveningAfterWork,

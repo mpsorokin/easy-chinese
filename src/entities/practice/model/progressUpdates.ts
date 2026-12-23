@@ -4,8 +4,8 @@ import { addAttempt } from '@/entities/practice/model/charAttempts.ts';
 import {
   betterGrade,
   gradeToStars,
+  type Grade,
 } from '@/entities/practice/model/grading.ts';
-import type { Grade } from '@/entities/practice/model/grading.ts';
 import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import { CLASS_MISTAKES } from '@/shared/config/index.ts';
 import { DAY_MS, srsAnswer } from '@/entities/practice/model/srs.ts';
@@ -16,6 +16,13 @@ import {
   isSrsKey,
   latestTries,
   mistakesKey,
+  type AttemptResult,
+  type CharProgress,
+  type DayActivity,
+  type PracticeKind,
+  type PracticeTry,
+  type Progress,
+  type RoundResult,
 } from '@/entities/practice/model/progress.ts';
 import {
   resultRef,
@@ -28,15 +35,6 @@ import {
   unloggedStars,
   withUnlogged,
 } from '@/entities/practice/model/results.ts';
-import type {
-  AttemptResult,
-  CharProgress,
-  DayActivity,
-  PracticeKind,
-  PracticeTry,
-  Progress,
-  RoundResult,
-} from '@/entities/practice/model/progress.ts';
 
 // The oldest day kept in the calendar and the copybook on the day of `at`.
 const oldestDay = (at: number) => dayKey(at - (HISTORY_DAYS - 1) * DAY_MS);

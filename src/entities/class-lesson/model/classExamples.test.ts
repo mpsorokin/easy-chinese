@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { classSentences } from '@/entities/class-lesson/data/classSentences.ts';
 import {
   EXAMPLES_PER_WORD,
-  classExamples,
+  loadClassExamples,
 } from '@/entities/class-lesson/model/classExamples.ts';
 import { parseSentence } from '@/entities/class-lesson/model/sentence.ts';
 import { classLessons } from '@/entities/class-lesson/model/classLessons.ts';
 import { classTranslationWords } from '@/entities/class-lesson/model/classTranslation.ts';
 
+const classExamples = await loadClassExamples();
 const lines = classSentences.trim().split('\n');
 const sentences = lines.map(parseSentence);
 const lessonWords = classLessons.flatMap((lesson) =>

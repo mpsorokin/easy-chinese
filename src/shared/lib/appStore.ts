@@ -1,7 +1,5 @@
-import { STORAGE_PREFIX } from '@/shared/config/index.ts';
-import type { StorageKey } from '@/shared/config/index.ts';
-import { createStore } from './storage.ts';
-import type { Store } from './storage.ts';
+import { STORAGE_PREFIX, type StorageKey } from '@/shared/config/index.ts';
+import { createStore, type Store } from './storage.ts';
 
 type Unregistered<Schema> = Exclude<keyof Schema, StorageKey>;
 

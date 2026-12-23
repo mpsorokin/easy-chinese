@@ -31,7 +31,7 @@ export default function StoryCard({
           <WriteIcon name="book" strokeWidth={1.6} />
           {story.level && <span>{story.level}</span>}
           {story.lessons && <span>{t.readingLessons(...story.lessons)}</span>}
-          <span>{t.readingLines(story.lines.length)}</span>
+          <span>{t.readingLines(story.lineCount)}</span>
         </span>
       </span>
       <img src={storyCover(story.id)} alt="" loading="lazy" decoding="async" />

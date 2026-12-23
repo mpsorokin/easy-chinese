@@ -1,10 +1,10 @@
 import { useDeferredValue, useMemo, useRef, useState } from 'react';
-import { vocabulary } from '@/entities/vocabulary/index.ts';
-import { searchVocabulary } from '@/pages/vocabulary/model/searchVocabulary.ts';
 import {
+  vocabulary,
   useWordStatuses,
   type WordStatus,
 } from '@/entities/vocabulary/index.ts';
+import { searchVocabulary } from '@/pages/vocabulary/model/searchVocabulary.ts';
 import {
   filterVocabulary,
   practiceFilters,
@@ -15,8 +15,10 @@ import {
 } from '@/pages/vocabulary/model/filterVocabulary.ts';
 import { StudyPageHeader } from '@/widgets/study-header/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
-import { writingStatus } from '@/entities/word-writing/index.ts';
-import { useWordWritingJournals } from '@/entities/word-writing/index.ts';
+import {
+  writingStatus,
+  useWordWritingJournals,
+} from '@/entities/word-writing/index.ts';
 import VocabularyRow from '@/pages/vocabulary/ui/VocabularyRow.tsx';
 import { wordPractice } from '@/widgets/stats/index.ts';
 import { t } from '@/shared/i18n/index.ts';

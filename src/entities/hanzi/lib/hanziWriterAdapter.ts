@@ -1,7 +1,6 @@
 // Everything that reaches into HanziWriter's private API lives here, so a library upgrade
 // has one file to check (the version is pinned in package.json for the same reason).
-import HanziWriter from 'hanzi-writer';
-import type { HanziWriterOptions } from 'hanzi-writer';
+import HanziWriter, { type HanziWriterOptions } from 'hanzi-writer';
 
 type DocumentListener = Parameters<Document['addEventListener']>;
 
