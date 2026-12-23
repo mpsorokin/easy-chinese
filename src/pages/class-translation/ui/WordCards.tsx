@@ -9,6 +9,9 @@ import type { HskWord } from '@/shared/content/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
 
+// Of the sentences a word has, its card shows this many at random.
+const EXAMPLES_SHOWN = 4;
+
 // The flashcards over one part of the words of a class, a boss or a story, in a random order.
 // Give it a key per part. Practice only: nothing is written to progress.
 export default function WordCards({
@@ -17,15 +20,12 @@ export default function WordCards({
   parts,
   index,
   examples,
-  examplesShown,
 }: {
   name: string;
   back: { to: string; children: string };
   parts: readonly (readonly HskWord[])[];
   index: number;
   examples: (word: string) => ClassExample[];
-  // How many of them a card shows, at random; all by default.
-  examplesShown?: number;
 }) {
   const word = useWordDialog();
   const cards = (parts[index] ?? []).map((word) => ({
@@ -40,7 +40,7 @@ export default function WordCards({
       <Flashcards
         onWord={word.open}
         cards={cards}
-        examplesShown={examplesShown}
+        examplesShown={EXAMPLES_SHOWN}
         header={(progress) => (
           <ScreenHeader
             view="cards"

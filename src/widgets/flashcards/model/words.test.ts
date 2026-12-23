@@ -35,7 +35,7 @@ it('finds a card for every word of every example sentence', () => {
       for (const { zh } of examples) check([zh], c);
   for (const line of [
     ...classSentences.trim().split('\n'),
-    ...Object.values(storySentences).flat(),
+    ...storySentences.trim().split('\n'),
   ])
     check(parseSentence(line).tokens);
   expect([...missing]).toEqual([]);

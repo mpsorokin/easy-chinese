@@ -12,10 +12,7 @@ import {
   storyMistakeSource,
   useProgress,
 } from '@/entities/practice/index.ts';
-import {
-  hasStoryCards,
-  storyPractice,
-} from '@/features/story-practice/index.ts';
+import { storyPractice } from '@/features/story-practice/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   COURSE_LEVEL,
@@ -46,7 +43,6 @@ export default function StoryMenu({
 }) {
   const { progress } = useProgress();
   const { words, parts, modes } = storyPractice(story);
-  const cards = hasStoryCards(words);
   const folder = storyFolder(story);
 
   return (
@@ -99,19 +95,17 @@ export default function StoryMenu({
             <span>{t.readingNewWords(words.length)}</span>
           </header>
           <ExerciseGrid
-            columns={modes.length + (cards ? 1 : 0)}
+            columns={modes.length + 1}
             tiles={practiceTiles({
               owner: story.id,
               parts: parts.length,
               modes,
               results: progress.storyPractice ?? {},
               path: (mode, part) => storyPracticePath(story, mode, part),
-              cards: cards
-                ? {
-                    path: (part) => storyCardsPath(story, part),
-                    words: parts.map((part) => part.length),
-                  }
-                : undefined,
+              cards: {
+                path: (part) => storyCardsPath(story, part),
+                words: parts.map((part) => part.length),
+              },
             })}
             mistakes={{
               to: storyMistakesPath(story),

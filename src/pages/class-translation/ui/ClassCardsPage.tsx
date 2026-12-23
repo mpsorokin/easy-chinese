@@ -6,9 +6,6 @@ import { classPath, classesPath } from '@/shared/config/index.ts';
 import { partIndex } from '@/pages/class-translation/model/partIndex.ts';
 import WordCards from '@/pages/class-translation/ui/WordCards.tsx';
 
-// Of the sentences a word has, its card shows this many at random.
-const EXAMPLES_SHOWN = 4;
-
 // '/my-classes/<n>/cards[/<part>]': flashcards over a part of the words of a class or a boss (the
 // same parts as the rounds').
 export default function ClassCardsPage() {
@@ -27,7 +24,6 @@ export default function ClassCardsPage() {
       parts={unit.parts}
       index={index}
       examples={(word) => classExamples(word, unit.lastLesson)}
-      examplesShown={EXAMPLES_SHOWN}
     />
   );
 }

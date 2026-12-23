@@ -26,20 +26,34 @@ function readSentences() {
 // Parsed on first use: only the flashcards need them.
 let cached: ReturnType<typeof readSentences> | undefined;
 
+const read = () => (cached ??= readSentences());
+
+export const parsedClassSentences = (): readonly ClassSentence[] =>
+  read().sentences;
+
 // The EXAMPLES_PER_WORD best sentences with the word: first those where it stands by itself
-// (看电影 before 看书 for 看), then those with the fewest words not taught by `lesson`.
-export function classExamples(word: string, lesson: number): ClassExample[] {
-  const { sentences, taught } = (cached ??= readSentences());
-  const unknown = ({ words }: ClassSentence) =>
-    words.filter(({ w }) => (taught.get(w) ?? Infinity) > lesson).length;
+// (看电影 before 看书 for 看), then those with the lowest `rank`, in the given order.
+export function pickExamples(
+  sentences: readonly ClassSentence[],
+  word: string,
+  rank: (sentence: ClassSentence) => number = () => 0,
+): ClassExample[] {
   const inside = ({ words }: ClassSentence) =>
     !words.some(({ w, part }) => w === word && !part);
   return sentences
     .filter(({ words }) => words.some(({ w }) => w === word))
-    .sort(
-      (a, b) =>
-        Number(inside(a)) - Number(inside(b)) || unknown(a) - unknown(b),
-    )
+    .sort((a, b) => Number(inside(a)) - Number(inside(b)) || rank(a) - rank(b))
     .slice(0, EXAMPLES_PER_WORD)
     .map((sentence) => exampleOf(sentence, word));
+}
+
+// A class word's examples: those with the fewest words not taught by `lesson` first.
+export function classExamples(word: string, lesson: number): ClassExample[] {
+  const { sentences, taught } = read();
+  return pickExamples(
+    sentences,
+    word,
+    ({ words }) =>
+      words.filter(({ w }) => (taught.get(w) ?? Infinity) > lesson).length,
+  );
 }

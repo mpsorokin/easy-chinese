@@ -6,7 +6,6 @@ import {
   storyPath,
 } from '@/entities/story/index.ts';
 import {
-  hasStoryCards,
   storyExamples,
   storyPractice,
 } from '@/features/story-practice/index.ts';
@@ -21,10 +20,9 @@ export default function StoryCardsPage() {
   const { folder, story: id, part } = useParams();
   const story = readingStory(id);
   if (!story) return <Navigate to={missingStoryPath(folder)} replace />;
-  const { words, parts } = storyPractice(story);
+  const { parts } = storyPractice(story);
   const index = partIndex(part);
-  if (!parts[index] || !hasStoryCards(words))
-    return <Navigate to={storyPath(story)} replace />;
+  if (!parts[index]) return <Navigate to={storyPath(story)} replace />;
   if (folder !== storyFolder(story))
     return (
       <Navigate

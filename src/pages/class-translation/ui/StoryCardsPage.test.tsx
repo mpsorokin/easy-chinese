@@ -21,7 +21,7 @@ const render = (entry: string) =>
 
 afterEach(cleanup);
 
-it('turns a word over to its three sentences', () => {
+it('turns a word over to four of its sentences', () => {
   render(`${STORY}/cards/2`);
   expect(
     screen
@@ -40,11 +40,11 @@ it('turns a word over to its three sentences', () => {
       .getByRole('region', { name: t.flashcards.examples })
       .querySelectorAll('li'),
   ];
-  expect(items).toHaveLength(3);
+  expect(items).toHaveLength(4);
   for (const item of items)
     expect(
       [...item.querySelectorAll('u')].map((u) => u.textContent).join(''),
-    ).toBe(word);
+    ).toContain(word);
 });
 
 it('sends other addresses to the right place', () => {
@@ -55,7 +55,7 @@ it('sends other addresses to the right place', () => {
   };
   expect(at(`${STORY}/cards/3`)).toBe(STORY);
   expect(at('/reading/hsk-0/my-new-friend/cards')).toBe(
-    '/reading/hsk-0/my-new-friend',
+    '/reading/hsk-0/my-new-friend/cards',
   );
   expect(at('/reading/hsk-0/a-new-friend-in-shanghai/cards/2')).toBe(
     `${STORY}/cards/2`,

@@ -202,7 +202,7 @@ it('opens a story menu with its text, rounds by part and mistakes', () => {
   ).toBe('/reading/hsk-0/my-new-friend/practice/pronunciation/2');
   expect(
     document.querySelectorAll('.class-action:not(.class-action-mistakes)'),
-  ).toHaveLength(10);
+  ).toHaveLength(12);
   expect(
     screen
       .getByRole('link', { name: `${t.classMistakes}: ${t.classNoMistakes}` })
@@ -211,7 +211,7 @@ it('opens a story menu with its text, rounds by part and mistakes', () => {
   expect(screen.queryByRole('link', { name: /Writing/ })).toBeNull();
 });
 
-it('puts flashcards first in each part of a story with example sentences', () => {
+it('puts flashcards first in each part of a story', () => {
   const story = '/reading/hsk-1/a-new-friend-in-shanghai';
   renderReading(story);
   for (const [part, numeral] of ['I', 'II'].entries())

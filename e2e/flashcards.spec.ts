@@ -3,6 +3,7 @@ import { expect, t, test } from './fixtures.ts';
 for (const path of [
   '/my-classes/1/cards/1',
   '/reading/hsk-1/a-new-friend-in-shanghai/cards/1',
+  '/reading/hsk-0/my-day/cards',
   '/radicals/yan/cards',
 ])
   test(`a word of a sentence opens its card: ${path}`, async ({ page }) => {
@@ -34,6 +35,8 @@ for (const width of [320, 412])
     '/my-classes/1/cards/1',
     '/my-classes/8/cards/1',
     '/reading/hsk-1/a-new-friend-in-shanghai/cards/2',
+    '/reading/hsk-0-plus/the-train-ticket-surprise/cards/1',
+    '/reading/hsk-1/my-daily-life/cards/1',
     '/radicals/bei/cards',
   ])
     test(`sentences and their play buttons fit ${width}px: ${path}`, async ({

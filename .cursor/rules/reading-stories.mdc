@@ -49,9 +49,12 @@ Hanzi → Pinyin, no writing) practise only the words listed in `newWords`, in t
 
 ## Flashcards
 
-A story has flashcards once each of its `newWords` has three example sentences in
-`src/features/story-practice/model/storySentences.ts` (`words|pinyin|English`, one syllable per
-character). `storyCards.test.ts` checks the sentences.
+Every story has flashcards over its `newWords`. A word needs eight example sentences, of which
+its card shows four at random. They come from `src/features/story-practice/model/storySentences.ts`
+(one per line: `words|pinyin|English`, one syllable per character) and from the class sentences;
+one sentence serves every new word in it. After adding a word, write sentences until
+`storyCards.test.ts` passes. Words of the sentences without a dictionary entry go to
+`src/widgets/flashcards/data/exampleGlosses.ts`.
 
 ## Recording (Play Pro)
 
