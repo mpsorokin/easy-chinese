@@ -8,9 +8,12 @@ import { isExercise } from '@/entities/exercise/@x/practice.ts';
 import { isSrsEntry, type SrsEntry } from '@/entities/practice/model/srs.ts';
 import { isDaily } from '@/entities/practice/model/daily.ts';
 import { normalizeMistakes } from '@/entities/practice/model/mistakes.ts';
-import { isCount, isRecord } from '@/shared/lib/index.ts';
+import { CHECK_MAX, CHECK_STAGES } from '@/shared/config/index.ts';
+import { isCount, isRecord, isTime } from '@/shared/lib/index.ts';
 import {
   ACTIVITY_ID,
+  CHECK_POOL_KEY,
+  CHECK_PRACTICE_KEY,
   CLASS_PRACTICE_KEY,
   DAY_KEY,
   GRAMMAR_PRACTICE_KEY,
@@ -24,6 +27,7 @@ import {
   normalizeMap,
 } from '@/entities/practice/model/progressKeys.ts';
 import {
+  normalizeCheckPracticeStats,
   normalizeClassPracticeStats,
   normalizeExerciseStats,
   normalizeGrammarPracticeStats,
@@ -32,6 +36,7 @@ import {
 import {
   isStars,
   type CharProgress,
+  type CheckPool,
   type CopybookDay,
   type CopybookEntry,
   type DayActivity,
@@ -119,6 +124,18 @@ const normalizeCopybook = (raw: unknown) =>
     normalizeMap(day, keyMatches(SINGLE_CHAR), normalizeCopybookEntry),
   );
 
+const normalizeCheckPool = (raw: unknown): CheckPool | undefined => {
+  if (!isRecord(raw) || !isTime(raw.at) || !Array.isArray(raw.words))
+    return undefined;
+  const stage = CHECK_STAGES.find((one) => one === raw.stage);
+  const words = [
+    ...new Set(
+      raw.words.filter((w): w is string => typeof w === 'string' && w !== ''),
+    ),
+  ].slice(0, CHECK_MAX);
+  return stage && words.length ? { stage, words, at: raw.at } : undefined;
+};
+
 const countOf = (value: unknown) => (isCount(value) ? value : undefined);
 
 const stars = (value: unknown) => (isStars(value) ? value : undefined);
@@ -155,6 +172,19 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     keyMatches(GRAMMAR_PRACTICE_KEY),
     stars,
   );
+  const checkPools = normalizeMap(
+    raw.checkPools,
+    keyMatches(CHECK_POOL_KEY),
+    normalizeCheckPool,
+  );
+  const checkPractice = normalizeMap(
+    raw.checkPractice,
+    keyMatches(CHECK_PRACTICE_KEY),
+    stars,
+  );
+  const checkPracticeStats = normalizeCheckPracticeStats(
+    raw.checkPracticeStats,
+  );
   const mistakes = normalizeMistakes(raw.mistakes);
   const journey = normalizeJourney(raw.journey);
   const srs = normalizeSrs(raw.srs);
@@ -184,6 +214,9 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     ...(storyPracticeStats ? { storyPracticeStats } : {}),
     ...(grammarPractice ? { grammarPractice } : {}),
     ...(grammarPracticeStats ? { grammarPracticeStats } : {}),
+    ...(checkPools ? { checkPools } : {}),
+    ...(checkPractice ? { checkPractice } : {}),
+    ...(checkPracticeStats ? { checkPracticeStats } : {}),
     ...(exerciseStats ? { exerciseStats } : {}),
     ...(copybook ? { copybook } : {}),
     ...(journey ? { journey } : {}),

@@ -54,13 +54,16 @@ explains how to add the app from the Share menu.
 ### Practice reminders
 
 The account page has a switch for two reminders a day, at 08:00 and 20:00 in the device's time zone.
+With reminders on, one more comes at 09:00 on days when a word check can be started.
 **notify in 5m** sends one "test notification" to every device that has reminders on, whoever
 pressed it, and turns them on for the device it was pressed on. Only one test waits at a time.
 
 The reminders are Web Push messages sent from Supabase, so no computer has to stay on. A cron
 job in the database looks for due reminders every minute and calls the Edge Function
 `send-reminders`. Devices are kept in `push_devices`; one is removed when its push service
-reports it gone. No lesson data is sent. Logging out turns the reminders of that device off, even
+reports it gone. The 09:00 one is decided from the synced words, by `private.checks_ready`: its
+waits and pool size repeat `src/shared/config/checks.ts`, so change both together. No lesson
+data is sent. Logging out turns the reminders of that device off, even
 without a connection; after the next login they have to be turned on again.
 
 Everybody has to turn reminders on once per device, because browsers ask for permission. On
@@ -72,7 +75,8 @@ calendar files instead.
 
 To set it up:
 
-1. Run `supabase/migrations/20261223120000_reminders.sql` in the project's SQL Editor, then
+1. Run `supabase/migrations/20261223120000_reminders.sql`, then
+   `20261225120000_word_checks.sql`, in the project's SQL Editor, and
    save the project's address there: `select vault.create_secret('https://your-project-ref.supabase.co', 'project_url');`
 2. Make the signing keys with `npx web-push generate-vapid-keys` and put them in
    `supabase/functions/.env` (not tracked). Keep them: with new keys everybody has to turn
@@ -107,7 +111,9 @@ and merged with the account's copy after every finished exercise, when the app i
 hidden or back online, before logging out, and with **Sync now** on the account page. Logged out, only the
 export of the progress on the device is left, on the login page.
 
-1. Run the SQL in `supabase/migrations/` in the project's SQL Editor.
+1. Run the SQL in `supabase/migrations/` in the project's SQL Editor, in the order of the file
+   names. Run a new file before deploying the app version that needs it: until then the
+   server refuses the documents it does not know and the sync fails.
 2. Copy `.env.example` to `.env.local` and fill it in. For the published site, set
    `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as GitHub Actions variables.
    Without them the app is built without accounts and open to everybody; with them, only
@@ -173,7 +179,7 @@ npm run e2e:video                 # records the main flows to flow-videos/ (not 
 
 The e2e suite goes through the app the way a learner would: home, the level tabs, picking
 characters and printing a worksheet, the copybook, course lessons and quizzes, topics, the
-journey, vocabulary, reading, radicals, My Classes, stats, navigation, saved data and offline
+journey, vocabulary, word checks, reading, radicals, My Classes, stats, navigation, saved data and offline
 use. It runs on a desktop and a mobile viewport. No page may scroll sideways from 320px up, and
 any uncaught error of a page fails its test.
 
@@ -226,6 +232,7 @@ src/
     reading/              — story list and StoryReader
     vocabulary/           — My Vocabulary
     vocabulary-writing/   — "Write the word" for one vocabulary word
+    words/checks/         — word checks: what is ready, a started check, their statistics
     stats/                — practice statistics
     my-classes/           — teacher's lessons, class journey and printed lesson results
                             (lib/resultsPdf, loaded on demand)
@@ -250,6 +257,8 @@ src/
     progress-backup/      — export and import of all learning progress as one file (merged
                             into what is saved), on Stats and My Classes
     word-status/          — mark a word as new / learning / known, and the status legend
+    word-checks/          — Check 1, Check 2 and Mastered: which words are ready, how they are
+                            split into checks, who passed (model/, pure) and useWordChecks
     install-app/          — install offer (beforeinstallprompt, iOS Share-menu steps)
     toggle-theme/         — ThemeControl and PageToolbar (back link + theme control)
   entities/               — business data and its stores
@@ -279,7 +288,7 @@ src/
                             each class practice round (practiceStats.ts, for the printed
                             results); save* functions write
                             progress, useProgress() reads it
-    vocabulary/           — vocabulary list and word statuses
+    vocabulary/           — vocabulary list, word statuses and the date of each
     word-writing/         — handwriting attempts and their store
     story/                — Reading stories and their glosses; the text of each is a chunk of
                             its own (loadStoryLines); useStoryRoute reads a story's address

@@ -18,6 +18,7 @@ import {
   mistakesKey,
   type AttemptResult,
   type CharProgress,
+  type CheckPool,
   type DayActivity,
   type PracticeKind,
   type PracticeTry,
@@ -201,7 +202,7 @@ export function logActivity(
   return { ...p, daily: addDay(p.daily, at), history };
 }
 
-// One finished queue of the mistakes of a class, boss, story, grammar unit or radical, by its scope
+// One finished queue of the mistakes of a class, boss, story, grammar unit, check or radical, by its scope
 // ('class:3', see mistakes.ts). Only the attempt is kept: it is no exercise of the lesson, so
 // it has no best score and does not move the journey.
 export function recordMistakesTry(
@@ -210,10 +211,23 @@ export function recordMistakesTry(
   attempt: PracticeTry,
 ): Progress {
   const [kind = '', owner = ''] = scope.split(':');
-  return kind === 'class' || kind === 'story' || kind === 'grammar'
+  return kind === 'class' ||
+    kind === 'story' ||
+    kind === 'grammar' ||
+    kind === 'check'
     ? addTry(p, kind, mistakesKey(owner), attempt)
     : addTry(p, 'exercise', exerciseKey(scope, CLASS_MISTAKES), attempt);
 }
+
+// Starts a check. One already started, here or on another device, stays as it is.
+export const recordCheckPool = (
+  p: Progress,
+  id: string,
+  pool: CheckPool,
+): Progress =>
+  p.checkPools?.[id]
+    ? p
+    : { ...p, checkPools: { ...p.checkPools, [id]: pool } };
 
 // Keeps the best score of a practice round (see practiceKey) and the finished round
 // (`result`, at `at`).

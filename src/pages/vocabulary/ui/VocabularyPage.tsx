@@ -1,6 +1,8 @@
 import { useDeferredValue, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import {
   vocabulary,
+  useWordDates,
   useWordStatuses,
   type WordStatus,
 } from '@/entities/vocabulary/index.ts';
@@ -21,12 +23,37 @@ import {
 } from '@/entities/word-writing/index.ts';
 import VocabularyRow from '@/pages/vocabulary/ui/VocabularyRow.tsx';
 import { wordPractice } from '@/widgets/stats/index.ts';
+import {
+  availableText,
+  nearestText,
+  readyCount,
+  useWordChecks,
+} from '@/features/word-checks/index.ts';
+import { checksPath } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/vocabulary/ui/vocabulary.css';
 
+// Where the known words are checked: how many checks can be started, or the next word.
+function ChecksLink() {
+  const { plan, now } = useWordChecks();
+  return (
+    <Link className="study-card vocabulary-checks" to={checksPath}>
+      <WriteIcon name="target" />
+      <span>
+        <strong>{t.checks.title}</strong>
+        <span>
+          {(!readyCount(plan) && nearestText(plan, now)) || availableText(plan)}
+        </span>
+      </span>
+      <WriteIcon name="chevron" />
+    </Link>
+  );
+}
+
 export default function VocabularyPage() {
   const statuses = useWordStatuses();
+  const dates = useWordDates();
   const { progress } = useProgress();
   const journals = useWordWritingJournals();
   const [query, setQuery] = useState('');
@@ -86,10 +113,12 @@ export default function VocabularyPage() {
       <StudyPageHeader
         title={t.vocabulary}
         kicker="词汇"
+        banner
         description={t.vocabularyDescription}
         icon="book"
         iconStrokeWidth={2.3}
       />
+      <ChecksLink />
       <div className="study-card vocabulary-controls">
         <div className="vocabulary-search" role="search">
           <WriteIcon name="search" />
@@ -193,6 +222,7 @@ export default function VocabularyPage() {
               }
               journal={journals[entry.w]}
               status={statuses[entry.w]}
+              dates={dates[entry.w]}
               beforeStatusChange={moveFocusBeforeRemovingWord}
             />
           ))}

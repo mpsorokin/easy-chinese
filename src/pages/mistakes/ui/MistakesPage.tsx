@@ -1,17 +1,22 @@
-// The routes of the mistakes reviews: a class lesson, a story or a radical, each turned
+// The routes of the mistakes reviews: a class lesson, a story, a check or a radical, each turned
 // into the scope Mistakes shows.
 import { Navigate, useLocation, useParams } from 'react-router';
 import { storyMistakesPath, useStoryRoute } from '@/entities/story/index.ts';
 import {
+  checkMistakeSource,
   classMistakeSource,
   radicalMistakeSource,
   storyMistakeSource,
   useProgress,
 } from '@/entities/practice/index.ts';
+import { useWordStatuses } from '@/entities/vocabulary/index.ts';
+import { checkUnit, startedCheck } from '@/features/word-checks/index.ts';
 import { radicalById } from '@/entities/radical/index.ts';
 import { classUnit } from '@/features/journey/index.ts';
 import { storyUnit } from '@/features/story-practice/index.ts';
 import {
+  checkMistakesPath,
+  checksPath,
   classesPath,
   classJourneyPath,
   classMistakesPath,
@@ -73,6 +78,25 @@ export function StoryMistakesPage() {
         ...storyUnit(story),
         source: storyMistakeSource(story.id),
         path: storyMistakesPath(story),
+      }}
+    />
+  );
+}
+
+// The review of the mistakes made in a check: a word passes it once it is worked through.
+export function CheckMistakesPage() {
+  const { pool, format } = useParams();
+  const { progress } = useProgress();
+  const statuses = useWordStatuses();
+  const check = startedCheck(progress, pool);
+  if (!check) return <Navigate to={checksPath} replace />;
+  return (
+    <Mistakes
+      format={format}
+      scope={{
+        ...checkUnit(check, statuses),
+        source: checkMistakeSource(check.id),
+        path: checkMistakesPath(check.id),
       }}
     />
   );

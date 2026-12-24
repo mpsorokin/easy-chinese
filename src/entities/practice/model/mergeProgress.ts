@@ -92,6 +92,19 @@ export function mergeProgress(here: Progress, other: Progress): Progress {
       current.grammarPracticeStats,
       incoming.grammarPracticeStats,
     ),
+    // The same pool on both: started where it was started first.
+    checkPools: mergeRecords(current.checkPools, incoming.checkPools, (a, b) =>
+      b.at < a.at ? b : a,
+    ),
+    checkPractice: mergeRecords(
+      current.checkPractice,
+      incoming.checkPractice,
+      Math.max,
+    ),
+    checkPracticeStats: mergePracticeStats(
+      current.checkPracticeStats,
+      incoming.checkPracticeStats,
+    ),
     exerciseStats: mergePracticeStats(
       current.exerciseStats,
       incoming.exerciseStats,

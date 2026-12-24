@@ -5,6 +5,7 @@ import {
   logActivity,
   recordAnswer,
   recordAttempt,
+  recordCheckPool,
   recordPractice,
   recordJourney,
   recordLesson,
@@ -13,6 +14,7 @@ import {
 } from '@/entities/practice/model/progressUpdates.ts';
 import type {
   AttemptResult,
+  CheckPool,
   RoundResult,
   PracticeKind,
 } from '@/entities/practice/model/progress.ts';
@@ -148,7 +150,13 @@ export function saveItemReviewed(scope: string, item: string) {
   announceFinished('item');
 }
 
-// The best score of a class, story or grammar practice round.
+// Starts a check of these words.
+export function saveCheckPool(id: string, pool: CheckPool) {
+  updateProgress((p) => recordCheckPool(p, id, pool));
+  announceFinished('item');
+}
+
+// The best score of a class, story, grammar or check practice round.
 export function savePractice(
   kind: PracticeKind,
   key: string,

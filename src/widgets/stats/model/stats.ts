@@ -7,7 +7,10 @@ import {
   type Progress,
 } from '@/entities/practice/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
-import type { WordStatuses } from '@/entities/vocabulary/index.ts';
+import {
+  isKnownStatus,
+  type WordStatuses,
+} from '@/entities/vocabulary/index.ts';
 
 const HAN = /\p{Script=Han}/u;
 
@@ -32,7 +35,7 @@ export function wordPractice(p: Progress, word: string): WordPractice {
 
 export type WordStats = {
   total: number;
-  known: number;
+  known: number; // Known and the statuses after it
   learning: number;
   fresh: number; // status New
   written: number; // every character written
@@ -54,7 +57,7 @@ export function wordStats(
   };
   for (const { w } of words) {
     const status = statuses[w];
-    if (status === 'known') s.known++;
+    if (isKnownStatus(status)) s.known++;
     else if (status === 'learning') s.learning++;
     else s.fresh++;
     const { written, box } = wordPractice(p, w);

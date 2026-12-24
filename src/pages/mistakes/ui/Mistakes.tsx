@@ -11,7 +11,7 @@ import { drillModes, wordQuestion } from '@/pages/mistakes/model/wordDrill.ts';
 import MistakeDrill from '@/pages/mistakes/ui/MistakeDrill.tsx';
 import MistakesList from '@/pages/mistakes/ui/MistakesList.tsx';
 
-// Where the mistakes of one class, boss or story are worked through.
+// Where the mistakes of one class, boss, story or check are worked through.
 export type MistakesScope = {
   source: string;
   words: readonly HskWord[];

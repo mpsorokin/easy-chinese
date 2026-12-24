@@ -6,6 +6,7 @@ import type { ExerciseId } from '@/entities/exercise/@x/practice.ts';
 import type { SrsEntry } from '@/entities/practice/model/srs.ts';
 import type { Daily } from '@/entities/practice/model/daily.ts';
 import type { Mistakes } from '@/entities/practice/model/mistakes.ts';
+import type { CheckStage } from '@/shared/config/index.ts';
 import { isCount } from '@/shared/lib/index.ts';
 
 // One finished exercise on a character, reported by an exercise mode.
@@ -63,6 +64,14 @@ export type DayActivity = {
   answers: number; // quiz answers, right or wrong
 };
 
+// Words checked together. Kept from the moment the check is started and never changed after;
+// how far it has got is read from its rounds and mistakes.
+export type CheckPool = {
+  stage: CheckStage; // the status its words earn
+  words: string[];
+  at: number; // when it was started
+};
+
 // A year of whole weeks; older days are dropped on the next write.
 export const HISTORY_DAYS = 371;
 
@@ -79,6 +88,9 @@ export type Progress = {
   storyPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys and mistakesKey
   grammarPractice?: Record<string, number>; // best score, 0 to 5, per unit/session/part
   grammarPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys and mistakesKey
+  checkPools?: Record<string, CheckPool>; // started checks, by pool id
+  checkPractice?: Record<string, number>; // best score, 0 to 5, per pool/direction
+  checkPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys and mistakesKey
   // Finished rounds of lessons, radicals and the HSK journey, by exerciseKey.
   exerciseStats?: Record<string, PracticeStats>;
   copybook?: Record<string, CopybookDay>; // by dayKey, the last HISTORY_DAYS days

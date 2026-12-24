@@ -29,9 +29,11 @@ import {
 } from '@/entities/grammar/index.ts';
 import {
   mergeWordMarks,
+  normalizeWordDates,
   normalizeWordStatuses,
   normalizeWordTimes,
   toWordMarks,
+  wordDatesValue,
   wordMarksValue,
   wordStatusesValue,
   wordTimesValue,
@@ -122,10 +124,11 @@ function parseBackup(text: string): Backup {
   return {
     progress,
     sessions: normalizeSessions(raw.sessions),
-    // Files made before the times were kept have none.
+    // Files made before the times or the dates were kept have none.
     vocabulary: toWordMarks(
       normalizeWordStatuses(raw.vocabulary),
       normalizeWordTimes(raw.vocabularyTimes),
+      normalizeWordDates(raw.vocabularyDates),
     ),
     wordWriting: normalizeWordWriting(raw.wordWriting),
     grammarWritings: normalizeWritings(raw.grammarWritings),
@@ -142,6 +145,7 @@ export function exportProgress(): string {
       sessions: loadSessions(),
       vocabulary: wordStatusesValue.get(),
       vocabularyTimes: wordTimesValue.get(),
+      vocabularyDates: wordDatesValue.get(),
       wordWriting: wordWritingValue.get(),
       grammarWritings: writingsValue.get(),
     },

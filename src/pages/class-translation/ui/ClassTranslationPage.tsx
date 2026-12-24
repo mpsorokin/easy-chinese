@@ -2,6 +2,7 @@ import { Navigate, useParams } from 'react-router';
 import { t } from '@/shared/i18n/index.ts';
 import { romanNumeral } from '@/shared/lib/index.ts';
 import {
+  checkMistakeSource,
   classMistakeSource,
   practiceKey,
   savePractice,
@@ -20,7 +21,10 @@ import {
   useStoryRoute,
 } from '@/entities/story/index.ts';
 import { storyUnit } from '@/features/story-practice/index.ts';
+import { useWordStatuses } from '@/entities/vocabulary/index.ts';
+import { checkUnit, startedCheck } from '@/features/word-checks/index.ts';
 import {
+  checksPath,
   classesPath,
   CLASS_PRONUNCIATION,
   isChoiceMode,
@@ -34,7 +38,11 @@ import { classUnit } from '@/features/journey/index.ts';
 import type { HskWord } from '@/shared/content/index.ts';
 import '@/pages/class-translation/ui/classTranslation.css';
 
-const mistakeSources = { class: classMistakeSource, story: storyMistakeSource };
+const mistakeSources = {
+  class: classMistakeSource,
+  story: storyMistakeSource,
+  check: checkMistakeSource,
+};
 
 // The wrong options come from the unit's `pool`; without one, from the words of the round,
 // and in the pronunciation round from all the words.
@@ -55,7 +63,7 @@ const instructionOf = (mode: ChoiceMode) =>
       : t.classChooseTranslation;
 
 // '…/practice/<direction>[/<part>]': one translation or pronunciation round over a part of
-// the words of a class, a boss or a story.
+// the words of a class, a boss, a story or a check.
 function UnitRound({
   kind,
   unit,
@@ -121,4 +129,13 @@ export function StoryTranslationPage() {
   if (route.redirect !== undefined)
     return <Navigate to={route.redirect} replace />;
   return <UnitRound kind="story" unit={storyUnit(route.story)} />;
+}
+
+// A round over the words of a started check.
+export function CheckTranslationPage() {
+  const { progress } = useProgress();
+  const statuses = useWordStatuses();
+  const check = startedCheck(progress, useParams().pool);
+  if (!check) return <Navigate to={checksPath} replace />;
+  return <UnitRound kind="check" unit={checkUnit(check, statuses)} />;
 }

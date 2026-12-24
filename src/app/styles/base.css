@@ -385,12 +385,36 @@ a.btn {
   --word-mark: var(--good);
 }
 
+[data-word-status='check1'] {
+  --word-mark: #0f6f7c;
+}
+
+[data-word-status='check2'] {
+  --word-mark: #2f5fb0;
+}
+
+[data-word-status='mastered'] {
+  --word-mark: #b0305c;
+}
+
 [data-theme='dark'] [data-word-status='new'] {
   --word-mark: #e8b764;
 }
 
 [data-theme='dark'] [data-word-status='learning'] {
   --word-mark: #c2a1f2;
+}
+
+[data-theme='dark'] [data-word-status='check1'] {
+  --word-mark: #7fd0da;
+}
+
+[data-theme='dark'] [data-word-status='check2'] {
+  --word-mark: #9dbcf5;
+}
+
+[data-theme='dark'] [data-word-status='mastered'] {
+  --word-mark: #f59ab8;
 }
 
 /* Heading of a simple page: title and one line of description. */

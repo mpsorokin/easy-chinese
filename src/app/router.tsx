@@ -46,6 +46,7 @@ const journey = () => import('@/pages/journey/index.ts');
 const myClasses = () => import('@/pages/my-classes/index.ts');
 const reading = () => import('@/pages/reading/index.ts');
 const mistakes = () => import('@/pages/mistakes/index.ts');
+const wordChecks = () => import('@/pages/words/checks/index.ts');
 const grammar = () => import('@/pages/grammar/course/index.ts');
 const grammarPractice = () => import('@/pages/grammar/practice/index.ts');
 const grammarWriting = () => import('@/pages/grammar/writing/index.ts');
@@ -122,6 +123,23 @@ export const router = createBrowserRouter(
             {
               path: 'vocabulary/write/:word',
               lazy: page(() => import('@/pages/vocabulary-writing/index.ts')),
+            },
+            { path: 'vocabulary/checks', lazy: page(wordChecks) },
+            {
+              path: 'vocabulary/checks/:pool',
+              lazy: page(wordChecks, 'CheckPage'),
+            },
+            {
+              path: 'vocabulary/checks/:pool/practice/mistakes/:format?',
+              lazy: page(mistakes, 'CheckMistakesPage'),
+            },
+            {
+              path: 'vocabulary/checks/:pool/practice/:direction',
+              lazy: page(classTranslation, 'CheckTranslationPage'),
+            },
+            {
+              path: 'vocabulary/checks/:pool/write',
+              lazy: page(classTranslation, 'CheckWritingPage'),
             },
             {
               path: 'radicals/:radical?',

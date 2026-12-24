@@ -9,11 +9,18 @@ import {
 } from '@/entities/word-writing/index.ts';
 import type { WordPractice } from '@/widgets/stats/index.ts';
 import { WordStatusControl } from '@/features/word-status/index.ts';
-import type { WordStatus } from '@/entities/vocabulary/index.ts';
+import {
+  checkReadyAt,
+  wordStatuses,
+  type DatedStatus,
+  type HandStatus,
+  type WordDates,
+  type WordStatus,
+} from '@/entities/vocabulary/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { vocabularyWritingPath } from '@/shared/config/index.ts';
+import { CHECK_STAGES, vocabularyWritingPath } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
-import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
+import { canSpeak, formatDate, speakChinese } from '@/shared/lib/index.ts';
 
 // Quiz memory of a word: one dot per box, filled up to its current box.
 function MemoryDots({ box }: { box: number }) {
@@ -31,20 +38,51 @@ function MemoryDots({ box }: { box: number }) {
   );
 }
 
-// One word of the list: its reading and meaning, quiz memory, the "Write" link and the
+// When the word became known and passed each check, and from when the next one may come.
+function StatusDates({
+  status,
+  dates,
+}: {
+  status: WordStatus | undefined;
+  dates: WordDates;
+}) {
+  const reached = wordStatuses.filter(
+    (one): one is DatedStatus => one in dates,
+  );
+  const next = CHECK_STAGES.flatMap((stage) => {
+    const at = checkReadyAt(stage, status, dates);
+    return at === undefined
+      ? []
+      : [t.wordNextCheck(t.wordStatus[stage], formatDate(at))];
+  });
+  return (
+    <span className="vocabulary-dates">
+      {[
+        ...reached.map((one) =>
+          t.wordDate(t.wordStatus[one], formatDate(dates[one]!)),
+        ),
+        ...next,
+      ].join(' · ')}
+    </span>
+  );
+}
+
+// One word of the list: its reading and meaning, quiz memory, status dates, the "Write" link and the
 // learning status.
 export default function VocabularyRow({
   entry: { w, py, en },
   practice: { box },
   journal,
   status,
+  dates,
   beforeStatusChange,
 }: {
   entry: HskWord;
   practice: WordPractice;
   journal: WordWritingJournal | undefined;
   status: WordStatus | undefined;
-  beforeStatusChange: (next: WordStatus, control: HTMLSelectElement) => void;
+  dates: WordDates | undefined;
+  beforeStatusChange: (next: HandStatus, control: HTMLSelectElement) => void;
 }) {
   const active = journal && activeWriting(journal);
   const writing = writingStatus(journal);
@@ -86,7 +124,12 @@ export default function VocabularyRow({
           )}
         </span>
         <span className="vocabulary-meaning">{en}</span>
-        {box !== undefined && <MemoryDots box={box} />}
+        {(box !== undefined || dates) && (
+          <span className="vocabulary-practice">
+            {box !== undefined && <MemoryDots box={box} />}
+            {dates && <StatusDates status={status} dates={dates} />}
+          </span>
+        )}
       </span>
       <span className="vocabulary-writing-link">
         <Link to={vocabularyWritingPath(w)}>

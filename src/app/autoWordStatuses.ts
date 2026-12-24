@@ -23,11 +23,17 @@ export function startAutoWordStatuses(): () => void {
       Promise.all([
         import('@/app/earnedStatuses.ts'),
         import('@/entities/vocabulary/index.ts'),
+        import('@/features/word-checks/index.ts'),
       ]),
     ).catch(() => undefined);
     if (!loaded || stopped) return;
-    const [{ earnedStatuses }, { raiseWordStatuses }] = loaded;
+    const [
+      { earnedStatuses },
+      { passWordChecks, raiseWordStatuses },
+      { passedChecks },
+    ] = loaded;
     raiseWordStatuses(earnedStatuses(getProgress(), loadSessions()));
+    passWordChecks(passedChecks(getProgress()));
   };
   const plan = () => {
     timer ??= setTimeout(() => void run(), DELAY_MS);

@@ -130,6 +130,15 @@ export const readingStoryMistakesPath = (
 export const vocabularyPath = '/vocabulary';
 export const vocabularyWritingPath = (word: string) =>
   `${vocabularyPath}/write/${encodeURIComponent(word)}`;
+// Checks of the known words: the pools, one pool, and its rounds.
+export const checksPath = `${vocabularyPath}/checks`;
+export const checkPoolPath = (pool: string) => `${checksPath}/${pool}`;
+export const checkPracticePath = (pool: string, mode: PracticeMode) =>
+  mode === CLASS_WRITING
+    ? `${checkPoolPath(pool)}/write`
+    : `${checkPoolPath(pool)}/practice/${mode}`;
+export const checkMistakesPath = (pool: string) =>
+  `${checkPoolPath(pool)}/practice/${CLASS_MISTAKES}`;
 export const statsPath = '/stats';
 
 // Accounts: the phone's tab bar opens the account; nothing links to the other two yet.

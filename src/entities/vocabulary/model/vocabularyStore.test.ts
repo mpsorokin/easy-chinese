@@ -114,3 +114,99 @@ it('keeps a known word known when a device with less practice syncs', async () =
   expect(mergeWordMarks(here, other)).toEqual(here);
   expect(mergeWordMarks(other, here)).toEqual(here);
 });
+
+const DATES = 'hanzi:vocabularyDates';
+const savedDates = (): unknown =>
+  JSON.parse(localStorage.getItem(DATES) ?? 'null');
+
+it('dates every known word: from its practice, or from today without any', async () => {
+  const { raiseWordStatuses } = await load();
+  localStorage.setItem(KEY, JSON.stringify({ 老师: 'known', 学生: 'known' }));
+  raiseWordStatuses(
+    new Map([
+      ['朋友', { learning: 9, known: 9, knownSince: 5 }],
+      ['老师', { known: 0 }], // before times were kept
+      ['中文', { learning: 9 }],
+    ]),
+    1000,
+  );
+  const dates = {
+    朋友: { known: 5 },
+    老师: { known: 1000 },
+    学生: { known: 1000 },
+  };
+  expect(savedDates()).toEqual(dates);
+  // A date never changes with later practice.
+  raiseWordStatuses(new Map([['朋友', { known: 50, knownSince: 2 }]]), 2000);
+  expect(savedDates()).toEqual(dates);
+});
+
+it('dates a word set by hand from the change, or from the practice after it', async () => {
+  const { raiseWordStatuses } = await load();
+  localStorage.setItem(
+    KEY,
+    JSON.stringify({ 老师: 'known', 学生: 'learning' }),
+  );
+  localStorage.setItem(
+    'hanzi:vocabularyTimes',
+    JSON.stringify({ 老师: 100, 学生: 100 }),
+  );
+  raiseWordStatuses(
+    new Map([
+      ['老师', { known: 50, knownSince: 20 }],
+      ['学生', { known: 300, knownSince: 20 }],
+    ]),
+    1000,
+  );
+  expect(savedDates()).toEqual({ 老师: { known: 100 }, 学生: { known: 300 } });
+});
+
+it('moves a word through the checks, each from the status before it', async () => {
+  const { passWordChecks, raiseWordStatuses, setWordStatus, wordTimesValue } =
+    await load();
+  const word = '朋友';
+  raiseWordStatuses(new Map([[word, { known: 5, knownSince: 5 }]]));
+  const pass = (stage: 'check1' | 'check2' | 'mastered', at: number) =>
+    passWordChecks([{ word, stage, startedAt: at - 1, at }]);
+  pass('check2', 10); // not its turn
+  expect(saved()).toEqual({ [word]: 'known' });
+  pass('check1', 20);
+  pass('check1', 25); // once only
+  raiseWordStatuses(new Map([[word, { known: 30 }]])); // practice never moves it back
+  pass('check2', 40);
+  pass('mastered', 60);
+  expect(saved()).toEqual({ [word]: 'mastered' });
+  expect(savedDates()).toEqual({
+    [word]: { known: 5, check1: 20, check2: 40, mastered: 60 },
+  });
+
+  // Set back by hand, it starts again; a check from before that does not count.
+  setWordStatus(word, 'known');
+  const at = wordTimesValue.get()[word]!;
+  expect(savedDates()).toEqual({ [word]: { known: at } });
+  pass('check1', at);
+  expect(saved()).toEqual({ [word]: 'known' });
+  pass('check1', at + 2);
+  expect(saved()).toEqual({ [word]: 'check1' });
+  setWordStatus(word, 'learning');
+  expect(savedDates()).toEqual({});
+});
+
+it('merges the dates of two devices, the earlier of each', async () => {
+  const { mergeWordMarks, normalizeWordMarks } = await load();
+  const here = {
+    你: { status: 'check1' as const, at: 0, dates: { known: 9, check1: 20 } },
+    好: { status: 'known' as const, at: 7, dates: { known: 7 } },
+  };
+  const other = {
+    你: { status: 'known' as const, at: 0, dates: { known: 5 } },
+    好: { status: 'mastered' as const, at: 3, dates: { known: 1 } },
+  };
+  const merged = {
+    你: { status: 'check1', at: 0, dates: { known: 5, check1: 20 } },
+    好: here.好, // changed by hand later
+  };
+  expect(mergeWordMarks(here, other)).toEqual(merged);
+  expect(mergeWordMarks(other, here)).toEqual(merged);
+  expect(normalizeWordMarks(JSON.parse(JSON.stringify(here)))).toEqual(here);
+});

@@ -12,8 +12,10 @@ import { radicalById } from '@/entities/radical/index.ts';
 import { readingStory, storyPath } from '@/entities/story/index.ts';
 import { classUnit } from '@/features/journey/index.ts';
 import { storyPractice } from '@/features/story-practice/index.ts';
+import { startedCheck } from '@/features/word-checks/index.ts';
 import {
   CLASS_MISTAKES,
+  checkPoolPath,
   classPath,
   courseLessonPath,
   grammarUnitPath,
@@ -110,7 +112,7 @@ function exerciseName(key: string): ActivityName {
     : { ...named, place: level, to: journeyPath(first) };
 }
 
-// Names activities; the classes and stories they belong to are looked up once.
+// Names activities; the classes, stories and checks they belong to are looked up once.
 export function activityNamer(progress: Progress) {
   const owners = new Map<
     string,
@@ -137,6 +139,15 @@ export function activityNamer(progress: Progress) {
       : { place: t.stats.stories, several: false };
   };
 
+  const checkOwner = (id: string) => {
+    const check = startedCheck(progress, id);
+    return {
+      place: check?.title ?? t.checks.title,
+      ...(check && { to: checkPoolPath(id) }),
+      several: false,
+    };
+  };
+
   return (activity: Activity): ActivityName => {
     if (activity.kind === 'copybook')
       return {
@@ -156,7 +167,12 @@ export function activityNamer(progress: Progress) {
     const [id = '', mode = '', part] = key.split(':');
     const known = owners.get(`${kind}:${id}`);
     const { several, ...owner } =
-      known ?? (kind === 'class' ? classOwner(id) : storyOwner(id));
+      known ??
+      (kind === 'class'
+        ? classOwner(id)
+        : kind === 'check'
+          ? checkOwner(id)
+          : storyOwner(id));
     if (!known) owners.set(`${kind}:${id}`, { several, ...owner });
     return {
       ...practiceName(mode, several ? romanNumeral(Number(part)) : undefined),

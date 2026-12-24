@@ -96,7 +96,25 @@ describe('earnedStatuses', () => {
     });
     expect(all.get(word)?.known).toBeUndefined(); // still waits in the mistakes
     expect(all.get(other)?.known).toBe(99 + choices.length);
+    expect(all.get(other)?.knownSince).toBe(99 + choices.length);
     expect(all.get(later)).toBeUndefined();
+  });
+
+  it('knows a word since its exercises were first finished', () => {
+    const stats = Object.fromEntries(
+      Object.entries(roundsOf(lesson.id, choices)).map(([key, { tries }]) => [
+        key,
+        { tries: [...tries, { ...tries[0]!, at: 5000 }] },
+      ]),
+    );
+    const result = earned({
+      classPracticeStats: stats,
+      mistakes: { [`class:${lesson.id}:${other}`]: { at: 1, doneAt: 700 } },
+    });
+    const last = 99 + choices.length;
+    expect(result.get(word)).toMatchObject({ known: 5000, knownSince: last });
+    // A missed word only since it was worked through.
+    expect(result.get(other)).toMatchObject({ known: 5000, knownSince: 700 });
   });
 
   it('counts rounds finished before their times were kept', () => {
@@ -137,7 +155,11 @@ describe('earnedStatuses', () => {
       },
     };
     const result = earned(p);
-    expect(result.get(first)).toEqual({ learning: 15, known: 20 });
+    expect(result.get(first)).toEqual({
+      learning: 15,
+      known: 20,
+      knownSince: 20,
+    });
     expect(result.get(second)).toEqual({ learning: 15 });
   });
 
@@ -154,6 +176,6 @@ describe('earnedStatuses', () => {
     const due = 5 + SRS_DAYS[TOP_BOX]! * DAY_MS;
     expect(
       earned({ srs: { 朋友: { box: TOP_BOX, due } } }).get('朋友'),
-    ).toEqual({ learning: 5, known: 5 });
+    ).toEqual({ learning: 5, known: 5, knownSince: 5 });
   });
 });

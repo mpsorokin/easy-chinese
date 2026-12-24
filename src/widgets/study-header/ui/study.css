@@ -159,3 +159,79 @@
       linear-gradient(#000 44%, transparent);
   }
 }
+
+/* My Vocabulary and its checks: the title on a banner with word cards. */
+.study-banner {
+  --study-banner-art: url('../../../shared/art/vocabulary/cards-day.webp');
+}
+
+:root[data-theme='dark'] .study-banner {
+  --study-banner-art: url('../../../shared/art/vocabulary/cards-night.webp');
+}
+
+.study-banner.study-hero {
+  min-height: 0;
+}
+
+.study-banner.study-hero::before {
+  content: none;
+}
+
+.study-banner .theme-toolbar {
+  min-height: 50px;
+  border-bottom: 1px solid var(--study-panel-edge);
+}
+
+.study-banner .back-link {
+  font-size: 16px;
+}
+
+.study-banner .back-link svg {
+  color: inherit;
+}
+
+.study-banner.study-hero h1 {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  margin: 12px 0 0;
+  min-height: clamp(96px, 27vw, 150px);
+  padding: 12px clamp(12px, 4vw, 20px);
+  border-radius: var(--study-radius);
+  border: 1px solid var(--study-panel-edge);
+  background: var(--study-banner-art) center / 100% 100% no-repeat;
+  font-size: clamp(20px, 6.25vw, 48px);
+  letter-spacing: -0.035em;
+}
+
+.study-banner .study-kicker {
+  display: block;
+  font:
+    bold 18px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.12em;
+  color: var(--study-action);
+}
+
+.study-banner.study-hero h1::after {
+  content: '';
+  margin-top: 4px;
+  width: 42px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--study-action);
+}
+
+.study-banner .study-hero-icon,
+.study-banner.study-hero p {
+  display: none;
+}
+
+@media (width >= 760px) {
+  /* Cropped rather than stretched: the banner is far wider than the art. */
+  .study-banner.study-hero h1 {
+    background-position: right center;
+    background-size: cover;
+  }
+}

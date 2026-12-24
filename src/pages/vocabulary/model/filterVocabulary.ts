@@ -14,7 +14,15 @@ export function statusCounts(
   words: readonly { w: string }[],
   statuses: Statuses,
 ): Record<StatusFilter, number> {
-  const counts = { all: words.length, new: 0, learning: 0, known: 0 };
+  const counts = {
+    all: words.length,
+    new: 0,
+    learning: 0,
+    known: 0,
+    check1: 0,
+    check2: 0,
+    mastered: 0,
+  };
   for (const { w } of words) counts[statuses[w] ?? 'new']++;
   return counts;
 }

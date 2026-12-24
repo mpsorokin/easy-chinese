@@ -117,7 +117,9 @@ function roundPath(
       : undefined;
   }
   const part = Number(third);
-  if (kind === 'grammar' || !isChoiceMode(second)) return undefined;
+  // A check is over once its words have passed.
+  if (kind === 'grammar' || kind === 'check' || !isChoiceMode(second))
+    return undefined;
   if (kind === 'class') {
     const unit = classUnit(owner, progress);
     if (!unit || unit.locked) return undefined;

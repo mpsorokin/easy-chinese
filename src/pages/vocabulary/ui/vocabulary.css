@@ -48,6 +48,44 @@
   --vocabulary-tone: var(--study-jade);
 }
 
+.vocabulary-page [data-word-status='check1'],
+.vocabulary-page [data-word-status='check2'],
+.vocabulary-page [data-word-status='mastered'] {
+  --vocabulary-tone: var(--word-mark);
+}
+
+.vocabulary-checks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.vocabulary-checks:hover {
+  border-color: var(--study-action);
+}
+
+.vocabulary-checks > span {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+
+.vocabulary-checks > span > span {
+  color: var(--study-muted);
+  font-size: 0.875rem;
+}
+
+.vocabulary-checks svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--study-action);
+}
+
 .vocabulary-filters {
   display: grid;
   gap: clamp(5px, 1.3vw, 12px);
@@ -401,12 +439,26 @@
   pointer-events: none;
 }
 
+.vocabulary-practice {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  grid-area: practice;
+  align-items: center;
+  justify-self: start;
+  gap: 2px 9px;
+  margin-top: 3px;
+}
+
+.vocabulary-dates {
+  color: var(--study-muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
 .vocabulary-memory {
   display: inline-flex;
-  grid-area: practice;
-  justify-self: start;
   gap: 3px;
-  margin-top: 3px;
 }
 
 .vocabulary-memory span {
@@ -465,7 +517,6 @@
 
 .vocabulary-page {
   --page-mobile-gutter: clamp(10px, 3.2vw, 18px);
-  --vocabulary-banner: url('../../../shared/art/vocabulary/cards-day.webp');
   --study-panel-edge: var(--warm-edge);
   --study-action: var(--accent-strong);
   --study-rose: var(--accent);
@@ -484,71 +535,11 @@
 
 /* The study-header widget has its own dark theme; these win over it. */
 :root[data-theme='dark'] .vocabulary-page {
-  --vocabulary-banner: url('../../../shared/art/vocabulary/cards-night.webp');
   --study-panel: var(--warm-surface);
   --study-panel-edge: var(--warm-edge);
   --study-action: var(--accent);
   --study-ink: var(--ink);
   --study-shadow: var(--shadow-card);
-}
-
-.vocabulary-page .study-hero {
-  min-height: 0;
-}
-
-.vocabulary-page .study-hero::before {
-  content: none;
-}
-
-.vocabulary-page .theme-toolbar {
-  min-height: 50px;
-  border-bottom: 1px solid var(--study-panel-edge);
-}
-
-.vocabulary-page .back-link {
-  font-size: 16px;
-}
-
-.vocabulary-page .back-link svg {
-  color: inherit;
-}
-
-.vocabulary-page .study-hero h1 {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 4px;
-  margin: 12px 0 0;
-  min-height: clamp(96px, 27vw, 150px);
-  padding: 12px clamp(12px, 4vw, 20px);
-  border-radius: var(--study-radius);
-  border: 1px solid var(--study-panel-edge);
-  background: var(--vocabulary-banner) center / 100% 100% no-repeat;
-  font-size: clamp(20px, 6.25vw, 48px);
-  letter-spacing: -0.035em;
-}
-
-.vocabulary-page .study-kicker {
-  display: block;
-  font:
-    bold 18px/1.2 system-ui,
-    sans-serif;
-  letter-spacing: 0.12em;
-  color: var(--study-action);
-}
-
-.vocabulary-page .study-hero h1::after {
-  content: '';
-  margin-top: 4px;
-  width: 42px;
-  height: 3px;
-  border-radius: var(--radius-pill);
-  background: var(--study-action);
-}
-
-.vocabulary-page .study-hero-icon,
-.vocabulary-page .study-hero p {
-  display: none;
 }
 
 .vocabulary-controls {
@@ -734,12 +725,6 @@
 /* A wide screen: the same rows, two to a line when they fit, and the practice filters
    beside the count. */
 @media (width >= 760px) {
-  /* Cropped rather than stretched: the banner is far wider than the art. */
-  .vocabulary-page .study-hero h1 {
-    background-position: right center;
-    background-size: cover;
-  }
-
   /* Two to a line once each row has room for both actions beside a two-character word. */
   .vocabulary-list {
     grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));

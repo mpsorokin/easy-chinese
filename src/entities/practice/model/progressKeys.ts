@@ -1,5 +1,6 @@
 // The keys of the maps in stored progress, and the patterns that check them on load.
 import {
+  CHECK_STAGES,
   CLASS_MISTAKES,
   CLASS_PRONUNCIATION,
   CLASS_WRITING,
@@ -34,9 +35,10 @@ export const isSrsKey = (item: string) => SRS_KEY.test(item);
 export const SINGLE_CHAR = /^.$/u;
 export const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
 
-// Practice rounds belong to a class lesson, a story or a grammar unit; each keeps its best
-// scores in its own map (classPractice, storyPractice, grammarPractice), keyed by practiceKey.
-export type PracticeKind = 'class' | 'story' | 'grammar';
+// Practice rounds belong to a class lesson, a story, a grammar unit or a pool of checked words;
+// each keeps its best scores in its own map (classPractice, storyPractice, grammarPractice,
+// checkPractice), keyed by practiceKey.
+export type PracticeKind = 'class' | 'story' | 'grammar' | 'check';
 
 export const practiceKey = (
   owner: number | string,
@@ -69,6 +71,18 @@ export const STORY_STATS_KEY = new RegExp(
 // "<unit>:<session>:<part>", the unit's mistakes among them: "unit-1:swap:1".
 export const GRAMMAR_PRACTICE_KEY = /^unit-\d+:[a-z]+:\d+$/;
 
+// A pool of checked words: its stage, the day it was put together and a hash of its words,
+// "check1-20261224-1x9k2f".
+const POOL = `(?:${CHECK_STAGES.join('|')})-\\d{8}-[a-z\\d]{1,12}`;
+export const CHECK_POOL_KEY = new RegExp(`^${POOL}$`);
+// "<pool>:<round>:1"; the finished tries are also kept for its mistakes.
+export const CHECK_PRACTICE_KEY = new RegExp(
+  `^${POOL}:(?:${WORD_ROUNDS}|${CLASS_WRITING}):1$`,
+);
+export const CHECK_STATS_KEY = new RegExp(
+  `${CHECK_PRACTICE_KEY.source}|^${POOL}:${CLASS_MISTAKES}:1$`,
+);
+
 // One exercise of a lesson or radical: "1:3:meaning", "1:c3p2:words", "radical:yan:listen".
 // A journeyKey and "<level>:review" have the same form, and so do a radical's mistakes.
 export const exerciseKey = (owner: string, exercise: string) =>
@@ -82,7 +96,7 @@ export type RoundStore = PracticeKind | 'exercise';
 export const resultRef = (store: RoundStore | 'char', key: string) =>
   `${store}:${key}`;
 export const RESULT_REF =
-  /^(?:(?:class|story|grammar|exercise):[\w:-]+|char:.)$/u;
+  /^(?:(?:class|story|grammar|check|exercise):[\w:-]+|char:.)$/u;
 
 // The id of an activity: a round ("class:3:zh-en:1@1766480000000"), a day in the copybook
 // ("copybook:2026-12-23") or a day whose rounds were not kept ("day:2026-12-23").
@@ -91,7 +105,7 @@ export const roundActivityId = (store: RoundStore, key: string, at: number) =>
 export const copybookId = (day: string) => `copybook:${day}`;
 export const dayId = (day: string) => `day:${day}`;
 export const ACTIVITY_ID =
-  /^(?:(class|story|grammar|exercise):([\w:-]+)@(\d+)|(copybook|day):(\d{4}-\d{2}-\d{2}))$/;
+  /^(?:(class|story|grammar|check|exercise):([\w:-]+)@(\d+)|(copybook|day):(\d{4}-\d{2}-\d{2}))$/;
 
 // The valid entries of a stored map: keys that pass `keyOk`, values that normalize.
 // Undefined when raw is not an object or nothing in it is valid.

@@ -21,6 +21,7 @@ export const STATS_FIELD = {
   class: 'classPracticeStats',
   story: 'storyPracticeStats',
   grammar: 'grammarPracticeStats',
+  check: 'checkPracticeStats',
   exercise: 'exerciseStats',
 } as const satisfies Record<RoundStore, keyof Progress>;
 

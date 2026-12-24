@@ -2,6 +2,7 @@
 // reading them from storage or a backup, and merging two devices' history.
 import { isCount, isRecord, mergeRecords } from '@/shared/lib/index.ts';
 import {
+  CHECK_STATS_KEY,
   CLASS_STATS_KEY,
   EXERCISE_STATS_KEY,
   GRAMMAR_PRACTICE_KEY,
@@ -62,6 +63,7 @@ export const normalizeClassPracticeStats = normalizeStats(CLASS_STATS_KEY);
 export const normalizeStoryPracticeStats = normalizeStats(STORY_STATS_KEY);
 export const normalizeGrammarPracticeStats =
   normalizeStats(GRAMMAR_PRACTICE_KEY);
+export const normalizeCheckPracticeStats = normalizeStats(CHECK_STATS_KEY);
 export const normalizeExerciseStats = normalizeStats(EXERCISE_STATS_KEY);
 
 // The tries of both devices, each once (the same finish time means the same try).

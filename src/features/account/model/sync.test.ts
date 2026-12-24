@@ -32,7 +32,7 @@ import {
   setWordStatus,
   wordMarksValue,
   wordStatusesValue,
-  wordStatuses,
+  handStatuses,
 } from '@/entities/vocabulary/index.ts';
 import { hashDoc, toDocs, fromDocs } from '@/features/account/model/docs.ts';
 import { syncNow } from '@/features/account/model/sync.ts';
@@ -423,6 +423,29 @@ it('keeps a grammar unit in a document of its own', () => {
   });
 });
 
+it('keeps a check in a document of its own', () => {
+  const id = 'check1-20261224-abc';
+  const progress = {
+    ...emptyProgress(),
+    checkPools: { [id]: { stage: 'check1' as const, words: ['你'], at: 2 } },
+    checkPractice: { [`${id}:zh-en:1`]: 4 },
+    checkPracticeStats: {
+      [`${id}:zh-en:1`]: { tries: [{ stars: 4, right: 9, total: 10, at: 3 }] },
+    },
+    mistakes: { [`check:${id}:你`]: { at: 2 } },
+  };
+  const words = {
+    你: { status: 'known' as const, at: 0, dates: { known: 1 } },
+  };
+  const docs = toDocs(progress, words);
+  expect(Object.keys(docs).sort()).toEqual([`check:${id}`, 'words']);
+  expect(fromDocs(Object.values(docs))).toEqual({
+    progress,
+    words,
+    writings: {},
+  });
+});
+
 // A random practice event; the same seed gives the same history.
 function practise(random: () => number, now: number) {
   const pick = <T>(items: readonly T[]) =>
@@ -436,7 +459,7 @@ function practise(random: () => number, now: number) {
     best && best > grade ? best : grade;
   if (random() < 0.3) {
     vi.setSystemTime(now);
-    setWordStatus(item, pick(wordStatuses));
+    setWordStatus(item, pick(handStatuses));
   }
   const device = deviceId();
   progressValue.update((p): Progress => {

@@ -54,6 +54,25 @@ export const formatDateRange = (
 // Minutes and seconds, "05:07"; an hour and more stays in minutes, "75:30".
 export const formatDuration = (seconds: number): string =>
   `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
+// The time left, in its two largest units: "3 d 4 h", "4 h 5 min", "1 min" at the least.
+export function formatTimeLeft(ms: number): string {
+  const minutes = Math.max(1, Math.ceil(ms / 60_000));
+  const hours = Math.floor(minutes / 60);
+  const parts: [number, string][] =
+    hours >= 24
+      ? [
+          [Math.floor(hours / 24), 'd'],
+          [hours % 24, 'h'],
+        ]
+      : [
+          [hours, 'h'],
+          [minutes % 60, 'min'],
+        ];
+  return parts
+    .filter(([n]) => n > 0)
+    .map(([n, unit]) => `${n} ${unit}`)
+    .join(' ');
+}
 // "Wed" for a "YYYY-MM-DD" day key (read at local noon, safe across DST changes).
 export const formatWeekday = (day: string): string =>
   weekdayFormat.format(new Date(`${day}T12:00`));

@@ -29,8 +29,9 @@ export type SyncResult =
 // would drop what it does not know and send the rest back.
 // 2: one mistake entry per word, class bosses. 3: character attempts counted per device.
 // 4: finished rounds of every exercise, the copybook by day, removed activities.
-// 5: grammar units with their rounds, mistakes and texts.
-const SCHEMA = 5;
+// 5: grammar units with their rounds, mistakes and texts. 6: word checks: their pools, the
+// statuses after Known and the dates of each word.
+const SCHEMA = 6;
 // The server takes 1 MB of PostgreSQL's own text, which is a little longer than this JSON.
 const MAX_BYTES = 800_000;
 const MAX_ROUNDS = 4; // one, or two after another device's changes

@@ -1,0 +1,277 @@
+/* The warm paper colours of My Vocabulary and the statistics. */
+.checks-page,
+:root[data-theme='dark'] .checks-page {
+  --study-ink: var(--ink);
+  --study-muted: var(--warm-muted);
+  --study-panel: var(--warm-surface);
+  --study-panel-edge: var(--warm-edge);
+  --study-line: var(--warm-edge);
+  --study-rose: var(--warm-red);
+  --study-action: var(--accent-strong);
+  --study-icon: var(--warm-red);
+}
+
+.checks-page {
+  --page-mobile-gutter: clamp(10px, 3.2vw, 18px);
+}
+
+:root:has(.checks-page) {
+  --page-background: var(--warm-page);
+}
+
+:root[data-theme='dark']:has(.checks-page) {
+  --page-background: var(--paper);
+}
+
+.checks-page .study-banner.study-hero p {
+  display: block;
+  width: auto;
+  max-width: 42rem;
+  margin-block-start: 12px;
+  padding-block-end: 0;
+}
+
+/* The longer title of one check wraps before the picture. */
+.check-page .study-banner.study-hero h1 {
+  padding-inline-end: 45%;
+  font-size: clamp(19px, 5.4vw, 38px);
+}
+
+.checks-page :is(h2, h3, p, dl, dd, ul) {
+  margin: 0;
+}
+
+.checks-page ul {
+  padding: 0;
+  list-style: none;
+}
+
+.checks-page :is(h2, .checks-figures dd) {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.checks-page h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(1.2rem, 3vw, 1.4rem);
+  line-height: 1.2;
+}
+
+.checks-page h2 .write-icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--word-mark, var(--study-icon));
+}
+
+.checks-page h3 {
+  font-size: 1rem;
+}
+
+.checks-page [data-word-status] h3 {
+  color: var(--word-mark);
+}
+
+.checks-card {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  padding: clamp(13px, 2.6vw, 22px);
+}
+
+.checks-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 14px;
+}
+
+.checks-heading p,
+.checks-note {
+  color: var(--study-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.checks-now {
+  justify-items: center;
+  text-align: center;
+}
+
+.checks-now > div {
+  width: 100%;
+}
+
+.checks-now .checks-figures {
+  margin-block-end: 12px;
+}
+
+.checks-now .checks-figures > div + div {
+  border-inline-start: 1px solid var(--study-line);
+}
+
+.checks-now .checks-figures dd {
+  font-size: clamp(1.3rem, 5.6vw, 2rem);
+}
+
+.checks-list {
+  display: grid;
+  gap: 8px;
+}
+
+.checks-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--study-panel-edge);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+
+.checks-row > span:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.checks-row .checks-figures {
+  margin-block-start: 8px;
+}
+
+.checks-row .checks-note {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+a.checks-row:hover {
+  border-color: var(--study-action);
+}
+
+.checks-row > .write-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.checks-action {
+  display: inline-flex;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+:is(button.checks-action:hover, a.checks-row:hover .checks-action) {
+  background: var(--accent-fill-hover);
+}
+
+.checks-action .write-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.checks-words summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--study-action);
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.checks-words li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 9px;
+}
+
+.checks-words li + li {
+  border-top: 1px solid var(--study-line);
+}
+
+.checks-words li > span:first-child {
+  min-width: 0;
+}
+
+.checks-words li b {
+  font-size: 1.1875rem;
+}
+
+.checks-words li .checks-note {
+  display: block;
+}
+
+.checks-words :is(time, .checks-word-state) {
+  flex: none;
+  max-width: 45%;
+  color: var(--study-muted);
+  font-size: 0.8125rem;
+  text-align: end;
+}
+
+.checks-words
+  li[data-word-status]:not([data-word-status=''])
+  .checks-word-state {
+  color: var(--word-mark);
+}
+
+.checks-stage {
+  display: grid;
+  gap: 6px;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--study-line);
+}
+
+/* Three in a row on a phone, or two by two when there are four; all in one row if wider. */
+.checks-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 0;
+}
+
+.checks-figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  padding-inline: 4px;
+  text-align: center;
+}
+
+.checks-figures dt {
+  color: var(--study-muted);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.checks-figures dd {
+  font-size: clamp(1.05rem, 4.4vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.checks-figures:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (width >= 640px) {
+  .checks-page .checks-figures {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+}

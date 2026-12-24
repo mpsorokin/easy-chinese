@@ -1,5 +1,5 @@
-// Sends the practice reminders that are due (supabase/migrations/*_reminders.sql decides
-// which). Runs on Supabase Edge Functions (Deno), called by the database's cron job.
+// Sends the practice reminders that are due (supabase/migrations/*_reminders.sql and
+// *_word_checks.sql decide which). Runs on Supabase Edge Functions (Deno), called by the database's cron job.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
 
@@ -7,7 +7,7 @@ type Reminder = {
   endpoint: string;
   p256dh: string;
   auth: string;
-  kind: 'daily' | 'test';
+  kind: 'daily' | 'checks' | 'test';
 };
 
 function env(name: string): string {

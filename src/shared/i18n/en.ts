@@ -2,6 +2,9 @@
 import { chineseNumber as numeral, plural } from '@/shared/lib/index.ts';
 import type { CharEntry, Grade } from '@/shared/content/index.ts';
 import {
+  CHECK_MAX,
+  CHECK_MIN,
+  CHECK_WAIT_HOURS,
   CLASS_PRONUNCIATION,
   CLASS_WRITING,
   type PracticeMode,
@@ -74,7 +77,7 @@ export const t = {
   homeGrammarHint: 'Rules & sentences',
   reminders: {
     title: 'Practice reminders',
-    schedule: 'Every day · 08:00 and 20:00',
+    schedule: 'Every day · 08:00 and 20:00, and 09:00 if a word check is ready',
     test: 'notify in 5m',
     calendar: 'Add to calendar',
     calendarHint: 'Save the event in your calendar with alerts on.',
@@ -183,7 +186,7 @@ export const t = {
     'The recording could not play. Check your connection and press Play again.',
   vocabulary: 'My Vocabulary',
   vocabularyDescription:
-    'Words move to Learning and Known as you practise them.',
+    'Words move to Learning and Known as you practise them, then to Mastered by checks.',
   vocabularySearch: 'Search Chinese, pinyin, or English',
   vocabularySearchPlaceholder: 'Chinese, pinyin, or English',
   vocabularyFilter: 'Filter by word status',
@@ -196,12 +199,18 @@ export const t = {
     new: 'No new words',
     learning: 'No words in Learning yet',
     known: 'No known words yet',
+    check1: 'No words in Check 1 yet',
+    check2: 'No words in Check 2 yet',
+    mastered: 'No mastered words yet',
   },
   vocabularyEmptyHint: {
     all: 'Words from stories and lessons will appear here.',
     new: 'Every word in your vocabulary has a status.',
     learning: 'A word comes here with its first answer in an exercise.',
     known: 'A word comes here once every exercise of its part is finished.',
+    check1: 'Known words come here after their first check.',
+    check2: 'Words come here after their second check.',
+    mastered: 'Words come here after their last check.',
   },
   vocabularySearchOtherFilters:
     'Matching words are available under other statuses.',
@@ -212,7 +221,77 @@ export const t = {
   vocabularyShowResults: 'Show all results',
   wordDetails: 'Word details',
   wordStatusLabel: (word: string) => `Status for ${word}`,
-  wordStatus: { new: 'New', learning: 'Learning', known: 'Known' },
+  wordStatus: {
+    new: 'New',
+    learning: 'Learning',
+    known: 'Known',
+    check1: 'Check 1',
+    check2: 'Check 2',
+    mastered: 'Mastered',
+  },
+  // When a word got its status, and when its next check may come.
+  wordDate: (status: string, date: string) => `${status} ${date}`,
+  wordNextCheck: (status: string, date: string) => `${status} from ${date}`,
+  // The checks of the known words (pages/words/checks).
+  checks: {
+    title: 'Word checks',
+    description: `Known words are checked twice, then once more to be Mastered. A check has ${CHECK_MIN} to ${CHECK_MAX} words.`,
+    back: 'Back to the check',
+    rule: {
+      check1: `${CHECK_WAIT_HOURS.check1} hours after Known`,
+      check2: `${CHECK_WAIT_HOURS.check2} hours after Check 1`,
+      mastered: `${CHECK_WAIT_HOURS.mastered} hours after Check 2`,
+    },
+    checkNow: 'Check now',
+    // How many words can be checked now, in how many checks.
+    available: (words: number, checks: number) =>
+      !words
+        ? 'No words ready yet'
+        : `${count(words, 'word')} ready · ` +
+          (checks
+            ? `${count(checks, 'check')} to start`
+            : 'not enough for a check yet'),
+    nearest: (word: string, status: string, left: string, date: string) =>
+      `Next word in ${left}: ${word}, for ${status} (${date})`,
+    nearestDate: (word: string, status: string, date: string) =>
+      `Next word: ${word}, for ${status}, ${date}.`,
+    wordsReady: 'Words ready',
+    checksReady: 'Checks to start',
+    nextIn: 'Next word in',
+    now: 'Now',
+    nearestReady: (word: string, status: string) =>
+      `${word} is ready for ${status} now: press Check now.`,
+    nobodyWaits: 'No more words are waiting for a check.',
+    checkedAt: (last: string, next: string) =>
+      `Looked for words ${last}. Next time by itself: ${next}.`,
+    ready: (words: number) => `Ready: ${count(words, 'word')}`,
+    start: 'Start',
+    startLabel: (status: string, words: string) => `Start ${status}: ${words}`,
+    resume: 'Open',
+    progress: (done: number, total: number, mistakes: number) =>
+      `${done} of ${total} exercises` +
+      (mistakes ? ` · ${count(mistakes, 'mistake')} to review` : ''),
+    noWords: 'No words are waiting for this check.',
+    opens: (ready: number, date: string) =>
+      `${ready} of ${CHECK_MIN} words ready. Enough for a check: ${date}.`,
+    tooFew: (waiting: number, missing: number) =>
+      `${count(waiting, 'word')} waiting: ${missing} more needed for a check.`,
+    nextWord: 'Next word:',
+    waiting: (n: number) => `Waiting words (${n})`,
+    optional: 'Optional',
+    howToPass: (status: string) =>
+      `Finish every exercise and work through the mistakes: the words become ${status}. Writing is optional.`,
+    allPassed: (status: string) => `Finished. The words are ${status} now.`,
+    passedAt: (date: string) => `Passed ${date}`,
+    inMistakes: 'In mistakes',
+    notPassed: 'Not passed yet',
+    wordsPassed: 'Words passed',
+    finished: 'Checks finished',
+    missed: 'Words missed',
+    firstTime: 'Without a mistake',
+    outOf: (n: number, total: number) => `${n} of ${total}`,
+    history: 'Finished checks',
+  },
   wordMemory: (box: number, top: number) => `Quiz memory: ${box} of ${top}`,
   vocabularyPracticeFilter: 'Filter by writing practice',
   vocabularyPracticeEmptyHint: 'No words here match the writing filter.',
@@ -431,6 +510,7 @@ export const t = {
       story: 'Stories',
       radical: 'Radicals',
       grammar: 'Grammar',
+      check: 'Word checks',
     },
     lessons: 'Lessons',
     lessonsDone: (done: number, total: number) => `${done} / ${total} steps`,

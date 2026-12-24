@@ -1,5 +1,5 @@
 // Progress as the documents an account keeps (supabase/migrations): one per lesson, story,
-// radical and grammar unit, so a finished round sends that one only, and one each for HSK, words and
+// radical, grammar unit and check, so a finished round sends that one only, and one each for HSK, words and
 // activity. Unfinished rounds, handwriting and settings stay on the device. Pure data.
 import {
   emptyProgress,
@@ -23,7 +23,7 @@ export type Docs = Record<string, Doc>;
 
 // The names the server accepts; one it refuses would fail the whole call.
 const NAME =
-  /^(hsk|words|activity|(class|story|radical|grammar):[a-z0-9-]{1,48})$/;
+  /^(hsk|words|activity|(class|story|radical|grammar|check):[a-z0-9-]{1,48})$/;
 
 // 'class:3:zh-en:1' belongs to 'class:3'.
 const owner = (key: string) => key.split(':').slice(0, 2).join(':');
@@ -61,6 +61,11 @@ export function toDocs(
   put('grammarPractice', p.grammarPractice, (key) => owner(`grammar:${key}`));
   put('grammarPracticeStats', p.grammarPracticeStats, (key) =>
     owner(`grammar:${key}`),
+  );
+  put('checkPools', p.checkPools, (key) => `check:${key}`);
+  put('checkPractice', p.checkPractice, (key) => owner(`check:${key}`));
+  put('checkPracticeStats', p.checkPracticeStats, (key) =>
+    owner(`check:${key}`),
   );
   put('writings', writings, (_, { unit }) => `grammar:${unit}`);
   put('mistakes', p.mistakes, owner);

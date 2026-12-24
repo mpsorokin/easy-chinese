@@ -1,6 +1,6 @@
 import { GRAMMAR_UNITS, writingsValue } from '@/entities/grammar/index.ts';
 import { useProgress } from '@/entities/practice/index.ts';
-import { useWordStatuses } from '@/entities/vocabulary/index.ts';
+import { isKnownStatus, useWordStatuses } from '@/entities/vocabulary/index.ts';
 import {
   progressOf,
   unitProgress,
@@ -11,9 +11,7 @@ function useSources() {
   const { progress } = useProgress();
   const writings = useStoredValue(writingsValue);
   const statuses = useWordStatuses();
-  const known = Object.values(statuses).filter(
-    (status) => status === 'known',
-  ).length;
+  const known = Object.values(statuses).filter(isKnownStatus).length;
   return [progress, writings, known] as const;
 }
 

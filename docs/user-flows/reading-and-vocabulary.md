@@ -48,7 +48,8 @@ unavailable. The word card can report a missing Chinese voice or a playback fail
    each answer or finished exercise. Any answer about a word, a wrong one too, moves it from
    **New** to **Learning**. It moves to **Known** once every exercise of its lesson part is
    finished, writing aside, and it no longer waits in the mistakes of that lesson; an HSK word
-   also once it has passed every review box. Practice never moves a word back.
+   also once it has passed every review box. Practice never moves a word back. After Known come
+   **Check 1**, **Check 2** and **Mastered**, which only [word checks](#check-known-words) give.
 3. Change a word's status in its row. A status set by hand stays until you practise the word
    again. If it disappears from the current filter, switch to its
    new status or **All**. The status survives reload and is shared with Reading and Stats.
@@ -58,5 +59,24 @@ unavailable. The word card can report a missing Chinese voice or a playback fail
 5. If there are no results, follow the empty-state action to clear your search or broaden the
    filter that is hiding matches.
 
-Verification: [story navigation, audio and statuses](../../e2e/reading.spec.ts) and
-[vocabulary search and writing](../../e2e/vocabulary.spec.ts).
+## Check known words
+
+1. Open **Word checks** (`/vocabulary/checks`) from My Vocabulary. A word can take Check 1
+   168 hours after it became Known, Check 2 168 hours after Check 1, and Mastered 320 hours
+   after Check 2. A row in My Vocabulary shows these dates.
+2. The app looks for words that have waited long enough every day at 09:00. **Check now** looks
+   at once and tells how many words are ready and how long until the next one. Six words are enough for a check; more than 15 are split evenly into several. Each
+   stage shows its checks, the next word with its time, and the words still waiting.
+3. Select **Start**. The words of a started check no longer change. Finish the five exercises
+   (writing is optional) and work through the mistakes of the check. A word gets its new status
+   once every exercise is finished and it is not in the mistakes.
+4. **Statistics** counts the words passed, accuracy, missed words and time of each stage and of
+   each finished check. The rounds also count in Stats.
+5. To start a word again, set it to **Known**, **Learning** or **New** by hand: its later dates
+   are cleared and the wait begins anew.
+
+With reminders on, a notification comes at 09:00 when a check can be started.
+
+Verification: [story navigation, audio and statuses](../../e2e/reading.spec.ts),
+[vocabulary search and writing](../../e2e/vocabulary.spec.ts),
+[word checks](../../e2e/word-checks.spec.ts).

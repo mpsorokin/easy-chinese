@@ -1,4 +1,4 @@
-// The words missed in the rounds of a class, a story or a radical: one entry per word, kept
+// The words missed in the rounds of a class, a story, a radical or a check: one entry per word, kept
 // under '<scope>:<word>' ('class:5:做'). A grammar unit keeps its exercises the same way, by id
 // ('grammar:unit-1:swap-3'), and what was missed by ear apart ('grammar:unit-1:后天@ear').
 // Why or how it was missed is not kept otherwise. A word leaves the list once it has passed
@@ -22,6 +22,7 @@ export const classMistakeSource = (lesson: number | string) =>
 export const isClassSource = (source: string) =>
   source.startsWith(classMistakeSource(''));
 export const storyMistakeSource = (story: string) => `story:${story}`;
+export const checkMistakeSource = (pool: string) => `check:${pool}`;
 export const grammarMistakeSource = (unit: string) => `grammar:${unit}`;
 // The same as entities/radical's radicalKey: radical quiz rounds are kept under it.
 export const radicalMistakeSource = (radical: string) => `radical:${radical}`;
@@ -40,7 +41,7 @@ export const mistakesSessions = <T>(quiz: Record<string, T>, scope: string) =>
 
 // Only grammar keeps what was missed by ear apart. (No lookbehind: older Safari has none.)
 const KEY =
-  /^(?!(?!grammar:).*@ear$)((?:class:(?:boss-)?\d+|story:[a-z\d-]+|radical:[a-z\d-]+|grammar:unit-\d+)):((?:\p{Script=Han}+(?:、\p{Script=Han}+)*|[a-z]+-\d+)(?:@ear)?)$/u;
+  /^(?!(?!grammar:).*@ear$)((?:class:(?:boss-)?\d+|story:[a-z\d-]+|radical:[a-z\d-]+|check:[a-z\d-]+|grammar:unit-\d+)):((?:\p{Script=Han}+(?:、\p{Script=Han}+)*|[a-z]+-\d+)(?:@ear)?)$/u;
 
 const mistakeKey = (source: string, item: string) =>
   `${source.split(':').slice(0, 2).join(':')}:${item}`;
@@ -74,6 +75,13 @@ export const doneItems = (
     .filter(({ doneAt }) => doneAt !== undefined)
     .sort((a, b) => b.doneAt! - a.doneAt!)
     .map(({ item }) => item);
+
+// When a word was worked through; undefined while it waits or when it was never missed.
+export const mistakeDoneAt = (
+  mistakes: Mistakes | undefined,
+  scope: string,
+  item: string,
+): number | undefined => mistakes?.[mistakeKey(scope, item)]?.doneAt;
 
 // Every word ever missed in the rounds of one scope, worked through or not.
 export const missedItems = (
@@ -219,7 +227,7 @@ export function legacyClassMistakes(raw: unknown): Mistakes {
   );
 }
 
-export type MistakeArea = 'class' | 'story' | 'radical' | 'grammar';
+export type MistakeArea = 'class' | 'story' | 'radical' | 'grammar' | 'check';
 
 // How many words (in grammar, exercises) wait in each area, the most first.
 export function mistakesByArea(mistakes: Mistakes | undefined) {

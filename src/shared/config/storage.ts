@@ -19,6 +19,8 @@ export const STORAGE_KEYS = [
   'sessions', // entities/practice
   'vocabulary', // entities/vocabulary
   'vocabularyTimes', // entities/vocabulary: when each status was last changed
+  'vocabularyDates', // entities/vocabulary: when each word became known and passed its checks
+  'checksRunAt', // features/word-checks: when the pools were last looked for by hand
   'wordWriting', // entities/word-writing
   'grammarWritings', // entities/grammar: texts handed in and their assessments
   'grammarDrafts', // entities/grammar: texts not handed in yet

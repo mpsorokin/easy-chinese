@@ -15,6 +15,9 @@ describe('statusCounts', () => {
       new: 2,
       learning: 1,
       known: 1,
+      check1: 0,
+      check2: 0,
+      mastered: 0,
     });
   });
 });

@@ -27,7 +27,9 @@ import {
   answeredAt,
   classMistakeSource,
   courseLessonKey,
+  exerciseKey,
   lessonKey,
+  mistakeDoneAt,
   missedTimes,
   pendingItems,
   practiceKey,
@@ -124,15 +126,25 @@ const allDone = (times: readonly (number | undefined)[]) =>
     ? Math.max(...times)
     : undefined;
 
+// When an exercise of a lesson or radical was first finished, as far as its rounds are kept.
+const firstFinished = (p: Progress, key: string, ex: ExerciseId) => {
+  const best = p.lessons[key]?.[ex];
+  return (
+    best && (p.exerciseStats?.[exerciseKey(key, ex)]?.tries[0]?.at ?? best.at)
+  );
+};
+
 export function earnedStatuses(
   p: Progress,
   sessions: Sessions,
 ): Map<string, EarnedStatus> {
   const earned = new Map<string, EarnedStatus>();
+  // `since`: when a word was first known, if not at the latest practice.
   const earn = (
-    status: keyof EarnedStatus,
+    status: 'learning' | 'known',
     item: string,
     at: number | undefined,
+    since = at,
   ) => {
     if (at === undefined) return;
     // Words that sound the same were once missed together: "他、她".
@@ -142,6 +154,10 @@ export function earnedStatuses(
       earned.set(word, {
         ...saved,
         [status]: Math.max(saved?.[status] ?? 0, at),
+        ...(status === 'known' &&
+          since && {
+            knownSince: Math.min(saved?.knownSince ?? Infinity, since),
+          }),
       });
     }
   };
@@ -161,20 +177,24 @@ export function earnedStatuses(
   for (const { kind, scope, unit } of units) {
     const waiting = new Set(pendingItems(p.mistakes, scope));
     unit.parts.forEach((words, i) => {
-      // When a round was last finished; 0 if that was before the times were kept.
-      const finished = (mode: string) => {
+      // When a round was finished: last, or with 0 first; 0 if that was before the times
+      // were kept.
+      const finished = (mode: string, which = -1) => {
         const key = practiceKey(unit.id, mode, i + 1);
         return (
-          p[`${kind}PracticeStats`]?.[key]?.tries.at(-1)?.at ??
+          p[`${kind}PracticeStats`]?.[key]?.tries.at(which)?.at ??
           (p[`${kind}Practice`]?.[key] === undefined ? undefined : 0)
         );
       };
-      const done = allDone(
-        unit.modes.filter((mode) => mode !== CLASS_WRITING).map(finished),
-      );
+      const counted = unit.modes.filter((mode) => mode !== CLASS_WRITING);
+      const done = allDone(counted.map((mode) => finished(mode)));
+      const firstDone = allDone(counted.map((mode) => finished(mode, 0)));
       for (const { w } of words) {
         for (const mode of unit.modes) earn('learning', w, finished(mode));
-        if (!waiting.has(w)) earn('known', w, done);
+        if (waiting.has(w) || firstDone === undefined) continue;
+        const reviewed = mistakeDoneAt(p.mistakes, scope, w) ?? 0;
+        // A time that was not kept is not known from the mistakes either.
+        earn('known', w, done, firstDone && Math.max(firstDone, reviewed));
       }
     });
   }
@@ -187,14 +207,18 @@ export function earnedStatuses(
   }
 
   for (const radical of RADICALS) {
-    const results = p.lessons[radicalKey(radical.id)];
+    const key = radicalKey(radical.id);
+    const results = p.lessons[key];
     const waiting = new Set(
       pendingItems(p.mistakes, radicalMistakeSource(radical.id)),
     );
     const times = radicalExercises.map((ex) => results?.[ex]?.at);
+    const since = allDone(
+      radicalExercises.map((ex) => firstFinished(p, key, ex)),
+    );
     for (const c of radicalChars(radical)) {
       for (const at of times) earn('learning', c, at);
-      if (!waiting.has(c)) earn('known', c, allDone(times));
+      if (!waiting.has(c)) earn('known', c, allDone(times), since);
     }
   }
 
@@ -203,8 +227,9 @@ export function earnedStatuses(
     const entry = p.srs?.[item];
     if (!entry?.box) continue;
     const done = allDone(exercises.map((ex) => p.lessons[key]?.[ex]?.at));
+    const since = allDone(exercises.map((ex) => firstFinished(p, key, ex)));
     if (done !== undefined)
-      earn('known', item, Math.max(done, answeredAt(entry)));
+      earn('known', item, Math.max(done, answeredAt(entry)), since);
   }
   return earned;
 }
