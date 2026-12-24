@@ -82,8 +82,8 @@ export default defineConfig({
         name: 'Easy Chinese',
         short_name: 'Easy Chinese', // 12 characters: fits under a home-screen icon
         lang: 'en',
-        // Resolves to start_url, the id Chrome used before, so existing installs stay one app.
-        id: './',
+        // No `id`: it resolves against the origin, not the manifest, so './' would be shared
+        // with every other app on the same github.io. The default is start_url (/easy-chinese/).
         description:
           'Learn to write Chinese characters stroke by stroke: an HSK 1 course, a copybook, vocabulary and printable worksheets.',
         categories: ['education'],

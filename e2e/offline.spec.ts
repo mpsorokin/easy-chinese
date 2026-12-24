@@ -26,3 +26,17 @@ test('after the first visit the app works without a network', async ({
   await page.goto(vocabularyPath);
   await expect(page.getByRole('heading', { name: t.vocabulary })).toBeVisible();
 });
+
+test('the manifest has no id of its own, so apps on one github.io stay apart', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const href = await page.locator('link[rel=manifest]').getAttribute('href');
+  const response = await page.request.get(new URL(href ?? '', page.url()).href);
+  const manifest = (await response.json()) as {
+    id?: string;
+    start_url: string;
+  };
+  expect(manifest.id).toBeUndefined();
+  expect(manifest.start_url).toBe('/');
+});
