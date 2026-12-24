@@ -82,9 +82,8 @@ export function startAutoSync(): () => void {
     if (!account || !navigator.onLine) return;
     const last = lastSyncOf(account.id);
     const pull = last === undefined || Date.now() - last >= CHECK_EVERY_MS;
-    if (!pull && !hasUnsent()) return;
     retries = 0;
-    void run(pull);
+    void run(pull); // looks itself whether there is anything to send
   };
 
   const onVisibility = () => {
