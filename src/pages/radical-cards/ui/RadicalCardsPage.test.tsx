@@ -212,6 +212,9 @@ it('shows the pinyin with the P key on any keyboard layout', () => {
 });
 
 it('moves on a swipe and still turns on the next tap when no click followed it', () => {
+  // jsdom captures only pointers it tracks, and a fired event has none; e2e/radicals.spec.ts
+  // swipes with a real one.
+  vi.spyOn(Element.prototype, 'setPointerCapture').mockReturnValue(undefined);
   renderCards(radicalCardsPath(yan.id));
   const first = current().c;
   // A swipe to the left that the browser ends without a click.
