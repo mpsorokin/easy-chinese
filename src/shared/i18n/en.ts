@@ -561,6 +561,8 @@ export const t = {
       type: 'Write in Chinese',
       change: 'Change the sentence',
       missing: 'Choose the missing word',
+      writeMissing: 'Write what is missing',
+      correct: 'Correct the mistake',
       dictation: 'Listen and write',
       time: 'Choose the time',
     },
@@ -641,7 +643,8 @@ export const t = {
     cardsPhrases: 'Phrase cards',
     // Mistakes
     mistakesTitle: 'Your mistakes',
-    mistakesHint: 'An item leaves the list once you answer it right.',
+    mistakesHint:
+      'Harder than the rounds: you write, without hints. An item leaves the list once all its questions are right; a missed one comes back later.',
     byEar: (text: string) => `${text} (by ear)`,
     weakRules: 'Rules to look at again',
     // Writing

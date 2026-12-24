@@ -174,7 +174,7 @@ export const router = createBrowserRouter(
             },
             {
               path: 'grammar/:unit/practice/mistakes',
-              lazy: page(grammarPractice, 'MistakesPage'),
+              lazy: page(mistakes, 'GrammarMistakesPage'),
             },
             {
               path: 'grammar/:unit/practice/:session/:part?',

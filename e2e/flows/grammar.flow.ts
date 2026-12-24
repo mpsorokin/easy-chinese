@@ -37,7 +37,6 @@ test('05-practise-grammar', async ({ page }) => {
   await field.press('Enter');
   const model = page.locator('.quiz-text-model');
   await expect(model).toBeVisible();
-  const right = (await model.textContent())!;
   await look(page, 2000);
   await page.keyboard.press('Enter');
   await look(page);
@@ -46,10 +45,29 @@ test('05-practise-grammar', async ({ page }) => {
   await look(page, 600);
   await page.getByRole('link', { name: /Mistakes/ }).click();
   await look(page);
-  await field.pressSequentially(right, { delay: 120 });
+  // The missed exercise and another on its rule; one missed again comes back.
+  await field.pressSequentially('我喝咖啡', { delay: 120 });
   await page.keyboard.press('Enter');
-  await expect(page.getByText(t.quizRight)).toBeVisible();
+  await expect(model).toBeVisible();
   await look(page);
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: g.backToUnit })).toBeVisible();
+  const answers = await page.evaluate(
+    (key) =>
+      (
+        JSON.parse(localStorage.getItem('hanzi:sessions')!) as {
+          quiz: Record<string, { questions: { answer: string }[] }>;
+        }
+      ).quiz[key]!.questions.map(({ answer }) => answer),
+    `grammar:${unit.id}:written:mistakes`,
+  );
+  for (const answer of answers.slice(1)) {
+    await field.pressSequentially(answer, { delay: 120 });
+    await page.keyboard.press('Enter');
+    await expect(page.getByText(t.quizRight)).toBeVisible();
+    await look(page);
+    await page.keyboard.press('Enter');
+  }
+  await expect(
+    page.getByRole('link', { name: g.backToUnit }).last(),
+  ).toBeVisible();
 });

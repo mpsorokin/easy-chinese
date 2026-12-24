@@ -14,6 +14,7 @@ import {
   saveQuiz,
   saveQuizAnswer,
   type QuizAnswer,
+  type QuizReview,
 } from '@/entities/practice/index.ts';
 import { QUEUE_PARAM } from '@/shared/config/index.ts';
 import type { Question } from '@/entities/exercise/index.ts';
@@ -40,6 +41,7 @@ type Drill<Entry, Step> = {
   scope: string;
   entries: readonly Entry[];
   itemOf: (entry: Entry) => string;
+  sessions?: string; // what the queues are saved under, when not the scope
   // The types of exercise a word must pass, and a new question of one of them. `waiting`:
   // every word on the list, whichever queue it is in.
   steps: readonly Step[];
@@ -55,6 +57,7 @@ type Queue = {
   roundId: string;
   questions: Question[];
   answers: QuizAnswer[];
+  review?: QuizReview; // a typed answer being compared when the page was left
   elapsed: number | undefined;
   number: number; // on the list, from 1
   queues: number; // on the list when it was opened
@@ -66,14 +69,14 @@ function openQueue<Entry, Step>(
   drill: Drill<Entry, Step>,
   number: number,
 ): Queue | undefined {
-  const { scope, entries, itemOf, steps, ask } = drill;
+  const { scope, entries, itemOf, steps, ask, sessions: name = scope } = drill;
   const waiting = pendingEntries(
     getProgress().mistakes,
     scope,
     entries,
     itemOf,
   );
-  const sessions = mistakesSessions(loadSessions().quiz, scope);
+  const sessions = mistakesSessions(loadSessions().quiz, name);
   const queues = splitQueues(waiting, itemOf, sessions);
   const used = new Set(queues.flatMap(({ saved }) => saved?.key ?? []));
   for (const [key] of sessions) if (!used.has(key)) clearQuiz(key);
@@ -89,6 +92,7 @@ function openQueue<Entry, Step>(
       roundId: round.roundId ?? newRoundId(),
       questions: round.questions,
       answers: round.answers,
+      ...(round.review && { review: round.review }),
       elapsed: round.elapsed,
     };
   }
@@ -97,10 +101,10 @@ function openQueue<Entry, Step>(
   );
   if (!questions.length) return undefined;
   let slot = 1;
-  while (used.has(mistakesSession(scope, slot))) slot++;
+  while (used.has(mistakesSession(name, slot))) slot++;
   return {
     ...place,
-    session: mistakesSession(scope, slot),
+    session: mistakesSession(name, slot),
     roundId: newRoundId(),
     questions,
     answers: [],
@@ -111,12 +115,22 @@ function openQueue<Entry, Step>(
 export default function MistakeDrill<Entry, Step>({
   title,
   back,
+  backLabel = t.classMistakes,
+  rule = t.mistakes.drillRule,
+  labelOf = (item) => item,
   trackActivity = true,
+  manualNext,
+  readUnheard,
   ...drill
 }: Drill<Entry, Step> & {
   title: ReactNode;
   back: string;
+  backLabel?: string;
+  rule?: string; // when an item leaves the list
+  labelOf?: (item: string) => string; // an item as the learner knows it
   trackActivity?: boolean | 'daily';
+  manualNext?: boolean; // these two: see QuizRunner
+  readUnheard?: boolean;
 }) {
   const { scope } = drill;
   const [params, setParams] = useSearchParams();
@@ -148,7 +162,7 @@ export default function MistakeDrill<Entry, Step>({
     const questions = right
       ? queue.questions
       : withRetry(queue.questions, index);
-    const next = { ...queue, questions, answers };
+    const next = { ...queue, questions, answers, review: undefined };
     const ms = elapsed();
     // Nothing is kept of a finished one.
     saveQuiz(queue.session, questions, answers, queue.roundId, undefined, ms);
@@ -158,7 +172,7 @@ export default function MistakeDrill<Entry, Step>({
     if (item && !itemsLeft(next).has(item)) {
       saveItemReviewed(scope, item);
       setToast(({ id }) => ({
-        message: t.mistakes.wordDone(item),
+        message: t.mistakes.wordDone(labelOf(item)),
         id: id + 1,
       }));
     }
@@ -196,7 +210,7 @@ export default function MistakeDrill<Entry, Step>({
           answers={queue.answers}
           seconds={seconds}
           heading={{ title }}
-          back={{ to: back, label: t.classMistakes }}
+          back={{ to: back, label: backLabel }}
           resultNote={() => (more ? t.mistakes.queueDone : t.mistakes.allDone)}
         >
           {more && (
@@ -212,7 +226,7 @@ export default function MistakeDrill<Entry, Step>({
             className={more ? 'result-action' : 'result-action primary'}
             to={back}
           >
-            {t.classMistakes} <WriteIcon name="arrow" />
+            {backLabel} <WriteIcon name="arrow" />
           </Link>
         </QuizResult>
         {notice}
@@ -237,14 +251,29 @@ export default function MistakeDrill<Entry, Step>({
           }
           closeIcon={<WriteIcon name="back" />}
           back={back}
-          exitLabel={t.classMistakes}
+          exitLabel={backLabel}
         />
-        <p className="mistakes-review-rule">{t.mistakes.drillRule}</p>
+        <p className="mistakes-review-rule">{rule}</p>
         <QuizRunner
           key={queue.roundId}
           roundId={queue.roundId}
           questions={queue.questions}
           initialAnswers={queue.answers}
+          review={queue.review}
+          onReview={(review) => {
+            const { session, questions, answers, roundId } = queue;
+            saveQuiz(
+              session,
+              questions,
+              answers,
+              roundId,
+              undefined,
+              elapsed(),
+              review,
+            );
+          }}
+          manualNext={manualNext}
+          readUnheard={readUnheard}
           onProgress={answered}
           onComplete={() => setShowResult(true)}
         />

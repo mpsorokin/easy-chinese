@@ -23,9 +23,13 @@ Activities and Places*, and Unit 3, *Frequency and Habits*, are ready.
    counts it as right, unless **Show answer** was used. Leaving a round keeps its answers for
    14 days, an open comparison with the model answer included.
 4. A wrong or skipped item goes to the unit's **Mistakes**
-   (`/grammar/{unit}/practice/mistakes`) and leaves them once answered right. A word or phrase
-   missed when it was only heard waits there on its own and is heard again; one that cannot be
-   played is shown. The unit names the rules behind them. Finishing the round over the words moves them to **Learning**, never to
+   (`/grammar/{unit}/practice/mistakes`) and is worked through there in queues of up to six,
+   harder than in the rounds: no hints, and what was chosen or built from tiles is written. A word or
+   phrase is written on its own, in a sentence and in a dictation; an exercise is followed by
+   another on the same rule. Words only to recognize are still chosen. The item leaves the list once
+   all its questions are right; a missed question comes back later. A word or phrase
+   missed when it was only heard waits there on its own and is heard again, also in a sentence; one
+   that cannot be played is shown. The unit names the rules behind them. Finishing the round over the words moves them to **Learning**, never to
    **Known**.
 5. The **Unit boss** opens with 3+ stars in every round and a text handed in. One of its
    questions is only heard, or shown where the device cannot play it. It gives no hints

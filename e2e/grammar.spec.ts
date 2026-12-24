@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import {
   GRAMMAR_UNITS,
   sessionTitle,
@@ -32,6 +33,30 @@ const rounds = (sessions: readonly string[], stars: number) => ({
 });
 const TEXT =
   '我每天早上喝咖啡。我今天下午买东西。我看书明天晚上。我后天上午十点见朋友。';
+
+// The two written questions on one missed item, the first of them missed again.
+async function workThrough(page: Page) {
+  const field = page.getByLabel(t.quizText.input);
+  await field.fill('不知道');
+  await field.press('Enter');
+  // The comparison with the model answer is still open after a reload.
+  await page.reload();
+  await expect(page.locator('.quiz-text-model')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(quizCounter(page)).toHaveText('2 / 3');
+  const questions = await savedQuestions(
+    page,
+    'grammar:unit-1:written:mistakes',
+  );
+  for (const question of questions!.slice(1)) {
+    if (question.kind !== 'text') throw new Error('not a text question');
+    await field.fill(question.answer);
+    await field.press('Enter');
+    await expect(page.getByText(t.quizRight)).toBeVisible();
+    await page.keyboard.press('Enter');
+  }
+  await expect(page.getByText(t.mistakes.allDone)).toBeVisible();
+}
 
 test.describe('from the course to an open unit', () => {
   test.use({ storage: { vocabulary: KNOWN } });
@@ -91,11 +116,13 @@ test.describe('an open unit', () => {
 
     await page.goto(`/grammar/${unit.id}`);
     await page.getByRole('link', { name: /Mistakes/ }).click();
-    await page.getByLabel(t.quizText.input).fill(model!);
-    await page.keyboard.press('Enter');
-    await expect(page.getByText(t.quizRight)).toBeVisible();
-    await page.keyboard.press('Enter');
-    await page.getByRole('button', { name: g.backToUnit }).click();
+    // Once is not enough: the exercise itself and another on its rule, without a hint.
+    await expect(quizCounter(page)).toHaveText('1 / 2');
+    await expect(
+      page.getByRole('button', { name: t.quizText.clue }),
+    ).toBeHidden();
+    await workThrough(page);
+    await page.getByRole('link', { name: g.backToUnit }).last().click();
     await expect(page.getByRole('link', { name: /Mistakes/ })).toBeHidden();
   });
 
@@ -134,7 +161,7 @@ test.describe('an open unit', () => {
     const field = page.getByLabel(t.quizText.input);
     await field.fill('不知道');
     await field.press('Enter');
-    const model = await page.locator('.quiz-text-model').textContent();
+    await expect(page.locator('.quiz-text-model')).toBeVisible();
     await page.keyboard.press('Enter');
     await expect(quizCounter(page)).toHaveText(`2 / ${unit.phrases.length}`);
 
@@ -142,9 +169,7 @@ test.describe('an open unit', () => {
     const prompt = page.locator('.quiz-prompt');
     await expect(prompt.getByText(g.ask.dictation)).toBeVisible();
     await expect(prompt.locator('.quiz-prompt-text')).toBeHidden();
-    await field.fill(model!);
-    await page.keyboard.press('Enter');
-    await expect(page.getByText(t.quizRight)).toBeVisible();
+    await workThrough(page);
     await page.goto(`/grammar/${unit.id}`);
     await expect(page.getByRole('link', { name: /Mistakes/ })).toBeHidden();
   });

@@ -29,12 +29,13 @@ import { shuffle } from '@/shared/lib/index.ts';
 
 const HAN = /\p{Script=Han}/u;
 // "学习汉语" and "两点" are Chinese; "晚上 must stand before 八点" is not.
-const isChinese = (text: string) => HAN.test(text) && !/[a-z]/iu.test(text);
+export const isChinese = (text: string) =>
+  HAN.test(text) && !/[a-z]/iu.test(text);
 
 // The missing word of a sentence.
-const GAP = '＿＿';
+export const GAP = '＿＿';
 
-const reveal = (line: string, en?: string) =>
+export const reveal = (line: string, en?: string) =>
   `${lineSentence(line)} · ${linePinyin(line)}${en ? ` — ${en}` : ''}`;
 
 const wrongOf = <T>(all: readonly T[], one: T, rng: Rng) =>
@@ -52,7 +53,7 @@ const apart = (unit: GrammarUnit, word: UnitWord) => {
 };
 
 // The words to use are chosen from their meaning; the ones to recognize, the other way.
-function wordQuestion(
+export function wordQuestion(
   unit: GrammarUnit,
   word: UnitWord,
   rng: Rng,
@@ -92,7 +93,7 @@ function wordQuestion(
 }
 
 // Heard only. The options are the words that sound the most alike: with a character in common.
-function heardWord(
+export function heardWord(
   unit: GrammarUnit,
   word: UnitWord,
   rng: Rng,
@@ -121,7 +122,7 @@ function heardWord(
 }
 
 // One of the word's examples without it. The English tells which word is missing.
-function missingWord(
+export function missingWord(
   unit: GrammarUnit,
   word: UnitWord,
   rng: Rng,
@@ -171,7 +172,7 @@ const phraseChoice = (
   ),
 });
 
-const phraseText = (phrase: Phrase): TextQuestion => ({
+export const phraseText = (phrase: Phrase): TextQuestion => ({
   ...phraseBase(phrase),
   kind: 'text',
   label: t.grammar.ask.type,
@@ -180,7 +181,7 @@ const phraseText = (phrase: Phrase): TextQuestion => ({
   clue: linePinyin(phrase.zh),
 });
 
-const phraseDictation = (phrase: Phrase): TextQuestion => {
+export const phraseDictation = (phrase: Phrase): TextQuestion => {
   const text = lineText(phrase.zh);
   return {
     ...phraseBase(phrase),
@@ -198,7 +199,7 @@ const phraseDictation = (phrase: Phrase): TextQuestion => {
 
 const WORD_ROUNDS = [wordQuestion, heardWord, missingWord] as const;
 
-function exerciseQuestion(exercise: Exercise, rng: Rng): Question {
+export function exerciseQuestion(exercise: Exercise, rng: Rng): Question {
   const { id, explanation } = exercise;
   if (exercise.type === 'order') {
     const cells = lineWords(exercise.zh).map(({ w }) => w);

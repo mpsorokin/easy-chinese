@@ -79,6 +79,13 @@ the others. Everything is in English and Chinese only.
 - Add the answers most likely to be judged wrongly, right and wrong ones, to `units.test.ts`, in a
   `describe` of the unit (`checkOf`).
 
+## Mistakes (`model/mistakeQuestions.ts`)
+
+Made from the same data, nothing to add in a unit: a missed word or phrase is written, filled in and
+heard in its examples, a missed exercise is written and followed by another `text` exercise on its
+rule. So every rule needs a few `text` exercises outside the boss and "Your sentences". A `choice`
+that makes sense only with its options has a `?` in its prompt and stays a choice.
+
 ## Text to write (`writing.ts`)
 
 A task that needs the grammar of the unit, its requirements, `minSentences` and `starters`. Later
