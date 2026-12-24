@@ -377,6 +377,63 @@ a.grammar-card:hover {
   margin-inline-start: auto;
 }
 
+/* On a phone the texts of the reference and of the words are larger, to read at arm's length. */
+@media (width < 760px) {
+  .grammar-study p,
+  .grammar-study .grammar-muted {
+    font-size: 1.125rem;
+  }
+
+  .grammar-study h3 {
+    font-size: 1.1875rem;
+  }
+
+  .grammar-study .grammar-line {
+    font-size: clamp(29px, 8.2vw, 36px);
+  }
+
+  .grammar-study .grammar-line rt {
+    font-size: 0.48em;
+  }
+
+  .grammar-study .grammar-pattern {
+    font-size: 1.125rem;
+  }
+
+  .grammar-rule :is(.grammar-wrong, .grammar-right) {
+    font-size: 1.75rem;
+  }
+
+  .grammar-day {
+    --day-word: 80px;
+  }
+
+  .grammar-day-word {
+    font-size: 1rem;
+  }
+
+  .grammar-day-word b {
+    font-size: 2.375rem;
+  }
+
+  .grammar-day-hint {
+    font-size: 1.0625rem;
+  }
+
+  .grammar-word b {
+    font-size: 2.875rem;
+  }
+
+  .grammar-word [lang='zh-Latn-pinyin'] {
+    font-size: 1.4375rem;
+  }
+
+  .grammar-word-en,
+  .grammar-phrase > b {
+    font-size: 1.25rem;
+  }
+}
+
 @media (width >= 760px) {
   .grammar-chapter ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
