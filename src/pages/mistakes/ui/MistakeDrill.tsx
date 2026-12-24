@@ -118,6 +118,7 @@ export default function MistakeDrill<Entry, Step>({
   backLabel = t.classMistakes,
   rule = t.mistakes.drillRule,
   labelOf = (item) => item,
+  className,
   trackActivity = true,
   manualNext,
   readUnheard,
@@ -128,6 +129,7 @@ export default function MistakeDrill<Entry, Step>({
   backLabel?: string;
   rule?: string; // when an item leaves the list
   labelOf?: (item: string) => string; // an item as the learner knows it
+  className?: string;
   trackActivity?: boolean | 'daily';
   manualNext?: boolean; // these two: see QuizRunner
   readUnheard?: boolean;
@@ -236,7 +238,12 @@ export default function MistakeDrill<Entry, Step>({
   const words = itemsOf(queue.questions).size;
   return (
     <>
-      <main className="app page-frame quiz-page mistakes-quiz">
+      <main
+        className={
+          'app page-frame quiz-page mistakes-quiz' +
+          (className ? ` ${className}` : '')
+        }
+      >
         <QuizHeader
           title={title}
           subtitle={

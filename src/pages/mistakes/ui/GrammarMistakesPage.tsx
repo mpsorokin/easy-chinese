@@ -5,7 +5,10 @@ import {
   mistakeQuestion,
   unitCard,
 } from '@/entities/grammar/index.ts';
-import { grammarMistakeSource } from '@/entities/practice/index.ts';
+import {
+  grammarMistakeQueues,
+  grammarMistakeSource,
+} from '@/entities/practice/index.ts';
 import { useGrammarUnit } from '@/features/grammar-practice/index.ts';
 import { grammarPath, grammarUnitPath } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
@@ -19,7 +22,6 @@ export default function GrammarMistakesPage() {
   const card = unitCard(state?.unit.id);
   if (!state || !card) return <Navigate to={grammarPath} replace />;
   const { unit, mistakes } = state;
-  const scope = grammarMistakeSource(unit.id);
   return (
     <MistakeDrill
       key={unit.id}
@@ -27,9 +29,9 @@ export default function GrammarMistakesPage() {
       rule={g.mistakesHint}
       back={grammarUnitPath(unit.id)}
       backLabel={g.backToUnit}
-      scope={scope}
-      // Rounds saved before the mistakes were written stay under the scope's own name.
-      sessions={`${scope}:written`}
+      className="grammar-mistakes"
+      scope={grammarMistakeSource(unit.id)}
+      sessions={grammarMistakeQueues(unit.id)}
       entries={mistakes}
       itemOf={(item) => item}
       labelOf={(item) => itemText(unit, item) ?? item}

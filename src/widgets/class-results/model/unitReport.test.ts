@@ -7,6 +7,8 @@ import {
 } from '@/entities/grammar/index.ts';
 import {
   emptyProgress,
+  grammarMistakeQueues,
+  mistakesSession,
   practiceKey,
   recordMistakesTry,
   recordPractice,
@@ -75,6 +77,27 @@ describe('buildUnitReport', () => {
     });
     expect(average).toBe(3.5);
     expect(status).toBe('inProgress');
+  });
+
+  it('shows a queue of mistakes left unfinished, but no round of the older kind', () => {
+    const question = { kind: 'text' } as never;
+    const saved = {
+      at: AT,
+      answers: [question],
+      questions: [question, question, question],
+    } as never;
+    const { runs } = report(emptyProgress(), {
+      ...empty,
+      quiz: {
+        [mistakesSession(grammarMistakeQueues(unit.id))]: saved,
+        [mistakesSession(`grammar:${unit.id}`)]: saved,
+      },
+    });
+    expect(runs).toHaveLength(1);
+    expect(runs[0]).toMatchObject({
+      status: 'inProgress',
+      partial: { done: 1, total: 3 },
+    });
   });
 
   it('tells how far the text to write is', () => {

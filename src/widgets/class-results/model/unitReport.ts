@@ -14,6 +14,7 @@ import {
 import {
   doneItems,
   getProgress,
+  grammarMistakeQueues,
   grammarMistakeSource,
   loadSessions,
   mistakesKey,
@@ -116,7 +117,12 @@ export function buildUnitReport(
     ...(tried.length && {
       average: tried.reduce((a, b) => a + b, 0) / tried.length,
     }),
-    runs: mistakeRuns(sessions, scope, runsKey, stats?.[runsKey]?.tries),
+    runs: mistakeRuns(
+      sessions,
+      grammarMistakeQueues(id),
+      runsKey,
+      stats?.[runsKey]?.tries,
+    ),
     mistakes: [
       ...missed(state.mistakes, true),
       ...missed(doneItems(progress.mistakes, scope), false),

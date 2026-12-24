@@ -230,3 +230,9 @@ a.mistakes-drill:hover {
   color: var(--quiz-muted);
   font-size: 0.875rem;
 }
+
+/* As in the rounds of a unit: the English tells what is missing. */
+.grammar-mistakes .quiz-choice .quiz-prompt-hint {
+  color: var(--ink);
+  font-size: clamp(15px, 4vw, 18px);
+}

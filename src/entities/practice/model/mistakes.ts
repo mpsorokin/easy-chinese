@@ -24,6 +24,10 @@ export const isClassSource = (source: string) =>
 export const storyMistakeSource = (story: string) => `story:${story}`;
 export const checkMistakeSource = (pool: string) => `check:${pool}`;
 export const grammarMistakeSource = (unit: string) => `grammar:${unit}`;
+// What the queues of a unit's mistakes are saved under, in place of its scope: rounds saved
+// before the mistakes were written stay under the scope's own name.
+export const grammarMistakeQueues = (unit: string) =>
+  `${grammarMistakeSource(unit)}:written`;
 // The same as entities/radical's radicalKey: radical quiz rounds are kept under it.
 export const radicalMistakeSource = (radical: string) => `radical:${radical}`;
 
