@@ -519,7 +519,6 @@ export const t = {
     allDone: 'Unit complete',
     allDoneHint: 'Repeat any round to raise its stars.',
     locked: 'The exercises open when',
-    gatePrevious: (n: number) => `you pass the boss of Unit ${n}`,
     gateKnown: (known: number, needed: number) =>
       `you know ${needed} words in My Vocabulary (now ${known})`,
     gateWords: (stars: number, title: string) =>

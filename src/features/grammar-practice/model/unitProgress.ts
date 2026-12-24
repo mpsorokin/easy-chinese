@@ -6,7 +6,6 @@ import {
   hasPassed,
   OPEN_SESSIONS,
   partsOf,
-  UNIT_CARDS,
   unitCard,
   unitSessions,
   unitSubmissions,
@@ -45,7 +44,6 @@ export type UnitProgress = {
   boss: UnitRound;
   // What the exercises still wait for; all true once they are open.
   gates: {
-    previous: boolean; // the boss of the unit before is passed
     known: number; // words known in My Vocabulary
     knownNeeded: number;
     words: boolean; // the first round over the unit's words is passed
@@ -69,9 +67,6 @@ export function statusOf(submission: Submission) {
   return hasPassed(assessment.scores) ? 'passed' : 'failed';
 }
 
-const bossStars = (id: string, progress: Progress) =>
-  progress.grammarPractice?.[practiceKey(id, 'boss', 1)] ?? 0;
-
 export function unitProgress(
   unit: GrammarUnit,
   progress: Progress,
@@ -90,11 +85,8 @@ export function unitProgress(
   });
   const rounds = all.filter(({ session }) => session !== 'boss');
   const boss = all.find(({ session }) => session === 'boss')!;
-  const card = unitCard(unit.id);
-  const before = UNIT_CARDS.find(({ n }) => n === (card?.n ?? 1) - 1);
-  const knownNeeded = card?.knownWords ?? 0;
+  const knownNeeded = unitCard(unit.id)?.knownWords ?? 0;
   const gates = {
-    previous: !before || bossStars(before.id, progress) >= PASS_STARS,
     known,
     knownNeeded,
     words: rounds.some(
@@ -102,7 +94,7 @@ export function unitProgress(
         session === 'words' && part === 1 && stars >= UNIT_WORDS_STARS,
     ),
   };
-  const open = gates.previous && known >= knownNeeded && gates.words;
+  const open = known >= knownNeeded && gates.words;
   const submissions = unitSubmissions(writings, unit.id);
   const written = submissions.some((one) => statusOf(one) === 'passed');
   const bossGates = {

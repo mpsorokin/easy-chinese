@@ -116,12 +116,10 @@ function Gate({
 }
 
 function Gates({ state: { unit, gates } }: { state: UnitProgress }) {
-  const { n = 1 } = unitCard(unit.id) ?? {};
   return (
     <div className="grammar-gates">
       <p>{g.locked}</p>
       <ul role="list">
-        {n > 1 && <Gate done={gates.previous}>{g.gatePrevious(n - 1)}</Gate>}
         <Gate done={gates.known >= gates.knownNeeded}>
           {g.gateKnown(gates.known, gates.knownNeeded)}{' '}
           {gates.known < gates.knownNeeded && (

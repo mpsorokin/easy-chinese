@@ -64,6 +64,14 @@ describe('unitProgress', () => {
     expect(unitProgress(unit, words, {}, KNOWN - 1).open).toBe(false);
   });
 
+  it('opens the exercises of a unit without the units before it', () => {
+    const next = GRAMMAR_UNITS[1]!;
+    const words = withStars({ [practiceKey(next.id, 'words', 1)]: 3 });
+    expect(unitProgress(next, words, {}, 30).open).toBe(true);
+    expect(unitProgress(next, words, {}, 29).open).toBe(false);
+    expect(unitProgress(next, emptyProgress(), {}, 30).open).toBe(false);
+  });
+
   it('opens the boss after every round and a text handed in', () => {
     const done = withStars(all(3));
     expect(unitProgress(unit, done, {}, KNOWN).bossOpen).toBe(false);

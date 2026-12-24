@@ -13,8 +13,8 @@ the others. Everything is in English and Chinese only.
 ## Adding a unit
 
 1. Check its entry in `curriculum.ts`: the title, `zh`, `about` and `knownWords`, the number of
-   Known words its exercises ask for (none: no limit). Units open in order, so do not skip one:
-   the exercises wait for the boss of the unit before.
+   Known words its exercises ask for (none: no limit). A unit does not
+   wait for the ones before it.
 2. Create `src/entities/grammar/data/unit<N>/` with the same files as Unit 1: `reference.ts`
    (`rules`), `words.ts` (`words`, `phrases`, `near`), `drills.ts`, `writing.ts` and `index.ts`,
    which exports a `GrammarUnit` with the id `unit-<N>`. The types are in `model/types.ts`.

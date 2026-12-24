@@ -13,7 +13,7 @@ Activities and Places*, are ready.
    show what is hidden at first. Then there are flashcards (`/grammar/{unit}/cards/{1|2}`, no score) and the
    rounds on them: **Time words** or **Place words** (choose, hear, fill in a sentence), **Phrases** (choose,
    write, dictation), **Word partners** and, in Unit 1, **Clock time**.
-2. The exercises open when the boss of the unit before is passed (4+ stars), enough words are
+2. The exercises of any unit, in any order, open when enough words are
    **Known** in My Vocabulary (20 for Unit 1, 30 for Unit 2) and the first round over the unit's words has 3+
    stars. The page lists what is missing. The limits are in
    [curriculum.ts](../../src/entities/grammar/model/curriculum.ts).
