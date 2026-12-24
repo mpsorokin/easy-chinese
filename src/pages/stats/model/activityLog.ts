@@ -1,7 +1,11 @@
 // What the statistics page and the printed report show of the activities: their names, the
 // totals of a period and the shades of the calendar. Pure data.
 import { levelData } from '@/entities/hanzi/index.ts';
-import { isSessionId, unitCard } from '@/entities/grammar/index.ts';
+import {
+  isSessionId,
+  sessionTitle,
+  unitCard,
+} from '@/entities/grammar/index.ts';
 import type { Activity, Progress } from '@/entities/practice/index.ts';
 import { isExercise } from '@/entities/exercise/index.ts';
 import { radicalById } from '@/entities/radical/index.ts';
@@ -53,9 +57,7 @@ function grammarName(key: string): ActivityName {
   const [id = '', session] = key.split(':');
   const card = unitCard(id);
   return {
-    title: isSessionId(session)
-      ? t.grammar.sessions[session].title
-      : t.stats.mistakes,
+    title: isSessionId(session) ? sessionTitle(id, session) : t.stats.mistakes,
     icon: 'pencil',
     place: card
       ? `${t.grammar.unitN(card.n)} · ${card.title}`

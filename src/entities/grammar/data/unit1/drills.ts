@@ -1,12 +1,16 @@
 // Unit 01: the exercises. A model answer is written in words; `say` lists the other right ways.
 import type { DrillId, Exercise } from '@/entities/grammar/model/types.ts';
 import {
+  ANY_TIME,
   DO,
   HALF,
   MORNING,
   orders,
+  PART_AND_TIME,
   QUARTER,
   say,
+  timeIn,
+  type DayPartWord,
 } from '@/entities/grammar/model/say.ts';
 
 // Verbs and their objects. An odd word out is one that no speaker puts with the verb.
@@ -1003,22 +1007,6 @@ const translate: readonly (readonly Exercise[])[] = [
 ];
 
 // What the learner may say about their own day. Anything else can still be marked as right.
-const clock = (hours: string) =>
-  `(${hours})点[(半|一刻|三刻|十分|二十分|四十分|五十分)]`;
-const ANY_TIME = clock('一|两|三|四|五|六|七|八|九|十|十一|十二');
-// The hours that go with each part of the day; 下午十点 is a mistake this unit corrects.
-const HOURS = {
-  早上: '五|六|七|八|九|十',
-  上午: '七|八|九|十|十一',
-  中午: '十一|十二|一',
-  下午: '一|两|三|四|五|六',
-  晚上: '六|七|八|九|十|十一|十二',
-} as const;
-type Part = keyof typeof HOURS;
-const timeIn = (part: Part) => `[${clock(HOURS[part])}]`;
-const PART_AND_TIME = (Object.keys(HOURS) as Part[])
-  .map((part) => part + timeIn(part))
-  .join('|');
 const ANYTHING =
   '(喝(咖啡|茶|水|牛奶)|(看|读)书|看(电影|电视)|吃(早饭|早餐|午饭|晚饭|饭)|做(饭|菜)|[去]买东西|写(汉字|字|作业)|做作业|听音乐|坐地铁|开车|见[我[的]](朋友|妈妈|爸爸)|付钱|(学习|学)(汉语|中文|英语|法语)|工作|上班|下班|起床|睡觉|休息|跑步|散步|游泳|回家|去(学校|公司|图书馆|公园|饭馆))';
 const own = (start: string, times: string) => [
@@ -1026,7 +1014,8 @@ const own = (start: string, times: string) => [
 ];
 
 // The opening is given, so it need not be typed again.
-const finish = (start: string, part: Part) => own(`[${start}]`, timeIn(part));
+const finish = (start: string, part: DayPartWord) =>
+  own(`[${start}]`, timeIn(part));
 
 const micro: readonly Exercise[] = [
   {

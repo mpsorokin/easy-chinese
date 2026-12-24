@@ -1,10 +1,13 @@
 import { Link, Navigate, useParams } from 'react-router';
 import {
   OPEN_SESSIONS,
+  sessionHint,
+  sessionTitle,
   submissionSlug,
   unitCard,
   weakRules,
   type SessionId,
+  type UnitId,
 } from '@/entities/grammar/index.ts';
 import {
   isRoundOpen,
@@ -16,7 +19,8 @@ import {
   type UnitProgress,
   type UnitRound,
 } from '@/features/grammar-practice/index.ts';
-import art from '@/shared/art/lesson/level/alarm-clock.webp';
+import clockArt from '@/shared/art/lesson/level/alarm-clock.webp';
+import whereArt from '@/shared/art/lesson/level/where.webp';
 import {
   grammarMistakesPath,
   grammarPath,
@@ -43,8 +47,20 @@ import '@/pages/grammar/course/ui/course.css';
 
 const g = t.grammar;
 
-const ICONS: Record<SessionId, IconName> = {
+// What a unit looks like: its picture and the icon of its words.
+type Look = { art: string; width: number; height: number; words: IconName };
+const TIME: Look = {
+  art: clockArt,
+  width: 272,
+  height: 272,
   words: 'calendar',
+};
+const LOOKS: Partial<Record<UnitId, Look>> = {
+  'unit-2': { art: whereArt, width: 440, height: 260, words: 'home' },
+};
+const lookOf = (unit: UnitId) => LOOKS[unit] ?? TIME;
+
+const ICONS: Record<Exclude<SessionId, 'words'>, IconName> = {
   phrases: 'layers',
   partners: 'copy',
   clock: 'clock',
@@ -59,24 +75,27 @@ const ICONS: Record<SessionId, IconName> = {
   boss: 'trophy',
 };
 
-const roundTitle = ({ session, part, parts }: UnitRound) =>
-  g.session(g.sessions[session].title, part, parts);
+const iconOf = (unit: UnitId, session: SessionId) =>
+  session === 'words' ? lookOf(unit).words : ICONS[session];
+
+const roundTitle = (unit: UnitId, { session, part, parts }: UnitRound) =>
+  g.session(sessionTitle(unit, session), part, parts);
 
 const roundPath = (unit: string, { session, part, parts }: UnitRound) =>
   grammarSessionPath(unit, session, parts > 1 ? part : undefined);
 
-function tileOf(unit: string, round: UnitRound): ExerciseTile {
-  const title = roundTitle(round);
+function tileOf(unit: UnitId, round: UnitRound): ExerciseTile {
+  const title = roundTitle(unit, round);
   return {
     key: round.key,
     to: roundPath(unit, round),
     title,
-    icon: ICONS[round.session],
+    icon: iconOf(unit, round.session),
     score: round.stars ?? 0,
     hint:
       round.session === 'words' || round.session === 'phrases'
         ? g.partHints[round.session][round.part - 1]
-        : g.sessions[round.session].hint,
+        : sessionHint(unit, round.session),
     label: title,
   };
 }
@@ -109,7 +128,9 @@ function Gates({ state: { unit, gates } }: { state: UnitProgress }) {
             <Link to={vocabularyPath}>{g.openVocabulary}</Link>
           )}
         </Gate>
-        <Gate done={gates.words}>{g.gateWords(UNIT_WORDS_STARS)}</Gate>
+        <Gate done={gates.words}>
+          {g.gateWords(UNIT_WORDS_STARS, sessionTitle(unit.id, 'words'))}
+        </Gate>
       </ul>
     </div>
   );
@@ -165,7 +186,7 @@ function Continue({ state }: { state: UnitProgress }) {
   const started = state.rounds.some(({ stars }) => stars !== undefined);
   const [to, name] =
     step.kind === 'round'
-      ? [roundPath(id, step.round), roundTitle(step.round)]
+      ? [roundPath(id, step.round), roundTitle(id, step.round)]
       : step.kind === 'writing'
         ? [grammarWritingPath(id), g.writing]
         : [
@@ -187,6 +208,7 @@ export default function UnitPage() {
   if (!state || !card) return <Navigate to={grammarPath} replace />;
   const { unit, rounds, boss, bossGates, bossOpen, mistakes, medal } = state;
   const { id, words, phrases, writing } = unit;
+  const { art, width, height } = lookOf(id);
   const learn = rounds.filter(({ session }) => OPEN_SESSIONS.includes(session));
   const drills = rounds.filter((round) => !learn.includes(round));
   const weak = weakRules(unit, mistakes).slice(0, 3);
@@ -204,7 +226,7 @@ export default function UnitPage() {
           <LessonProgress progress={medal} />
           <Continue state={state} />
         </div>
-        <img src={art} alt="" width={272} height={272} decoding="async" />
+        <img src={art} alt="" width={width} height={height} decoding="async" />
       </header>
       <PrintResultsButton
         key={id}
@@ -246,8 +268,8 @@ export default function UnitPage() {
             <ul className="grammar-locked-rounds" role="list">
               {drills.map((round) => (
                 <li key={round.key}>
-                  <WriteIcon name={ICONS[round.session]} />
-                  {roundTitle(round)}
+                  <WriteIcon name={iconOf(id, round.session)} />
+                  {roundTitle(id, round)}
                 </li>
               ))}
             </ul>

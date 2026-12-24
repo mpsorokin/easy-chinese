@@ -169,12 +169,18 @@ describe.each(GRAMMAR_UNITS.map((unit) => [unit.id, unit] as const))(
   },
 );
 
-describe('the answers of Unit 1', () => {
-  const byId = new Map(GRAMMAR_UNITS.flatMap(texts).map((ex) => [ex.id, ex]));
-  const check = (id: string, typed: string) => {
-    const { zh, accept } = byId.get(id) as TextExercise;
+// Checks a typed answer to an exercise of a unit; the ids repeat between units.
+const checkOf = (id: string) => {
+  const unit = GRAMMAR_UNITS.find((one) => one.id === id)!;
+  const byId = new Map(texts(unit).map((ex) => [ex.id, ex]));
+  return (exercise: string, typed: string) => {
+    const { zh, accept } = byId.get(exercise) as TextExercise;
     return checkAnswer({ answer: lineText(zh), accept: [...accept] }, typed);
   };
+};
+
+describe('the answers of Unit 1', () => {
+  const check = checkOf('unit-1');
 
   it.each([
     ['grow-2', '我每天晚上都学习汉语'],
@@ -216,20 +222,77 @@ describe('the answers of Unit 1', () => {
   });
 });
 
-it('leaves out of a sentence a word that no other option fits', () => {
-  const unit = GRAMMAR_UNITS[0]!;
-  for (const q of sessionQuestions(unit, 'words', 3)) {
-    if (q.kind !== 'choice') throw new Error('not a choice');
-    expect.soft(q.prompt).toContain('＿＿');
-    expect.soft(q.prompt).not.toContain(q.item);
-    expect.soft(q.options[q.answer]).toBe(q.item);
-    for (const group of unit.near)
-      if (group.includes(q.item!))
-        expect
-          .soft(q.options.filter((option) => group.includes(option)))
-          .toEqual([q.item]);
-  }
+describe('the answers of Unit 2', () => {
+  const check = checkOf('unit-2');
+
+  it.each([
+    ['swap-1', '我在图书馆里学中文'],
+    ['swap-2', '我每天晚上都在家看书'],
+    ['swap-4', '中午我在餐厅吃午餐'],
+    ['swap-7', '我开车去上学'],
+    ['swap-9', '我今天在我朋友家写作业'],
+    ['swap-9', '今天我在朋友的家做作业'],
+    ['grow-2', '她在医院上班'],
+    ['grow-6', '我今晚六点在家做饭'],
+    ['change-3', '我在公园散步'],
+    ['translate-7', '我下午五点回家'],
+    ['translate-12', '明天早上10点我在学校见朋友'],
+    ['translate-17', '我每天上午八点开车去办公室'],
+    ['translate-19', '我的妈妈每天早上都在超市买东西'],
+    ['micro-1', '我在家里做作业'],
+    ['micro-1', '听音乐'],
+    ['micro-2', '我每天晚上都在图书馆学习'],
+    ['micro-2', '家看电视'],
+    ['micro-4', '我明天想去朋友家吃饭'],
+    ['micro-5', '我坐地铁回家'],
+    ['micro-5', '去公司'],
+    ['micro-6', '我明天下午两点去图书馆看书'],
+    ['micro-7', '每天早上我都在公园跑步'],
+    ['micro-9', '我明天早上八点坐地铁去机场'],
+    ['micro-10', '我今天晚上开车回家'],
+    ['boss-12', '我每天早上八点都在家里吃早餐'],
+    ['boss-16', '我明天下午三点去公园见我的朋友'],
+    ['boss-17', '每天我都去超市买东西'],
+  ])('%s takes %s', (id, typed) => {
+    expect(check(id, typed)).toBe('right');
+  });
+
+  it.each([
+    ['swap-1', '我图书馆学习汉语'],
+    ['swap-2', '我在家每天晚上看书'],
+    ['swap-6', '我明天去在公园跑步'],
+    ['grow-1', '我看书在家'],
+    ['grow-9', '我去公司坐地铁'],
+    ['change-7', '我在北京里学习汉语'],
+    ['translate-7', '我五点去家'],
+    ['translate-19', '我妈妈每天上午在超市去买东西'],
+    ['micro-2', '我每天晚上家看电视'],
+    ['micro-4', '我明天去家看书'],
+    ['micro-5', '我坐地铁去家'],
+    ['micro-7', '我在公园每天跑步'],
+    ['boss-16', '我明天见朋友在公园'],
+    ['boss-17', '我每天买东西去超市'],
+  ])('%s does not take %s', (id, typed) => {
+    expect(check(id, typed)).not.toBe('right');
+  });
 });
+
+it.each(GRAMMAR_UNITS.map((unit) => [unit.id, unit] as const))(
+  '%s leaves out of a sentence a word that no other option fits',
+  (_, unit) => {
+    for (const q of sessionQuestions(unit, 'words', 3)) {
+      if (q.kind !== 'choice') throw new Error('not a choice');
+      expect.soft(q.prompt).toContain('＿＿');
+      expect.soft(q.prompt).not.toContain(q.item);
+      expect.soft(q.options[q.answer]).toBe(q.item);
+      for (const group of unit.near)
+        if (group.includes(q.item!))
+          expect
+            .soft(q.options.filter((option) => group.includes(option)))
+            .toEqual([q.item]);
+    }
+  },
+);
 
 it('takes a dictation only as it was said', () => {
   const unit = GRAMMAR_UNITS[0]!;

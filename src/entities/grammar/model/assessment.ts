@@ -69,7 +69,8 @@ const FORMAT = 'easy-chinese-writing-v1';
 const MEANING: Readonly<Record<Criterion, string>> = {
   task: 'every requirement of the task is met',
   grammar: 'the grammar listed below is used correctly',
-  wordOrder: 'times stand before the verb and go from big to small',
+  wordOrder:
+    'times stand before the verb and go from big to small; a place with 在 stands after them, before the verb',
   vocabulary: 'words and collocations are right and varied',
   coherence: 'the sentences are complete, clear and fit together',
 };

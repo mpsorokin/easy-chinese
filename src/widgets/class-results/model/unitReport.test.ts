@@ -1,6 +1,10 @@
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
-import { GRAMMAR_UNITS, unitExercises } from '@/entities/grammar/index.ts';
+import {
+  GRAMMAR_UNITS,
+  sessionTitle,
+  unitExercises,
+} from '@/entities/grammar/index.ts';
 import {
   emptyProgress,
   practiceKey,
@@ -143,7 +147,7 @@ describe('buildUnitReport', () => {
     expect(texts).toEqual(
       expect.arrayContaining([
         t.results.heading(g.unitN(1)),
-        `${g.sessions.words.title} · 1`,
+        `${sessionTitle(unit.id, 'words')} · 1`,
         t.results.unitWords(unit.words.length).toUpperCase(),
         t.results.run(1),
         t.results.footer(t.results.unitPdfTitle, 1, pages),

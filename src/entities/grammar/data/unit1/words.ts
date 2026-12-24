@@ -1,29 +1,10 @@
 // Unit 01: the time words and the phrases it teaches. The English tells the words of the unit
 // apart, so it is more exact than the vocabulary's own.
 import { DO } from '@/entities/grammar/model/say.ts';
-import type {
-  Example,
-  Phrase,
-  UnitWord,
-} from '@/entities/grammar/model/types.ts';
+import type { Phrase, UnitWord } from '@/entities/grammar/model/types.ts';
+import { unitWords } from '@/entities/grammar/model/unitWords.ts';
 
-// The word stands out in its examples as a time.
-const word =
-  (core: boolean) =>
-  (w: string, en: string, examples: readonly Example[]): UnitWord => ({
-    w,
-    en,
-    core,
-    examples: examples.map((example) => ({
-      zh: example.zh
-        .split(' ')
-        .map((token) => (token === w ? `${w}/t` : token))
-        .join(' '),
-      en: example.en,
-    })),
-  });
-const core = word(true);
-const extra = word(false);
+const { core, extra } = unitWords('t');
 
 export const words: readonly UnitWord[] = [
   core('今天', 'today', [

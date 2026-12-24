@@ -3,6 +3,7 @@ import {
   partsOf,
   sessionOf,
   sessionQuestions,
+  sessionTitle,
   unitCard,
 } from '@/entities/grammar/index.ts';
 import {
@@ -37,7 +38,7 @@ export default function SessionPage() {
   const key = practiceKey(unit.id, session, part);
   const boss = session === 'boss';
   const title = g.session(
-    g.sessions[session].title,
+    sessionTitle(unit.id, session),
     part,
     partsOf(unit, session),
   );

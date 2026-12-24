@@ -3,8 +3,8 @@
 // come from one list (readings.ts), and the parts of a sentence are coloured by word.
 export type UnitId = `unit-${number}`;
 
-// Subject, time, verb, object: a word's part in its sentence, as a mark after it ("我/s").
-export type Role = 's' | 't' | 'v' | 'o';
+// Subject, time, place, verb, object: a word's part in its sentence, as a mark after it ("我/s").
+export type Role = 's' | 't' | 'p' | 'v' | 'o';
 
 export type Example = { zh: string; en: string };
 

@@ -12,7 +12,7 @@ Never call tools the project does not use, such as `npx prettier` or `npx eslint
 
 ## Grammar units
 
-Before adding or changing a unit of the grammar course, read `.cursor/rules/grammar-units.mdc`: the steps, the format of the Chinese lines, how many examples and exercises, and what is still made only for Unit 1.
+Before adding or changing a unit of the grammar course, read `.cursor/rules/grammar-units.mdc`: the steps, the format of the Chinese lines, how many examples and exercises, and what depends on the unit.
 
 ## Story recordings (Play Pro)
 

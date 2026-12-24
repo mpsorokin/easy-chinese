@@ -1,6 +1,7 @@
 // The whole course: 20 units in four chapters. A unit without content (units.ts) is shown as
 // coming later. Titles only, so the overview does not load the exercises.
-import type { UnitId } from '@/entities/grammar/model/types.ts';
+import type { SessionId, UnitId } from '@/entities/grammar/model/types.ts';
+import { t } from '@/shared/i18n/index.ts';
 
 export type UnitCard = {
   id: UnitId;
@@ -10,6 +11,9 @@ export type UnitCard = {
   about: string;
   // Known words (My Vocabulary) its exercises ask for.
   knownWords?: number;
+  // Its own name for the rounds over its words, and its own hint of the round "Grow".
+  wordsTitle?: string;
+  growHint?: string;
 };
 
 export type Chapter = {
@@ -31,12 +35,15 @@ const plan: readonly { title: string; exam: string; units: Entry[] }[] = [
         zh: '时间',
         about: 'Days, parts of the day, clock time and where they go',
         knownWords: 20,
+        wordsTitle: 'Time words',
+        growHint: 'Add one more time',
       },
       {
         title: 'Daily Activities and Places',
         zh: '在哪儿',
         about: 'Time, place, verb, object: the full sentence',
         knownWords: 30,
+        wordsTitle: 'Place words',
       },
       {
         title: 'Frequency and Habits',
@@ -109,3 +116,11 @@ export const CHAPTERS: readonly Chapter[] = plan.map((chapter, c) => ({
 export const UNIT_CARDS = CHAPTERS.flatMap(({ units }) => units);
 export const unitCard = (id: string | undefined) =>
   UNIT_CARDS.find((unit) => unit.id === id);
+
+// What a round of a unit is called, and the line under it.
+export const sessionTitle = (id: string | undefined, session: SessionId) =>
+  (session === 'words' && unitCard(id)?.wordsTitle) ||
+  t.grammar.sessions[session].title;
+export const sessionHint = (id: string | undefined, session: SessionId) =>
+  (session === 'grow' && unitCard(id)?.growHint) ||
+  t.grammar.sessions[session].hint;

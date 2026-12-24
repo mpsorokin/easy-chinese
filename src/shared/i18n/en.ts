@@ -485,14 +485,14 @@ export const t = {
       time: 'Choose the time',
     },
     sessions: {
-      words: { title: 'Time words', hint: 'Know them first' },
+      words: { title: 'Words', hint: 'Know them first' },
       phrases: { title: 'Phrases', hint: 'Verb and object together' },
       partners: { title: 'Word partners', hint: 'What goes together' },
       clock: { title: 'Clock time', hint: 'Read and hear it' },
       spot: { title: 'Spot it', hint: 'Find the right pattern' },
       swap: { title: 'Swap', hint: 'Change one piece' },
       order: { title: 'Word order', hint: 'Build it from words' },
-      grow: { title: 'Grow', hint: 'Add one more time' },
+      grow: { title: 'Grow', hint: 'Add one more piece' },
       change: { title: 'Fix & change', hint: 'Correct and transform' },
       translate: { title: 'Translate', hint: 'English to Chinese' },
       micro: { title: 'Your sentences', hint: 'Say it about yourself' },
@@ -522,8 +522,8 @@ export const t = {
     gatePrevious: (n: number) => `you pass the boss of Unit ${n}`,
     gateKnown: (known: number, needed: number) =>
       `you know ${needed} words in My Vocabulary (now ${known})`,
-    gateWords: (stars: number) =>
-      `you get ${stars}+ stars in the round “Time words · 1”`,
+    gateWords: (stars: number, title: string) =>
+      `you get ${stars}+ stars in the round “${title} · 1”`,
     openVocabulary: 'My Vocabulary',
     bossRule: (stars: number) =>
       `Opens with ${stars}+ stars in every round and a text handed in`,

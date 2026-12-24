@@ -16,6 +16,7 @@ html:has(.grammar-page):not([data-theme='dark']) {
   /* The parts of a sentence. */
   --role-s: #7a4b12;
   --role-t: #ac321e;
+  --role-p: #74448f;
   --role-v: #23704a;
   --role-o: #2f5f8a;
   gap: clamp(14px, 2.2vw, 20px);
@@ -25,6 +26,7 @@ html:has(.grammar-page):not([data-theme='dark']) {
 [data-theme='dark'] .grammar-page {
   --role-s: #e8c08a;
   --role-t: #ffb2a0;
+  --role-p: #d6b4ee;
   --role-v: #8bd2ae;
   --role-o: #9cc6ec;
 }
@@ -394,6 +396,9 @@ a.grammar-row:hover {
 }
 .grammar-page [data-role='t'] {
   --role: var(--role-t);
+}
+.grammar-page [data-role='p'] {
+  --role: var(--role-p);
 }
 .grammar-page [data-role='v'] {
   --role: var(--role-v);

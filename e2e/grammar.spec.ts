@@ -1,4 +1,9 @@
-import { GRAMMAR_UNITS, unitSessions } from '@/entities/grammar/index.ts';
+import {
+  GRAMMAR_UNITS,
+  sessionTitle,
+  UNIT_CARDS,
+  unitSessions,
+} from '@/entities/grammar/index.ts';
 import {
   answer,
   expect,
@@ -35,9 +40,12 @@ test.describe('from the course to an open unit', () => {
     await page.goto('/');
     await page.getByRole('main').getByRole('link', { name: g.title }).click();
     await expect(page.getByRole('heading', { name: g.heading })).toBeVisible();
-    await expect(page.getByText(g.soon)).toHaveCount(19);
+    await expect(page.getByText(g.soon)).toHaveCount(
+      UNIT_CARDS.length - GRAMMAR_UNITS.length,
+    );
     await page.getByRole('link', { name: /Talking About Time/ }).click();
-    await expect(page.getByText(g.gateWords(3))).toBeVisible();
+    const gate = page.getByText(g.gateWords(3, sessionTitle(unit.id, 'words')));
+    await expect(gate).toBeVisible();
 
     await page.goto(`/grammar/${unit.id}/practice/swap`);
     await expect(page).toHaveURL(`/grammar/${unit.id}`);
@@ -51,7 +59,7 @@ test.describe('from the course to an open unit', () => {
       await goOn(page, true, true);
     }
     await page.getByRole('button', { name: g.backToUnit }).click();
-    await expect(page.getByText(g.gateWords(3))).toBeHidden();
+    await expect(gate).toBeHidden();
     await expect(page.getByRole('link', { name: 'Swap' })).toBeVisible();
   });
 });

@@ -5,6 +5,7 @@ import {
   grammarUnit,
   itemText,
   readingOf,
+  sessionTitle,
   unitCard,
   writingsValue,
   type UnitId,
@@ -71,7 +72,7 @@ export function buildUnitReport(
     const saved = savedRound(sessions.quiz[`${scope}:${session}:${part}`]);
     return {
       key,
-      title: g.sessions[session].title,
+      title: sessionTitle(id, session),
       ...(parts > 1 && { part: String(part) }),
       status:
         (stars ?? 0) >= PASS_STARS
