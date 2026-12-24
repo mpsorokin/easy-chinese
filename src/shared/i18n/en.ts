@@ -44,8 +44,12 @@ export const t = {
   characterOf: (i: number, n: number) => `Character ${i} of ${n}`,
   practiceExit: 'Exit set',
   homeLabel: 'Home',
-  // The phone's bottom menu (app/TabBar).
-  tabBar: { label: 'Main menu', classes: 'Classes' },
+  // The main menu (app/TabBar on phones, app/SideNav on wide screens).
+  tabBar: {
+    label: 'Main menu',
+    classes: 'Classes',
+    streak: 'Current streak',
+  },
   // A page that failed to load
   errorTitle: 'Something went wrong',
   errorText:

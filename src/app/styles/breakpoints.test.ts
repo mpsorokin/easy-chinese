@@ -8,7 +8,7 @@ const sheets = import.meta.glob<string>('/src/**/*.css', {
 
 // The widths the layout changes at (README.md, "Quick tweaks"): custom properties do not
 // work in @media, so nothing else keeps them few. Container queries choose their own.
-const BREAKPOINTS = [370, 420, 620, 760, 850];
+const BREAKPOINTS = [370, 420, 620, 760, 850, 1140];
 
 it('changes the layout only at the agreed screen widths', () => {
   expect(Object.keys(sheets).length).toBeGreaterThan(0);

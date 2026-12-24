@@ -33,7 +33,7 @@ test.describe('from the course to an open unit', () => {
 
   test('the round over the words opens the exercises', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: g.title }).click();
+    await page.getByRole('main').getByRole('link', { name: g.title }).click();
     await expect(page.getByRole('heading', { name: g.heading })).toBeVisible();
     await expect(page.getByText(g.soon)).toHaveCount(19);
     await page.getByRole('link', { name: /Talking About Time/ }).click();
