@@ -691,20 +691,22 @@ export const t = {
   classJourneyDone: 'All classes complete',
   classJourneyPart: (part: string) => `Part ${part}`,
   classJourneyStars: (score: number) => `${score} of 5 stars`,
-  // Printed lesson results (pages/my-classes/lib/resultsPdf.ts).
+  // Printed results of a lesson, a boss or a grammar unit (widgets/class-results).
   results: {
     print: 'Print results',
     dialogTitle: 'Print results?',
     hint: 'Create a PDF of your practice results for this lesson.',
     bossHint: 'Create a PDF of your results for this review.',
+    unitHint: 'Create a PDF of your practice results for this unit.',
     bossDetail: 'Mistake review',
     done: 'The PDF is ready.',
     pdfTitle: 'Easy Chinese · Class results',
+    unitPdfTitle: 'Easy Chinese · Grammar results',
     heading: (name: string) => `${name} results`,
     brand: 'Easy Chinese',
     generated: (date: string) => `Generated ${date}`,
-    footer: (page: number, pages: number) =>
-      `Easy Chinese · Class results · page ${page} of ${pages}`,
+    footer: (title: string, page: number, pages: number) =>
+      `${title} · page ${page} of ${pages}`,
     tiles: {
       exercises: 'Exercises complete',
       average: 'Average score',
@@ -737,6 +739,7 @@ export const t = {
     noGrade: '—',
     words: (n: number) => `Words in this lesson (${n})`,
     bossWords: (n: number) => `Words you missed (${n})`,
+    unitWords: (n: number) => `Words in this unit (${n})`,
     word: (hanzi: string, pinyin: string, last: boolean) =>
       `${hanzi} (${pinyin})${last ? '' : ','}`,
     // The table of the queues of mistakes worked through.
@@ -753,7 +756,7 @@ export const t = {
     stepsLine: (done: number, total: number) =>
       `${done} of ${total} exercises complete`,
     // runPdfJob adds the .pdf extension.
-    // `owner`: 'lesson-3' or 'boss-4'.
+    // `owner`: 'lesson-3', 'boss-4' or 'grammar-unit-1'.
     fileName: (owner: string, date: string) =>
       `easy-chinese-${owner}-results-${date}`,
   },

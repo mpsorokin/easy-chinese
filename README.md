@@ -366,7 +366,8 @@ for every lesson.
 
 Each lesson on the class journey has **Print results**: an A4 PDF with the status of every
 exercise, the score, grade, finish date and time and time spent (mm:ss) of each attempt, and
-the words missed. The time runs from the first question to the last answer, only while the
+the words missed. A grammar unit has the same button: its rounds, the text to write and the
+missed exercises. The time runs from the first question to the last answer, only while the
 exercise is on screen: leaving the page or the app pauses it. The progress backup
 (export/import) carries these attempts too.
 

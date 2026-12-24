@@ -79,16 +79,15 @@ const stepStatus = (step: JourneyStep): StepStatus =>
         ? 'needsWork'
         : 'notStarted';
 
-function mistakeRuns(
-  progress: Progress,
+// The runs through the mistakes of `scope`: the finished ones, then those under way.
+export function mistakeRuns(
   sessions: Sessions,
-  id: ClassOwner,
+  scope: string,
+  key: string,
+  tries: readonly PracticeTry[] = [],
 ): ReportStep[] {
-  const key = mistakesKey(id);
-  const finished = (progress.classPracticeStats?.[key]?.tries ?? []).slice(
-    -PRINTED_TRIES,
-  );
-  const saved = mistakesSessions(sessions.quiz, classMistakeSource(id))
+  const finished = tries.slice(-PRINTED_TRIES);
+  const saved = mistakesSessions(sessions.quiz, scope)
     .map(([, quiz]) => quiz)
     .sort((a, b) => a.at - b.at);
   return [
@@ -125,6 +124,7 @@ export function buildLessonReport(
   const { name, words } = region.unit;
   if (!words.length) return undefined;
   const scope = classMistakeSource(id);
+  const runsKey = mistakesKey(id);
   const known = new Set(words.map(({ w }) => w));
   const inLesson = (items: readonly string[], pending: boolean) =>
     items
@@ -176,7 +176,12 @@ export function buildLessonReport(
     ...(tried.length
       ? { average: tried.reduce((a, b) => a + b, 0) / tried.length }
       : {}),
-    runs: mistakeRuns(progress, sessions, id),
+    runs: mistakeRuns(
+      sessions,
+      scope,
+      runsKey,
+      progress.classPracticeStats?.[runsKey]?.tries,
+    ),
     mistakes,
     pending: region.pending,
   };

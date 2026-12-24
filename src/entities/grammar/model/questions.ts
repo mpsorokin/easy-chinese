@@ -305,6 +305,20 @@ export function itemQuestions(
   });
 }
 
+// A missed item as a list shows it: its Chinese, or the question with its answer where the
+// Chinese alone does not say what was asked. Undefined for one taken out of the unit.
+export function itemText(unit: GrammarUnit, item: string): string | undefined {
+  const [question] = itemQuestions(unit, [item]);
+  if (!question) return undefined;
+  if (
+    question.kind === 'choice' &&
+    HAN.test(question.prompt) &&
+    !isChinese(question.prompt)
+  )
+    return `${question.prompt} — ${question.options[question.answer]}`;
+  return question.audio?.text ?? question.reveal;
+}
+
 // Whether the unit still has a missed item: one taken out of it cannot be answered.
 export const hasItem = (unit: GrammarUnit, item: string) =>
   unit.words.some(({ w }) => w === item) ||

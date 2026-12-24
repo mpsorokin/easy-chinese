@@ -29,6 +29,9 @@ is marked **Coming later** and does not open. Unit 1, *Talking About Time*, is t
    and shows the answers, and puts the missed ones on the Mistakes, only at the end. Every round and the boss with 4+ stars give gold; a
    text that has passed its assessment as well, platinum.
 
+6. **Print results** makes an A4 PDF for the teacher, as in My Classes: every round with its
+   attempts, the state of the text to write, and the items missed.
+
 ## Write a text and have it assessed
 
 1. **Write a text** (`/grammar/{unit}/writing`) keeps a draft on the device. Repeated sentences

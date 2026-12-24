@@ -91,6 +91,19 @@ test.describe('an open unit', () => {
     await expect(page.getByRole('link', { name: /Mistakes/ })).toBeHidden();
   });
 
+  test('prints its results', async ({ page }) => {
+    await page.goto(`/grammar/${unit.id}`);
+    await page.getByRole('button', { name: t.results.print }).click();
+    const dialog = page.getByRole('dialog', { name: t.results.dialogTitle });
+    await expect(dialog).toContainText(t.results.unitHint);
+    const download = page.waitForEvent('download');
+    await dialog.getByRole('button', { name: t.printGo }).click();
+    expect((await download).suggestedFilename()).toMatch(
+      /^easy-chinese-grammar-unit-1-results-\d{4}-\d{2}-\d{2}\.pdf$/,
+    );
+    await expect(dialog.getByRole('status')).toContainText(t.results.done);
+  });
+
   test('a dictation is only heard until it is answered', async ({ page }) => {
     await page.goto(`/grammar/${unit.id}/practice/phrases/3`);
     const prompt = page.locator('.quiz-prompt');

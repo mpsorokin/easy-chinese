@@ -1,20 +1,19 @@
 import { classLesson } from '@/entities/class-lesson/index.ts';
-import type { ClassOwner } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import {
   PdfDialog,
   type PdfAudience,
   type PdfJobState,
 } from '@/shared/pdf/index.ts';
+import type { ResultsTarget } from '@/widgets/class-results/model/useResultsPrint.ts';
 
-// Asks before printing the results of a lesson or boss.
+// Asks before printing the results of a lesson, a boss or a grammar unit.
 export default function PrintResultsDialog({
   id,
   name,
+  about,
   ...dialog
-}: {
-  id: ClassOwner;
-  name: string; // of the lesson or boss
+}: ResultsTarget & {
   state: PdfJobState;
   onConfirm: (audience: PdfAudience) => void;
   onClose: () => void;
@@ -27,10 +26,17 @@ export default function PrintResultsDialog({
       kind="report"
       name={name}
       detail={
-        lesson ? (lesson.chineseTitle ?? lesson.title) : t.results.bossDetail
+        about ??
+        (lesson ? (lesson.chineseTitle ?? lesson.title) : t.results.bossDetail)
       }
     >
-      <p>{lesson ? t.results.hint : t.results.bossHint}</p>
+      <p>
+        {about
+          ? t.results.unitHint
+          : lesson
+            ? t.results.hint
+            : t.results.bossHint}
+      </p>
     </PdfDialog>
   );
 }

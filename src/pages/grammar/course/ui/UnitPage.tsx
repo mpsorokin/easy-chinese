@@ -28,6 +28,7 @@ import {
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon, type IconName } from '@/shared/ui/index.ts';
+import { PrintResultsButton } from '@/widgets/class-results/index.ts';
 import {
   ExerciseGrid,
   MistakesLink,
@@ -205,6 +206,12 @@ export default function UnitPage() {
         </div>
         <img src={art} alt="" width={272} height={272} decoding="async" />
       </header>
+      <PrintResultsButton
+        key={id}
+        id={id}
+        name={g.unitN(card.n)}
+        about={card.title}
+      />
 
       <section className="grammar-section" aria-labelledby="unit-learn">
         <h2 id="unit-learn">{g.alwaysOpen}</h2>

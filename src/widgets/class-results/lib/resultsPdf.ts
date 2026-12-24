@@ -1,14 +1,12 @@
-// Builds the printed results of one lesson or boss as an A4 PDF: a summary header, then the lesson
+// Builds the printed results of one lesson, boss or grammar unit as an A4 PDF: a summary header, then the lesson
 // block with a table of its exercises (status and, for every attempt, score, grade, when
 // it was finished, time spent, mistakes), a table of the runs through its mistakes and the words missed as chips: those still to
 // review, then those done, with a tick.
 // The pages, palette and drawing are shared/pdf's sheet.
 import { PDFDocument, rgb } from 'pdf-lib';
 import type {
-  LessonReport,
   LessonStatus,
   ReportMistake,
-  ReportStep,
   StepStatus,
 } from '@/features/journey/index.ts';
 import type { PracticeTry } from '@/entities/practice/index.ts';
@@ -27,6 +25,11 @@ import {
   type RenderText,
   type Tone,
 } from '@/shared/pdf/index.ts';
+import {
+  isUnitId,
+  type PrintedReport,
+  type PrintedStep,
+} from '@/widgets/class-results/model/printedReport.ts';
 
 const r = t.results;
 
@@ -61,24 +64,33 @@ const CHIP_H = 19;
 const WORD_LINE = 16;
 const CHIP_GAP = 5;
 
-const stepStatus = (step: ReportStep) =>
-  step.status !== 'inProgress'
+const stepStatus = (step: PrintedStep) =>
+  step.label ??
+  (step.status !== 'inProgress'
     ? r.status[step.status]
-    : r.status.inProgress(step.partial?.done ?? 0, step.partial?.total ?? 0);
+    : r.status.inProgress(step.partial?.done ?? 0, step.partial?.total ?? 0));
 
-const stepLabel = (step: ReportStep) =>
+const wordsTitle = ({ id, words }: PrintedReport) =>
+  typeof id === 'number'
+    ? r.words(words.length)
+    : isUnitId(id)
+      ? r.unitWords(words.length)
+      : r.bossWords(words.length);
+
+const stepLabel = (step: PrintedStep) =>
   step.part ? `${step.title} · ${step.part}` : step.title;
 
 export async function buildResultsPdf(
-  report: LessonReport,
+  report: PrintedReport,
   renderText: RenderText,
   audience: PdfAudience = 'standard',
 ): Promise<{ bytes: Uint8Array; pages: number }> {
   const datesOnly = audience === 'laoshi';
   const columns = tableColumns(datesOnly);
+  const title = isUnitId(report.id) ? r.unitPdfTitle : r.pdfTitle;
   const finished = datesOnly ? formatDate : formatDateTime;
   const sheet = await createPdfSheet({ PDFDocument, rgb }, renderText, {
-    title: r.pdfTitle,
+    title,
     brand: r.brand,
   });
   const { cursor, text, lines, ensure, place, placeMiddle, box, hline } = sheet;
@@ -149,7 +161,7 @@ export async function buildResultsPdf(
   // One row per finished attempt, oldest first: the exercise and its status only on the
   // first row, the attempts below it with the exercise cell left empty.
   // Rounds played before attempts were kept show their best score on a single row.
-  const stepRows = async (step: ReportStep, index: number) => {
+  const stepRows = async (step: PrintedStep, index: number) => {
     const [fg] = stepTone[step.status];
     const none = () => text(r.noGrade, 8, 'faint');
     // Red in the latest attempt.
@@ -242,7 +254,7 @@ export async function buildResultsPdf(
     cursor.top += CHIP_H + 10;
   };
 
-  const lessonBlock = async (lesson: LessonReport) => {
+  const lessonBlock = async (lesson: PrintedReport) => {
     // Keep the heading with the table head and its first row.
     ensure(34 + HEAD_ROW + ROW);
     box(ML, cursor.top, 3, 28, 'accent', undefined, 0);
@@ -279,15 +291,7 @@ export async function buildResultsPdf(
     if (lesson.words.length) {
       ensure(14 + WORD_LINE);
       place(
-        await text(
-          (typeof lesson.id === 'number' ? r.words : r.bossWords)(
-            lesson.words.length,
-          ).toUpperCase(),
-          7,
-          'muted',
-          700,
-          1,
-        ),
+        await text(wordsTitle(lesson).toUpperCase(), 7, 'muted', 700, 1),
         ML,
         cursor.top,
       );
@@ -353,11 +357,15 @@ export async function buildResultsPdf(
 
   await lessonBlock(report);
 
-  return sheet.finish(r.footer);
+  return sheet.finish((page, pages) => r.footer(title, page, pages));
 }
 
-export const resultsFileName = (report: LessonReport) =>
+export const resultsFileName = ({ id, at }: PrintedReport) =>
   r.fileName(
-    typeof report.id === 'number' ? `lesson-${report.id}` : report.id,
-    localDate(report.at),
+    typeof id === 'number'
+      ? `lesson-${id}`
+      : isUnitId(id)
+        ? `grammar-${id}`
+        : id,
+    localDate(at),
   );

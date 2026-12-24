@@ -28,7 +28,8 @@ const lessons = classLessons
   .map((lesson) => ({ lesson, unit: lessonUnit(lesson) }))
   .filter(({ unit }) => unit.words.length);
 
-function partial(quiz: Sessions['quiz'][string] | undefined) {
+// How far a round left unfinished has got.
+export function savedRound(quiz: Sessions['quiz'][string] | undefined) {
   if (!quiz) return undefined;
   return {
     at: quiz.at,
@@ -57,7 +58,7 @@ function placeUnit<Unit extends ClassUnit>(
       href: withJourney(path(mode, several ? part : undefined)),
       score,
       complete: (score ?? 0) >= PASS_STARS,
-      partial: partial(sessions.quiz[classMistakeSource(key)]),
+      partial: savedRound(sessions.quiz[classMistakeSource(key)]),
     };
   });
   return {
