@@ -17,7 +17,7 @@
 5. **Lessons** shows how far each class lesson, the radicals and the stories have come.
 
 Progress, vocabulary statuses and writing history are stored in the browser. The
-**Backup** section of the account page and of My Classes [saves all of it to a file](my-classes.md#export-and-import-progress)
+**Progress backup** of the account page [saves all of it to a file](my-classes.md#export-and-import-progress)
 and imports it in another browser. **Browser storage** on the account page shows how much of
 the browser's limit (5 MB for the whole site) is used.
 

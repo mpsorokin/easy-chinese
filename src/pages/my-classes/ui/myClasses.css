@@ -741,20 +741,18 @@
   }
 }
 
-.class-backup {
+.class-medal-rules {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
   margin-top: 12px;
 }
 
 @media (width < 460px) {
-  .class-backup .sheet-trigger {
+  .class-medal-rules .sheet-trigger {
     flex: 1 1 100%;
     justify-content: flex-start;
   }
 
-  .class-backup .write-icon-chevron {
+  .class-medal-rules .write-icon-chevron {
     margin-inline-start: auto;
   }
 }

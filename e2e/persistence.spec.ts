@@ -72,10 +72,10 @@ test.describe('stored data', () => {
     const vocabulary = { 你好: 'known' };
     test.use({ storage: { progress, vocabulary } });
 
-    test('a file from My Classes brings all progress to an empty device', async ({
+    test('a file from the account page brings all progress to an empty device', async ({
       page,
     }) => {
-      await page.goto('/my-classes');
+      await page.goto('/account');
       await page.getByRole('button', { name: t.backup.title }).click();
       const download = page.waitForEvent('download');
       await page.getByRole('button', { name: t.backup.export }).click();
@@ -86,10 +86,10 @@ test.describe('stored data', () => {
       const path = await file.path();
 
       await page.evaluate(() => localStorage.clear());
-      await page.goto('/my-classes');
+      await page.goto('/account');
       await page.getByRole('button', { name: t.backup.title }).click();
       await page.locator('input[type="file"]').setInputFiles(path);
-      await expect(page.getByRole('status')).toHaveText(t.backup.imported);
+      await expect(page.getByText(t.backup.imported)).toBeVisible();
       expect(await readStorage(page, 'progress')).toEqual(progress);
       expect(await readStorage(page, 'vocabulary')).toEqual(vocabulary);
     });

@@ -18,7 +18,6 @@ import {
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { classCatalogCopy } from '@/entities/class-catalog/index.ts';
-import { ProgressBackup } from '@/features/progress-backup/index.ts';
 import { useProgress, type MedalProgress } from '@/entities/practice/index.ts';
 import { useClassJourney } from '@/features/journey/index.ts';
 import { LessonProgress, MedalRules } from '@/widgets/medals/index.ts';
@@ -109,9 +108,8 @@ export default function ClassCatalog() {
           <WriteIcon name="layers" /> {t.journey.viewJourney}{' '}
           <WriteIcon name="arrow" />
         </Link>
-        <div className="class-backup">
+        <div className="class-medal-rules">
           <MedalRules />
-          <ProgressBackup />
         </div>
         <ClassHskCoverage />
       </header>
