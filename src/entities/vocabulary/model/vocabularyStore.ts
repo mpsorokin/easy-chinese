@@ -290,6 +290,8 @@ export type PassedCheck = {
 
 // Gives words the statuses of the checks they passed. A check counts only for a word still in
 // the status it was checked from, and not once that was changed by hand after the start.
+// Statuses and dates are stored apart, so storage may have refused the date alone: a word
+// already in the status then gets it from the check, or its next one would never open.
 export function passWordChecks(passed: readonly PassedCheck[]) {
   const nextStatuses = { ...statuses.get() };
   const nextDates = { ...allDates.get() };
@@ -297,8 +299,9 @@ export function passWordChecks(passed: readonly PassedCheck[]) {
   let changes = 0;
   const inOrder = [...passed].sort((a, b) => a.at - b.at);
   for (const { word, stage, startedAt, at } of inOrder) {
-    if (nextStatuses[word] !== checkedFrom[stage]) continue;
     if ((changed[word] ?? 0) > startedAt) continue;
+    const undated = nextStatuses[word] === stage && !nextDates[word]?.[stage];
+    if (nextStatuses[word] !== checkedFrom[stage] && !undated) continue;
     nextStatuses[word] = stage;
     nextDates[word] = { ...nextDates[word], [stage]: at };
     changes++;

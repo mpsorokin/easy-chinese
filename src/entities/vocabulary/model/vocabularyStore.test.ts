@@ -192,6 +192,36 @@ it('moves a word through the checks, each from the status before it', async () =
   expect(savedDates()).toEqual({});
 });
 
+it('gives a passed word the date that storage refused', async () => {
+  const word = '朋友';
+  const check = { word, stage: 'check1', startedAt: 19, at: 20 } as const;
+  const first = await load();
+  first.raiseWordStatuses(new Map([[word, { known: 5, knownSince: 5 }]]));
+  const setItem = localStorage.setItem.bind(localStorage);
+  const blocked = vi
+    .spyOn(Storage.prototype, 'setItem')
+    .mockImplementation((key, value) => {
+      if (key === 'hanzi:vocabularyDates') throw new Error('QuotaExceeded');
+      setItem(key, value);
+    });
+  first.passWordChecks([check]);
+  blocked.mockRestore();
+  expect(saved()).toEqual({ [word]: 'check1' });
+  expect(savedDates()).toEqual({ [word]: { known: 5 } });
+
+  // The next start reads the check from the progress again.
+  vi.resetModules();
+  const { passWordChecks, setWordStatus } = await load();
+  passWordChecks([check]);
+  expect(savedDates()).toEqual({ [word]: { known: 5, check1: 20 } });
+  passWordChecks([{ ...check, at: 30 }]); // a date it has stays
+  expect(savedDates()).toEqual({ [word]: { known: 5, check1: 20 } });
+
+  setWordStatus(word, 'learning');
+  passWordChecks([check]);
+  expect(savedDates()).toEqual({});
+});
+
 it('merges the dates of two devices, the earlier of each', async () => {
   const { mergeWordMarks, normalizeWordMarks } = await load();
   const here = {
