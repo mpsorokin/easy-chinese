@@ -46,14 +46,41 @@ const KEY =
 const mistakeKey = (source: string, item: string) =>
   `${source.split(':').slice(0, 2).join(':')}:${item}`;
 
-// The entries of one scope, or of all, with their words.
-function entriesOf(mistakes: Mistakes | undefined, scope?: string) {
-  return Object.entries(mistakes ?? {}).flatMap(([key, mistake]) => {
+type Entry = Mistake & { owner: string; item: string };
+type Index = { all: readonly Entry[]; byScope: ReadonlyMap<string, Entry[]> };
+
+// The entries of a list by scope. After every answer each lesson, story and check asks for its
+// own (app/earnedStatuses.ts), so the keys are read once per list: a change makes a new list
+// and never touches the old one.
+const indexes = new WeakMap<Mistakes, Index>();
+
+function indexOf(mistakes: Mistakes): Index {
+  const known = indexes.get(mistakes);
+  if (known) return known;
+  const all: Entry[] = [];
+  const byScope = new Map<string, Entry[]>();
+  for (const [key, mistake] of Object.entries(mistakes)) {
     const [, owner, item] = KEY.exec(key) ?? [];
-    return owner && item && (scope === undefined || owner === scope)
-      ? [{ owner, item, ...mistake }]
-      : [];
-  });
+    if (!owner || !item) continue;
+    const entry = { owner, item, ...mistake };
+    all.push(entry);
+    const own = byScope.get(owner);
+    if (own) own.push(entry);
+    else byScope.set(owner, [entry]);
+  }
+  const index = { all, byScope };
+  indexes.set(mistakes, index);
+  return index;
+}
+
+// The entries of one scope, or of all, with their words.
+function entriesOf(
+  mistakes: Mistakes | undefined,
+  scope?: string,
+): readonly Entry[] {
+  if (!mistakes) return [];
+  const { all, byScope } = indexOf(mistakes);
+  return scope === undefined ? all : (byScope.get(scope) ?? []);
 }
 
 // The words still to work through, the longest waiting first.

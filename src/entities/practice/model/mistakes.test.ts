@@ -58,6 +58,33 @@ it('lists the waiting words still in the lesson, the longest waiting first', () 
   ]);
 });
 
+it('reads the keys of a list once, however many scopes ask, and those of a new list again', () => {
+  let reads = 0;
+  const mistakes = new Proxy(
+    {
+      'class:1:好': { at: 5 },
+      'class:2:人': { at: 3 },
+      'story:my-day:谁': { at: 4, doneAt: 6 },
+    },
+    {
+      ownKeys: (target) => {
+        reads++;
+        return Reflect.ownKeys(target);
+      },
+    },
+  );
+  expect(pendingItems(mistakes, 'class:1')).toEqual(['好']);
+  expect(pendingItems(mistakes, 'class:2')).toEqual(['人']);
+  expect(pendingItems(mistakes, 'class:3')).toEqual([]);
+  expect(doneItems(mistakes, 'story:my-day')).toEqual(['谁']);
+  expect(pendingItems(mistakes)).toEqual(['人', '好']);
+  expect(reads).toBe(1);
+
+  const next = recordMistake(mistakes, 'class:1', '大', 7);
+  expect(pendingItems(next, 'class:1')).toEqual(['好', '大']);
+  expect(pendingItems(mistakes, 'class:1')).toEqual(['好']);
+});
+
 it('counts the waiting words of the classes, stories and radicals', () => {
   expect(
     mistakesByArea({
