@@ -1,0 +1,33 @@
+.app.grammar-round {
+  gap: 12px;
+  padding-block-start: 14px;
+}
+
+.grammar-round .quiz-head {
+  min-height: 52px;
+}
+
+.grammar-round .quiz-prompt {
+  min-height: clamp(120px, 32vw, 180px);
+}
+
+.grammar-round-name,
+.grammar-round-note {
+  margin: 0;
+  color: var(--quiz-muted);
+  font-size: 0.875rem;
+}
+
+.grammar-round-name {
+  font-weight: 650;
+}
+
+.grammar-round-note {
+  text-align: center;
+}
+
+/* The English is half of the question here: it tells what is missing. */
+.grammar-round .quiz-choice .quiz-prompt-hint {
+  color: var(--ink);
+  font-size: clamp(15px, 4vw, 18px);
+}

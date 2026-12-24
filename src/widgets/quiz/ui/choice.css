@@ -189,6 +189,10 @@ html:not([data-theme='dark']):has(.choice-page, .quiz-page .quiz-choice) {
   .quiz-prompt-word {
     font-size: clamp(32px, 10vw, 55px);
   }
+  .quiz-prompt-sentence {
+    font-size: clamp(26px, 7vw, 40px);
+    text-wrap: balance;
+  }
   .quiz-prompt-build .quiz-prompt-text {
     font: bold clamp(28px, 8vw, 42px)/1.15 var(--display);
     text-wrap: balance;

@@ -68,7 +68,7 @@ describe('wordQuiz', () => {
   it('mixes the kinds of question for longer words', () => {
     const kinds = new Set(
       wordQuiz(multi, pool, tiles, seeded(3)).map((q) =>
-        q.kind === 'choice' ? (q.mode ?? 'choice') : q.mode,
+        q.kind === 'choice' ? (q.mode ?? 'choice') : 'mode' in q && q.mode,
       ),
     );
     expect(kinds.size).toBeGreaterThan(3);

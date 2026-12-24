@@ -201,7 +201,7 @@ export function logActivity(
   return { ...p, daily: addDay(p.daily, at), history };
 }
 
-// One finished queue of the mistakes of a class, boss, story or radical, by its scope
+// One finished queue of the mistakes of a class, boss, story, grammar unit or radical, by its scope
 // ('class:3', see mistakes.ts). Only the attempt is kept: it is no exercise of the lesson, so
 // it has no best score and does not move the journey.
 export function recordMistakesTry(
@@ -210,7 +210,7 @@ export function recordMistakesTry(
   attempt: PracticeTry,
 ): Progress {
   const [kind = '', owner = ''] = scope.split(':');
-  return kind === 'class' || kind === 'story'
+  return kind === 'class' || kind === 'story' || kind === 'grammar'
     ? addTry(p, kind, mistakesKey(owner), attempt)
     : addTry(p, 'exercise', exerciseKey(scope, CLASS_MISTAKES), attempt);
 }

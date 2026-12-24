@@ -11,7 +11,19 @@ import {
   mergeRecords,
 } from '@/shared/lib/index.ts';
 
-export type QuizAnswer = { right: boolean; reveal: string; skipped?: true };
+export type QuizAnswer = {
+  right: boolean;
+  reveal: string;
+  skipped?: true;
+  given?: string; // what was typed
+  note?: string; // why the answer is right
+};
+
+// A typed answer checked but not left yet: the learner is comparing it with the model answer.
+export type QuizReview = {
+  given: string;
+  shown?: true; // asked to see the model answer instead of checking their own
+};
 
 type SavedQuiz = {
   questions: Question[];
@@ -19,6 +31,7 @@ type SavedQuiz = {
   at: number;
   roundId?: string;
   pendingReveal?: true;
+  review?: QuizReview; // of the question after the last answer
   elapsed?: number; // ms spent on the round so far; none in rounds saved before it existed
 };
 type SavedStory = { step: number; total: number; at: number };
@@ -42,7 +55,14 @@ const isAnswer = (x: unknown): x is QuizAnswer =>
   isRecord(x) &&
   typeof x.right === 'boolean' &&
   typeof x.reveal === 'string' &&
+  (x.given === undefined || typeof x.given === 'string') &&
+  (x.note === undefined || typeof x.note === 'string') &&
   (x.skipped === undefined || (x.skipped === true && !x.right));
+
+const isReview = (x: unknown): x is QuizReview =>
+  isRecord(x) &&
+  typeof x.given === 'string' &&
+  (x.shown === undefined || x.shown === true);
 
 function normalizeQuiz(raw: unknown, now: number): SavedQuiz | undefined {
   if (!isRecord(raw) || typeof raw.at !== 'number') return undefined;
@@ -63,6 +83,8 @@ function normalizeQuiz(raw: unknown, now: number): SavedQuiz | undefined {
     at: raw.at,
     ...(roundId && { roundId }),
     ...(pendingReveal && { pendingReveal }),
+    ...(isReview(raw.review) &&
+      questions[answers.length]?.kind === 'text' && { review: raw.review }),
     ...(isCount(raw.elapsed) && { elapsed: raw.elapsed }),
   };
   return isFresh(quiz, now) ? quiz : undefined;
@@ -162,7 +184,7 @@ export function useSavedStoryStep(key: string): number | undefined {
 export const loadQuiz = (key: string): SavedQuiz | undefined =>
   loadSessions().quiz[key];
 
-// Keep a round once it has an answer, through any pending skip feedback. A writing round
+// Keep a round once it has an answer, or one being reviewed, through any pending skip feedback. A writing round
 // is kept from the start, so its first word resumes in the same order.
 export function saveQuiz(
   key: string,
@@ -171,6 +193,7 @@ export function saveQuiz(
   roundId?: string,
   pendingReveal?: true,
   elapsed?: number,
+  review?: QuizReview,
 ): void {
   update((s) => {
     const quiz = { ...s.quiz };
@@ -179,6 +202,7 @@ export function saveQuiz(
       key.length <= MAX_KEY_LENGTH &&
       questions.length &&
       (answers.length > 0 ||
+        review ||
         (roundId && questions.some((q) => q.kind === 'write'))) &&
       (answers.length < questions.length || pendingReveal)
     )
@@ -188,6 +212,7 @@ export function saveQuiz(
         at: Date.now(),
         ...(roundId && { roundId }),
         ...(pendingReveal && { pendingReveal }),
+        ...(review && { review }),
         ...(elapsed !== undefined && { elapsed }),
       };
     return { ...s, quiz: latestQuizzes(quiz) };

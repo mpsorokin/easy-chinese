@@ -13,6 +13,7 @@ import {
   ACTIVITY_ID,
   CLASS_PRACTICE_KEY,
   DAY_KEY,
+  GRAMMAR_PRACTICE_KEY,
   JOURNEY_KEY,
   LESSON_KEY,
   RESULT_REF,
@@ -25,6 +26,7 @@ import {
 import {
   normalizeClassPracticeStats,
   normalizeExerciseStats,
+  normalizeGrammarPracticeStats,
   normalizeStoryPracticeStats,
 } from '@/entities/practice/model/practiceStats.ts';
 import {
@@ -148,12 +150,20 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     keyMatches(STORY_PRACTICE_KEY),
     stars,
   );
+  const grammarPractice = normalizeMap(
+    raw.grammarPractice,
+    keyMatches(GRAMMAR_PRACTICE_KEY),
+    stars,
+  );
   const mistakes = normalizeMistakes(raw.mistakes);
   const journey = normalizeJourney(raw.journey);
   const srs = normalizeSrs(raw.srs);
   const history = normalizeHistory(raw.history);
   const storyPracticeStats = normalizeStoryPracticeStats(
     raw.storyPracticeStats,
+  );
+  const grammarPracticeStats = normalizeGrammarPracticeStats(
+    raw.grammarPracticeStats,
   );
   const exerciseStats = normalizeExerciseStats(raw.exerciseStats);
   const copybook = normalizeCopybook(raw.copybook);
@@ -172,6 +182,8 @@ export function normalizeProgress(raw: unknown): Progress | undefined {
     ...(classPracticeStats ? { classPracticeStats } : {}),
     ...(storyPractice ? { storyPractice } : {}),
     ...(storyPracticeStats ? { storyPracticeStats } : {}),
+    ...(grammarPractice ? { grammarPractice } : {}),
+    ...(grammarPracticeStats ? { grammarPracticeStats } : {}),
     ...(exerciseStats ? { exerciseStats } : {}),
     ...(copybook ? { copybook } : {}),
     ...(journey ? { journey } : {}),

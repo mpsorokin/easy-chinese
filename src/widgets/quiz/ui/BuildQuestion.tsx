@@ -10,10 +10,12 @@ const BUILD_LABEL = {
   reading: t.quizReading,
   gap: t.quizGap,
   sentence: t.quizSentence,
+  order: t.quizOrder,
 } as const;
 
 const fills = (q: Question, picked: readonly number[]) =>
-  q.blanks.every((cell, j) => q.tiles[picked[j] ?? -1] === q.cells[cell]);
+  q.blanks.every((cell, j) => q.tiles[picked[j] ?? -1] === q.cells[cell]) ||
+  !!q.also?.includes(picked.map((k) => q.tiles[k]).join(''));
 
 export default function BuildQuestion({
   q,
@@ -33,6 +35,8 @@ export default function BuildQuestion({
   };
   useAutoplay(q.mode === 'listen' ? q.audio?.text : undefined);
   const pinyin = q.tileLang === 'pinyin';
+  // Tiles as wide as their text: syllables and whole words.
+  const wide = pinyin || q.mode === 'order';
   const tileLang = pinyin ? 'zh-Latn-pinyin' : 'zh-Hans';
   return (
     <>
@@ -48,7 +52,7 @@ export default function BuildQuestion({
       <div
         className={
           'quiz-built' +
-          (pinyin ? ' quiz-built-pinyin' : '') +
+          (wide ? ' quiz-built-pinyin' : '') +
           (done ? (fills(q, picked) ? ' right' : ' wrong') : '')
         }
       >
@@ -79,7 +83,7 @@ export default function BuildQuestion({
           {t.quizUndo}
         </button>
       </div>
-      <div className={pinyin ? 'quiz-tiles quiz-tiles-pinyin' : 'quiz-tiles'}>
+      <div className={wide ? 'quiz-tiles quiz-tiles-pinyin' : 'quiz-tiles'}>
         {q.tiles.map((c, k) => (
           <button
             key={k}

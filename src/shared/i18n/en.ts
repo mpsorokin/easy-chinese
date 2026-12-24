@@ -1,5 +1,5 @@
 // All user-facing strings (English). Keep UI text here rather than in components.
-import { plural } from '@/shared/lib/index.ts';
+import { chineseNumber as numeral, plural } from '@/shared/lib/index.ts';
 import type { CharEntry, Grade } from '@/shared/content/index.ts';
 import {
   CLASS_PRONUNCIATION,
@@ -12,19 +12,8 @@ type CourseExercise = `exercise${number}` | 'words';
 const exerciseNumber = (ex: `exercise${number}`) =>
   Number(ex.slice('exercise'.length));
 
-// A number written in Chinese characters, up to 99: 1 → 一, 12 → 十二, 27 → 二十七.
-const CN_DIGITS = '零一二三四五六七八九';
-const chineseNumber = (n: number): string => {
-  if (n < 10) return CN_DIGITS.charAt(n);
-  if (n >= 100) return String(n);
-  const tens = Math.floor(n / 10);
-  const ones = n % 10;
-  return (
-    (tens > 1 ? CN_DIGITS.charAt(tens) : '') +
-    '十' +
-    (ones ? CN_DIGITS.charAt(ones) : '')
-  );
-};
+// Past the numerals the app writes, plain digits.
+const chineseNumber = (n: number) => (n < 100 ? numeral(n) : String(n));
 
 const count = (n: number, one: string, many?: string) =>
   `${n} ${plural(n, one, many)}`;
@@ -78,6 +67,7 @@ export const t = {
   homeReadingHint: 'Stories & audio',
   homeVocabularyHint: 'Review words',
   homeRadicalsHint: 'Character parts',
+  homeGrammarHint: 'Rules & sentences',
   reminders: {
     title: 'Practice reminders',
     schedule: 'Every day · 08:00 and 20:00',
@@ -436,7 +426,12 @@ export const t = {
     reviewStart: 'Review now',
     openMistakes: 'Mistakes to review',
     mistakesEmpty: 'No mistakes waiting for review.',
-    mistakeAreas: { class: 'Classes', story: 'Stories', radical: 'Radicals' },
+    mistakeAreas: {
+      class: 'Classes',
+      story: 'Stories',
+      radical: 'Radicals',
+      grammar: 'Grammar',
+    },
     lessons: 'Lessons',
     lessonsDone: (done: number, total: number) => `${done} / ${total} steps`,
     lessonPending: (n: number) => `${n} to review`,
@@ -468,6 +463,190 @@ export const t = {
     level: (id: string) => `HSK ${id}`,
     coverage: (found: number, total: number, id: string) =>
       `${found} of ${total} HSK ${id} words`,
+  },
+  // The grammar course (pages/grammar).
+  grammar: {
+    title: 'Grammar',
+    heading: 'Grammar in Use',
+    about:
+      'Short rules, whole phrases and many small exercises, from your first sentence to a text of your own.',
+    chapterN: (n: number) => `Chapter ${n}`,
+    unitN: (n: number) => `Unit ${n}`,
+    soon: 'Coming later',
+    unitsReady: (n: number, total: number) =>
+      `${n} of ${count(total, 'unit')} ready`,
+    ask: {
+      choose: 'Choose the right answer',
+      phrase: 'Choose the phrase',
+      type: 'Write in Chinese',
+      change: 'Change the sentence',
+      missing: 'Choose the missing word',
+      dictation: 'Listen and write',
+      time: 'Choose the time',
+    },
+    sessions: {
+      words: { title: 'Time words', hint: 'Know them first' },
+      phrases: { title: 'Phrases', hint: 'Verb and object together' },
+      partners: { title: 'Word partners', hint: 'What goes together' },
+      clock: { title: 'Clock time', hint: 'Read and hear it' },
+      spot: { title: 'Spot it', hint: 'Find the right pattern' },
+      swap: { title: 'Swap', hint: 'Change one piece' },
+      order: { title: 'Word order', hint: 'Build it from words' },
+      grow: { title: 'Grow', hint: 'Add one more time' },
+      change: { title: 'Fix & change', hint: 'Correct and transform' },
+      translate: { title: 'Translate', hint: 'English to Chinese' },
+      micro: { title: 'Your sentences', hint: 'Say it about yourself' },
+      mixed: { title: 'Mixed review', hint: 'Everything at once' },
+      boss: { title: 'Unit boss', hint: 'No hints, answers at the end' },
+    },
+    // What the parts of a round differ in.
+    partHints: {
+      words: ['Choose the word', 'Hear the word', 'Fill in the sentence'],
+      phrases: ['Choose the phrase', 'Write the phrase', 'Listen and write'],
+    },
+    session: (title: string, part: number, parts: number) =>
+      parts > 1 ? `${title} · ${part}` : title,
+    reference: 'Reference',
+    referenceHint: 'Rules with examples and typical mistakes',
+    words: 'Words & phrases',
+    wordsHint: (words: number, phrases: number) =>
+      `${count(words, 'word')}, ${count(phrases, 'phrase')} and flashcards`,
+    alwaysOpen: 'Learn',
+    practice: 'Practise',
+    apply: 'Use it',
+    continue: 'Continue',
+    start: 'Start',
+    allDone: 'Unit complete',
+    allDoneHint: 'Repeat any round to raise its stars.',
+    locked: 'The exercises open when',
+    gatePrevious: (n: number) => `you pass the boss of Unit ${n}`,
+    gateKnown: (known: number, needed: number) =>
+      `you know ${needed} words in My Vocabulary (now ${known})`,
+    gateWords: (stars: number) =>
+      `you get ${stars}+ stars in the round “Time words · 1”`,
+    openVocabulary: 'My Vocabulary',
+    bossRule: (stars: number) =>
+      `Opens with ${stars}+ stars in every round and a text handed in`,
+    bossRounds: (passed: number, total: number) =>
+      `Rounds: ${passed} of ${total}`,
+    bossText: (written: boolean) =>
+      written ? 'Text handed in' : 'No text handed in yet',
+    bossIntro: 'No hints. You see your answers after the last question.',
+    backToUnit: 'Back to unit',
+    // Reference
+    contents: 'On this page',
+    pattern: 'Pattern',
+    examples: 'Examples',
+    commonMistakes: 'Common mistakes',
+    wrong: 'Wrong',
+    right: 'Right',
+    note: 'Good to know',
+    related: 'See also',
+    dayTitle: 'The day in Chinese',
+    dayHint: 'Hours from midnight to midnight; the borders are not exact.',
+    hour: (h: number) => String(h),
+    spanLabel: (from: number, to: number) => {
+      const at = (h: number) =>
+        `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+      return `${at(from)}–${at(to)}`;
+    },
+    listen: (text: string) => `Listen: ${text}`,
+    // Words
+    toUse: 'Words to use',
+    toRecognize: 'Words to recognize',
+    toRecognizeHint:
+      'Know them when you see them; you will not have to write them.',
+    phraseBank: 'Phrases',
+    phraseBankHint: 'Learn each as one piece.',
+    cardsWords: 'Word cards',
+    cardsPhrases: 'Phrase cards',
+    // Mistakes
+    mistakesTitle: 'Your mistakes',
+    mistakesHint: 'An item leaves the list once you answer it right.',
+    weakRules: 'Rules to look at again',
+    // Writing
+    writing: 'Write a text',
+    writingHint: (n: number) =>
+      `${count(n, 'sentence')} of your own, assessed by AI`,
+    writingPassed: 'Passed',
+    writingPending: 'Waiting for assessment',
+    writingNotPassed: 'Not passed yet',
+    task: 'Your task',
+    requirements: 'What to include',
+    starters: 'Ways to begin',
+    addStarter: (text: string) => `Add “${text}”`,
+    bank: 'Phrases to use',
+    text: 'Your text',
+    textPlaceholder: 'Write in Chinese…',
+    sentences: (n: number, min: number) => `${n} of ${count(min, 'sentence')}`,
+    sentencesIgnored: 'Repeated sentences and single words are not counted.',
+    submit: 'Submit',
+    submitHint:
+      'A text cannot be changed after that. You can always write a new version.',
+    draftSaved: 'The draft is kept on this device.',
+    submitFailed:
+      'Could not save the text. Free some browser storage and try again.',
+    revising: 'You are writing a corrected version.',
+    past: 'Your texts',
+    revision: 'Corrected version',
+    submitted: (date: string) => `Handed in ${date}`,
+    // Assessment
+    assess: 'Get it assessed',
+    assessAgain: 'Assess again',
+    stepCopy: 'Copy the task with your text',
+    stepCopyHint:
+      'It holds everything the AI needs: the rules, the scale and the format.',
+    copyAll: 'Copy all',
+    copied: 'Copied. Paste it into any AI chat.',
+    copyFailed:
+      'The browser did not allow copying. Select the text below and copy it.',
+    showPrompt: 'Show the text',
+    stepPaste: 'Paste the answer of the AI',
+    stepPasteHint:
+      'Copy its whole answer; anything around the JSON is ignored.',
+    pasteLabel: 'Answer of the AI',
+    pastePlaceholder: '{ "format": "easy-chinese-writing-v1", … }',
+    save: 'Save the result',
+    problems: {
+      json: 'There is no valid JSON in this answer. Copy the whole answer, or ask the AI to send only the JSON again.',
+      format:
+        'This is not an answer to the copied task: its “format” is different.',
+      submission:
+        'This result belongs to another text. Copy the task of this text and try again.',
+      errors:
+        'The list “errors” is missing or has an entry without a fragment or an explanation.',
+      correctedText: 'The corrected text is missing.',
+      scores: (names: readonly string[]) =>
+        `These scores are missing or are not whole numbers from 0 to 5: ${names.join(', ')}.`,
+    },
+    notSaved: 'Nothing was saved.',
+    saveFailed:
+      'Could not save the result. Free some browser storage and try again.',
+    criteria: {
+      task: 'Task',
+      grammar: 'Grammar',
+      wordOrder: 'Word order',
+      vocabulary: 'Vocabulary',
+      coherence: 'Coherence',
+    },
+    total: (n: number, max: number) => `${n} / ${max}`,
+    passed: 'Passed',
+    notPassed: 'Not passed yet',
+    passRule: (total: number, each: number) =>
+      `To pass: ${total} points or more, and at least ${each} in every line.`,
+    marked: 'Your text with the mistakes marked',
+    original: 'Your text',
+    corrections: 'Corrections',
+    noErrors: 'No mistakes found.',
+    corrected: 'Corrected text',
+    nothing: '(nothing)',
+    review: 'Look again at',
+    rewrite: 'Write a corrected version',
+    replaceDraft:
+      'You have an unfinished draft. Replace it with this text to correct?',
+    replaceDraftYes: 'Replace',
+    otherAssessments: 'Earlier assessments',
+    pendingTitle: 'Handed in',
   },
   // Progress and medals of lessons and radicals (widgets/medals).
   medals: {
@@ -784,6 +963,19 @@ export const t = {
   quizResetConfirm:
     'Start this lesson over? Your answers in this round will be lost.',
   quizSentence: 'Build the sentence',
+  quizOrder: 'Put the words in order',
+  quizText: {
+    input: 'Your answer in Chinese',
+    placeholder: 'Type in Chinese',
+    check: 'Check',
+    clue: 'Hint',
+    show: 'Show answer',
+    skip: 'Skip',
+    order: 'The right characters, but in another order',
+    different: 'Compare with the model answer',
+    alsoRight: 'My answer is also right',
+    given: 'You wrote:',
+  },
 
   // Journey map (widgets/journey)
   tabJourney: 'Journey',

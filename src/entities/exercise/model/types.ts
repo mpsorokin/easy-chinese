@@ -63,15 +63,19 @@ export type Rng = () => number;
 // would give the answer away (the reading in the pinyin quiz, the word to build).
 export type Audio = { text: string; afterAnswer?: boolean };
 
+// Why the answer is right, shown once it is given.
+type Explained = { explanation?: string };
+
 // One multiple-choice question: `prompt` is shown big (a character or word), `hint` under it.
 // Options are shown as text; for 'build' questions they are characters to tap in order.
 // Modes: 'show' shows the prompt (default); 'listen' hides it when audio is available;
 // 'listenOnly' requires playback before choosing and hides the prompt until answered.
 // optionAudio supplies the speech text for each option at the same index.
-export type ChoiceQuestion = {
+export type ChoiceQuestion = Explained & {
   kind: 'choice';
   mode?: 'show' | 'listen' | 'listenOnly' | 'toWord';
   optionLang?: 'zh' | 'pinyin';
+  label?: string; // what to do, when the mode's own label does not fit
   prompt: string;
   hint?: string;
   options: string[];
@@ -80,7 +84,8 @@ export type ChoiceQuestion = {
   // Shown after answering: the full entry, so a wrong answer still teaches.
   reveal: string;
   audio?: Audio;
-  // The character or word the question checks (spaced repetition keys on it).
+  // The character or word the question checks (spaced repetition keys on it), or the id of
+  // a grammar exercise.
   item?: string;
 };
 
@@ -90,9 +95,10 @@ export type ChoiceQuestion = {
 //  reading — the word is given, tap its syllables in order (tone practice);
 //  gap     — pick the word's characters from 5–7 tiles, all slots empty;
 //  sentence — a short line of a lesson dialogue from its translation.
-type BuildMode = 'build' | 'listen' | 'reading' | 'gap' | 'sentence';
+//  order   — the words of a sentence, each on a tile of its own, from its translation.
+type BuildMode = 'build' | 'listen' | 'reading' | 'gap' | 'sentence' | 'order';
 
-export type BuildQuestion = {
+export type BuildQuestion = Explained & {
   kind: 'build';
   mode: BuildMode;
   prompt: string; // the meaning, or the word itself for 'reading'
@@ -101,6 +107,8 @@ export type BuildQuestion = {
   blanks: number[]; // indexes of the cells to fill, in order; the rest are shown
   tiles: string[]; // the missing cells plus distractors, shuffled
   tileLang: 'zh' | 'pinyin';
+  // Other right answers, written together: a word order that says the same.
+  also?: string[];
   reveal: string;
   audio?: Audio;
   item?: string;
@@ -121,6 +129,27 @@ export type WriteQuestion = {
   item?: string;
 };
 
-export type Question = ChoiceQuestion | BuildQuestion | WriteQuestion;
+// Type the answer in Chinese (textAnswer.ts checks it).
+export type TextQuestion = Explained & {
+  kind: 'text';
+  label: string; // what to do: "Translate into Chinese"
+  prompt: string; // the English sentence, or what to change in `source`
+  source?: string; // the Chinese sentence to work on
+  listen?: true; // dictation: the prompt is Chinese and only heard until answered
+  answer: string; // the model answer
+  accept: string[]; // patterns of every other right answer
+  // Digits are not read as Chinese numerals: writing the numeral is the point.
+  exact?: true;
+  clue?: string; // shown on request
+  reveal: string;
+  audio?: Audio;
+  item?: string;
+};
+
+export type Question =
+  | ChoiceQuestion
+  | BuildQuestion
+  | WriteQuestion
+  | TextQuestion;
 
 export const OPTIONS = 4;

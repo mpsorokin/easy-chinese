@@ -31,6 +31,7 @@ export default function ChoiceQuestion({
   const stopOption = useRef<(() => void) | undefined>(undefined);
   const mode = q.mode ?? 'show';
   const audioOnly = mode === 'listenOnly';
+  const listenLabel = q.label ?? t.quizChooseEnglish;
   const singleChars =
     q.optionLang === 'zh' &&
     q.options.every((option) => [...option].length === 1);
@@ -67,7 +68,7 @@ export default function ChoiceQuestion({
               heard={heard || answered}
               onPlayed={() => setHeard(true)}
             />
-            <p className="quiz-listening-instruction">{t.quizChooseEnglish}</p>
+            <p className="quiz-listening-instruction">{listenLabel}</p>
           </>
         ) : (
           <Prompt
@@ -75,9 +76,10 @@ export default function ChoiceQuestion({
             hint={q.hint}
             small={mode === 'toWord'}
             label={
-              mode === 'toWord' && singleChars
+              q.label ??
+              (mode === 'toWord' && singleChars
                 ? t.quizToChar
-                : CHOICE_LABEL[mode]
+                : CHOICE_LABEL[mode])
             }
             audio={q.audio}
             answered={answered}
@@ -90,7 +92,7 @@ export default function ChoiceQuestion({
           singleChars ? 'quiz-options quiz-characters' : 'quiz-options'
         }
         role={audioOnly ? 'group' : undefined}
-        aria-label={audioOnly ? t.quizChooseEnglish : undefined}
+        aria-label={audioOnly ? listenLabel : undefined}
       >
         {q.options.map((option, k) => {
           const right = answered && k === q.answer;

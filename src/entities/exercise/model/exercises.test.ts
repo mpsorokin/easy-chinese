@@ -221,7 +221,8 @@ describe('wordQuiz', () => {
       const qs = wordQuiz(words, HSK1_LEVEL.words, known, seeded(seed));
       expect(qs).toHaveLength(words.length);
       for (const q of qs) {
-        if (q.kind === 'write') throw new Error('no writing in the word quiz');
+        if (q.kind === 'write' || q.kind === 'text')
+          throw new Error('no writing in the word quiz');
         if (q.kind === 'choice') {
           modes.add(q.mode ?? 'show');
           checkChoice(q);

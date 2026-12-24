@@ -15,9 +15,11 @@ import {
   type Grade,
   type RoundResult,
   type QuizAnswer,
+  type QuizReview,
 } from '@/entities/practice/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
+import TextQuestion from '@/widgets/quiz/ui/TextQuestion.tsx';
 import ChoiceQuestion from '@/widgets/quiz/ui/ChoiceQuestion.tsx';
 import BuildQuestion from '@/widgets/quiz/ui/BuildQuestion.tsx';
 import '@/shared/ui/quiz.css';
@@ -43,11 +45,14 @@ export default function QuizRunner({
   roundId,
   initialAnswers = [],
   pendingReveal,
+  review,
+  onReview,
   onProgress,
   onFinish,
   onAnswer,
   manualNext = false,
   canAddToMistakes = false,
+  exam = false,
   onRevealComplete,
   onComplete,
 }: {
@@ -56,6 +61,9 @@ export default function QuizRunner({
   roundId?: string;
   initialAnswers?: Answer[];
   pendingReveal?: true;
+  // A typed answer being compared with the model one when the page was left.
+  review?: QuizReview;
+  onReview?: (review: QuizReview) => void;
   onProgress?: (answers: Answer[]) => void;
   onFinish?: (grade: Grade, stars: number, result: RoundResult) => void;
   onAnswer?: (
@@ -65,12 +73,15 @@ export default function QuizRunner({
   ) => void;
   manualNext?: boolean;
   canAddToMistakes?: boolean;
+  // No hints and no word on the answers until the end.
+  exam?: boolean;
   onRevealComplete?: (answers: Answer[]) => void;
   // Called once past the last question. The parent may
   // insert questions after the current one from onAnswer (a retry): answers stay aligned.
   onComplete?: () => void;
 }) {
   const [i, setI] = useState(initialAnswers.length - (pendingReveal ? 1 : 0));
+  const [first] = useState(i); // where the round was opened: `review` is of that question
   const submitted = useRef(initialAnswers.length);
   const advanced = useRef(-1);
   const [answers, setAnswers] = useState<Answer[]>(initialAnswers);
@@ -78,7 +89,11 @@ export default function QuizRunner({
   const answered = answers.length > i;
   const current = answers[i];
 
-  const answer = (right: boolean, skipped?: true) => {
+  // `next`: the answer needs no feedback here.
+  const answer = (
+    right: boolean,
+    { skipped, given, next: move }: Partial<Answer> & { next?: true } = {},
+  ) => {
     if (!q || submitted.current > i) return;
     submitted.current = i + 1;
     const next: Answer[] = [
@@ -87,6 +102,8 @@ export default function QuizRunner({
         right,
         reveal: q.reveal,
         ...(skipped && { skipped }),
+        ...(given && { given }),
+        ...('explanation' in q && q.explanation && { note: q.explanation }),
       },
     ];
     setAnswers(next);
@@ -100,7 +117,7 @@ export default function QuizRunner({
       });
     }
     // A write question has its own Next button: skip the feedback row.
-    if (q.kind === 'write') setI(next.length);
+    if (q.kind === 'write' || exam || move) setI(next.length);
   };
   const goNext = useCallback(() => {
     if (advanced.current >= i) return;
@@ -153,9 +170,26 @@ export default function QuizRunner({
       </div>
 
       {q.kind === 'choice' ? (
-        <ChoiceQuestion key={i} q={q} answered={answered} onAnswer={answer} />
+        <ChoiceQuestion
+          key={i}
+          q={q}
+          answered={answered}
+          onAnswer={(right) => answer(right)}
+        />
       ) : q.kind === 'build' ? (
-        <BuildQuestion key={i} q={q} onAnswer={answer} />
+        <BuildQuestion key={i} q={q} onAnswer={(right) => answer(right)} />
+      ) : q.kind === 'text' ? (
+        <TextQuestion
+          key={i}
+          q={q}
+          answered={answered}
+          exam={exam}
+          review={i === first && !answered ? review : undefined}
+          onReview={onReview}
+          onAnswer={(right, given, next) =>
+            answer(right, { given, ...(next && { next }) })
+          }
+        />
       ) : (
         <Suspense fallback={null}>
           <WriteWordQuestion
@@ -163,7 +197,7 @@ export default function QuizRunner({
             q={q}
             round={roundId ? `${roundId}:${i}` : undefined}
             mode={q.mode}
-            onAnswer={answer}
+            onAnswer={(right) => answer(right)}
           />
         </Suspense>
       )}
@@ -175,7 +209,7 @@ export default function QuizRunner({
           <button
             type="button"
             className="btn quiz-add-mistakes"
-            onClick={() => answer(false, true)}
+            onClick={() => answer(false, { skipped: true })}
           >
             <WriteIcon name="bookmark-plus" />
             {t.classAddToMistakes}
@@ -215,12 +249,18 @@ export default function QuizRunner({
             ) : (
               <span>{current.reveal}</span>
             )}
+            {current.note && <span className="quiz-note">{current.note}</span>}
           </>
         )}
       </div>
 
       {current && (manualNext || !current.right) && (
-        <button className="btn primary" onClick={goNext}>
+        <button
+          className="btn primary"
+          // Enter checks a typed answer, then moves on.
+          autoFocus={q.kind === 'text'}
+          onClick={goNext}
+        >
           {t.nextArrow}
         </button>
       )}

@@ -20,6 +20,8 @@ export const STORAGE_KEYS = [
   'vocabulary', // entities/vocabulary
   'vocabularyTimes', // entities/vocabulary: when each status was last changed
   'wordWriting', // entities/word-writing
+  'grammarWritings', // entities/grammar: texts handed in and their assessments
+  'grammarDrafts', // entities/grammar: texts not handed in yet
   'installCardDismissed', // features/install-app
   'sync', // features/account: what the account already has
   'printOptions', // pages/hsk-level

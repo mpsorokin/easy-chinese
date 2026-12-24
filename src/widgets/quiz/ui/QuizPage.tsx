@@ -6,9 +6,11 @@ import {
   loadQuiz,
   saveQuiz,
   newRoundId,
+  saveMistakes,
   saveQuizAnswer,
   type Grade,
   type QuizAnswer,
+  type QuizReview,
   type RoundResult,
 } from '@/entities/practice/index.ts';
 import { type Question } from '@/entities/exercise/index.ts';
@@ -25,6 +27,7 @@ const startRound = (build: () => Question[]) => ({
   answers: [] as QuizAnswer[],
   roundId: newRoundId(),
   pendingReveal: undefined as true | undefined,
+  review: undefined as QuizReview | undefined,
   // Time spent before this page was opened, in ms (see useRoundClock).
   elapsed: 0 as number | undefined,
 });
@@ -43,6 +46,7 @@ const saveRound = (
     round.roundId,
     round.pendingReveal,
     elapsed,
+    round.review,
   );
 
 // Give this page a key that changes with the exercise so that route changes start a new round.
@@ -64,6 +68,9 @@ export default function QuizPage({
   manualNext,
   trackActivity = true,
   mistakes = false,
+  exam,
+  onAnswer,
+  resultActions,
 }: {
   session: string;
   title: ReactNode;
@@ -82,8 +89,13 @@ export default function QuizPage({
   backLabel?: string;
   manualNext?: boolean;
   trackActivity?: boolean | 'daily';
-  // Class lesson rounds only: record mistakes under `session` and offer Add to Mistakes.
+  // Record mistakes under `session` and offer Add to Mistakes.
   mistakes?: boolean;
+  // No hints and no word on the answers until the end, nor Add to Mistakes.
+  exam?: boolean;
+  onAnswer?: (question: Question, right: boolean) => void;
+  // More to do from the result screen.
+  resultActions?: ReactNode;
 }) {
   const navigate = useNavigate();
   const [round, setRound] = useState((): Round => {
@@ -93,10 +105,11 @@ export default function QuizPage({
       ...saved,
       roundId: saved.roundId ?? newRoundId(),
       pendingReveal: saved.pendingReveal,
+      review: saved.review,
       elapsed: saved.elapsed,
     };
   });
-  const { questions, roundId, answers, pendingReveal } = round;
+  const { questions, roundId, answers, pendingReveal, review } = round;
   const [complete, setComplete] = useState(false);
   const [seconds, setSeconds] = useState(() =>
     round.elapsed === undefined ? undefined : Math.round(round.elapsed / 1000),
@@ -147,6 +160,7 @@ export default function QuizPage({
         <button type="button" className="result-action" onClick={restart}>
           <WriteIcon name="restart" /> {t.round.retry}
         </button>
+        {resultActions}
       </QuizResult>
     );
   const choiceRound = questions.every((question) => question.kind === 'choice');
@@ -195,14 +209,27 @@ export default function QuizPage({
         questions={questions}
         initialAnswers={answers}
         pendingReveal={pendingReveal}
+        review={review}
+        onReview={(next) => {
+          const updated = { ...round, review: next };
+          persist(updated);
+          setRound(updated);
+        }}
         onProgress={(next) => {
           const updated = {
             ...round,
             answers: next,
             pendingReveal: next.at(-1)?.skipped,
+            review: undefined,
           };
           persist(updated);
           setRound(updated);
+          // An exam does not tell its mistakes, on the list neither, before it is over.
+          if (exam && mistakes && next.length === questions.length)
+            saveMistakes(
+              session,
+              questions.filter((_, k) => !next[k]?.right),
+            );
         }}
         onRevealComplete={(next) => {
           const updated = { ...round, answers: next, pendingReveal: undefined };
@@ -219,17 +246,19 @@ export default function QuizPage({
           });
           announceFinished('round');
         }}
-        onAnswer={(question, outcome) =>
+        onAnswer={(question, outcome) => {
           saveQuizAnswer(
             question,
-            mistakes ? session : undefined,
+            mistakes && !exam ? session : undefined,
             outcome,
             trackActivity,
-          )
-        }
+          );
+          onAnswer?.(question, outcome === 'right');
+        }}
         onComplete={() => setComplete(true)}
         manualNext={manualNext}
-        canAddToMistakes={mistakes}
+        canAddToMistakes={mistakes && !exam}
+        exam={exam}
       />
     </main>
   );

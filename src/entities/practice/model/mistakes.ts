@@ -1,5 +1,6 @@
 // The words missed in the rounds of a class, a story or a radical: one entry per word, kept
-// under '<scope>:<word>' ('class:5:做'). Why or how it was missed is not kept. A word leaves
+// under '<scope>:<word>' ('class:5:做'). A grammar unit keeps its exercises the same way, by id
+// ('grammar:unit-1:swap-3'). Why or how it was missed is not kept. A word leaves
 // the list once it has passed every type of exercise (pages/mistakes).
 import { isRecord, isTime, mergeRecords } from '@/shared/lib/index.ts';
 
@@ -19,6 +20,7 @@ export const classMistakeSource = (lesson: number | string) =>
 export const isClassSource = (source: string) =>
   source.startsWith(classMistakeSource(''));
 export const storyMistakeSource = (story: string) => `story:${story}`;
+export const grammarMistakeSource = (unit: string) => `grammar:${unit}`;
 // The same as entities/radical's radicalKey: radical quiz rounds are kept under it.
 export const radicalMistakeSource = (radical: string) => `radical:${radical}`;
 
@@ -35,7 +37,7 @@ export const mistakesSessions = <T>(quiz: Record<string, T>, scope: string) =>
   );
 
 const KEY =
-  /^((?:class:(?:boss-)?\d+|story:[a-z\d-]+|radical:[a-z\d-]+)):(\p{Script=Han}+(?:、\p{Script=Han}+)*)$/u;
+  /^((?:class:(?:boss-)?\d+|story:[a-z\d-]+|radical:[a-z\d-]+|grammar:unit-\d+)):(\p{Script=Han}+(?:、\p{Script=Han}+)*|[a-z]+-\d+)$/u;
 
 const mistakeKey = (source: string, item: string) =>
   `${source.split(':').slice(0, 2).join(':')}:${item}`;
@@ -214,9 +216,9 @@ export function legacyClassMistakes(raw: unknown): Mistakes {
   );
 }
 
-export type MistakeArea = 'class' | 'story' | 'radical';
+export type MistakeArea = 'class' | 'story' | 'radical' | 'grammar';
 
-// How many words wait in the classes, the stories and the radicals, the most first.
+// How many words (in grammar, exercises) wait in each area, the most first.
 export function mistakesByArea(mistakes: Mistakes | undefined) {
   const counts = new Map<MistakeArea, number>();
   for (const { owner, doneAt } of entriesOf(mistakes)) {

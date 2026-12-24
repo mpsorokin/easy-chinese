@@ -12,6 +12,7 @@ import {
   type Progress,
   type Sessions,
 } from '@/entities/practice/index.ts';
+import { GRAMMAR_UNITS } from '@/entities/grammar/index.ts';
 import { readingStories } from '@/entities/story/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import { lessonUnit } from '@/features/journey/index.ts';
@@ -138,6 +139,15 @@ describe('earnedStatuses', () => {
     const result = earned(p);
     expect(result.get(first)).toEqual({ learning: 15, known: 20 });
     expect(result.get(second)).toEqual({ learning: 15 });
+  });
+
+  it('takes the words of a grammar unit as learning after their round', () => {
+    const { id, words } = GRAMMAR_UNITS[0]!;
+    const result = earned({
+      grammarPracticeStats: { [practiceKey(id, 'words', 1)]: round(100) },
+    });
+    expect(result.size).toBe(words.length);
+    for (const { w } of words) expect(result.get(w)).toEqual({ learning: 100 });
   });
 
   it('takes a word that passed every review box as known', () => {

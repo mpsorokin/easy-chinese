@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { loadQuiz, onFinished, saveQuiz } from '@/entities/practice/index.ts';
+import {
+  getProgress,
+  loadQuiz,
+  onFinished,
+  saveQuiz,
+} from '@/entities/practice/index.ts';
 import type { Question } from '@/entities/exercise/model/exercises.ts';
 import { t } from '@/shared/i18n/en.ts';
 import QuizPage from '@/widgets/quiz/ui/QuizPage.tsx';
@@ -186,4 +191,37 @@ it('waits for feedback, lists missed answers, retries and exits', () => {
   expect(document.querySelector('summary')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: t.quizToLesson }));
   expect(screen.getByText('home')).toBeTruthy();
+});
+
+it('puts the mistakes of an exam on the list only at its end', () => {
+  const items = ['spot-1', 'spot-2', 'spot-3'];
+  renderRoute(
+    [
+      {
+        path: '/quiz',
+        element: (
+          <QuizPage
+            session="grammar:unit-1:boss:1"
+            title="Boss"
+            back="/"
+            build={() => items.map((item) => ({ ...choice(item), item }))}
+            mistakes
+            exam
+          />
+        ),
+      },
+      { path: '/', element: <p>home</p> },
+    ],
+    '/quiz',
+  );
+  const pick = (name: string) =>
+    fireEvent.click(screen.getByRole('button', { name }));
+  pick('two');
+  pick('one');
+  expect(getProgress().mistakes ?? {}).toEqual({});
+  pick('three');
+  expect(Object.keys(getProgress().mistakes ?? {})).toEqual([
+    'grammar:unit-1:spot-1',
+    'grammar:unit-1:spot-3',
+  ]);
 });

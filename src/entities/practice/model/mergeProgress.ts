@@ -83,6 +83,15 @@ export function mergeProgress(here: Progress, other: Progress): Progress {
       current.storyPracticeStats,
       incoming.storyPracticeStats,
     ),
+    grammarPractice: mergeRecords(
+      current.grammarPractice,
+      incoming.grammarPractice,
+      Math.max,
+    ),
+    grammarPracticeStats: mergePracticeStats(
+      current.grammarPracticeStats,
+      incoming.grammarPracticeStats,
+    ),
     exerciseStats: mergePracticeStats(
       current.exerciseStats,
       incoming.exerciseStats,

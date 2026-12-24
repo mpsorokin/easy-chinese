@@ -15,6 +15,7 @@ import {
   RADICAL_EXERCISES,
   type ExerciseId,
 } from '@/entities/exercise/index.ts';
+import { GRAMMAR_UNITS } from '@/entities/grammar/index.ts';
 import {
   HSK1_LEVEL,
   lessonChars,
@@ -176,6 +177,13 @@ export function earnedStatuses(
         if (!waiting.has(w)) earn('known', w, done);
       }
     });
+  }
+
+  // A grammar unit teaches its words only as far as Learning: its rounds test the grammar.
+  for (const { id, words } of GRAMMAR_UNITS) {
+    const at =
+      p.grammarPracticeStats?.[practiceKey(id, 'words', 1)]?.tries.at(-1)?.at;
+    for (const { w } of words) earn('learning', w, at);
   }
 
   for (const radical of RADICALS) {

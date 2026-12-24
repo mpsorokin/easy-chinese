@@ -1,0 +1,50 @@
+# Grammar
+
+The course (`/grammar`, from Home) lists 20 units in four chapters. A unit without content yet
+is marked **Coming later** and does not open. Unit 1, *Talking About Time*, is the first.
+
+## Work through a unit
+
+1. A unit (`/grammar/{unit}`) always offers its **Reference**
+   (`/grammar/{unit}/reference`; `#{rule}` opens at a rule; a tap on a
+   Chinese word opens its card, as in the stories), its **Words & phrases**
+   (`/grammar/{unit}/words`; its words open their cards too). On both pages **Pinyin** and **English**
+   show what is hidden at first. Then there are flashcards (`/grammar/{unit}/cards/{1|2}`, no score) and the
+   rounds on them: **Time words** (choose, hear, fill in a sentence), **Phrases** (choose,
+   write, dictation), **Word partners** and **Clock time**.
+2. The exercises open when the boss of the unit before is passed (4+ stars), enough words are
+   **Known** in My Vocabulary (20 for Unit 1) and the first round over the unit's words has 3+
+   stars. The page lists what is missing. The limits are in
+   [curriculum.ts](../../src/entities/grammar/model/curriculum.ts).
+3. A round (`/grammar/{unit}/practice/{session}/{part}`) asks to choose, to order words or to
+   type Chinese. Spaces, punctuation and other usual ways to say the same do not matter. An
+   answer the app does not know is shown next to the model answer; **My answer is also right**
+   counts it as right, unless **Show answer** was used. Leaving a round keeps its answers for
+   14 days, an open comparison with the model answer included.
+4. A wrong or skipped item goes to the unit's **Mistakes**
+   (`/grammar/{unit}/practice/mistakes`) and leaves them once answered right. The unit names the
+   rules behind them. Finishing the round over the words moves them to **Learning**, never to
+   **Known**.
+5. The **Unit boss** opens with 3+ stars in every round and a text handed in. It gives no hints
+   and shows the answers, and puts the missed ones on the Mistakes, only at the end. Every round and the boss with 4+ stars give gold; a
+   text that has passed its assessment as well, platinum.
+
+## Write a text and have it assessed
+
+1. **Write a text** (`/grammar/{unit}/writing`) keeps a draft on the device. Repeated sentences
+   and ones shorter than three characters do not count. **Submit** hands
+   it in: the text does not change any more and waits for its assessment.
+2. On its page (`/grammar/{unit}/writing/{text}`), **Copy all** copies the task, the rules, the
+   scale, the text and the format of the answer. Paste it into any AI chat, copy the whole
+   answer and paste it under step 2. The app itself sends nothing to an AI.
+3. The app checks the answer: the text it belongs to, five scores from 0 to 5, the list of
+   errors. It says what is wrong and saves nothing then. It counts the total itself: 15 of 25
+   and at least 2 in every line is a pass.
+4. The result shows the scores, the text with the mistakes marked, the corrections and the
+   corrected text. **Assess again** adds an assessment, the latest one counts. **Write a
+   corrected version** starts a new text; the first one stays.
+
+Rounds, mistakes and texts sync with the account and are part of the progress backup. Drafts
+and unfinished rounds stay on the device.
+
+Check the [grammar tests](../../e2e/grammar.spec.ts) when updating these flows.

@@ -230,3 +230,24 @@ export const isChoiceMode = (value: unknown): value is ChoiceMode =>
 
 // Rounds over the words of a class or a story.
 export type PracticeMode = ChoiceMode | typeof CLASS_WRITING;
+
+// Grammar: a curriculum of units, each with its reference, words, sessions, mistakes and a text
+// to write.
+export const grammarPath = '/grammar';
+export const grammarUnitPath = (unit: string) => `${grammarPath}/${unit}`;
+export const grammarReferencePath = (unit: string, rule?: string) =>
+  `${grammarUnitPath(unit)}/reference${rule ? `#${rule}` : ''}`;
+export const grammarWordsPath = (unit: string) =>
+  `${grammarUnitPath(unit)}/words`;
+// Flashcards: the words of the unit (part 1) or its phrases (part 2).
+export const grammarCardsPath = (unit: string, part: number) =>
+  `${grammarUnitPath(unit)}/cards/${part}`;
+export const grammarSessionPath = (
+  unit: string,
+  session: string,
+  part?: number,
+) => `${grammarUnitPath(unit)}/practice/${session}${partSuffix(part)}`;
+export const grammarMistakesPath = (unit: string) =>
+  `${grammarUnitPath(unit)}/practice/mistakes`;
+export const grammarWritingPath = (unit: string, submission?: string) =>
+  `${grammarUnitPath(unit)}/writing${submission ? `/${submission}` : ''}`;

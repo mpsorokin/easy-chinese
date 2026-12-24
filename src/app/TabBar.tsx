@@ -32,6 +32,9 @@ const pagesWithTabs = [
   '/hsk/:level/topics/:lesson',
   '/hsk/:level/lessons/:lesson',
   '/reading/:folder?/:story?',
+  '/grammar/:unit?',
+  '/grammar/:unit/reference',
+  '/grammar/:unit/words',
   '/vocabulary',
   '/radicals/:radical?',
   '/stats',
@@ -43,7 +46,7 @@ export default function TabBar() {
   const { pathname } = useLocation();
   if (!pagesWithTabs.some((path) => matchPath(path, pathname))) return null;
 
-  // Vocabulary, radicals and stats are opened from Home and belong to its tab.
+  // Grammar, vocabulary, radicals and stats are opened from Home and belong to its tab.
   const active =
     sections.find(({ to }) => matchPath({ path: to, end: false }, pathname)) ??
     home;

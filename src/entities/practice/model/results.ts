@@ -20,6 +20,7 @@ import type {
 export const STATS_FIELD = {
   class: 'classPracticeStats',
   story: 'storyPracticeStats',
+  grammar: 'grammarPracticeStats',
   exercise: 'exerciseStats',
 } as const satisfies Record<RoundStore, keyof Progress>;
 

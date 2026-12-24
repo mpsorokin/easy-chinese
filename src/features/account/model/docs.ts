@@ -1,5 +1,5 @@
-// Progress as the documents an account keeps (supabase/migrations): one per lesson, story
-// and radical, so a finished round sends that one only, and one each for HSK, words and
+// Progress as the documents an account keeps (supabase/migrations): one per lesson, story,
+// radical and grammar unit, so a finished round sends that one only, and one each for HSK, words and
 // activity. Unfinished rounds, handwriting and settings stay on the device. Pure data.
 import {
   emptyProgress,
@@ -11,13 +11,19 @@ import {
   normalizeWordMarks,
   type WordMarks,
 } from '@/entities/vocabulary/index.ts';
+import {
+  mergeWritings,
+  normalizeWritings,
+  type Writings,
+} from '@/entities/grammar/index.ts';
 import { isRecord } from '@/shared/lib/index.ts';
 
 export type Doc = Record<string, unknown>;
 export type Docs = Record<string, Doc>;
 
 // The names the server accepts; one it refuses would fail the whole call.
-const NAME = /^(hsk|words|activity|(class|story|radical):[a-z0-9-]{1,48})$/;
+const NAME =
+  /^(hsk|words|activity|(class|story|radical|grammar):[a-z0-9-]{1,48})$/;
 
 // 'class:3:zh-en:1' belongs to 'class:3'.
 const owner = (key: string) => key.split(':').slice(0, 2).join(':');
@@ -25,7 +31,11 @@ const owner = (key: string) => key.split(':').slice(0, 2).join(':');
 const isFilled = (part: unknown) =>
   isRecord(part) && Object.keys(part).length > 0;
 
-export function toDocs(p: Progress, words: WordMarks): Docs {
+export function toDocs(
+  p: Progress,
+  words: WordMarks,
+  writings: Writings = {},
+): Docs {
   const docs = new Map<string, Record<string, Record<string, unknown>>>();
   const put = <T>(
     field: string,
@@ -48,6 +58,11 @@ export function toDocs(p: Progress, words: WordMarks): Docs {
   put('storyPracticeStats', p.storyPracticeStats, (key) =>
     owner(`story:${key}`),
   );
+  put('grammarPractice', p.grammarPractice, (key) => owner(`grammar:${key}`));
+  put('grammarPracticeStats', p.grammarPracticeStats, (key) =>
+    owner(`grammar:${key}`),
+  );
+  put('writings', writings, (_, { unit }) => `grammar:${unit}`);
   put('mistakes', p.mistakes, owner);
 
   const whole = {
@@ -85,19 +100,27 @@ export function toDocs(p: Progress, words: WordMarks): Docs {
 export function fromDocs(docs: readonly unknown[]): {
   progress: Progress;
   words: WordMarks;
+  writings: Writings;
 } {
   const raw: Doc = { ...emptyProgress() };
   let words: WordMarks = {};
+  let writings: Writings = {};
   for (const doc of docs) {
     if (!isRecord(doc)) continue;
     for (const [field, part] of Object.entries(doc)) {
       if (!isRecord(part)) continue;
       if (field === 'words')
         words = mergeWordMarks(words, normalizeWordMarks(part));
+      else if (field === 'writings')
+        writings = mergeWritings(writings, normalizeWritings(part));
       else raw[field] = { ...(raw[field] as Doc | undefined), ...part };
     }
   }
-  return { progress: normalizeProgress(raw) ?? emptyProgress(), words };
+  return {
+    progress: normalizeProgress(raw) ?? emptyProgress(),
+    words,
+    writings,
+  };
 }
 
 // JSON with sorted keys: PostgreSQL returns them in an order of its own.

@@ -398,7 +398,29 @@ it('ignores the order of keys and damaged documents', () => {
   expect(hashDoc({ a: 1 })).not.toBe(hashDoc({ a: 2 }));
   expect(
     fromDocs([null, 'x', { words: { 你: 7 }, chars: 5, srs: { x: 1 } }]),
-  ).toEqual({ progress: emptyProgress(), words: {} });
+  ).toEqual({ progress: emptyProgress(), words: {}, writings: {} });
+});
+
+it('keeps a grammar unit in a document of its own', () => {
+  const id = 'unit-1:w-abcd1234';
+  const writings = {
+    [id]: { id, unit: 'unit-1', text: '我看书。', at: 5, assessments: [] },
+  };
+  const progress = {
+    ...emptyProgress(),
+    grammarPractice: { 'unit-1:swap:1': 4 },
+    grammarPracticeStats: {
+      'unit-1:swap:1': { tries: [{ stars: 4, right: 9, total: 10, at: 3 }] },
+    },
+    mistakes: { 'grammar:unit-1:swap-3': { at: 2 } },
+  };
+  const docs = toDocs(progress, {}, writings);
+  expect(Object.keys(docs)).toEqual(['grammar:unit-1']);
+  expect(fromDocs(Object.values(docs))).toEqual({
+    progress,
+    words: {},
+    writings,
+  });
 });
 
 // A random practice event; the same seed gives the same history.

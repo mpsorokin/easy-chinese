@@ -1,0 +1,103 @@
+---
+description: How to add or change a unit of the grammar course (rules, words, phrases, exercises, text to write)
+globs: src/entities/grammar/**
+alwaysApply: false
+---
+
+# Grammar units
+
+The course is 20 units, all named in `src/entities/grammar/model/curriculum.ts`. One without
+content is shown as **Coming later**. Unit 1 (`src/entities/grammar/data/unit1/`) is the model for
+the others. Everything is in English and Chinese only.
+
+## Adding a unit
+
+1. Check its entry in `curriculum.ts`: the title, `zh`, `about` and `knownWords`, the number of
+   Known words its exercises ask for (none: no limit). Units open in order, so do not skip one:
+   the exercises wait for the boss of the unit before.
+2. Create `src/entities/grammar/data/unit<N>/` with the same files as Unit 1: `reference.ts`
+   (`rules`), `words.ts` (`words`, `phrases`, `near`), `drills.ts`, `writing.ts` and `index.ts`,
+   which exports a `GrammarUnit` with the id `unit-<N>`. The types are in `model/types.ts`.
+3. Add it to `GRAMMAR_UNITS` in `src/entities/grammar/model/units.ts`, in the order of the course.
+4. Add the pinyin of its new words to `model/readings.ts` (see Chinese lines).
+5. Go through "Still made for Unit 1" below.
+6. Run `npm run check`, then look at `/grammar/unit-<N>/reference` and `/words` on a phone width.
+
+## Chinese lines
+
+- Write words with spaces between them, without punctuation: `我 明天 晚上 学习 汉语`. The full stop
+  is added to a line with a subject (我, 你, 他, 她) or 是.
+- In the examples of the rules mark the part of the sentence: `/s` subject, `/t` time, `/v` verb,
+  `/o` object (`我/s 晚上/t 学习/v 汉语/o`). Other words stay unmarked.
+- Every word needs its pinyin in `readings.ts`, one syllable per character with spaces between
+  them, as it is spoken: 一起 yì qǐ, 一刻 yí kè, 不 before a 4th tone bú.
+- Every Chinese word on the Reference and Words pages opens its card, those inside the English
+  too. A word without an entry is cut into words that have one (八点半 → 八, 点, 半). If a part has
+  none, add it to `model/glosses.ts`; words the HSK list has do not belong there.
+
+## Rules (`reference.ts`)
+
+- A short `title` that says the rule, one to three paragraphs of plain English, a `pattern` when
+  there is a word order to show, one or two typical `mistakes` with the reason, and `related`.
+- 6–8 examples per rule, easy ones first. About a quarter of them, at the end, are a little
+  harder: longer, with 和……一起, two times or two verbs.
+- Vary the subjects and the words, and use only grammar taught so far. What comes later is named
+  in `note` with its unit ("That is Unit 13").
+
+## Words and phrases (`words.ts`)
+
+- 8–18 words and 8–18 phrases: each list is a round of its own. `core` words are used in the
+  exercises, `extra` ones only have to be recognized.
+- Five examples per word, the last two harder; four per phrase. All are always shown.
+- Each example contains the word once, and its English tells which word it is: the round "Fill in
+  the sentence" takes the word out and shows the English.
+- Words that could both fit a sentence (早上, 上午) go into one group of `near`, so they are never
+  offered together.
+- Do not repeat a sentence within an item, or use one of the boss.
+
+## Exercises (`drills.ts`)
+
+- The rounds and their order are `SESSIONS` in `model/types.ts`. A round is a list of parts; one the
+  unit has no use for is `[]`. The boss is always there, as a single part.
+- 8–18 exercises per part, and 70–90 in all without `partners`, `clock` and `boss`.
+- Ids are `<session>-<n>` and unique in the unit. Each exercise has an `explanation` and, except in
+  `partners`, the `rule` it practises.
+- `choice`: one right and three wrong options, all different. A question on a sentence with a
+  mistake has the hint `What is wrong here?` and the right sentence in `say`, which is read aloud.
+- `text`: `accept` lists the other right answers as patterns (`(a|b)` is either, `[a]` may be left
+  out). Use the helpers of `model/say.ts`. An exercise with the prompt `Correct the mistake` must
+  not accept its `source`.
+- `order`: `also` lists every right order, the model answer included (`orders` of `say.ts`).
+- Boss: new sentences, from choosing to writing, kept in that order. No answer can be marked as
+  right by hand there, so every prompt names all it wants.
+- Add the answers most likely to be judged wrongly, right and wrong ones, to `units.test.ts`.
+
+## Text to write (`writing.ts`)
+
+A task that needs the grammar of the unit, its requirements, `minSentences` and `starters`. Later
+units give fewer starters.
+
+## Still made for Unit 1
+
+These are fixed for the topic of time. Make them depend on the unit when the next one needs it:
+
+- `src/shared/i18n/en.ts`, `grammar`: "Time words" (`sessions.words` and `gateWords`) and "Add one
+  more time" (`sessions.grow`).
+- `src/pages/grammar/course/ui/UnitPage.tsx`: the picture (an alarm clock).
+- `model/say.ts`: `DO` has the phrases of Unit 1, and `say` expects time words.
+- `model/questions.ts`: a listening exercise with the rule `clock` is labelled "Choose the time".
+- `units.test.ts`, "the answers of Unit 1": it finds exercises by id in all units together, and
+  ids repeat between units. Limit it to Unit 1.
+- `e2e/grammar.spec.ts` counts 19 units that are coming later.
+- `dayParts` is optional: only a unit about the time of day has it.
+
+## Changing a unit
+
+- Never rename or reuse an id (unit, exercise, phrase), and do not change the text of a word: the
+  mistakes are saved under them, and the stars under `<unit>:<session>:<part>`. A new exercise takes
+  the next free number.
+- Moving exercises between parts changes what the saved stars stand for.
+- When a flow changes, update `docs/user-flows/grammar.md`.
+
+`src/entities/grammar/model/units.test.ts` checks most of these rules, and
+`src/pages/grammar/course/ui/coursePages.test.tsx` that every word opens a card.

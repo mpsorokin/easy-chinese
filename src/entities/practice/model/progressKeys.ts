@@ -34,9 +34,9 @@ export const isSrsKey = (item: string) => SRS_KEY.test(item);
 export const SINGLE_CHAR = /^.$/u;
 export const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
 
-// Word practice rounds belong to a class lesson or to a story; each keeps its best scores
-// in its own map (classPractice / storyPractice), keyed by practiceKey.
-export type PracticeKind = 'class' | 'story';
+// Practice rounds belong to a class lesson, a story or a grammar unit; each keeps its best
+// scores in its own map (classPractice, storyPractice, grammarPractice), keyed by practiceKey.
+export type PracticeKind = 'class' | 'story' | 'grammar';
 
 export const practiceKey = (
   owner: number | string,
@@ -66,6 +66,9 @@ export const STORY_STATS_KEY = new RegExp(
   `${STORY_PRACTICE_KEY.source}|^[a-z\\d-]+:${CLASS_MISTAKES}:1$`,
 );
 
+// "<unit>:<session>:<part>", the unit's mistakes among them: "unit-1:swap:1".
+export const GRAMMAR_PRACTICE_KEY = /^unit-\d+:[a-z]+:\d+$/;
+
 // One exercise of a lesson or radical: "1:3:meaning", "1:c3p2:words", "radical:yan:listen".
 // A journeyKey and "<level>:review" have the same form, and so do a radical's mistakes.
 export const exerciseKey = (owner: string, exercise: string) =>
@@ -78,7 +81,8 @@ export type RoundStore = PracticeKind | 'exercise';
 // The result an activity counts towards: "class:3:zh-en:1", "exercise:1:3:meaning", "char:人".
 export const resultRef = (store: RoundStore | 'char', key: string) =>
   `${store}:${key}`;
-export const RESULT_REF = /^(?:(?:class|story|exercise):[\w:-]+|char:.)$/u;
+export const RESULT_REF =
+  /^(?:(?:class|story|grammar|exercise):[\w:-]+|char:.)$/u;
 
 // The id of an activity: a round ("class:3:zh-en:1@1766480000000"), a day in the copybook
 // ("copybook:2026-12-23") or a day whose rounds were not kept ("day:2026-12-23").
@@ -87,7 +91,7 @@ export const roundActivityId = (store: RoundStore, key: string, at: number) =>
 export const copybookId = (day: string) => `copybook:${day}`;
 export const dayId = (day: string) => `day:${day}`;
 export const ACTIVITY_ID =
-  /^(?:(class|story|exercise):([\w:-]+)@(\d+)|(copybook|day):(\d{4}-\d{2}-\d{2}))$/;
+  /^(?:(class|story|grammar|exercise):([\w:-]+)@(\d+)|(copybook|day):(\d{4}-\d{2}-\d{2}))$/;
 
 // The valid entries of a stored map: keys that pass `keyOk`, values that normalize.
 // Undefined when raw is not an object or nothing in it is valid.

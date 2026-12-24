@@ -91,6 +91,21 @@ export function saveQuizAnswer(
   });
 }
 
+// The missed questions of a round that tells them only at its end.
+export function saveMistakes(source: string, questions: readonly Question[]) {
+  const now = Date.now();
+  updateProgress((progress) => {
+    const mistakes = questions.reduce(
+      (list, { item }) =>
+        item ? recordMistake(list, source, item, now) : list,
+      progress.mistakes,
+    );
+    return mistakes === progress.mistakes
+      ? progress
+      : { ...progress, mistakes };
+  });
+}
+
 // A finished journey round.
 export function saveStep(
   key: string,
@@ -129,7 +144,7 @@ export function saveItemReviewed(scope: string, item: string) {
   announceFinished('item');
 }
 
-// The best score of a class or story practice round.
+// The best score of a class, story or grammar practice round.
 export function savePractice(
   kind: PracticeKind,
   key: string,

@@ -11,6 +11,7 @@ import type { CharGroup, HskWord } from '../src/entities/hanzi/model/types.ts';
 import { collectVocabulary } from '../src/entities/course/model/collectVocabulary.ts';
 import { COURSE_LESSONS } from '../src/entities/course/model/courseContent.ts';
 import { RADICALS } from '../src/entities/radical/model/radicals.ts';
+import { grammarGlosses } from '../src/entities/grammar/model/glosses.ts';
 import { storyGlosses } from '../src/entities/story/model/storyGlosses.ts';
 import { exampleGlosses } from '../src/widgets/flashcards/data/exampleGlosses.ts';
 
@@ -115,6 +116,7 @@ const chars = new Set([
     ...collectVocabulary(COURSE_LESSONS, [
       ...readHskWords(),
       ...storyGlosses,
+      ...grammarGlosses,
       ...exampleGlosses,
     ]).keys(),
   ].flatMap((word) => [...word]),

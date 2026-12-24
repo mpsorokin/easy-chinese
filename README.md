@@ -403,6 +403,12 @@ Without it, the lesson practises the characters of its `words` as a single part,
 with no words has no practice at all. Card art is optional too
 (`src/entities/course/lib/courseExerciseArt.ts`).
 
+### Add a grammar unit
+
+A unit is a folder in `src/entities/grammar/data/`, listed in `GRAMMAR_UNITS` in
+`src/entities/grammar/model/units.ts`. The full steps, with the rules for its examples and
+exercises, are in [`.cursor/rules/grammar-units.mdc`](.cursor/rules/grammar-units.mdc).
+
 ### Add a Reading story
 
 A story is two files in `src/entities/story/data/`: `<id>.ts` has its titles, new words and

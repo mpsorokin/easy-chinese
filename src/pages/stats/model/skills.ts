@@ -117,7 +117,7 @@ function roundPath(
       : undefined;
   }
   const part = Number(third);
-  if (!isChoiceMode(second)) return undefined;
+  if (kind === 'grammar' || !isChoiceMode(second)) return undefined;
   if (kind === 'class') {
     const unit = classUnit(owner, progress);
     if (!unit || unit.locked) return undefined;

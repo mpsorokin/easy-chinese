@@ -10,6 +10,10 @@ The full rule, with types and examples, is in `.cursor/rules/commit-messages.mdc
 Run checks only through the `package.json` scripts: `npm run lint` (oxlint), `npm run lint:fsd` (steiger), `npm run format:check` / `npm run format` (oxfmt), `npm run typecheck`, `npm run test` (vitest), `npm run build`, or `npm run check` for all of them.
 Never call tools the project does not use, such as `npx prettier` or `npx eslint`: they are not configured here and their output (or `--write`) conflicts with oxfmt/oxlint.
 
+## Grammar units
+
+Before adding or changing a unit of the grammar course, read `.cursor/rules/grammar-units.mdc`: the steps, the format of the Chinese lines, how many examples and exercises, and what is still made only for Unit 1.
+
 ## Story recordings (Play Pro)
 
 Record reading stories only in the chosen voice, **Qwen3-TTS, Serena**: `uv run record.py <story-id>` in `tts-comparison/` (details in its README). It saves `story-audio/<story-id>.ogg`, and the app finds the file by itself.

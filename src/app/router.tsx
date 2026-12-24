@@ -46,6 +46,9 @@ const journey = () => import('@/pages/journey/index.ts');
 const myClasses = () => import('@/pages/my-classes/index.ts');
 const reading = () => import('@/pages/reading/index.ts');
 const mistakes = () => import('@/pages/mistakes/index.ts');
+const grammar = () => import('@/pages/grammar/course/index.ts');
+const grammarPractice = () => import('@/pages/grammar/practice/index.ts');
+const grammarWriting = () => import('@/pages/grammar/writing/index.ts');
 const classTranslation = () => import('@/pages/class-translation/index.ts');
 // Only login and register open without an account.
 // '/' home; '/write[/<level>]' the copybook; '/hsk' the level list;
@@ -139,6 +142,33 @@ export const router = createBrowserRouter(
             {
               path: 'radicals/:radical/mistakes/:format?',
               lazy: page(mistakes, 'RadicalMistakesPage'),
+            },
+            { path: 'grammar', lazy: page(grammar) },
+            { path: 'grammar/:unit', lazy: page(grammar, 'UnitPage') },
+            {
+              path: 'grammar/:unit/reference',
+              lazy: page(grammar, 'ReferencePage'),
+            },
+            { path: 'grammar/:unit/words', lazy: page(grammar, 'WordsPage') },
+            {
+              path: 'grammar/:unit/cards/:part',
+              lazy: page(grammar, 'CardsPage'),
+            },
+            {
+              path: 'grammar/:unit/practice/mistakes',
+              lazy: page(grammarPractice, 'MistakesPage'),
+            },
+            {
+              path: 'grammar/:unit/practice/:session/:part?',
+              lazy: page(grammarPractice),
+            },
+            {
+              path: 'grammar/:unit/writing',
+              lazy: page(grammarWriting),
+            },
+            {
+              path: 'grammar/:unit/writing/:submission',
+              lazy: page(grammarWriting, 'SubmissionPage'),
             },
             {
               path: 'stats',

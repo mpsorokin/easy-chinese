@@ -1,6 +1,7 @@
 // All learning progress as one file: results, review boxes, streak and mistakes, unfinished
-// rounds, word statuses and handwriting. Settings stay with the device. Importing merges the
-// file into what is here. Backups made by My Classes before (class results only) still work.
+// rounds, word statuses, handwriting and the grammar texts. Settings stay with the device.
+// Importing merges the file into what is here. Backups made by My Classes before (class
+// results only) still work.
 import {
   CLASS_PRACTICE_KEY,
   emptyProgress,
@@ -20,6 +21,12 @@ import {
   type Progress,
   type Sessions,
 } from '@/entities/practice/index.ts';
+import {
+  mergeWritings,
+  normalizeWritings,
+  writingsValue,
+  type Writings,
+} from '@/entities/grammar/index.ts';
 import {
   mergeWordMarks,
   normalizeWordStatuses,
@@ -47,6 +54,8 @@ type Backup = {
   sessions?: Sessions;
   vocabulary?: WordMarks;
   wordWriting?: WordWritingJournals;
+  // Files made before the grammar course have none.
+  grammarWritings?: Writings;
 };
 
 const invalid = () => new Error('Invalid backup');
@@ -119,6 +128,7 @@ function parseBackup(text: string): Backup {
       normalizeWordTimes(raw.vocabularyTimes),
     ),
     wordWriting: normalizeWordWriting(raw.wordWriting),
+    grammarWritings: normalizeWritings(raw.grammarWritings),
   };
 }
 
@@ -133,6 +143,7 @@ export function exportProgress(): string {
       vocabulary: wordStatusesValue.get(),
       vocabularyTimes: wordTimesValue.get(),
       wordWriting: wordWritingValue.get(),
+      grammarWritings: writingsValue.get(),
     },
     null,
     2,
@@ -161,6 +172,7 @@ export function importProgress(text: string): void {
     ...change(sessionsValue, backup.sessions, mergeSessions),
     ...change(wordMarksValue, backup.vocabulary, mergeWordMarks),
     ...change(wordWritingValue, backup.wordWriting, mergeWordWriting),
+    ...change(writingsValue, backup.grammarWritings, mergeWritings),
   ];
   const failed = changes.findIndex(({ save }) => !save());
   if (failed < 0) return;

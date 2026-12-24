@@ -1,0 +1,286 @@
+/* A text to write, its assessment and the result. */
+.grammar-bullets {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-inline-start: 1.2em;
+  line-height: 1.45;
+}
+
+.grammar-bullets li::marker {
+  color: var(--accent-strong);
+}
+
+.grammar-chips button {
+  font-size: 1rem;
+}
+
+.grammar-page textarea {
+  width: 100%;
+  padding: 14px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--paper) 45%, var(--card));
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.grammar-page textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.grammar-page textarea[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.grammar-editor textarea {
+  font-size: 21px;
+  line-height: 1.8;
+}
+
+.grammar-editor label {
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.grammar-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.grammar-count .meter {
+  flex: 1 1 100%;
+}
+
+.grammar-problem {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+.grammar-page .btn.primary {
+  border-color: transparent;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.grammar-page .btn.primary:enabled:hover {
+  background: var(--accent-fill-hover);
+}
+
+.grammar-page .btn:disabled {
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+  color: var(--muted);
+  cursor: default;
+}
+
+.grammar-page .btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.grammar-excerpt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grammar-own-text {
+  font-size: clamp(20px, 4.6vw, 23px);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.grammar-own-text mark {
+  padding-block: 2px;
+  border-bottom: 2px solid var(--error);
+  background: var(--error-soft);
+  color: inherit;
+}
+
+.grammar-own-text sup {
+  margin-inline-start: 2px;
+  color: var(--error);
+  font-size: 0.6em;
+  font-weight: 700;
+}
+
+/* The two steps of an assessment */
+.grammar-steps {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.grammar-steps > li {
+  position: relative;
+  display: grid;
+  gap: 9px;
+  padding-inline-start: 46px;
+  counter-increment: step;
+}
+
+.grammar-steps > li::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-weight: 700;
+  content: counter(step);
+}
+
+.grammar-steps .btn {
+  justify-self: start;
+  min-width: min(100%, 210px);
+}
+
+.grammar-steps summary {
+  width: fit-content;
+  padding-block: 8px;
+  color: var(--accent-strong);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.grammar-copied:empty {
+  display: none;
+}
+
+/* The result */
+.grammar-scores {
+  gap: 16px;
+}
+
+.grammar-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+.grammar-total strong {
+  font:
+    bold clamp(40px, 9vw, 58px) / 1 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+
+.grammar-total span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.grammar-total[data-passed='true'] span {
+  background: var(--good-soft);
+  color: color-mix(in srgb, var(--good) 80%, var(--ink));
+}
+
+.grammar-scores dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.grammar-scores dl > div {
+  display: grid;
+  grid-template-columns: minmax(92px, 28%) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.grammar-scores dd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grammar-scores .meter {
+  flex: 1;
+}
+
+.grammar-corrections {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-inline-start: 1.5em;
+}
+
+.grammar-corrections li::marker {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.grammar-corrections li > * {
+  margin-bottom: 5px;
+}
+
+.grammar-corrections li > span:not(.grammar-category) {
+  display: flex;
+  line-height: 1.5;
+}
+
+.grammar-corrections li > span:not([class]) {
+  display: block;
+}
+
+.grammar-category {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--line) 45%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.grammar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.grammar-actions .btn {
+  flex: 1 1 220px;
+}
+
+.grammar-corrections a {
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+
+.grammar-past {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

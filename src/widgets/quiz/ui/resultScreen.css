@@ -277,6 +277,12 @@ html[data-theme='dark']:has(.quiz-result) {
   padding-block: 10px;
 }
 
+.quiz-mistake-given,
+.quiz-mistake-note {
+  display: block;
+  margin-top: 4px;
+}
+
 @media (hover: hover) {
   .result-action:hover,
   .quiz-mistakes:hover {

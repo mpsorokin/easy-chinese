@@ -1,0 +1,395 @@
+/* The course, a unit, its reference and its words. */
+/* The way on from the banner */
+.grammar-banner .accent-pill {
+  min-height: 48px;
+  padding: 10px 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* The course */
+.grammar-chapter {
+  display: grid;
+  gap: 10px;
+}
+
+.grammar-chapter h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font:
+    bold clamp(20px, 3.4vw, 26px) / 1.2 Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+
+.grammar-chapter h2 > [aria-hidden] {
+  min-width: 1.4em;
+  color: var(--warm-red);
+}
+
+.grammar-chapter ul {
+  display: grid;
+  gap: clamp(8px, 1.4vw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grammar-card {
+  display: grid;
+  grid-template-columns: clamp(64px, 17vw, 92px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px clamp(10px, 2.4vw, 18px);
+  height: 100%;
+  padding: 10px clamp(10px, 2vw, 16px) 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.grammar-card {
+  box-shadow: var(--shadow-card);
+}
+
+a.grammar-card:hover {
+  border-color: var(--accent);
+}
+
+.grammar-card-zh {
+  display: grid;
+  min-height: 62px;
+  padding: 4px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font: 700 clamp(19px, 4.4vw, 24px) / 1.15 var(--kai);
+  text-align: center;
+}
+
+.grammar-card-text {
+  display: grid;
+  gap: 2px;
+}
+
+.grammar-card-text b {
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+
+.grammar-card .lesson-medal-progress {
+  grid-column: 1 / -1;
+}
+
+.grammar-card-locked {
+  border-style: dashed;
+  background: transparent;
+}
+
+.grammar-card-locked .grammar-card-zh {
+  background: color-mix(in srgb, var(--line) 38%, transparent);
+  color: var(--muted);
+}
+
+.grammar-card-locked .grammar-kicker {
+  color: var(--muted);
+}
+
+.grammar-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* What the exercises wait for */
+.grammar-gates {
+  display: grid;
+  gap: 8px;
+}
+
+.grammar-gates > p {
+  font-weight: 650;
+}
+
+.grammar-gates ul,
+.grammar-locked-rounds {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grammar-gates li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  line-height: 1.45;
+}
+
+.grammar-gates .write-icon {
+  align-self: flex-start;
+  margin-top: 0.15em;
+  color: var(--muted);
+}
+
+.grammar-gates .done .write-icon {
+  color: var(--good);
+}
+
+.grammar-gates a {
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+
+.grammar-locked-rounds {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.grammar-locked-rounds li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* The day from midnight to midnight */
+.grammar-day {
+  --day-word: 74px;
+}
+
+.grammar-day-hours {
+  position: relative;
+  height: 20px;
+  margin-inline: calc(var(--day-word) + 10px) 64px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.grammar-day-hours span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.grammar-day li {
+  display: grid;
+  grid-template:
+    'word track speak' auto
+    'word hint speak' auto / var(--day-word) minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 2px 10px;
+  padding-block: 7px;
+  border-top: 1px solid var(--line);
+}
+
+.grammar-day-word {
+  display: grid;
+  gap: 2px;
+  grid-area: word;
+  font-size: 0.8125rem;
+}
+
+.grammar-day-word b {
+  font: 700 1.98rem/1.15 var(--kai);
+}
+
+.grammar-day-word [lang='zh-Latn-pinyin'] {
+  color: var(--muted);
+}
+
+.grammar-day-track {
+  position: relative;
+  grid-area: track;
+  overflow: hidden;
+  height: 12px;
+  margin-inline-end: 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    #46507a 0 14%,
+    #e9b88f 26%,
+    #fbe3a6 38% 64%,
+    #e79c74 76%,
+    #46507a 92%
+  );
+}
+
+/* Only the hours of the word keep their light. */
+.grammar-day-track::before {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  content: '';
+}
+
+.grammar-day-track > span {
+  position: absolute;
+  inset-block: 0;
+  min-width: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-fill);
+}
+
+.grammar-day-hint {
+  grid-area: hint;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.grammar-day .grammar-speak {
+  grid-area: speak;
+}
+
+/* The characters of a rule are larger than in other texts. */
+.grammar-rule .grammar-zh {
+  font-size: 1.32em;
+  line-height: 1;
+}
+
+.grammar-rule :is(.grammar-wrong, .grammar-right) {
+  font-size: 1.485rem;
+}
+
+/* Words and phrases */
+.grammar-study {
+  display: grid;
+  gap: inherit;
+}
+
+.grammar-study > * {
+  min-width: 0;
+}
+
+/* The switches stay in reach: the pages are long. */
+.grammar-study-bar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding-block: max(8px, env(safe-area-inset-top)) 8px;
+  background: var(--page-background);
+}
+
+/* A rule opened by its link starts below the switches. */
+.grammar-study .grammar-section {
+  scroll-margin-top: calc(68px + env(safe-area-inset-top));
+}
+
+/* What is hidden leaves no gap. StudyText keeps the place on the page itself. */
+.grammar-study {
+  overflow-anchor: none;
+}
+
+.grammar-study[data-pinyin='false'] [lang='zh-Latn-pinyin'],
+.grammar-study[data-english='false']
+  :is(.grammar-examples .grammar-muted, .grammar-word-en, .grammar-phrase > b) {
+  display: none;
+}
+
+/* Without pinyin the lines need no room for it. */
+.grammar-study[data-pinyin='false'] .grammar-line {
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+.grammar-study[data-pinyin='false'] .grammar-line .grammar-tap::after {
+  bottom: 0.08em;
+}
+
+.grammar-words {
+  gap: 22px;
+}
+
+.grammar-words > li {
+  min-width: 0;
+}
+
+/* The word itself, on a plate that sets it apart from its examples */
+.grammar-word {
+  margin-bottom: 4px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+
+.grammar-word > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.grammar-word b {
+  color: var(--accent-strong);
+  font: 700 2.4rem/1.2 var(--kai);
+}
+
+.grammar-word [lang='zh-Latn-pinyin'] {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.grammar-word-en {
+  width: 100%;
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.grammar-word .grammar-speak {
+  background: var(--card);
+}
+
+.grammar-phrases {
+  gap: 14px;
+}
+
+.grammar-phrases > li {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.grammar-phrase {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.grammar-phrase .grammar-line {
+  color: var(--accent-strong);
+}
+
+.grammar-phrase .grammar-speak {
+  margin-inline-start: auto;
+}
+
+@media (width >= 760px) {
+  .grammar-chapter ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grammar-day li {
+    grid-template: 'word track hint speak' auto / var(--day-word) minmax(
+        0,
+        1fr
+      ) 210px 44px;
+  }
+
+  .grammar-day-hours {
+    margin-inline-end: 284px;
+  }
+}

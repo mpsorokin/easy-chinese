@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi, afterEach } from 'vitest';
+import { _resetStoredValues } from '@/shared/lib/storage.ts';
 import type { ChoiceQuestion } from '@/entities/exercise/model/exercises.ts';
 import { isQuestion } from '@/entities/exercise/model/questionValidation.ts';
 import {
@@ -46,6 +47,28 @@ describe('sessionStore', () => {
     saveQuiz('c', [q('人'), q('大')], [right]);
     clearQuiz('c');
     expect(loadQuiz('c')).toBeUndefined();
+  });
+
+  it('keeps the review of a typed answer, also of the first one', () => {
+    const typed = {
+      kind: 'text',
+      label: 'Write',
+      prompt: 'read',
+      answer: '看书',
+      accept: [],
+      reveal: '看书',
+    } as const;
+    const questions = [{ ...typed, accept: [] }, q('人')];
+    const review = { given: '书看' };
+    const save = (list: typeof questions) =>
+      saveQuiz('r', [...list], [], 'round', undefined, undefined, review);
+    save(questions);
+    _resetStoredValues();
+    expect(loadQuiz('r')).toMatchObject({ answers: [], review });
+    // Only a typed question has one.
+    save([...questions].reverse());
+    _resetStoredValues();
+    expect(loadQuiz('r')).not.toHaveProperty('review');
   });
 
   it('restores the first word of a writing round before any quiz answer', () => {

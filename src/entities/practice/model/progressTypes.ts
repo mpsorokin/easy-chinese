@@ -77,6 +77,8 @@ export type Progress = {
   classPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys and mistakesKey
   storyPractice?: Record<string, number>; // best score, 0 to 5, per story/direction/part
   storyPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys and mistakesKey
+  grammarPractice?: Record<string, number>; // best score, 0 to 5, per unit/session/part
+  grammarPracticeStats?: Record<string, PracticeStats>; // finished rounds, same keys and mistakesKey
   // Finished rounds of lessons, radicals and the HSK journey, by exerciseKey.
   exerciseStats?: Record<string, PracticeStats>;
   copybook?: Record<string, CopybookDay>; // by dayKey, the last HISTORY_DAYS days

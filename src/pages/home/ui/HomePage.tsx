@@ -11,9 +11,11 @@ import pavilion from '@/shared/art/home/pavilion.webp';
 import reading from '@/shared/art/home/reading.webp';
 import vocabulary from '@/shared/art/home/vocabulary.webp';
 import radicals from '@/shared/art/home/radicals.webp';
+import grammar from '@/shared/art/lesson/level/function-words.webp';
 import {
   classesPath,
   classesScrollState,
+  grammarPath,
   hskPath,
   radicalsPath,
   readingPath,
@@ -31,6 +33,12 @@ const practice = [
     title: t.reading,
     hint: t.homeReadingHint,
     image: reading,
+  },
+  {
+    to: grammarPath,
+    title: t.grammar.title,
+    hint: t.homeGrammarHint,
+    image: grammar,
   },
   {
     to: vocabularyPath,

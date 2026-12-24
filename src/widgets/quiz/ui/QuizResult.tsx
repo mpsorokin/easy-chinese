@@ -64,6 +64,12 @@ export default function QuizResult({
               <li key={k}>
                 {a.skipped ? `${t.quizSkipped} · ` : ''}
                 {a.reveal}
+                {a.given && (
+                  <span className="quiz-mistake-given">
+                    {t.quizText.given} <span lang="zh-Hans">{a.given}</span>
+                  </span>
+                )}
+                {a.note && <span className="quiz-mistake-note">{a.note}</span>}
               </li>
             ))}
           </ul>

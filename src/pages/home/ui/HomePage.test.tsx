@@ -7,6 +7,7 @@ import { dayKey } from '@/entities/practice/model/daily.ts';
 import { _seedProgress } from '@/entities/practice/model/progressStore.ts';
 import HomePage from '@/pages/home/ui/HomePage.tsx';
 import {
+  grammarPath,
   hskPath,
   classesPath,
   readingPath,
@@ -33,6 +34,7 @@ it('links to My Classes, HSK and practice without a level picker', () => {
     [t.myClasses, classesPath],
     [t.hsk, hskPath],
     [t.reading, readingPath],
+    [t.grammar.title, grammarPath],
     [t.homeVocabulary, vocabularyPath],
     [t.radicals, radicalsPath],
     [t.homeStats, statsPath],

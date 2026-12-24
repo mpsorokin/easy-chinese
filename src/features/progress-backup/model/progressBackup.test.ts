@@ -218,6 +218,15 @@ const full = () => {
         ],
       },
     },
+    grammarWritings: {
+      'unit-1:w-abcd1234': {
+        id: 'unit-1:w-abcd1234',
+        unit: 'unit-1',
+        text: '我每天早上喝咖啡。',
+        at: 9,
+        assessments: [],
+      },
+    },
   };
 };
 const stored = () =>
@@ -251,6 +260,7 @@ it('puts every part back when storage refuses a later one', () => {
     sessions: { quiz: {}, story: {} },
     vocabulary: { 爸爸: 'known' },
     wordWriting: {},
+    grammarWritings: {},
   });
   const before = stored();
   const setItem = localStorage.setItem.bind(localStorage);

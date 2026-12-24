@@ -10,13 +10,14 @@ state. Routes are relative to the app's base URL. A name in braces denotes a rou
 | Work through HSK dialogues, themed topics, quizzes or review | `/hsk/1` | [HSK study](hsk-study.md) |
 | Review a teacher's lesson, practice its words or transfer class progress | `/my-classes` | [My Classes](my-classes.md) |
 | Read a story, listen to Chinese or track a word | `/reading`, `/vocabulary` | [Reading and vocabulary](reading-and-vocabulary.md) |
+| Learn grammar by units, write a text and have it assessed | `/grammar` | [Grammar](grammar.md) |
 | Practice handwriting or download a worksheet | `/hsk/1?tab=chars`, `/write` | [Handwriting and worksheets](handwriting-and-worksheets.md) |
 | Check activity, streak and items due for review | `/stats` | [Stats and app settings](stats-and-settings.md) |
 | Log in to an account made by the owner, see it and log out. Every other page asks for the login first; logged out, the login page only offers **Export progress**; `/register` is shown but creates nothing | `/login`, `/register`, `/account` | The session. Every finished exercise, or **Sync now**, merges results, mistakes, reviews, words and activity with the account and shows when this device last synced; unfinished rounds, handwriting and settings stay on the device. Logging out first sends what is left and turns this device's reminders off |
 
 ## Home and navigation
 
-1. Open Home (`/`). Choose HSK 1, **My Classes**, **Reading**, **My Vocabulary** or **Stats**.
+1. Open Home (`/`). Choose HSK 1, **My Classes**, **Reading**, **Grammar**, **My Vocabulary** or **Stats**.
 2. To pick up HSK Topics, select **Open lesson** on the current-topic card. Home uses topic
    progress and the last opened topic to determine which topic to offer. Use the Journey card
    for guided study and review.

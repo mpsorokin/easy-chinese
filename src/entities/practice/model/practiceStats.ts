@@ -4,6 +4,7 @@ import { isCount, isRecord, mergeRecords } from '@/shared/lib/index.ts';
 import {
   CLASS_STATS_KEY,
   EXERCISE_STATS_KEY,
+  GRAMMAR_PRACTICE_KEY,
   STORY_STATS_KEY,
   keyMatches,
   normalizeMap,
@@ -59,6 +60,8 @@ const normalizeStats = (keys: RegExp) => (raw: unknown) =>
   normalizeMap(raw, keyMatches(keys), normalizePracticeStats);
 export const normalizeClassPracticeStats = normalizeStats(CLASS_STATS_KEY);
 export const normalizeStoryPracticeStats = normalizeStats(STORY_STATS_KEY);
+export const normalizeGrammarPracticeStats =
+  normalizeStats(GRAMMAR_PRACTICE_KEY);
 export const normalizeExerciseStats = normalizeStats(EXERCISE_STATS_KEY);
 
 // The tries of both devices, each once (the same finish time means the same try).

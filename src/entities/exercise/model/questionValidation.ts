@@ -13,6 +13,8 @@ export function isQuestion(x: unknown): x is Question {
   if (
     (x.item !== undefined && !isStr(x.item)) ||
     (x.hint !== undefined && !isStr(x.hint)) ||
+    (x.kind !== 'text' && x.label !== undefined && !isStr(x.label)) ||
+    (x.explanation !== undefined && !isStr(x.explanation)) ||
     (x.audio !== undefined &&
       (!isRecord(x.audio) ||
         !isStr(x.audio.text) ||
@@ -43,7 +45,9 @@ export function isQuestion(x: unknown): x is Question {
         x.mode === 'listen' ||
         x.mode === 'reading' ||
         x.mode === 'gap' ||
-        x.mode === 'sentence') &&
+        x.mode === 'sentence' ||
+        x.mode === 'order') &&
+      (x.also === undefined || isStrs(x.also)) &&
       isStrs(x.cells) &&
       isInts(x.blanks) &&
       x.blanks.every((b) => b < (x.cells as string[]).length) &&
@@ -60,6 +64,17 @@ export function isQuestion(x: unknown): x is Question {
       x.answer.length > 0 &&
       isRecord(x.audio) &&
       isStr(x.audio.text)
+    );
+  if (x.kind === 'text')
+    return (
+      isStr(x.label) &&
+      (x.source === undefined || isStr(x.source)) &&
+      (x.listen === undefined || x.listen === true) &&
+      isStr(x.answer) &&
+      x.answer.length > 0 &&
+      isStrs(x.accept) &&
+      (x.exact === undefined || x.exact === true) &&
+      (x.clue === undefined || isStr(x.clue))
     );
   return false;
 }

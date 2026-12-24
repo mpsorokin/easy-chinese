@@ -2,6 +2,9 @@ import type { Audio } from '@/entities/exercise/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
 
+// A longer prompt is a sentence, in smaller characters.
+const SENTENCE = 6;
+
 // The question's prompt shared by every question kind: the text, its hint, a label and
 // a speaker button.
 export default function Prompt({
@@ -12,6 +15,7 @@ export default function Prompt({
   audio,
   answered,
   listen,
+  lang = small ? undefined : 'zh-Hans',
 }: {
   text: string;
   hint?: string;
@@ -20,6 +24,7 @@ export default function Prompt({
   audio?: Audio;
   answered: boolean;
   listen?: boolean; // only the sound until answered
+  lang?: string;
 }) {
   const supported = canSpeak();
   const playable =
@@ -47,15 +52,18 @@ export default function Prompt({
       {label && <span className="label">{label}</span>}
       {!hidden && (
         <>
+          {/* A line does not break inside a gap: U+2060 joins its two halves. */}
           <span
             className={
-              !small && text.length > 1
-                ? 'quiz-prompt-text quiz-prompt-word'
-                : 'quiz-prompt-text'
+              small || text.length === 1
+                ? 'quiz-prompt-text'
+                : text.length > SENTENCE
+                  ? 'quiz-prompt-text quiz-prompt-sentence'
+                  : 'quiz-prompt-text quiz-prompt-word'
             }
-            lang={small ? undefined : 'zh-Hans'}
+            lang={lang}
           >
-            {text}
+            {text.replaceAll('＿＿', '＿\u2060＿')}
           </span>
           {hint && <span className="quiz-prompt-hint">{hint}</span>}
         </>

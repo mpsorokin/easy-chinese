@@ -14,6 +14,7 @@ import { dayTime } from '@/pages/stats/model/period.ts';
 import { SectionHeading } from '@/pages/stats/ui/StatsParts.tsx';
 import {
   classesPath,
+  grammarPath,
   journeyReviewPath,
   radicalsPath,
   readingPath,
@@ -26,6 +27,7 @@ const areaPaths = {
   class: classesPath,
   story: readingPath,
   radical: radicalsPath,
+  grammar: grammarPath,
 } as const;
 
 // The day of the next review as the learner would say it.
