@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import {
   countSentences,
   draftsValue,
+  insertPiece,
   lineText,
   MAX_TEXT,
   saveDraft,
@@ -19,7 +20,11 @@ import {
   grammarWritingPath,
 } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { formatDate, useStoredValue } from '@/shared/lib/index.ts';
+import {
+  formatDate,
+  useStorageSaved,
+  useStoredValue,
+} from '@/shared/lib/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import {
   GrammarLayout,
@@ -37,6 +42,8 @@ export default function WritingPage() {
   const navigate = useNavigate();
   const area = useRef<HTMLTextAreaElement>(null);
   const [failed, setFailed] = useState(false);
+  const [full, setFull] = useState(false); // the last piece did not fit
+  const saved = useStorageSaved();
   const id = useId();
   if (!state || !card) return <Navigate to={grammarPath} replace />;
   const { unit, submissions, open } = state;
@@ -46,20 +53,23 @@ export default function WritingPage() {
   const { writing, phrases } = unit;
   const { text, revisionOf } = drafts[unit.id] ?? { text: '' };
   const { counted, ignored } = countSentences(text);
-  const write = (next: string) =>
+  const write = (next: string) => {
+    setFull(false);
     saveDraft(
       unit.id,
       next ? { text: next, ...(revisionOf && { revisionOf }) } : undefined,
     );
+  };
   // Puts a piece where the cursor is.
   const insert = (piece: string) => {
     const field = area.current;
     const from = field?.selectionStart ?? text.length;
     const to = field?.selectionEnd ?? text.length;
-    const next = (text.slice(0, from) + piece + text.slice(to)).slice(
-      0,
-      MAX_TEXT,
-    );
+    const next = insertPiece(text, piece, from, to);
+    if (next === undefined) {
+      setFull(true);
+      return;
+    }
     // The cursor moves at once: a frame later it could already be in the way of typing.
     flushSync(() => write(next));
     field?.focus();
@@ -147,8 +157,13 @@ export default function WritingPage() {
             max={writing.minSentences}
           />
           <span>{g.sentences(counted, writing.minSentences)}</span>
-          <span>{g.draftSaved}</span>
+          {saved && <span>{g.draftSaved}</span>}
         </div>
+        {full && (
+          <p className="grammar-problem" role="alert">
+            {g.textFull(MAX_TEXT)}
+          </p>
+        )}
         {ignored > 0 && <p className="grammar-muted">{g.sentencesIgnored}</p>}
         {failed && (
           <p className="grammar-problem" role="alert">

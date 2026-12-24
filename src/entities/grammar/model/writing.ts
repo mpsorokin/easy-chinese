@@ -119,6 +119,18 @@ export const mergeWritings = (
     ].sort((x, y) => x.at - y.at),
   }));
 
+// The text with a piece put in place of what is selected; undefined when it would be longer
+// than a text may be: cutting it would take the end of what the learner wrote.
+export function insertPiece(
+  text: string,
+  piece: string,
+  from: number,
+  to: number,
+): string | undefined {
+  const next = text.slice(0, from) + piece + text.slice(to);
+  return next.length <= MAX_TEXT ? next : undefined;
+}
+
 // Texts not handed in yet, by unit. They stay on the device.
 export type Draft = { text: string; revisionOf?: string };
 export type Drafts = Readonly<Record<string, Draft>>;

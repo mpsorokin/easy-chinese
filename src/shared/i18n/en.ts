@@ -664,6 +664,8 @@ export const t = {
     submitHint:
       'A text cannot be changed after that. You can always write a new version.',
     draftSaved: 'The draft is kept on this device.',
+    textFull: (max: number) =>
+      `No room for this phrase: a text has at most ${max} characters.`,
     submitFailed:
       'Could not save the text. Free some browser storage and try again.',
     revising: 'You are writing a corrected version.',
