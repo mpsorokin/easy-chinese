@@ -60,6 +60,8 @@ function WritingRound({
       className="class-translation-page"
       back={unit.back.to}
       exitLabel={unit.back.children}
+      // Writing is optional in a check, so it must not hold its words back.
+      mistakes={kind !== 'check'}
       build={() => classWritingQuestions(words)}
       saveScore={(score, result) => savePractice(kind, roundKey, score, result)}
     />

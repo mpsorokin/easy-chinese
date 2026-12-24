@@ -7,7 +7,7 @@ import { type Question } from '@/entities/exercise/index.ts';
 import { QuizPage } from '@/widgets/quiz/index.ts';
 
 // One practice round over a part of the words of a class or a story: mistakes are kept
-// under `session`, the best score (0 to 5 stars) goes to `saveScore`.
+// under `session` unless `mistakes` is false, the best score (0 to 5 stars) goes to `saveScore`.
 export default function PracticeRound({
   session,
   title,
@@ -21,6 +21,7 @@ export default function PracticeRound({
   exitLabel,
   build,
   manualNext,
+  mistakes = true,
   saveScore,
 }: {
   session: string;
@@ -37,6 +38,7 @@ export default function PracticeRound({
   exitLabel: string;
   build: () => Question[];
   manualNext?: boolean;
+  mistakes?: boolean;
   saveScore: (score: number, result: RoundResult) => void;
 }) {
   const { search } = useLocation();
@@ -70,7 +72,7 @@ export default function PracticeRound({
       build={build}
       manualNext={manualNext}
       trackActivity="daily"
-      mistakes
+      mistakes={mistakes}
       onFinish={(_grade, stars, result) => saveScore(stars, result)}
     />
   );

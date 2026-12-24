@@ -68,7 +68,7 @@ unavailable. The word card can report a missing Chinese voice or a playback fail
    at once and tells how many words are ready and how long until the next one. Six words are enough for a check; more than 15 are split evenly into several. Each
    stage shows its checks, the next word with its time, and the words still waiting.
 3. Select **Start**. The words of a started check no longer change. Finish the five exercises
-   (writing is optional) and work through the mistakes of the check. A word gets its new status
+   (writing is optional and adds no mistakes) and work through the mistakes of the check. A word gets its new status
    once every exercise is finished and it is not in the mistakes.
 4. **Statistics** counts the words passed, accuracy, missed words and time of each stage and of
    each finished check. The rounds also count in Stats.
