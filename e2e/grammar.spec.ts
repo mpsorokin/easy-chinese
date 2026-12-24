@@ -127,6 +127,28 @@ test.describe('an open unit', () => {
     await expect(prompt.locator('.quiz-prompt-text')).toHaveText(text);
   });
 
+  test('a missed dictation is heard again in the mistakes', async ({
+    page,
+  }) => {
+    await page.goto(`/grammar/${unit.id}/practice/phrases/3`);
+    const field = page.getByLabel(t.quizText.input);
+    await field.fill('不知道');
+    await field.press('Enter');
+    const model = await page.locator('.quiz-text-model').textContent();
+    await page.keyboard.press('Enter');
+    await expect(quizCounter(page)).toHaveText(`2 / ${unit.phrases.length}`);
+
+    await page.goto(`/grammar/${unit.id}/practice/mistakes`);
+    const prompt = page.locator('.quiz-prompt');
+    await expect(prompt.getByText(g.ask.dictation)).toBeVisible();
+    await expect(prompt.locator('.quiz-prompt-text')).toBeHidden();
+    await field.fill(model!);
+    await page.keyboard.press('Enter');
+    await expect(page.getByText(t.quizRight)).toBeVisible();
+    await page.goto(`/grammar/${unit.id}`);
+    await expect(page.getByRole('link', { name: /Mistakes/ })).toBeHidden();
+  });
+
   test('a text is handed in, assessed by an AI and corrected', async ({
     page,
     context,
@@ -246,6 +268,10 @@ test.describe('the boss', () => {
       await expect(quizCounter(page)).toHaveText(t.stepOfTotal(i + 1, total));
       const exercise = unit.drills.boss.flat()[i]!;
       if (exercise.type === 'choice') {
+        if (exercise.listen) {
+          await expect(page.getByText(exercise.prompt)).toBeHidden();
+          await page.getByRole('button', { name: t.quizPlayAudio }).click();
+        }
         const right = page.locator('.quiz-option', { hasText: exercise.right });
         await (i ? right : page.locator('.quiz-option').first()).click();
         continue;

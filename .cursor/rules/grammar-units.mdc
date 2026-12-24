@@ -47,7 +47,8 @@ the others. Everything is in English and Chinese only.
 ## Words and phrases (`words.ts`)
 
 - 8–18 words and 8–18 phrases: each list is a round of its own. `core` words are used in the
-  exercises, `extra` ones only have to be recognized.
+  exercises, `extra` ones only have to be recognized: the boss never asks to type them. There
+  have to be at least four of each kind: the wrong options come from the same kind.
 - Five examples per word, the last two harder; four per phrase. All are always shown.
 - Each example contains the word once, and its English tells which word it is: the round "Fill in
   the sentence" takes the word out and shows the English.
@@ -70,8 +71,10 @@ the others. Everything is in English and Chinese only.
   out). Use the helpers of `model/say.ts`. An exercise with the prompt `Correct the mistake` must
   not accept its `source`.
 - `order`: `also` lists every right order, the model answer included (`orders` of `say.ts`).
-- Boss: new sentences, from choosing to writing, kept in that order. No answer can be marked as
-  right by hand there, so every prompt names all it wants.
+- Boss: sentences found nowhere else in the unit, from choosing to writing, kept in that order,
+  one of the choices with `listen`. No answer can be marked as right by hand there, so every
+  prompt has one meaning: a translation or a sentence to change, not "Write a sentence with
+  these words", which a longer right answer would fail.
 - Add the answers most likely to be judged wrongly, right and wrong ones, to `units.test.ts`, in a
   `describe` of the unit (`checkOf`).
 
@@ -87,7 +90,8 @@ units give fewer starters.
 - `src/pages/grammar/course/ui/UnitPage.tsx`: `LOOKS` has the picture and the icon of the words. A
   unit without its own shows the alarm clock of Unit 1.
 - `model/say.ts`: add the new phrases to `DO` and the new places to `PLACE`. `say` puts the times
-  before the action, `at` and `go` a place in front of it.
+  before the action, `at` and `go` a place in front of it. It also takes 要 and 会: for a fact
+  ("I work at a shop") write the pattern without it. `MINUTES` are any minutes after 点.
 - `model/assessment.ts`: `wordOrder` in `MEANING` tells the AI the word order taught so far, for all
   units alike.
 - `dayParts` is optional: only a unit about the time of day has it.
@@ -98,7 +102,7 @@ labelled "Choose the time".
 ## Changing a unit
 
 - Never rename or reuse an id (unit, exercise, phrase), and do not change the text of a word: the
-  mistakes are saved under them, and the stars under `<unit>:<session>:<part>`. A new exercise takes
+  mistakes are saved under them (what was missed by ear under `<item>@ear`), and the stars under `<unit>:<session>:<part>`. A new exercise takes
   the next free number.
 - Moving exercises between parts changes what the saved stars stand for.
 - When a flow changes, update `docs/user-flows/grammar.md`.

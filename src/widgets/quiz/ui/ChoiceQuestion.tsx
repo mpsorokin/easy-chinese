@@ -19,18 +19,23 @@ const CHOICE_LABEL = {
 export default function ChoiceQuestion({
   q,
   answered,
+  readUnheard,
   onAnswer,
 }: {
   q: Question;
   answered: boolean;
+  // A listening question that cannot be played is read instead.
+  readUnheard?: boolean;
   onAnswer: (right: boolean) => void;
 }) {
   const [picked, setPicked] = useState<number>();
   const [heard, setHeard] = useState(false);
+  const [silent, setSilent] = useState(!canSpeak());
   const [optionSpeechError, setOptionSpeechError] = useState(false);
   const stopOption = useRef<(() => void) | undefined>(undefined);
   const mode = q.mode ?? 'show';
   const audioOnly = mode === 'listenOnly';
+  const written = readUnheard && silent;
   const listenLabel = q.label ?? t.quizChooseEnglish;
   const singleChars =
     q.optionLang === 'zh' &&
@@ -67,6 +72,8 @@ export default function ChoiceQuestion({
               audio={q.audio}
               heard={heard || answered}
               onPlayed={() => setHeard(true)}
+              onSilent={() => setSilent(true)}
+              text={written && !answered ? q.prompt : undefined}
             />
             <p className="quiz-listening-instruction">{listenLabel}</p>
           </>
@@ -109,7 +116,7 @@ export default function ChoiceQuestion({
                 (wrong ? ' wrong' : '')
               }
               lang={optionLang}
-              disabled={answered || (audioOnly && !heard)}
+              disabled={answered || (audioOnly && !heard && !written)}
               onClick={() => pick(k)}
             >
               {option}
@@ -148,10 +155,14 @@ function ListeningPrompt({
   audio,
   heard,
   onPlayed,
+  onSilent,
+  text,
 }: {
   audio?: Audio;
   heard: boolean;
   onPlayed: () => void;
+  onSilent: () => void;
+  text?: string; // shown in place of the sound
 }) {
   const [playback, setPlayback] = useState<'idle' | 'playing' | 'error'>(
     'idle',
@@ -175,7 +186,10 @@ function ListeningPrompt({
         onPlayed();
       },
       onStop: () => setPlayback('idle'),
-      onError: () => setPlayback('error'),
+      onError: () => {
+        setPlayback('error');
+        onSilent();
+      },
     });
   }
 
@@ -197,6 +211,11 @@ function ListeningPrompt({
       {(!playable || playback === 'error') && (
         <span className="quiz-listening-error" role="status">
           {playable ? t.readingAudioError : t.readingNoSpeech}
+        </span>
+      )}
+      {text && (
+        <span className="quiz-prompt-text quiz-prompt-sentence" lang="zh-Hans">
+          {text}
         </span>
       )}
     </div>

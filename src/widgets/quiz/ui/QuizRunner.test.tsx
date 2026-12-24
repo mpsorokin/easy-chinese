@@ -240,6 +240,25 @@ it('keeps the listening prompt hidden when speech synthesis is unavailable', () 
   ).toBe(true);
 });
 
+it('shows the text of a listening question instead, where the round asks for it', () => {
+  vi.spyOn(speech, 'canSpeak').mockReturnValue(true);
+  const speak = vi.spyOn(speech, 'speakChinese').mockImplementation(() => {});
+  const onFinish = vi.fn();
+  render(
+    <QuizRunner
+      questions={[listeningQuestion]}
+      readUnheard
+      onFinish={onFinish}
+    />,
+  );
+  expect(screen.queryByText('你好')).toBeNull();
+  tap('Play audio');
+  act(() => speak.mock.lastCall?.[1]?.onError?.('failed'));
+  expect(screen.getByText('你好')).toBeTruthy();
+  tap('hello');
+  expect(onFinish).toHaveBeenCalledWith(3, 5, { right: 1, total: 1 });
+});
+
 const pronunciationQuestion: ChoiceQuestion = {
   kind: 'choice',
   optionLang: 'pinyin',

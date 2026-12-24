@@ -79,7 +79,7 @@ export const PLACE = {
   school: '学校[里]',
   office: '(公司|办公室)[里]',
   library: '图书馆[里]',
-  shop: '商店[里]',
+  shop: '(商店[里]|店里)',
   restaurant: '(饭馆|饭店|餐厅|餐馆)[里]',
   park: '公园[里]',
   hospital: '医院[里]',
@@ -88,6 +88,7 @@ export const PLACE = {
   classroom: '教室[里]',
   cinema: '电影院[里]',
   airport: '机场',
+  station: '火车站',
   beijing: '北京',
 } as const;
 
@@ -100,9 +101,12 @@ export const MORNING = '(早上|上午)';
 export const HALF = '(半|三十[分])';
 export const QUARTER = '(一刻|十五[分])';
 
+// Any minutes after the hour. 8:30 typed in digits is read as 八点三十分, 8:05 as 八点零五分.
+const DIGIT = '(一|二|三|四|五|六|七|八|九)';
+export const MINUTES = `(半|一刻|三刻|[零]${DIGIT}分|零${DIGIT}|十分|(十${DIGIT}|(二|三|四|五)十[${DIGIT}])[分])`;
+
 // Clock times for sentences of the learner's own.
-const clock = (hours: string) =>
-  `(${hours})点[(半|一刻|三刻|十分|二十分|四十分|五十分)]`;
+const clock = (hours: string) => `(${hours})点[${MINUTES}]`;
 export const ANY_TIME = clock('一|两|三|四|五|六|七|八|九|十|十一|十二');
 // The hours that go with each part of the day; 下午十点 is a mistake Unit 1 corrects.
 const HOURS = {

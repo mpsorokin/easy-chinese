@@ -2,6 +2,7 @@ import { Navigate, useParams } from 'react-router';
 import { itemQuestions, unitCard } from '@/entities/grammar/index.ts';
 import {
   grammarMistakeSource,
+  mistakeOf,
   mistakesSession,
   saveItemReviewed,
   saveMistakesTry,
@@ -36,8 +37,10 @@ export default function MistakesPage() {
       exitLabel={g.backToUnit}
       build={() => itemQuestions(unit, mistakes).slice(0, ROUND)}
       manualNext
+      readUnheard
       trackActivity="daily"
-      onAnswer={({ item }, right) => {
+      onAnswer={(question, right) => {
+        const item = mistakeOf(question);
         if (right && item) saveItemReviewed(scope, item);
       }}
       onFinish={(_grade, _stars, result) => saveMistakesTry(scope, result)}

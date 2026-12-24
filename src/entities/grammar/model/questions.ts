@@ -1,6 +1,9 @@
 // The rounds of a unit as the questions of a quiz. Randomness comes in as `rng`.
 import {
+  byEar,
   choice,
+  isByEar,
+  withoutEar,
   type ChoiceQuestion,
   type Question,
   type Rng,
@@ -105,6 +108,7 @@ function heardWord(
     reveal: reveal(w, en),
     audio: { text: w },
     item: w,
+    mistake: byEar(w),
   };
 }
 
@@ -185,6 +189,7 @@ const phraseDictation = (phrase: Phrase): TextQuestion => {
     accept: [],
     clue: phrase.en,
     audio: { text },
+    mistake: byEar(phrase.id),
   };
 };
 
@@ -286,7 +291,8 @@ export function sessionQuestions(
 }
 
 // The missed items of a unit (words, phrases and exercises by id) as questions, in the given
-// order. An item the unit no longer has is left out.
+// order. A word or phrase missed by ear is only heard again. An item the unit no longer has is
+// left out.
 export function itemQuestions(
   unit: GrammarUnit,
   items: readonly string[],
@@ -296,10 +302,11 @@ export function itemQuestions(
   const phrases = new Map(unit.phrases.map((phrase) => [phrase.id, phrase]));
   const exercises = new Map(unitExercises(unit).map((ex) => [ex.id, ex]));
   return items.flatMap((item): Question[] => {
-    const word = words.get(item);
-    if (word) return [wordQuestion(unit, word, rng)];
-    const phrase = phrases.get(item);
-    if (phrase) return [phraseText(phrase)];
+    const heard = isByEar(item);
+    const word = words.get(withoutEar(item));
+    if (word) return [(heard ? heardWord : wordQuestion)(unit, word, rng)];
+    const phrase = phrases.get(withoutEar(item));
+    if (phrase) return [(heard ? phraseDictation : phraseText)(phrase)];
     const exercise = exercises.get(item);
     return exercise ? [exerciseQuestion(exercise, rng)] : [];
   });
@@ -316,13 +323,14 @@ export function itemText(unit: GrammarUnit, item: string): string | undefined {
     !isChinese(question.prompt)
   )
     return `${question.prompt} — ${question.options[question.answer]}`;
-  return question.audio?.text ?? question.reveal;
+  const text = question.audio?.text ?? question.reveal;
+  return isByEar(item) ? t.grammar.byEar(text) : text;
 }
 
 // Whether the unit still has a missed item: one taken out of it cannot be answered.
 export const hasItem = (unit: GrammarUnit, item: string) =>
-  unit.words.some(({ w }) => w === item) ||
-  unit.phrases.some(({ id }) => id === item) ||
+  unit.words.some(({ w }) => w === withoutEar(item)) ||
+  unit.phrases.some(({ id }) => id === withoutEar(item)) ||
   unitExercises(unit).some(({ id }) => id === item);
 
 // The rules behind the missed exercises, the most missed first.

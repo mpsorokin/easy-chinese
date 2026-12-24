@@ -63,8 +63,12 @@ export type Rng = () => number;
 // would give the answer away (the reading in the pinyin quiz, the word to build).
 export type Audio = { text: string; afterAnswer?: boolean };
 
-// Why the answer is right, shown once it is given.
-type Explained = { explanation?: string };
+type Explained = {
+  // Why the answer is right, shown once it is given.
+  explanation?: string;
+  // What a mistake is kept under, when that is not `item` (byEar.ts).
+  mistake?: string;
+};
 
 // One multiple-choice question: `prompt` is shown big (a character or word), `hint` under it.
 // Options are shown as text; for 'build' questions they are characters to tap in order.

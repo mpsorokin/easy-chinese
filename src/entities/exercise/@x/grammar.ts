@@ -7,3 +7,5 @@ export type {
   TextQuestion,
 } from '../model/types.ts';
 export { choice } from '../model/random.ts';
+export { byEar, isByEar, withoutEar } from '../model/byEar.ts';
+export { normalizeAnswer } from '../model/textAnswer.ts';

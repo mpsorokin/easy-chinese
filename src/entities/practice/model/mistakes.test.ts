@@ -4,6 +4,7 @@ import {
   legacyClassMistakes,
   markItemReviewed,
   mergeMistakes,
+  missedTimes,
   mistakesByArea,
   normalizeMistakes,
   pendingEntries,
@@ -69,6 +70,32 @@ it('counts the waiting words of the classes, stories and radicals', () => {
     { area: 'class', count: 2 },
     { area: 'story', count: 1 },
   ]);
+});
+
+it('keeps what was missed by ear in grammar apart from the rest', () => {
+  const scope = 'grammar:unit-1';
+  let mistakes = recordMistake(undefined, `${scope}:words:1`, '后天', 1);
+  mistakes = recordMistake(mistakes, `${scope}:words:2`, '后天@ear', 2);
+  mistakes = recordMistake(mistakes, `${scope}:phrases:3`, 'phrases-1@ear', 3);
+  expect(pendingItems(mistakes, scope)).toEqual([
+    '后天',
+    '后天@ear',
+    'phrases-1@ear',
+  ]);
+  // Both are the same word to the vocabulary.
+  expect(missedTimes(mistakes).map(({ item }) => item)).toEqual([
+    '后天',
+    '后天',
+    'phrases-1',
+  ]);
+  mistakes = markItemReviewed(mistakes, scope, '后天', 4);
+  expect(pendingItems(mistakes, scope)).toEqual(['后天@ear', 'phrases-1@ear']);
+  // A backup is read back with the same entries, and importing it again adds none.
+  expect(normalizeMistakes(mistakes)).toEqual(mistakes);
+  expect(mergeMistakes(mistakes, normalizeMistakes(mistakes))).toEqual(
+    mistakes,
+  );
+  expect(recordMistake(undefined, 'class:5', '做@ear', 1)).toBeUndefined();
 });
 
 it('merges devices the same way in any order, keeping what was done done', () => {

@@ -272,7 +272,7 @@ export const rules: readonly Rule[] = [
     title: 'How you get there',
     text: [
       'The way you travel stands before 去 and before 回家: 坐地铁去公司 is “take the metro and go to the office”, in English “go to the office by metro”.',
-      '坐 is for whatever carries you, 开车 for driving yourself. The time stands before all of it.',
+      '坐, “sit”, is for what you ride as a passenger: 坐地铁, 坐火车, 坐出租车. If you drive yourself, it is 开车. The time stands before all of it.',
     ],
     pattern: [
       { role: 's', name: 'Subject' },

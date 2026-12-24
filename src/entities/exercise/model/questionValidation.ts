@@ -12,6 +12,7 @@ export function isQuestion(x: unknown): x is Question {
   if (!isRecord(x) || !isStr(x.prompt) || !isStr(x.reveal)) return false;
   if (
     (x.item !== undefined && !isStr(x.item)) ||
+    (x.mistake !== undefined && !isStr(x.mistake)) ||
     (x.hint !== undefined && !isStr(x.hint)) ||
     (x.kind !== 'text' && x.label !== undefined && !isStr(x.label)) ||
     (x.explanation !== undefined && !isStr(x.explanation)) ||

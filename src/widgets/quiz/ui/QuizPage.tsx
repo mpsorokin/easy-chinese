@@ -69,6 +69,7 @@ export default function QuizPage({
   trackActivity = true,
   mistakes = false,
   exam,
+  readUnheard,
   onAnswer,
   resultActions,
 }: {
@@ -93,6 +94,7 @@ export default function QuizPage({
   mistakes?: boolean;
   // No hints and no word on the answers until the end, nor Add to Mistakes.
   exam?: boolean;
+  readUnheard?: boolean; // see QuizRunner
   onAnswer?: (question: Question, right: boolean) => void;
   // More to do from the result screen.
   resultActions?: ReactNode;
@@ -259,6 +261,7 @@ export default function QuizPage({
         manualNext={manualNext}
         canAddToMistakes={mistakes && !exam}
         exam={exam}
+        readUnheard={readUnheard}
       />
     </main>
   );

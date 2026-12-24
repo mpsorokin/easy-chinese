@@ -562,6 +562,7 @@ export const t = {
     // Mistakes
     mistakesTitle: 'Your mistakes',
     mistakesHint: 'An item leaves the list once you answer it right.',
+    byEar: (text: string) => `${text} (by ear)`,
     weakRules: 'Rules to look at again',
     // Writing
     writing: 'Write a text',

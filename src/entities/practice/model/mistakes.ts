@@ -1,7 +1,9 @@
 // The words missed in the rounds of a class, a story or a radical: one entry per word, kept
 // under '<scope>:<word>' ('class:5:做'). A grammar unit keeps its exercises the same way, by id
-// ('grammar:unit-1:swap-3'). Why or how it was missed is not kept. A word leaves
-// the list once it has passed every type of exercise (pages/mistakes).
+// ('grammar:unit-1:swap-3'), and what was missed by ear apart ('grammar:unit-1:后天@ear').
+// Why or how it was missed is not kept otherwise. A word leaves the list once it has passed
+// every type of exercise (pages/mistakes).
+import { withoutEar } from '@/entities/exercise/@x/practice.ts';
 import { isRecord, isTime, mergeRecords } from '@/shared/lib/index.ts';
 
 export type Mistake = {
@@ -36,8 +38,9 @@ export const mistakesSessions = <T>(quiz: Record<string, T>, scope: string) =>
       key.startsWith(`${mistakesSession(scope)}:`),
   );
 
+// Only grammar keeps what was missed by ear apart. (No lookbehind: older Safari has none.)
 const KEY =
-  /^((?:class:(?:boss-)?\d+|story:[a-z\d-]+|radical:[a-z\d-]+|grammar:unit-\d+)):(\p{Script=Han}+(?:、\p{Script=Han}+)*|[a-z]+-\d+)$/u;
+  /^(?!(?!grammar:).*@ear$)((?:class:(?:boss-)?\d+|story:[a-z\d-]+|radical:[a-z\d-]+|grammar:unit-\d+)):((?:\p{Script=Han}+(?:、\p{Script=Han}+)*|[a-z]+-\d+)(?:@ear)?)$/u;
 
 const mistakeKey = (source: string, item: string) =>
   `${source.split(':').slice(0, 2).join(':')}:${item}`;
@@ -81,7 +84,7 @@ export const missedItems = (
 // Every word ever missed, in any scope, and when its entry last changed.
 export const missedTimes = (mistakes: Mistakes | undefined) =>
   entriesOf(mistakes).map(({ item, at, doneAt }) => ({
-    item,
+    item: withoutEar(item),
     at: Math.max(at, doneAt ?? 0),
   }));
 

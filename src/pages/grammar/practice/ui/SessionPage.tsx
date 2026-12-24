@@ -59,6 +59,7 @@ export default function SessionPage() {
       trackActivity="daily"
       mistakes
       exam={boss}
+      readUnheard={boss}
       onFinish={(_grade, stars, result) =>
         savePractice('grammar', key, stars, result)
       }

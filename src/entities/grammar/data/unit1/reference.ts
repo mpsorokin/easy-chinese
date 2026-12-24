@@ -155,7 +155,7 @@ export const rules: readonly Rule[] = [
     id: 'big-small',
     title: 'From big to small',
     text: [
-      'When you give several times at once, go from the largest to the smallest: the day, then the part of the day, then the clock. English does the opposite: “at eight in the evening tomorrow”.',
+      'When you give several times at once, go from the largest to the smallest: the day, then the part of the day, then the clock. English often does the opposite: “at eight in the evening tomorrow”.',
       'The whole group acts as one time and stands before the verb.',
     ],
     pattern: [
@@ -196,7 +196,7 @@ export const rules: readonly Rule[] = [
       {
         wrong: '我 八点 晚上 明天 看 书',
         right: '我 明天 晚上 八点 看 书',
-        why: 'This goes from small to big, as in English. Turn it around.',
+        why: 'This goes from small to big, as English often does. Turn it around.',
       },
     ],
     note: '今天晚上 and 明天晚上 are often shortened to 今晚 and 明晚.',

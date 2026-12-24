@@ -52,6 +52,7 @@ export default function QuizRunner({
   onAnswer,
   manualNext = false,
   canAddToMistakes = false,
+  readUnheard,
   exam = false,
   onRevealComplete,
   onComplete,
@@ -73,6 +74,8 @@ export default function QuizRunner({
   ) => void;
   manualNext?: boolean;
   canAddToMistakes?: boolean;
+  // For a round without a way to skip: a listening question that cannot be played is read.
+  readUnheard?: boolean;
   // No hints and no word on the answers until the end.
   exam?: boolean;
   onRevealComplete?: (answers: Answer[]) => void;
@@ -174,6 +177,7 @@ export default function QuizRunner({
           key={i}
           q={q}
           answered={answered}
+          readUnheard={readUnheard}
           onAnswer={(right) => answer(right)}
         />
       ) : q.kind === 'build' ? (

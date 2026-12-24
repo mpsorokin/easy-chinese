@@ -23,10 +23,12 @@ Activities and Places*, are ready.
    counts it as right, unless **Show answer** was used. Leaving a round keeps its answers for
    14 days, an open comparison with the model answer included.
 4. A wrong or skipped item goes to the unit's **Mistakes**
-   (`/grammar/{unit}/practice/mistakes`) and leaves them once answered right. The unit names the
-   rules behind them. Finishing the round over the words moves them to **Learning**, never to
+   (`/grammar/{unit}/practice/mistakes`) and leaves them once answered right. A word or phrase
+   missed when it was only heard waits there on its own and is heard again; one that cannot be
+   played is shown. The unit names the rules behind them. Finishing the round over the words moves them to **Learning**, never to
    **Known**.
-5. The **Unit boss** opens with 3+ stars in every round and a text handed in. It gives no hints
+5. The **Unit boss** opens with 3+ stars in every round and a text handed in. One of its
+   questions is only heard, or shown where the device cannot play it. It gives no hints
    and shows the answers, and puts the missed ones on the Mistakes, only at the end. Every round and the boss with 4+ stars give gold; a
    text that has passed its assessment as well, platinum.
 
@@ -36,7 +38,8 @@ Activities and Places*, are ready.
 ## Write a text and have it assessed
 
 1. **Write a text** (`/grammar/{unit}/writing`) keeps a draft on the device. Repeated sentences
-   and ones shorter than three characters do not count. **Submit** hands
+   and ones shorter than three characters do not count; a sentence ends with 。, a Latin full stop
+   or a new line, and another time (7点, 8点) makes it another sentence. **Submit** hands
    it in: the text does not change any more and waits for its assessment.
 2. On its page (`/grammar/{unit}/writing/{text}`), **Copy all** copies the task, the rules, the
    scale, the text and the format of the answer. Paste it into any AI chat, copy the whole

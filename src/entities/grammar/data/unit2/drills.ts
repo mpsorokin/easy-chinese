@@ -604,11 +604,12 @@ const change: readonly Exercise[] = [
     id: 'change-5',
     rule: 'ride',
     source: '我去学校坐地铁。',
-    prompt: 'Correct the mistake',
+    prompt: 'Say that you go to school by metro',
     zh: '我 坐 地铁 去 学校',
     accept: say([], `${DO.metro}${DO.school}`),
     clue: 'How you travel comes first',
-    explanation: 'The way of travel comes before 去.',
+    explanation:
+      'The way of travel comes before 去. The other order says that you go to school in order to take the metro there.',
   },
   {
     type: 'text',
@@ -1043,8 +1044,9 @@ const mixed: readonly Exercise[] = [
     prompt: '我＿＿公园跑步。',
     hint: 'I run in the park.',
     right: '在',
-    wrong: ['坐', '回', '是'],
-    explanation: '在 marks the place where you do something.',
+    wrong: ['去', '坐', '回'],
+    explanation:
+      '在 marks the place where you do something. With 去 you would be going there for a run.',
   },
   {
     type: 'choice',
@@ -1169,12 +1171,17 @@ const boss: readonly Exercise[] = [
   },
   {
     type: 'choice',
-    id: 'boss-5',
+    id: 'boss-18',
     rule: 'ride',
-    prompt: 'She goes to the hospital by taxi.',
-    right: '她坐出租车去医院。',
-    wrong: ['她去医院坐出租车。', '她坐医院去出租车。', '她去坐出租车医院。'],
-    explanation: 'The way of travel, then 去 and the place.',
+    prompt: '她明天坐出租车去学校。',
+    listen: true,
+    right: 'She’s going to school by taxi tomorrow.',
+    wrong: [
+      'She’s going to school by metro tomorrow.',
+      'She’s going to school by taxi today.',
+      'She’s going to the hospital by taxi tomorrow.',
+    ],
+    explanation: 'When, how, where to: 明天, 坐出租车, 去学校.',
   },
   {
     type: 'order',
@@ -1229,7 +1236,8 @@ const boss: readonly Exercise[] = [
     rule: 'place',
     prompt: 'I work at a shop.',
     zh: '我 在 商店 工作',
-    accept: say([], at(PLACE.shop, DO.work)),
+    // A fact: not with the 要 and 会 of `say`.
+    accept: [`我${at(PLACE.shop, DO.work)}`],
     explanation: '在商店 before the verb.',
   },
   {
@@ -1254,10 +1262,10 @@ const boss: readonly Exercise[] = [
     type: 'text',
     id: 'boss-14',
     rule: 'ride',
-    prompt: 'I’m going to the airport by metro the day after tomorrow.',
-    zh: '我 后天 坐 地铁 去 机场',
-    accept: say(['后天'], `${DO.metro}${go(PLACE.airport)}`),
-    explanation: '后天, then 坐地铁, then 去机场.',
+    prompt: 'I’m going to the hospital by metro the day after tomorrow.',
+    zh: '我 后天 坐 地铁 去 医院',
+    accept: say(['后天'], `${DO.metro}${go(PLACE.hospital)}`),
+    explanation: '后天, then 坐地铁, then 去医院.',
   },
   {
     type: 'text',
@@ -1280,13 +1288,13 @@ const boss: readonly Exercise[] = [
   },
   {
     type: 'text',
-    id: 'boss-17',
-    rule: 'go',
-    source: '每天 · 去 · 超市 · 买东西',
-    prompt: 'Write a sentence about yourself with all four',
-    zh: '我 每天 去 超市 买 东西',
-    accept: ownOn('每天', '去超市[里]买东西'),
-    explanation: '每天, 去超市, 买东西: when, where to, what for.',
+    id: 'boss-19',
+    rule: 'ride',
+    source: '我每天在超市买东西。',
+    prompt: 'Keep the habit, but say that you go there by metro to shop',
+    zh: '我 每天 坐 地铁 去 超市 买 东西',
+    accept: say(['每天'], `${DO.metro}${go(PLACE.supermarket, DO.things)}`),
+    explanation: '去 in place of 在, and the way of travel before it.',
   },
 ];
 

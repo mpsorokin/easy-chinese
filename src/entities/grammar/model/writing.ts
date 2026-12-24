@@ -6,6 +6,7 @@ import {
   type Assessment,
   type WritingError,
 } from '@/entities/grammar/model/assessment.ts';
+import { normalizeAnswer } from '@/entities/exercise/@x/grammar.ts';
 import { grammarUnit } from '@/entities/grammar/model/units.ts';
 import { isRecord, isTime, mergeRecords } from '@/shared/lib/index.ts';
 
@@ -35,14 +36,20 @@ export const submissionId = (unit: string, slug: string | undefined) =>
 // The shortest sentence has three characters: 我付钱.
 const MIN_SENTENCE = 3;
 
+const hanCount = (text: string) =>
+  (text.match(/\p{Script=Han}/gu) ?? []).length;
+
 // The sentences of a text that count: whole ones, each once. The others are `ignored`.
+// A full stop may be a Latin one too, but not the one inside 7.30. Digits tell sentences
+// apart (7点, 8点) but do not make a short one longer.
 export function countSentences(text: string) {
   const sentences = text
-    .split(/[。！？!?\n]+/u)
-    .map((sentence) => (sentence.match(/\p{Script=Han}/gu) ?? []).join(''))
-    .filter(Boolean);
+    .split(/[。．｡！？!?\n]+|\.(?!\d)/u)
+    .filter((sentence) => hanCount(sentence) > 0);
   const counted = new Set(
-    sentences.filter((sentence) => [...sentence].length >= MIN_SENTENCE),
+    sentences
+      .filter((sentence) => hanCount(sentence) >= MIN_SENTENCE)
+      .map((sentence) => normalizeAnswer(sentence)),
   ).size;
   return { counted, ignored: sentences.length - counted };
 }

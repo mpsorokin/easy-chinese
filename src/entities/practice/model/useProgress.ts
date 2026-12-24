@@ -62,6 +62,10 @@ export function saveExercise(
   updateProgress((p) => recordLesson(p, key, ex, grade, now, stars, result));
 }
 
+// What a question is kept under on the mistakes, if it goes there.
+export const mistakeOf = (question: Question) =>
+  ('mistake' in question && question.mistake) || question.item;
+
 // A wrong or skipped answer puts the word on the mistakes of the round's `source`, if it has one.
 export function saveQuizAnswer(
   question: Question,
@@ -71,10 +75,11 @@ export function saveQuizAnswer(
 ) {
   const now = Date.now();
   const { item } = question;
+  const missed = mistakeOf(question);
   updateProgress((progress) => {
     const mistakes =
-      source !== undefined && item && outcome !== 'right'
-        ? recordMistake(progress.mistakes, source, item, now)
+      source !== undefined && missed && outcome !== 'right'
+        ? recordMistake(progress.mistakes, source, missed, now)
         : progress.mistakes;
     const next =
       mistakes === progress.mistakes ? progress : { ...progress, mistakes };
@@ -95,11 +100,10 @@ export function saveQuizAnswer(
 export function saveMistakes(source: string, questions: readonly Question[]) {
   const now = Date.now();
   updateProgress((progress) => {
-    const mistakes = questions.reduce(
-      (list, { item }) =>
-        item ? recordMistake(list, source, item, now) : list,
-      progress.mistakes,
-    );
+    const mistakes = questions.reduce((list, question) => {
+      const missed = mistakeOf(question);
+      return missed ? recordMistake(list, source, missed, now) : list;
+    }, progress.mistakes);
     return mistakes === progress.mistakes
       ? progress
       : { ...progress, mistakes };

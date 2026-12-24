@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { checkAnswer, isQuestion } from '@/entities/exercise/index.ts';
+import { mistakeOf } from '@/entities/practice/index.ts';
 import { HSK1_LEVEL } from '@/entities/hanzi/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
 import { CHAPTERS, UNIT_CARDS } from './curriculum.ts';
 import { grammarGlosses } from './glosses.ts';
 import { lineText, lineWords } from './line.ts';
-import { itemQuestions, sessionQuestions } from './questions.ts';
+import {
+  hasItem,
+  itemQuestions,
+  itemText,
+  sessionQuestions,
+} from './questions.ts';
 import { isRead, readingOf } from './readings.ts';
 import type { Exercise, GrammarUnit, TextExercise } from './types.ts';
 import { GRAMMAR_UNITS, unitExercises, unitSessions } from './units.ts';
@@ -13,6 +19,17 @@ import { GRAMMAR_UNITS, unitExercises, unitSessions } from './units.ts';
 const HAN = /\p{Script=Han}/u;
 const texts = (unit: GrammarUnit) =>
   unitExercises(unit).filter((ex) => ex.type === 'text');
+// The Chinese sentence or phrase an exercise is about, without punctuation; none for a
+// choice that is all in English.
+const sentenceOf = (ex: Exercise) => {
+  const said =
+    ex.type !== 'choice'
+      ? lineText(ex.zh)
+      : [ex.say, ex.prompt.replace('＿＿', ex.right), ex.right].find(
+          (text) => text && HAN.test(text) && !/[a-z]/i.test(text),
+        );
+  return said?.replace(/\P{Script=Han}/gu, '');
+};
 const lines = (unit: GrammarUnit): string[] => [
   ...unit.words.flatMap(({ w, examples }) => [
     w,
@@ -55,9 +72,7 @@ describe.each(GRAMMAR_UNITS.map((unit) => [unit.id, unit] as const))(
     });
 
     it('shows every word and phrase in different sentences, none of the boss', () => {
-      const boss = unit.drills.boss
-        .flat()
-        .map((ex) => lineText(ex.type === 'choice' ? ex.right : ex.zh));
+      const boss = unit.drills.boss.flat().map(sentenceOf);
       const items = [
         ...unit.words.map(({ w, examples }) => ({ text: w, examples })),
         ...unit.phrases.map(({ zh, examples }) => ({
@@ -74,6 +89,30 @@ describe.each(GRAMMAR_UNITS.map((unit) => [unit.id, unit] as const))(
           expect.soft(boss).not.toContain(sentence);
         }
       }
+    });
+
+    it('keeps the sentences of the boss for the boss', () => {
+      const boss = unit.drills.boss.flat();
+      const seen = new Set([
+        ...unit.rules.flatMap(({ examples, mistakes }) => [
+          ...examples.map(({ zh }) => lineText(zh)),
+          ...mistakes.map(({ right }) => lineText(right)),
+        ]),
+        ...exercises.filter((ex) => !boss.includes(ex)).map(sentenceOf),
+      ]);
+      for (const ex of boss) {
+        const sentence = sentenceOf(ex);
+        expect.soft(sentence, ex.id).toBeTruthy();
+        expect.soft(seen, `${ex.id}: ${sentence}`).not.toContain(sentence);
+      }
+    });
+
+    it('does not ask to write in the boss a word only to recognize', () => {
+      const extra = unit.words.filter(({ core }) => !core).map(({ w }) => w);
+      for (const ex of unit.drills.boss.flat())
+        if (ex.type === 'text')
+          for (const w of extra)
+            expect.soft(lineText(ex.zh), ex.id).not.toContain(w);
     });
 
     it('names each item once, and only its own rules', () => {
@@ -156,7 +195,29 @@ describe.each(GRAMMAR_UNITS.map((unit) => [unit.id, unit] as const))(
         ...exercises.map(({ id }) => id),
       ];
       expect(itemQuestions(unit, items).map(({ item }) => item)).toEqual(items);
-      expect(itemQuestions(unit, ['gone-1'])).toEqual([]);
+      expect(itemQuestions(unit, ['gone-1', '凌晨@ear'])).toEqual([]);
+    });
+
+    it('asks by ear again what was missed by ear', () => {
+      const heard = (['words', 'phrases'] as const).flatMap((session) =>
+        sessionQuestions(unit, session, session === 'words' ? 2 : 3),
+      );
+      for (const question of heard) {
+        const item = mistakeOf(question)!;
+        expect.soft(item).toBe(`${question.item}@ear`);
+        expect.soft(hasItem(unit, item), item).toBe(true);
+        expect.soft(itemText(unit, item)).toMatch(/ \(by ear\)$/);
+        const [again] = itemQuestions(unit, [item]);
+        expect.soft(mistakeOf(again!)).toBe(item);
+        expect
+          .soft(
+            again?.kind === 'text'
+              ? again.listen
+              : again?.kind === 'choice' && again.mode === 'listenOnly',
+            item,
+          )
+          .toBe(true);
+      }
     });
 
     it('writes simplified Chinese with Chinese punctuation', () => {
@@ -199,9 +260,19 @@ describe('the answers of Unit 1', () => {
     ['micro-9', '我后天晚上七点见朋友'],
     ['micro-9', '我后天三点见朋友'],
     ['micro-10', '我每天中午十二点半吃午饭'],
-    ['boss-16', '明天晚上八点我学习汉语'],
-    ['boss-17', '我每天早上八点坐地铁'],
-    ['boss-17', '我每天都八点坐地铁'],
+    ['micro-1', '我每天早上7:30喝茶'],
+    ['micro-1', '我每天早上8:15喝茶'],
+    ['micro-1', '我每天早上8:05喝茶'],
+    ['micro-1', '我每天早上八点四十五喝茶'],
+    ['micro-6', '我每天7:30吃早饭'],
+    ['micro-7', '我明天下午2:20见朋友'],
+    ['micro-8', '我今天晚上8:30听音乐'],
+    ['micro-8', '我今天晚上八点三十分听音乐'],
+    ['boss-19', '她明天早上七点半喝茶'],
+    ['boss-19', '明天早上7:30她喝茶'],
+    ['boss-19', '她明早七点三十分喝茶'],
+    ['boss-20', '她每天下午三点学中文'],
+    ['boss-20', '每天下午3点她都学习汉语'],
   ])('%s takes %s', (id, typed) => {
     expect(check(id, typed)).toBe('right');
   });
@@ -217,6 +288,14 @@ describe('the answers of Unit 1', () => {
     ['micro-2', '我今天下午十点开车'],
     ['micro-9', '我后天上午六点见朋友'],
     ['micro-10', '我每天中午八点吃早饭'],
+    ['micro-2', '我今天下午10:30开车'],
+    ['micro-1', '我每天早上八点六十分喝茶'],
+    ['micro-1', '我每天早上半八点喝茶'],
+    ['boss-19', '我明天早上七点半喝茶'],
+    ['boss-19', '她明天早上七点喝茶'],
+    ['boss-19', '她每天早上七点半喝茶'],
+    ['boss-19', '她明天七点半早上喝茶'],
+    ['boss-20', '她学习汉语每天下午三点'],
   ])('%s does not take %s', (id, typed) => {
     expect(check(id, typed)).not.toBe('right');
   });
@@ -252,7 +331,17 @@ describe('the answers of Unit 2', () => {
     ['micro-10', '我今天晚上开车回家'],
     ['boss-12', '我每天早上八点都在家里吃早餐'],
     ['boss-16', '我明天下午三点去公园见我的朋友'],
-    ['boss-17', '每天我都去超市买东西'],
+    ['boss-16', '我明天8:30在公园见朋友'],
+    ['micro-2', '我每天晚上在火车站工作'],
+    ['micro-4', '我明天去火车站见朋友'],
+    ['micro-5', '去火车站'],
+    ['micro-9', '我明天坐地铁去火车站'],
+    ['change-5', '我坐地铁去上学'],
+    ['boss-11', '我在店里工作'],
+    ['boss-11', '我在商店里上班'],
+    ['boss-14', '后天我坐地铁去医院'],
+    ['boss-19', '我每天都坐地铁去超市买东西'],
+    ['boss-19', '每天我坐地铁去超市买东西'],
   ])('%s takes %s', (id, typed) => {
     expect(check(id, typed)).toBe('right');
   });
@@ -271,7 +360,13 @@ describe('the answers of Unit 2', () => {
     ['micro-5', '我坐地铁去家'],
     ['micro-7', '我在公园每天跑步'],
     ['boss-16', '我明天见朋友在公园'],
-    ['boss-17', '我每天买东西去超市'],
+    ['micro-9', '我明天坐地铁去家'],
+    ['change-5', '我去学校坐地铁'],
+    ['boss-11', '我会在商店工作'],
+    ['boss-11', '我要在商店工作'],
+    ['boss-19', '我每天在超市买东西'],
+    ['boss-19', '我每天去超市坐地铁买东西'],
+    ['boss-19', '我每天坐地铁在超市买东西'],
   ])('%s does not take %s', (id, typed) => {
     expect(check(id, typed)).not.toBe('right');
   });
