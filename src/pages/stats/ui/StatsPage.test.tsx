@@ -4,7 +4,6 @@ import { MemoryRouter, Route, Routes, useNavigate } from 'react-router';
 import { beforeEach, expect, it, vi } from 'vitest';
 import {
   _seedProgress,
-  dayKey,
   emptyProgress,
   getProgress,
   logActivity,
@@ -100,7 +99,7 @@ it('deletes an activity and its result only once confirmed', () => {
   fireEvent.click(screen.getByText(formatDay(at(22))));
   const [latest] = screen.getAllByRole('button', { name: /^Delete Chinese/ });
   fireEvent.click(latest!);
-  let dialog = screen.getByRole('dialog', { name: t.stats.deleteTitle(1) });
+  let dialog = screen.getByRole('dialog', { name: t.stats.deleteTitle });
   fireEvent.click(within(dialog).getByRole('button', { name: t.cancel }));
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(rows()).toHaveLength(2);
@@ -110,24 +109,9 @@ it('deletes an activity and its result only once confirmed', () => {
   fireEvent.click(within(dialog).getByRole('button', { name: t.stats.delete }));
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(rows()).toHaveLength(1);
-  expect(screen.getByText(t.stats.deleted(1))).toBeTruthy();
+  expect(screen.getByText(t.stats.deleted)).toBeTruthy();
   expect(getProgress().classPractice).toEqual({ '3:zh-en:1': 3 });
   expect(screen.getByRole('button', { name: day(22, 0) })).toBeTruthy();
-});
-
-it('deletes everything in the period and nothing outside it', () => {
-  _seedProgress(round(round(emptyProgress(), 2, 3), 22, 5));
-  page();
-  press(t.stats.periods.week);
-  press(t.stats.edit);
-  press(t.stats.deleteAll);
-  fireEvent.click(
-    within(screen.getByRole('dialog')).getByRole('button', {
-      name: t.stats.delete,
-    }),
-  );
-  expect(screen.getByText(t.stats.empty)).toBeTruthy();
-  expect(Object.keys(getProgress().history!)).toEqual([dayKey(at(2))]);
 });
 
 it('prints the period', async () => {

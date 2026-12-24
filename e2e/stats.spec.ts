@@ -59,7 +59,7 @@ test.describe('stats', () => {
       await page
         .getByRole('button', { name: t.stats.deleteOne(t.stats.dayOnly) })
         .click();
-      const dialog = page.getByRole('dialog', { name: t.stats.deleteTitle(1) });
+      const dialog = page.getByRole('dialog', { name: t.stats.deleteTitle });
       await dialog.getByRole('button', { name: t.stats.delete }).click();
       await expect(dialog).toHaveCount(0);
       await expect(page.getByText(t.stats.empty)).toBeVisible();

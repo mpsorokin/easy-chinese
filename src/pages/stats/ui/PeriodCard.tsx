@@ -21,7 +21,7 @@ import { PdfDialog } from '@/shared/pdf/index.ts';
 import { ConfirmDialog, Toast, WriteIcon } from '@/shared/ui/index.ts';
 
 // What the delete dialog asks about.
-type Deletion = { ids: string[]; question: string; dayOnly: boolean };
+type Deletion = { id: string; question: string; dayOnly: boolean };
 
 // The activities of the chosen period: their totals, Print, and the list by day. Deleting is
 // behind Edit, as it takes results away.
@@ -50,25 +50,17 @@ export default function PeriodCard({
   const summary = activitySummary(activities);
   const days = [...byDay(activities)];
   const nameOf = activityNamer(progress);
-  const isDayOnly = ({ kind }: Activity) => kind === 'day';
-  const ask = (list: readonly Activity[], question: string) => {
+  const ask = ({ id, kind }: Activity, question: string) => {
     setFailed(false);
-    setDeletion({
-      ids: list.map(({ id }) => id),
-      question,
-      dayOnly: list.every(isDayOnly),
-    });
+    setDeletion({ id, question, dayOnly: kind === 'day' });
   };
-  const remove = ({ ids }: Deletion) => {
-    if (!deleteActivities(ids)) {
+  const remove = (deleted: Deletion) => {
+    if (!deleteActivities([deleted.id])) {
       setFailed(true);
       return;
     }
     setDeletion(undefined);
-    setToast(({ id }) => ({
-      message: t.stats.deleted(ids.length),
-      id: id + 1,
-    }));
+    setToast(({ id }) => ({ message: t.stats.deleted, id: id + 1 }));
   };
 
   return (
@@ -129,16 +121,6 @@ export default function PeriodCard({
               <WriteIcon name={editing ? 'check' : 'pencil'} />
               {editing ? t.stats.editDone : t.stats.edit}
             </button>
-            {editing && (
-              <button
-                type="button"
-                className="stats-pill"
-                onClick={() => ask(activities, t.stats.deletePeriod(label))}
-              >
-                <WriteIcon name="trash" />
-                {t.stats.deleteAll}
-              </button>
-            )}
           </div>
 
           <div className="stats-log">
@@ -161,7 +143,7 @@ export default function PeriodCard({
                         editing
                           ? () =>
                               ask(
-                                [activity],
+                                activity,
                                 `${name.title} · ${name.place} · ${formatDay(dayTime(day))}`,
                               )
                           : undefined
@@ -183,7 +165,7 @@ export default function PeriodCard({
       {deletion && (
         <ConfirmDialog
           icon="trash"
-          title={t.stats.deleteTitle(deletion.ids.length)}
+          title={t.stats.deleteTitle}
           question={deletion.question}
           hint={deletion.dayOnly ? t.stats.deleteDayHint : t.stats.deleteHint}
           confirmLabel={t.stats.delete}

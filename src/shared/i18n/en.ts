@@ -364,17 +364,13 @@ export const t = {
     edit: 'Edit',
     editDone: 'Done',
     delete: 'Delete',
-    deleteAll: 'Delete all',
     deleteOne: (name: string) => `Delete ${name}`,
-    deleteTitle: (n: number) =>
-      n === 1 ? 'Delete this activity?' : `Delete ${n} activities?`,
-    deletePeriod: (period: string) => `Everything you did: ${period}.`,
+    deleteTitle: 'Delete this activity?',
     deleteHint:
       'Its result goes too: stars are counted again from your other rounds, so a medal or an open boss may be lost. A day left empty leaves your streak. This cannot be undone.',
     deleteDayHint:
       'The rounds of this day were not kept, so your stars stay. The day leaves your streak. This cannot be undone.',
-    deleted: (n: number) =>
-      n === 1 ? 'Activity deleted' : `${n} activities deleted`,
+    deleted: 'Activity deleted',
     deleteFailed: 'Could not delete. Please check browser storage.',
     // How each skill went in the period.
     skills: 'Skills',
