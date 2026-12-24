@@ -63,6 +63,8 @@ one sentence serves every new word in it. After adding a word, write sentences u
 
 Optional: `story-audio/<id>.ogg` in the chosen voice, Qwen3-TTS Serena. Make it with
 `uv run record.py <id>` in `tts-comparison/` (see its README); the app finds the file by itself.
+It also saves `story-audio/<id>.json`, the start of every sentence, by which the reader marks the one
+being read. After changing the number of lines of a recorded story, record it again.
 Not with `melotts/generate.py`: it writes the old voice to the same place. Record a story again
 after changing its Chinese text.
 

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { HskWord } from '@/entities/hanzi/index.ts';
 import {
@@ -20,7 +20,7 @@ import {
   WordDialog,
   useWordDialog,
 } from '@/widgets/dialogue-reader/index.ts';
-import { storyAudio } from '@/pages/reading/model/storyAudio.ts';
+import { sentenceAt, storyAudio } from '@/pages/reading/model/storyAudio.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { COURSE_LEVEL, courseLessonPath } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -28,10 +28,12 @@ import { WriteIcon } from '@/shared/ui/index.ts';
 export default function StoryReader({
   story,
   lines,
+  starts,
   fromLesson,
 }: {
   story: ReadingStory;
   lines: readonly ReadingLine[];
+  starts?: readonly number[] | undefined; // of the sentences in the recording, in seconds
   fromLesson?: number;
 }) {
   const [showPinyin, setPinyin] = useState(false);
@@ -46,8 +48,16 @@ export default function StoryReader({
   const recording = useRecording(recordingFile);
   // Which bar is at the bottom: the recording's or the one of the browser's voice.
   const [showRecording, setShowRecording] = useState(false);
+  const recorded =
+    showRecording && starts ? sentenceAt(starts, recording.time) : undefined;
+  const current = showRecording ? recorded : audio.index;
   const lessons = story.lessons;
   const word = useWordDialog();
+
+  useEffect(() => {
+    if (recorded !== undefined)
+      rows.current[recorded]?.scrollIntoView({ block: 'nearest' });
+  }, [recorded]);
 
   function playRecording() {
     if (audio.playing) audio.pause();
@@ -140,9 +150,7 @@ export default function StoryReader({
           <li
             key={index}
             className="story-sentence"
-            aria-current={
-              !showRecording && index === audio.index ? 'true' : undefined
-            }
+            aria-current={index === current ? 'true' : undefined}
             ref={(row) => {
               if (row) rows.current[index] = row;
             }}

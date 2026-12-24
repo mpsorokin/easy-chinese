@@ -235,6 +235,20 @@ test.describe('reading', () => {
       .click();
     await expect.poll(position).toBeGreaterThan(20.5);
 
+    // The page follows the voice: the sentence being read is marked and on the screen.
+    const marked = page.locator('.story-sentence[aria-current="true"]');
+    const last = page.locator('.story-sentence').last();
+    await expect(marked).toHaveCount(1);
+    await expect(last).not.toHaveAttribute('aria-current');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await slider.fill('42');
+    await expect(marked).toHaveCount(1);
+    await expect(last).toHaveAttribute('aria-current', 'true');
+    await expect(last).toBeInViewport({ ratio: 1 });
+    const row = (await last.boundingBox())!;
+    const bar = (await player.locator('.story-player-card').boundingBox())!;
+    expect(row.y + row.height).toBeLessThanOrEqual(bar.y);
+
     // The browser's voice takes over: its player comes back.
     await page.getByRole('button', { name: t.readingPlayAll }).click();
     await expect(player).toHaveCount(0);

@@ -1,11 +1,13 @@
 """Records reading stories for the app in the chosen voice: Qwen3-TTS, Serena.
 
 Usage (see README.md): uv run record.py <story-id> [<story-id> ...] [--seed 2]
-Saves story-audio/<id>.ogg, which gives the story the Play Pro button.
+Saves story-audio/<id>.ogg, which gives the story the Play Pro button, and <id>.json with the
+start of every sentence (timings.py), by which the app marks the one being read.
 """
 
 import argparse
 
+from timings import save_starts
 from voices import BITRATE, FILTERS, generate, qwen, read_story
 
 
@@ -24,6 +26,7 @@ def main() -> None:
         audio = read_story(story, say, rate, args.seed)
         target = generate.OUTPUT / f"{story}.ogg"
         generate.save_ogg(audio, rate, target)
+        save_starts(story)
         print(f"Saved {target} ({len(audio) / rate:.1f} s)")
 
 

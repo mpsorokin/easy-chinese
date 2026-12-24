@@ -12,7 +12,8 @@
    **English** independently. Use the audio player to play or pause, jump to a sentence, repeat
    a sentence or change speed. You can also start playback from an individual sentence.
    A story with a recording also has **Play Pro**: it plays the recorded voice, and the bar at
-   the bottom becomes its player, with a scrubber, 5-second skips and speed. Closing it, or
+   the bottom becomes its player, with a scrubber, 5-second skips and speed. The sentence being
+   read is marked, and the page scrolls to it when it is out of sight. Closing it, or
    playing sentences, brings the sentence player back.
 3. Select a dictionary word to open its card. Review the Chinese, pinyin and English gloss.
    Choose **Listen** for Chinese pronunciation or **Write** to practice the word inside the

@@ -329,7 +329,7 @@ scripts/import-hsk.ts     — one-off import of an HSK level from the official s
 scripts/screenshots.ts    — manifest screenshots of a seeded learner, from a preview build
 scripts/shortcut-icons.ts — shortcut icons from shared/ui/iconPaths.ts
 private-lesson-content/   — teacher's lesson notes (Markdown) for My Classes
-story-audio/              — recordings of the Reading stories (<story id>.ogg)
+story-audio/              — recordings of the Reading stories (<story id>.ogg) and the starts of their sentences (.json)
 tts-comparison/           — makes those recordings (record.py, Python) and compares TTS models
 melotts/                  — the first voice, MeloTTS; tts-comparison/ uses its generate.py
 pdf-exports/              — printed worksheets for the lessons and their layout rules

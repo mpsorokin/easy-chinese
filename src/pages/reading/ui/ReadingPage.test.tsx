@@ -11,7 +11,10 @@ import {
   _resetProgressCache,
   _seedProgress,
 } from '@/entities/practice/model/progressStore.ts';
-import { storyAudio } from '@/pages/reading/model/storyAudio.ts';
+import {
+  loadSentenceStarts,
+  storyAudio,
+} from '@/pages/reading/model/storyAudio.ts';
 import ReadingPage, {
   ReadingHskZeroPage,
   ReadingHskZeroPlusPage,
@@ -26,8 +29,9 @@ import { t } from '@/shared/i18n/en.ts';
 import { stubDialog } from '@/shared/lib/test/dom.ts';
 import { renderRoute } from '@/shared/lib/test/router.tsx';
 
-// Loaded before the first render, so the text page does not wait for it.
+// Loaded before the first render, so the text page does not wait for them.
 await loadStoryLines('my-new-friend');
+await loadSentenceStarts('my-new-friend');
 
 function renderReading(entry: string) {
   return renderRoute(

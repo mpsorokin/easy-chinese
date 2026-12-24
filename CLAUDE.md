@@ -16,5 +16,5 @@ Before adding or changing a unit of the grammar course, read `.cursor/rules/gram
 
 ## Story recordings (Play Pro)
 
-Record reading stories only in the chosen voice, **Qwen3-TTS, Serena**: `uv run record.py <story-id>` in `tts-comparison/` (details in its README). It saves `story-audio/<story-id>.ogg`, and the app finds the file by itself.
+Record reading stories only in the chosen voice, **Qwen3-TTS, Serena**: `uv run record.py <story-id>` in `tts-comparison/` (details in its README). It saves `story-audio/<story-id>.ogg` and the start of every sentence (`<story-id>.json`), and the app finds the files by itself.
 Do not use `melotts/generate.py` or the other voices of `tts-comparison/` for the app: they are kept only for comparison.

@@ -16,6 +16,7 @@ import StoryCard from '@/pages/reading/ui/StoryCard.tsx';
 import { useProgress } from '@/entities/practice/index.ts';
 import { storyProgress } from '@/features/story-practice/index.ts';
 import { MedalRules } from '@/widgets/medals/index.ts';
+import { loadSentenceStarts } from '@/pages/reading/model/storyAudio.ts';
 import { folderCovers, storyCover } from '@/pages/reading/model/storyCovers.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
@@ -193,5 +194,13 @@ export function StoryTextPage() {
 
 // The text comes in its own chunk (loadStoryLines).
 function StoryText(props: { story: ReadingStory; fromLesson?: number }) {
-  return <StoryReader {...props} lines={use(loadStoryLines(props.story.id))} />;
+  const { id } = props.story;
+  const starts = loadSentenceStarts(id); // asked for before the text is waited on
+  return (
+    <StoryReader
+      {...props}
+      lines={use(loadStoryLines(id))}
+      starts={use(starts)}
+    />
+  );
 }

@@ -16,7 +16,11 @@ uv run record.py what-time-shall-we-meet
 The name is the story's `id`: its file name in `src/entities/story/data/`. Several can be given
 at once. A story takes one or two minutes on the graphics card; the first run also downloads
 the packages (8 GB) and the voice (5 GB). The result is `../story-audio/<id>.ogg` (Opus, 64 kb/s,
-speed 1). Reload the app: the story has **Play Pro** and a red microphone on its card.
+speed 1) and `<id>.json`, the seconds at which its sentences start: the app marks the one being
+read. Reload the app: the story has **Play Pro** and a red microphone on its card.
+
+`uv run timings.py [<id> ...]` finds the starts again without recording, from the pauses of an
+existing file.
 
 Listen to the whole recording. If a sentence sounds wrong, make another reading with `--seed 2`,
 `--seed 3` and so on. The scripts take the text and the loudness from

@@ -32,7 +32,8 @@ address in the app. Several stories can be given at once, separated by spaces.
 The first run downloads the packages (`.venv/`, 1.8 GB) and the voice (`.models/`, 0.9 GB);
 both folders are ignored by git. After that, a story takes about 20 seconds on the processor.
 
-The result is `story-audio/<id>.ogg`: Opus, mono, 48 kb/s, speed 1. An existing file is
+The result is `story-audio/<id>.ogg`: Opus, mono, 48 kb/s, speed 1. Then run
+`uv run timings.py <id>` in `../tts-comparison`, so the app can mark the sentence being read. An existing file is
 replaced. The app finds it on its own: reload the page, and the story has **Play Pro**.
 Listen to the recording before you commit it.
 

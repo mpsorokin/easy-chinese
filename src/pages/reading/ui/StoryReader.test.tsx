@@ -11,6 +11,8 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, expect, it, vi } from 'vitest';
 import { loadStoryLines, readingStory } from '@/entities/story/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
+import { t } from '@/shared/i18n/index.ts';
+import { stubScrollIntoView } from '@/shared/lib/test/dom.ts';
 
 afterEach(() => {
   cleanup();
@@ -72,4 +74,50 @@ it('speaks the selected word and stops its audio when the word dialog closes', a
   dialog.open = false;
   fireEvent(dialog, new Event('close'));
   expect(cancel).toHaveBeenCalledOnce();
+});
+
+it('marks the sentence the recording reads and scrolls to it', async () => {
+  const story = readingStory('my-new-friend')!;
+  const lines = await loadStoryLines(story.id);
+  let audio!: FakeAudio;
+  class FakeAudio extends EventTarget {
+    currentTime = 0;
+    pause = vi.fn();
+    constructor() {
+      super();
+      // oxlint-disable-next-line typescript/no-this-alias
+      audio = this;
+    }
+    play = () => Promise.resolve();
+  }
+  vi.stubGlobal('Audio', FakeAudio);
+  const scrolled = stubScrollIntoView();
+  render(
+    <MemoryRouter>
+      <StoryReader
+        story={story}
+        lines={lines}
+        starts={lines.map((_, i) => i * 4)}
+      />
+    </MemoryRouter>,
+  );
+  const rows = [...document.querySelectorAll('.story-sentence')];
+  const marked = () => rows.filter((row) => row.ariaCurrent === 'true');
+  const playTo = (time: number) =>
+    act(() => {
+      audio.currentTime = time;
+      audio.dispatchEvent(new Event('timeupdate'));
+    });
+
+  fireEvent.click(screen.getByRole('button', { name: t.recordingPlay }));
+  expect(marked()).toEqual([rows[0]]);
+  playTo(9);
+  expect(marked()).toEqual([rows[2]]);
+  expect(scrolled.mock.contexts).toEqual([rows[0], rows[2]]);
+  // Within one sentence the page stays where the reader has scrolled it.
+  playTo(10);
+  expect(scrolled).toHaveBeenCalledTimes(2);
+
+  fireEvent.click(screen.getByRole('button', { name: t.recordingClose }));
+  expect(marked()).toEqual([rows[0]]);
 });
