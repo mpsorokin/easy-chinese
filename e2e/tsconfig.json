@@ -5,5 +5,5 @@
     "types": ["node", "vite/client"],
     "paths": { "@/*": ["../src/*"] }
   },
-  "include": [".", "../playwright.config.ts"]
+  "include": [".", "../playwright.config.ts", "../playwright.flows.config.ts"]
 }

@@ -14,10 +14,18 @@ type Fixtures = {
   storage: Storage;
   // Seed of Math.random, so shuffled questions and options repeat between runs.
   seed: number;
+  // How long the fake speech engine takes to "say" anything.
+  speechMs: number;
+  // Uncaught errors of the page. A test fails if any are left at its end.
+  pageErrors: Error[];
 };
 
 // Runs in the page before any app code. Kept self-contained: it is serialized.
-function initPage({ storage, seed }: { storage: Storage; seed: number }) {
+function initPage({
+  storage,
+  seed,
+  speechMs,
+}: Pick<Fixtures, 'storage' | 'seed' | 'speechMs'>) {
   // Seed only on the first load of the tab, so a reload keeps what the app saved.
   if (!sessionStorage.getItem('e2e:seeded')) {
     sessionStorage.setItem('e2e:seeded', '1');
@@ -38,7 +46,7 @@ function initPage({ storage, seed }: { storage: Storage; seed: number }) {
     return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
   };
 
-  // Headless browsers have no voices; a fake engine "speaks" every utterance in 50 ms.
+  // Headless browsers have no voices; a fake engine "speaks" every utterance in `speechMs`.
   type Utterance = {
     onstart?: (() => void) | null;
     onend?: (() => void) | null;
@@ -58,7 +66,7 @@ function initPage({ storage, seed }: { storage: Storage; seed: number }) {
       queue.shift();
       u.onend?.();
       next();
-    }, 50);
+    }, speechMs);
   };
   const synth = {
     speaking: false,
@@ -111,9 +119,14 @@ function initPage({ storage, seed }: { storage: Storage; seed: number }) {
 export const test = base.extend<Fixtures>({
   storage: [{}, { option: true }],
   seed: [1, { option: true }],
-  page: async ({ page, storage, seed }, use) => {
-    await page.addInitScript(initPage, { storage, seed });
+  speechMs: [50, { option: true }],
+  // oxlint-disable-next-line no-empty-pattern -- Playwright needs the braces
+  pageErrors: async ({}, use) => use([]),
+  page: async ({ page, storage, seed, speechMs, pageErrors }, use) => {
+    page.on('pageerror', (error) => pageErrors.push(error));
+    await page.addInitScript(initPage, { storage, seed, speechMs });
     await use(page);
+    expect(pageErrors, 'uncaught errors of the page').toEqual([]);
   },
 });
 
@@ -209,14 +222,14 @@ type StrokeData = { strokes: string[]; medians: [number, number][][] };
 
 // Draws a character in the hanzi-writer cell along its stroke medians, the way a finger
 // would. Maps character space (0..1024 × -124..900, y up) to the cell like hanzi-writer's
-// Positioner does.
-export async function drawCharacter(page: Page, char: string, cell = 0) {
+// Positioner does. `steps` mouse events lead to each point of a median: more draw slower.
+export async function drawCharacter(page: Page, char: string, steps = 1) {
   const pack = (await (
     await page.request.get(`/hanzi/${charPack(char)}`)
   ).json()) as Record<string, StrokeData>;
   const data = pack[char];
   if (!data) throw new Error(`drawCharacter: no stroke data for ${char}`);
-  const svg = page.locator('.writer-host svg').nth(cell);
+  const svg = page.locator('.writer-host svg').first();
   await expect(svg).toBeVisible();
   // Mouse events only reach what is on screen: center the cell first.
   await svg.evaluate((el) => el.scrollIntoView({ block: 'center' }));
@@ -239,7 +252,7 @@ export async function drawCharacter(page: Page, char: string, cell = 0) {
     if (!first) continue;
     await page.mouse.move(first.x, first.y);
     await page.mouse.down();
-    for (const p of rest) await page.mouse.move(p.x, p.y, { steps: 2 });
+    for (const p of rest) await page.mouse.move(p.x, p.y, { steps });
     await page.mouse.up();
     // hanzi-writer checks the stroke and animates it into place before the next one.
     await page.waitForTimeout(60);
@@ -247,11 +260,11 @@ export async function drawCharacter(page: Page, char: string, cell = 0) {
 }
 
 // Writes the copybook's open character through all its steps, up to the summary.
-export async function writeCopybookChar(page: Page, char: string) {
-  const steps = page.getByRole('region', { name: t.copybook });
+export async function writeCopybookChar(page: Page, char: string, steps = 1) {
+  const copybook = page.getByRole('region', { name: t.copybook });
   for (let i = 1; i <= 8; i++) {
-    await expect(steps.getByText(t.stepOf(i, 8))).toBeVisible();
-    await drawCharacter(page, char);
+    await expect(copybook.getByText(t.stepOf(i, 8))).toBeVisible();
+    await drawCharacter(page, char, steps);
   }
 }
 

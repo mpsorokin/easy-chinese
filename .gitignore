@@ -6,6 +6,8 @@ public/hanzi/
 test-results/
 playwright-report/
 blob-report/
+# Videos of the user flows (npm run e2e:video)
+flow-videos/
 *.log
 
 # Local AI-generated proposals (not tracked)

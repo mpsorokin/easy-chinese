@@ -74,4 +74,44 @@ test.describe('navigation', () => {
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     }
   });
+
+  test('the main menu opens the sections and leaves the exercises alone', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/');
+    // The bottom bar or the side panel: the other one is hidden at this width.
+    const menu = page.getByRole('navigation', { name: t.tabBar.label });
+    await expect(menu).toHaveCount(1);
+    const bar = [
+      [t.tabBar.classes, '/my-classes'],
+      [t.hsk, '/hsk'],
+      [t.reading, '/reading'],
+      [t.account.title, '/account'],
+    ] as const;
+    // A phone opens these from Home.
+    const panel = [
+      [t.homeVocabulary, '/vocabulary'],
+      [t.grammar.title, '/grammar'],
+      [t.radicals, '/radicals'],
+      [t.homeStats, '/stats'],
+    ] as const;
+    const items = isMobile ? bar : [...bar, ...panel];
+    await expect(menu.getByRole('link')).toHaveCount(items.length + 1);
+    for (const [name, path] of items) {
+      const link = menu.getByRole('link', { name, exact: true });
+      await link.click();
+      await expect(page).toHaveURL(path);
+      await expect(link).toHaveAttribute('aria-current', 'page');
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    }
+    // A page inside a section is still marked as that section's.
+    await page.goto('/hsk/1/lessons/1');
+    await expect(
+      menu.getByRole('link', { name: t.hsk, exact: true }),
+    ).toHaveAttribute('aria-current', 'true');
+    await page.goto('/hsk/1/lessons/1/quiz/1/meaning');
+    await expect(page.locator('.quiz-question')).toBeVisible();
+    await expect(menu).toHaveCount(0);
+  });
 });

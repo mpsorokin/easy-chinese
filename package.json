@@ -1,7 +1,7 @@
 {
   "name": "hanzi",
   "private": true,
-  "version": "3.48.2",
+  "version": "3.48.3",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -33,6 +33,8 @@
     "pree2e": "npm run data",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
+    "pree2e:video": "npm run data",
+    "e2e:video": "playwright test --config playwright.flows.config.ts",
     "check": "npm run lint && npm run lint:fsd && npm run format:check && npm run typecheck && npm run test",
     "lint:fsd": "steiger ./src"
   },

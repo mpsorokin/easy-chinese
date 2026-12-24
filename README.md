@@ -168,17 +168,27 @@ code.
 npx playwright install chromium   # once
 npm run e2e                       # builds, serves with `vite preview`, runs e2e/*.spec.ts
 npm run e2e:ui                    # Playwright UI mode
+npm run e2e:video                 # records the main flows to flow-videos/ (not in git)
 ```
 
 The e2e suite goes through the app the way a learner would: home, the level tabs, picking
 characters and printing a worksheet, the copybook, course lessons and quizzes, topics, the
-journey, vocabulary, reading, My Classes, stats, navigation, saved data and offline use. It
-runs on a desktop and a mobile viewport.
+journey, vocabulary, reading, radicals, My Classes, stats, navigation, saved data and offline
+use. It runs on a desktop and a mobile viewport. No page may scroll sideways from 320px up, and
+any uncaught error of a page fails its test.
+
+The login and the sync (`e2e/accounts.spec.ts`) run on a second build, made with accounts; the
+test plays the server, so nothing leaves the browser.
 
 `e2e/fixtures.ts` makes all of this deterministic. It seeds the `hanzi:*` storage and
 `Math.random`, fakes speech synthesis, and answers quizzes from the saved round. It also draws
 characters along their real stroke medians, so writing is tested with actual strokes, not
 mocks.
+
+`e2e/flows/*.flow.ts` are the flows to watch rather than to test: `npm run e2e:video` records
+each one on a desktop and a phone as `flow-videos/<desktop|mobile>/<flow>.webm`, with pauses and
+a visible pointer. The videos have no sound. Record one flow with
+`npm run e2e:video -- reading`.
 
 ## How the code is organized
 
