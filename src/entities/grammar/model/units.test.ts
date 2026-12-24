@@ -372,6 +372,98 @@ describe('the answers of Unit 2', () => {
   });
 });
 
+describe('the answers of Unit 3', () => {
+  const check = checkOf('unit-3');
+
+  it.each([
+    ['swap-1', '有时候我看书'],
+    ['swap-1', '我有时读书'],
+    ['swap-3', '我常常在家里看电影'],
+    ['swap-3', '我在家经常看电影'],
+    ['swap-4', '我每周末都锻炼'],
+    ['swap-4', '每个周末我都做运动'],
+    ['swap-7', '我的爸爸每年去北京'],
+    ['swap-8', '我经常周末上网'],
+    ['swap-10', '她们都学中文'],
+    ['grow-5', '我们都上网'],
+    ['grow-6', '有时候晚上我看书'],
+    ['grow-9', '他每周都去超市'],
+    ['change-4', '我经常跑步'],
+    ['change-6', '我每天都喝牛奶'],
+    ['translate-4', '他不常开车'],
+    ['translate-7', '我和朋友经常聊天'],
+    ['translate-11', '晚上我常在家看书'],
+    ['translate-11', '我经常晚上在家看书'],
+    ['translate-12', '她早上总是七点起床'],
+    ['translate-12', '她总是早上7点起床'],
+    ['translate-18', '我妈妈和爸爸都在医院上班'],
+    ['translate-19', '我每周六都去公园跑步'],
+    ['translate-20', '周末我有时候跟朋友一起看电影'],
+    ['translate-20', '我和朋友周末有时候一起看电影'],
+    ['micro-1', '我经常和朋友一起在公园跑步'],
+    ['micro-1', '去图书馆看书'],
+    ['micro-2', '我有时候喝茶，有时候喝咖啡'],
+    ['micro-4', '我每天都七点起床'],
+    ['micro-5', '我周末经常去超市买东西'],
+    ['micro-6', '早上我总是六点半起床'],
+    ['micro-7', '我每个周末都和妈妈一起做饭'],
+    ['micro-8', '我晚上经常在家玩手机'],
+    ['micro-9', '有时候我晚上打电话'],
+    ['micro-10', '我们晚上都上网'],
+    ['boss-10', '每个周末我都做菜'],
+    ['boss-11', '早上他总是喝牛奶'],
+    ['boss-14', '她每星期都去游泳'],
+    ['boss-15', '周末我很少早上七点起床'],
+    ['boss-17', '每天早上他都在公园里跑步'],
+  ])('%s takes %s', (id, typed) => {
+    expect(check(id, typed)).toBe('right');
+  });
+
+  it.each([
+    ['swap-1', '我看书有时候'],
+    ['swap-3', '我在家看电影经常'],
+    ['swap-3', '经常我在家看电影'],
+    ['swap-4', '我都每个周末运动'],
+    ['swap-10', '都他们学习汉语'],
+    ['grow-1', '经常我运动'],
+    ['grow-4', '我每天写汉字'],
+    ['grow-4', '我都每天写汉字'],
+    ['grow-4', '都我每天写汉字'],
+    ['grow-5', '我们上网'],
+    ['change-6', '我每个天都喝牛奶'],
+    ['change-9', '我每天有时候买东西'],
+    ['translate-5', '我每天经常运动'],
+    ['translate-18', '都我爸爸和妈妈在医院工作'],
+    ['micro-6', '总是我早上喝咖啡'],
+    ['micro-7', '我都每个周末休息'],
+    ['micro-10', '都我们玩手机'],
+    ['boss-12', '我们在图书馆看书'],
+    ['boss-13', '我去超市经常买水果'],
+    ['boss-14', '她每天都游泳'],
+    ['boss-16', '我每天经常开车去公司'],
+    ['boss-17', '他都每天早上在公园跑步'],
+  ])('%s does not take %s', (id, typed) => {
+    expect(check(id, typed)).not.toBe('right');
+  });
+});
+
+it('never offers words of one meaning together', () => {
+  for (const unit of GRAMMAR_UNITS)
+    for (const part of [1, 2, 3])
+      for (const q of sessionQuestions(unit, 'words', part)) {
+        if (q.kind !== 'choice') throw new Error('not a choice');
+        const close = unit.near
+          .filter((group) => group.includes(q.item!))
+          .flat()
+          .filter((w) => w !== q.item);
+        for (const { w, en } of unit.words)
+          if (close.includes(w)) {
+            expect.soft(q.options, q.item).not.toContain(w);
+            expect.soft(q.options, q.item).not.toContain(en);
+          }
+      }
+});
+
 it.each(GRAMMAR_UNITS.map((unit) => [unit.id, unit] as const))(
   '%s leaves out of a sentence a word that no other option fits',
   (_, unit) => {

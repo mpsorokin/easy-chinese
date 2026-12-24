@@ -1,5 +1,5 @@
 // How a unit lists its words. Each stands out in its examples as the part of the sentence the
-// unit is about: a time in Unit 1, a place in Unit 2.
+// unit is about: a time in Unit 1, a place in Unit 2, how often in Unit 3.
 import type {
   Example,
   Role,

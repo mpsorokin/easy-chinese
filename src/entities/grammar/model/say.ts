@@ -15,6 +15,10 @@ function withShort(times: readonly string[]): (readonly string[])[] {
   return short ? [times, [short, ...rest]] : [times];
 }
 
+// 每天, 每个星期: with every time that comes back 都 may stand.
+const isEvery = (times: readonly string[]) =>
+  times.some((time) => time.startsWith('每'));
+
 // A sentence with time words, or with none: the subject may stand before, between or after
 // them, but the action always comes last, with its place (`at`, `go`) in front. A habit takes an optional 都, a plan an optional 要 or 会.
 export function say(
@@ -22,7 +26,7 @@ export function say(
   action: string,
   who = '我',
 ): string[] {
-  const extra = times.includes('每天') ? '[都]' : '[(要|会)]';
+  const extra = isEvery(times) ? '[都]' : '[(要|会)]';
   return withShort(times).flatMap((words) =>
     Array.from({ length: words.length + 1 }, (_, i) =>
       [...words.slice(0, i), who, ...words.slice(i), extra, action].join(''),
@@ -39,6 +43,55 @@ export const orders = (
   Array.from({ length: times.length + 1 }, (_, i) =>
     [...times.slice(0, i), who, ...times.slice(i), action].join(''),
   );
+
+// The words of Unit 3 with the others that mean the same.
+export const OFTEN = {
+  always: '(总是|老是|总)',
+  often: '(经常|常常|常|时常)',
+  sometimes: '(有时候|有时)',
+  rarely: '(很少|不常|不经常)',
+} as const;
+export const EVERY_WEEK = '每(个星期|星期|周|个礼拜)';
+export const EVERY_WEEKEND = '每(个周末|周末)';
+export const WEEKEND = '周末';
+
+// A sentence with a word for how often, or with 都. It stands after the subject, before the
+// action, next to the times in either order: 我晚上经常看书, 我经常晚上看书. 有时候 may also open the
+// sentence, 都 has to follow a 每…… if there is one. With a `place` (在家) the word may stand
+// after it as well. Works for the patterns of `text` and, with plain words, for the tiles.
+export function habit(
+  times: readonly string[],
+  word: string,
+  action: string,
+  who = '我',
+  place = '',
+): string[] {
+  const fits = (before: readonly string[]) =>
+    word.includes('有时') ||
+    (before.includes(who) &&
+      (word !== '都' || !isEvery(times) || isEvery(before)));
+  return Array.from({ length: times.length + 1 }, (_, i) => [
+    ...times.slice(0, i),
+    who,
+    ...times.slice(i),
+  ]).flatMap((start) => [
+    ...Array.from({ length: start.length + 1 }, (_, i) => i)
+      .filter((i) => fits(start.slice(0, i)))
+      .map((i) =>
+        [...start.slice(0, i), word, ...start.slice(i), place, action].join(''),
+      ),
+    ...(place && word !== '都'
+      ? [[...start, place, word, action].join('')]
+      : []),
+  ]);
+}
+
+// Something done every day or week, with 都 or without it.
+export const every = (
+  times: readonly string[],
+  action: string,
+  who = '我',
+): string[] => [...say(times, action, who), ...habit(times, '都', action, who)];
 
 // The phrases of the units with the other usual ways to say them.
 export const DO = {
@@ -70,6 +123,20 @@ export const DO = {
   rest: '休息',
   goHome: '回家',
   school: '(去学校|[去]上学)',
+  // Unit 3
+  getUp: '起床',
+  sleep: '睡觉',
+  lesson: '上课',
+  sport: '(做运动|运动|锻炼[身体])',
+  swim: '[去]游泳',
+  basketball: '打篮球',
+  online: '上网',
+  phone: '(玩|看)手机',
+  call: '打[个]电话',
+  chat: '聊天',
+  sing: '唱歌',
+  milk: '喝牛奶',
+  chineseFood: '吃(中国菜|中餐)',
 } as const;
 
 // The places with their other usual names. 里, "inside", may follow them.
@@ -95,6 +162,16 @@ export const PLACE = {
 // Doing something at a place, and going there (to do it): the action of `say`.
 export const at = (place: string, action: string) => `在${place}${action}`;
 export const go = (place: string, action = '') => `去${place}${action}`;
+
+// What the learner may say about their own day. Anything else can still be marked as right.
+export const DOING =
+  '(喝(咖啡|茶|水|牛奶)|(看|读)书|看(电影|电视|病)|吃(早饭|早餐|午饭|午餐|晚饭|晚餐|饭|水果|中国菜)|做(饭|菜)|(做|写)作业|买(东西|水果|书|衣服|菜|茶)|写(汉字|字)|听音乐|见[我[的]](朋友|妈妈|爸爸|同学|老师)|(学习|学)[(汉语|中文|英语)]|工作|上班|上课|睡觉|休息|跑步|散步|游泳|[做]运动|锻炼|打[个]电话|打(篮球|球)|踢足球|上网|(玩|看)手机|聊天|唱歌)';
+// 去家 is a mistake Unit 2 corrects, so home is a place to be in but not to go to.
+export const AWAY = `(${Object.entries(PLACE)
+  .filter(([id]) => id !== 'home')
+  .map(([, place]) => place)
+  .join('|')}|上海|中国)`;
+export const PLACES = `(${PLACE.home}|${AWAY})`;
 
 // "In the morning" is either.
 export const MORNING = '(早上|上午)';

@@ -43,6 +43,14 @@ const wrongOf = <T>(all: readonly T[], one: T, rng: Rng) =>
     rng,
   ).slice(0, 3);
 
+// The other words that may be offered with one: those near in meaning (经常, 常常) are not.
+const apart = (unit: GrammarUnit, word: UnitWord) => {
+  const close = unit.near.filter((group) => group.includes(word.w)).flat();
+  return unit.words.filter(
+    (other) => other !== word && !close.includes(other.w),
+  );
+};
+
 // The words to use are chosen from their meaning; the ones to recognize, the other way.
 function wordQuestion(
   unit: GrammarUnit,
@@ -51,7 +59,7 @@ function wordQuestion(
 ): ChoiceQuestion {
   const { w, en, core } = word;
   const others = wrongOf(
-    unit.words.filter((other) => other.core === core),
+    apart(unit, word).filter((other) => other.core === core),
     word,
     rng,
   );
@@ -86,15 +94,15 @@ function wordQuestion(
 // Heard only. The options are the words that sound the most alike: with a character in common.
 function heardWord(
   unit: GrammarUnit,
-  { w, en }: UnitWord,
+  word: UnitWord,
   rng: Rng,
 ): ChoiceQuestion {
+  const { w, en } = word;
   const alike = (other: UnitWord) =>
     [...other.w].some((char) => w.includes(char)) ? 0 : 1;
-  const others = shuffle(
-    unit.words.filter((other) => other.w !== w),
-    rng,
-  ).sort((a, b) => alike(a) - alike(b));
+  const others = shuffle(apart(unit, word), rng).sort(
+    (a, b) => alike(a) - alike(b),
+  );
   return {
     kind: 'choice',
     mode: 'listenOnly',
@@ -121,12 +129,7 @@ function missingWord(
   const { w, examples } = word;
   const [example] = shuffle(examples, rng);
   const { zh, en } = example!;
-  const close = unit.near.filter((group) => group.includes(w)).flat();
-  const others = wrongOf(
-    unit.words.filter((other) => other === word || !close.includes(other.w)),
-    word,
-    rng,
-  );
+  const others = wrongOf(apart(unit, word), word, rng);
   return {
     kind: 'choice',
     label: t.grammar.ask.missing,

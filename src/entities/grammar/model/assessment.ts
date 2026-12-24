@@ -70,7 +70,7 @@ const MEANING: Readonly<Record<Criterion, string>> = {
   task: 'every requirement of the task is met',
   grammar: 'the grammar listed below is used correctly',
   wordOrder:
-    'times stand before the verb and go from big to small; a place with 在 stands after them, before the verb',
+    'times stand before the verb and go from big to small; a place with 在 stands after them, before the verb; a word for how often stands before 在 or the verb',
   vocabulary: 'words and collocations are right and varied',
   coherence: 'the sentences are complete, clear and fit together',
 };
@@ -119,7 +119,7 @@ ${list(CRITERIA.map((criterion) => `${criterion}: ${MEANING[criterion]}`))}
 
 HOW TO ASSESS
 - Judge by the level of a beginner. Do not lower a score for simple language.
-- Report real mistakes only. A natural variant is not a mistake: 每天 with or without 都, the time before or after the subject, 早上 or 上午 at nine.
+- Report real mistakes only. A natural variant is not a mistake: 每天 with or without 都, the time before or after the subject, 早上 or 上午 at nine, 经常 or 常常, a word for how often before or after the time.
 - Do not correct style, and do not add grammar the learner has not studied.
 - Copy "original" from the text character by character. For something missing, copy the words around the gap.
 - Categories of errors: ${ERROR_CATEGORIES.join(', ')}.

@@ -186,5 +186,4 @@ export const exampleGlosses: readonly HskWord[] = [
   { w: '从来', py: 'cónglái', en: 'always (from the start; 从来没: never)' },
   { w: '过来', py: 'guòlái', en: 'to come over' },
   { w: '学会', py: 'xuéhuì', en: 'to learn (successfully)' },
-  { w: '天天', py: 'tiāntiān', en: 'every day' },
 ];

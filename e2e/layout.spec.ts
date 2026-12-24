@@ -21,6 +21,8 @@ const PAGES = [
   '/grammar/unit-1/reference',
   '/grammar/unit-1/words',
   '/grammar/unit-2',
+  '/grammar/unit-3',
+  '/grammar/unit-3/reference',
   '/vocabulary',
   '/vocabulary/checks',
   '/radicals',

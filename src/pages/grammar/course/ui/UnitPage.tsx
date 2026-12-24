@@ -19,6 +19,7 @@ import {
   type UnitProgress,
   type UnitRound,
 } from '@/features/grammar-practice/index.ts';
+import habitsArt from '@/shared/art/lesson/level/activities.webp';
 import clockArt from '@/shared/art/lesson/level/alarm-clock.webp';
 import whereArt from '@/shared/art/lesson/level/where.webp';
 import {
@@ -57,6 +58,7 @@ const TIME: Look = {
 };
 const LOOKS: Partial<Record<UnitId, Look>> = {
   'unit-2': { art: whereArt, width: 440, height: 260, words: 'home' },
+  'unit-3': { art: habitsArt, width: 440, height: 249, words: 'chart' },
 };
 const lookOf = (unit: UnitId) => LOOKS[unit] ?? TIME;
 

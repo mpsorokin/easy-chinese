@@ -1,6 +1,7 @@
 // The units that have content, and what their rounds are made of.
 import { unit1 } from '@/entities/grammar/data/unit1/index.ts';
 import { unit2 } from '@/entities/grammar/data/unit2/index.ts';
+import { unit3 } from '@/entities/grammar/data/unit3/index.ts';
 import {
   isSessionId,
   SESSIONS,
@@ -9,7 +10,7 @@ import {
   type SessionId,
 } from '@/entities/grammar/model/types.ts';
 
-export const GRAMMAR_UNITS: readonly GrammarUnit[] = [unit1, unit2];
+export const GRAMMAR_UNITS: readonly GrammarUnit[] = [unit1, unit2, unit3];
 
 export const grammarUnit = (id: string | undefined): GrammarUnit | undefined =>
   GRAMMAR_UNITS.find((unit) => unit.id === id);

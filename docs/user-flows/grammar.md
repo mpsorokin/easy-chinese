@@ -1,8 +1,8 @@
 # Grammar
 
 The course (`/grammar`, from Home) lists 20 units in four chapters. A unit without content yet
-is marked **Coming later** and does not open. Unit 1, *Talking About Time*, and Unit 2, *Daily
-Activities and Places*, are ready.
+is marked **Coming later** and does not open. Unit 1, *Talking About Time*, Unit 2, *Daily
+Activities and Places*, and Unit 3, *Frequency and Habits*, are ready.
 
 ## Work through a unit
 
@@ -11,10 +11,10 @@ Activities and Places*, are ready.
    Chinese word opens its card, as in the stories), its **Words & phrases**
    (`/grammar/{unit}/words`; its words open their cards too). On both pages **Pinyin** and **English**
    show what is hidden at first. Then there are flashcards (`/grammar/{unit}/cards/{1|2}`, no score) and the
-   rounds on them: **Time words** or **Place words** (choose, hear, fill in a sentence), **Phrases** (choose,
+   rounds on them: **Time words**, **Place words** or **Frequency words** (choose, hear, fill in a sentence), **Phrases** (choose,
    write, dictation), **Word partners** and, in Unit 1, **Clock time**.
 2. The exercises of any unit, in any order, open when enough words are
-   **Known** in My Vocabulary (20 for Unit 1, 30 for Unit 2) and the first round over the unit's words has 3+
+   **Known** in My Vocabulary (20 for Unit 1, 30 for Unit 2, 40 for Unit 3) and the first round over the unit's words has 3+
    stars. The page lists what is missing. The limits are in
    [curriculum.ts](../../src/entities/grammar/model/curriculum.ts).
 3. A round (`/grammar/{unit}/practice/{session}/{part}`) asks to choose, to order words or to

@@ -50,6 +50,7 @@ const plan: readonly { title: string; exam: string; units: Entry[] }[] = [
         zh: '常常',
         about: '都, 经常, 有时候 and other words for how often',
         knownWords: 40,
+        wordsTitle: 'Frequency words',
       },
       {
         title: 'Asking Questions',

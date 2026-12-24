@@ -4,13 +4,16 @@ import type { DrillId, Exercise } from '@/entities/grammar/model/types.ts';
 import {
   ANY_TIME,
   at,
+  AWAY,
   DO,
+  DOING,
   go,
   HALF,
   MORNING,
   orders,
   PART_AND_TIME,
   PLACE,
+  PLACES,
   say,
 } from '@/entities/grammar/model/say.ts';
 
@@ -885,15 +888,6 @@ const translate: readonly (readonly Exercise[])[] = [
   ],
 ];
 
-// What the learner may say about their own day. Anything else can still be marked as right.
-const DOING =
-  '(喝(咖啡|茶|水|牛奶)|(看|读)书|看(电影|电视|病)|吃(早饭|早餐|午饭|午餐|晚饭|晚餐|饭|水果|中国菜)|做(饭|菜)|(做|写)作业|买(东西|水果|书|衣服|菜|茶)|写(汉字|字)|听音乐|见[我[的]](朋友|妈妈|爸爸|同学|老师)|(学习|学)[(汉语|中文|英语)]|工作|上班|上课|睡觉|休息|跑步|散步|游泳)';
-// 去家 is a mistake this unit corrects, so home is a place to be in but not to go to.
-const AWAY = `(${Object.entries(PLACE)
-  .filter(([id]) => id !== 'home')
-  .map(([, place]) => place)
-  .join('|')}|上海|中国)`;
-const PLACES = `(${PLACE.home}|${AWAY})`;
 const TIME = `[(${PART_AND_TIME}|${ANY_TIME})]`;
 const WILL = '[都][(要|会|想)]';
 
