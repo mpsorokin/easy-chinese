@@ -7,7 +7,7 @@ import {
   type WritingError,
 } from '@/entities/grammar/model/assessment.ts';
 import { normalizeAnswer } from '@/entities/exercise/@x/grammar.ts';
-import { grammarUnit } from '@/entities/grammar/model/units.ts';
+import { unitCard } from '@/entities/grammar/model/curriculum.ts';
 import { isRecord, isTime, mergeRecords } from '@/shared/lib/index.ts';
 
 export type Submission = {
@@ -123,11 +123,13 @@ export const mergeWritings = (
 export type Draft = { text: string; revisionOf?: string };
 export type Drafts = Readonly<Record<string, Draft>>;
 
+// Asks the plan of the course (curriculum.ts), not units.ts: the sync brings this module to
+// the first page, and the exercises of every unit would come with it.
 export function normalizeDrafts(raw: unknown): Drafts {
   if (!isRecord(raw)) return {};
   return Object.fromEntries(
     Object.entries(raw).flatMap(([unit, x]) =>
-      grammarUnit(unit) && isRecord(x) && isText(x.text)
+      unitCard(unit) && isRecord(x) && isText(x.text)
         ? [
             [
               unit,
