@@ -9,8 +9,9 @@ import groceries from '@/shared/art/lesson/exercises/groceries.webp';
 import shopping from '@/shared/art/lesson/level/shopping.webp';
 import home from '@/shared/art/lesson/level/home.webp';
 import hskZero from '@/shared/art/reading/hsk-0.webp';
-import hskZeroPlus from '@/shared/art/home/classes.webp';
+import hskZeroPlus from '@/shared/art/reading/hsk-0-plus.webp';
 import hskOne from '@/shared/art/reading/hsk-1.webp';
+import longText from '@/shared/art/reading/long-text.webp';
 import shanghai from '@/shared/art/reading/a-new-friend-in-shanghai.webp';
 import thailand from '@/shared/art/reading/a-trip-to-thailand.webp';
 import daNang from '@/shared/art/reading/a-week-in-da-nang.webp';
@@ -111,5 +112,5 @@ export const folderCovers = {
   hskZero,
   hskZeroPlus,
   hskOne,
-  longText: speaking,
+  longText,
 };

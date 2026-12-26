@@ -151,6 +151,28 @@ it('opens the HSK-0 folder with every story', () => {
   expect(daily.textContent).not.toContain('HSK Lessons');
 });
 
+it('describes the reading folders and counts chapters only for long texts', () => {
+  renderReading('/reading');
+  const folders = screen.getByRole('navigation', { name: t.readingFolders });
+  for (const [id, subtitle] of [
+    ['hsk-0', t.readingHskZeroSubtitle],
+    ['hsk-0-plus', t.readingHskZeroPlusSubtitle],
+    ['hsk-1', t.readingHskOneSubtitle],
+    ['long-text', t.readingLongTextSubtitle],
+  ] as const) {
+    const stories = storiesInFolder(id);
+    const summary = t.readingStoryCount(stories.length);
+    const chapters = stories.flatMap(storyChapters).length;
+    const link = within(folders).getByText(subtitle).closest('a')!;
+    expect(link.getAttribute('href')).toBe(`/reading/${id}`);
+    expect(
+      within(link).getByText(
+        id === 'long-text' ? `${summary} · ${chapters} chapters` : summary,
+      ),
+    ).toBeTruthy();
+  }
+});
+
 it('sends an unknown story back to the library', () => {
   renderReading('/reading/no-such-story');
   expect(screen.getByRole('heading', { name: /阅读/ })).toBeTruthy();

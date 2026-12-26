@@ -39,6 +39,7 @@ import '@/pages/reading/ui/reading.css';
 type ReadingFolder = {
   path: string;
   title: string;
+  subtitle: string;
   cover: string;
   stories: readonly ReadingStory[];
 };
@@ -47,28 +48,42 @@ const readingFolders = {
   hskZero: {
     path: readingHskZeroPath,
     title: t.readingHskZero,
+    subtitle: t.readingHskZeroSubtitle,
     cover: folderCovers.hskZero,
     stories: storiesInFolder('hsk-0'),
   },
   hskZeroPlus: {
     path: readingHskZeroPlusPath,
     title: t.readingHskZeroPlus,
+    subtitle: t.readingHskZeroPlusSubtitle,
     cover: folderCovers.hskZeroPlus,
     stories: storiesInFolder('hsk-0-plus'),
   },
   hskOne: {
     path: readingHskOnePath,
     title: t.readingHskOne,
+    subtitle: t.readingHskOneSubtitle,
     cover: folderCovers.hskOne,
     stories: storiesInFolder('hsk-1'),
   },
   longText: {
     path: readingLongTextPath,
     title: t.readingLongText,
+    subtitle: t.readingLongTextSubtitle,
     cover: folderCovers.longText,
     stories: storiesInFolder('long-text'),
   },
 } satisfies Record<string, ReadingFolder>;
+
+function folderSummary(stories: readonly ReadingStory[]) {
+  if (!stories.length) return t.readingEmpty;
+  const chapters = stories.reduce(
+    (sum, story) => sum + (story.chapters?.length ?? 0),
+    0,
+  );
+  const count = t.readingStoryCount(stories.length);
+  return chapters ? `${count} · ${t.readingChapterCount(chapters)}` : count;
+}
 
 function ReadingBanner({ folder }: { folder?: ReadingFolder }) {
   const sentences = folder?.stories.reduce(
@@ -116,14 +131,13 @@ function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
         <nav className="reading-folders" aria-label={t.readingFolders}>
           <h2>{t.readingChooseLevel}</h2>
           {Object.values(readingFolders).map(
-            ({ path, title, cover, stories }) => (
+            ({ path, title, subtitle, cover, stories }) => (
               <Link className="reading-level" key={path} to={path}>
                 <span>
                   <strong>{title}</strong>
-                  <span>
-                    {stories.length
-                      ? t.readingStoryCount(stories.length)
-                      : t.readingEmpty}
+                  <span className="reading-level-subtitle">{subtitle}</span>
+                  <span className="reading-level-meta">
+                    {folderSummary(stories)}
                   </span>
                   <b>
                     {t.readingViewStories} <WriteIcon name="arrow" />
