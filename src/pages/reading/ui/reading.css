@@ -856,6 +856,19 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   margin-top: 8px;
 }
 
+.long-text-stories .reading-card {
+  grid-template-columns: min(32%, 124px) minmax(0, 1fr) auto;
+  column-gap: clamp(10px, 3vw, 22px);
+  padding: 10px clamp(10px, 2vw, 24px) 10px 10px;
+}
+
+.long-text-stories .reading-card img {
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+
 .long-text-topic {
   margin-top: 20px;
 }

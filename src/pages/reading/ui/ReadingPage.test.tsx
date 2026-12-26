@@ -7,10 +7,12 @@ import {
   within,
 } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { loadStoryGrammar } from '@/entities/story/model/storyGrammar.ts';
 import { loadStoryLines } from '@/entities/story/model/storyLines.ts';
 import {
   readingStories,
   storiesInFolder,
+  storyChapters,
   storyPath,
 } from '@/entities/story/model/readingStories.ts';
 import {
@@ -42,6 +44,7 @@ import { renderRoute } from '@/shared/lib/test/router.tsx';
 await loadStoryLines('my-new-friend');
 await loadSentenceStarts('my-new-friend');
 await loadStoryLines('ordering-at-a-chinese-cafe');
+await loadStoryGrammar('ordering-at-a-chinese-cafe');
 await loadSentenceStarts('ordering-at-a-chinese-cafe-04');
 
 function renderReading(entry: string) {
@@ -307,6 +310,14 @@ it('opens a long text with its stories, which fold away, and exercises by topic'
   expect(cards.map((card) => card.getAttribute('href'))).toEqual(
     story.chapters!.map((_, i) => `${longText}/read/${i + 1}`),
   );
+  expect(
+    document.querySelector('.story-intro img')?.getAttribute('src'),
+  ).toContain(`/${story.id}.webp`);
+  for (const [i, chapter] of storyChapters(story).entries()) {
+    expect(cards[i]!.querySelector('img')?.getAttribute('src')).toContain(
+      `/${chapter.id}.webp`,
+    );
+  }
   expect(cards[3]!.textContent).toContain('04');
   expect(cards[3]!.textContent).toContain('红茶还是黑茶？');
   const stories = document.querySelector('details')!;

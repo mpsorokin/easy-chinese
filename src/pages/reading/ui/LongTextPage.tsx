@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import {
   storyCardsPath,
   storyChapterPath,
@@ -18,6 +18,7 @@ import { storyPractice } from '@/features/story-practice/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { folderTitles } from '@/pages/reading/model/folderTitles.ts';
 import { storyAudio } from '@/pages/reading/model/storyAudio.ts';
+import LongTextGrammar from '@/pages/reading/ui/LongTextGrammar.tsx';
 import StoryCard from '@/pages/reading/ui/StoryCard.tsx';
 import StoryIntro from '@/pages/reading/ui/StoryIntro.tsx';
 import { readingFolderPath } from '@/shared/config/index.ts';
@@ -40,7 +41,7 @@ const pageStore = appStore<{ longTextFolded: boolean }>();
 const isFolded = (raw: unknown) => raw === true;
 
 // What a long text opens on: its whole recording, the stories it is made of, which fold away,
-// and the exercises over its words, topic by topic.
+// the exercises over its words, topic by topic, and its grammar.
 export default function LongTextPage({
   story,
   cover,
@@ -118,6 +119,10 @@ export default function LongTextPage({
       </details>
 
       <TopicExercises story={story} />
+
+      <Suspense fallback={null}>
+        <LongTextGrammar story={story} />
+      </Suspense>
 
       {current && (
         <RecordingPlayer

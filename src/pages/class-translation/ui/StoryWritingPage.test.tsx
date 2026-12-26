@@ -51,9 +51,11 @@ it('keeps the stars of the copybook, counted apart from the exercises', () => {
     total: 20,
   });
   _resetProgressCache(); // read back from the storage
-  expect(storyProgress(readingStory(ID)!, getProgress())).toMatchObject({
+  const story = readingStory(ID)!;
+  const topics = story.topics!.length;
+  expect(storyProgress(story, getProgress())).toMatchObject({
     done: 0,
-    total: 25,
-    writing: { done: 1, total: 5 },
+    total: 5 * topics, // five exercises each, writing aside
+    writing: { done: 1, total: topics },
   });
 });

@@ -71,19 +71,8 @@ after changing its Chinese text.
 
 ## Long texts
 
-A long text (`folder: 'long-text'`) is one `ReadingStory` with `chapters` and `topics` instead of
-`newWords`. Its page has **Play all**, the chapters as tiles that fold away, and a set of exercises
-per topic, with the same rounds, writing and mistakes as a class lesson.
-
-- `chapters`: the titles and `lineCount` of each. The whole text is in one `<id>.lines.ts`; a chapter
-  is the next `lineCount` lines of it, read at `/read/<number>`.
-- `topics`: a `title` and `words`, any number of them; a topic is not split into sets of 15. A word
-  may be missing from the text, but it needs a dictionary entry and eight example sentences. Give
-  `{ w, en }` when the dictionary gloss is another sense. No word and no gloss stands twice.
-- Covers: `<id>` and `<id>-01`, `<id>-02`, … in `storyCovers.ts`.
-- Recording: `story-audio/<id>-01.ogg`, … with the starts of the sentences in `<id>-01.json`, one per
-  line of the chapter, the first 0. They are cut from the text's own recording, not made with
-  `record.py`: Opus, 48 kHz, mono, 64 kb/s. Every sentence then has a button for its own piece.
+A long text (`folder: 'long-text'`) has `chapters` and `topics` instead of `newWords`. How to add one, and
+in which stages, is in `long-texts.mdc`.
 
 ## Changing a story
 

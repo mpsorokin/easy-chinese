@@ -6,6 +6,7 @@ import { readingStories } from '@/entities/story/model/storyContent.ts';
 import {
   readingStoryCardsPath,
   readingStoryChapterPath,
+  readingStoryGrammarPath,
   readingStoryMistakesPath,
   readingStoryPath,
   readingStoryPracticePath,
@@ -16,9 +17,12 @@ import {
 import { pad } from '@/shared/lib/index.ts';
 
 export type {
+  GrammarExample,
+  GrammarRule,
   ReadingLine,
   ReadingStory,
   ReadingTopic,
+  StoryGrammar,
 } from '@/entities/story/model/storyTypes.ts';
 
 export { readingStories };
@@ -49,6 +53,9 @@ export const storyTextPath = (story: ReadingStory, lesson?: number) =>
 
 export const storyChapterPath = (story: ReadingStory, chapter: number) =>
   readingStoryChapterPath(storyFolder(story), story.id, chapter);
+
+export const storyGrammarPath = (story: ReadingStory, rule: string) =>
+  readingStoryGrammarPath(storyFolder(story), story.id, rule);
 
 export const storyPracticePath = (
   story: ReadingStory,

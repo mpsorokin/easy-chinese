@@ -150,6 +150,13 @@ export const t = {
   readingReadTextHint: (n: number) =>
     `The whole story · ${count(n, 'sentence')}`,
   readingChapters: (n: number) => `Stories · ${n}`,
+  readingGrammar: (n: number) => `Grammar · ${n}`,
+  readingGrammarHint:
+    'What this text uses beyond Lesson 5 of HSK 1, a rule per card.',
+  readingGrammarRule: (n: number, total: number) => `Grammar ${n} of ${total}`,
+  readingGrammarExamples: 'Examples',
+  readingGrammarPrevious: 'Previous rule',
+  readingGrammarNext: 'Next rule',
   readingBackToStory: 'Back to story',
   readingNewWords: (n: number) => `New words · ${n}`,
   readingPinyin: 'Pinyin',

@@ -122,6 +122,12 @@ export const readingStoryChapterPath = (
   story: string,
   chapter: number,
 ) => `${readingFolderPath(folder)}/${story}/${READ_STORY}/${chapter}`;
+// A grammar rule of a long text, by its id.
+export const readingStoryGrammarPath = (
+  folder: ReadingFolderId,
+  story: string,
+  rule: string,
+) => `${readingFolderPath(folder)}/${story}/grammar/${rule}`;
 export const readingStoryPracticePath = (
   folder: ReadingFolderId,
   story: string,

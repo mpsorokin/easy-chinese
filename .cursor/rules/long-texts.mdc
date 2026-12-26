@@ -1,0 +1,77 @@
+---
+description: How to add a long text (/reading/long-text) and in which stages; its grammar is a stage of its own, only on request
+globs: src/entities/story/**, src/shared/art/reading/long-text/**, story-audio/**
+alwaysApply: false
+---
+
+# Long texts
+
+A long text (`folder: 'long-text'`) is one `ReadingStory` with `chapters` and `topics` instead of
+`newWords`. Its page has **Play all**, the chapters as tiles that fold away, a set of exercises per
+topic and, when it has been asked for, **Grammar**. The model is `ordering-at-a-chinese-cafe`. What is
+common to all stories (fields, pinyin, flashcards) is in `reading-stories.mdc`.
+
+## Order of work
+
+A new long text is added in two stages, and they are never mixed:
+
+1. **Everything except the grammar**: text, chapters, topics, covers, recording (steps 1–6).
+2. **Grammar**, only when the user asks for it. After stage 1 stop, report what was added and say that
+   the grammar is not there yet. Do not write `<id>.grammar.ts` in advance, not even a part of it. The
+   page has no Grammar section until that file exists, so nothing has to be hidden.
+
+## Stage 1: the text
+
+1. **Text.** `src/entities/story/data/<id>.lines.ts`: the whole text sentence by sentence, chapter after
+   chapter, with a comment at the start of each. A line has `segmented` (words split by `|`), `pinyin` and
+   `en`. Every Chinese word needs a dictionary entry; missing ones go to `model/storyGlosses.ts`.
+2. **Chapters.** `src/entities/story/data/<id>.ts`: the titles (`titleZh`, `titlePinyin`, `titleEn`), `level`,
+   `lineCount` and `chapters`, each with its titles and `lineCount`. A chapter is the next `lineCount`
+   lines of the text, so together they make the `lineCount` of the whole. Add the text to
+   `readingStories` in `model/storyContent.ts`.
+3. **Topics.** The words worth practising, grouped by meaning: `title` and `words`.
+   - 10–20 words in a topic. More than 20: split it by meaning into parts of about the same size.
+     The app does not split a topic by itself.
+   - A word may be missing from the text. No word and no gloss stands twice in the whole text; give
+     `{ w, en }` when the dictionary gloss is another sense.
+   - Order and number of the topics are final once the text is in use: the stars are saved by the number
+     of the topic. New topics go to the end.
+4. **Example sentences.** Eight for every word of the topics, in
+   `src/features/story-practice/model/storySentences.ts` (see Flashcards in `reading-stories.mdc`).
+5. **Covers.** `src/shared/art/reading/long-text/<id>.webp` for the text and `<id>-01.webp`, `<id>-02.webp`, …
+   for the chapters: square, 274 × 274. The app finds them by name; without one it shows a common picture.
+6. **Recording**, if the text has one. `story-audio/<id>-01.ogg`, … per chapter: Opus, 48 kHz, mono,
+   64 kb/s, cut from the text's own recording, not made with `record.py`. Next to each, `<id>-01.json`
+   with the seconds at which its sentences start: one per line of the chapter, rising, the first 0.
+
+Then run `npm run check` and look at the page and at a chapter on a phone width. Some tests of
+`src/pages/reading/ui/ReadingPage.test.tsx` expect the folder to hold a single long text: change them with
+the second one.
+
+## Stage 2: the grammar (on request)
+
+1. **Choose the rules.** Ask up to which lesson the learner knows the grammar, unless the user has said it
+   (the café text: Lesson 5 of HSK 1). Read the dialogues of the lessons up to that one
+   (`src/entities/course/data/lesson<N>.dialogues.ts`) and the whole text, and take what the text uses
+   and those lessons do not. A word that is only new vocabulary is not a rule.
+2. **Write `src/entities/story/data/<id>.grammar.ts`**, exporting `grammar`: groups with a `title` and `rules`.
+   A rule has:
+   - `id`: kebab-case, unique in the text. It is the address of its page, so do not rename it;
+   - `zh`, the words it is about, `title`, what it is for in plain English, and `pattern`;
+   - `text`: one or two short paragraphs. Two senses of one word (还是 “or” and “still”) are two rules;
+   - `examples`: exactly eight, easy ones first, some taken from the text, none twice in the file.
+3. **Format of an example**: `你 听[懂] 了 吗？|nǐ tīng dǒng le ma|Did you understand?` Words with spaces between
+   them, what the rule is about in `[brackets]`, one syllable of pinyin per character, without
+   punctuation or capitals. Every word needs a dictionary entry, so that a tap opens its card.
+4. No exercises. The app makes the rest by itself: a tile per rule at the end of the text's page and a page
+   per rule at `/reading/long-text/<id>/grammar/<rule id>`, with switches for the pinyin and the English.
+5. The line under the heading, `readingGrammarHint` in `src/shared/i18n/en.ts`, names Lesson 5 of HSK 1 for all
+   texts. If the new text starts from another lesson, make it depend on the text.
+
+Then run `npm run check`; `storyGrammar.test.ts` checks the format, the readings and the entries.
+
+## Changing a long text
+
+- After changing the Chinese of a recorded chapter, or the number of its lines, its recording and its
+  starts have to be made again.
+- Splitting or reordering topics changes which words the saved stars stand for: tell the user.

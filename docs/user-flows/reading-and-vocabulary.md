@@ -40,6 +40,16 @@ Playback uses the browser's speech synthesis, except for **Play Pro**, which str
 file and needs a connection. The reader shows a message if speech is
 unavailable. The word card can report a missing Chinese voice or a playback failure.
 
+## Read the grammar of a long text
+
+1. The page of a long text (`/reading/long-text/{story}`) ends with **Grammar**: a tile per rule the
+   text uses beyond Lesson 5 of HSK 1. There are no exercises.
+2. A tile opens the rule at `/reading/long-text/{story}/grammar/{rule}`: an explanation and eight
+   sentences with the words of the rule marked. **Pinyin** and **English** hide or show the readings and
+   translations, and stay as they were left. Select a word to open its card, or the speaker to hear the
+   sentence.
+3. The tiles under the rule lead to the previous and the next one.
+
 ## Find, mark or write a word
 
 1. Open **My Vocabulary** (`/vocabulary`) from Home or Reading. Search by Chinese, pinyin or

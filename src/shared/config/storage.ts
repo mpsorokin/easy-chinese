@@ -29,6 +29,8 @@ export const STORAGE_KEYS = [
   'printOptions', // pages/hsk-level
   'readingSpeed', // pages/reading: story playback speed
   'longTextFolded', // pages/reading: the stories of a long text are folded away
+  'rulePinyinHidden', // pages/reading: the grammar examples of a long text without pinyin
+  'ruleEnglishHidden', // the same without English
   'recordingSpeed', // pages/reading: playback speed of the recorded stories
 ] as const;
 

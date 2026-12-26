@@ -46,14 +46,6 @@ import letter from '@/shared/art/lesson/lesson-3/letter.webp';
 import speaking from '@/shared/art/lesson/level/speaking.webp';
 import train from '@/shared/art/lesson/exercises/travel.webp';
 import plan from '@/shared/art/lesson/level/activities.webp';
-import briefcase from '@/shared/art/lesson/lesson-3/briefcase.webp';
-import deskClock from '@/shared/art/lesson/lesson-3/desk-clock.webp';
-import milk from '@/shared/art/lesson/exercises/milk.webp';
-import farewell from '@/shared/art/lesson/exercises/farewell.webp';
-import calligraphy from '@/shared/art/lesson/exercises/calligraphy.webp';
-import quantity from '@/shared/art/lesson/level/quantity.webp';
-import feelings from '@/shared/art/lesson/level/feelings.webp';
-import introductions from '@/shared/art/lesson/level/introductions.webp';
 import pavilion from '@/shared/art/home/pavilion.webp';
 
 const covers = new Map([
@@ -102,30 +94,18 @@ const covers = new Map([
   ['my-teachers-secret-challenge', speaking],
   ['the-train-ticket-surprise', train],
   ['the-week-i-changed-my-life', plan],
-  // A long text and its chapters.
-  ['ordering-at-a-chinese-cafe', readingCover4],
-  ['ordering-at-a-chinese-cafe-01', speaking],
-  ['ordering-at-a-chinese-cafe-02', introductions],
-  ['ordering-at-a-chinese-cafe-03', readingCover4],
-  ['ordering-at-a-chinese-cafe-04', teaCup],
-  ['ordering-at-a-chinese-cafe-05', shopping],
-  ['ordering-at-a-chinese-cafe-06', phone],
-  ['ordering-at-a-chinese-cafe-07', quantity],
-  ['ordering-at-a-chinese-cafe-08', milk],
-  ['ordering-at-a-chinese-cafe-09', briefcase],
-  ['ordering-at-a-chinese-cafe-10', telephone],
-  ['ordering-at-a-chinese-cafe-11', signpost],
-  ['ordering-at-a-chinese-cafe-12', greeting],
-  ['ordering-at-a-chinese-cafe-13', deskClock],
-  ['ordering-at-a-chinese-cafe-14', calligraphy],
-  ['ordering-at-a-chinese-cafe-15', feelings],
-  ['ordering-at-a-chinese-cafe-16', farewell],
-  ['ordering-at-a-chinese-cafe-17', shanghai],
-  ['ordering-at-a-chinese-cafe-18', readingCover6],
-  ['ordering-at-a-chinese-cafe-19', notebook],
 ]);
 
-export const storyCover = (id: string) => covers.get(id) ?? shopping;
+// Long texts use the same IDs as their recordings: <story>.webp, <story>-01.webp, …
+const longTextCovers = import.meta.glob<string>(
+  '/src/shared/art/reading/long-text/*.webp',
+  { eager: true, query: '?url', import: 'default' },
+);
+
+export const storyCover = (id: string) =>
+  longTextCovers[`/src/shared/art/reading/long-text/${id}.webp`] ??
+  covers.get(id) ??
+  shopping;
 
 export const folderCovers = {
   hskZero,

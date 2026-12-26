@@ -455,6 +455,8 @@ they need a connection.
 A long text (`/reading/long-text`) is a story in chapters, cut from a recording of its own:
 `story-audio/<story id>-<chapter>.ogg`. Its page plays them one after another, every sentence can
 be heard as its piece of the recording, and its words are practised by topic.
+How to add one, and in which stages, is in
+[`.cursor/rules/long-texts.mdc`](.cursor/rules/long-texts.mdc).
 
 Everything else is read by the browser. The player reads each sentence aloud with the browser's
 own speech synthesis (`speechSynthesis`, via `src/shared/lib/speech.ts`; the player is in

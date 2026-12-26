@@ -48,3 +48,38 @@ export type ReadingStory = {
 export type StoryLineSource = Omit<ReadingLine, 'zh' | 'tokens'> & {
   segmented: string;
 };
+
+// A grammar rule of a long text, with sentences that show it.
+type RuleOf<Examples> = {
+  id: string; // unique in the text: the address of its page
+  zh: string; // the words the rule is about
+  title: string;
+  pattern: string;
+  // One paragraph each, Chinese inside the English.
+  text: readonly string[];
+  examples: Examples;
+};
+
+type GrammarGroup<Examples> = {
+  title: string;
+  rules: readonly RuleOf<Examples>[];
+};
+
+// As data/<id>.grammar.ts writes it: an example per line, "words|pinyin|English".
+export type StoryGrammarSource = GrammarGroup<string>;
+export type StoryGrammar = GrammarGroup<readonly GrammarExample[]>;
+export type GrammarRule = StoryGrammar['rules'][number];
+
+export type GrammarExample = {
+  zh: string;
+  en: string;
+  words: readonly GrammarWord[];
+};
+
+export type GrammarWord = {
+  w: string;
+  // Its characters, each with its syllable; `marked` ones are what the rule is about.
+  chars: readonly { ch: string; py: string; marked: boolean }[];
+  // The punctuation that follows it.
+  end: string;
+};
