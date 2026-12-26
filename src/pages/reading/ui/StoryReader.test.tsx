@@ -9,10 +9,16 @@ import {
 } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, it, vi } from 'vitest';
-import { loadStoryLines, readingStory } from '@/entities/story/index.ts';
+import {
+  loadStoryLines,
+  readingStory,
+  storyChapters,
+} from '@/entities/story/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
 import { t } from '@/shared/i18n/index.ts';
 import { stubScrollIntoView } from '@/shared/lib/test/dom.ts';
+
+const back = { to: '/reading', children: 'Reading' };
 
 afterEach(() => {
   cleanup();
@@ -47,7 +53,7 @@ it('speaks the selected word and stops its audio when the word dialog closes', a
 
   const { container } = render(
     <MemoryRouter>
-      <StoryReader story={story} lines={lines} />
+      <StoryReader text={story} back={back} lines={lines} />
     </MemoryRouter>,
   );
   const dialog = container.querySelector('dialog')!;
@@ -95,7 +101,8 @@ it('marks the sentence the recording reads and scrolls to it', async () => {
   render(
     <MemoryRouter>
       <StoryReader
-        story={story}
+        text={story}
+        back={back}
         lines={lines}
         starts={lines.map((_, i) => i * 4)}
       />
@@ -120,4 +127,41 @@ it('marks the sentence the recording reads and scrolls to it', async () => {
 
   fireEvent.click(screen.getByRole('button', { name: t.recordingClose }));
   expect(marked()).toEqual([rows[0]]);
+});
+
+it('plays the piece of the recording with one sentence of a long text', async () => {
+  const [chapter] = storyChapters(readingStory('ordering-at-a-chinese-cafe')!);
+  const lines = (await loadStoryLines('ordering-at-a-chinese-cafe')).slice(
+    0,
+    chapter!.lineCount,
+  );
+  const played: number[] = [];
+  class FakeAudio extends EventTarget {
+    currentTime = 0;
+    readyState = 1;
+    pause = vi.fn();
+    play = () => {
+      played.push(this.currentTime);
+      return Promise.resolve();
+    };
+  }
+  vi.stubGlobal('Audio', FakeAudio);
+  stubScrollIntoView();
+  render(
+    <MemoryRouter>
+      <StoryReader
+        text={chapter!}
+        back={back}
+        lines={lines}
+        starts={lines.map((_, i) => i * 4)}
+        recordedSentences
+      />
+    </MemoryRouter>,
+  );
+  fireEvent.click(
+    screen.getByRole('button', { name: t.recordingListenSentence(3) }),
+  );
+  expect(played).toEqual([8]);
+  const rows = [...document.querySelectorAll('.story-sentence')];
+  expect(rows.filter((row) => row.ariaCurrent === 'true')).toEqual([rows[2]]);
 });

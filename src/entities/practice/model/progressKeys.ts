@@ -60,9 +60,9 @@ export const mistakesKey = (owner: number | string) =>
   practiceKey(owner, CLASS_MISTAKES, 1);
 export const isMistakesKey = (key: string) =>
   key.split(':')[1] === CLASS_MISTAKES;
-// "<story>:<round>:<part>".
+// "<story>:<round>:<part>"; the long texts have the copybook too.
 export const STORY_PRACTICE_KEY = new RegExp(
-  `^[a-z\\d-]+:(${WORD_ROUNDS}):\\d+$`,
+  `^[a-z\\d-]+:(${WORD_ROUNDS}|${CLASS_WRITING}):\\d+$`,
 );
 export const STORY_STATS_KEY = new RegExp(
   `${STORY_PRACTICE_KEY.source}|^[a-z\\d-]+:${CLASS_MISTAKES}:1$`,

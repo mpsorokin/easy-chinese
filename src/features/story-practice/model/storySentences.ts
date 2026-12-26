@@ -2431,4 +2431,322 @@ export const storySentences = `
 他 每天 坚持 写 日记。|tā měi tiān jiān chí xiě rì jì.|He keeps writing his diary every day.
 坚持 一 个 月，就 会 有 改变。|jiān chí yí gè yuè, jiù huì yǒu gǎi biàn.|Keep going for a month, and there will be a change.
 再 坚持 一下，我们 快 到 了！|zài jiān chí yí xià, wǒ men kuài dào le!|Hold on a little longer, we are almost there!
+你 想 喝 什么 饮料？|nǐ xiǎng hē shén me yǐn liào?|What would you like to drink?
+这 家 店 的 饮料 很 便宜。|zhè jiā diàn de yǐn liào hěn pián yi.|The drinks in this shop are cheap.
+冰的 饮料 别 喝 太 多。|bīng de yǐn liào bié hē tài duō.|Do not drink too many iced drinks.
+欢迎光临！今天 喝 什么 饮料？|huān yíng guāng lín! jīn tiān hē shén me yǐn liào?|Welcome! What will you drink today?
+饮料 我 请，你 选 吧。|yǐn liào wǒ qǐng, nǐ xuǎn ba.|The drinks are on me, you choose.
+桌子 上 有 三 杯 饮料。|zhuō zi shàng yǒu sān bēi yǐn liào.|There are three drinks on the table.
+饮料 可以 带走 吗？|yǐn liào kě yǐ dài zǒu ma?|Can I take the drinks away?
+这 种 饮料 零糖，可是 很 甜。|zhè zhǒng yǐn liào líng táng, kě shì hěn tián.|This drink has zero sugar, but it is sweet.
+我 要 一 杯 红茶，少糖。|wǒ yào yì bēi hóng chá, shǎo táng.|I would like a black tea with less sugar.
+红茶 加 牛奶 很 好喝。|hóng chá jiā niú nǎi hěn hǎo hē.|Black tea with milk tastes great.
+你 喜欢 红茶 还是 绿茶？|nǐ xǐ huan hóng chá hái shi lǜ chá?|Do you like black tea or green tea?
+这 杯 红茶 有点 苦。|zhè bēi hóng chá yǒu diǎn kǔ.|This black tea is a bit bitter.
+早上 我 喝 红茶，不 喝 咖啡。|zǎo shang wǒ hē hóng chá, bù hē kā fēi.|In the morning I drink black tea, not coffee.
+请 给 我 一 杯 热的 红茶。|qǐng gěi wǒ yì bēi rè de hóng chá.|Please give me a cup of hot black tea.
+两 杯 红茶 多少钱？|liǎng bēi hóng chá duō shao qián?|How much are two cups of black tea?
+妈妈 每天 下午 喝 一 杯 红茶。|mā ma měi tiān xià wǔ hē yì bēi hóng chá.|Mom drinks a cup of black tea every afternoon.
+花茶 是 热的，慢一点 喝。|huā chá shì rè de, màn yì diǎn hē.|The flower tea is hot, drink it slowly.
+奶奶 喜欢 喝 花茶。|nǎi nai xǐ huan hē huā chá.|Grandma likes drinking flower tea.
+这 种 花茶 很 香。|zhè zhǒng huā chá hěn xiāng.|This kind of flower tea smells good.
+花茶 要 加 糖 吗？|huā chá yào jiā táng ma?|Would you like sugar in the flower tea?
+我 不 喝 咖啡，我 要 花茶。|wǒ bù hē kā fēi, wǒ yào huā chá.|I do not drink coffee, I would like flower tea.
+一 杯 花茶，在这儿喝。|yì bēi huā chá, zài zhè ér hē.|One flower tea, for here.
+晚上 喝 花茶 很 好。|wǎn shang hē huā chá hěn hǎo.|Flower tea is good in the evening.
+花茶 二十 元 一 杯。|huā chá èr shí yuán yì bēi.|Flower tea is twenty yuan a cup.
+我 想 喝 奶茶，你 呢？|wǒ xiǎng hē nǎi chá, nǐ ne?|I would like some milk tea, and you?
+奶茶 要 几 分 糖？|nǎi chá yào jǐ fēn táng?|How sweet would you like the milk tea?
+奶茶 加 珍珠，三分糖，去冰。|nǎi chá jiā zhēn zhū, sān fēn táng, qù bīng.|Milk tea with tapioca pearls, thirty percent sugar, no ice.
+她 天天 都 喝 奶茶。|tā tiān tiān dōu hē nǎi chá.|She drinks milk tea every day.
+全糖 的 奶茶 太 甜 了。|quán táng de nǎi chá tài tián le.|Milk tea with full sugar is too sweet.
+我们 点 外卖 吧，我 要 奶茶。|wǒ men diǎn wài mài ba, wǒ yào nǎi chá.|Let us order delivery, I want milk tea.
+这 家 店 的 奶茶 很 有名。|zhè jiā diàn de nǎi chá hěn yǒu míng.|The milk tea of this shop is famous.
+一 杯 大杯 奶茶，半糖，少冰。|yì bēi dà bēi nǎi chá, bàn táng, shǎo bīng.|One large milk tea, half sugar, less ice.
+我 要 一 杯 美式咖啡，带走。|wǒ yào yì bēi měi shì kā fēi, dài zǒu.|An Americano to go, please.
+美式咖啡 很 苦，要 加 糖 吗？|měi shì kā fēi hěn kǔ, yào jiā táng ma?|The Americano is bitter, would you like sugar?
+爸爸 每天 早上 喝 美式咖啡。|bà ba měi tiān zǎo shang hē měi shì kā fēi.|Dad drinks an Americano every morning.
+美式咖啡 里 没有 牛奶。|měi shì kā fēi lǐ méi yǒu niú nǎi.|There is no milk in an Americano.
+热的 美式咖啡 还是 冰的 美式咖啡？|rè de měi shì kā fēi hái shi bīng de měi shì kā fēi?|A hot Americano or an iced one?
+一 杯 中杯 美式咖啡，谢谢。|yì bēi zhōng bēi měi shì kā fēi, xiè xie.|A medium Americano, thank you.
+美式咖啡 多少钱 一 杯？|měi shì kā fēi duō shao qián yì bēi?|How much is an Americano?
+我 太 累 了，要 喝 美式咖啡。|wǒ tài lèi le, yào hē měi shì kā fēi.|I am too tired, I need an Americano.
+鸳鸯 是 咖啡 加 奶茶。|yuān yang shì kā fēi jiā nǎi chá.|Yuanyang is coffee with milk tea.
+你 喝 过 鸳鸯 吗？|nǐ hē guò yuān yang ma?|Have you ever had yuanyang?
+我 第一 次 喝 鸳鸯。|wǒ dì yī cì hē yuān yang.|I am drinking yuanyang for the first time.
+鸳鸯 里 有 茶，也 有 咖啡。|yuān yang lǐ yǒu chá, yě yǒu kā fēi.|There is tea in yuanyang, and coffee too.
+老板，来 一 杯 热的 鸳鸯。|lǎo bǎn, lái yì bēi rè de yuān yang.|A hot yuanyang, please.
+鸳鸯 不 太 甜，很 好喝。|yuān yang bú tài tián, hěn hǎo hē.|Yuanyang is not too sweet, it tastes great.
+这 杯 鸳鸯 是 谁 的？|zhè bēi yuān yang shì shéi de?|Whose yuanyang is this?
+他 不 知道 鸳鸯 是 什么。|tā bù zhī dào yuān yang shì shén me.|He does not know what yuanyang is.
+珍珠 是 黑色 的，很 甜。|zhēn zhū shì hēi sè de, hěn tián.|Tapioca pearls are black and sweet.
+要 加 珍珠 吗？|yào jiā zhēn zhū ma?|Would you like tapioca pearls?
+不要 珍珠，谢谢。|bú yào zhēn zhū, xiè xie.|No tapioca pearls, thank you.
+我 最 喜欢 奶茶 里 的 珍珠。|wǒ zuì xǐ huan nǎi chá lǐ de zhēn zhū.|I like the pearls in milk tea most.
+加 珍珠 多 三 元。|jiā zhēn zhū duō sān yuán.|Tapioca pearls are three yuan more.
+珍珠 太 多 了，我 吃 不 完。|zhēn zhū tài duō le, wǒ chī bu wán.|There are too many pearls, I cannot finish them.
+这 杯 珍珠 奶茶 是 冰的。|zhè bēi zhēn zhū nǎi chá shì bīng de.|This pearl milk tea is iced.
+绿茶 也 可以 加 珍珠 吗？|lǜ chá yě kě yǐ jiā zhēn zhū ma?|Can you add pearls to green tea too?
+这个 拉花 真 漂亮！|zhè ge lā huā zhēn piào liang!|This latte art is really beautiful!
+老板 会 做 拉花。|lǎo bǎn huì zuò lā huā.|The owner can make latte art.
+拿铁 上 有 拉花。|ná tiě shàng yǒu lā huā.|There is latte art on the latte.
+我 想 学 拉花。|wǒ xiǎng xué lā huā.|I want to learn latte art.
+拉花 是 一 朵 小 花。|lā huā shì yì duǒ xiǎo huā.|The latte art is a little flower.
+美式咖啡 没有 拉花。|měi shì kā fēi méi yǒu lā huā.|An Americano has no latte art.
+你 看，这个 拉花 是 一 朵 花。|nǐ kàn, zhè ge lā huā shì yì duǒ huā.|Look, this latte art is a flower.
+做 拉花 难 不 难？|zuò lā huā nán bu nán?|Is it hard to make latte art?
+这个 杯子 是 谁 的？|zhè ge bēi zi shì shéi de?|Whose cup is this?
+我 的 杯子 在 桌子 上。|wǒ de bēi zi zài zhuō zi shàng.|My cup is on the table.
+请 给 我 一个 大 杯子。|qǐng gěi wǒ yí ge dà bēi zi.|Please give me a big cup.
+杯子 里 没有 水 了。|bēi zi lǐ méi yǒu shuǐ le.|There is no water left in the cup.
+她 买 了 两 个 新 杯子。|tā mǎi le liǎng gè xīn bēi zi.|She bought two new cups.
+这个 杯子 很 漂亮，多少钱？|zhè ge bēi zi hěn piào liang, duō shao qián?|This cup is beautiful, how much is it?
+不好意思，我 要 换 一个 杯子。|bù hǎo yì si, wǒ yào huàn yí ge bēi zi.|Excuse me, I need another cup.
+带走 的 话，我 给 你 换 纸杯。|dài zǒu de huà, wǒ gěi nǐ huàn zhǐ bēi.|If it is to go, I will change it to a paper cup.
+有 纸杯 吗？|yǒu zhǐ bēi ma?|Do you have paper cups?
+我 用 纸杯 喝 水。|wǒ yòng zhǐ bēi hē shuǐ.|I drink water from a paper cup.
+这个 纸杯 太 小 了。|zhè ge zhǐ bēi tài xiǎo le.|This paper cup is too small.
+在这儿喝 用 杯子，带走 用 纸杯。|zài zhè ér hē yòng bēi zi, dài zǒu yòng zhǐ bēi.|A cup for here, a paper cup to go.
+桌子 上 有 五 个 纸杯。|zhuō zi shàng yǒu wǔ gè zhǐ bēi.|There are five paper cups on the table.
+请 给 我 一个 纸杯。|qǐng gěi wǒ yí ge zhǐ bēi.|Please give me a paper cup.
+纸杯 上 写 着 加油。|zhǐ bēi shàng xiě zhe jiā yóu.|You can do it is written on the paper cup.
+大杯 还是 小杯？|dà bēi hái shi xiǎo bēi?|Large or small?
+大杯 三十 元，中杯 二十五 元。|dà bēi sān shí yuán, zhōng bēi èr shí wǔ yuán.|A large is thirty yuan, a medium is twenty five.
+我 要 大杯，热的。|wǒ yào dà bēi, rè de.|I would like a large one, hot.
+大杯 太 大 了，我 喝 不 完。|dà bēi tài dà le, wǒ hē bu wán.|A large is too big, I cannot finish it.
+今天 很 热，我 要 大杯 的。|jīn tiān hěn rè, wǒ yào dà bēi de.|It is hot today, I would like a large one.
+两 杯 大杯 绿茶，去冰。|liǎng bēi dà bēi lǜ chá, qù bīng.|Two large green teas, no ice.
+大杯 和 中杯 一样 吗？|dà bēi hé zhōng bēi yí yàng ma?|Are the large and the medium the same?
+一 杯 中杯 红茶，少糖，去冰。|yì bēi zhōng bēi hóng chá, shǎo táng, qù bīng.|A medium black tea, less sugar, no ice.
+中杯 就 可以 了。|zhōng bēi jiù kě yǐ le.|A medium will do.
+我 选 中杯，不 选 大杯。|wǒ xuǎn zhōng bēi, bù xuǎn dà bēi.|I choose a medium, not a large.
+中杯 拿铁 多少钱？|zhōng bēi ná tiě duō shao qián?|How much is a medium latte?
+中杯 比 小杯 多 四 元。|zhōng bēi bǐ xiǎo bēi duō sì yuán.|A medium is four yuan more than a small.
+请 给 我 换 中杯。|qǐng gěi wǒ huàn zhōng bēi.|Please change it to a medium.
+我 要 小杯，谢谢。|wǒ yào xiǎo bēi, xiè xie.|A small one, thank you.
+小杯 多少钱？|xiǎo bēi duō shao qián?|How much is a small one?
+小杯 咖啡 我 喝 了 两 杯。|xiǎo bēi kā fēi wǒ hē le liǎng bēi.|I drank two small coffees.
+孩子 喝 小杯 就 可以 了。|hái zi hē xiǎo bēi jiù kě yǐ le.|A small one is enough for the child.
+我们 没有 小杯，不好意思。|wǒ men méi yǒu xiǎo bēi, bù hǎo yì si.|We do not have small cups, sorry.
+一 杯 小杯 花茶，无糖。|yì bēi xiǎo bēi huā chá, wú táng.|A small flower tea, no sugar.
+你 要 热的 还是 冰的？|nǐ yào rè de hái shi bīng de?|Would you like it hot or iced?
+我 不 喝 冰的，请 给 我 热的。|wǒ bù hē bīng de, qǐng gěi wǒ rè de.|I do not drink iced ones, please give me a hot one.
+天气 冷，喝 热的 吧。|tiān qì lěng, hē rè de ba.|It is cold, have something hot.
+冰的 比 热的 好喝。|bīng de bǐ rè de hǎo hē.|The iced one tastes better than the hot one.
+下午 太 热 了，我 要 冰的。|xià wǔ tài rè le, wǒ yào bīng de.|It is too hot in the afternoon, I want an iced one.
+医生 说 不要 喝 冰的。|yī shēng shuō bú yào hē bīng de.|The doctor says not to drink iced drinks.
+这 杯 是 冰的，不 是 热的。|zhè bēi shì bīng de, bú shì rè de.|This one is iced, not hot.
+冰的 拿铁，少冰，谢谢。|bīng de ná tiě, shǎo bīng, xiè xie.|An iced latte with less ice, thank you.
+少糖 还是 无糖？|shǎo táng hái shi wú táng?|Less sugar or no sugar?
+我 每天 都 喝 少糖 的。|wǒ měi tiān dōu hē shǎo táng de.|I have mine with less sugar every day.
+我 喜欢 少糖，不 太 甜。|wǒ xǐ huan shǎo táng, bú tài tián.|I like less sugar, not too sweet.
+医生 让 我 喝 少糖 的 饮料。|yī shēng ràng wǒ hē shǎo táng de yǐn liào.|The doctor tells me to have drinks with less sugar.
+少糖 是 几 分 糖？|shǎo táng shì jǐ fēn táng?|How much sugar is less sugar?
+老板，我 的 奶茶 要 少糖。|lǎo bǎn, wǒ de nǎi chá yào shǎo táng.|Less sugar in my milk tea, please.
+半糖 也 很 甜。|bàn táng yě hěn tián.|Half sugar is sweet too.
+我 要 半糖，她 要 全糖。|wǒ yào bàn táng, tā yào quán táng.|I want half sugar, she wants full sugar.
+半糖 就 是 一半 的 糖。|bàn táng jiù shì yí bàn de táng.|Half sugar means half of the sugar.
+这 杯 是 半糖 吗？|zhè bēi shì bàn táng ma?|Is this one half sugar?
+绿茶，半糖，去冰，带走。|lǜ chá, bàn táng, qù bīng, dài zǒu.|Green tea, half sugar, no ice, to go.
+半糖 还是 三分糖？|bàn táng hái shi sān fēn táng?|Half sugar or thirty percent?
+你 的 奶茶 是 半糖 的。|nǐ de nǎi chá shì bàn táng de.|Your milk tea is with half sugar.
+三分糖 不 太 甜。|sān fēn táng bú tài tián.|Thirty percent sugar is not too sweet.
+我 喝 三分糖，你 呢？|wǒ hē sān fēn táng, nǐ ne?|I have mine with thirty percent sugar, and you?
+三分糖 比 半糖 少。|sān fēn táng bǐ bàn táng shǎo.|Thirty percent sugar is less than half.
+他 听不懂 三分糖 是 什么 意思。|tā tīng bu dǒng sān fēn táng shì shén me yì si.|He does not understand what thirty percent sugar means.
+请 换 三分糖，谢谢。|qǐng huàn sān fēn táng, xiè xie.|Please change it to thirty percent sugar, thank you.
+一 杯 红茶，三分糖，少冰。|yì bēi hóng chá, sān fēn táng, shǎo bīng.|A black tea, thirty percent sugar, less ice.
+全糖 就 是 十分糖。|quán táng jiù shì shí fēn táng.|Full sugar means ten out of ten.
+孩子 都 喜欢 全糖 的。|hái zi dōu xǐ huan quán táng de.|Children all like full sugar.
+全糖 还是 半糖？|quán táng hái shi bàn táng?|Full sugar or half sugar?
+别 点 全糖，太 甜 了！|bié diǎn quán táng, tài tián le!|Do not order full sugar, it is too sweet!
+我 今天 想 喝 全糖 的 奶茶。|wǒ jīn tiān xiǎng hē quán táng de nǎi chá.|I want a milk tea with full sugar today.
+你 知道 全糖 有 多 甜 吗？|nǐ zhī dào quán táng yǒu duō tián ma?|Do you know how sweet full sugar is?
+十分糖 很 甜 很 甜。|shí fēn táng hěn tián hěn tián.|Ten out of ten sugar is very, very sweet.
+我 要 十分糖，我 喜欢 甜 的。|wǒ yào shí fēn táng, wǒ xǐ huan tián de.|I want ten out of ten sugar, I like sweet things.
+十分糖 太 甜 了，换 三分糖 吧。|shí fēn táng tài tián le, huàn sān fēn táng ba.|Ten out of ten is too sweet, change it to thirty percent.
+谁 点 了 十分糖？|shéi diǎn le shí fēn táng?|Who ordered ten out of ten sugar?
+奶茶 是 十分糖 的，我 不 喝。|nǎi chá shì shí fēn táng de, wǒ bù hē.|The milk tea is ten out of ten sugar, I am not drinking it.
+十分糖 和 全糖 一样。|shí fēn táng hé quán táng yí yàng.|Ten out of ten sugar and full sugar are the same.
+她 不 知道 十分糖 这么 甜。|tā bù zhī dào shí fēn táng zhè me tián.|She did not know that ten out of ten sugar is so sweet.
+我 喝 茶 都 是 无糖 的。|wǒ hē chá dōu shì wú táng de.|I always have my tea without sugar.
+无糖 的 咖啡 有点 苦。|wú táng de kā fēi yǒu diǎn kǔ.|Coffee without sugar is a bit bitter.
+无糖 和 零糖 是 一个 意思。|wú táng hé líng táng shì yí ge yì si.|No sugar and zero sugar mean the same.
+有 无糖 的 饮料 吗？|yǒu wú táng de yǐn liào ma?|Do you have sugar free drinks?
+爸爸 喜欢 喝 无糖 的。|bà ba xǐ huan hē wú táng de.|Dad likes sugar free drinks.
+你 帮 我 选 吧。|nǐ bāng wǒ xuǎn ba.|You choose for me.
+那个 小 的 多少钱？|nà ge xiǎo de duō shao qián?|How much is that small one?
+无糖 的 话，多少钱？|wú táng de huà, duō shao qián?|How much is it without sugar?
+零糖 的 奶茶 好喝 吗？|líng táng de nǎi chá hǎo hē ma?|Does milk tea with zero sugar taste good?
+我 选 零糖，不要 冰。|wǒ xuǎn líng táng, bú yào bīng.|I choose zero sugar, no ice.
+这 杯 是 零糖 的，一点儿 也 不 甜。|zhè bēi shì líng táng de, yì diǎn ér yě bù tián.|This one has zero sugar, it is not sweet at all.
+这 是 零糖 的 饮料。|zhè shì líng táng de yǐn liào.|This is a drink with zero sugar.
+医生 说 我 要 喝 零糖 的。|yī shēng shuō wǒ yào hē líng táng de.|The doctor says I should have zero sugar ones.
+零糖 就 是 没有 糖。|líng táng jiù shì méi yǒu táng.|Zero sugar means there is no sugar.
+要 冰 吗？|yào bīng ma?|Would you like ice?
+冰 太 多 了，我 要 少冰。|bīng tài duō le, wǒ yào shǎo bīng.|There is too much ice, I want less ice.
+杯子 里 都 是 冰。|bēi zi lǐ dōu shì bīng.|The cup is full of ice.
+不要 加 冰，谢谢。|bú yào jiā bīng, xiè xie.|Do not add ice, thank you.
+水 里 有 一点儿 冰。|shuǐ lǐ yǒu yì diǎn ér bīng.|There is a little ice in the water.
+冬天 我 不 喝 加 冰 的 咖啡。|dōng tiān wǒ bù hē jiā bīng de kā fēi.|In winter I do not drink coffee with ice.
+少冰 还是 去冰？|shǎo bīng hái shi qù bīng?|Less ice or no ice?
+我 的 奶茶 要 少冰。|wǒ de nǎi chá yào shǎo bīng.|Less ice in my milk tea, please.
+少冰 就 是 冰 少 一点儿。|shǎo bīng jiù shì bīng shǎo yì diǎn ér.|Less ice means a little less ice.
+下午 我 喝 了 一 杯 少冰 的 红茶。|xià wǔ wǒ hē le yì bēi shǎo bīng de hóng chá.|In the afternoon I had a black tea with less ice.
+去冰 就 是 不要 冰。|qù bīng jiù shì bú yào bīng.|Qu bing means no ice.
+天气 冷，去冰 吧。|tiān qì lěng, qù bīng ba.|It is cold, no ice then.
+去冰 的 奶茶 也 很 好喝。|qù bīng de nǎi chá yě hěn hǎo hē.|Milk tea without ice tastes good too.
+我 说 的 是 去冰，不 是 少冰。|wǒ shuō de shì qù bīng, bú shì shǎo bīng.|I said no ice, not less ice.
+欢迎光临！几位？|huān yíng guāng lín! jǐ wèi?|Welcome! How many people?
+老板 说：欢迎光临！|lǎo bǎn shuō: huān yíng guāng lín!|The owner says: welcome!
+欢迎光临，请 坐。|huān yíng guāng lín, qǐng zuò.|Welcome, please have a seat.
+欢迎光临！您 要 点单 吗？|huān yíng guāng lín! nín yào diǎn dān ma?|Welcome! Would you like to order?
+欢迎光临！在这儿喝 还是 带走？|huān yíng guāng lín! zài zhè ér hē hái shi dài zǒu?|Welcome! For here or to go?
+我 听不懂 欢迎光临 是 什么 意思。|wǒ tīng bu dǒng huān yíng guāng lín shì shén me yì si.|I do not understand what huan ying guang lin means.
+欢迎光临！请 这边 坐。|huān yíng guāng lín! qǐng zhè biān zuò.|Welcome! Please sit over here.
+可以 点单 了 吗？|kě yǐ diǎn dān le ma?|Can we order now?
+请 用 手机 点单。|qǐng yòng shǒu jī diǎn dān.|Please order with your phone.
+他 会 用 汉语 点单 了。|tā huì yòng hàn yǔ diǎn dān le.|He can order in Chinese now.
+请 先 点单，再 坐。|qǐng xiān diǎn dān, zài zuò.|Please order first and then sit down.
+我 在 点单，请稍等。|wǒ zài diǎn dān, qǐng shāo děng.|I am ordering, please wait a moment.
+点单 的 时候，说 慢一点。|diǎn dān de shí hou, shuō màn yì diǎn.|Speak a bit slower when you order.
+扫 一下 就 可以 点单。|sǎo yí xià jiù kě yǐ diǎn dān.|Just scan it and you can order.
+你 选 哪个？|nǐ xuǎn nǎ ge?|Which one do you choose?
+我 选 绿茶，她 选 红茶。|wǒ xuǎn lǜ chá, tā xuǎn hóng chá.|I choose green tea, she chooses black tea.
+糖 和 冰 都 可以 选。|táng hé bīng dōu kě yǐ xuǎn.|You can choose both the sugar and the ice.
+我 不 知道 选 什么。|wǒ bù zhī dào xuǎn shén me.|I do not know what to choose.
+可以 换 一 杯 吗？|kě yǐ huàn yì bēi ma?|Can I change it for another cup?
+我 想 换 热的。|wǒ xiǎng huàn rè de.|I would like to change it to a hot one.
+这个 太 小，我 要 换 大杯。|zhè ge tài xiǎo, wǒ yào huàn dà bēi.|This is too small, I want to change to a large.
+您 在这儿喝 吗？|nín zài zhè ér hē ma?|Are you having it here?
+今天 我 在这儿喝，不 带走。|jīn tiān wǒ zài zhè ér hē, bú dài zǒu.|Today I am having it here, not taking it away.
+我们 两 个 人 都 在这儿喝。|wǒ men liǎng gè rén dōu zài zhè ér hē.|The two of us are both having it here.
+在这儿喝 还是 打包？|zài zhè ér hē hái shi dǎ bāo?|For here or packed up?
+在这儿喝 吧，外边 很 冷。|zài zhè ér hē ba, wài bian hěn lěng.|Have it here, it is cold outside.
+一 杯 拿铁，热的，在这儿喝。|yì bēi ná tiě, rè de, zài zhè ér hē.|A latte, hot, for here.
+我 要 上班，带走 吧。|wǒ yào shàng bān, dài zǒu ba.|I have to go to work, to go please.
+这 两 杯 都 带走。|zhè liǎng bēi dōu dài zǒu.|Both of these are to go.
+带走 要 等 五 分钟。|dài zǒu yào děng wǔ fēn zhōng.|To go takes five minutes.
+请 帮 我 打包，谢谢。|qǐng bāng wǒ dǎ bāo, xiè xie.|Please pack this up for me, thank you.
+菜 太 多 了，打包 吧。|cài tài duō le, dǎ bāo ba.|There is too much food, let us pack it up.
+这个 菜 可以 打包 吗？|zhè ge cài kě yǐ dǎ bāo ma?|Can this dish be packed up?
+吃 不 完 的 菜，我们 打包。|chī bu wán de cài, wǒ men dǎ bāo.|We pack up the food we cannot finish.
+老板，打包！|lǎo bǎn, dǎ bāo!|Pack it up, please!
+饭店 里 很多 人 都 打包。|fàn diàn lǐ hěn duō rén dōu dǎ bāo.|Many people in the restaurant pack up their food.
+打包 要 加 一 块 钱。|dǎ bāo yào jiā yí kuài qián.|Packing it up costs one yuan more.
+今天 不 做 饭，点 外卖 吧。|jīn tiān bú zuò fàn, diǎn wài mài ba.|No cooking today, let us order delivery.
+外卖 到 了！|wài mài dào le!|The delivery is here!
+外卖 送 到 公司 了。|wài mài sòng dào gōng sī le.|The food was delivered to the office.
+晚上 我们 点 了 外卖。|wǎn shang wǒ men diǎn le wài mài.|We ordered delivery in the evening.
+他 每天 都 吃 外卖。|tā měi tiān dōu chī wài mài.|He eats delivery food every day.
+送 外卖 的 人 很 忙。|sòng wài mài de rén hěn máng.|The people who deliver food are busy.
+下班 以后 我 不 想 做 饭，想 点 外卖。|xià bān yǐ hòu wǒ bù xiǎng zuò fàn, xiǎng diǎn wài mài.|After work I do not want to cook, I want to order delivery.
+请问，你们 几位？|qǐng wèn, nǐ men jǐ wèi?|Excuse me, how many of you are there?
+几位？三 位，谢谢。|jǐ wèi? sān wèi, xiè xie.|How many people? Three, thank you.
+老板 问：几位？|lǎo bǎn wèn: jǐ wèi?|The owner asks: how many people?
+您 几位？这边 请。|nín jǐ wèi? zhè biān qǐng.|How many of you? This way please.
+几位 喝 点 什么？|jǐ wèi hē diǎn shén me?|What would you all like to drink?
+今天 晚上 你们 几位？|jīn tiān wǎn shang nǐ men jǐ wèi?|How many of you are there tonight?
+几位 都 要 热的 吗？|jǐ wèi dōu yào rè de ma?|Would all of you like hot ones?
+请稍等，马上 就 好。|qǐng shāo děng, mǎ shàng jiù hǎo.|Please wait a moment, it will be ready soon.
+好的，请稍等。|hǎo de, qǐng shāo děng.|Okay, please wait a moment.
+请稍等，我 去 问 老板。|qǐng shāo děng, wǒ qù wèn lǎo bǎn.|Please wait a moment, I will go and ask the owner.
+您 的 咖啡 在 做，请稍等。|nín de kā fēi zài zuò, qǐng shāo děng.|Your coffee is being made, please wait a moment.
+现在 人 很多，请稍等。|xiàn zài rén hěn duō, qǐng shāo děng.|There are many people now, please wait a moment.
+请稍等，我 给 您 换 一 杯。|qǐng shāo děng, wǒ gěi nín huàn yì bēi.|Please wait a moment, I will change it for you.
+他 在 打 电话，请稍等。|tā zài dǎ diàn huà, qǐng shāo děng.|He is on the phone, please wait a moment.
+多少钱？太 贵 了！|duō shao qián? tài guì le!|How much? Too expensive!
+绿茶 十八 元，很 便宜。|lǜ chá shí bā yuán, hěn pián yi.|Green tea is eighteen yuan, that is cheap.
+一共 四十 元，请 在 这边 付钱。|yí gòng sì shí yuán, qǐng zài zhè biān fù qián.|Forty yuan altogether, please pay over here.
+这 本 书 三十五 元。|zhè běn shū sān shí wǔ yuán.|This book is thirty five yuan.
+一 元 就 是 一 块 钱。|yì yuán jiù shì yí kuài qián.|One yuan is one kuai.
+在 哪里 付钱？|zài nǎ lǐ fù qián?|Where do I pay?
+先 喝，再 付钱。|xiān hē, zài fù qián.|Drink first, then pay.
+你 用 什么 付钱？|nǐ yòng shén me fù qián?|What do you pay with?
+今天 你 别 付钱，我 请客。|jīn tiān nǐ bié fù qián, wǒ qǐng kè.|Do not pay today, it is my treat.
+我 用 手机 付钱。|wǒ yòng shǒu jī fù qián.|I pay with my phone.
+不好意思，我 忘 了 付钱。|bù hǎo yì si, wǒ wàng le fù qián.|Sorry, I forgot to pay.
+可以 用 现金 付钱 吗？|kě yǐ yòng xiàn jīn fù qián ma?|Can I pay in cash?
+我 没有 现金。|wǒ méi yǒu xiàn jīn.|I have no cash.
+现在 很 少 人 用 现金。|xiàn zài hěn shǎo rén yòng xiàn jīn.|Few people use cash now.
+你 有 现金 吗？|nǐ yǒu xiàn jīn ma?|Do you have cash?
+奶奶 喜欢 用 现金。|nǎi nai xǐ huan yòng xiàn jīn.|Grandma likes to use cash.
+现金 还是 微信？|xiàn jīn hái shi wēi xìn?|Cash or WeChat?
+这 家 店 不要 现金。|zhè jiā diàn bú yào xiàn jīn.|This shop does not take cash.
+我 有 五十 元 现金。|wǒ yǒu wǔ shí yuán xiàn jīn.|I have fifty yuan in cash.
+你 有 微信 吗？|nǐ yǒu wēi xìn ma?|Do you have WeChat?
+我 给 你 发 微信。|wǒ gěi nǐ fā wēi xìn.|I will send you a message on WeChat.
+这 是 我 的 微信。|zhè shì wǒ de wēi xìn.|This is my WeChat.
+我 用 微信，他 用 支付宝。|wǒ yòng wēi xìn, tā yòng zhī fù bǎo.|I use WeChat, he uses Alipay.
+微信 还是 支付宝？都 可以。|wēi xìn hái shi zhī fù bǎo? dōu kě yǐ.|WeChat or Alipay? Both are fine.
+她 在 微信 上 问 我 几 点 下班。|tā zài wēi xìn shàng wèn wǒ jǐ diǎn xià bān.|She asks me on WeChat what time I get off work.
+妈妈 现在 也 会 用 微信 了。|mā ma xiàn zài yě huì yòng wēi xìn le.|Mom can use WeChat now too.
+可以 用 支付宝 吗？|kě yǐ yòng zhī fù bǎo ma?|Can I use Alipay?
+我 的 手机 上 没有 支付宝。|wǒ de shǒu jī shàng méi yǒu zhī fù bǎo.|There is no Alipay on my phone.
+支付宝 很 好用。|zhī fù bǎo hěn hǎo yòng.|Alipay is handy.
+我 用 支付宝 给 你 钱。|wǒ yòng zhī fù bǎo gěi nǐ qián.|I will give you the money with Alipay.
+在 中国，很多 人 用 支付宝。|zài zhōng guó, hěn duō rén yòng zhī fù bǎo.|In China many people use Alipay.
+外国 朋友 也 可以 用 支付宝。|wài guó péng you yě kě yǐ yòng zhī fù bǎo.|Friends from abroad can use Alipay too.
+我 扫 你 还是 你 扫 我？|wǒ sǎo nǐ hái shi nǐ sǎo wǒ?|Do I scan you or do you scan me?
+请 扫 这里。|qǐng sǎo zhè lǐ.|Please scan here.
+我 扫 一下。|wǒ sǎo yí xià.|I will scan it.
+用 微信 扫 一下 就 可以 付钱。|yòng wēi xìn sǎo yí xià jiù kě yǐ fù qián.|Just scan it with WeChat and you can pay.
+手机 没 电 了，不能 扫。|shǒu jī méi diàn le, bù néng sǎo.|My phone is dead, I cannot scan.
+不 知道 怎么 扫，你 教 我 吧。|bù zhī dào zěn me sǎo, nǐ jiāo wǒ ba.|I do not know how to scan, show me.
+老板，我 扫 好 了。|lǎo bǎn, wǒ sǎo hǎo le.|I have scanned it.
+找你 五 元。|zhǎo nǐ wǔ yuán.|Here is your change, five yuan.
+这 是 一百 元，请 等 我 找你 钱。|zhè shì yì bǎi yuán, qǐng děng wǒ zhǎo nǐ qián.|That is a hundred yuan, please wait for your change.
+找你 三 块 钱，谢谢。|zhǎo nǐ sān kuài qián, xiè xie.|Three yuan change, thank you.
+一共 十八 元，找你 两 元。|yí gòng shí bā yuán, zhǎo nǐ liǎng yuán.|Eighteen yuan altogether, two yuan change.
+给 你 杯子，找你 十 块。|gěi nǐ bēi zi, zhǎo nǐ shí kuài.|Here is your cup, and ten yuan change.
+老板 说：找你 四 元。|lǎo bǎn shuō: zhǎo nǐ sì yuán.|The owner says: here is your change, four yuan.
+用 现金 的 话，我 找你 钱。|yòng xiàn jīn de huà, wǒ zhǎo nǐ qián.|If you pay in cash, I will give you change.
+找你 二十 元，欢迎 再 来！|zhǎo nǐ èr shí yuán, huān yíng zài lái!|Twenty yuan change, come again!
+我 懂 了，谢谢 老师。|wǒ dǒng le, xiè xie lǎo shī.|I understand now, thank you, teacher.
+你 懂 我 的 意思 吗？|nǐ dǒng wǒ de yì si ma?|Do you understand what I mean?
+他 懂 一点儿 汉语。|tā dǒng yì diǎn ér hàn yǔ.|He understands a little Chinese.
+我 不 懂 这个 字。|wǒ bù dǒng zhè ge zì.|I do not understand this character.
+老师，这个 问题 我 不 懂。|lǎo shī, zhè ge wèn tí wǒ bù dǒng.|Teacher, I do not understand this question.
+她 懂 英语，也 懂 汉语。|tā dǒng yīng yǔ, yě dǒng hàn yǔ.|She understands English, and Chinese too.
+请 说 慢一点。|qǐng shuō màn yì diǎn.|Please speak a bit slower.
+慢一点，我 听不懂。|màn yì diǎn, wǒ tīng bu dǒng.|A bit slower, I do not understand.
+慢一点 走，别 跑。|màn yì diǎn zǒu, bié pǎo.|Walk a bit slower, do not run.
+老师，可以 慢一点 吗？|lǎo shī, kě yǐ màn yì diǎn ma?|Teacher, could you go a bit slower?
+慢一点 吃，还 有 很多。|màn yì diǎn chī, hái yǒu hěn duō.|Eat a bit slower, there is a lot left.
+你 说 慢一点，我 就 懂 了。|nǐ shuō màn yì diǎn, wǒ jiù dǒng le.|If you speak a bit slower, I will understand.
+不好意思，我 来 晚 了。|bù hǎo yì si, wǒ lái wǎn le.|Sorry, I am late.
+不好意思，这 是 我 的 咖啡。|bù hǎo yì si, zhè shì wǒ de kā fēi.|Excuse me, this is my coffee.
+不好意思，请问 医院 在 哪里？|bù hǎo yì si, qǐng wèn yī yuàn zài nǎ lǐ?|Excuse me, where is the hospital?
+不好意思，今天 没有 拿铁 了。|bù hǎo yì si, jīn tiān méi yǒu ná tiě le.|Sorry, there is no latte left today.
+不好意思，请 说 慢一点。|bù hǎo yì si, qǐng shuō màn yì diǎn.|Excuse me, please speak a bit slower.
+医生 在 医院 上班。|yī shēng zài yī yuàn shàng bān.|The doctor works at the hospital.
+这 家 医院 很 大。|zhè jiā yī yuàn hěn dà.|This hospital is big.
+她 今天 晚上 在 医院。|tā jīn tiān wǎn shang zài yī yuàn.|She is at the hospital tonight.
+医院 旁边 有 一 家 咖啡店。|yī yuàn páng biān yǒu yì jiā kā fēi diàn.|There is a coffee shop next to the hospital.
+你 不 舒服，去 医院 吧。|nǐ bù shū fu, qù yī yuàn ba.|You do not feel well, go to the hospital.
+我 每天 八 点 到 医院。|wǒ měi tiān bā diǎn dào yī yuàn.|I get to the hospital at eight every day.
+爸爸 开车 去 医院。|bà ba kāi chē qù yī yuàn.|Dad drives to the hospital.
+医院 里 不能 大声 说话。|yī yuàn lǐ bù néng dà shēng shuō huà.|You must not speak loudly in the hospital.
+加油，你 可以 的！|jiā yóu, nǐ kě yǐ de!|Come on, you can do it!
+明天 考试，加油！|míng tiān kǎo shì, jiā yóu!|The exam is tomorrow, good luck!
+我们 一起 加油！|wǒ men yì qǐ jiā yóu!|Let us all do our best!
+朋友 对 我 说：加油！|péng you duì wǒ shuō: jiā yóu!|My friend says to me: you can do it!
+学 汉语 很 难，加油！|xué hàn yǔ hěn nán, jiā yóu!|Learning Chinese is hard, keep it up!
+别 怕，加油！|bié pà, jiā yóu!|Do not be afraid, you can do it!
+加油，快 下班 了！|jiā yóu, kuài xià bān le!|Hang in there, work is almost over!
+下午 三 点，老地方 见。|xià wǔ sān diǎn, lǎo dì fang jiàn.|Three in the afternoon, see you at the usual place.
+我 在 老地方 等 你。|wǒ zài lǎo dì fang děng nǐ.|I will wait for you at the usual place.
+老地方 是 哪里？|lǎo dì fang shì nǎ lǐ?|Where is the usual place?
+我们 每天 在 老地方 喝 咖啡。|wǒ men měi tiān zài lǎo dì fang hē kā fēi.|We drink coffee at the usual place every day.
+今天 还是 去 老地方 吗？|jīn tiān hái shi qù lǎo dì fang ma?|Are we going to the usual place again today?
+老地方 见，不见不散！|lǎo dì fang jiàn, bú jiàn bú sàn!|See you at the usual place, be there or be square!
+下班 以后 去 老地方 吧。|xià bān yǐ hòu qù lǎo dì fang ba.|Let us go to the usual place after work.
+这 家 咖啡店 就 是 我们 的 老地方。|zhè jiā kā fēi diàn jiù shì wǒ men de lǎo dì fang.|This coffee shop is our usual place.
+明天 早上 八 点，不见不散。|míng tiān zǎo shang bā diǎn, bú jiàn bú sàn.|Eight tomorrow morning, be there or be square.
+好的，我们 不见不散！|hǎo de, wǒ men bú jiàn bú sàn!|Okay, be there or be square!
+晚上 七 点 在 医院 门口，不见不散。|wǎn shang qī diǎn zài yī yuàn mén kǒu, bú jiàn bú sàn.|Seven in the evening at the hospital entrance, be there or be square.
+你 知道 不见不散 是 什么 意思 吗？|nǐ zhī dào bú jiàn bú sàn shì shén me yì si ma?|Do you know what bu jian bu san means?
+星期六 下午 见，不见不散。|xīng qī liù xià wǔ jiàn, bú jiàn bú sàn.|See you on Saturday afternoon, be there or be square.
+不见不散，别 忘 了！|bú jiàn bú sàn, bié wàng le!|Be there or be square, do not forget!
+两 点 在 学校 门口 见，不见不散。|liǎng diǎn zài xué xiào mén kǒu jiàn, bú jiàn bú sàn.|See you at two at the school entrance, be there or be square.
 `;

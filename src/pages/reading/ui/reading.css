@@ -216,7 +216,7 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   object-fit: contain;
 }
 
-.reading-catalog .reading-card {
+.reading-tiles .reading-card {
   grid-template-columns: 29% minmax(0, 1fr) auto;
   gap: 0 clamp(14px, 2.5vw, 32px);
   padding: 6px clamp(14px, 2vw, 24px) 6px 10px;
@@ -225,7 +225,7 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   box-shadow: none;
 }
 
-.reading-catalog .reading-card img {
+.reading-tiles .reading-card img {
   grid-area: 1 / 1 / span 2;
   height: clamp(98px, 11vw, 138px);
 }
@@ -234,23 +234,23 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   filter: brightness(0.86) saturate(0.88);
 }
 
-.reading-catalog .lesson-medal-progress {
+.reading-tiles .lesson-medal-progress {
   grid-area: 2 / 2;
   padding-bottom: 9px;
 }
 
-.reading-catalog .reading-card-copy {
+.reading-tiles .reading-card-copy {
   grid-area: 1 / 2;
   gap: 6px;
   padding-block: 9px;
 }
 
-.reading-catalog .reading-card-title {
+.reading-tiles .reading-card-title {
   font-size: clamp(20px, 2.15vw, 28px);
   text-wrap: balance;
 }
 
-.reading-catalog .reading-card-number,
+.reading-tiles .reading-card-number,
 .reading-card > .write-icon-chevron {
   color: var(--accent-strong);
 }
@@ -260,12 +260,12 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   font-size: 1.2rem;
 }
 
-.reading-catalog .reading-card-english {
+.reading-tiles .reading-card-english {
   font-size: clamp(15px, 1.55vw, 19px);
   font-weight: 500;
 }
 
-.reading-catalog .reading-card-meta {
+.reading-tiles .reading-card-meta {
   align-items: center;
   gap: 7px;
   color: var(--muted);
@@ -285,7 +285,7 @@ html:has(.reading-catalog):not([data-theme='dark']) {
     font-size: clamp(30px, 8.5vw, 40px);
   }
 
-  .reading-catalog .reading-card {
+  .reading-tiles .reading-card {
     grid-template-columns: 34% minmax(0, 1fr) auto;
     gap: 10px;
     padding: 12px;
@@ -297,7 +297,7 @@ html:has(.reading-catalog):not([data-theme='dark']) {
     padding-right: 28px;
   }
 
-  .reading-catalog .reading-card img {
+  .reading-tiles .reading-card img {
     grid-area: 1 / 1;
     height: 100%;
     max-height: 105px;
@@ -305,12 +305,12 @@ html:has(.reading-catalog):not([data-theme='dark']) {
     border-radius: 10px;
   }
 
-  .reading-catalog .reading-card-copy {
+  .reading-tiles .reading-card-copy {
     gap: 3px;
     padding-block: 0;
   }
 
-  .reading-catalog .reading-card-title {
+  .reading-tiles .reading-card-title {
     font-size: clamp(17px, 4.5vw, 22px);
   }
 
@@ -319,7 +319,7 @@ html:has(.reading-catalog):not([data-theme='dark']) {
     font-size: 0.95rem;
   }
 
-  .reading-catalog .lesson-medal-progress {
+  .reading-tiles .lesson-medal-progress {
     grid-area: 2 / 1 / auto / -1;
     padding-bottom: 0;
   }
@@ -358,7 +358,7 @@ html:has(.reading-catalog):not([data-theme='dark']) {
     gap: 4px;
   }
 
-  .reading-catalog .reading-card {
+  .reading-tiles .reading-card {
     grid-template-columns: 32% minmax(0, 1fr) auto;
     padding: 10px;
     gap: 7px;
@@ -458,8 +458,13 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   box-shadow: var(--shadow-card);
 }
 
-.reading-card:hover {
+.reading-card:hover,
+.reading-card[aria-current] {
   border-color: var(--accent);
+}
+
+.reading-card[aria-current] {
+  background: var(--accent-soft);
 }
 
 /* In the top right corner of the card, following its rounded corner. */
@@ -629,6 +634,11 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   background: var(--accent-soft);
 }
 
+.story-line-buttons {
+  display: grid;
+  gap: 6px;
+}
+
 .story-line-play {
   display: grid;
   width: 44px;
@@ -639,6 +649,10 @@ html:has(.reading-catalog):not([data-theme='dark']) {
 .story-line-play:disabled {
   opacity: 0.48;
   cursor: default;
+}
+
+.story-line-recorded {
+  background: var(--accent-soft);
 }
 
 .story-line-copy p {
@@ -792,4 +806,71 @@ html:has(.reading-catalog):not([data-theme='dark']) {
   color: var(--story-muted);
   font-size: 0.875rem;
   font-weight: 650;
+}
+
+/* A long text: the button that plays it whole, its stories, which fold away, and a set of
+   exercises per topic. */
+.long-text-play {
+  width: 100%;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.long-text-play .reading-folder-icon {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.long-text-stories > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.long-text-stories > summary::-webkit-details-marker {
+  display: none;
+}
+
+.long-text-stories h2 {
+  margin: 0;
+  font-size: clamp(20px, 4vw, 26px);
+  line-height: 1.25;
+}
+
+.long-text-stories > summary .write-icon {
+  color: var(--accent-strong);
+  font-size: 1.2rem;
+  transform: rotate(90deg);
+}
+
+.long-text-stories[open] > summary .write-icon {
+  transform: rotate(-90deg);
+}
+
+.long-text-stories > ol {
+  margin-top: 8px;
+}
+
+.long-text-topic {
+  margin-top: 20px;
+}
+
+.long-text-topic h3 {
+  margin: 0;
+  font-size: clamp(17px, 3.2vw, 20px);
+  line-height: 1.3;
+}
+
+.long-text-topic h3 span {
+  margin-right: 0.25em;
+  color: var(--accent-strong);
+}
+
+.story-menu-exercises > .class-action-mistakes {
+  margin-top: 16px;
 }

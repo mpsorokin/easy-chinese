@@ -11,13 +11,14 @@ class FakeAudio extends EventTarget {
   duration = Number.NaN;
   playbackRate = 1;
   defaultPlaybackRate = 1;
+  readyState = 1;
   error: object | null = null;
   paused = true;
   load = vi.fn(() => {
     this.error = null;
   });
 
-  constructor(readonly src: string) {
+  constructor(public src: string) {
     super();
     FakeAudio.all.push(this);
   }
@@ -137,4 +138,58 @@ it('stops when the reader closes', () => {
   const { unmount } = start();
   unmount();
   expect(audio().paused).toBe(true);
+});
+
+it('plays a piece of the file and stops at its end', () => {
+  vi.useFakeTimers();
+  try {
+    const { result } = start();
+    act(() => result.current.playPiece(4, 7));
+    expect(audio().currentTime).toBe(4);
+    expect(result.current.piece).toEqual({ from: 4, to: 7 });
+    audio().currentTime = 6.9;
+    act(() => void vi.advanceTimersByTime(100));
+    expect(result.current.playing).toBe(true);
+    audio().currentTime = 7;
+    act(() => void vi.advanceTimersByTime(100));
+    expect(result.current.playing).toBe(false);
+    // From there on it is the whole file again.
+    act(() => result.current.play());
+    act(() => void vi.advanceTimersByTime(100));
+    expect(result.current.piece).toBeUndefined();
+    expect(result.current.playing).toBe(true);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it('starts a piece at its place when the file has not loaded yet', () => {
+  const { result } = render();
+  act(() => result.current.play());
+  audio().readyState = 0;
+  act(() => result.current.playPiece(4, 7));
+  audio().currentTime = 0; // a browser that forgets the place while loading
+  audio().emit('loadedmetadata');
+  expect(audio().currentTime).toBe(4);
+});
+
+it('plays several files one after another with one element', () => {
+  const files = ['/1.ogg', '/2.ogg'];
+  const { result } = renderHook(() => useRecording(files));
+  act(() => result.current.play());
+  expect(result.current.track).toBe(0);
+  audio().emit('pause');
+  audio().emit('ended');
+  expect(result.current.track).toBe(1);
+  expect(result.current.playing).toBe(true);
+  expect(audio().src).toBe('/2.ogg');
+  // After the last one the first one waits to be played again.
+  audio().emit('pause');
+  audio().emit('ended');
+  expect(result.current.track).toBe(0);
+  expect(result.current.playing).toBe(false);
+  act(() => result.current.playTrack(1));
+  expect(result.current.track).toBe(1);
+  expect(audio().src).toBe('/2.ogg');
+  expect(FakeAudio.all).toHaveLength(1);
 });

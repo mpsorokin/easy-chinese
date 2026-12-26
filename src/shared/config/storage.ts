@@ -28,6 +28,7 @@ export const STORAGE_KEYS = [
   'sync', // features/account: what the account already has
   'printOptions', // pages/hsk-level
   'readingSpeed', // pages/reading: story playback speed
+  'longTextFolded', // pages/reading: the stories of a long text are folded away
   'recordingSpeed', // pages/reading: playback speed of the recorded stories
 ] as const;
 

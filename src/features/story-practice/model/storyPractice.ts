@@ -16,32 +16,51 @@ import {
   type ReadingStory,
 } from '@/entities/story/index.ts';
 import { vocabularyEntry } from '@/entities/vocabulary/index.ts';
-import { CLASS_PRONUNCIATION, choiceModes } from '@/shared/config/index.ts';
+import {
+  CLASS_PRONUNCIATION,
+  CLASS_WRITING,
+  translationDirections,
+  type PracticeMode,
+} from '@/shared/config/index.ts';
 import type { HskWord } from '@/shared/content/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 
-// The story's new words with their dictionary readings and glosses, in the order picked.
-export function storyPracticeWords(story: ReadingStory): HskWord[] {
-  return (story.newWords ?? []).flatMap((w) => {
+const practiceWords = (
+  words: readonly (string | { w: string; en: string })[],
+): HskWord[] =>
+  words.flatMap((word) => {
+    const { w, en } =
+      typeof word === 'string' ? { w: word, en: undefined } : word;
     const entry = vocabularyEntry(w);
-    return entry ? [{ w, py: entry.py, en: entry.en }] : [];
+    return entry ? [{ w, py: entry.py, en: en ?? entry.en }] : [];
   });
+
+// The story's new words, or those of a long text's topics, with their dictionary readings
+// and glosses, in the order picked.
+export const storyPracticeWords = (story: ReadingStory): HskWord[] =>
+  practiceWords(
+    story.topics?.flatMap(({ words }) => words) ?? story.newWords ?? [],
+  );
+
+// The parts a story is practised in: its new words by at most STORY_PART_MAX, or the topics of
+// a long text, each whole.
+function storyParts(story: ReadingStory, words: HskWord[]): HskWord[][] {
+  if (story.topics)
+    return story.topics.map((topic) => practiceWords(topic.words));
+  return words.length ? classTranslationParts(words, STORY_PART_MAX) : [];
 }
 
-// The rounds of a story: its new words in parts of at most STORY_PART_MAX, and the
-// exercises every part has enough distinct answers for.
+// The rounds of a story: its parts and the exercises every part has enough distinct answers
+// for. Only a long text has the copybook, like a class lesson.
 export function storyPractice(story: ReadingStory) {
   const words = storyPracticeWords(story);
-  const parts = words.length
-    ? classTranslationParts(words, STORY_PART_MAX)
-    : [];
-  const modes = choiceModes.filter((mode) =>
-    parts.every((part) =>
-      mode === CLASS_PRONUNCIATION
-        ? canPracticeClassPronunciation(part)
-        : canPracticeClass(part, mode),
-    ),
+  const parts = storyParts(story, words);
+  const modes: PracticeMode[] = translationDirections.filter((direction) =>
+    parts.every((part) => canPracticeClass(part, direction)),
   );
+  if (story.topics) modes.push(CLASS_WRITING);
+  if (parts.every((part) => canPracticeClassPronunciation(part)))
+    modes.push(CLASS_PRONUNCIATION);
   return { words, parts: parts.length && modes.length ? parts : [], modes };
 }
 
@@ -56,8 +75,8 @@ export const storyUnit = (story: ReadingStory) =>
     ...storyPractice(story),
   }) satisfies PracticeUnit;
 
-// Passed rounds and the medal of a story, by the same rules as a class lesson. Stories have
-// no writing, so gold is their top medal. Undefined for a story without exercises.
+// Passed rounds and the medal of a story, by the same rules as a class lesson. Without
+// writing gold is the top medal. Undefined for a story without exercises.
 export function storyProgress(
   story: ReadingStory,
   progress: Progress,
@@ -69,7 +88,7 @@ export function storyProgress(
       modes.map((mode) => ({
         stars:
           progress.storyPractice?.[practiceKey(story.id, mode, i + 1)] ?? 0,
-        writing: false,
+        writing: mode === CLASS_WRITING,
       })),
     ),
   );

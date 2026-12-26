@@ -1,20 +1,25 @@
 import { readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { readingStories } from '@/entities/story/index.ts';
+import { readingStories, storyChapters } from '@/entities/story/index.ts';
 import {
   loadSentenceStarts,
   sentenceAt,
   storyAudio,
 } from '@/pages/reading/model/storyAudio.ts';
 
+// Everything that can have a recording: the stories and the chapters of the long texts.
+const texts = readingStories.flatMap((story) =>
+  story.chapters ? storyChapters(story) : [story],
+);
+
 it('has a story for every recording', () => {
   const files = readdirSync('story-audio').filter((f) => f.endsWith('.ogg'));
-  const recorded = readingStories.filter(({ id }) => storyAudio(id));
+  const recorded = texts.filter(({ id }) => storyAudio(id));
   expect(files.sort()).toEqual(recorded.map(({ id }) => `${id}.ogg`).sort());
 });
 
 it('knows when every sentence of a recording starts', async () => {
-  for (const { id, lineCount } of readingStories) {
+  for (const { id, lineCount } of texts) {
     const starts = await loadSentenceStarts(id);
     expect.soft(starts?.length, id).toBe(storyAudio(id) && lineCount);
     expect

@@ -3,6 +3,7 @@ export * from './ui/ClassTranslationPage.tsx';
 export { default } from './ui/ClassTranslationPage.tsx';
 export {
   CheckWritingPage,
+  StoryWritingPage,
   default as ClassWritingPage,
 } from './ui/ClassWritingPage.tsx';
 export { default as ClassCardsPage } from './ui/ClassCardsPage.tsx';

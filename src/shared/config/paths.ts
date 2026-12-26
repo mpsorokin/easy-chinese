@@ -79,8 +79,13 @@ const partSuffix = (part?: number) => (part === undefined ? '' : `/${part}`);
 
 // Reading: short stories.
 export const readingPath = '/reading';
-// Stories live in HSK folders: '/reading/<folder>' lists them, '/reading/<folder>/<story>' reads one.
-export const readingFolderIds = ['hsk-0', 'hsk-0-plus', 'hsk-1'] as const;
+// Stories live in folders, by HSK level or as long texts: '/reading/<folder>' lists them, '/reading/<folder>/<story>' reads one.
+export const readingFolderIds = [
+  'hsk-0',
+  'hsk-0-plus',
+  'hsk-1',
+  'long-text',
+] as const;
 export type ReadingFolderId = (typeof readingFolderIds)[number];
 export const readingFolderPath = (folder: ReadingFolderId) =>
   `${readingPath}/${folder}`;
@@ -94,6 +99,7 @@ export const missingStoryPath = (folder: string | undefined) =>
 export const readingHskZeroPath = readingFolderPath('hsk-0');
 export const readingHskZeroPlusPath = readingFolderPath('hsk-0-plus');
 export const readingHskOnePath = readingFolderPath('hsk-1');
+export const readingLongTextPath = readingFolderPath('long-text');
 // A story opens on its menu; '/read' is its text, '/practice/…' the rounds over its new words.
 // `lesson` (an HSK lesson the story was opened from) leads the back links there.
 const lessonQuery = (lesson?: number) =>
@@ -110,13 +116,21 @@ export const readingStoryTextPath = (
   lesson?: number,
 ) =>
   `${readingFolderPath(folder)}/${story}/${READ_STORY}${lessonQuery(lesson)}`;
+// A long text is read chapter by chapter, numbered from 1.
+export const readingStoryChapterPath = (
+  folder: ReadingFolderId,
+  story: string,
+  chapter: number,
+) => `${readingFolderPath(folder)}/${story}/${READ_STORY}/${chapter}`;
 export const readingStoryPracticePath = (
   folder: ReadingFolderId,
   story: string,
-  direction: ChoiceMode,
+  direction: PracticeMode,
   part?: number,
 ) =>
-  `${readingFolderPath(folder)}/${story}/practice/${direction}${partSuffix(part)}`;
+  direction === CLASS_WRITING
+    ? `${readingFolderPath(folder)}/${story}/write${partSuffix(part)}`
+    : `${readingFolderPath(folder)}/${story}/practice/${direction}${partSuffix(part)}`;
 // Flashcards over the story's new words, by part: practice only, no stars.
 export const readingStoryCardsPath = (
   folder: ReadingFolderId,

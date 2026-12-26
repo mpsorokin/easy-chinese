@@ -88,7 +88,28 @@
   color: var(--player-accent);
 }
 
+.story-player-heading > span:first-child {
+  flex: 1;
+}
+
+/* A finger's size, without making the heading any taller. */
+.story-player-heading > button {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px -4px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--player-ink);
+  font-size: 1.125rem;
+}
+
 .story-player-position {
+  flex: none;
   color: var(--player-muted);
 }
 
@@ -183,6 +204,7 @@
 }
 
 @media (hover: hover) {
+  .story-player-heading > button:hover,
   .story-player-controls button:enabled:hover {
     background: var(--accent-soft);
     color: var(--player-accent);

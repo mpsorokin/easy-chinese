@@ -10,10 +10,21 @@ const recordingStore = appStore<{ recordingSpeed: number }>();
 const normalizeSpeed = (raw: unknown): number =>
   recordingSpeeds.find((speed) => speed === raw) ?? 1;
 
-// Plays one audio file, the same one for as long as the component is mounted. Nothing is
-// downloaded before the first play().
-export function useRecording(src: string | undefined) {
+// A piece of a recording, in seconds; `to` is Infinity when it goes on to the end of the file.
+type Piece = { from: number; to: number };
+
+// How often the end of a piece is looked for, in ms: 'timeupdate' comes too seldom for it.
+const PIECE_CHECK = 30;
+
+// Plays one audio file, or several one after another, the same ones for as long as the
+// component is mounted. Nothing is downloaded before the first play(). Several files share one
+// <audio>: a phone lets a new one play only after a tap, so the next file could not start.
+export function useRecording(source: string | readonly string[] | undefined) {
+  const tracks = typeof source === 'string' ? [source] : (source ?? []);
   const element = useRef<HTMLAudioElement>(undefined);
+  const opened = useRef(0); // the track in the element
+  const [track, setTrack] = useState(0);
+  const [piece, setPiece] = useState<Piece>(); // the last thing asked for, when not the whole file
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0); // 0 until the file's header has loaded
@@ -23,6 +34,16 @@ export function useRecording(src: string | undefined) {
     'recordingSpeed',
     normalizeSpeed,
   );
+
+  const pieceEnd = piece?.to;
+  useEffect(() => {
+    if (!playing || pieceEnd === undefined) return undefined;
+    const timer = setInterval(() => {
+      if ((element.current?.currentTime ?? 0) >= pieceEnd)
+        element.current?.pause();
+    }, PIECE_CHECK);
+    return () => clearInterval(timer);
+  }, [playing, pieceEnd]);
 
   useEffect(
     () => () => {
@@ -53,12 +74,27 @@ export function useRecording(src: string | undefined) {
       setPlaying(false);
       setError(true);
     });
+    // After the last file the first one is ready to be played again.
+    listen('ended', () => {
+      if (tracks.length < 2) return;
+      const next = opened.current + 1;
+      open(audio, next % tracks.length);
+      if (next < tracks.length) start(audio);
+    });
     return audio;
   }
 
-  function play() {
-    if (!src) return;
-    const audio = (element.current ??= create(src));
+  function open(audio: HTMLAudioElement, next: number) {
+    const file = tracks[next];
+    if (file === undefined) return;
+    opened.current = next;
+    audio.src = file;
+    setTrack(next);
+    setTime(0);
+    setDuration(0);
+  }
+
+  function start(audio: HTMLAudioElement) {
     setError(false);
     if (audio.error) audio.load();
     audio.play().catch((reason: unknown) => {
@@ -71,23 +107,70 @@ export function useRecording(src: string | undefined) {
     });
   }
 
+  function ready(): HTMLAudioElement | undefined {
+    const [first] = tracks;
+    if (first !== undefined) element.current ??= create(first);
+    return element.current;
+  }
+
+  function play() {
+    const audio = ready();
+    setPiece(undefined);
+    if (audio) start(audio);
+  }
+
+  // Plays a file of several from its beginning.
+  function playTrack(next: number) {
+    const audio = ready();
+    if (!audio || !(next in tracks)) return;
+    setPiece(undefined);
+    open(audio, next);
+    start(audio);
+  }
+
+  // Plays only this piece of the file.
+  function playPiece(from: number, to: number) {
+    const audio = ready();
+    if (!audio) return;
+    setPiece({ from, to });
+    setTime(from);
+    // Before the header has loaded, this is where the playback will start, but not in every
+    // browser.
+    audio.currentTime = from;
+    if (!audio.readyState)
+      audio.addEventListener(
+        'loadedmetadata',
+        () => {
+          audio.currentTime = from;
+        },
+        { once: true },
+      );
+    start(audio);
+  }
+
   const pause = () => element.current?.pause();
 
   function seek(target: number) {
     const audio = element.current;
     if (!audio || !duration) return;
     const next = Math.min(Math.max(target, 0), duration);
+    setPiece(undefined);
     audio.currentTime = next;
     setTime(next);
   }
 
   return {
+    track,
+    trackCount: tracks.length,
+    piece,
     playing,
     time,
     duration,
     error,
     speed,
     play,
+    playTrack,
+    playPiece,
     pause,
     toggle: () => (playing ? pause() : play()),
     seek,

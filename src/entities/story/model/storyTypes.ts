@@ -9,6 +9,21 @@ export type ReadingLine = {
   spoken?: string;
 };
 
+// A chapter of a long text: the next `lineCount` lines of it, with a title of their own.
+export type ReadingChapter = {
+  titleZh: string;
+  titleEn: string;
+  titlePinyin: string;
+  lineCount: number;
+};
+
+// The words of a long text practised together, however many: a word has its dictionary
+// gloss unless the topic uses it in another sense.
+export type ReadingTopic = {
+  title: string;
+  words: readonly (string | { w: string; en: string })[];
+};
+
 // What the lists and the rounds need of a story. Its text is loaded apart (storyLines.ts).
 export type ReadingStory = {
   id: string;
@@ -21,6 +36,10 @@ export type ReadingStory = {
   folder?: ReadingFolderId;
   // The story's words to practise, picked by hand (a word may be new in several stories).
   newWords?: readonly string[];
+  // A long text is read chapter by chapter, and its words are practised by topic instead of
+  // `newWords`.
+  chapters?: readonly ReadingChapter[];
+  topics?: readonly ReadingTopic[];
   // How many lines its text has, known without loading it.
   lineCount: number;
 };

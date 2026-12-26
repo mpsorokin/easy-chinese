@@ -1,0 +1,63 @@
+/* The list scrolls by itself, so the title of the sheet stays in place. */
+.playlist {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  max-height: min(62dvh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 -10px;
+  padding: 0;
+  list-style: none;
+}
+
+.playlist button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.playlist button:focus-visible {
+  outline-offset: -2px;
+}
+
+.playlist button[aria-current] {
+  background: var(--sheet-tint);
+}
+
+.playlist-number,
+.playlist .write-icon {
+  color: var(--sheet-accent);
+}
+
+.playlist-number {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.playlist-titles {
+  display: grid;
+  gap: 1px;
+  overflow-wrap: anywhere;
+}
+
+.playlist-titles span {
+  color: var(--sheet-muted);
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) {
+  .playlist button:not([aria-current]):hover {
+    background: var(--sheet-soft);
+  }
+}

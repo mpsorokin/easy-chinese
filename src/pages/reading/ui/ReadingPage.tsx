@@ -3,26 +3,34 @@ import { Link, Navigate, useParams } from 'react-router';
 import {
   loadStoryLines,
   readingStories,
+  storyChapterPath,
+  storyChapters,
   storiesInFolder,
   storyPath,
   storyTextPath,
   useStoryRoute,
   type ReadingStory,
+  type StoryChapter,
 } from '@/entities/story/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
 import StoryMenu from '@/pages/reading/ui/StoryMenu.tsx';
+import LongTextPage from '@/pages/reading/ui/LongTextPage.tsx';
 import StoryCard from '@/pages/reading/ui/StoryCard.tsx';
 import { useProgress } from '@/entities/practice/index.ts';
 import { storyProgress } from '@/features/story-practice/index.ts';
 import { MedalRules } from '@/widgets/medals/index.ts';
-import { loadSentenceStarts } from '@/pages/reading/model/storyAudio.ts';
+import {
+  isRecorded,
+  loadSentenceStarts,
+} from '@/pages/reading/model/storyAudio.ts';
 import { folderCovers, storyCover } from '@/pages/reading/model/storyCovers.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   readingHskOnePath,
   readingHskZeroPath,
   readingHskZeroPlusPath,
+  readingLongTextPath,
   readingPath,
 } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -53,6 +61,12 @@ const readingFolders = {
     title: t.readingHskOne,
     cover: folderCovers.hskOne,
     stories: storiesInFolder('hsk-1'),
+  },
+  longText: {
+    path: readingLongTextPath,
+    title: t.readingLongText,
+    cover: folderCovers.longText,
+    stories: storiesInFolder('long-text'),
   },
 } satisfies Record<string, ReadingFolder>;
 
@@ -94,7 +108,9 @@ function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
           }
         />
         <ReadingBanner folder={folder} />
-        {folder && <MedalRules writing={false} />}
+        {folder && (
+          <MedalRules writing={folder.stories.some(({ topics }) => topics)} />
+        )}
       </header>
       {!folder ? (
         <nav className="reading-folders" aria-label={t.readingFolders}>
@@ -135,12 +151,14 @@ function ReadingLibrary({ folder }: { folder?: ReadingFolder }) {
 function StoryList({ stories }: { stories: readonly ReadingStory[] }) {
   const { progress } = useProgress();
   return (
-    <ul className="reading-list" role="list">
+    <ul className="reading-list reading-tiles" role="list">
       {stories.map((story, index) => (
         <li key={story.id}>
           <StoryCard
             story={story}
+            to={storyPath(story)}
             index={index}
+            recorded={isRecorded(story)}
             progress={storyProgress(story, progress)}
           />
         </li>
@@ -161,6 +179,10 @@ export function ReadingHskOnePage() {
   return <ReadingLibrary folder={readingFolders.hskOne} />;
 }
 
+export function ReadingLongTextPage() {
+  return <ReadingLibrary folder={readingFolders.longText} />;
+}
+
 // '/reading' lists the folders; '/reading/<folder>/<story>' is a story's menu.
 export default function ReadingPage() {
   const { story: id } = useParams();
@@ -169,6 +191,10 @@ export default function ReadingPage() {
   if (route.redirect !== undefined)
     return <Navigate to={route.redirect} replace />;
   const { story, fromLesson } = route;
+  if (story.chapters)
+    return (
+      <LongTextPage key={story.id} story={story} cover={storyCover(story.id)} />
+    );
   return (
     <StoryMenu
       key={story.id}
@@ -179,12 +205,14 @@ export default function ReadingPage() {
   );
 }
 
-// '/reading/<folder>/<story>/read': the story's text with its audio player.
+// '/reading/<folder>/<story>/read': the story's text with its audio player. A long text is
+// read chapter by chapter, from its own page.
 export function StoryTextPage() {
   const route = useStoryRoute(storyTextPath);
   if (route.redirect !== undefined)
     return <Navigate to={route.redirect} replace />;
   const { story, fromLesson } = route;
+  if (story.chapters) return <Navigate to={storyPath(story)} replace />;
   return (
     <Suspense fallback={null}>
       <StoryText key={story.id} story={story} fromLesson={fromLesson} />
@@ -192,15 +220,60 @@ export function StoryTextPage() {
   );
 }
 
+// '/reading/<folder>/<story>/read/<chapter>': a chapter of a long text.
+export function StoryChapterPage() {
+  const number = Number(useParams().chapter);
+  const route = useStoryRoute((story) => storyChapterPath(story, number));
+  if (route.redirect !== undefined)
+    return <Navigate to={route.redirect} replace />;
+  const { story } = route;
+  const chapter = storyChapters(story).find((item) => item.number === number);
+  if (!chapter) return <Navigate to={storyPath(story)} replace />;
+  return (
+    <Suspense fallback={null}>
+      <ChapterText key={chapter.id} story={story} chapter={chapter} />
+    </Suspense>
+  );
+}
+
 // The text comes in its own chunk (loadStoryLines).
-function StoryText(props: { story: ReadingStory; fromLesson?: number }) {
-  const { id } = props.story;
-  const starts = loadSentenceStarts(id); // asked for before the text is waited on
+function StoryText({
+  story,
+  fromLesson,
+}: {
+  story: ReadingStory;
+  fromLesson?: number;
+}) {
+  const starts = loadSentenceStarts(story.id); // asked for before the text is waited on
   return (
     <StoryReader
-      {...props}
-      lines={use(loadStoryLines(id))}
+      text={story}
+      back={{ to: storyPath(story, fromLesson), children: story.titleEn }}
+      lines={use(loadStoryLines(story.id))}
       starts={use(starts)}
+    />
+  );
+}
+
+function ChapterText({
+  story,
+  chapter,
+}: {
+  story: ReadingStory;
+  chapter: StoryChapter;
+}) {
+  const starts = loadSentenceStarts(chapter.id);
+  const { firstLine, lineCount } = chapter;
+  return (
+    <StoryReader
+      text={chapter}
+      back={{ to: storyPath(story), children: story.titleEn }}
+      lines={use(loadStoryLines(story.id)).slice(
+        firstLine,
+        firstLine + lineCount,
+      )}
+      starts={use(starts)}
+      recordedSentences
     />
   );
 }

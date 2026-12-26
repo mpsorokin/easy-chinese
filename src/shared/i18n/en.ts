@@ -113,8 +113,9 @@ export const t = {
   readingHskZero: 'HSK-0',
   readingHskZeroPlus: 'HSK-0+',
   readingHskOne: 'HSK-1',
+  readingLongText: 'Long text',
   readingFolders: 'Reading folders',
-  readingChooseLevel: 'Choose a level',
+  readingChooseLevel: 'Choose a level or a long text',
   readingViewStories: 'View stories',
   readingEmpty: 'No stories yet',
   readingDescription:
@@ -148,6 +149,7 @@ export const t = {
   readingReadText: 'Read text',
   readingReadTextHint: (n: number) =>
     `The whole story · ${count(n, 'sentence')}`,
+  readingChapters: (n: number) => `Stories · ${n}`,
   readingBackToStory: 'Back to story',
   readingNewWords: (n: number) => `New words · ${n}`,
   readingPinyin: 'Pinyin',
@@ -181,6 +183,12 @@ export const t = {
   recordingSeek: 'Position in the recording',
   recordingBack: (seconds: number) => `Back ${seconds} seconds`,
   recordingForward: (seconds: number) => `Forward ${seconds} seconds`,
+  recordingWhole: (n: number) =>
+    `The whole recording · ${count(n, 'story', 'stories')}`,
+  recordingPreviousStory: 'Previous story',
+  recordingNextStory: 'Next story',
+  recordingPlaylist: 'Playlist',
+  recordingListenSentence: (n: number) => `Play sentence ${n} of the recording`,
   recordingClose: 'Close the recording',
   recordingError:
     'The recording could not play. Check your connection and press Play again.',

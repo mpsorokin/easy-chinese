@@ -1,7 +1,9 @@
+import { storyChapters, type ReadingStory } from '@/entities/story/index.ts';
 import { loadOnce } from '@/shared/lib/index.ts';
 
 // Recorded readings of the stories: /story-audio/<story id>.ogg. A file put there gives its
-// story the Play Pro button. They are made with tts-comparison/record.py, see its README.
+// story the Play Pro button. They are made with tts-comparison/record.py, see its README. A
+// long text has a file for each chapter, cut from its own recording: <story id>-01.ogg.
 const files = import.meta.glob<string>('/story-audio/*.ogg', {
   eager: true,
   query: '?url',
@@ -10,6 +12,10 @@ const files = import.meta.glob<string>('/story-audio/*.ogg', {
 
 export const storyAudio = (id: string): string | undefined =>
   files[`/story-audio/${id}.ogg`];
+
+// Whether the story, or any chapter of it, can be heard as a recording.
+export const isRecorded = (story: ReadingStory) =>
+  [story, ...storyChapters(story)].some(({ id }) => storyAudio(id));
 
 // Next to a recording, <story id>.json: the seconds at which its sentences start.
 const starts = import.meta.glob<readonly number[]>('/story-audio/*.json', {

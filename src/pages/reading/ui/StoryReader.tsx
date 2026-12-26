@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { HskWord } from '@/entities/hanzi/index.ts';
-import {
-  storyPath,
-  type ReadingLine,
-  type ReadingStory,
-} from '@/entities/story/index.ts';
+import type { ReadingLine, ReadingStory } from '@/entities/story/index.ts';
 import {
   ReaderToggles,
   RecordingPlayer,
@@ -25,16 +21,23 @@ import { t } from '@/shared/i18n/index.ts';
 import { COURSE_LEVEL, courseLessonPath } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 
+// The text of a story or of a chapter of a long text, sentence by sentence.
 export default function StoryReader({
-  story,
+  text: story,
+  back,
   lines,
   starts,
-  fromLesson,
+  recordedSentences = false,
 }: {
-  story: ReadingStory;
+  text: Pick<
+    ReadingStory,
+    'id' | 'titleZh' | 'titleEn' | 'titlePinyin' | 'lessons'
+  >;
+  back: { to: string; children: string };
   lines: readonly ReadingLine[];
   starts?: readonly number[] | undefined; // of the sentences in the recording, in seconds
-  fromLesson?: number;
+  // Every sentence can also be heard by itself in the recording.
+  recordedSentences?: boolean;
 }) {
   const [showPinyin, setPinyin] = useState(false);
   const [showEnglish, setEnglish] = useState(false);
@@ -49,7 +52,9 @@ export default function StoryReader({
   // Which bar is at the bottom: the recording's or the one of the browser's voice.
   const [showRecording, setShowRecording] = useState(false);
   const recorded =
-    showRecording && starts ? sentenceAt(starts, recording.time) : undefined;
+    showRecording && starts
+      ? sentenceAt(starts, recording.piece?.from ?? recording.time)
+      : undefined;
   const current = showRecording ? recorded : audio.index;
   const lessons = story.lessons;
   const word = useWordDialog();
@@ -63,6 +68,14 @@ export default function StoryReader({
     if (audio.playing) audio.pause();
     setShowRecording(true);
     recording.play();
+  }
+
+  function playRecorded(index: number) {
+    const from = starts?.[index];
+    if (from === undefined) return;
+    if (audio.playing) audio.pause();
+    setShowRecording(true);
+    recording.playPiece(from, starts?.[index + 1] ?? Infinity);
   }
 
   function closeRecording() {
@@ -79,12 +92,7 @@ export default function StoryReader({
   return (
     <main className="app page-frame story-reader">
       <header className="reading-header story-heading">
-        <PageToolbar
-          back={{
-            to: storyPath(story, fromLesson),
-            children: story.titleEn,
-          }}
-        />
+        <PageToolbar back={back} />
         <h1 lang="zh-Hans">{story.titleZh}</h1>
         {showPinyin && (
           <p className="story-pinyin" lang="zh-Latn-pinyin">
@@ -155,18 +163,31 @@ export default function StoryReader({
               if (row) rows.current[index] = row;
             }}
           >
-            <button
-              type="button"
-              className="story-line-play"
-              aria-label={t.readingListenSentence(index + 1)}
-              disabled={!audio.supported}
-              onClick={() => {
-                closeRecording();
-                audio.playOnly(index);
-              }}
-            >
-              <WriteIcon name="volume" />
-            </button>
+            <div className="story-line-buttons">
+              <button
+                type="button"
+                className="story-line-play"
+                aria-label={t.readingListenSentence(index + 1)}
+                disabled={!audio.supported}
+                onClick={() => {
+                  closeRecording();
+                  audio.playOnly(index);
+                }}
+              >
+                <WriteIcon name="volume" />
+              </button>
+              {recordedSentences && recordingFile && starts && (
+                <button
+                  type="button"
+                  className="story-line-play story-line-recorded"
+                  aria-label={t.recordingListenSentence(index + 1)}
+                  title={t.recordingListenSentence(index + 1)}
+                  onClick={() => playRecorded(index)}
+                >
+                  <WriteIcon name="microphone" />
+                </button>
+              )}
+            </div>
             <div className="story-line-copy">
               {showPinyin && (
                 <p className="story-pinyin" lang="zh-Latn-pinyin">

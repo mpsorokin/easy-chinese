@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  within,
+} from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { loadStoryLines } from '@/entities/story/model/storyLines.ts';
 import {
   readingStories,
@@ -18,12 +24,15 @@ import {
 import ReadingPage, {
   ReadingHskZeroPage,
   ReadingHskZeroPlusPage,
+  ReadingLongTextPage,
+  StoryChapterPage,
   StoryTextPage,
 } from '@/pages/reading/ui/ReadingPage.tsx';
 import {
   courseLessonPath,
   readingHskZeroPath,
   readingHskZeroPlusPath,
+  readingLongTextPath,
 } from '@/shared/config/paths.ts';
 import { t } from '@/shared/i18n/en.ts';
 import { stubDialog } from '@/shared/lib/test/dom.ts';
@@ -32,14 +41,21 @@ import { renderRoute } from '@/shared/lib/test/router.tsx';
 // Loaded before the first render, so the text page does not wait for them.
 await loadStoryLines('my-new-friend');
 await loadSentenceStarts('my-new-friend');
+await loadStoryLines('ordering-at-a-chinese-cafe');
+await loadSentenceStarts('ordering-at-a-chinese-cafe-04');
 
 function renderReading(entry: string) {
   return renderRoute(
     [
       { path: readingHskZeroPath, element: <ReadingHskZeroPage /> },
       { path: readingHskZeroPlusPath, element: <ReadingHskZeroPlusPage /> },
+      { path: readingLongTextPath, element: <ReadingLongTextPage /> },
       { path: '/reading/:folder/:story', element: <ReadingPage /> },
       { path: '/reading/:folder/:story/read', element: <StoryTextPage /> },
+      {
+        path: '/reading/:folder/:story/read/:chapter',
+        element: <StoryChapterPage />,
+      },
       {
         path: '/reading/:folder/:story/practice/*',
         element: <h1>practice</h1>,
@@ -56,6 +72,8 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
+  localStorage.clear();
   _resetProgressCache();
 });
 
@@ -270,4 +288,118 @@ it('ignores a lesson number outside the story', () => {
   expect(
     screen.getByRole('link', { name: t.readingHskZero }).getAttribute('href'),
   ).toBe(readingHskZeroPath);
+});
+
+const longText = '/reading/long-text/ordering-at-a-chinese-cafe';
+
+it('opens a long text with its stories, which fold away, and exercises by topic', () => {
+  const story = readingStories.find(({ chapters }) => chapters)!;
+  renderReading('/reading');
+  fireEvent.click(
+    screen.getByRole('link', { name: new RegExp(`^${t.readingLongText}`) }),
+  );
+  const tile = document.querySelector('a.reading-card')!;
+  expect(document.querySelectorAll('a.reading-card')).toHaveLength(1);
+  expect(tile.querySelector('.reading-card-pro')).toBeTruthy();
+  fireEvent.click(tile);
+
+  const cards = [...document.querySelectorAll('a.reading-card')];
+  expect(cards.map((card) => card.getAttribute('href'))).toEqual(
+    story.chapters!.map((_, i) => `${longText}/read/${i + 1}`),
+  );
+  expect(cards[3]!.textContent).toContain('04');
+  expect(cards[3]!.textContent).toContain('红茶还是黑茶？');
+  const stories = document.querySelector('details')!;
+  expect(stories.open).toBe(true);
+  stories.open = false;
+  fireEvent(stories, new Event('toggle'));
+
+  for (const [i, { title, words }] of story.topics!.entries()) {
+    const topic = within(screen.getByRole('region', { name: title }));
+    const tiles = topic.getAllByRole('link');
+    expect(tiles.map((link) => link.getAttribute('href'))).toEqual([
+      `${longText}/cards/${i + 1}`,
+      ...['zh-en', 'en-zh', 'listen-zh', 'listen-en'].map(
+        (mode) => `${longText}/practice/${mode}/${i + 1}`,
+      ),
+      `${longText}/write/${i + 1}`,
+      `${longText}/practice/pronunciation/${i + 1}`,
+    ]);
+    expect(tiles[0]!.textContent).toContain(t.lessonWords(words.length));
+  }
+  expect(document.querySelectorAll('.class-action-mistakes')).toHaveLength(1);
+
+  // The stories stay folded the next time.
+  cleanup();
+  renderReading(longText);
+  expect(document.querySelector('details')!.open).toBe(false);
+});
+
+it('plays every story of a long text and marks the one that plays', () => {
+  const sources: string[] = [];
+  let audio!: FakeAudio;
+  class FakeAudio extends EventTarget {
+    currentTime = 0;
+    readyState = 1;
+    constructor(public src: string) {
+      super();
+      // oxlint-disable-next-line typescript/no-this-alias
+      audio = this;
+    }
+    play() {
+      sources.push(this.src);
+      this.dispatchEvent(new Event('play'));
+      return Promise.resolve();
+    }
+    pause() {
+      this.dispatchEvent(new Event('pause'));
+    }
+  }
+  vi.stubGlobal('Audio', FakeAudio);
+  renderReading(longText);
+  const playing = () =>
+    document.querySelector('.reading-card[aria-current]')?.getAttribute('href');
+  expect(playing()).toBeUndefined();
+  fireEvent.click(
+    screen.getByRole('button', { name: new RegExp(t.readingPlayAll) }),
+  );
+  expect(playing()).toBe(`${longText}/read/1`);
+  act(() => void audio.dispatchEvent(new Event('ended')));
+  expect(playing()).toBe(`${longText}/read/2`);
+  fireEvent.click(screen.getByRole('button', { name: t.recordingNextStory }));
+  expect(playing()).toBe(`${longText}/read/3`);
+
+  // Any story can be chosen from the playlist, which then closes.
+  const openPlaylist = () => {
+    fireEvent.click(screen.getByRole('button', { name: t.recordingPlaylist }));
+    return within(screen.getByRole('dialog', { name: t.recordingPlaylist }));
+  };
+  const rows = openPlaylist().getAllByRole('button', { name: /^\d/ });
+  expect(rows).toHaveLength(19);
+  expect(rows.filter((row) => row.ariaCurrent === 'true')).toEqual([rows[2]]);
+  fireEvent.click(rows[8]!);
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(playing()).toBe(`${longText}/read/9`);
+  // The one that plays goes on from where it is.
+  fireEvent.click(openPlaylist().getByRole('button', { name: /^09/ }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(sources).toEqual(
+    [1, 2, 3, 9].map((n) => storyAudio(`ordering-at-a-chinese-cafe-0${n}`)),
+  );
+});
+
+it('reads one story of a long text, and leads other addresses back to its page', () => {
+  renderReading(`${longText}/read/4`);
+  expect(
+    screen.getByRole('heading', { level: 1, name: '红茶还是黑茶？' }),
+  ).toBeTruthy();
+  expect(document.querySelectorAll('.story-sentence')).toHaveLength(25);
+  expect(document.querySelector('.back-link')!.getAttribute('href')).toBe(
+    longText,
+  );
+  for (const address of ['read', 'read/20', 'read/x']) {
+    cleanup();
+    renderReading(`${longText}/${address}`);
+    expect(document.querySelectorAll('a.reading-card')).toHaveLength(19);
+  }
 });

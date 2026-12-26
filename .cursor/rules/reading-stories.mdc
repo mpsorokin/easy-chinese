@@ -31,7 +31,8 @@ only.
 - Write pinyin with the standard readings, including tone sandhi (一 as yí/yì, 不 as bú).
 - `lessons: [first, last]` links the story to HSK 1 lessons, which also link back to it.
   `level` is an optional label shown on the card.
-- `folder`: `'hsk-0'` (the default when left out), `'hsk-0-plus'` (HSK-0+) or `'hsk-1'`. It is part of the story's URL.
+- `folder`: `'hsk-0'` (the default when left out), `'hsk-0-plus'` (HSK-0+), `'hsk-1'` or `'long-text'` (see
+  Long texts). It is part of the story's URL.
 
 ## New words (`newWords`)
 
@@ -67,6 +68,22 @@ It also saves `story-audio/<id>.json`, the start of every sentence, by which the
 being read. After changing the number of lines of a recorded story, record it again.
 Not with `melotts/generate.py`: it writes the old voice to the same place. Record a story again
 after changing its Chinese text.
+
+## Long texts
+
+A long text (`folder: 'long-text'`) is one `ReadingStory` with `chapters` and `topics` instead of
+`newWords`. Its page has **Play all**, the chapters as tiles that fold away, and a set of exercises
+per topic, with the same rounds, writing and mistakes as a class lesson.
+
+- `chapters`: the titles and `lineCount` of each. The whole text is in one `<id>.lines.ts`; a chapter
+  is the next `lineCount` lines of it, read at `/read/<number>`.
+- `topics`: a `title` and `words`, any number of them; a topic is not split into sets of 15. A word
+  may be missing from the text, but it needs a dictionary entry and eight example sentences. Give
+  `{ w, en }` when the dictionary gloss is another sense. No word and no gloss stands twice.
+- Covers: `<id>` and `<id>-01`, `<id>-02`, … in `storyCovers.ts`.
+- Recording: `story-audio/<id>-01.ogg`, … with the starts of the sentences in `<id>-01.json`, one per
+  line of the chapter, the first 0. They are cut from the text's own recording, not made with
+  `record.py`: Opus, 48 kHz, mono, 64 kb/s. Every sentence then has a button for its own piece.
 
 ## Changing a story
 

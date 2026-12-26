@@ -38,9 +38,12 @@ describe('the sentences of the story flashcards', () => {
   });
 
   it('read the story words as the vocabulary does', () => {
-    // 一 and 不 change their tone in speech; 儿 is written as a syllable of its own.
+    // 一 and 不 change their tone in speech; 儿 is written as a syllable of its own (这儿).
     const plain = (w: string, py: string) => {
-      const joined = py.toLowerCase().replace(/[\s'’]/g, '');
+      const joined = py
+        .toLowerCase()
+        .replace(/[\s'’]/g, '')
+        .replace('zhèér', 'zhèr');
       return /[一不]/u.test(w)
         ? joined.normalize('NFD').replace(/\p{M}/gu, '')
         : joined;

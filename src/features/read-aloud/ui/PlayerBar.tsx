@@ -7,6 +7,7 @@ export default function PlayerBar({
   icon,
   position,
   seek,
+  action,
   children,
   status,
 }: {
@@ -22,6 +23,7 @@ export default function PlayerBar({
     value: number;
     onChange: (value: number) => void;
   };
+  action?: ReactNode; // a button at the end of the heading
   children: ReactNode;
   status?: string | undefined;
 }) {
@@ -35,6 +37,7 @@ export default function PlayerBar({
             {label}
           </span>
           <span className="story-player-position">{position}</span>
+          {action}
         </div>
         <div className="story-player-track">
           <span style={{ width: `${progress * 100}%` }} />

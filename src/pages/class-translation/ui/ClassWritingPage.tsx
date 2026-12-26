@@ -1,5 +1,6 @@
 // '/my-classes/<n>/write[/<part>]': the copybook of a class or a boss, and
-// '/vocabulary/checks/<pool>/write' that of a check. Every word of the part, in random order,
+// '/vocabulary/checks/<pool>/write' that of a check; '/reading/<folder>/<story>/write[/<part>]'
+// is that of a long text. Every word of the part, in random order,
 // is written four times, its characters in turn.
 import { Navigate, useParams } from 'react-router';
 import { t } from '@/shared/i18n/index.ts';
@@ -9,11 +10,17 @@ import {
   classMistakeSource,
   practiceKey,
   savePractice,
+  storyMistakeSource,
   useProgress,
   type PracticeUnit,
 } from '@/entities/practice/index.ts';
 import PracticeRound from '@/pages/class-translation/ui/PracticeRound.tsx';
-import { partIndex } from '@/pages/class-translation/model/partIndex.ts';
+import {
+  partIndex,
+  partNumber,
+} from '@/pages/class-translation/model/partIndex.ts';
+import { storyPracticePath, useStoryRoute } from '@/entities/story/index.ts';
+import { storyUnit } from '@/features/story-practice/index.ts';
 import { classWritingQuestions } from '@/entities/class-lesson/index.ts';
 import { useWordStatuses } from '@/entities/vocabulary/index.ts';
 import { classUnit } from '@/features/journey/index.ts';
@@ -23,11 +30,14 @@ import {
   checksPath,
   CLASS_WRITING,
   classesPath,
-  classPath,
 } from '@/shared/config/index.ts';
 import '@/pages/class-translation/ui/classTranslation.css';
 
-const mistakeSources = { class: classMistakeSource, check: checkMistakeSource };
+const mistakeSources = {
+  class: classMistakeSource,
+  story: storyMistakeSource,
+  check: checkMistakeSource,
+};
 
 function WritingRound({
   kind,
@@ -69,18 +79,39 @@ function WritingRound({
 }
 
 export default function ClassWritingPage() {
-  const { lesson: id, part } = useParams();
   const { progress } = useProgress();
-  const unit = classUnit(id, progress);
+  const unit = classUnit(useParams().lesson, progress);
   if (!unit) return <Navigate to={classesPath} replace />;
+  return <PartWriting kind="class" unit={unit} />;
+}
+
+// Only a long text has the copybook; the others lead back to the story.
+export function StoryWritingPage() {
+  const { part } = useParams();
+  const route = useStoryRoute((story) =>
+    storyPracticePath(story, CLASS_WRITING, partNumber(part)),
+  );
+  if (route.redirect !== undefined)
+    return <Navigate to={route.redirect} replace />;
+  return <PartWriting kind="story" unit={storyUnit(route.story)} />;
+}
+
+// The copybook of the part in the address.
+function PartWriting({
+  kind,
+  unit,
+}: {
+  kind: 'class' | 'story';
+  unit: PracticeUnit;
+}) {
   const { parts } = unit;
-  const index = partIndex(part);
+  const index = partIndex(useParams().part);
   const words = parts[index];
-  if (!words || unit.locked)
-    return <Navigate to={classPath(unit.id)} replace />;
+  if (!words || unit.locked || !unit.modes.includes(CLASS_WRITING))
+    return <Navigate to={unit.back.to} replace />;
   return (
     <WritingRound
-      kind="class"
+      kind={kind}
       key={`${unit.id}:${index}`}
       unit={unit}
       words={words}

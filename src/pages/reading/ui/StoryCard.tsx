@@ -1,26 +1,38 @@
 import { Link } from 'react-router';
-import { storyPath, type ReadingStory } from '@/entities/story/index.ts';
+import type { ReadingStory } from '@/entities/story/index.ts';
 import type { MedalProgress } from '@/entities/practice/index.ts';
-import { storyAudio } from '@/pages/reading/model/storyAudio.ts';
 import { storyCover } from '@/pages/reading/model/storyCovers.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { pad } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { LessonProgress } from '@/widgets/medals/index.ts';
 
-// A story in a reading folder: its number, titles, size, cover and the exercises passed. A
-// red microphone marks a story with a recording (Play Pro).
+// A story in a reading folder, or one of a long text: its number, titles, size, cover and the
+// exercises passed. A red microphone marks one with a recording (Play Pro).
 export default function StoryCard({
   story,
+  to,
   index,
+  recorded,
+  playing = false,
   progress,
 }: {
-  story: ReadingStory;
+  story: Pick<
+    ReadingStory,
+    'id' | 'titleZh' | 'titleEn' | 'level' | 'lessons' | 'lineCount'
+  >;
+  to: string;
   index: number;
+  recorded: boolean;
+  playing?: boolean; // its recording is the one in the player
   progress?: MedalProgress; // none for a story without exercises
 }) {
   return (
-    <Link to={storyPath(story)} className="reading-card">
+    <Link
+      to={to}
+      className="reading-card"
+      aria-current={playing ? 'true' : undefined}
+    >
       <span className="reading-card-copy">
         <span className="reading-card-title">
           <span className="reading-card-number">{pad(index + 1)}</span>{' '}
@@ -37,7 +49,7 @@ export default function StoryCard({
       <img src={storyCover(story.id)} alt="" loading="lazy" decoding="async" />
       {progress && <LessonProgress progress={progress} />}
       <WriteIcon name="chevron" />
-      {storyAudio(story.id) && (
+      {recorded && (
         <span
           className="reading-card-pro"
           role="img"

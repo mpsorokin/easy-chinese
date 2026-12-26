@@ -7,6 +7,7 @@ import {
   readingHskOnePath,
   readingHskZeroPath,
   readingHskZeroPlusPath,
+  readingLongTextPath,
   registerPath,
 } from '@/shared/config/index.ts';
 import RequireAccount from '@/app/RequireAccount.tsx';
@@ -98,10 +99,22 @@ export const router = createBrowserRouter(
               path: readingHskOnePath,
               lazy: page(reading, 'ReadingHskOnePage'),
             },
+            {
+              path: readingLongTextPath,
+              lazy: page(reading, 'ReadingLongTextPage'),
+            },
             { path: 'reading/:folder/:story', lazy: page(reading) },
             {
               path: 'reading/:folder/:story/read',
               lazy: page(reading, 'StoryTextPage'),
+            },
+            {
+              path: 'reading/:folder/:story/read/:chapter',
+              lazy: page(reading, 'StoryChapterPage'),
+            },
+            {
+              path: 'reading/:folder/:story/write/:part?',
+              lazy: page(classTranslation, 'StoryWritingPage'),
             },
             {
               path: 'reading/:folder/:story/practice/mistakes/:format?',

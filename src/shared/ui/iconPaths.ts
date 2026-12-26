@@ -45,6 +45,7 @@ export const iconPaths = {
   stop: 'M7 7h10v10H7z',
   'skip-back': 'M6 5v14m12-14v14L8 12z',
   'skip-next': 'M18 5v14M6 5v14l10-7z',
+  playlist: 'M4 6h16M4 12h9M4 18h9m4-6.5v7l5-3.5z',
   hint: 'M9 18h6m-5 3h4M9 15a6 6 0 1 1 6 0',
   restart: 'M20 4v5h-5m5 4a8 8 0 1 1-2.3-6.7L20 9',
   settings:

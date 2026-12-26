@@ -3,7 +3,7 @@ import { storyGlosses } from '@/entities/story/model/storyGlosses.ts';
 
 const HAN = /^\p{Script=Han}+$/u;
 // Pinyin letters with tone marks (capitals in names), spaces and an apostrophe.
-const PINYIN = /^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü'’ ]+$/iu;
+const PINYIN = /^[a-zāáǎàēéěèīíǐìǹōóǒòūúǔùǖǘǚǜü'’ ]+$/iu;
 
 it('gives every story word its characters, pinyin and English', () => {
   for (const { w, py, en } of storyGlosses) {
