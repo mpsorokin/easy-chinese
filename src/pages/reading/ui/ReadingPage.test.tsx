@@ -324,7 +324,9 @@ it('opens a long text with its stories, which fold away, and exercises by topic'
     screen.getByRole('link', { name: new RegExp(`^${t.readingLongText}`) }),
   );
   const tile = document.querySelector('a.reading-card')!;
-  expect(document.querySelectorAll('a.reading-card')).toHaveLength(1);
+  expect(document.querySelectorAll('a.reading-card')).toHaveLength(
+    storiesInFolder('long-text').length,
+  );
   expect(tile.querySelector('.reading-card-pro')).toBeTruthy();
   fireEvent.click(tile);
 

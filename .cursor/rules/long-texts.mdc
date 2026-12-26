@@ -44,9 +44,7 @@ A new long text is added in two stages, and they are never mixed:
    64 kb/s, cut from the text's own recording, not made with `record.py`. Next to each, `<id>-01.json`
    with the seconds at which its sentences start: one per line of the chapter, rising, the first 0.
 
-Then run `npm run check` and look at the page and at a chapter on a phone width. Some tests of
-`src/pages/reading/ui/ReadingPage.test.tsx` expect the folder to hold a single long text: change them with
-the second one.
+Then run `npm run check` and look at the page and at a chapter on a phone width.
 
 ## Stage 2: the grammar (on request)
 

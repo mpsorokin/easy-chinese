@@ -47,6 +47,7 @@ import { myTeachersSecretChallenge } from '../data/my-teachers-secret-challenge.
 import { theTrainTicketSurprise } from '../data/the-train-ticket-surprise.ts';
 import { theWeekIChangedMyLife } from '../data/the-week-i-changed-my-life.ts';
 import { orderingAtAChineseCafe } from '../data/ordering-at-a-chinese-cafe.ts';
+import { shoppingAtAChineseSupermarket } from '../data/shopping-at-a-chinese-supermarket.ts';
 
 export const readingStories: readonly ReadingStory[] = [
   whatTimeShallWeMeet,
@@ -95,4 +96,5 @@ export const readingStories: readonly ReadingStory[] = [
   theTrainTicketSurprise,
   theWeekIChangedMyLife,
   orderingAtAChineseCafe,
+  shoppingAtAChineseSupermarket,
 ];

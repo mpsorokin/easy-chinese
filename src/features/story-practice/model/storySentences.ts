@@ -2749,4 +2749,487 @@ export const storySentences = `
 星期六 下午 见，不见不散。|xīng qī liù xià wǔ jiàn, bú jiàn bú sàn.|See you on Saturday afternoon, be there or be square.
 不见不散，别 忘 了！|bú jiàn bú sàn, bié wàng le!|Be there or be square, do not forget!
 两 点 在 学校 门口 见，不见不散。|liǎng diǎn zài xué xiào mén kǒu jiàn, bú jiàn bú sàn.|See you at two at the school entrance, be there or be square.
+购物车 在 超市 门口。|gòu wù chē zài chāo shì mén kǒu.|The shopping carts are at the entrance of the supermarket.
+我 推 购物车，你 拿 篮子。|wǒ tuī gòu wù chē, nǐ ná lán zi.|I will push the cart, you take the basket.
+购物车 满 了，去 收银台 吧。|gòu wù chē mǎn le, qù shōu yín tái ba.|The cart is full, let's go to the checkout.
+这个 购物车 太 重，我 推 不 动。|zhè ge gòu wù chē tài zhòng, wǒ tuī bú dòng.|This cart is too heavy, I can't push it.
+弟弟 喜欢 推 购物车。|dì di xǐ huan tuī gòu wù chē.|My little brother likes to push the shopping cart.
+把 大米 放 在 购物车 里。|bǎ dà mǐ fàng zài gòu wù chē lǐ.|Put the rice in the shopping cart.
+顾客 太 多，没有 购物车 了。|gù kè tài duō, méi yǒu gòu wù chē le.|There are too many customers, no carts are left.
+篮子 里 有 黄瓜 和 土豆。|lán zi lǐ yǒu huáng guā hé tǔ dòu.|There are cucumbers and potatoes in the basket.
+篮子 已经 满 了，不 能 再 装 了。|lán zi yǐ jīng mǎn le, bù néng zài zhuāng le.|The basket is already full, it can't hold any more.
+奶奶 的 篮子 里 装 了 很多 白菜。|nǎi nai de lán zi lǐ zhuāng le hěn duō bái cài.|Grandma's basket is packed with Chinese cabbage.
+只买 一 袋 米，拿 篮子 就 够 了。|zhǐ mǎi yí dài mǐ, ná lán zi jiù gòu le.|If you only buy a bag of rice, a basket is enough.
+收银员 说 篮子 放 在 这里。|shōu yín yuán shuō lán zi fàng zài zhè lǐ.|The cashier says to leave the basket here.
+请 把 篮子 里 的 东西 拿 出来。|qǐng bǎ lán zi lǐ de dōng xi ná chū lai.|Please take the things out of the basket.
+我 不 要 塑料袋，谢谢。|wǒ bú yào sù liào dài, xiè xie.|I don't need a plastic bag, thank you.
+不用 塑料袋 很 环保。|bú yòng sù liào dài hěn huán bǎo.|Not using plastic bags is good for the environment.
+收银员 问 我 要不要 塑料袋。|shōu yín yuán wèn wǒ yào bu yào sù liào dài.|The cashier asks me if I want a plastic bag.
+塑料袋 多少钱 一个？|sù liào dài duō shao qián yí ge?|How much is one plastic bag?
+这个 塑料袋 太 小，装 不 下。|zhè ge sù liào dài tài xiǎo, zhuāng bú xià.|This plastic bag is too small, it doesn't fit.
+为了 环保，顾客 都 不用 塑料袋。|wèi le huán bǎo, gù kè dōu bú yòng sù liào dài.|To protect the environment, no customer uses plastic bags.
+把 鱼 装 在 塑料袋 里。|bǎ yú zhuāng zài sù liào dài lǐ.|Put the fish in a plastic bag.
+家里 的 塑料袋 已经 够 多 了。|jiā lǐ de sù liào dài yǐ jīng gòu duō le.|There are already enough plastic bags at home.
+水果 区 在 左边。|shuǐ guǒ qū zài zuǒ bian.|The fruit section is on the left.
+肉 区 在 哪里？|ròu qū zài nǎ lǐ?|Where is the meat section?
+蔬菜 区 的 顾客 最 多。|shū cài qū de gù kè zuì duō.|The vegetable section has the most customers.
+牛奶 区 旁边 是 面包 区。|niú nǎi qū páng biān shì miàn bāo qū.|Next to the milk section is the bread section.
+这个 区 全部 是 外国 食物。|zhè ge qū quán bù shì wài guó shí wù.|This whole section is foreign food.
+我 在 大米 区 等 你。|wǒ zài dà mǐ qū děng nǐ.|I will wait for you in the rice section.
+这个 区 很 安全。|zhè ge qū hěn ān quán.|This area is very safe.
+请问，鸡肉 在 哪个 区？|qǐng wèn, jī ròu zài nǎ ge qū?|Excuse me, which section is the chicken in?
+店员 帮助 顾客 找 东西。|diàn yuán bāng zhù gù kè zhǎo dōng xi.|The shop assistant helps customers find things.
+顾客 问 白菜 的 价钱。|gù kè wèn bái cài de jià qián.|The customer asks the price of the cabbage.
+晚上 收银台 几乎 没有 顾客。|wǎn shang shōu yín tái jī hū méi yǒu gù kè.|In the evening there are almost no customers at the checkout.
+收银台 在 门口 旁边。|shōu yín tái zài mén kǒu páng biān.|The checkout is next to the entrance.
+收银台 的 队伍 很 长。|shōu yín tái de duì wu hěn cháng.|The line at the checkout is long.
+请 到 收银台 结账。|qǐng dào shōu yín tái jié zhàng.|Please pay at the checkout.
+我们 在 收银台 见 吧。|wǒ men zài shōu yín tái jiàn ba.|Let's meet at the checkout.
+收银台 可以 用 银行卡 吗？|shōu yín tái kě yǐ yòng yín háng kǎ ma?|Can I use a bank card at the checkout?
+收银员 很 快，队伍 不 长。|shōu yín yuán hěn kuài, duì wu bù cháng.|The cashier is fast, the line is not long.
+收银员 找零 的 时候 很 慢。|shōu yín yuán zhǎo líng de shí hou hěn màn.|The cashier is slow when giving change.
+这 位 收银员 平时 很 忙。|zhè wèi shōu yín yuán píng shí hěn máng.|This cashier is usually very busy.
+门 很 重，请 帮 我 推 一下。|mén hěn zhòng, qǐng bāng wǒ tuī yí xià.|The door is heavy, please help me push it.
+别 推 我！|bié tuī wǒ!|Don't push me!
+爸爸 推 车，妈妈 挑 水果。|bà ba tuī chē, mā ma tiāo shuǐ guǒ.|Dad pushes the cart, Mom picks the fruit.
+你 会 挑 西瓜 吗？|nǐ huì tiāo xī guā ma?|Do you know how to pick a watermelon?
+我 挑 了 三 个 红 苹果。|wǒ tiāo le sān gè hóng píng guǒ.|I picked three red apples.
+妈妈 挑 黄瓜 挑 得 很 慢。|mā ma tiāo huáng guā tiāo de hěn màn.|Mom picks cucumbers slowly.
+挑 你 喜欢 的 吧。|tiāo nǐ xǐ huan de ba.|Pick the one you like.
+土豆 要 挑 大 的。|tǔ dòu yào tiāo dà de.|You should pick big potatoes.
+她 在 挑 生日 礼物。|tā zài tiāo shēng rì lǐ wù.|She is picking a birthday present.
+这些 葡萄 不 好，我们 再 挑 一下。|zhè xiē pú tao bù hǎo, wǒ men zài tiāo yí xià.|These grapes are not good, let's pick again.
+这个 袋子 能 装 五 公斤。|zhè ge dài zi néng zhuāng wǔ gōng jīn.|This bag can hold five kilograms.
+请 把 肉 和 菜 分开 装。|qǐng bǎ ròu hé cài fēn kāi zhuāng.|Please pack the meat and vegetables separately.
+这 两 种 大米 有 什么 差别？|zhè liǎng zhǒng dà mǐ yǒu shén me chā bié?|What is the difference between these two kinds of rice?
+两 家 店 的 价钱 差别 很 大。|liǎng jiā diàn de jià qián chā bié hěn dà.|The prices of the two shops differ a lot.
+差别 不 大，买 便宜 的 吧。|chā bié bú dà, mǎi pián yi de ba.|The difference is small, buy the cheap one.
+米 和 小米 的 差别 很 容易 看 出来。|mǐ hé xiǎo mǐ de chā bié hěn róng yì kàn chū lai.|The difference between rice and millet is easy to see.
+付 现金 和 付 银行卡 没有 差别。|fù xiàn jīn hé fù yín háng kǎ méi yǒu chā bié.|There is no difference between paying cash and paying by card.
+你 知道 这 两 个 词 的 差别 吗？|nǐ zhī dào zhè liǎng gè cí de chā bié ma?|Do you know the difference between these two words?
+其实 差别 只有 一 块 钱。|qí shí chā bié zhǐ yǒu yí kuài qián.|Actually the difference is only one yuan.
+冰箱 满 了，放 不 下 了。|bīng xiāng mǎn le, fàng bú xià le.|The fridge is full, nothing more fits.
+车 上 人 很 满。|chē shàng rén hěn mǎn.|The bus is packed with people.
+杯子 太 满 了，小心！|bēi zi tài mǎn le, xiǎo xīn!|The cup is too full, be careful!
+猪肉 的 价钱 比 牛肉 便宜。|zhū ròu de jià qián bǐ niú ròu pián yi.|The price of pork is lower than beef.
+洋葱 的 价钱 是 多少？|yáng cōng de jià qián shì duō shao?|What is the price of the onions?
+上次 的 价钱 不 是 这样 的。|shàng cì de jià qián bú shì zhè yàng de.|The price was not like this last time.
+自己 做饭 很 省钱。|zì jǐ zuò fàn hěn shěng qián.|Cooking for yourself saves money.
+为了 省钱，我 平时 坐 车。|wèi le shěng qián, wǒ píng shí zuò chē.|To save money, I usually take the bus.
+在 这 家 超市 买 米 很 省钱。|zài zhè jiā chāo shì mǎi mǐ hěn shěng qián.|Buying rice at this supermarket saves money.
+省钱 不 容易。|shěng qián bù róng yì.|Saving money is not easy.
+我 有 一个 省钱 的 好 方法。|wǒ yǒu yí ge shěng qián de hǎo fāng fǎ.|I have a good way to save money.
+买 一 大 袋 更 省钱。|mǎi yí dà dài gèng shěng qián.|Buying a big bag saves more money.
+对不起，我 不 能 找零。|duì bu qǐ, wǒ bù néng zhǎo líng.|Sorry, I can't give change.
+这里 不 找零，请 用 手机 支付。|zhè lǐ bù zhǎo líng, qǐng yòng shǒu jī zhī fù.|No change is given here, please pay by phone.
+用 支付宝 不用 找零。|yòng zhī fù bǎo bú yòng zhǎo líng.|With Alipay there is no need for change.
+请 等 一下，我 给 你 找零。|qǐng děng yí xià, wǒ gěi nǐ zhǎo líng.|Wait a moment please, I will give you your change.
+车 上 不 找零。|chē shàng bù zhǎo líng.|No change is given on the bus.
+店员 忘记 找零 了。|diàn yuán wàng jì zhǎo líng le.|The shop assistant forgot to give change.
+现金 要 找零，手机 不用。|xiàn jīn yào zhǎo líng, shǒu jī bú yòng.|Cash needs change, the phone does not.
+这 次 我 来 付，下次 你 付。|zhè cì wǒ lái fù, xià cì nǐ fù.|I will pay this time, you pay next time.
+我 已经 付 了。|wǒ yǐ jīng fù le.|I have already paid.
+结账 的 时候 请 排队。|jié zhàng de shí hou qǐng pái duì.|Please line up when you pay.
+我们 吃 完 了，结账 吧。|wǒ men chī wán le, jié zhàng ba.|We have finished eating, let's pay the bill.
+结账 要 几 秒？|jié zhàng yào jǐ miǎo?|How many seconds does it take to pay?
+他 已经 结账 了。|tā yǐ jīng jié zhàng le.|He has already paid the bill.
+结账 以后，把 东西 装 在 袋子 里。|jié zhàng yǐ hòu, bǎ dōng xi zhuāng zài dài zi lǐ.|After paying, put the things in the bag.
+我 来 结账，你 去 装 东西。|wǒ lái jié zhàng, nǐ qù zhuāng dōng xi.|I will pay, you go and pack the things.
+服务员，买单！|fú wù yuán, mǎi dān!|Waiter, the bill please!
+今天 我 买单。|jīn tiān wǒ mǎi dān.|Today the bill is on me.
+上次 你 买单，下次 我 来。|shàng cì nǐ mǎi dān, xià cì wǒ lái.|You paid the bill last time, next time I will.
+买单 的 时候，他 的 手机 没电 了。|mǎi dān de shí hou, tā de shǒu jī méi diàn le.|When it was time to pay the bill, his phone was out of battery.
+我们 一起 买单 吧。|wǒ men yì qǐ mǎi dān ba.|Let's pay the bill together.
+买单 可以 用 微信 吗？|mǎi dān kě yǐ yòng wēi xìn ma?|Can I pay the bill with WeChat?
+谁 买单？|shéi mǎi dān?|Who is paying the bill?
+朋友 已经 买单 了。|péng you yǐ jīng mǎi dān le.|My friend has already paid the bill.
+手机 支付 又 快 又 安全。|shǒu jī zhī fù yòu kuài yòu ān quán.|Paying by phone is fast and safe.
+我 平时 用 支付宝 支付。|wǒ píng shí yòng zhī fù bǎo zhī fù.|I usually pay with Alipay.
+支付 的 时候 要 输 密码。|zhī fù de shí hou yào shū mì mǎ.|You have to enter the PIN when you pay.
+外国 朋友 觉得 手机 支付 很 神奇。|wài guó péng you jué de shǒu jī zhī fù hěn shén qí.|Foreign friends find paying by phone amazing.
+银行卡 支付 比较 慢。|yín háng kǎ zhī fù bǐ jiào màn.|Paying by bank card is slower.
+这 种 支付 方法 很 实用。|zhè zhǒng zhī fù fāng fǎ hěn shí yòng.|This way of paying is very practical.
+我 的 银行卡 在 哪儿？|wǒ de yín háng kǎ zài nǎ ér?|Where is my bank card?
+平时 我 很 少 用 银行卡。|píng shí wǒ hěn shǎo yòng yín háng kǎ.|I seldom use a bank card.
+银行卡 的 密码 别 告诉 别人。|yín háng kǎ de mì mǎ bié gào su bié rén.|Don't tell others your bank card PIN.
+没有 银行卡，也 可以 付 现金。|méi yǒu yín háng kǎ, yě kě yǐ fù xiàn jīn.|Without a bank card, you can also pay in cash.
+请 给 我 看 你 的 付款码。|qǐng gěi wǒ kàn nǐ de fù kuǎn mǎ.|Please show me your payment code.
+付款码 在 手机 里。|fù kuǎn mǎ zài shǒu jī lǐ.|The payment code is in the phone.
+收银员 扫 了 我 的 付款码。|shōu yín yuán sǎo le wǒ de fù kuǎn mǎ.|The cashier scanned my payment code.
+付款码 打 不 开，怎么办？|fù kuǎn mǎ dǎ bù kāi, zěn me bàn?|The payment code won't open, what should I do?
+手机 没电，看 不 到 付款码。|shǒu jī méi diàn, kàn bú dào fù kuǎn mǎ.|The phone is out of battery, I can't see the payment code.
+打开 付款码，扫 一下 就 完成 了。|dǎ kāi fù kuǎn mǎ, sǎo yí xià jiù wán chéng le.|Open the payment code, scan it, and it's done.
+顾客 都 在 找 付款码。|gù kè dōu zài zhǎo fù kuǎn mǎ.|The customers are all looking for their payment codes.
+我 忘记 密码 了。|wǒ wàng jì mì mǎ le.|I forgot the password.
+你 的 手机 密码 是 多少？|nǐ de shǒu jī mì mǎ shì duō shao?|What is the password of your phone?
+密码 不要 太 容易。|mì mǎ bú yào tài róng yì.|The password should not be too easy.
+这个 密码 很 安全。|zhè ge mì mǎ hěn ān quán.|This password is very safe.
+密码 不 对，请 重复 一 次。|mì mǎ bú duì, qǐng chóng fù yí cì.|The password is wrong, please repeat it.
+队伍 太 长，我们 下次 再 来 吧。|duì wu tài cháng, wǒ men xià cì zài lái ba.|The line is too long, let's come next time.
+这个 队伍 走 得 很 慢。|zhè ge duì wu zǒu de hěn màn.|This line moves slowly.
+队伍 里 有 很多 外国 人。|duì wu lǐ yǒu hěn duō wài guó rén.|There are many foreigners in the line.
+哪个 队伍 比较 快？|nǎ ge duì wu bǐ jiào kuài?|Which line is faster?
+队伍 不 长，几 分钟 就 够 了。|duì wu bù cháng, jǐ fēn zhōng jiù gòu le.|The line is not long, a few minutes are enough.
+今天 几乎 没有 队伍。|jīn tiān jī hū méi yǒu duì wu.|Today there is almost no line.
+我 的 手机 快 没电 了。|wǒ de shǒu jī kuài méi diàn le.|My phone is almost out of battery.
+电脑 没电 了，不 能 工作。|diàn nǎo méi diàn le, bù néng gōng zuò.|The computer is out of battery, I can't work.
+手机 没电 的 时候，我 用 现金。|shǒu jī méi diàn de shí hou, wǒ yòng xiàn jīn.|When my phone is out of battery, I use cash.
+对不起，上次 我 的 手机 没电 了。|duì bu qǐ, shàng cì wǒ de shǒu jī méi diàn le.|Sorry, my phone was out of battery last time.
+平时 多 带 一点 现金，不然 手机 没电 很 麻烦。|píng shí duō dài yì diǎn xiàn jīn, bù rán shǒu jī méi diàn hěn má fan.|Carry a little more cash, otherwise it's trouble when the phone dies.
+黄瓜 可以 炒 鸡蛋。|huáng guā kě yǐ chǎo jī dàn.|You can stir-fry cucumber with eggs.
+黄瓜 洗 一下 就 可以 吃。|huáng guā xǐ yí xià jiù kě yǐ chī.|Just wash the cucumber and you can eat it.
+我 要 两 斤 黄瓜。|wǒ yào liǎng jīn huáng guā.|I would like two jin of cucumbers.
+夏天 吃 黄瓜 对 身体 好。|xià tiān chī huáng guā duì shēn tǐ hǎo.|Eating cucumbers in summer is good for your body.
+黄瓜 比 洋葱 贵 一点。|huáng guā bǐ yáng cōng guì yì diǎn.|Cucumbers are a little more expensive than onions.
+土豆 可以 炒 肉。|tǔ dòu kě yǐ chǎo ròu.|You can stir-fry potatoes with meat.
+我 平时 吃 米饭 或者 土豆。|wǒ píng shí chī mǐ fàn huò zhě tǔ dòu.|I usually eat rice or potatoes.
+这 袋 土豆 有 三 公斤。|zhè dài tǔ dòu yǒu sān gōng jīn.|This bag of potatoes is three kilograms.
+白菜 汤 很 容易 做。|bái cài tāng hěn róng yì zuò.|Cabbage soup is easy to make.
+冬天 我们 常常 吃 白菜。|dōng tiān wǒ men cháng cháng chī bái cài.|In winter we often eat Chinese cabbage.
+这个 白菜 大概 两 公斤。|zhè ge bái cài dà gài liǎng gōng jīn.|This cabbage is about two kilograms.
+猪肉 炒 白菜 很 好吃。|zhū ròu chǎo bái cài hěn hǎo chī.|Pork stir-fried with cabbage is delicious.
+白菜 不 贵，但是 很 有用。|bái cài bú guì, dàn shì hěn yǒu yòng.|Cabbage is not expensive, but it is useful.
+我 不 喜欢 洋葱。|wǒ bù xǐ huan yáng cōng.|I don't like onions.
+牛肉 炒 洋葱 要 几 分钟？|niú ròu chǎo yáng cōng yào jǐ fēn zhōng?|How many minutes does it take to stir-fry beef with onions?
+这 种 洋葱 是 红 的。|zhè zhǒng yáng cōng shì hóng de.|This kind of onion is red.
+把 洋葱 和 土豆 分开 放。|bǎ yáng cōng hé tǔ dòu fēn kāi fàng.|Store the onions and the potatoes separately.
+汤 里 有 白菜 和 洋葱。|tāng lǐ yǒu bái cài hé yáng cōng.|There are cabbage and onions in the soup.
+家里 的 米 不 够 了。|jiā lǐ de mǐ bú gòu le.|There is not enough rice at home.
+中国人 几乎 每天 吃 米。|zhōng guó rén jī hū měi tiān chī mǐ.|Chinese people eat rice almost every day.
+一 斤 米 是 五百 克。|yì jīn mǐ shì wǔ bǎi kè.|One jin of rice is five hundred grams.
+奶奶 每 个 月 买 十 斤 大米。|nǎi nai měi gè yuè mǎi shí jīn dà mǐ.|Grandma buys ten jin of rice every month.
+大米 放 在 厨房 里。|dà mǐ fàng zài chú fáng lǐ.|The rice is kept in the kitchen.
+这 种 大米 特别 香。|zhè zhǒng dà mǐ tè bié xiāng.|This kind of rice smells especially good.
+大米 或者 面，你 喜欢 哪个？|dà mǐ huò zhě miàn, nǐ xǐ huan nǎ ge?|Rice or noodles, which do you like?
+大米 比 小米 便宜。|dà mǐ bǐ xiǎo mǐ pián yi.|White rice is cheaper than millet.
+小米 是 黄色 的。|xiǎo mǐ shì huáng sè de.|Millet is yellow.
+我 没 吃 过 小米。|wǒ méi chī guò xiǎo mǐ.|I have never eaten millet.
+我 想 买 一 袋 小米。|wǒ xiǎng mǎi yí dài xiǎo mǐ.|I want to buy a bag of millet.
+妈妈 上次 买 的 小米 还 有 很多。|mā ma shàng cì mǎi de xiǎo mǐ hái yǒu hěn duō.|There is still a lot of the millet Mom bought last time.
+肉 要 放 在 冰箱 里，不然 会 坏。|ròu yào fàng zài bīng xiāng lǐ, bù rán huì huài.|Meat has to be kept in the fridge, otherwise it goes bad.
+这 份 肉 大概 五百 克。|zhè fèn ròu dà gài wǔ bǎi kè.|This portion of meat is about five hundred grams.
+猪肉 多少钱 一 公斤？|zhū ròu duō shao qián yì gōng jīn?|How much is the pork per kilogram?
+我 哥哥 不 吃 猪肉。|wǒ gē ge bù chī zhū ròu.|My older brother doesn't eat pork.
+这些 包子 是 猪肉 的。|zhè xiē bāo zi shì zhū ròu de.|These buns are filled with pork.
+猪肉 已经 冷冻 了。|zhū ròu yǐ jīng lěng dòng le.|The pork is already frozen.
+请 给 我 一 斤 猪肉。|qǐng gěi wǒ yì jīn zhū ròu.|Please give me one jin of pork.
+猪肉 和 鸡肉，哪个 便宜？|zhū ròu hé jī ròu, nǎ ge pián yi?|Pork and chicken, which is cheaper?
+运动 以后，他 常常 吃 鸡肉。|yùn dòng yǐ hòu, tā cháng cháng chī jī ròu.|He often eats chicken after exercise.
+我 买 了 两 份 鸡肉。|wǒ mǎi le liǎng fèn jī ròu.|I bought two portions of chicken.
+鸡肉 可以 冷冻 三 个 月。|jī ròu kě yǐ lěng dòng sān gè yuè.|Chicken can be frozen for three months.
+把 鸡肉 分开，每 袋 装 一 份。|bǎ jī ròu fēn kāi, měi dài zhuāng yí fèn.|Separate the chicken and put one portion in each bag.
+鸡肉 炒 土豆 怎么 做？|jī ròu chǎo tǔ dòu zěn me zuò?|How do you make stir-fried chicken with potatoes?
+别 浪费 食物！|bié làng fèi shí wù!|Don't waste food!
+这些 食物 对 身体 不 好。|zhè xiē shí wù duì shēn tǐ bù hǎo.|These foods are not good for your body.
+食物 安全 很 重要。|shí wù ān quán hěn zhòng yào.|Food safety is important.
+把 食物 分开 放，这样 比较 安全。|bǎ shí wù fēn kāi fàng, zhè yàng bǐ jiào ān quán.|Store the food separately, it is safer this way.
+爸爸 炒 的 菜 很 好吃。|bà ba chǎo de cài hěn hǎo chī.|The dishes Dad stir-fries are delicious.
+你 会 炒 鸡蛋 吗？|nǐ huì chǎo jī dàn ma?|Can you fry eggs?
+冰箱 坏 了，食物 不 能 冷冻。|bīng xiāng huài le, shí wù bù néng lěng dòng.|The fridge is broken, the food can't be frozen.
+这些 鱼 要 冷冻 吗？|zhè xiē yú yào lěng dòng ma?|Should these fish be frozen?
+冷冻 的 肉 不 太 新鲜。|lěng dòng de ròu bú tài xīn xiān.|Frozen meat is not very fresh.
+吃不完 的 面包 可以 冷冻。|chī bu wán de miàn bāo kě yǐ lěng dòng.|You can freeze the bread you can't finish.
+别 冷冻 黄瓜 和 土豆。|bié lěng dòng huáng guā hé tǔ dòu.|Don't freeze cucumbers and potatoes.
+请 收拾 一下 桌子。|qǐng shōu shi yí xià zhuō zi.|Please clear the table.
+我 每天 收拾 房间。|wǒ měi tiān shōu shi fáng jiān.|I tidy my room every day.
+吃 完 饭，我们 一起 收拾 厨房。|chī wán fàn, wǒ men yì qǐ shōu shi chú fáng.|After the meal we tidy up the kitchen together.
+你 的 书 收拾 好 了 吗？|nǐ de shū shōu shi hǎo le ma?|Have you put your books in order?
+东西 太 多，收拾 不 完。|dōng xi tài duō, shōu shi bù wán.|There are too many things to clear up.
+收拾 房间 是 我 的 事情。|shōu shi fáng jiān shì wǒ de shì qing.|Tidying the room is my job.
+爸爸 平时 帮 妈妈 收拾 厨房。|bà ba píng shí bāng mā ma shōu shi chú fáng.|Dad usually helps Mom tidy the kitchen.
+我们 分开 付 吧。|wǒ men fēn kāi fù ba.|Let's pay separately.
+红 的 和 绿 的 要 分开。|hóng de hé lǜ de yào fēn kāi.|The red ones and the green ones have to be separated.
+分开 结账 可以 吗？|fēn kāi jié zhàng kě yǐ ma?|Can we pay separately?
+不要 浪费 水。|bú yào làng fèi shuǐ.|Don't waste water.
+别 浪费 时间 了。|bié làng fèi shí jiān le.|Stop wasting time.
+买 太 多 会 浪费 钱。|mǎi tài duō huì làng fèi qián.|Buying too much wastes money.
+把 菜 吃 完，不然 太 浪费 了。|bǎ cài chī wán, bù rán tài làng fèi le.|Finish the food, otherwise it's a waste.
+浪费 食物 不 环保。|làng fèi shí wù bù huán bǎo.|Wasting food is bad for the environment.
+他 从来 不 浪费 机会。|tā cóng lái bú làng fèi jī huì.|He never wastes a chance.
+我 的 猫 大概 十 斤 重。|wǒ de māo dà gài shí jīn zhòng.|My cat weighs about ten jin.
+这 盒 牛奶 有 五百 克。|zhè hé niú nǎi yǒu wǔ bǎi kè.|This carton of milk is five hundred grams.
+一个 鸡蛋 大概 五十 克。|yí ge jī dàn dà gài wǔ shí kè.|One egg is about fifty grams.
+这 袋 茶 一百 克 够 吗？|zhè dài chá yì bǎi kè gòu ma?|Is this bag of a hundred grams of tea enough?
+克 和 公斤 都 是 重量 单位。|kè hé gōng jīn dōu shì zhòng liàng dān wèi.|Grams and kilograms are both units of weight.
+两 斤 就是 一 公斤。|liǎng jīn jiù shì yì gōng jīn.|Two jin is one kilogram.
+我 的 箱子 二十 公斤。|wǒ de xiāng zi èr shí gōng jīn.|My suitcase is twenty kilograms.
+请 告诉 我 你 要 的 数量。|qǐng gào su wǒ nǐ yào de shù liàng.|Please tell me the quantity you want.
+数量 不 够，再 拿 两 个 吧。|shù liàng bú gòu, zài ná liǎng gè ba.|The number is not enough, take two more.
+买 菜 要 会 说 数量 和 单位。|mǎi cài yào huì shuō shù liàng hé dān wèi.|To buy groceries you need to say the quantity and the unit.
+苹果 的 数量 不 对。|píng guǒ de shù liàng bú duì.|The number of apples is wrong.
+顾客 的 数量 越来越 多。|gù kè de shù liàng yuè lái yuè duō.|The number of customers keeps growing.
+今天 学 数量 和 重量。|jīn tiān xué shù liàng hé zhòng liàng.|Today we learn quantity and weight.
+数量 多，价钱 就 便宜。|shù liàng duō, jià qián jiù pián yi.|If the quantity is large, the price is low.
+盒 和 袋 都 是 数量 单位。|hé hé dài dōu shì shù liàng dān wèi.|Box and bag are both units of quantity.
+这个 箱子 的 重量 是 多少？|zhè ge xiāng zi de zhòng liàng shì duō shao?|What is the weight of this suitcase?
+这 两 袋 米 的 重量 一样。|zhè liǎng dài mǐ de zhòng liàng yí yàng.|These two bags of rice have the same weight.
+重量 越 大，价钱 越 贵。|zhòng liàng yuè dà, jià qián yuè guì.|The greater the weight, the higher the price.
+店员 在 看 鸡肉 的 重量。|diàn yuán zài kàn jī ròu de zhòng liàng.|The shop assistant is checking the weight of the chicken.
+书 的 重量 是 五百 克。|shū de zhòng liàng shì wǔ bǎi kè.|The weight of the book is five hundred grams.
+斤 是 中国 的 重量 单位。|jīn shì zhōng guó de zhòng liàng dān wèi.|Jin is a Chinese unit of weight.
+这里 的 单位 是 克，不 是 斤。|zhè lǐ de dān wèi shì kè, bú shì jīn.|The unit here is grams, not jin.
+元 是 钱 的 单位。|yuán shì qián de dān wèi.|The yuan is a unit of money.
+分钟 是 时间 的 单位。|fēn zhōng shì shí jiān de dān wèi.|The minute is a unit of time.
+外国 人 不 熟悉 这个 单位。|wài guó rén bù shú xī zhè ge dān wèi.|Foreigners are not familiar with this unit.
+给 我 一 盒 牛奶。|gěi wǒ yì hé niú nǎi.|Give me a carton of milk.
+冰箱 里 还有 一 盒 鸡蛋。|bīng xiāng lǐ hái yǒu yì hé jī dàn.|There is still a box of eggs in the fridge.
+我 要 一 份 米饭。|wǒ yào yí fèn mǐ fàn.|I would like one portion of rice.
+这 份 工作 很 适合 你。|zhè fèn gōng zuò hěn shì hé nǐ.|This job suits you well.
+来 一 份 饺子！|lái yí fèn jiǎo zi!|One portion of dumplings, please!
+一 份 太 多，我 吃不完。|yí fèn tài duō, wǒ chī bu wán.|One portion is too much, I can't finish it.
+现在 大概 几 点？|xiàn zài dà gài jǐ diǎn?|About what time is it now?
+从 这里 到 超市 大概 十 分钟。|cóng zhè lǐ dào chāo shì dà gài shí fēn zhōng.|It is about ten minutes from here to the supermarket.
+他 大概 三十 岁。|tā dà gài sān shí suì.|He is about thirty years old.
+这些 全部 是 我 的 书。|zhè xiē quán bù shì wǒ de shū.|These are all my books.
+作业 全部 完成 了。|zuò yè quán bù wán chéng le.|All the homework is done.
+全部 一共 多少钱？|quán bù yí gòng duō shao qián?|How much is all of it together?
+葡萄 全部 坏 了。|pú tao quán bù huài le.|All the grapes have gone bad.
+这些 我 全部 要 了。|zhè xiē wǒ quán bù yào le.|I will take all of these.
+东西 全部 装 在 包 里 了。|dōng xi quán bù zhuāng zài bāo lǐ le.|Everything is packed in the bag.
+这些 词 我 全部 记住 了。|zhè xiē cí wǒ quán bù jì zhù le.|I have memorized all these words.
+我 几乎 每天 喝 咖啡。|wǒ jī hū měi tiān hē kā fēi.|I drink coffee almost every day.
+他 几乎 忘记 了 这 件 事情。|tā jī hū wàng jì le zhè jiàn shì qing.|He almost forgot about this matter.
+这 两 个 字 几乎 一样。|zhè liǎng gè zì jī hū yí yàng.|These two characters are almost the same.
+这 家 店 几乎 没有 顾客。|zhè jiā diàn jī hū méi yǒu gù kè.|This shop has almost no customers.
+请 念 慢 一点。|qǐng niàn màn yì diǎn.|Please read a bit more slowly.
+红 苹果 比较 甜。|hóng píng guǒ bǐ jiào tián.|Red apples are sweeter.
+这 本 词典 很 实用。|zhè běn cí diǎn hěn shí yòng.|This dictionary is practical.
+这个 篮子 不仅 漂亮，也 很 实用。|zhè ge lán zi bù jǐn piào liang, yě hěn shí yòng.|This basket is not only pretty but also practical.
+送 实用 的 礼物 比较 好。|sòng shí yòng de lǐ wù bǐ jiào hǎo.|It is better to give practical presents.
+这些 句子 不仅 简单，也 实用。|zhè xiē jù zi bù jǐn jiǎn dān, yě shí yòng.|These sentences are not only simple but also practical.
+比如，书包 就是 很 实用 的 礼物。|bǐ rú, shū bāo jiù shì hěn shí yòng de lǐ wù.|A schoolbag, for example, is a very practical present.
+这个 节目 很 实用。|zhè ge jié mù hěn shí yòng.|This show is very practical.
+大 袋子 很 实用，能 装 很多 东西。|dà dài zi hěn shí yòng, néng zhuāng hěn duō dōng xi.|A big bag is practical, it holds a lot of things.
+这个 方法 很 有用。|zhè ge fāng fǎ hěn yǒu yòng.|This method is useful.
+学 外国 语言 很 有用。|xué wài guó yǔ yán hěn yǒu yòng.|Learning a foreign language is useful.
+没错，这 句 话 很 有用。|méi cuò, zhè jù huà hěn yǒu yòng.|That's right, this sentence is useful.
+他 的 留言 对 我 很 有用。|tā de liú yán duì wǒ hěn yǒu yòng.|His comment is very useful to me.
+有用 的 词 要 多 念。|yǒu yòng de cí yào duō niàn.|You should read useful words aloud a lot.
+旧 手机 还 有用 吗？|jiù shǒu jī hái yǒu yòng ma?|Is the old phone still useful?
+其实 中文 不 难，很 容易。|qí shí zhōng wén bù nán, hěn róng yì.|Actually Chinese is not hard, it's easy.
+他 的 中文 很 自然。|tā de zhōng wén hěn zì rán.|His Chinese is very natural.
+多 练习，说 得 就 会 更 自然。|duō liàn xí, shuō de jiù huì gèng zì rán.|Practice more and you will speak more naturally.
+她 笑 得 很 自然。|tā xiào de hěn zì rán.|She smiles naturally.
+他 扮演 老师，扮演 得 很 自然。|tā bàn yǎn lǎo shī, bàn yǎn de hěn zì rán.|He plays the teacher, and he does it naturally.
+放松 一点，说话 就 自然 了。|fàng sōng yì diǎn, shuō huà jiù zì rán le.|Relax a little and you will speak naturally.
+重复 几 次，发音 就 会 自然。|chóng fù jǐ cì, fā yīn jiù huì zì rán.|Repeat it a few times and the pronunciation becomes natural.
+运动 对 身体 很 好。|yùn dòng duì shēn tǐ hěn hǎo.|Exercise is good for your body.
+你 的 身体 怎么样？|nǐ de shēn tǐ zěn me yàng?|How is your health?
+晚上 一个 人 走路 不 安全。|wǎn shang yí ge rén zǒu lù bù ān quán.|Walking alone at night is not safe.
+走路 不仅 健康，也 很 环保。|zǒu lù bù jǐn jiàn kāng, yě hěn huán bǎo.|Walking is not only healthy but also good for the environment.
+自己 带 袋子 比较 环保。|zì jǐ dài dài zi bǐ jiào huán bǎo.|Bringing your own bag is better for the environment.
+我们 都 要 学习 环保。|wǒ men dōu yào xué xí huán bǎo.|We should all learn to protect the environment.
+今天 的 主题 是 环保。|jīn tiān de zhǔ tí shì huán bǎo.|Today's topic is protecting the environment.
+工作 和 生活 要 平衡。|gōng zuò hé shēng huó yào píng héng.|Work and life should be in balance.
+吃 东西 要 平衡，有 肉 也 有 菜。|chī dōng xi yào píng héng, yǒu ròu yě yǒu cài.|Your food should be balanced, with meat and vegetables.
+这 份 午饭 很 平衡。|zhè fèn wǔ fàn hěn píng héng.|This lunch is well balanced.
+他 找 不 到 平衡。|tā zhǎo bú dào píng héng.|He can't find his balance.
+学习 和 休息 怎么 平衡？|xué xí hé xiū xi zěn me píng héng?|How do you balance study and rest?
+平衡 的 生活 对 身体 好。|píng héng de shēng huó duì shēn tǐ hǎo.|A balanced life is good for your body.
+买 贵 的，也 买 便宜 的，这样 就 平衡 了。|mǎi guì de, yě mǎi pián yi de, zhè yàng jiù píng héng le.|Buy expensive things and cheap ones, then it balances out.
+这个 故事 很 神奇。|zhè ge gù shi hěn shén qí.|This story is amazing.
+真 神奇，几 秒 就 完成 了！|zhēn shén qí, jǐ miǎo jiù wán chéng le!|Amazing, it was done in a few seconds!
+自然 真 神奇！|zì rán zhēn shén qí!|Nature is amazing!
+他 有 一个 神奇 的 方法。|tā yǒu yí ge shén qí de fāng fǎ.|He has an amazing method.
+第一 次 坐 飞机，我 觉得 很 神奇。|dì yī cì zuò fēi jī, wǒ jué de hěn shén qí.|The first time I flew, I found it amazing.
+这 本 书 很 神奇，我 看 了 三 遍。|zhè běn shū hěn shén qí, wǒ kàn le sān biàn.|This book is amazing, I read it three times.
+这 种 茶 很 神奇，喝 了 就 不 累。|zhè zhǒng chá hěn shén qí, hē le jiù bú lèi.|This tea is amazing, you are not tired after drinking it.
+我 对 这个 城市 很 熟悉。|wǒ duì zhè ge chéng shì hěn shú xī.|I know this city well.
+这个 声音 很 熟悉。|zhè ge shēng yīn hěn shú xī.|This voice is familiar.
+你 熟悉 这个 节目 吗？|nǐ shú xī zhè ge jié mù ma?|Are you familiar with this show?
+收银员 对 价钱 很 熟悉。|shōu yín yuán duì jià qián hěn shú xī.|The cashier knows the prices well.
+在 熟悉 的 地方，我 很 放松。|zài shú xī de dì fang, wǒ hěn fàng sōng.|I am relaxed in a familiar place.
+她 是 一个 勇敢 的 女孩。|tā shì yí ge yǒng gǎn de nǚ hái.|She is a brave girl.
+勇敢 一点，大声 念！|yǒng gǎn yì diǎn, dà shēng niàn!|Be brave, read it aloud!
+说 外国 语言 要 勇敢。|shuō wài guó yǔ yán yào yǒng gǎn.|You need to be brave to speak a foreign language.
+勇敢 的 人 也 会 担心。|yǒng gǎn de rén yě huì dān xīn.|Brave people worry too.
+只要 勇敢，就 有 机会。|zhǐ yào yǒng gǎn, jiù yǒu jī huì.|As long as you are brave, you have a chance.
+他 勇敢 地 说 出来 了。|tā yǒng gǎn de shuō chū lai le.|He bravely said it.
+其实 你 很 勇敢。|qí shí nǐ hěn yǒng gǎn.|Actually you are very brave.
+听 音乐 可以 放松。|tīng yīn yuè kě yǐ fàng sōng.|Listening to music is relaxing.
+周末 我 想 放松 一下。|zhōu mò wǒ xiǎng fàng sōng yí xià.|I want to relax a bit at the weekend.
+考试 以后 可以 放松 了。|kǎo shì yǐ hòu kě yǐ fàng sōng le.|After the exam you can relax.
+这个 节目 让 我 很 放松。|zhè ge jié mù ràng wǒ hěn fàng sōng.|This show makes me relaxed.
+放松 身体，然后 睡觉。|fàng sōng shēn tǐ, rán hòu shuì jiào.|Relax your body, then go to sleep.
+我 常常 听 这个 节目。|wǒ cháng cháng tīng zhè ge jié mù.|I often listen to this show.
+上次 的 考试 很 难。|shàng cì de kǎo shì hěn nán.|The last exam was hard.
+上次 我们 学 了 什么？|shàng cì wǒ men xué le shén me?|What did we learn last time?
+下次 我 一定 记得。|xià cì wǒ yí dìng jì de.|Next time I will remember for sure.
+下次 的 主题 是 旅游。|xià cì de zhǔ tí shì lǚ yóu.|The next topic is travel.
+请 等 十 秒。|qǐng děng shí miǎo.|Please wait ten seconds.
+他 跑 一百 米 要 十二 秒。|tā pǎo yì bǎi mǐ yào shí èr miǎo.|He needs twelve seconds to run a hundred meters.
+三十 秒 够 吗？|sān shí miǎo gòu ma?|Are thirty seconds enough?
+扫 一下 付款码，几 秒 就 好。|sǎo yí xià fù kuǎn mǎ, jǐ miǎo jiù hǎo.|Scan the payment code, it takes a few seconds.
+还有 五 秒！|hái yǒu wǔ miǎo!|Five more seconds!
+他 从 家里 出来 了。|tā cóng jiā lǐ chū lai le.|He came out of the house.
+你 能 听 出来 差别 吗？|nǐ néng tīng chū lai chā bié ma?|Can you hear the difference?
+我 不 记得 他 的 名字。|wǒ bú jì de tā de míng zi.|I don't remember his name.
+你 还 记得 我 吗？|nǐ hái jì de wǒ ma?|Do you still remember me?
+记得 早点 睡觉。|jì de zǎo diǎn shuì jiào.|Remember to go to bed a little earlier.
+记得 给 妈妈 打 电话。|jì de gěi mā ma dǎ diàn huà.|Remember to call Mom.
+我 记得 这 件 事情 的 过程。|wǒ jì de zhè jiàn shì qing de guò chéng.|I remember how this matter went.
+我 不 记得 密码 了。|wǒ bú jì de mì mǎ le.|I don't remember the password.
+出门 要 记得 带 手机。|chū mén yào jì de dài shǒu jī.|Remember to take your phone when you go out.
+工作 已经 完成 了。|gōng zuò yǐ jīng wán chéng le.|The work is already finished.
+我们 一起 完成 这个 目标 吧。|wǒ men yì qǐ wán chéng zhè ge mù biāo ba.|Let's reach this goal together.
+他 一步一步 完成 了 计划。|tā yí bù yí bù wán chéng le jì huà.|He completed the plan step by step.
+这 件 事情 不 容易 完成。|zhè jiàn shì qing bù róng yì wán chéng.|This matter is not easy to complete.
+你 的 中文 进步 很 大。|nǐ de zhōng wén jìn bù hěn dà.|Your Chinese has improved a lot.
+每天 都 有 一点 进步。|měi tiān dōu yǒu yì diǎn jìn bù.|There is a little progress every day.
+多 听 多 说，进步 就 快。|duō tīng duō shuō, jìn bù jiù kuài.|Listen and speak more and you will make fast progress.
+只要 每天 练习，就 会 有 进步。|zhǐ yào měi tiān liàn xí, jiù huì yǒu jìn bù.|As long as you practice every day, you will make progress.
+他 上次 考 得 不 好，但是 这 次 有 进步。|tā shàng cì kǎo de bù hǎo, dàn shì zhè cì yǒu jìn bù.|He did badly last time, but this time he improved.
+我 的 目标 是 每天 进步 一点。|wǒ de mù biāo shì měi tiān jìn bù yì diǎn.|My goal is to improve a little every day.
+没有 方法，进步 很 慢。|méi yǒu fāng fǎ, jìn bù hěn màn.|Without a method, progress is slow.
+学习 的 过程 就是 进步 的 过程。|xué xí de guò chéng jiù shì jìn bù de guò chéng.|The process of learning is the process of making progress.
+今天 的 节目 有 什么 主题？|jīn tiān de jié mù yǒu shén me zhǔ tí?|What is the topic of today's show?
+这 本 书 的 主题 是 家。|zhè běn shū de zhǔ tí shì jiā.|The theme of this book is home.
+我们 换 一个 主题 吧。|wǒ men huàn yí ge zhǔ tí ba.|Let's change the topic.
+我 不 熟悉 这个 主题。|wǒ bù shú xī zhè ge zhǔ tí.|I am not familiar with this topic.
+你 喜欢 哪个 主题？|nǐ xǐ huan nǎ ge zhǔ tí?|Which topic do you like?
+老师 用 一 句 话 总结 了 主题。|lǎo shī yòng yí jù huà zǒng jié le zhǔ tí.|The teacher summed up the topic in one sentence.
+这 是 今天 的 重点。|zhè shì jīn tiān de zhòng diǎn.|This is today's key point.
+重点 在 第三 页。|zhòng diǎn zài dì sān yè.|The key point is on page three.
+请 写 三 个 重点。|qǐng xiě sān gè zhòng diǎn.|Please write down three key points.
+我 不 理解 这个 重点。|wǒ bù lǐ jiě zhè ge zhòng diǎn.|I don't understand this key point.
+老师 重复 了 重点。|lǎo shī chóng fù le zhòng diǎn.|The teacher repeated the key point.
+听 的 时候 要 听 重点。|tīng de shí hou yào tīng zhòng diǎn.|When you listen, listen for the key points.
+总结 的 时候 要 说 重点。|zǒng jié de shí hou yào shuō zhòng diǎn.|When you sum up, give the key points.
+我们 总结 一下 今天 的 课。|wǒ men zǒng jié yí xià jīn tiān de kè.|Let's sum up today's lesson.
+你 来 总结 吧。|nǐ lái zǒng jié ba.|You do the summary.
+他 的 总结 很 清楚。|tā de zǒng jié hěn qīng chu.|His summary is very clear.
+每 个 月 我 写 一个 总结。|měi gè yuè wǒ xiě yí ge zǒng jié.|I write a summary every month.
+总结 以后，我们 休息 一下。|zǒng jié yǐ hòu, wǒ men xiū xi yí xià.|After the summary we take a break.
+节目 的 最后 有 一个 总结。|jié mù de zuì hòu yǒu yí ge zǒng jié.|There is a summary at the end of the show.
+请 念 这个 句子。|qǐng niàn zhè ge jù zi.|Please read this sentence aloud.
+这个 句子 是 什么 意思？|zhè ge jù zi shì shén me yì si?|What does this sentence mean?
+我 不 理解 这个 句子。|wǒ bù lǐ jiě zhè ge jù zi.|I don't understand this sentence.
+请 用 这个 词 写 一个 句子。|qǐng yòng zhè ge cí xiě yí ge jù zi.|Please write a sentence with this word.
+句子 太 长，不 容易 念。|jù zi tài cháng, bù róng yì niàn.|The sentence is too long, it's not easy to read aloud.
+老师 念，我们 重复。|lǎo shī niàn, wǒ men chóng fù.|The teacher reads aloud, and we repeat.
+很多 人 关注 这个 节目。|hěn duō rén guān zhù zhè ge jié mù.|Many people follow this show.
+关注 我们，下次 见！|guān zhù wǒ men, xià cì jiàn!|Follow us, see you next time!
+我 关注 了 他 的 微信。|wǒ guān zhù le tā de wēi xìn.|I follow him on WeChat.
+你 关注 了 几 个 老师？|nǐ guān zhù le jǐ gè lǎo shī?|How many teachers do you follow?
+大家 都 很 关注 这 件 事情。|dà jiā dōu hěn guān zhù zhè jiàn shì qing.|Everyone is paying close attention to this matter.
+我 平时 不 关注 价钱。|wǒ píng shí bù guān zhù jià qián.|I usually don't pay attention to the price.
+如果 喜欢，就 关注 一下 吧。|rú guǒ xǐ huan, jiù guān zhù yí xià ba.|If you like it, follow us.
+关注 健康 很 重要。|guān zhù jiàn kāng hěn zhòng yào.|It is important to pay attention to your health.
+请 在 评论区 留言。|qǐng zài píng lùn qū liú yán.|Please leave a message in the comments section.
+评论区 有 很多 问题。|píng lùn qū yǒu hěn duō wèn tí.|There are many questions in the comments section.
+我 在 评论区 写 了 一 句 话。|wǒ zài píng lùn qū xiě le yí jù huà.|I wrote a sentence in the comments section.
+评论区 的 人 都 很 有意思。|píng lùn qū de rén dōu hěn yǒu yì si.|The people in the comments section are all interesting.
+他 每天 看 评论区。|tā měi tiān kàn píng lùn qū.|He reads the comments section every day.
+评论区 几乎 没有 留言。|píng lùn qū jī hū méi yǒu liú yán.|There are almost no messages in the comments section.
+你 可以 在 评论区 告诉 我们 你 的 目标。|nǐ kě yǐ zài píng lùn qū gào su wǒ men nǐ de mù biāo.|You can tell us your goal in the comments section.
+评论区 里 有 外国 朋友。|píng lùn qū lǐ yǒu wài guó péng you.|There are foreign friends in the comments section.
+谢谢 大家 的 留言。|xiè xie dà jiā de liú yán.|Thank you all for your messages.
+老师 看 了 我 的 留言。|lǎo shī kàn le wǒ de liú yán.|The teacher read my message.
+你 给 他 留言 了 吗？|nǐ gěi tā liú yán le ma?|Did you leave him a message?
+留言 不要 太 长。|liú yán bú yào tài cháng.|The message should not be too long.
+请 重复 一 遍。|qǐng chóng fù yí biàn.|Please repeat it once.
+重复 是 一个 好 方法。|chóng fù shì yí ge hǎo fāng fǎ.|Repeating is a good method.
+我 重复 念 了 十 次。|wǒ chóng fù niàn le shí cì.|I read it aloud ten times over.
+这些 词 重复 了。|zhè xiē cí chóng fù le.|These words are repeated.
+你 理解 我 的 意思 吗？|nǐ lǐ jiě wǒ de yì si ma?|Do you understand what I mean?
+我 理解 你 的 情况。|wǒ lǐ jiě nǐ de qíng kuàng.|I understand your situation.
+理解 比 记住 更 重要。|lǐ jiě bǐ jì zhù gèng zhòng yào.|Understanding is more important than memorizing.
+多 听 几 遍 就 理解 了。|duō tīng jǐ biàn jiù lǐ jiě le.|Listen a few more times and you will understand.
+谢谢 你 的 理解。|xiè xie nǐ de lǐ jiě.|Thank you for your understanding.
+我 扮演 顾客，你 扮演 店员。|wǒ bàn yǎn gù kè, nǐ bàn yǎn diàn yuán.|I play the customer, you play the shop assistant.
+他 在 电影 里 扮演 医生。|tā zài diàn yǐng lǐ bàn yǎn yī shēng.|He plays a doctor in the movie.
+你 想 扮演 谁？|nǐ xiǎng bàn yǎn shéi?|Who do you want to play?
+弟弟 扮演 收银员，说：“请 付 钱！”|dì di bàn yǎn shōu yín yuán, shuō: qǐng fù qián!|My little brother plays the cashier and says, "Please pay!"
+扮演 别人 很 有趣。|bàn yǎn bié rén hěn yǒu qù.|Playing someone else is fun.
+我们 一起 扮演 这个 对话 吧。|wǒ men yì qǐ bàn yǎn zhè ge duì huà ba.|Let's act out this dialogue together.
+她 扮演 妈妈，很 自然。|tā bàn yǎn mā ma, hěn zì rán.|She plays the mother, very naturally.
+我 有 一 件 事情 要 告诉 你。|wǒ yǒu yí jiàn shì qing yào gào su nǐ.|I have something to tell you.
+这 件 事情 我 已经 知道 了。|zhè jiàn shì qing wǒ yǐ jīng zhī dào le.|I already know about this matter.
+现在 是 什么 情况？|xiàn zài shì shén me qíng kuàng?|What is the situation now?
+他 家里 的 情况 不 太 好。|tā jiā lǐ de qíng kuàng bú tài hǎo.|The situation in his family is not very good.
+不同 的 情况 用 不同 的 方法。|bù tóng de qíng kuàng yòng bù tóng de fāng fǎ.|Use different methods in different situations.
+请 说 一下 你 的 情况。|qǐng shuō yí xià nǐ de qíng kuàng.|Please tell us about your situation.
+在 这 种 情况 下，我们 可以 付 现金。|zài zhè zhǒng qíng kuàng xià, wǒ men kě yǐ fù xiàn jīn.|In this situation we can pay in cash.
+医生 知道 他 的 身体 情况。|yī shēng zhī dào tā de shēn tǐ qíng kuàng.|The doctor knows the state of his health.
+没错，情况 就是 这样。|méi cuò, qíng kuàng jiù shì zhè yàng.|That's right, that's the situation.
+做饭 的 过程 很 有趣。|zuò fàn de guò chéng hěn yǒu qù.|The process of cooking is fun.
+支付 的 过程 很 简单。|zhī fù de guò chéng hěn jiǎn dān.|The process of paying is simple.
+学 语言 是 一个 很 长 的 过程。|xué yǔ yán shì yí ge hěn cháng de guò chéng.|Learning a language is a long process.
+过程 比 成功 更 重要。|guò chéng bǐ chéng gōng gèng zhòng yào.|The process is more important than success.
+老师 一步一步 说 了 这个 过程。|lǎo shī yí bù yí bù shuō le zhè ge guò chéng.|The teacher explained the process step by step.
+这 是 一个 好 机会。|zhè shì yí ge hǎo jī huì.|This is a good chance.
+我 没有 机会 说 中文。|wǒ méi yǒu jī huì shuō zhōng wén.|I have no chance to speak Chinese.
+谢谢 你 给 我 这个 机会。|xiè xie nǐ gěi wǒ zhè ge jī huì.|Thank you for giving me this chance.
+下次 还有 机会。|xià cì hái yǒu jī huì.|There will be another chance next time.
+我 的 目标 是 学 中文。|wǒ de mù biāo shì xué zhōng wén.|My goal is to learn Chinese.
+目标 不要 太 大。|mù biāo bú yào tài dà.|The goal should not be too big.
+一步一步 来，目标 就 不 难。|yí bù yí bù lái, mù biāo jiù bù nán.|Take it step by step, and the goal is not hard.
+有 目标 的 人 不 容易 累。|yǒu mù biāo de rén bù róng yì lèi.|People with a goal don't get tired easily.
+他 完成 了 自己 的 目标。|tā wán chéng le zì jǐ de mù biāo.|He reached his own goal.
+我 喜欢 水果，比如 葡萄 和 西瓜。|wǒ xǐ huan shuǐ guǒ, bǐ rú pú tao hé xī guā.|I like fruit, for example grapes and watermelon.
+比如 今天，我 学 了 十 个 词。|bǐ rú jīn tiān, wǒ xué le shí gè cí.|Today, for example, I learned ten words.
+很多 食物 可以 冷冻，比如 肉 和 鱼。|hěn duō shí wù kě yǐ lěng dòng, bǐ rú ròu hé yú.|Many foods can be frozen, for example meat and fish.
+比如，你 可以 说：“我 要 一 公斤。”|bǐ rú, nǐ kě yǐ shuō: wǒ yào yì gōng jīn.|For example, you can say, "I want one kilogram."
+他 会 说 外国 语言，比如 英语。|tā huì shuō wài guó yǔ yán, bǐ rú yīng yǔ.|He can speak foreign languages, for example English.
+有的 蔬菜 可以 放 很 久，比如 洋葱。|yǒu de shū cài kě yǐ fàng hěn jiǔ, bǐ rú yáng cōng.|Some vegetables keep for a long time, for example onions.
+用 熟悉 的 词，比如“你好”。|yòng shú xī de cí, bǐ rú nǐ hǎo.|Use familiar words, for example "hello".
+手机 没电 了，所以 我 付 现金。|shǒu jī méi diàn le, suǒ yǐ wǒ fù xiàn jīn.|My phone is out of battery, so I pay in cash.
+今天 或者 明天 都 可以。|jīn tiān huò zhě míng tiān dōu kě yǐ.|Today or tomorrow, both are fine.
+我们 喝 茶 或者 咖啡 吧。|wǒ men hē chá huò zhě kā fēi ba.|Let's have tea or coffee.
+可以 用 现金 或者 银行卡。|kě yǐ yòng xiàn jīn huò zhě yín háng kǎ.|You can use cash or a bank card.
+周末 我 看 书 或者 听 音乐。|zhōu mò wǒ kàn shū huò zhě tīng yīn yuè.|At the weekend I read or listen to music.
+你 可以 打 电话 或者 留言。|nǐ kě yǐ dǎ diàn huà huò zhě liú yán.|You can call or leave a message.
+快 一点，不然 要 迟到 了。|kuài yì diǎn, bù rán yào chí dào le.|Hurry up, or we will be late.
+早点 睡觉，不然 明天 会 累。|zǎo diǎn shuì jiào, bù rán míng tiān huì lèi.|Go to bed a little earlier, otherwise you will be tired tomorrow.
+多 穿 一点，不然 会 生病。|duō chuān yì diǎn, bù rán huì shēng bìng.|Put on more clothes, or you will get sick.
+要 多 练习，不然 会 忘。|yào duō liàn xí, bù rán huì wàng.|You have to practice more, otherwise you will forget.
+带 伞 吧，不然 会 很 麻烦。|dài sǎn ba, bù rán huì hěn má fan.|Take an umbrella, otherwise it will be a lot of trouble.
+其实 我 不 喜欢 咖啡。|qí shí wǒ bù xǐ huan kā fēi.|Actually I don't like coffee.
+其实 他 是 老师，不 是 学生。|qí shí tā shì lǎo shī, bú shì xué shēng.|Actually he is a teacher, not a student.
+这 件 事情 其实 很 简单。|zhè jiàn shì qing qí shí hěn jiǎn dān.|This matter is actually simple.
+其实 去 超市 的 过程 就是 学习 的 机会。|qí shí qù chāo shì de guò chéng jiù shì xué xí de jī huì.|Actually going to the supermarket is a chance to learn.
+先 听 对话，然后 念 句子。|xiān tīng duì huà, rán hòu niàn jù zi.|Listen to the dialogue first, then read the sentences aloud.
+他 回家，然后 收拾 房间。|tā huí jiā, rán hòu shōu shi fáng jiān.|He goes home and then tidies his room.
+只要 有 时间，我 就 来。|zhǐ yào yǒu shí jiān, wǒ jiù lái.|As long as I have time, I will come.
+只要 你 喜欢 就 好。|zhǐ yào nǐ xǐ huan jiù hǎo.|As long as you like it, it's fine.
+只要 五 块 钱！|zhǐ yào wǔ kuài qián!|Only five yuan!
+只要 不 下雨，我们 就 去 公园。|zhǐ yào bú xià yǔ, wǒ men jiù qù gōng yuán.|As long as it doesn't rain, we will go to the park.
+只要 记住 重点，就 够 了。|zhǐ yào jì zhù zhòng diǎn, jiù gòu le.|As long as you remember the key points, that's enough.
+只要 坚持，就 会 成功。|zhǐ yào jiān chí, jiù huì chéng gōng.|As long as you keep going, you will succeed.
+他 不仅 会 说 中文，也 会 写 汉字。|tā bù jǐn huì shuō zhōng wén, yě huì xiě hàn zì.|He can not only speak Chinese but also write characters.
+这里 不仅 便宜，也 很 方便。|zhè lǐ bù jǐn pián yi, yě hěn fāng biàn.|It is not only cheap here but also convenient.
+她 不仅 漂亮，也 很 勇敢。|tā bù jǐn piào liang, yě hěn yǒng gǎn.|She is not only pretty but also brave.
+我 不仅 喜欢 听，也 喜欢 说。|wǒ bù jǐn xǐ huan tīng, yě xǐ huan shuō.|I like not only to listen but also to speak.
+不仅 我 去，他 也 去。|bù jǐn wǒ qù, tā yě qù.|Not only am I going, he is going too.
+没错，我 是 中国人。|méi cuò, wǒ shì zhōng guó rén.|That's right, I am Chinese.
+没错，就是 这样！|méi cuò, jiù shì zhè yàng!|That's right, just like this!
+没错，他 就是 我们 的 老师。|méi cuò, tā jiù shì wǒ men de lǎo shī.|That's right, he is our teacher.
+你 说 得 没错。|nǐ shuō de méi cuò.|What you say is right.
+没错，这里 的 菜 很 好吃。|méi cuò, zhè lǐ de cài hěn hǎo chī.|That's right, the food here is delicious.
+没错，今天 是 星期六。|méi cuò, jīn tiān shì xīng qī liù.|That's right, today is Saturday.
+我们 一步一步 学习 中文。|wǒ men yí bù yí bù xué xí zhōng wén.|We learn Chinese step by step.
+他 一步一步 走 到 了 山 上。|tā yí bù yí bù zǒu dào le shān shàng.|He walked up the mountain step by step.
+学 做饭 要 一步一步 来。|xué zuò fàn yào yí bù yí bù lái.|You have to learn to cook step by step.
+生活 一步一步 好 起来 了。|shēng huó yí bù yí bù hǎo qǐ lai le.|Life got better step by step.
+走路 上班 又 省钱 又 健康，一举两得。|zǒu lù shàng bān yòu shěng qián yòu jiàn kāng, yì jǔ liǎng dé.|Walking to work saves money and is healthy, two birds with one stone.
+看 电影 学 中文，真是 一举两得。|kàn diàn yǐng xué zhōng wén, zhēn shi yì jǔ liǎng dé.|Learning Chinese by watching movies really kills two birds with one stone.
+一边 工作 一边 学习，一举两得。|yì biān gōng zuò yì biān xué xí, yì jǔ liǎng dé.|Working while learning kills two birds with one stone.
+带 袋子 又 环保 又 省钱，一举两得。|dài dài zi yòu huán bǎo yòu shěng qián, yì jǔ liǎng dé.|Bringing a bag is green and saves money, two birds with one stone.
+听 节目 可以 放松，也 可以 学习，一举两得。|tīng jié mù kě yǐ fàng sōng, yě kě yǐ xué xí, yì jǔ liǎng dé.|A show lets you relax and learn, two birds with one stone.
+这个 方法 一举两得。|zhè ge fāng fǎ yì jǔ liǎng dé.|This method kills two birds with one stone.
+跟 朋友 做饭 又 有趣 又 便宜，一举两得。|gēn péng you zuò fàn yòu yǒu qù yòu pián yi, yì jǔ liǎng dé.|Cooking with friends is fun and cheap, two birds with one stone.
+去 外国 旅游，学 语言，一举两得。|qù wài guó lǚ yóu, xué yǔ yán, yì jǔ liǎng dé.|Traveling abroad and learning the language kills two birds with one stone.
+请 排队，收银台 在 那边。|qǐng pái duì, shōu yín tái zài nà biān.|Please line up, the checkout is over there.
+推 门 的 时候 慢 一点。|tuī mén de shí hou màn yì diǎn.|Push the door slowly.
+这个 门 太 重，孩子 推 不 开。|zhè ge mén tài zhòng, hái zi tuī bù kāi.|This door is too heavy, the child can't push it open.
+篮子 满 了，换 购物车 吧。|lán zi mǎn le, huàn gòu wù chē ba.|The basket is full, let's switch to a cart.
+房间 里 人 已经 满 了。|fáng jiān lǐ rén yǐ jīng mǎn le.|The room is already full of people.
+袋子 太 满，要 分开 装。|dài zi tài mǎn, yào fēn kāi zhuāng.|The bag is too full, pack the things separately.
+小米 八 块 钱 一 斤。|xiǎo mǐ bā kuài qián yì jīn.|Millet is eight yuan a jin.
+小米 要 煮 多 久？|xiǎo mǐ yào zhǔ duō jiǔ?|How long does millet have to cook?
+别 浪费 纸。|bié làng fèi zhǐ.|Don't waste paper.
+工作 太 多，生活 就 不 平衡。|gōng zuò tài duō, shēng huó jiù bù píng héng.|With too much work, life is out of balance.
+等 我 几 秒。|děng wǒ jǐ miǎo.|Wait a few seconds for me.
+我 不 理解 他 的 话。|wǒ bù lǐ jiě tā de huà.|I don't understand his words.
+我 一步一步 告诉 你 怎么 做。|wǒ yí bù yí bù gào su nǐ zěn me zuò.|I will tell you step by step how to do it.
 `;
