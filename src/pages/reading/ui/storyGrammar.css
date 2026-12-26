@@ -205,3 +205,63 @@
   font-size: 1.0625rem;
   line-height: 1.45;
 }
+
+/* On a phone the texts of a rule are larger and stand further apart, to read at arm's length. */
+@media (width < 760px) {
+  .story-rule {
+    gap: 14px;
+    padding: calc(var(--story-pad) + 2px);
+  }
+
+  .story-rule > header p {
+    font-size: 1rem;
+  }
+
+  .story-rule h1 {
+    font-size: clamp(23px, 6vw, 28px);
+  }
+
+  .story-rule h2 {
+    font-size: clamp(20px, 5.2vw, 22px);
+  }
+
+  .story-rule > p,
+  .rule-example-en {
+    font-size: 1.1875rem;
+  }
+
+  .story-rule > .story-rule-pattern {
+    padding: 10px 16px;
+  }
+
+  .story-rule section > header {
+    gap: 10px 18px;
+    margin-block: 8px 12px;
+  }
+
+  .story-rule li {
+    padding-block: 12px;
+  }
+
+  .rule-example {
+    font-size: clamp(26px, 6.8vw, 32px);
+  }
+
+  .rule-example rt {
+    font-size: max(14px, 0.48em);
+  }
+
+  /* The ways to the previous and the next rule */
+  .story-rule + .grammar-tiles {
+    gap: 12px;
+  }
+
+  .story-rule + .grammar-tiles .grammar-tile {
+    padding: 12px 16px;
+    font-size: 1.0625rem;
+  }
+
+  .story-rule + .grammar-tiles small {
+    font-size: 0.9375rem;
+  }
+}
