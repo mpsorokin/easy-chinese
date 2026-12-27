@@ -3232,4 +3232,791 @@ export const storySentences = `
 等 我 几 秒。|děng wǒ jǐ miǎo.|Wait a few seconds for me.
 我 不 理解 他 的 话。|wǒ bù lǐ jiě tā de huà.|I don't understand his words.
 我 一步一步 告诉 你 怎么 做。|wǒ yí bù yí bù gào su nǐ zěn me zuò.|I will tell you step by step how to do it.
+我们 一起 搬 家具 吧。|wǒ men yì qǐ bān jiā jù ba.|Let us move the furniture together.
+他 帮 我 搬 桌子。|tā bāng wǒ bān zhuō zi.|He is helping me carry the table.
+上个月 我 搬 到 了 这个 小区。|shàng ge yuè wǒ bān dào le zhè ge xiǎo qū.|Last month I moved to this residential complex.
+你 为什么 想 搬？|nǐ wèi shén me xiǎng bān?|Why do you want to move?
+这个 冰箱 很 重，一个 人 不能 搬。|zhè ge bīng xiāng hěn zhòng, yí ge rén bù néng bān.|This fridge is heavy, one person cannot carry it.
+旧 家具 不用 搬。|jiù jiā jù bú yòng bān.|There is no need to move the old furniture.
+房租 太 贵，我 想 搬 到 别的 小区。|fáng zū tài guì, wǒ xiǎng bān dào bié de xiǎo qū.|The rent is too high, I want to move to another complex.
+请 把 椅子 搬 到 阳台 上。|qǐng bǎ yǐ zi bān dào yáng tái shang.|Please carry the chair to the balcony.
+小区 里 有 一 家 药店。|xiǎo qū lǐ yǒu yì jiā yào diàn.|There is a pharmacy in the complex.
+这个 小区 的 房租 很 贵。|zhè ge xiǎo qū de fáng zū hěn guì.|The rent in this complex is high.
+小区 门口 有 银行。|xiǎo qū mén kǒu yǒu yín háng.|There is a bank at the entrance of the complex.
+我们 小区 很 安静。|wǒ men xiǎo qū hěn ān jìng.|Our complex is very quiet.
+小区 里 有 很多 树。|xiǎo qū lǐ yǒu hěn duō shù.|There are many trees in the complex.
+小区 里 可以 停车 吗？|xiǎo qū lǐ kě yǐ tíng chē ma?|Can I park inside the complex?
+阳台 上 有 很多 花。|yáng tái shang yǒu hěn duō huā.|There are many flowers on the balcony.
+早上 阳台 上 的 阳光 很 好。|zǎo shang yáng tái shang de yáng guāng hěn hǎo.|The sunshine on the balcony is lovely in the morning.
+我 喜欢 在 阳台 上 喝 咖啡。|wǒ xǐ huan zài yáng tái shang hē kā fēi.|I like drinking coffee on the balcony.
+小猫 在 阳台 上 睡觉。|xiǎo māo zài yáng tái shang shuì jiào.|The kitten is sleeping on the balcony.
+这个 房间 没有 阳台。|zhè ge fáng jiān méi yǒu yáng tái.|This room has no balcony.
+阳台 不 大，但是 很 舒服。|yáng tái bú dà, dàn shì hěn shū fu.|The balcony is not big, but it is comfortable.
+她 在 阳台 上 看 书。|tā zài yáng tái shang kàn shū.|She is reading on the balcony.
+今天 的 阳光 很 舒服。|jīn tiān de yáng guāng hěn shū fu.|The sunshine feels nice today.
+我 的 房间 里 没有 阳光。|wǒ de fáng jiān lǐ méi yǒu yáng guāng.|There is no sunlight in my room.
+花 需要 阳光 和 水。|huā xū yào yáng guāng hé shuǐ.|Flowers need sunlight and water.
+小猫 喜欢 阳光。|xiǎo māo xǐ huan yáng guāng.|The kitten likes sunshine.
+房间 里 有 很多 阳光。|fáng jiān lǐ yǒu hěn duō yáng guāng.|There is a lot of sunlight in the room.
+冬天 的 阳光 很 暖和。|dōng tiān de yáng guāng hěn nuǎn huo.|The winter sunshine is warm.
+我们 坐 在 阳光 下 聊天。|wǒ men zuò zài yáng guāng xià liáo tiān.|We sit in the sunshine and chat.
+每 个 月 的 房租 是 多少？|měi gè yuè de fáng zū shì duō shao?|How much is the rent each month?
+房租 不 贵，房间 也 很 大。|fáng zū bú guì, fáng jiān yě hěn dà.|The rent is not high, and the room is big too.
+北京 的 房租 比 这里 贵。|běi jīng de fáng zū bǐ zhè lǐ guì.|The rent in Beijing is higher than here.
+你 觉得 这里 的 房租 贵 吗？|nǐ jué de zhè lǐ de fáng zū guì ma?|Do you think the rent here is high?
+我 和 朋友 一起 付 房租。|wǒ hé péng you yì qǐ fù fáng zū.|My friend and I pay the rent together.
+这个 月 的 房租 我 已经 付 了。|zhè ge yuè de fáng zū wǒ yǐ jīng fù le.|I have already paid this month's rent.
+这些 家具 都 是 新 的。|zhè xiē jiā jù dōu shì xīn de.|All this furniture is new.
+我 想 买 一些 家具。|wǒ xiǎng mǎi yì xiē jiā jù.|I want to buy some furniture.
+房间 里 没有 家具。|fáng jiān lǐ méi yǒu jiā jù.|There is no furniture in the room.
+这 家 商店 的 家具 很 贵。|zhè jiā shāng diàn de jiā jù hěn guì.|The furniture in this shop is expensive.
+网上 的 家具 比较 便宜。|wǎng shang de jiā jù bǐ jiào pián yi.|Furniture is cheaper online.
+妈妈 喜欢 旧 家具。|mā ma xǐ huan jiù jiā jù.|Mom likes old furniture.
+药店 在 银行 旁边。|yào diàn zài yín háng páng biān.|The pharmacy is next to the bank.
+请问，附近 有 药店 吗？|qǐng wèn, fù jìn yǒu yào diàn ma?|Excuse me, is there a pharmacy nearby?
+我 感冒 了，要 去 药店。|wǒ gǎn mào le, yào qù yào diàn.|I have a cold and need to go to the pharmacy.
+药店 几 点 下班？|yào diàn jǐ diǎn xià bān?|What time does the pharmacy close?
+她 在 药店 工作。|tā zài yào diàn gōng zuò.|She works at a pharmacy.
+药店 就 在 楼下，很 方便。|yào diàn jiù zài lóu xià, hěn fāng biàn.|The pharmacy is right downstairs, very convenient.
+我 要 去 银行 取 钱。|wǒ yào qù yín háng qǔ qián.|I need to go to the bank to take out money.
+银行 五 点 下班。|yín háng wǔ diǎn xià bān.|The bank closes at five.
+他 爸爸 在 银行 工作。|tā bà ba zài yín háng gōng zuò.|His dad works at a bank.
+星期天 银行 不 上班。|xīng qī tiān yín háng bú shàng bān.|The bank is closed on Sunday.
+他 笑 着 跟 我 打招呼。|tā xiào zhe gēn wǒ dǎ zhāo hu.|He greets me with a smile.
+我 每天 都 跟 邻居 打招呼。|wǒ měi tiān dōu gēn lín jū dǎ zhāo hu.|I say hello to my neighbors every day.
+她 没 跟 我 打招呼，我 有点儿 难过。|tā méi gēn wǒ dǎ zhāo hu, wǒ yǒu diǎn ér nán guò.|She did not say hello to me, and I am a little sad.
+看见 老师 要 打招呼。|kàn jiàn lǎo shī yào dǎ zhāo hu.|When you see a teacher, say hello.
+小狗 也 来 跟 我 打招呼。|xiǎo gǒu yě lái gēn wǒ dǎ zhāo hu.|The little dog also comes to greet me.
+你 认识 他 吗？他 在 跟 你 打招呼。|nǐ rèn shi tā ma? tā zài gēn nǐ dǎ zhāo hu.|Do you know him? He is greeting you.
+我 不 认识 他，但是 我们 经常 打招呼。|wǒ bú rèn shi tā, dàn shì wǒ men jīng cháng dǎ zhāo hu.|I do not know him, but we often say hello.
+她 在 门口 跟 大家 打招呼。|tā zài mén kǒu gēn dà jiā dǎ zhāo hu.|She is greeting everyone at the door.
+我 的 手机 掉 在 地上 了。|wǒ de shǒu jī diào zài dì shang le.|My phone fell on the floor.
+小心，杯子 别 掉 了。|xiǎo xīn, bēi zi bié diào le.|Careful, do not drop the cup.
+钥匙 掉 了，你 看见 了 吗？|yào shi diào le, nǐ kàn jiàn le ma?|I dropped my keys, have you seen them?
+眼镜 掉 在 地上，坏 了。|yǎn jìng diào zài dì shang, huài le.|The glasses fell on the floor and broke.
+你 的 东西 掉 了！|nǐ de dōng xi diào le!|You dropped something!
+钱包 掉 在 出租车 里 了。|qián bāo diào zài chū zū chē lǐ le.|I dropped my wallet in the taxi.
+有 手机壳，手机 掉 了 也 没关系。|yǒu shǒu jī ké, shǒu jī diào le yě méi guān xi.|With a phone case, it is fine if the phone falls.
+我 的 手机 不能 开机。|wǒ de shǒu jī bù néng kāi jī.|My phone does not turn on.
+没有 电池 就 不能 开机。|méi yǒu diàn chí jiù bù néng kāi jī.|It cannot turn on without a battery.
+充电 以后 再 开机。|chōng diàn yǐ hòu zài kāi jī.|Turn it on after charging.
+这个 电脑 开机 很 慢。|zhè ge diàn nǎo kāi jī hěn màn.|This computer is slow to start.
+飞机 上 不能 开机 吗？|fēi jī shang bù néng kāi jī ma?|Can I not turn on my phone on the plane?
+你 的 手机 开机 了 吗？|nǐ de shǒu jī kāi jī le ma?|Is your phone on?
+换 了 电池，手机 就 能 开机 了。|huàn le diàn chí, shǒu jī jiù néng kāi jī le.|With a new battery the phone can turn on again.
+下 飞机 以后，我 马上 开机。|xià fēi jī yǐ hòu, wǒ mǎ shàng kāi jī.|After getting off the plane, I turn on my phone at once.
+我 的 手机 要 充电 了。|wǒ de shǒu jī yào chōng diàn le.|My phone needs charging.
+这里 可以 充电 吗？|zhè lǐ kě yǐ chōng diàn ma?|Can I charge my phone here?
+手机 在 充电，等 一会儿 吧。|shǒu jī zài chōng diàn, děng yí huì ér ba.|The phone is charging, wait a little.
+睡觉 以前，我 给 手机 充电。|shuì jiào yǐ qián, wǒ gěi shǒu jī chōng diàn.|I charge my phone before going to sleep.
+这个 电池 充电 很 快。|zhè ge diàn chí chōng diàn hěn kuài.|This battery charges quickly.
+充电 要 一个 小时。|chōng diàn yào yí ge xiǎo shí.|Charging takes an hour.
+你 忘记 给 电脑 充电 了。|nǐ wàng jì gěi diàn nǎo chōng diàn le.|You forgot to charge the computer.
+这个 电池 坏 了。|zhè ge diàn chí huài le.|This battery is broken.
+手机 的 电池 多少 钱？|shǒu jī de diàn chí duō shao qián?|How much is a phone battery?
+我 想 买 两 个 电池。|wǒ xiǎng mǎi liǎng gè diàn chí.|I want to buy two batteries.
+旧 手机 的 电池 不 好。|jiù shǒu jī de diàn chí bù hǎo.|The battery of the old phone is not good.
+修 手机 的 人 说 要 换 电池。|xiū shǒu jī de rén shuō yào huàn diàn chí.|The person who repairs phones says the battery must be changed.
+我 哥哥 会 修 电脑。|wǒ gē ge huì xiū diàn nǎo.|My older brother can repair computers.
+你 能 修 我 的 手机 吗？|nǐ néng xiū wǒ de shǒu jī ma?|Can you repair my phone?
+这 辆 车 今天 能 修 好 吗？|zhè liàng chē jīn tiān néng xiū hǎo ma?|Can this car be repaired today?
+爸爸 在 修 椅子。|bà ba zài xiū yǐ zi.|Dad is repairing a chair.
+空调 坏 了，要 找 人 修。|kōng tiáo huài le, yào zhǎo rén xiū.|The air conditioner is broken, we need someone to repair it.
+修 车 太 贵 了。|xiū chē tài guì le.|Repairing the car is too expensive.
+他 把 门铃 修 好 了。|tā bǎ mén líng xiū hǎo le.|He repaired the doorbell.
+这 是 最新 的 手机。|zhè shì zuì xīn de shǒu jī.|This is the latest phone.
+你 看 了 最新 的 电影 吗？|nǐ kàn le zuì xīn de diàn yǐng ma?|Have you seen the latest movie?
+我 想 买 最新 的 电脑。|wǒ xiǎng mǎi zuì xīn de diàn nǎo.|I want to buy the latest computer.
+最新 的 手机 拍照 很 清楚。|zuì xīn de shǒu jī pāi zhào hěn qīng chu.|The latest phone takes clear photos.
+他 喜欢 听 最新 的 音乐。|tā xǐ huan tīng zuì xīn de yīn yuè.|He likes listening to the latest music.
+这 本 书 是 最新 的。|zhè běn shū shì zuì xīn de.|This book is the latest one.
+我 在 网上 看 最新 的 消息。|wǒ zài wǎng shang kàn zuì xīn de xiāo xi.|I read the latest news online.
+商店 里 有 最新 的 衣服。|shāng diàn lǐ yǒu zuì xīn de yī fu.|The shop has the latest clothes.
+我们 一起 拍照 吧！|wǒ men yì qǐ pāi zhào ba!|Let us take a photo together!
+这里 可以 拍照 吗？|zhè lǐ kě yǐ pāi zhào ma?|Can I take photos here?
+她 很 喜欢 拍照。|tā hěn xǐ huan pāi zhào.|She likes taking photos very much.
+你 能 帮 我 拍照 吗？|nǐ néng bāng wǒ pāi zhào ma?|Can you take a photo of me?
+我 在 湖边 拍照。|wǒ zài hú biān pāi zhào.|I am taking photos by the lake.
+图书馆 里 不能 拍照。|tú shū guǎn lǐ bù néng pāi zhào.|You cannot take photos in the library.
+他 用 手机 给 小狗 拍照。|tā yòng shǒu jī gěi xiǎo gǒu pāi zhào.|He takes a photo of the little dog with his phone.
+算了，我们 明天 再 去 吧。|suàn le, wǒ men míng tiān zài qù ba.|Never mind, let us go tomorrow.
+太 贵 了，算了。|tài guì le, suàn le.|Too expensive, forget it.
+算了，我 自己 做。|suàn le, wǒ zì jǐ zuò.|Never mind, I will do it myself.
+外面 下雨，算了，不 去 了。|wài mian xià yǔ, suàn le, bú qù le.|It is raining outside. Forget it, I am not going.
+算了，没关系。|suàn le, méi guān xi.|Never mind, it is all right.
+你 不 想 去 就 算了。|nǐ bù xiǎng qù jiù suàn le.|If you do not want to go, forget it.
+算了，别 等 他 了。|suàn le, bié děng tā le.|Forget it, do not wait for him.
+没有 冰淇淋？算了，喝 茶 吧。|méi yǒu bīng qí lín? suàn le, hē chá ba.|No ice cream? Never mind, let us have tea.
+停车 的 时候 要 小心。|tíng chē de shí hou yào xiǎo xīn.|Be careful when you park.
+小心，水 很 热！|xiǎo xīn, shuǐ hěn rè!|Careful, the water is hot!
+下雨 了，开车 要 小心。|xià yǔ le, kāi chē yào xiǎo xīn.|It is raining, be careful when you drive.
+搬 家具 的 时候 小心 一点。|bān jiā jù de shí hou xiǎo xīn yì diǎn.|Be careful when you move furniture.
+这个 手机壳 很 好看。|zhè ge shǒu jī ké hěn hǎo kàn.|This phone case looks nice.
+我 想 换 一个 手机壳。|wǒ xiǎng huàn yí ge shǒu jī ké.|I want to change my phone case.
+她 的 手机壳 是 黄色 的。|tā de shǒu jī ké shì huáng sè de.|Her phone case is yellow.
+手机壳 多少 钱？|shǒu jī ké duō shao qián?|How much is the phone case?
+我 在 网上 买 了 一个 手机壳。|wǒ zài wǎng shang mǎi le yí ge shǒu jī ké.|I bought a phone case online.
+你 喜欢 哪个 手机壳？|nǐ xǐ huan nǎ ge shǒu jī ké?|Which phone case do you like?
+朋友 送 我 一个 手机壳。|péng you sòng wǒ yí ge shǒu jī ké.|A friend gave me a phone case.
+请 给 我 看看 菜单。|qǐng gěi wǒ kàn kan cài dān.|Please show me the menu.
+菜单 上 有 宫保鸡丁 吗？|cài dān shang yǒu gōng bǎo jī dīng ma?|Is there kung pao chicken on the menu?
+我 不 认识 菜单 上 的 字。|wǒ bú rèn shi cài dān shang de zì.|I do not know the characters on the menu.
+你好，我 要 菜单。|nǐ hǎo, wǒ yào cài dān.|Hello, I would like the menu.
+这 家 饭馆 的 菜单 很 长。|zhè jiā fàn guǎn de cài dān hěn cháng.|This restaurant has a long menu.
+菜单 上 没有 照片。|cài dān shang méi yǒu zhào piàn.|There are no photos on the menu.
+这 是 我们 的 新 菜单。|zhè shì wǒ men de xīn cài dān.|This is our new menu.
+菜单 在 桌子 上。|cài dān zài zhuō zi shang.|The menu is on the table.
+我 最 喜欢 吃 宫保鸡丁。|wǒ zuì xǐ huan chī gōng bǎo jī dīng.|Kung pao chicken is my favorite dish.
+宫保鸡丁 有点儿 辣。|gōng bǎo jī dīng yǒu diǎn ér là.|Kung pao chicken is a little spicy.
+妈妈 会 做 宫保鸡丁。|mā ma huì zuò gōng bǎo jī dīng.|Mom can cook kung pao chicken.
+我们 点 了 宫保鸡丁 和 酸辣汤。|wǒ men diǎn le gōng bǎo jī dīng hé suān là tāng.|We ordered kung pao chicken and hot and sour soup.
+我 要 一 份 宫保鸡丁。|wǒ yào yí fèn gōng bǎo jī dīng.|I would like a kung pao chicken.
+这 家 店 的 宫保鸡丁 很 有名。|zhè jiā diàn de gōng bǎo jī dīng hěn yǒu míng.|The kung pao chicken of this place is famous.
+你 喜欢 宫保鸡丁 吗？|nǐ xǐ huan gōng bǎo jī dīng ma?|Do you like kung pao chicken?
+酸辣汤 很 好喝。|suān là tāng hěn hǎo hē.|Hot and sour soup is tasty.
+我 要 一 碗 酸辣汤。|wǒ yào yì wǎn suān là tāng.|I would like a bowl of hot and sour soup.
+这个 酸辣汤 太 酸 了。|zhè ge suān là tāng tài suān le.|This hot and sour soup is too sour.
+冬天 喝 酸辣汤 很 舒服。|dōng tiān hē suān là tāng hěn shū fu.|Hot and sour soup feels good in winter.
+今天 的 酸辣汤 不 辣。|jīn tiān de suān là tāng bú là.|The hot and sour soup is not spicy today.
+他 不 喜欢 酸辣汤。|tā bù xǐ huan suān là tāng.|He does not like hot and sour soup.
+酸辣汤 多少 钱 一 碗？|suān là tāng duō shao qián yì wǎn?|How much is a bowl of hot and sour soup?
+我 肚子 疼。|wǒ dù zi téng.|My stomach hurts.
+我 的 肚子 饿 了。|wǒ de dù zi è le.|My stomach is empty.
+你 肚子 饿 吗？|nǐ dù zi è ma?|Are you hungry?
+吃 太 多 冰淇淋，肚子 会 疼。|chī tài duō bīng qí lín, dù zi huì téng.|If you eat too much ice cream, your stomach will hurt.
+小猫 的 肚子 很 大。|xiǎo māo de dù zi hěn dà.|The kitten has a big belly.
+肚子 疼 就 去 药店 吧。|dù zi téng jiù qù yào diàn ba.|If your stomach hurts, go to the pharmacy.
+孩子 的 肚子 不 舒服。|hái zi de dù zi bù shū fu.|The child has an upset stomach.
+我 肚子 饿，我们 去 吃饭 吧。|wǒ dù zi è, wǒ men qù chī fàn ba.|I am hungry, let us go and eat.
+门铃 响 了，是 谁？|mén líng xiǎng le, shì shéi?|The doorbell rang. Who is it?
+门铃 响 了 三 次。|mén líng xiǎng le sān cì.|The doorbell rang three times.
+你 的 手机 在 响。|nǐ de shǒu jī zài xiǎng.|Your phone is ringing.
+闹钟 响 了，我 还 不 想 起床。|nào zhōng xiǎng le, wǒ hái bù xiǎng qǐ chuáng.|The alarm rang, but I do not want to get up yet.
+外卖员 已经 到 楼下 了。|wài mài yuán yǐ jīng dào lóu xià le.|The courier is already downstairs.
+外卖员 在 门口 等 你。|wài mài yuán zài mén kǒu děng nǐ.|The courier is waiting for you at the door.
+外卖员 的 工作 很 辛苦。|wài mài yuán de gōng zuò hěn xīn kǔ.|A courier's work is hard.
+外卖员 给 我 打电话 了。|wài mài yuán gěi wǒ dǎ diàn huà le.|The courier called me.
+我 哥哥 是 外卖员。|wǒ gē ge shì wài mài yuán.|My older brother is a food courier.
+下雨 的 时候，外卖员 很 辛苦。|xià yǔ de shí hou, wài mài yuán hěn xīn kǔ.|Couriers have a hard time when it rains.
+外卖员 在 找 我们 的 小区。|wài mài yuán zài zhǎo wǒ men de xiǎo qū.|The courier is looking for our complex.
+那个 外卖员 很 热情。|nà ge wài mài yuán hěn rè qíng.|That courier is very friendly.
+门铃 坏 了。|mén líng huài le.|The doorbell is broken.
+外面 有 人 按 门铃。|wài mian yǒu rén àn mén líng.|Someone outside is ringing the doorbell.
+请 按 门铃。|qǐng àn mén líng.|Please ring the doorbell.
+这个 门铃 的 声音 很 大。|zhè ge mén líng de shēng yīn hěn dà.|This doorbell is loud.
+一个 新 门铃 多少 钱？|yí ge xīn mén líng duō shao qián?|How much is a new doorbell?
+你 辛苦 了！|nǐ xīn kǔ le!|Thank you for your hard work!
+妈妈 每天 都 很 辛苦。|mā ma měi tiān dōu hěn xīn kǔ.|Mom works hard every day.
+大家 辛苦 了，休息 一下 吧。|dà jiā xīn kǔ le, xiū xi yí xià ba.|You have all worked hard, take a rest.
+他 工作 很 辛苦，但是 很 开心。|tā gōng zuò hěn xīn kǔ, dàn shì hěn kāi xīn.|His work is hard, but he is happy.
+老师 的 工作 也 很 辛苦。|lǎo shī de gōng zuò yě hěn xīn kǔ.|A teacher's work is hard too.
+搬家 很 辛苦。|bān jiā hěn xīn kǔ.|Moving house is hard work.
+这个 盒子 里 有 什么？|zhè ge hé zi lǐ yǒu shén me?|What is in this box?
+盒子 里 是 蛋糕。|hé zi lǐ shì dàn gāo.|There is a cake in the box.
+请 打开 盒子。|qǐng dǎ kāi hé zi.|Please open the box.
+这个 盒子 太 小 了。|zhè ge hé zi tài xiǎo le.|This box is too small.
+我 把 照片 放 在 盒子 里。|wǒ bǎ zhào piàn fàng zài hé zi lǐ.|I put the photos in the box.
+这个 菜 太 油 了。|zhè ge cài tài yóu le.|This dish is too oily.
+我 不 喜欢 吃 油 的 东西。|wǒ bù xǐ huan chī yóu de dōng xi.|I do not like eating oily things.
+做 菜 的 时候 少 放 油。|zuò cài de shí hou shǎo fàng yóu.|Use less oil when you cook.
+家 里 没有 油 了。|jiā lǐ méi yǒu yóu le.|There is no oil left at home.
+饭馆 的 菜 比较 油。|fàn guǎn de cài bǐ jiào yóu.|Restaurant food is rather oily.
+锅 里 的 油 很 热，小心！|guō lǐ de yóu hěn rè, xiǎo xīn!|The oil in the pan is hot, be careful!
+去 超市 买 一 瓶 油。|qù chāo shì mǎi yì píng yóu.|Go to the supermarket and buy a bottle of oil.
+这个 汤 一点儿 也 不 油。|zhè ge tāng yì diǎn ér yě bù yóu.|This soup is not oily at all.
+我 不 喜欢 洗碗。|wǒ bù xǐ huan xǐ wǎn.|I do not like washing the dishes.
+今天 谁 洗碗？|jīn tiān shéi xǐ wǎn?|Who is washing the dishes today?
+爸爸 做饭，我 洗碗。|bà ba zuò fàn, wǒ xǐ wǎn.|Dad cooks and I wash the dishes.
+吃饭 以后，他 去 洗碗。|chī fàn yǐ hòu, tā qù xǐ wǎn.|After the meal he goes to wash the dishes.
+我 一边 洗碗 一边 听 音乐。|wǒ yì biān xǐ wǎn yì biān tīng yīn yuè.|I listen to music while washing the dishes.
+哥哥 在 厨房 里 洗碗。|gē ge zài chú fáng lǐ xǐ wǎn.|My older brother is washing the dishes in the kitchen.
+点 外卖 就 不用 洗碗 了。|diǎn wài mài jiù bú yòng xǐ wǎn le.|If we order food, we do not have to wash the dishes.
+你 洗碗 了 吗？|nǐ xǐ wǎn le ma?|Have you washed the dishes?
+我 觉得 很 幸福。|wǒ jué de hěn xìng fú.|I feel very happy.
+他们 的 生活 很 幸福。|tā men de shēng huó hěn xìng fú.|They have a happy life.
+跟 家人 在 一起 很 幸福。|gēn jiā rén zài yì qǐ hěn xìng fú.|Being with my family makes me happy.
+祝 你们 幸福！|zhù nǐ men xìng fú!|I wish you happiness!
+什么 是 幸福？|shén me shì xìng fú?|What is happiness?
+有 你 这个 朋友，我 很 幸福。|yǒu nǐ zhè ge péng you, wǒ hěn xìng fú.|I am happy to have a friend like you.
+她 笑 得 很 幸福。|tā xiào de hěn xìng fú.|She has a happy smile.
+有 工作，有 朋友，我 很 幸福。|yǒu gōng zuò, yǒu péng you, wǒ hěn xìng fú.|I have a job and friends, and I am happy.
+你 一定 要 来！|nǐ yí dìng yào lái!|You must come!
+我 明天 一定 早起。|wǒ míng tiān yí dìng zǎo qǐ.|I will definitely get up early tomorrow.
+他 一定 在 家。|tā yí dìng zài jiā.|He must be at home.
+你 几 点 醒 的？|nǐ jǐ diǎn xǐng de?|What time did you wake up?
+孩子 还 没 醒。|hái zi hái méi xǐng.|The child is not awake yet.
+我 早上 六 点 就 醒 了。|wǒ zǎo shang liù diǎn jiù xǐng le.|I was already awake at six in the morning.
+别 说话，他 会 醒 的。|bié shuō huà, tā huì xǐng de.|Do not talk, he will wake up.
+小狗 醒 了，想 出去 玩儿。|xiǎo gǒu xǐng le, xiǎng chū qu wán ér.|The little dog is awake and wants to go out and play.
+昨天 半夜 我 醒 了 两 次。|zuó tiān bàn yè wǒ xǐng le liǎng cì.|I woke up twice last night.
+妈妈 醒 了 以后 喝 茶。|mā ma xǐng le yǐ hòu hē chá.|Mom drinks tea after she wakes up.
+闹钟 响 了，可是 他 没 醒。|nào zhōng xiǎng le, kě shì tā méi xǐng.|The alarm rang, but he did not wake up.
+她 会 跳舞。|tā huì tiào wǔ.|She can dance.
+我 不 会 跳舞。|wǒ bú huì tiào wǔ.|I cannot dance.
+他们 在 公园 里 跳舞。|tā men zài gōng yuán lǐ tiào wǔ.|They are dancing in the park.
+你 想 跟 我 跳舞 吗？|nǐ xiǎng gēn wǒ tiào wǔ ma?|Do you want to dance with me?
+她 一边 唱歌 一边 跳舞。|tā yì biān chàng gē yì biān tiào wǔ.|She sings and dances at the same time.
+妹妹 喜欢 跳舞。|mèi mei xǐ huan tiào wǔ.|My younger sister likes dancing.
+晚上 有 很多 人 在 外面 跳舞。|wǎn shang yǒu hěn duō rén zài wài mian tiào wǔ.|In the evening many people dance outside.
+我 想 学 跳舞。|wǒ xiǎng xué tiào wǔ.|I want to learn to dance.
+我们 去 放 风筝 吧。|wǒ men qù fàng fēng zheng ba.|Let us go and fly a kite.
+这个 风筝 是 黄色 的。|zhè ge fēng zheng shì huáng sè de.|This kite is yellow.
+孩子 在 公园 放 风筝。|hái zi zài gōng yuán fàng fēng zheng.|The child is flying a kite in the park.
+你 会 做 风筝 吗？|nǐ huì zuò fēng zheng ma?|Can you make a kite?
+今天 天气 好，可以 放 风筝。|jīn tiān tiān qì hǎo, kě yǐ fàng fēng zheng.|The weather is good today, we can fly a kite.
+爸爸 给 我 买 了 一个 风筝。|bà ba gěi wǒ mǎi le yí ge fēng zheng.|Dad bought me a kite.
+他 的 风筝 掉 在 树 上 了。|tā de fēng zheng diào zài shù shang le.|His kite fell onto a tree.
+湖边 有 人 放 风筝。|hú biān yǒu rén fàng fēng zheng.|Someone is flying a kite by the lake.
+我们 在 湖边 散步。|wǒ men zài hú biān sàn bù.|We are taking a walk by the lake.
+湖边 有 很多 鸭子。|hú biān yǒu hěn duō yā zi.|There are many ducks by the lake.
+他 住 在 湖边。|tā zhù zài hú biān.|He lives by the lake.
+湖边 的 咖啡店 很 安静。|hú biān de kā fēi diàn hěn ān jìng.|The coffee shop by the lake is quiet.
+早上 湖边 人 不 多。|zǎo shang hú biān rén bù duō.|There are not many people by the lake in the morning.
+湖边 的 风景 很 漂亮。|hú biān de fēng jǐng hěn piào liang.|The scenery by the lake is beautiful.
+鸭子 会 游泳。|yā zi huì yóu yǒng.|Ducks can swim.
+你 看，那 只 鸭子 很 可爱！|nǐ kàn, nà zhī yā zi hěn kě ài!|Look, that duck is cute!
+两 只 鸭子 在 水 里。|liǎng zhī yā zi zài shuǐ lǐ.|Two ducks are in the water.
+小狗 害怕 鸭子。|xiǎo gǒu hài pà yā zi.|The little dog is afraid of ducks.
+孩子 在 看 鸭子。|hái zi zài kàn yā zi.|The child is looking at the ducks.
+鸭子 喜欢 吃 面包。|yā zi xǐ huan chī miàn bāo.|Ducks like eating bread.
+公园 里 有 几 只 鸭子？|gōng yuán lǐ yǒu jǐ zhī yā zi?|How many ducks are there in the park?
+好久不见，你 好 吗？|hǎo jiǔ bú jiàn, nǐ hǎo ma?|Long time no see, how are you?
+好久不见！你 最近 忙 吗？|hǎo jiǔ bú jiàn! nǐ zuì jìn máng ma?|Long time no see! Have you been busy lately?
+好久不见，我们 去 喝 咖啡 吧。|hǎo jiǔ bú jiàn, wǒ men qù hē kā fēi ba.|Long time no see, let us go for a coffee.
+好久不见！你 还 住 在 这里 吗？|hǎo jiǔ bú jiàn! nǐ hái zhù zài zhè lǐ ma?|Long time no see! Do you still live here?
+老师，好久不见！|lǎo shī, hǎo jiǔ bú jiàn!|Teacher, long time no see!
+好久不见，你 的 孩子 几 岁 了？|hǎo jiǔ bú jiàn, nǐ de hái zi jǐ suì le?|Long time no see, how old is your child now?
+我们 好久不见 了。|wǒ men hǎo jiǔ bú jiàn le.|We have not seen each other for a long time.
+好久不见，你 越来越 漂亮 了。|hǎo jiǔ bú jiàn, nǐ yuè lái yuè piào liang le.|Long time no see, you look prettier and prettier.
+我们 去 公园 划船 吧。|wǒ men qù gōng yuán huá chuán ba.|Let us go boating in the park.
+我 不 会 划船。|wǒ bú huì huá chuán.|I cannot row a boat.
+划船 很 有意思。|huá chuán hěn yǒu yì si.|Boating is fun.
+湖边 可以 划船。|hú biān kě yǐ huá chuán.|You can go boating at the lake.
+划船 有点儿 累。|huá chuán yǒu diǎn ér lèi.|Rowing is a little tiring.
+昨天 我 跟 朋友 去 划船 了。|zuó tiān wǒ gēn péng you qù huá chuán le.|Yesterday I went boating with a friend.
+下雨 的 时候 不能 划船。|xià yǔ de shí hou bù néng huá chuán.|You cannot go boating when it rains.
+他 教 我 划船。|tā jiāo wǒ huá chuán.|He teaches me to row a boat.
+别 害怕，它 是 一 只 小狗。|bié hài pà, tā shì yì zhī xiǎo gǒu.|Do not be afraid, it is a little dog.
+我 一个 人 在 家，有点儿 害怕。|wǒ yí ge rén zài jiā, yǒu diǎn ér hài pà.|I am home alone and a little scared.
+你 害怕 坐 飞机 吗？|nǐ hài pà zuò fēi jī ma?|Are you afraid of flying?
+我 想 吃 冰淇淋。|wǒ xiǎng chī bīng qí lín.|I want to eat ice cream.
+这个 冰淇淋 很 甜。|zhè ge bīng qí lín hěn tián.|This ice cream is sweet.
+天气 很 热，我们 去 买 冰淇淋 吧。|tiān qì hěn rè, wǒ men qù mǎi bīng qí lín ba.|It is hot, let us go and buy ice cream.
+孩子 都 喜欢 冰淇淋。|hái zi dōu xǐ huan bīng qí lín.|All children like ice cream.
+冬天 你 也 吃 冰淇淋 吗？|dōng tiān nǐ yě chī bīng qí lín ma?|Do you eat ice cream in winter too?
+冰箱 里 有 冰淇淋。|bīng xiāng lǐ yǒu bīng qí lín.|There is ice cream in the fridge.
+原来 你 是 老师！|yuán lái nǐ shì lǎo shī!|So you are a teacher!
+原来 他 不 会 说 汉语。|yuán lái tā bú huì shuō hàn yǔ.|It turns out that he cannot speak Chinese.
+门铃 没 响，原来 它 坏 了。|mén líng méi xiǎng, yuán lái tā huài le.|The doorbell did not ring; it turns out that it is broken.
+原来 你 在 这里！|yuán lái nǐ zài zhè lǐ!|So here you are!
+原来 今天 是 星期天，不用 上班。|yuán lái jīn tiān shì xīng qī tiān, bú yòng shàng bān.|It turns out that today is Sunday, no need to go to work.
+原来 这 是 你 的 小狗。|yuán lái zhè shì nǐ de xiǎo gǒu.|So this is your little dog.
+原来 手机 在 我 的 包 里。|yuán lái shǒu jī zài wǒ de bāo lǐ.|It turns out that the phone is in my bag.
+原来 我们 住 在 一个 小区。|yuán lái wǒ men zhù zài yí ge xiǎo qū.|It turns out that we live in the same complex.
+我们 是 同学，后来 一起 工作。|wǒ men shì tóng xué, hòu lái yì qǐ gōng zuò.|We were classmates and later worked together.
+他 以前 住 在 北京，后来 搬 到 上海 了。|tā yǐ qián zhù zài běi jīng, hòu lái bān dào shàng hǎi le.|He used to live in Beijing and later moved to Shanghai.
+后来 下雨 了，我们 就 回家 了。|hòu lái xià yǔ le, wǒ men jiù huí jiā le.|Later it rained, so we went home.
+后来 你 去 哪儿 了？|hòu lái nǐ qù nǎ ér le?|Where did you go afterwards?
+我 等 了 一会儿，后来 他 来 了。|wǒ děng le yí huì ér, hòu lái tā lái le.|I waited a while, and then he came.
+后来 我 找到 了 钥匙。|hòu lái wǒ zhǎo dào le yào shi.|Later I found the keys.
+后来 她 学 了 中文。|hòu lái tā xué le zhōng wén.|Later she learned Chinese.
+以前 我 不 喜欢 咖啡，后来 每天 都 喝。|yǐ qián wǒ bù xǐ huan kā fēi, hòu lái měi tiān dōu hē.|I did not like coffee before, but later I drank it every day.
+没想到 今天 会 下雨。|méi xiǎng dào jīn tiān huì xià yǔ.|I did not expect it to rain today.
+没想到 你 会 说 中文！|méi xiǎng dào nǐ huì shuō zhōng wén!|I did not expect you to speak Chinese!
+没想到 汉字 这么 有意思。|méi xiǎng dào hàn zì zhè me yǒu yì si.|I did not expect Chinese characters to be so interesting.
+我 没想到 他 也 在 这里。|wǒ méi xiǎng dào tā yě zài zhè lǐ.|I did not expect him to be here too.
+没想到 这个 手机 这么 贵。|méi xiǎng dào zhè ge shǒu jī zhè me guì.|I did not expect this phone to be so expensive.
+没想到 他 做 的 菜 很 好吃。|méi xiǎng dào tā zuò de cài hěn hǎo chī.|I did not expect his cooking to be so tasty.
+我 没想到 考试 这么 简单。|wǒ méi xiǎng dào kǎo shì zhè me jiǎn dān.|I did not expect the exam to be so easy.
+没想到 她 六 点 就 醒 了。|méi xiǎng dào tā liù diǎn jiù xǐng le.|I did not expect her to be awake at six.
+我 有 一 辆 车。|wǒ yǒu yí liàng chē.|I have a car.
+这 辆 车 是 谁 的？|zhè liàng chē shì shéi de?|Whose car is this?
+那 辆 黄色 的 车 很 漂亮。|nà liàng huáng sè de chē hěn piào liang.|That yellow car is beautiful.
+门口 有 两 辆 出租车。|mén kǒu yǒu liǎng liàng chū zū chē.|There are two taxis at the entrance.
+他 想 买 一 辆 二手车。|tā xiǎng mǎi yí liàng èr shǒu chē.|He wants to buy a used car.
+这 辆 二手车 多少 钱？|zhè liàng èr shǒu chē duō shao qián?|How much is this used car?
+你 有 驾照 吗？|nǐ yǒu jià zhào ma?|Do you have a driver's license?
+没有 驾照 不能 开车。|méi yǒu jià zhào bù néng kāi chē.|You cannot drive without a license.
+我 在 学 开车，还 没有 驾照。|wǒ zài xué kāi chē, hái méi yǒu jià zhào.|I am learning to drive and have no license yet.
+请 给 我 看看 你 的 驾照。|qǐng gěi wǒ kàn kan nǐ de jià zhào.|Please show me your driver's license.
+试驾 要 带 驾照。|shì jià yào dài jià zhào.|Bring your license for the test drive.
+我 的 驾照 在 钱包 里。|wǒ de jià zhào zài qián bāo lǐ.|My driver's license is in my wallet.
+他 有 驾照，但是 没有 车。|tā yǒu jià zhào, dàn shì méi yǒu chē.|He has a driver's license but no car.
+我 忘记 带 驾照 了。|wǒ wàng jì dài jià zhào le.|I forgot to bring my driver's license.
+二手车 比 新 车 便宜。|èr shǒu chē bǐ xīn chē pián yi.|Used cars are cheaper than new ones.
+我 在 网上 看 二手车。|wǒ zài wǎng shang kàn èr shǒu chē.|I am looking at used cars online.
+买 二手车 要 小心。|mǎi èr shǒu chē yào xiǎo xīn.|Be careful when you buy a used car.
+这 家 店 有 很多 二手车。|zhè jiā diàn yǒu hěn duō èr shǒu chē.|This shop has many used cars.
+试驾 以后，他 买 了 那 辆 二手车。|shì jià yǐ hòu, tā mǎi le nà liàng èr shǒu chē.|After the test drive he bought that used car.
+我 爸爸 的 车 是 二手车。|wǒ bà ba de chē shì èr shǒu chē.|My dad's car is a used one.
+很多 人 喜欢 在 网上 买 东西。|hěn duō rén xǐ huan zài wǎng shang mǎi dōng xi.|Many people like shopping online.
+网上 的 卖家 很 多。|wǎng shang de mài jiā hěn duō.|There are many sellers online.
+我 喜欢 黄色 的 花。|wǒ xǐ huan huáng sè de huā.|I like yellow flowers.
+黄色 的 衣服 很 好看。|huáng sè de yī fu hěn hǎo kàn.|Yellow clothes look nice.
+卖家 说 可以 便宜 一点。|mài jiā shuō kě yǐ pián yi yì diǎn.|The seller says it can be a little cheaper.
+卖家 很 热情。|mài jiā hěn rè qíng.|The seller is very friendly.
+我 给 卖家 打电话 了。|wǒ gěi mài jiā dǎ diàn huà le.|I called the seller.
+这个 卖家 卖 旧 家具。|zhè ge mài jiā mài jiù jiā jù.|This seller sells old furniture.
+卖家 没 说 车 上 有 划痕。|mài jiā méi shuō chē shang yǒu huá hén.|The seller did not say that there is a scratch on the car.
+你 认识 卖家 吗？|nǐ rèn shi mài jiā ma?|Do you know the seller?
+卖家 让 我 试驾 一下。|mài jiā ràng wǒ shì jià yí xià.|The seller lets me take a test drive.
+我 家 离 公司 五 公里。|wǒ jiā lí gōng sī wǔ gōng lǐ.|My home is five kilometers from the office.
+他 每天 跑 三 公里。|tā měi tiān pǎo sān gōng lǐ.|He runs three kilometers every day.
+这里 离 机场 多少 公里？|zhè lǐ lí jī chǎng duō shao gōng lǐ?|How many kilometers is it from here to the airport?
+我们 走 了 两 公里，很 累。|wǒ men zǒu le liǎng gōng lǐ, hěn lèi.|We walked two kilometers and are tired.
+还 有 十 公里 就 到 了。|hái yǒu shí gōng lǐ jiù dào le.|Ten more kilometers and we are there.
+这 辆 车 开 了 多少 公里？|zhè liàng chē kāi le duō shao gōng lǐ?|How many kilometers does this car have on it?
+超市 离 这里 一 公里。|chāo shì lí zhè lǐ yì gōng lǐ.|The supermarket is one kilometer from here.
+手机 上 有 一个 划痕。|shǒu jī shang yǒu yí ge huá hén.|There is a scratch on the phone.
+这个 划痕 很 小，没关系。|zhè ge huá hén hěn xiǎo, méi guān xi.|This scratch is small, it does not matter.
+门 上 为什么 有 划痕？|mén shang wèi shén me yǒu huá hén?|Why is there a scratch on the door?
+桌子 上 有 很多 划痕。|zhuō zi shang yǒu hěn duō huá hén.|There are many scratches on the table.
+新 车 上 没有 划痕。|xīn chē shang méi yǒu huá hén.|There are no scratches on the new car.
+我 没 看见 那个 划痕。|wǒ méi kàn jiàn nà ge huá hén.|I did not see that scratch.
+修 这个 划痕 要 多少 钱？|xiū zhè ge huá hén yào duō shao qián?|How much does it cost to repair this scratch?
+这里 不能 停车。|zhè lǐ bù néng tíng chē.|You cannot park here.
+请问，哪儿 可以 停车？|qǐng wèn, nǎ ér kě yǐ tíng chē?|Excuse me, where can I park?
+在 北京 停车 很 贵。|zài běi jīng tíng chē hěn guì.|Parking in Beijing is expensive.
+我 停车 的 时候，他 去 买 咖啡。|wǒ tíng chē de shí hou, tā qù mǎi kā fēi.|He goes to buy coffee while I park.
+商场 楼下 可以 停车。|shāng chǎng lóu xià kě yǐ tíng chē.|You can park under the shopping mall.
+停车 一个 小时 十 块。|tíng chē yí ge xiǎo shí shí kuài.|Parking is ten yuan an hour.
+路上 有 事故，所以 堵车。|lù shang yǒu shì gù, suǒ yǐ dǔ chē.|There was an accident on the road, so there is a traffic jam.
+你 的 车 出 过 事故 吗？|nǐ de chē chū guo shì gù ma?|Has your car ever been in an accident?
+昨天 这里 出 了 事故。|zuó tiān zhè lǐ chū le shì gù.|There was an accident here yesterday.
+开车 太 快 会 出 事故。|kāi chē tài kuài huì chū shì gù.|Driving too fast causes accidents.
+事故 以后，他 不 想 开车 了。|shì gù yǐ hòu, tā bù xiǎng kāi chē le.|After the accident he does not want to drive anymore.
+你 看见 那个 事故 了 吗？|nǐ kàn jiàn nà ge shì gù le ma?|Did you see that accident?
+因为 事故，我 迟到 了。|yīn wèi shì gù, wǒ chí dào le.|I was late because of an accident.
+小心 开车，别 出 事故。|xiǎo xīn kāi chē, bié chū shì gù.|Drive carefully and do not have an accident.
+车 的 轮胎 坏 了。|chē de lún tāi huài le.|The car has a broken tire.
+我 要 换 轮胎。|wǒ yào huàn lún tāi.|I need to change the tires.
+一个 新 轮胎 多少 钱？|yí ge xīn lún tāi duō shao qián?|How much is a new tire?
+这 辆 车 的 轮胎 很 旧。|zhè liàng chē de lún tāi hěn jiù.|The tires of this car are old.
+开车 以前 要 检查 轮胎。|kāi chē yǐ qián yào jiǎn chá lún tāi.|Check the tires before you drive.
+冬天 到 了，要 换 轮胎。|dōng tiān dào le, yào huàn lún tāi.|Winter is here, we need to change the tires.
+他 会 换 轮胎。|tā huì huàn lún tāi.|He can change a tire.
+轮胎 和 发动机 都 很 好。|lún tāi hé fā dòng jī dōu hěn hǎo.|The tires and the engine are both good.
+发动机 的 声音 很 大。|fā dòng jī de shēng yīn hěn dà.|The engine is loud.
+发动机 坏 了，车 不能 开。|fā dòng jī huài le, chē bù néng kāi.|The engine is broken, the car cannot be driven.
+修 发动机 很 贵。|xiū fā dòng jī hěn guì.|Repairing an engine is expensive.
+他 在 检查 发动机。|tā zài jiǎn chá fā dòng jī.|He is checking the engine.
+这个 发动机 很 安静。|zhè ge fā dòng jī hěn ān jìng.|This engine is quiet.
+车 很 旧，但是 发动机 没问题。|chē hěn jiù, dàn shì fā dòng jī méi wèn tí.|The car is old, but the engine is fine.
+发动机 太 热 了，停 一下 吧。|fā dòng jī tài rè le, tíng yí xià ba.|The engine is too hot, let us stop for a moment.
+我 想 试驾 这 辆 车。|wǒ xiǎng shì jià zhè liàng chē.|I want to test drive this car.
+我们 明天 去 试驾 吧。|wǒ men míng tiān qù shì jià ba.|Let us go for a test drive tomorrow.
+买 车 以前 要 试驾。|mǎi chē yǐ qián yào shì jià.|Take a test drive before you buy a car.
+试驾 要 半 个 小时。|shì jià yào bàn gè xiǎo shí.|The test drive takes half an hour.
+试驾 的 时候，我 很 紧张。|shì jià de shí hou, wǒ hěn jǐn zhāng.|I was nervous during the test drive.
+这 把 椅子 很 舒服。|zhè bǎ yǐ zi hěn shū fu.|This chair is comfortable.
+椅子 上 有 一 只 小猫。|yǐ zi shang yǒu yì zhī xiǎo māo.|There is a kitten on the chair.
+房间 里 有 四 把 椅子。|fáng jiān lǐ yǒu sì bǎ yǐ zi.|There are four chairs in the room.
+我 想 买 两 把 椅子。|wǒ xiǎng mǎi liǎng bǎ yǐ zi.|I want to buy two chairs.
+这 把 椅子 多少 钱？|zhè bǎ yǐ zi duō shao qián?|How much is this chair?
+他 坐 在 椅子 上 看 书。|tā zuò zài yǐ zi shang kàn shū.|He is sitting on a chair and reading.
+我 是 外国人，不 是 中国人。|wǒ shì wài guó rén, bú shì zhōng guó rén.|I am a foreigner, not Chinese.
+很多 外国人 在 上海 工作。|hěn duō wài guó rén zài shàng hǎi gōng zuò.|Many foreigners work in Shanghai.
+这个 外国人 会 说 汉语。|zhè ge wài guó rén huì shuō hàn yǔ.|This foreigner can speak Chinese.
+外国人 也 喜欢 吃 饺子。|wài guó rén yě xǐ huan chī jiǎo zi.|Foreigners like dumplings too.
+我们 公司 有 三 个 外国人。|wǒ men gōng sī yǒu sān gè wài guó rén.|There are three foreigners in our company.
+那个 外国人 是 谁？|nà ge wài guó rén shì shéi?|Who is that foreigner?
+外国人 觉得 汉字 很 难。|wài guó rén jué de hàn zì hěn nán.|Foreigners find Chinese characters difficult.
+他 是 外国人，住 在 北京。|tā shì wài guó rén, zhù zài běi jīng.|He is a foreigner and lives in Beijing.
+我们 去 逛 商场 吧。|wǒ men qù guàng shāng chǎng ba.|Let us go and look around the mall.
+妈妈 喜欢 逛 超市。|mā ma xǐ huan guàng chāo shì.|Mom likes browsing in supermarkets.
+周末 我 跟 朋友 逛 公园。|zhōu mò wǒ gēn péng you guàng gōng yuán.|On weekends I stroll in the park with friends.
+我 不 喜欢 逛 商店。|wǒ bù xǐ huan guàng shāng diàn.|I do not like browsing in shops.
+晚上 我们 去 逛 夜市。|wǎn shang wǒ men qù guàng yè shì.|In the evening we go and look around the night market.
+你 想 去 哪儿 逛？|nǐ xiǎng qù nǎ ér guàng?|Where do you want to look around?
+逛 了 三 个 小时，我 很 累。|guàng le sān gè xiǎo shí, wǒ hěn lèi.|After three hours of browsing I am tired.
+她 一个 人 去 逛 书店 了。|tā yí ge rén qù guàng shū diàn le.|She went to browse in a bookshop on her own.
+我 想 去 欧洲 旅行。|wǒ xiǎng qù ōu zhōu lǚ xíng.|I want to travel to Europe.
+欧洲 离 中国 很 远。|ōu zhōu lí zhōng guó hěn yuǎn.|Europe is far from China.
+他 去年 去 了 欧洲。|tā qù nián qù le ōu zhōu.|He went to Europe last year.
+我 有 一个 欧洲 朋友。|wǒ yǒu yí ge ōu zhōu péng you.|I have a European friend.
+欧洲 的 城市 很 漂亮。|ōu zhōu de chéng shì hěn piào liang.|European cities are beautiful.
+你 喜欢 欧洲 吗？|nǐ xǐ huan ōu zhōu ma?|Do you like Europe?
+坐 飞机 去 欧洲 要 十 个 小时。|zuò fēi jī qù ōu zhōu yào shí gè xiǎo shí.|The flight to Europe takes ten hours.
+欧洲 的 冬天 冷 吗？|ōu zhōu de dōng tiān lěng ma?|Is it cold in Europe in winter?
+我 不 喜欢 吃 鱼。|wǒ bù xǐ huan chī yú.|I do not like eating fish.
+这 条 鱼 很 大。|zhè tiáo yú hěn dà.|This fish is big.
+水 里 有 很多 鱼。|shuǐ lǐ yǒu hěn duō yú.|There are many fish in the water.
+妈妈 今天 做 鱼。|mā ma jīn tiān zuò yú.|Mom is cooking fish today.
+豆腐 很 便宜。|dòu fu hěn pián yi.|Tofu is cheap.
+我 喜欢 吃 豆腐。|wǒ xǐ huan chī dòu fu.|I like eating tofu.
+这个 豆腐 汤 很 好喝。|zhè ge dòu fu tāng hěn hǎo hē.|This tofu soup is tasty.
+我 要 买 一 块 豆腐。|wǒ yào mǎi yí kuài dòu fu.|I want to buy a piece of tofu.
+豆腐 对 身体 很 好。|dòu fu duì shēn tǐ hěn hǎo.|Tofu is good for your health.
+你 会 做 豆腐 吗？|nǐ huì zuò dòu fu ma?|Can you cook tofu?
+鱼 和 豆腐 一起 做 很 好吃。|yú hé dòu fu yì qǐ zuò hěn hǎo chī.|Fish and tofu cooked together taste good.
+白色 的 豆腐 做 汤 最 好。|bái sè de dòu fu zuò tāng zuì hǎo.|White tofu is best for soup.
+这个 可以 试吃 吗？|zhè ge kě yǐ shì chī ma?|Can I try this?
+请 试吃 一下 我们 的 蛋糕。|qǐng shì chī yí xià wǒ men de dàn gāo.|Please try our cake.
+试吃 是 免费 的。|shì chī shì miǎn fèi de.|Tasting is free.
+试吃 以后，我 买 了 两 袋。|shì chī yǐ hòu, wǒ mǎi le liǎng dài.|After tasting it I bought two bags.
+超市 里 有 很多 试吃 的 东西。|chāo shì lǐ yǒu hěn duō shì chī de dōng xi.|There are many things to try in the supermarket.
+我 试吃 了 三 种 奶酪。|wǒ shì chī le sān zhǒng nǎi lào.|I tried three kinds of cheese.
+孩子 都 喜欢 试吃。|hái zi dōu xǐ huan shì chī.|All children like free samples.
+店员 请 我们 试吃 酸奶。|diàn yuán qǐng wǒ men shì chī suān nǎi.|The shop assistant invites us to try the yogurt.
+这里 的 水 是 免费 的。|zhè lǐ de shuǐ shì miǎn fèi de.|The water here is free.
+今天 看 电影 免费。|jīn tiān kàn diàn yǐng miǎn fèi.|Movies are free today.
+免费 的 东西 也 有 好 的。|miǎn fèi de dōng xi yě yǒu hǎo de.|Some free things are good too.
+这 杯 咖啡 是 免费 的 吗？|zhè bēi kā fēi shì miǎn fèi de ma?|Is this cup of coffee free?
+我 很 喜欢 奶酪。|wǒ hěn xǐ huan nǎi lào.|I like cheese very much.
+这 种 奶酪 有点儿 贵。|zhè zhǒng nǎi lào yǒu diǎn ér guì.|This kind of cheese is a little expensive.
+欧洲 的 奶酪 很 有名。|ōu zhōu de nǎi lào hěn yǒu míng.|European cheese is famous.
+冰箱 里 没有 奶酪 了。|bīng xiāng lǐ méi yǒu nǎi lào le.|There is no cheese left in the fridge.
+面包 和 奶酪 是 我 的 早饭。|miàn bāo hé nǎi lào shì wǒ de zǎo fàn.|Bread and cheese are my breakfast.
+在 中国 奶酪 很 少。|zài zhōng guó nǎi lào hěn shǎo.|There is little cheese in China.
+你 吃 奶酪 吗？|nǐ chī nǎi lào ma?|Do you eat cheese?
+我 每天 早上 喝 酸奶。|wǒ měi tiān zǎo shang hē suān nǎi.|I drink yogurt every morning.
+酸奶 在 冰箱 里。|suān nǎi zài bīng xiāng lǐ.|The yogurt is in the fridge.
+这 种 酸奶 不 太 甜。|zhè zhǒng suān nǎi bú tài tián.|This kind of yogurt is not too sweet.
+她 买 了 四 杯 酸奶。|tā mǎi le sì bēi suān nǎi.|She bought four cups of yogurt.
+酸奶 和 水果 一起 吃 很 好吃。|suān nǎi hé shuǐ guǒ yì qǐ chī hěn hǎo chī.|Yogurt tastes good with fruit.
+我 不 喝 牛奶，喝 酸奶。|wǒ bù hē niú nǎi, hē suān nǎi.|I do not drink milk, I drink yogurt.
+你 喜欢 什么 酸奶？|nǐ xǐ huan shén me suān nǎi?|What yogurt do you like?
+请 帮 我 称 一下 苹果。|qǐng bāng wǒ chēng yí xià píng guǒ.|Please weigh the apples for me.
+买 水果 要 先 称。|mǎi shuǐ guǒ yào xiān chēng.|You have to weigh fruit first.
+在 哪儿 称 蔬菜？|zài nǎ ér chēng shū cài?|Where do I weigh the vegetables?
+阿姨 在 称 鱼。|ā yí zài chēng yú.|The lady is weighing a fish.
+这些 橘子 称 了 吗？|zhè xiē jú zi chēng le ma?|Have these tangerines been weighed?
+称 一下，看看 有 多 重。|chēng yí xià, kàn kan yǒu duō zhòng.|Weigh it and see how heavy it is.
+我 的 行李箱 要 称 一下。|wǒ de xíng li xiāng yào chēng yí xià.|My suitcase needs to be weighed.
+你 去 称 香蕉，我 去 拿 牛奶。|nǐ qù chēng xiāng jiāo, wǒ qù ná niú nǎi.|You go and weigh the bananas, I will get the milk.
+请 扫码 付钱。|qǐng sǎo mǎ fù qián.|Please scan the code to pay.
+我 不 会 扫码。|wǒ bú huì sǎo mǎ.|I do not know how to scan codes.
+在 中国 大家 都 扫码。|zài zhōng guó dà jiā dōu sǎo mǎ.|In China everyone scans codes.
+这里 可以 扫码 吗？|zhè lǐ kě yǐ sǎo mǎ ma?|Can I scan a code here?
+扫码 以后 就 可以 点 菜 了。|sǎo mǎ yǐ hòu jiù kě yǐ diǎn cài le.|After scanning the code you can order.
+我 的 手机 坏 了，不能 扫码。|wǒ de shǒu jī huài le, bù néng sǎo mǎ.|My phone is broken, I cannot scan the code.
+用 手机 扫码 很 方便。|yòng shǒu jī sǎo mǎ hěn fāng biàn.|Scanning codes with a phone is convenient.
+奶奶 也 会 扫码。|nǎi nai yě huì sǎo mǎ.|Grandma can scan codes too.
+西安 是 一个 很 有名 的 城市。|xī ān shì yí ge hěn yǒu míng de chéng shì.|Xi'an is a famous city.
+我 想 去 西安 旅行。|wǒ xiǎng qù xī ān lǚ xíng.|I want to travel to Xi'an.
+西安 的 面条儿 很 好吃。|xī ān de miàn tiáo ér hěn hǎo chī.|The noodles in Xi'an are tasty.
+他 的 爷爷 住 在 西安。|tā de yé ye zhù zài xī ān.|His grandfather lives in Xi'an.
+坐 高铁 去 西安 很 快。|zuò gāo tiě qù xī ān hěn kuài.|Going to Xi'an by high-speed train is quick.
+兵马俑 在 西安。|bīng mǎ yǒng zài xī ān.|The Terracotta Army is in Xi'an.
+你 去 西安 做 什么？|nǐ qù xī ān zuò shén me?|What are you going to Xi'an for?
+西安 离 北京 很 远。|xī ān lí běi jīng hěn yuǎn.|Xi'an is far from Beijing.
+请问，检票口 在 哪儿？|qǐng wèn, jiǎn piào kǒu zài nǎ ér?|Excuse me, where is the ticket gate?
+检票口 有 很多 人。|jiǎn piào kǒu yǒu hěn duō rén.|There are many people at the ticket gate.
+我 在 检票口 等 你。|wǒ zài jiǎn piào kǒu děng nǐ.|I am waiting for you at the ticket gate.
+八 号 检票口 在 右边。|bā hào jiǎn piào kǒu zài yòu bian.|Ticket gate number eight is on the right.
+我们 去 检票口 吧。|wǒ men qù jiǎn piào kǒu ba.|Let us go to the ticket gate.
+检票口 要 看 护照。|jiǎn piào kǒu yào kàn hù zhào.|They look at your passport at the ticket gate.
+我 找到 检票口 了。|wǒ zhǎo dào jiǎn piào kǒu le.|I found the ticket gate.
+他 在 检票口 排队。|tā zài jiǎn piào kǒu pái duì.|He is standing in line at the ticket gate.
+我 在 五 号 车厢。|wǒ zài wǔ hào chē xiāng.|I am in carriage five.
+车厢 里 很 安静。|chē xiāng lǐ hěn ān jìng.|It is quiet in the carriage.
+这个 车厢 没有 人。|zhè ge chē xiāng méi yǒu rén.|There is nobody in this carriage.
+你 在 哪个 车厢？|nǐ zài nǎ ge chē xiāng?|Which carriage are you in?
+车厢 里 可以 充电。|chē xiāng lǐ kě yǐ chōng diàn.|You can charge your phone in the carriage.
+车厢 里 不能 大声 说话。|chē xiāng lǐ bù néng dà shēng shuō huà.|You must not talk loudly in the carriage.
+这 是 八 号 车厢 吗？|zhè shì bā hào chē xiāng ma?|Is this carriage eight?
+车厢 里 有点儿 热。|chē xiāng lǐ yǒu diǎn ér rè.|It is a little hot in the carriage.
+我 的 座位 靠窗。|wǒ de zuò wèi kào chuāng.|My seat is by the window.
+我 想 要 靠窗 的 座位。|wǒ xiǎng yào kào chuāng de zuò wèi.|I would like a window seat.
+你 喜欢 靠窗 吗？|nǐ xǐ huan kào chuāng ma?|Do you like sitting by the window?
+靠窗 的 桌子 有 人 吗？|kào chuāng de zhuō zi yǒu rén ma?|Is the table by the window taken?
+坐 飞机 的 时候，我 喜欢 靠窗。|zuò fēi jī de shí hou, wǒ xǐ huan kào chuāng.|When I fly, I like to sit by the window.
+靠窗 可以 看 风景。|kào chuāng kě yǐ kàn fēng jǐng.|By the window you can see the scenery.
+没有 靠窗 的 座位 了。|méi yǒu kào chuāng de zuò wèi le.|There are no window seats left.
+她 坐 在 靠窗 的 地方。|tā zuò zài kào chuāng de dì fang.|She is sitting in a place by the window.
+列车 十 点 出发。|liè chē shí diǎn chū fā.|The train leaves at ten.
+这 是 去 西安 的 列车。|zhè shì qù xī ān de liè chē.|This is the train to Xi'an.
+列车 上 有 很多 人。|liè chē shang yǒu hěn duō rén.|There are many people on the train.
+列车 开 得 很 快。|liè chē kāi de hěn kuài.|The train goes very fast.
+列车 到 北京 了。|liè chē dào běi jīng le.|The train has arrived in Beijing.
+我们 在 列车 上 吃 午饭。|wǒ men zài liè chē shang chī wǔ fàn.|We eat lunch on the train.
+下午 的 列车 几 点 出发？|xià wǔ de liè chē jǐ diǎn chū fā?|What time does the afternoon train leave?
+列车 上 有 热水 吗？|liè chē shang yǒu rè shuǐ ma?|Is there hot water on the train?
+高铁 的 速度 很 快。|gāo tiě de sù dù hěn kuài.|The speed of the high-speed train is high.
+你 开车 的 速度 太 快 了。|nǐ kāi chē de sù dù tài kuài le.|You drive too fast.
+速度 越来越 慢。|sù dù yuè lái yuè màn.|The speed is getting slower and slower.
+这 辆 车 的 速度 怎么样？|zhè liàng chē de sù dù zěn me yàng?|How is the speed of this car?
+他 跑步 的 速度 很 快。|tā pǎo bù de sù dù hěn kuài.|He runs fast.
+这个 速度 很 安全。|zhè ge sù dù hěn ān quán.|This speed is safe.
+我 喜欢 新 手机 的 速度。|wǒ xǐ huan xīn shǒu jī de sù dù.|I like the speed of the new phone.
+下雨 的 时候，速度 要 慢 一点。|xià yǔ de shí hou, sù dù yào màn yì diǎn.|When it rains, the speed should be a little lower.
+那 座 山 很 漂亮。|nà zuò shān hěn piào liang.|That mountain is beautiful.
+山 上 有 很多 树。|shān shang yǒu hěn duō shù.|There are many trees on the mountain.
+周末 我们 去 山 上 玩儿。|zhōu mò wǒ men qù shān shang wán ér.|On the weekend we go to the mountain for fun.
+窗外 有 山，也 有 河。|chuāng wài yǒu shān, yě yǒu hé.|Outside the window there are mountains and rivers.
+这 条 河 很 长。|zhè tiáo hé hěn cháng.|This river is long.
+河 里 有 鱼 吗？|hé lǐ yǒu yú ma?|Are there fish in the river?
+孩子 在 河 里 游泳。|hái zi zài hé lǐ yóu yǒng.|The children are swimming in the river.
+我 家 旁边 有 一 条 河。|wǒ jiā páng biān yǒu yì tiáo hé.|There is a river next to my home.
+河 的 对面 是 公园。|hé de duì miàn shì gōng yuán.|Across the river there is a park.
+我们 在 河 旁边 散步。|wǒ men zài hé páng biān sàn bù.|We are taking a walk by the river.
+这 条 河 的 水 很 干净。|zhè tiáo hé de shuǐ hěn gān jìng.|The water of this river is clean.
+爷爷 已经 退休 了。|yé ye yǐ jīng tuì xiū le.|Grandpa is already retired.
+爸爸 明年 退休。|bà ba míng nián tuì xiū.|Dad retires next year.
+退休 以后 你 想 做 什么？|tuì xiū yǐ hòu nǐ xiǎng zuò shén me?|What do you want to do after you retire?
+退休 以后，他 开始 学 汉语。|tuì xiū yǐ hòu, tā kāi shǐ xué hàn yǔ.|After retiring he started learning Chinese.
+奶奶 退休 了，每天 都 去 公园。|nǎi nai tuì xiū le, měi tiān dōu qù gōng yuán.|Grandma is retired and goes to the park every day.
+我 不 想 退休。|wǒ bù xiǎng tuì xiū.|I do not want to retire.
+她 退休 以后 去 了 很多 地方。|tā tuì xiū yǐ hòu qù le hěn duō dì fang.|After retiring she went to many places.
+李 老师 今年 退休。|lǐ lǎo shī jīn nián tuì xiū.|Teacher Li retires this year.
+我 想 看 兵马俑。|wǒ xiǎng kàn bīng mǎ yǒng.|I want to see the Terracotta Army.
+兵马俑 非常 有名。|bīng mǎ yǒng fēi cháng yǒu míng.|The Terracotta Army is very famous.
+很多 外国人 去 看 兵马俑。|hěn duō wài guó rén qù kàn bīng mǎ yǒng.|Many foreigners go to see the Terracotta Army.
+我们 明天 去 看 兵马俑。|wǒ men míng tiān qù kàn bīng mǎ yǒng.|Tomorrow we are going to see the Terracotta Army.
+兵马俑 的 票 多少 钱？|bīng mǎ yǒng de piào duō shao qián?|How much is a ticket for the Terracotta Army?
+这 张 照片 上 是 兵马俑。|zhè zhāng zhào piàn shang shì bīng mǎ yǒng.|This photo shows the Terracotta Army.
+爷爷 很 喜欢 兵马俑。|yé ye hěn xǐ huan bīng mǎ yǒng.|Grandpa really likes the Terracotta Army.
+这个 橘子 很 甜。|zhè ge jú zi hěn tián.|This tangerine is sweet.
+我 买 了 一些 橘子。|wǒ mǎi le yì xiē jú zi.|I bought some tangerines.
+橘子 多少 钱 一 斤？|jú zi duō shao qián yì jīn?|How much are the tangerines per jin?
+你 想 吃 橘子 吗？|nǐ xiǎng chī jú zi ma?|Do you want a tangerine?
+冬天 我 喜欢 吃 橘子。|dōng tiān wǒ xǐ huan chī jú zi.|I like eating tangerines in winter.
+爷爷 给 我 一个 橘子。|yé ye gěi wǒ yí ge jú zi.|Grandpa gives me a tangerine.
+橘子 有点儿 酸。|jú zi yǒu diǎn ér suān.|The tangerine is a little sour.
+你 太 客气 了！|nǐ tài kè qi le!|You are too polite!
+别 客气，多 吃 一点。|bié kè qi, duō chī yì diǎn.|Do not be shy, eat a little more.
+他 说话 很 客气。|tā shuō huà hěn kè qi.|He speaks politely.
+我们 是 朋友，不用 客气。|wǒ men shì péng you, bú yòng kè qi.|We are friends, no need to be so polite.
+店员 都 很 客气。|diàn yuán dōu hěn kè qi.|The shop assistants are all polite.
+她 对 客人 很 客气。|tā duì kè rén hěn kè qi.|She is polite to the guests.
+谢谢！不 客气！|xiè xie! bú kè qi!|Thank you! You are welcome!
+那个 先生 很 客气。|nà ge xiān sheng hěn kè qi.|That gentleman is very polite.
+请 穿 拖鞋。|qǐng chuān tuō xié.|Please put on slippers.
+这 双 拖鞋 是 谁 的？|zhè shuāng tuō xié shì shéi de?|Whose slippers are these?
+我 的 拖鞋 在 床 下面。|wǒ de tuō xié zài chuáng xià miàn.|My slippers are under the bed.
+我 想 买 一 双 拖鞋。|wǒ xiǎng mǎi yì shuāng tuō xié.|I want to buy a pair of slippers.
+家 里 有 客人 的 拖鞋。|jiā lǐ yǒu kè rén de tuō xié.|We have slippers for guests at home.
+这 双 拖鞋 很 舒服。|zhè shuāng tuō xié hěn shū fu.|These slippers are comfortable.
+爸爸 在 找 他 的 拖鞋。|bà ba zài zhǎo tā de tuō xié.|Dad is looking for his slippers.
+酒店 里 有 免费 的 拖鞋。|jiǔ diàn lǐ yǒu miǎn fèi de tuō xié.|There are free slippers in the hotel.
+我 最 喜欢 吃 红烧肉。|wǒ zuì xǐ huan chī hóng shāo ròu.|Braised pork is my favorite dish.
+奶奶 会 做 红烧肉。|nǎi nai huì zuò hóng shāo ròu.|Grandma can cook braised pork.
+红烧肉 太 香 了！|hóng shāo ròu tài xiāng le!|The braised pork smells so good!
+我们 点 一 份 红烧肉 吧。|wǒ men diǎn yí fèn hóng shāo ròu ba.|Let us order a braised pork.
+这 家 饭馆 的 红烧肉 很 好吃。|zhè jiā fàn guǎn de hóng shāo ròu hěn hǎo chī.|The braised pork in this restaurant is tasty.
+红烧肉 有点儿 油。|hóng shāo ròu yǒu diǎn ér yóu.|Braised pork is a little oily.
+你 想 学 做 红烧肉 吗？|nǐ xiǎng xué zuò hóng shāo ròu ma?|Do you want to learn to cook braised pork?
+红烧肉 和 米饭 一起 吃。|hóng shāo ròu hé mǐ fàn yì qǐ chī.|You eat braised pork with rice.
+今天 家 里 有 客人。|jīn tiān jiā lǐ yǒu kè rén.|We have guests at home today.
+客人 几 点 来？|kè rén jǐ diǎn lái?|What time do the guests come?
+请 给 客人 茶。|qǐng gěi kè rén chá.|Please give the guests some tea.
+你 会 用 筷子 吗？|nǐ huì yòng kuài zi ma?|Can you use chopsticks?
+我 在 学 用 筷子。|wǒ zài xué yòng kuài zi.|I am learning to use chopsticks.
+请 给 我 一 双 筷子。|qǐng gěi wǒ yì shuāng kuài zi.|Please give me a pair of chopsticks.
+中国人 用 筷子 吃饭。|zhōng guó rén yòng kuài zi chī fàn.|Chinese people eat with chopsticks.
+这 双 筷子 是 新 的。|zhè shuāng kuài zi shì xīn de.|These chopsticks are new.
+筷子 掉 在 地上 了。|kuài zi diào zài dì shang le.|The chopsticks fell on the floor.
+外国人 觉得 用 筷子 很 难。|wài guó rén jué de yòng kuài zi hěn nán.|Foreigners find it hard to use chopsticks.
+桌子 上 没有 筷子。|zhuō zi shang méi yǒu kuài zi.|There are no chopsticks on the table.
+奶奶 给 我 夹 菜。|nǎi nai gěi wǒ jiā cài.|Grandma puts food on my plate.
+我 用 筷子 夹 饺子。|wǒ yòng kuài zi jiā jiǎo zi.|I pick up dumplings with chopsticks.
+我 夹 不 到 那个 菜。|wǒ jiā bú dào nà ge cài.|I cannot reach that dish with my chopsticks.
+他 给 客人 夹 了 一 块 鱼。|tā gěi kè rén jiā le yí kuài yú.|He put a piece of fish on the guest's plate.
+妈妈 给 爸爸 夹 红烧肉。|mā ma gěi bà ba jiā hóng shāo ròu.|Mom puts braised pork on Dad's plate.
+不用 给 我 夹 菜，谢谢。|bú yòng gěi wǒ jiā cài, xiè xie.|No need to put food on my plate, thank you.
+你 会 夹 豆腐 吗？|nǐ huì jiā dòu fu ma?|Can you pick up tofu with chopsticks?
+夹 面条儿 很 难。|jiā miàn tiáo ér hěn nán.|It is hard to pick up noodles.
+你 太 瘦 了，多 吃 一点。|nǐ tài shòu le, duō chī yì diǎn.|You are too thin, eat a little more.
+他 很 高，也 很 瘦。|tā hěn gāo, yě hěn shòu.|He is tall and thin.
+我 妹妹 很 瘦。|wǒ mèi mei hěn shòu.|My younger sister is thin.
+这 只 小猫 太 瘦 了。|zhè zhī xiǎo māo tài shòu le.|This kitten is too thin.
+她 最近 瘦 了。|tā zuì jìn shòu le.|She has become thinner lately.
+我 想 瘦 一点。|wǒ xiǎng shòu yì diǎn.|I want to be a little thinner.
+奶奶 说 我 太 瘦。|nǎi nai shuō wǒ tài shòu.|Grandma says that I am too thin.
+那 只 狗 又 小 又 瘦。|nà zhī gǒu yòu xiǎo yòu shòu.|That dog is small and thin.
+我 爸爸 是 工程师。|wǒ bà ba shì gōng chéng shī.|My dad is an engineer.
+他 想 当 工程师。|tā xiǎng dāng gōng chéng shī.|He wants to be an engineer.
+工程师 的 工作 很 忙。|gōng chéng shī de gōng zuò hěn máng.|An engineer's work is busy.
+我们 公司 有 十 个 工程师。|wǒ men gōng sī yǒu shí gè gōng chéng shī.|There are ten engineers in our company.
+那个 工程师 很 有名。|nà ge gōng chéng shī hěn yǒu míng.|That engineer is famous.
+她 是 工程师，不 是 老师。|tā shì gōng chéng shī, bú shì lǎo shī.|She is an engineer, not a teacher.
+工程师 在 检查 电梯。|gōng chéng shī zài jiǎn chá diàn tī.|The engineer is checking the elevator.
+你 哥哥 也 是 工程师 吗？|nǐ gē ge yě shì gōng chéng shī ma?|Is your older brother an engineer too?
+你 结婚 了 吗？|nǐ jié hūn le ma?|Are you married?
+他们 去年 结婚 了。|tā men qù nián jié hūn le.|They got married last year.
+我 还 没 结婚。|wǒ hái méi jié hūn.|I am not married yet.
+我 姐姐 明年 结婚。|wǒ jiě jie míng nián jié hūn.|My older sister is getting married next year.
+结婚 以后，他们 住 在 上海。|jié hūn yǐ hòu, tā men zhù zài shàng hǎi.|After getting married they live in Shanghai.
+他 不 想 结婚。|tā bù xiǎng jié hūn.|He does not want to get married.
+你 想 跟 我 结婚 吗？|nǐ xiǎng gēn wǒ jié hūn ma?|Do you want to marry me?
+爸爸 妈妈 结婚 三十 年 了。|bà ba mā ma jié hūn sān shí nián le.|Mom and Dad have been married for thirty years.
+你 喝 啤酒 吗？|nǐ hē pí jiǔ ma?|Do you drink beer?
+我 不 喜欢 喝 啤酒。|wǒ bù xǐ huan hē pí jiǔ.|I do not like drinking beer.
+冰箱 里 有 啤酒。|bīng xiāng lǐ yǒu pí jiǔ.|There is beer in the fridge.
+请 给 我 一 瓶 啤酒。|qǐng gěi wǒ yì píng pí jiǔ.|Please give me a bottle of beer.
+开车 不能 喝 啤酒。|kāi chē bù néng hē pí jiǔ.|You must not drink beer when you drive.
+这 种 啤酒 有点儿 苦。|zhè zhǒng pí jiǔ yǒu diǎn ér kǔ.|This kind of beer is a little bitter.
+啤酒 多少 钱 一 瓶？|pí jiǔ duō shao qián yì píng?|How much is a bottle of beer?
+天气 太 热 了，喝 啤酒 吧。|tiān qì tài rè le, hē pí jiǔ ba.|It is too hot, let us have a beer.
+我们 干杯！|wǒ men gān bēi!|Cheers!
+大家 一起 干杯 吧！|dà jiā yì qǐ gān bēi ba!|Let us all raise our glasses!
+祝 你 健康，干杯！|zhù nǐ jiàn kāng, gān bēi!|To your health, cheers!
+用 茶 也 可以 干杯。|yòng chá yě kě yǐ gān bēi.|You can also toast with tea.
+他们 一边 干杯 一边 笑。|tā men yì biān gān bēi yì biān xiào.|They raise their glasses and laugh.
+客人 都 来 了，干杯！|kè rén dōu lái le, gān bēi!|The guests are all here, cheers!
+中国人 喜欢 说 干杯。|zhōng guó rén xǐ huan shuō gān bēi.|Chinese people like to say cheers.
+今天 是 你 的 生日，干杯！|jīn tiān shì nǐ de shēng rì, gān bēi!|Today is your birthday, cheers!
+中介 带 我 去 看 房子。|zhōng jiè dài wǒ qù kàn fáng zi.|The agent takes me to see apartments.
+那个 中介 很 热情。|nà ge zhōng jiè hěn rè qíng.|That agent is friendly.
+我 给 中介 打电话 了。|wǒ gěi zhōng jiè dǎ diàn huà le.|I called the agent.
+中介 说 房租 可以 便宜 一点。|zhōng jiè shuō fáng zū kě yǐ pián yi yì diǎn.|The agent says that the rent can be a little lower.
+没有 中介，找 房子 很 难。|méi yǒu zhōng jiè, zhǎo fáng zi hěn nán.|Without an agent it is hard to find an apartment.
+中介 在 楼下 等 我们。|zhōng jiè zài lóu xià děng wǒ men.|The agent is waiting for us downstairs.
+你 认识 好 的 中介 吗？|nǐ rèn shi hǎo de zhōng jiè ma?|Do you know a good agent?
+中介 有 这 套 房子 的 钥匙。|zhōng jiè yǒu zhè tào fáng zi de yào shi.|The agent has the key to this apartment.
+我 住 在 市中心。|wǒ zhù zài shì zhōng xīn.|I live in the city center.
+市中心 的 房租 很 贵。|shì zhōng xīn de fáng zū hěn guì.|The rent in the city center is high.
+市中心 很 热闹。|shì zhōng xīn hěn rè nao.|The city center is lively.
+我们 去 市中心 玩儿 吧。|wǒ men qù shì zhōng xīn wán ér ba.|Let us go to the city center for fun.
+从 这里 到 市中心 很 远。|cóng zhè lǐ dào shì zhōng xīn hěn yuǎn.|It is far from here to the city center.
+公司 在 市中心。|gōng sī zài shì zhōng xīn.|The company is in the city center.
+在 市中心 停车 很 难。|zài shì zhōng xīn tíng chē hěn nán.|It is hard to park in the city center.
+市中心 有 很多 商场。|shì zhōng xīn yǒu hěn duō shāng chǎng.|There are many malls in the city center.
+这 套 房子 有 六十 平方米。|zhè tào fáng zi yǒu liù shí píng fāng mǐ.|This apartment has sixty square meters.
+我 的 房间 是 十 平方米。|wǒ de fáng jiān shì shí píng fāng mǐ.|My room is ten square meters.
+你 家 有 多少 平方米？|nǐ jiā yǒu duō shao píng fāng mǐ?|How many square meters is your home?
+客厅 有 三十 平方米。|kè tīng yǒu sān shí píng fāng mǐ.|The living room has thirty square meters.
+二十 平方米 太 小 了。|èr shí píng fāng mǐ tài xiǎo le.|Twenty square meters is too small.
+一 平方米 多少 钱？|yì píng fāng mǐ duō shao qián?|How much is one square meter?
+这个 商店 有 五百 平方米。|zhè ge shāng diàn yǒu wǔ bǎi píng fāng mǐ.|This shop has five hundred square meters.
+厨房 八 平方米，很 舒服。|chú fáng bā píng fāng mǐ, hěn shū fu.|The kitchen is eight square meters, very comfortable.
+洗衣机 坏 了。|xǐ yī jī huài le.|The washing machine is broken.
+这 套 房子 有 洗衣机 吗？|zhè tào fáng zi yǒu xǐ yī jī ma?|Does this apartment have a washing machine?
+我 想 买 新 的 洗衣机。|wǒ xiǎng mǎi xīn de xǐ yī jī.|I want to buy a new washing machine.
+洗衣机 的 声音 很 大。|xǐ yī jī de shēng yīn hěn dà.|The washing machine is loud.
+衣服 在 洗衣机 里。|yī fu zài xǐ yī jī lǐ.|The clothes are in the washing machine.
+我 的 房间 朝南。|wǒ de fáng jiān cháo nán.|My room faces south.
+朝南 的 房子 有 很多 阳光。|cháo nán de fáng zi yǒu hěn duō yáng guāng.|Apartments facing south get a lot of sunshine.
+这个 阳台 朝南 吗？|zhè ge yáng tái cháo nán ma?|Does this balcony face south?
+我 想 租 朝南 的 房间。|wǒ xiǎng zū cháo nán de fáng jiān.|I want to rent a room facing south.
+朝南 的 房间 有点儿 贵。|cháo nán de fáng jiān yǒu diǎn ér guì.|Rooms facing south are a little expensive.
+客厅 朝南，很 暖和。|kè tīng cháo nán, hěn nuǎn huo.|The living room faces south and is warm.
+中国人 喜欢 朝南 的 房子。|zhōng guó rén xǐ huan cháo nán de fáng zi.|Chinese people like homes that face south.
+窗户 朝南，花 很 喜欢。|chuāng hu cháo nán, huā hěn xǐ huan.|The window faces south, and the flowers like it.
+押金 是 多少？|yā jīn shì duō shao?|How much is the deposit?
+押金 是 一个 月 的 房租。|yā jīn shì yí ge yuè de fáng zū.|The deposit is one month's rent.
+我 已经 付 了 押金。|wǒ yǐ jīng fù le yā jīn.|I have already paid the deposit.
+这个 房间 不用 押金。|zhè ge fáng jiān bú yòng yā jīn.|This room needs no deposit.
+押金 太 贵 了。|yā jīn tài guì le.|The deposit is too high.
+搬家 以后，房东 给 了 我 押金。|bān jiā yǐ hòu, fáng dōng gěi le wǒ yā jīn.|After I moved out, the landlord gave me the deposit.
+酒店 也 要 押金 吗？|jiǔ diàn yě yào yā jīn ma?|Does the hotel want a deposit too?
+借 雨伞 要 二十 块 押金。|jiè yǔ sǎn yào èr shí kuài yā jīn.|There is a deposit of twenty yuan to borrow an umbrella.
+我 的 房东 是 一个 阿姨。|wǒ de fáng dōng shì yí ge ā yí.|My landlady is an older lady.
+房东 住 在 楼下。|fáng dōng zhù zài lóu xià.|The landlord lives downstairs.
+房东 人 很 好。|fáng dōng rén hěn hǎo.|The landlord is a nice person.
+空调 坏 了，要 告诉 房东。|kōng tiáo huài le, yào gào su fáng dōng.|The air conditioner is broken, we have to tell the landlord.
+我 给 房东 打电话。|wǒ gěi fáng dōng dǎ diàn huà.|I am calling the landlord.
+房东 也 有 一 只 小狗。|fáng dōng yě yǒu yì zhī xiǎo gǒu.|The landlord has a little dog too.
+你 的 房东 是 谁？|nǐ de fáng dōng shì shéi?|Who is your landlord?
+房东 今天 来 修 门铃。|fáng dōng jīn tiān lái xiū mén líng.|The landlord is coming to repair the doorbell today.
+这 件 衣服 很 合适。|zhè jiàn yī fu hěn hé shì.|These clothes fit well.
+我 觉得 这 套 房子 最 合适。|wǒ jué de zhè tào fáng zi zuì hé shì.|I think this apartment is the most suitable.
+明天 下午 见面 合适 吗？|míng tiān xià wǔ jiàn miàn hé shì ma?|Is it convenient to meet tomorrow afternoon?
+这个 工作 对 你 很 合适。|zhè ge gōng zuò duì nǐ hěn hé shì.|This job is right for you.
+价格 很 合适，我 买 了。|jià gé hěn hé shì, wǒ mǎi le.|The price is right, I will take it.
+这个 礼物 不 太 合适。|zhè ge lǐ wù bú tài hé shì.|This gift is not very suitable.
+我 想 找 合适 的 房间。|wǒ xiǎng zhǎo hé shì de fáng jiān.|I want to find a suitable room.
+这 双 鞋 不 合适，太 小 了。|zhè shuāng xié bù hé shì, tài xiǎo le.|These shoes do not fit, they are too small.
+我 每天 爬楼 去 公司。|wǒ měi tiān pá lóu qù gōng sī.|I climb the stairs to the office every day.
+爬楼 对 身体 很 好。|pá lóu duì shēn tǐ hěn hǎo.|Climbing stairs is good for your health.
+电梯 坏 了，要 爬楼。|diàn tī huài le, yào pá lóu.|The elevator is broken, we have to climb the stairs.
+奶奶 不能 爬楼。|nǎi nai bù néng pá lóu.|Grandma cannot climb stairs.
+我 不 喜欢 爬楼。|wǒ bù xǐ huan pá lóu.|I do not like climbing stairs.
+爬楼 有点儿 累。|pá lóu yǒu diǎn ér lèi.|Climbing stairs is a little tiring.
+没有 电梯，我们 爬楼 吧。|méi yǒu diàn tī, wǒ men pá lóu ba.|There is no elevator, let us climb the stairs.
+他 爬楼 爬 得 很 快。|tā pá lóu pá de hěn kuài.|He climbs the stairs fast.
+请 在 这里 签 名字。|qǐng zài zhè lǐ qiān míng zi.|Please sign your name here.
+我们 今天 签 合同。|wǒ men jīn tiān qiān hé tong.|We are signing the contract today.
+合同 你 签 了 吗？|hé tong nǐ qiān le ma?|Have you signed the contract?
+先 看 合同，再 签。|xiān kàn hé tong, zài qiān.|Read the contract first, then sign.
+房东 也 要 签 合同。|fáng dōng yě yào qiān hé tong.|The landlord must sign the contract too.
+我 不 想 签 这个 合同。|wǒ bù xiǎng qiān zhè ge hé tong.|I do not want to sign this contract.
+签 合同 以前，要 看 清楚。|qiān hé tong yǐ qián, yào kàn qīng chu.|Look carefully before you sign a contract.
+他 忘记 签 名字 了。|tā wàng jì qiān míng zi le.|He forgot to sign his name.
+这 是 你 的 合同。|zhè shì nǐ de hé tong.|This is your contract.
+合同 上 有 我 的 名字。|hé tong shang yǒu wǒ de míng zi.|My name is on the contract.
+合同 太 长，我 还 没 看。|hé tong tài cháng, wǒ hái méi kàn.|The contract is too long, I have not read it yet.
+这个 手机 是 什么 型号？|zhè ge shǒu jī shì shén me xíng hào?|What model is this phone?
+最新 的 型号 很 贵。|zuì xīn de xíng hào hěn guì.|The latest model is expensive.
+我 不 知道 型号。|wǒ bù zhī dào xíng hào.|I do not know the model.
+这个 型号 的 电池 很 好。|zhè ge xíng hào de diàn chí hěn hǎo.|The battery of this model is good.
+你 喜欢 哪个 型号？|nǐ xǐ huan nǎ ge xíng hào?|Which model do you like?
+这个 型号 没有 蓝色 的。|zhè ge xíng hào méi yǒu lán sè de.|This model does not come in blue.
+两 个 型号 都 很 好。|liǎng gè xíng hào dōu hěn hǎo.|Both models are good.
+请 告诉 我 你 的 手机 型号。|qǐng gào su wǒ nǐ de shǒu jī xíng hào.|Please tell me your phone model.
+这个 手机 的 内存 很 大。|zhè ge shǒu jī de nèi cún hěn dà.|This phone has a lot of memory.
+我 的 手机 没有 内存 了。|wǒ de shǒu jī méi yǒu nèi cún le.|My phone has no memory left.
+内存 太 小，不能 下载 电影。|nèi cún tài xiǎo, bù néng xià zài diàn yǐng.|There is too little memory to download movies.
+照片 太 多，内存 不 够 了。|zhào piàn tài duō, nèi cún bú gòu le.|There are too many photos and not enough memory.
+内存 大 的 手机 比较 贵。|nèi cún dà de shǒu jī bǐ jiào guì.|Phones with a lot of memory are more expensive.
+你 的 电脑 内存 是 多少？|nǐ de diàn nǎo nèi cún shì duō shao?|How much memory does your computer have?
+我 想 买 内存 大 的 手机。|wǒ xiǎng mǎi nèi cún dà de shǒu jī.|I want to buy a phone with a lot of memory.
+这个 型号 的 内存 有点儿 小。|zhè ge xíng hào de nèi cún yǒu diǎn ér xiǎo.|The memory of this model is a little small.
+这个 手机 很 轻。|zhè ge shǒu jī hěn qīng.|This phone is light.
+这个 行李箱 又 大 又 轻。|zhè ge xíng li xiāng yòu dà yòu qīng.|This suitcase is big and light.
+我 想 买 轻 一点 的 电脑。|wǒ xiǎng mǎi qīng yì diǎn de diàn nǎo.|I want to buy a lighter computer.
+这 双 鞋 很 轻，很 舒服。|zhè shuāng xié hěn qīng, hěn shū fu.|These shoes are light and comfortable.
+盒子 很 轻，里面 没有 东西。|hé zi hěn qīng, lǐ mian méi yǒu dōng xi.|The box is light, there is nothing inside.
+我 的 包 不 轻。|wǒ de bāo bù qīng.|My bag is not light.
+这 把 椅子 很 轻，我 来 搬。|zhè bǎ yǐ zi hěn qīng, wǒ lái bān.|This chair is light, I will carry it.
+这里 没有 信号。|zhè lǐ méi yǒu xìn hào.|There is no signal here.
+电梯 里 信号 不 好。|diàn tī lǐ xìn hào bù hǎo.|The signal in the elevator is bad.
+地铁 里 也 有 信号。|dì tiě lǐ yě yǒu xìn hào.|There is a signal in the subway too.
+你 的 手机 有 信号 吗？|nǐ de shǒu jī yǒu xìn hào ma?|Does your phone have a signal?
+山 上 的 信号 很 好。|shān shang de xìn hào hěn hǎo.|The signal on the mountain is good.
+信号 不 好，我 听不懂 你 说 什么。|xìn hào bù hǎo, wǒ tīng bu dǒng nǐ shuō shén me.|The signal is bad, I cannot understand what you say.
+高铁 上 信号 怎么样？|gāo tiě shang xìn hào zěn me yàng?|How is the signal on the high-speed train?
+没有 信号，不能 打电话。|méi yǒu xìn hào, bù néng dǎ diàn huà.|There is no signal, I cannot call.
+这个 软件 很 好用。|zhè ge ruǎn jiàn hěn hǎo yòng.|This app is easy to use.
+我 用 这个 软件 学 汉语。|wǒ yòng zhè ge ruǎn jiàn xué hàn yǔ.|I learn Chinese with this app.
+这 是 什么 软件？|zhè shì shén me ruǎn jiàn?|What app is this?
+手机 里 有 太 多 软件。|shǒu jī lǐ yǒu tài duō ruǎn jiàn.|There are too many apps on the phone.
+这个 软件 是 免费 的。|zhè ge ruǎn jiàn shì miǎn fèi de.|This app is free.
+他 是 做 软件 的。|tā shì zuò ruǎn jiàn de.|He makes software.
+这个 软件 可以 翻译。|zhè ge ruǎn jiàn kě yǐ fān yì.|This app can translate.
+你 用 哪个 软件 看 地图？|nǐ yòng nǎ ge ruǎn jiàn kàn dì tú?|Which app do you use for maps?
+我 在 下载 一个 软件。|wǒ zài xià zài yí ge ruǎn jiàn.|I am downloading an app.
+请 先 下载 这个 软件。|qǐng xiān xià zài zhè ge ruǎn jiàn.|Please download this app first.
+下载 电影 要 一个 小时。|xià zài diàn yǐng yào yí ge xiǎo shí.|Downloading the movie takes an hour.
+这 本 书 可以 下载 吗？|zhè běn shū kě yǐ xià zài ma?|Can this book be downloaded?
+网上 可以 下载 音乐。|wǎng shang kě yǐ xià zài yīn yuè.|You can download music online.
+下载 的 速度 太 慢 了。|xià zài de sù dù tài màn le.|The download speed is too slow.
+你 下载 地图 了 吗？|nǐ xià zài dì tú le ma?|Have you downloaded the map?
+我 的 充电器 在 哪儿？|wǒ de chōng diàn qì zài nǎ ér?|Where is my charger?
+你 带 充电器 了 吗？|nǐ dài chōng diàn qì le ma?|Did you bring a charger?
+我 忘记 带 充电器 了。|wǒ wàng jì dài chōng diàn qì le.|I forgot to bring my charger.
+这个 充电器 坏 了。|zhè ge chōng diàn qì huài le.|This charger is broken.
+买 手机 送 充电器。|mǎi shǒu jī sòng chōng diàn qì.|Buy a phone and get a charger for free.
+可以 借 一下 你 的 充电器 吗？|kě yǐ jiè yí xià nǐ de chōng diàn qì ma?|Can I borrow your charger?
+充电器 在 桌子 上。|chōng diàn qì zài zhuō zi shang.|The charger is on the table.
+这 不 是 我 的 充电器。|zhè bú shì wǒ de chōng diàn qì.|This is not my charger.
+中国 的 插头 不 一样。|zhōng guó de chā tóu bù yí yàng.|The plugs in China are different.
+这个 插头 不能 用。|zhè ge chā tóu bù néng yòng.|This plug cannot be used.
+我 需要 一个 欧洲 插头。|wǒ xū yào yí ge ōu zhōu chā tóu.|I need a European plug.
+充电器 的 插头 坏 了。|chōng diàn qì de chā tóu huài le.|The plug of the charger is broken.
+酒店 有 这 种 插头 吗？|jiǔ diàn yǒu zhè zhǒng chā tóu ma?|Does the hotel have this kind of plug?
+插头 很 热，小心！|chā tóu hěn rè, xiǎo xīn!|The plug is hot, be careful!
+这 种 插头 在 哪儿 买？|zhè zhǒng chā tóu zài nǎ ér mǎi?|Where can I buy this kind of plug?
+去 旅行 要 带 插头。|qù lǚ xíng yào dài chā tóu.|Bring a plug when you travel.
+这个 手机 保修 一 年。|zhè ge shǒu jī bǎo xiū yì nián.|This phone has a one-year warranty.
+电脑 保修 几 年？|diàn nǎo bǎo xiū jǐ nián?|How many years is the computer under warranty?
+保修 的 时候 要 带 发票。|bǎo xiū de shí hou yào dài fā piào.|Bring the receipt for a warranty repair.
+二手车 没有 保修。|èr shǒu chē méi yǒu bǎo xiū.|Used cars have no warranty.
+洗衣机 保修 三 年。|xǐ yī jī bǎo xiū sān nián.|The washing machine has a three-year warranty.
+这个 还 在 保修 吗？|zhè ge hái zài bǎo xiū ma?|Is this still under warranty?
+在 欧洲 也 可以 保修 吗？|zài ōu zhōu yě kě yǐ bǎo xiū ma?|Does the warranty also work in Europe?
+保修 是 免费 的。|bǎo xiū shì miǎn fèi de.|Warranty repairs are free.
+请 给 我 发票。|qǐng gěi wǒ fā piào.|Please give me a receipt.
+你 要 发票 吗？|nǐ yào fā piào ma?|Do you need a receipt?
+发票 在 盒子 里。|fā piào zài hé zi lǐ.|The receipt is in the box.
+我 没有 找到 发票。|wǒ méi yǒu zhǎo dào fā piào.|I did not find the receipt.
+这 是 您 的 发票，谢谢。|zhè shì nín de fā piào, xiè xie.|Here is your receipt, thank you.
+公司 需要 发票。|gōng sī xū yào fā piào.|The company needs a receipt.
+没有 发票 不能 换。|méi yǒu fā piào bù néng huàn.|You cannot exchange it without a receipt.
+我 喜欢 蓝色。|wǒ xǐ huan lán sè.|I like blue.
+她 的 眼睛 是 蓝色 的。|tā de yǎn jing shì lán sè de.|Her eyes are blue.
+有 蓝色 的 手机 吗？|yǒu lán sè de shǒu jī ma?|Do you have a blue phone?
+蓝色 的 门 是 我 家。|lán sè de mén shì wǒ jiā.|The blue door is my home.
+他 买 了 一 辆 蓝色 的 车。|tā mǎi le yí liàng lán sè de chē.|He bought a blue car.
+蓝色 的 衣服 很 合适。|lán sè de yī fu hěn hé shì.|The blue clothes fit well.
 `;

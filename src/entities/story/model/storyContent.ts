@@ -46,6 +46,16 @@ import { theGiftWithTheWrongName } from '../data/the-gift-with-the-wrong-name.ts
 import { myTeachersSecretChallenge } from '../data/my-teachers-secret-challenge.ts';
 import { theTrainTicketSurprise } from '../data/the-train-ticket-surprise.ts';
 import { theWeekIChangedMyLife } from '../data/the-week-i-changed-my-life.ts';
+import { movingToANewHome } from '../data/moving-to-a-new-home.ts';
+import { myPhoneIsBroken } from '../data/my-phone-is-broken.ts';
+import { iDontWantToCookToday } from '../data/i-dont-want-to-cook-today.ts';
+import { aSundayWithoutPlans } from '../data/a-sunday-without-plans.ts';
+import { iWantToBuyAUsedCar } from '../data/i-want-to-buy-a-used-car.ts';
+import { exploringAChineseSupermarket } from '../data/exploring-a-chinese-supermarket.ts';
+import { myFirstHighSpeedTrainRide } from '../data/my-first-high-speed-train-ride.ts';
+import { dinnerWithMyChineseFriend } from '../data/dinner-with-my-chinese-friend.ts';
+import { findingAnApartmentInShanghai } from '../data/finding-an-apartment-in-shanghai.ts';
+import { buyingANewPhoneInChina } from '../data/buying-a-new-phone-in-china.ts';
 import { orderingAtAChineseCafe } from '../data/ordering-at-a-chinese-cafe.ts';
 import { shoppingAtAChineseSupermarket } from '../data/shopping-at-a-chinese-supermarket.ts';
 
@@ -95,6 +105,16 @@ export const readingStories: readonly ReadingStory[] = [
   myTeachersSecretChallenge,
   theTrainTicketSurprise,
   theWeekIChangedMyLife,
+  movingToANewHome,
+  myPhoneIsBroken,
+  iDontWantToCookToday,
+  aSundayWithoutPlans,
+  iWantToBuyAUsedCar,
+  exploringAChineseSupermarket,
+  myFirstHighSpeedTrainRide,
+  dinnerWithMyChineseFriend,
+  findingAnApartmentInShanghai,
+  buyingANewPhoneInChina,
   orderingAtAChineseCafe,
   shoppingAtAChineseSupermarket,
 ];

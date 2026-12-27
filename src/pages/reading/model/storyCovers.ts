@@ -4,10 +4,8 @@ import classmates from '@/shared/art/lesson/lesson-3/classmates.webp';
 import family from '@/shared/art/lesson/level/family.webp';
 import dinner from '@/shared/art/lesson/exercises/dinner.webp';
 import phone from '@/shared/art/lesson/exercises/smartphone.webp';
-import computer from '@/shared/art/lesson/exercises/computer.webp';
 import groceries from '@/shared/art/lesson/exercises/groceries.webp';
 import shopping from '@/shared/art/lesson/level/shopping.webp';
-import home from '@/shared/art/lesson/level/home.webp';
 import hskZero from '@/shared/art/reading/hsk-0.webp';
 import hskZeroPlus from '@/shared/art/reading/hsk-0-plus.webp';
 import hskOne from '@/shared/art/reading/hsk-1.webp';
@@ -17,6 +15,18 @@ import thailand from '@/shared/art/reading/a-trip-to-thailand.webp';
 import daNang from '@/shared/art/reading/a-week-in-da-nang.webp';
 import phuket from '@/shared/art/reading/a-month-in-phuket.webp';
 import pattaya from '@/shared/art/reading/a-week-in-pattaya.webp';
+import bangkok from '@/shared/art/reading/my-new-home-in-bangkok.webp';
+import dailyLife from '@/shared/art/reading/my-daily-life.webp';
+import moving from '@/shared/art/reading/moving-to-a-new-home.webp';
+import brokenPhone from '@/shared/art/reading/my-phone-is-broken.webp';
+import foodDelivery from '@/shared/art/reading/i-dont-want-to-cook-today.webp';
+import sunday from '@/shared/art/reading/a-sunday-without-plans.webp';
+import usedCar from '@/shared/art/reading/i-want-to-buy-a-used-car.webp';
+import chineseSupermarket from '@/shared/art/reading/exploring-a-chinese-supermarket.webp';
+import highSpeedTrain from '@/shared/art/reading/my-first-high-speed-train-ride.webp';
+import familyDinner from '@/shared/art/reading/dinner-with-my-chinese-friend.webp';
+import shanghaiApartment from '@/shared/art/reading/finding-an-apartment-in-shanghai.webp';
+import phones from '@/shared/art/reading/buying-a-new-phone-in-china.webp';
 import keys from '@/shared/art/reading/where-are-my-keys.webp';
 import umbrella from '@/shared/art/reading/it-started-raining.webp';
 import books from '@/shared/art/reading/at-the-library.webp';
@@ -78,8 +88,18 @@ const covers = new Map([
   ['a-week-in-da-nang', daNang],
   ['a-month-in-phuket', phuket],
   ['a-week-in-pattaya', pattaya],
-  ['my-new-home-in-bangkok', home],
-  ['my-daily-life', computer],
+  ['my-new-home-in-bangkok', bangkok],
+  ['my-daily-life', dailyLife],
+  ['moving-to-a-new-home', moving],
+  ['my-phone-is-broken', brokenPhone],
+  ['i-dont-want-to-cook-today', foodDelivery],
+  ['a-sunday-without-plans', sunday],
+  ['i-want-to-buy-a-used-car', usedCar],
+  ['exploring-a-chinese-supermarket', chineseSupermarket],
+  ['my-first-high-speed-train-ride', highSpeedTrain],
+  ['dinner-with-my-chinese-friend', familyDinner],
+  ['finding-an-apartment-in-shanghai', shanghaiApartment],
+  ['buying-a-new-phone-in-china', phones],
   ['the-student-who-isnt-a-student', teacherCover],
   ['the-coffee-nobody-wants', teaCup],
   ['the-wrong-chinese-notebook', notebook],

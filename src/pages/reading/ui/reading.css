@@ -323,6 +323,25 @@ html:has(.reading-catalog):not([data-theme='dark']) {
     border-radius: 10px;
   }
 
+  /* Keep the subjects in frame when the title wraps on narrow screens. */
+  .reading-tiles
+    .reading-card:is(
+      [href$='/my-first-high-speed-train-ride'],
+      [href$='/dinner-with-my-chinese-friend'],
+      [href$='/buying-a-new-phone-in-china']
+    )
+    img {
+    max-height: min(21vw, 105px);
+  }
+
+  .reading-card[href$='/my-first-high-speed-train-ride'] img {
+    object-position: 70% center;
+  }
+
+  .reading-card[href$='/buying-a-new-phone-in-china'] img {
+    object-position: 77% center;
+  }
+
   .reading-tiles .reading-card-copy {
     gap: 3px;
     padding-block: 0;
