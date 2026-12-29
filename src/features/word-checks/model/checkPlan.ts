@@ -118,11 +118,3 @@ export const nextWord = (
 
 export const readyCount = (plan: readonly StagePlan[]) =>
   plan.reduce((sum, { ready }) => sum + ready.length, 0);
-
-// The words that can be checked now, those too few for a check of their stage too.
-export const readyWordCount = (plan: readonly StagePlan[]) =>
-  plan.reduce(
-    (sum, { ready, readyWords }) =>
-      sum + readyWords + ready.reduce((n, { words }) => n + words.length, 0),
-    0,
-  );

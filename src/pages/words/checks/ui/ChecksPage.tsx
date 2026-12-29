@@ -1,19 +1,17 @@
 import { Link, useNavigate } from 'react-router';
 import {
   checkReport,
-  nearestText,
-  readyCount,
-  readyWordCount,
-  timeLeftText,
+  nextStep,
+  nextWord,
+  nextWordText,
   stageReports,
   startCheck,
   useWordChecks,
   type ReadyCheck,
 } from '@/features/word-checks/index.ts';
-import ReportFigures, {
-  Figures,
-} from '@/pages/words/checks/ui/ReportFigures.tsx';
 import CardHeading from '@/pages/words/checks/ui/CardHeading.tsx';
+import NextStepCard from '@/pages/words/checks/ui/NextStepCard.tsx';
+import ReportFigures from '@/pages/words/checks/ui/ReportFigures.tsx';
 import StageCard from '@/pages/words/checks/ui/StageCard.tsx';
 import { checkPoolPath, vocabularyPath } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
@@ -22,12 +20,15 @@ import { WriteIcon } from '@/shared/ui/index.ts';
 import { StudyPageHeader } from '@/widgets/study-header/index.ts';
 import '@/pages/words/checks/ui/checks.css';
 
-// '/vocabulary/checks': which checks of the known words can be started, when the next words
-// are ready, and how the checks went.
+// '/vocabulary/checks': the check to go on with or to start, the others of every stage, when
+// the next words are ready, and how the checks went.
 export default function ChecksPage() {
   const navigate = useNavigate();
-  const { progress, statuses, checks, plan, now, checkedAt, nextAt, checkNow } =
+  const { progress, statuses, checks, plan, now, nextAt, checkNow } =
     useWordChecks();
+  const step = nextStep(plan, statuses);
+  // A word that became ready since the last look: only another look puts it in a check.
+  const next = step.kind === 'waiting' ? undefined : nextWord(plan);
   const finished = checks.filter((check) => check.finished);
 
   const start = (check: ReadyCheck) => {
@@ -46,33 +47,30 @@ export default function ChecksPage() {
         icon="target"
       />
 
-      <section className="study-card checks-card checks-now">
-        <div role="status">
-          <Figures
-            figures={[
-              { label: t.checks.wordsReady, value: readyWordCount(plan) },
-              { label: t.checks.checksReady, value: readyCount(plan) },
-              { label: t.checks.nextIn, value: timeLeftText(plan, now) },
-            ]}
-          />
+      <NextStepCard step={step} plan={plan} now={now} onStart={start} />
+
+      <div className="checks-refresh">
+        <div>
+          {next && next.readyAt <= now && (
+            <p className="checks-note">{nextWordText(next, now)}</p>
+          )}
           <p className="checks-note">
-            {nearestText(plan, now, false) ?? t.checks.nobodyWaits}
-          </p>
-          <p className="checks-note">
-            {t.checks.checkedAt(
-              formatDateTime(checkedAt),
-              formatDateTime(nextAt),
-            )}
+            {t.checks.nextRefresh(formatDateTime(nextAt))}
           </p>
         </div>
-        <button type="button" className="checks-action" onClick={checkNow}>
+        <button type="button" onClick={checkNow}>
           <WriteIcon name="restart" />
-          {t.checks.checkNow}
+          {t.checks.refresh}
         </button>
-      </section>
+      </div>
 
       {plan.map((stage) => (
-        <StageCard key={stage.stage} plan={stage} onStart={start} />
+        <StageCard
+          key={stage.stage}
+          plan={stage}
+          shownAbove={'check' in step ? step.check.id : undefined}
+          onStart={start}
+        />
       ))}
 
       <section

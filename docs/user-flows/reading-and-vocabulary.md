@@ -76,12 +76,15 @@ unavailable. The word card can report a missing Chinese voice or a playback fail
 ## Check known words
 
 1. Open **Word checks** (`/vocabulary/checks`) from My Vocabulary. A word can take Check 1
-   168 hours after it became Known, Check 2 168 hours after Check 1, and Mastered 320 hours
+   7 days after it became Known, Check 2 7 days after Check 1, and Mastered 13 days 8 hours
    after Check 2. A row in My Vocabulary shows these dates.
-2. The app looks for words that have waited long enough every day at 09:00. **Check now** looks
-   at once and tells how many words are ready and how long until the next one. Six words are enough for a check; more than 15 are split evenly into several. Each
-   stage shows its checks, the next word with its time, and the words still waiting.
-3. Select **Start**. The words of a started check no longer change. Finish the five exercises
+2. The top of the page, and the link to it in My Vocabulary, tell what to do now: **Resume
+   check** for the check started last, **Start check** for a new one, or how many words are
+   ready and when there will be enough. The app looks for words that have waited long enough
+   every day at 09:00; **Refresh** looks at once. Six words are enough for a check; more than 15
+   are split evenly into several. Each stage below shows its other checks, the next word with
+   its time, and the words still waiting.
+3. Select **Start check**. The words of a started check no longer change. Finish the five exercises
    (writing is optional and adds no mistakes) and work through the mistakes of the check. A word gets its new status
    once every exercise is finished and it is not in the mistakes.
 4. **Statistics** counts the words passed, accuracy, missed words and time of each stage and of

@@ -1,7 +1,13 @@
 import { Link } from 'react-router';
-import type { ReadyCheck, StagePlan } from '@/features/word-checks/index.ts';
+import {
+  enoughText,
+  progressText,
+  type ReadyCheck,
+  type StagePlan,
+} from '@/features/word-checks/index.ts';
+import { waitingWordsId } from '@/pages/words/checks/model/waitingWords.ts';
 import CardHeading from '@/pages/words/checks/ui/CardHeading.tsx';
-import { CHECK_MIN, checkPoolPath } from '@/shared/config/index.ts';
+import { checkPoolPath } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { formatDateTime } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
@@ -13,22 +19,34 @@ const stageIcons = {
 } as const;
 
 // Why there is nothing to start: too few words are ready, and when enough will be.
-function waitingNote({ readyWords, waiting, opensAt }: StagePlan) {
+function waitingNote({ stage, readyWords, waiting, opensAt }: StagePlan) {
   if (!waiting.length) return t.checks.noWords;
-  if (opensAt !== undefined)
-    return t.checks.opens(readyWords, formatDateTime(opensAt));
-  return t.checks.tooFew(waiting.length, CHECK_MIN - waiting.length);
+  const enough = enoughText({ opensAt }, waiting);
+  return opensAt === undefined
+    ? enough
+    : `${t.checks.fewReady(readyWords, t.wordStatus[stage])}. ${enough}`;
 }
 
-// One stage: the checks under way, those that can be started and the words still waiting.
+// One stage: the checks under way, those that can be started and the words still waiting. The
+// check at the top of the page is left out, and so is a stage with nothing else.
 export default function StageCard({
   plan,
+  shownAbove,
   onStart,
 }: {
   plan: StagePlan;
+  shownAbove: string | undefined; // the id of a check
   onStart: (check: ReadyCheck) => void;
 }) {
-  const { stage, started, ready, waiting, next } = plan;
+  const { stage, waiting, next } = plan;
+  const others = <T extends { id: string }>(checks: readonly T[]) =>
+    checks.filter((check) => check.id !== shownAbove);
+  const started = others(plan.started);
+  const ready = others(plan.ready);
+  const above =
+    started.length < plan.started.length || ready.length < plan.ready.length;
+  if (above && !started.length && !ready.length && !waiting.length) return null;
+
   const id = `checks-${stage}`;
   return (
     <section
@@ -50,13 +68,7 @@ export default function StageCard({
               <Link className="checks-row" to={checkPoolPath(check.id)}>
                 <span>
                   <strong>{check.title}</strong>
-                  <span className="checks-note">
-                    {t.checks.progress(
-                      check.done,
-                      check.total,
-                      check.waiting.length,
-                    )}
-                  </span>
+                  <span className="checks-note">{progressText(check)}</span>
                 </span>
                 <span className="checks-action">
                   {t.checks.resume}
@@ -68,7 +80,7 @@ export default function StageCard({
         </ul>
       )}
 
-      {ready.length > 0 ? (
+      {ready.length > 0 && (
         <ul className="checks-list" role="list">
           {ready.map((check) => (
             <li key={check.id} className="checks-row">
@@ -93,7 +105,8 @@ export default function StageCard({
             </li>
           ))}
         </ul>
-      ) : (
+      )}
+      {plan.ready.length === 0 && (
         <p className="checks-note">{waitingNote(plan)}</p>
       )}
 
@@ -109,7 +122,7 @@ export default function StageCard({
       )}
 
       {waiting.length > 0 && (
-        <details className="checks-words">
+        <details className="checks-words" id={waitingWordsId(stage)}>
           <summary>{t.checks.waiting(waiting.length)}</summary>
           <ul role="list">
             {waiting.map(({ word: { w, py, en }, readyAt }) => (

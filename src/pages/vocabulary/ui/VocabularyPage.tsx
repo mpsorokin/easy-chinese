@@ -32,9 +32,8 @@ import {
 import VocabularyRow from '@/pages/vocabulary/ui/VocabularyRow.tsx';
 import { wordPractice } from '@/widgets/stats/index.ts';
 import {
-  availableText,
-  nearestText,
-  readyCount,
+  nextStep,
+  stepText,
   useWordChecks,
 } from '@/features/word-checks/index.ts';
 import { checksPath, vocabularyRowId } from '@/shared/config/index.ts';
@@ -42,17 +41,15 @@ import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/vocabulary/ui/vocabulary.css';
 
-// Where the known words are checked: how many checks can be started, or the next word.
+// Where the known words are checked: the check to go on with or to start, or the next word.
 function ChecksLink() {
-  const { plan, now } = useWordChecks();
+  const { plan, statuses, now } = useWordChecks();
   return (
     <Link className="study-card vocabulary-checks" to={checksPath}>
       <WriteIcon name="target" />
       <span>
         <strong>{t.checks.title}</strong>
-        <span>
-          {(!readyCount(plan) && nearestText(plan, now)) || availableText(plan)}
-        </span>
+        <span>{stepText(nextStep(plan, statuses), now)}</span>
       </span>
       <WriteIcon name="chevron" />
     </Link>
@@ -73,12 +70,12 @@ export default function VocabularyPage() {
     visit,
     show,
     write,
-  const list = useRef<HTMLUListElement>(null);
-  const leftNotice = useRef<HTMLElement>(null);
-  const firstNewRow = useRef<number>(undefined);
   } = useVocabularyList(() =>
     vocabulary.some(({ w }) => statuses[w] === 'learning') ? 'learning' : 'all',
   );
+  const list = useRef<HTMLUListElement>(null);
+  const leftNotice = useRef<HTMLElement>(null);
+  const firstNewRow = useRef<number>(undefined);
   const searchField = useRef<HTMLInputElement>(null);
   const filterGroup = useRef<HTMLDivElement>(null);
   const counts = statusCounts(vocabulary, statuses);
@@ -90,15 +87,18 @@ export default function VocabularyPage() {
   );
 
   // Typing stays responsive: the list follows the field once React has time for it.
-  const written = (w: string) =>
-    writingStatus(journals[w]) !== 'new' ||
-    practiceOf.get(w)?.written !== undefined;
   const search = useDeferredValue(query);
   const searching = search.trim() !== '';
   const matches = searchVocabulary(search);
+  const written = (w: string) =>
+    writingStatus(journals[w]) !== 'new' ||
+    practiceOf.get(w)?.written !== undefined;
   const { results, inOtherStatuses, hiddenByPractice } = filterVocabulary(
     matches,
     { statuses, status: filter, practice, written },
+  );
+  const hasMatchesInOtherFilters = searching && inOtherStatuses;
+
   // The word that was opened to write: its row is among those shown, or a note says why the
   // filters hide it now.
   const wordAt = results.findIndex(({ w }) => w === word);
@@ -155,9 +155,6 @@ export default function VocabularyPage() {
     event.preventDefault();
     void write(w, limit);
   }
-
-  );
-  const hasMatchesInOtherFilters = searching && inOtherStatuses;
 
   function showAll() {
     void show({ status: 'all' });
@@ -306,18 +303,18 @@ export default function VocabularyPage() {
                 practiceOf.get(entry.w) ?? wordPractice(progress, entry.w)
               }
               journal={journals[entry.w]}
-              onWrite={openWriting}
               status={statuses[entry.w]}
               dates={dates[entry.w]}
               beforeStatusChange={moveFocusBeforeRemovingWord}
+              onWrite={openWriting}
             />
+          ))}
+        </ul>
+      )}
       {more > 0 && (
         <button type="button" className="vocabulary-more" onClick={showMore}>
           {t.vocabularyShowMore(more)}
         </button>
-      )}
-          ))}
-        </ul>
       )}
     </main>
   );

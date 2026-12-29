@@ -7,7 +7,7 @@ const percent = (part: number, all: number) =>
 type Figure = { label: string; value: string | number };
 
 // Figures side by side, as on the statistics page.
-export const Figures = ({ figures }: { figures: readonly Figure[] }) => (
+const Figures = ({ figures }: { figures: readonly Figure[] }) => (
   <dl className="checks-figures">
     {figures.map(({ label, value }) => (
       <div key={label}>

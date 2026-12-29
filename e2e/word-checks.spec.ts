@@ -60,9 +60,25 @@ test.describe('known words that waited long enough', () => {
   test('make a check, which counts in Stats', async ({ page }) => {
     await page.goto('/vocabulary');
     await page.getByRole('link', { name: t.checks.title }).click();
-    await page.getByRole('button', { name: /^Start Check 1/ }).click();
+    await page.getByRole('button', { name: t.checks.startCheck }).click();
     await expect(page).toHaveURL(/\/vocabulary\/checks\/check1-/);
     const id = new URL(page.url()).pathname.split('/').at(-1)!;
+
+    // Left before the first exercise, the same check is offered again, after a reload too.
+    await page.goto('/vocabulary');
+    const checks = page.getByRole('link', { name: t.checks.title });
+    await expect(checks).toContainText('Check 1 · 0 of 5 exercises');
+    await checks.click();
+    const resume = page.getByRole('link', { name: t.checks.resumeCheck });
+    await expect(resume).toBeVisible();
+    await page.reload();
+    await expect(resume).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: t.checks.startCheck }),
+    ).toHaveCount(0);
+    await resume.click();
+    await expect(page).toHaveURL(new RegExp(`/vocabulary/checks/${id}$`));
+
     await page
       .getByRole('link', { name: t.classTranslation['zh-en'], exact: true })
       .click();

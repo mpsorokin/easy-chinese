@@ -21,6 +21,12 @@ const chineseNumber = (n: number) => (n < 100 ? numeral(n) : String(n));
 const count = (n: number, one: string, many?: string) =>
   `${n} ${plural(n, one, many)}`;
 
+// 168 → "7 days", 320 → "13 days 8 hours".
+const waitTime = (hours: number) =>
+  [[Math.floor(hours / 24), 'day'] as const, [hours % 24, 'hour'] as const]
+    .flatMap(([n, unit]) => (n ? count(n, unit) : []))
+    .join(' ');
+
 // 5242880 → "5 MB", 300 → "1 KB".
 const fileSize = (bytes: number) => {
   const kb = Math.ceil(bytes / 1024);
@@ -239,12 +245,6 @@ export const t = {
   vocabularyClearSearch: 'Clear search',
   vocabularyBrowseAll: 'Browse all words',
   vocabularyShowResults: 'Show all results',
-  wordDetails: 'Word details',
-  wordStatusLabel: (word: string) => `Status for ${word}`,
-  wordStatus: {
-    new: 'New',
-    learning: 'Learning',
-    known: 'Known',
   vocabularyShowMore: (n: number) => `Show ${n} more`,
   // Why the word just written is not in the list any more.
   vocabularyLeftWritten: (word: string) =>
@@ -252,6 +252,12 @@ export const t = {
   vocabularyLeftStatus: (word: string, status: string) =>
     `${word} is under ${status} now, so it left this list.`,
   vocabularyShowAll: 'Show all',
+  wordDetails: 'Word details',
+  wordStatusLabel: (word: string) => `Status for ${word}`,
+  wordStatus: {
+    new: 'New',
+    learning: 'Learning',
+    known: 'Known',
     check1: 'Check 1',
     check2: 'Check 2',
     mastered: 'Mastered',
@@ -265,32 +271,30 @@ export const t = {
     description: `Known words are checked twice, then once more to be Mastered. A check has ${CHECK_MIN} to ${CHECK_MAX} words.`,
     back: 'Back to the check',
     rule: {
-      check1: `${CHECK_WAIT_HOURS.check1} hours after Known`,
-      check2: `${CHECK_WAIT_HOURS.check2} hours after Check 1`,
-      mastered: `${CHECK_WAIT_HOURS.mastered} hours after Check 2`,
+      check1: `${waitTime(CHECK_WAIT_HOURS.check1)} after Known`,
+      check2: `${waitTime(CHECK_WAIT_HOURS.check2)} after Check 1`,
+      mastered: `${waitTime(CHECK_WAIT_HOURS.mastered)} after Check 2`,
     },
-    checkNow: 'Check now',
-    // How many words can be checked now, in how many checks.
-    available: (words: number, checks: number) =>
-      !words
-        ? 'No words ready yet'
-        : `${count(words, 'word')} ready · ` +
-          (checks
-            ? `${count(checks, 'check')} to start`
-            : 'not enough for a check yet'),
+    refresh: 'Refresh',
+    nextRefresh: (date: string) => `Next refresh: ${date}`,
+    // What to do now, on top of the page and in the link to it.
+    inProgress: (words: number) => `In progress · ${count(words, 'word')}`,
+    resumeCheck: 'Resume check',
+    readyFor: (words: number, status: string) =>
+      `${count(words, 'word')} ready for ${status}`,
+    startCheck: 'Start check',
+    fewReady: (ready: number, status: string) =>
+      `${ready} of ${CHECK_MIN} words ready for ${status}`,
+    viewWords: 'View words',
+    nothingReady: 'No words ready yet',
+    newReady: 'New words are ready',
+    markKnown: 'Mark words as Known to start your first review',
+    browse: 'Browse vocabulary',
     nearest: (word: string, status: string, left: string, date: string) =>
       `Next word in ${left}: ${word}, for ${status} (${date})`,
-    nearestDate: (word: string, status: string, date: string) =>
-      `Next word: ${word}, for ${status}, ${date}.`,
-    wordsReady: 'Words ready',
-    checksReady: 'Checks to start',
-    nextIn: 'Next word in',
-    now: 'Now',
     nearestReady: (word: string, status: string) =>
-      `${word} is ready for ${status} now: press Check now.`,
+      `${word} is ready for ${status} now: press Refresh.`,
     nobodyWaits: 'No more words are waiting for a check.',
-    checkedAt: (last: string, next: string) =>
-      `Looked for words ${last}. Next time by itself: ${next}.`,
     ready: (words: number) => `Ready: ${count(words, 'word')}`,
     start: 'Start',
     startLabel: (status: string, words: string) => `Start ${status}: ${words}`,
@@ -299,10 +303,9 @@ export const t = {
       `${done} of ${total} exercises` +
       (mistakes ? ` · ${count(mistakes, 'mistake')} to review` : ''),
     noWords: 'No words are waiting for this check.',
-    opens: (ready: number, date: string) =>
-      `${ready} of ${CHECK_MIN} words ready. Enough for a check: ${date}.`,
-    tooFew: (waiting: number, missing: number) =>
-      `${count(waiting, 'word')} waiting: ${missing} more needed for a check.`,
+    enoughAt: (date: string) => `Enough for a check: ${date}.`,
+    tooFew: (waiting: number) =>
+      `${count(waiting, 'word')} waiting: ${CHECK_MIN - waiting} more needed for a check.`,
     nextWord: 'Next word:',
     waiting: (n: number) => `Waiting words (${n})`,
     optional: 'Optional',

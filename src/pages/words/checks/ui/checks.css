@@ -94,25 +94,55 @@
   line-height: 1.45;
 }
 
-.checks-now {
-  justify-items: center;
-  text-align: center;
+.checks-step {
+  display: grid;
+  gap: 5px;
 }
 
-.checks-now > div {
-  width: 100%;
+.checks-kicker {
+  color: var(--study-action);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.checks-now .checks-figures {
-  margin-block-end: 12px;
+.checks-card > .checks-action {
+  justify-self: start;
+  text-decoration: none;
 }
 
-.checks-now .checks-figures > div + div {
-  border-inline-start: 1px solid var(--study-line);
+.checks-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding-inline: 6px;
 }
 
-.checks-now .checks-figures dd {
-  font-size: clamp(1.3rem, 5.6vw, 2rem);
+.checks-refresh button {
+  display: inline-flex;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--study-action);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.checks-refresh button:hover {
+  background: var(--accent-soft);
+}
+
+.checks-refresh .write-icon {
+  width: 16px;
+  height: 16px;
 }
 
 .checks-list {
@@ -173,7 +203,7 @@ a.checks-row:hover {
   font-weight: 650;
 }
 
-:is(button.checks-action:hover, a.checks-row:hover .checks-action) {
+:is(.checks-action:hover, a.checks-row:hover .checks-action) {
   background: var(--accent-fill-hover);
 }
 

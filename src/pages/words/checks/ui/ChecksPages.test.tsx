@@ -34,10 +34,6 @@ function known(since: number) {
   _resetStoredValues();
 }
 
-// Words ready, checks to start and the time left.
-const figures = () =>
-  [...document.querySelectorAll('.checks-now dd')].map((el) => el.textContent);
-
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(NOW);
@@ -51,13 +47,15 @@ it('shows new words after the daily look or a look by hand', () => {
   // Ready at 11:00: after today's look at 09:00.
   known(NOW - 169 * HOUR);
   renderRoute(routes, checksPath);
-  expect(screen.getByText(t.checks.now)).toBeTruthy();
+  expect(screen.getByRole('heading', { name: t.checks.newReady })).toBeTruthy();
   expect(screen.getByText(/ is ready for Check 1 now/)).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: t.checks.checkNow }));
-  expect(figures()).toEqual(['6', '1', t.stats.none]);
+  fireEvent.click(screen.getByRole('button', { name: t.checks.refresh }));
+  expect(
+    screen.getByRole('heading', { name: t.checks.readyFor(6, 'Check 1') }),
+  ).toBeTruthy();
 });
 
-it('tells how many words are ready and the time left until the next', () => {
+it('shows the words when too few are ready', () => {
   known(NOW - 200 * HOUR);
   localStorage.setItem(
     'hanzi:vocabularyDates',
@@ -69,13 +67,20 @@ it('tells how many words are ready and the time left until the next', () => {
   );
   _resetStoredValues();
   renderRoute(routes, checksPath);
-  expect(figures()).toEqual(['4', '0', '1 d 3 h']);
+  expect(
+    screen.getByRole('heading', { name: t.checks.fewReady(4, 'Check 1') }),
+  ).toBeTruthy();
+  const waiting = document.querySelector<HTMLDetailsElement>('.checks-words')!;
+  waiting.scrollIntoView = vi.fn();
+  expect(waiting.open).toBe(false);
+  fireEvent.click(screen.getByRole('button', { name: t.checks.viewWords }));
+  expect(waiting.open).toBe(true);
 });
 
 it('starts a check, asks its words and reports how it went', () => {
   known(NOW - 200 * HOUR);
   const { router } = renderRoute(routes, checksPath);
-  fireEvent.click(screen.getByRole('button', { name: /^Start Check 1/ }));
+  fireEvent.click(screen.getByRole('button', { name: t.checks.startCheck }));
   const [id, pool] = Object.entries(getProgress().checkPools!)[0]!;
   expect(router.state.location.pathname).toBe(`${checksPath}/${id}`);
   expect([...pool.words].sort()).toEqual([...words].sort());
@@ -108,6 +113,32 @@ it('starts a check, asks its words and reports how it went', () => {
   cleanup();
   renderRoute(routes, checksPath);
   expect(screen.getByRole('heading', { name: t.checks.history })).toBeTruthy();
+});
+
+it('puts a started check on top, once', () => {
+  known(NOW - 200 * HOUR);
+  const { router } = renderRoute(routes, checksPath);
+  fireEvent.click(screen.getByRole('button', { name: t.checks.startCheck }));
+  const id = Object.keys(getProgress().checkPools!)[0]!;
+  cleanup();
+
+  renderRoute(routes, checksPath);
+  expect(screen.getByText(t.checks.inProgress(6))).toBeTruthy();
+  expect(
+    screen
+      .getByRole('link', { name: t.checks.resumeCheck })
+      .getAttribute('href'),
+  ).toBe(router.state.location.pathname);
+  expect(document.querySelectorAll(`a[href$="${id}"]`)).toHaveLength(1);
+  expect(Object.keys(getProgress().checkPools!)).toEqual([id]);
+});
+
+it('sends a learner without known words to the vocabulary', () => {
+  renderRoute(routes, checksPath);
+  expect(
+    screen.getByRole('heading', { name: t.checks.markKnown }),
+  ).toBeTruthy();
+  expect(screen.getByRole('link', { name: t.checks.browse })).toBeTruthy();
 });
 
 it('returns from a check that does not exist', () => {
