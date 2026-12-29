@@ -1,0 +1,36 @@
+.path-visit {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--warm-surface);
+}
+
+.path-visit p {
+  margin: 0;
+  color: var(--warm-secondary);
+  font-size: 0.9375rem;
+}
+
+.path-visit-return {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 90vw, 500px);
+  margin: 0 auto 8px;
+}
+
+.path-visit-return .btn {
+  min-width: 0;
+  height: 44px;
+  flex: 1 1 auto;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+}
+
+.path-visit-return .btn.primary {
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}

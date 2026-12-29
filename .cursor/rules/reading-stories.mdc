@@ -17,7 +17,7 @@ only.
    file name.
 2. Import the first and add it to `readingStories` in `src/entities/story/model/storyContent.ts`. The
    order of that list is the order of the stories: a folder numbers them 1., 2., … before the title
-3. In `src/pages/reading/model/storyCovers.ts`, add a cover to `covers` (an image in
+3. In `src/entities/story/model/storyCovers.ts`, add a cover to `covers` (an image in
    `src/shared/art/reading/<id>.webp`).
 4. Run `npm run check`.
 

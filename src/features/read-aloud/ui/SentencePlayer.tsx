@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import {
@@ -10,9 +11,11 @@ import PlayerBar from './PlayerBar.tsx';
 export default function SentencePlayer({
   audio,
   count,
+  above,
 }: {
   audio: SentenceAudio;
   count: number;
+  above?: ReactNode;
 }) {
   const number = audio.index + 1;
   const status = !audio.supported
@@ -37,6 +40,7 @@ export default function SentencePlayer({
         onChange: (value) => audio.goTo(value - 1),
       }}
       status={status}
+      above={above}
     >
       <PlaybackSpeed
         speed={audio.speed}

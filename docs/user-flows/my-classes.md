@@ -8,6 +8,7 @@ short summary in English and Chinese.
 1. Select **Open lesson** to open `/my-classes/{lesson}`.
 2. Jump to a section using the contents links. Read the notes and, where provided, expand the
    answer key. Use the neighboring lesson links or return to the catalog.
+   The card under **Exercises** opens the chapter of [Story Path](story-path.md) for this lesson.
 
 ## Practice translation, listening or writing
 
@@ -79,7 +80,7 @@ The catalog card of each lesson shows its progress and medal. Radicals follow th
 1. On the account page (`/account`) open **Progress backup** and select **Export progress**. The
    download is a JSON file named `easy-chinese-progress-YYYY-MM-DD.json`. It contains all learning
    progress: results of the course, classes and stories, review schedule, streak,
-   mistakes, unfinished rounds, word statuses and handwriting. Settings such as the theme stay
+   mistakes, unfinished rounds, word statuses, handwriting and Story Path. Settings such as the theme stay
    on the device.
 2. On the destination browser, open the same page, select **Import progress** and choose that
    file. Import merges it into what is there: the better result of each activity stays, and

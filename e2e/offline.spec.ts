@@ -25,6 +25,14 @@ test('after the first visit the app works without a network', async ({
   // A deep link to another page loads too (navigation fallback to index.html).
   await page.goto(vocabularyPath);
   await expect(page.getByRole('heading', { name: t.vocabulary })).toBeVisible();
+
+  // A step of Story Path: its exercises and the text of its story were never opened online.
+  await page.goto('/story-path/lesson-11/vocabulary');
+  await expect(page.locator('.quiz-option').first()).toBeVisible();
+  await page.goto(
+    '/reading/hsk-0/my-new-classmate/read?path=lesson-1/plot&lines',
+  );
+  await expect(page.locator('.story-sentence-marked').first()).toBeVisible();
 });
 
 test('the manifest has no id of its own, so apps on one github.io stay apart', async ({

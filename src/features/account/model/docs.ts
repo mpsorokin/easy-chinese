@@ -16,6 +16,11 @@ import {
   normalizeWritings,
   type Writings,
 } from '@/entities/grammar/index.ts';
+import {
+  mergeStoryPath,
+  normalizeStoryPath,
+  type StoryPathProgress,
+} from '@/entities/story-path/index.ts';
 import { isRecord } from '@/shared/lib/index.ts';
 
 export type Doc = Record<string, unknown>;
@@ -35,6 +40,7 @@ export function toDocs(
   p: Progress,
   words: WordMarks,
   writings: Writings = {},
+  storyPath: StoryPathProgress = {},
 ): Docs {
   const docs = new Map<string, Record<string, Record<string, unknown>>>();
   const put = <T>(
@@ -68,6 +74,8 @@ export function toDocs(
     owner(`check:${key}`),
   );
   put('writings', writings, (_, { unit }) => `grammar:${unit}`);
+  // A chapter of Story Path belongs to its class: 'lesson-11' goes with 'class:11'.
+  put('storyPath', storyPath, (key) => key.replace(/^lesson-/, 'class:'));
   put('mistakes', p.mistakes, owner);
 
   const whole = {
@@ -106,10 +114,12 @@ export function fromDocs(docs: readonly unknown[]): {
   progress: Progress;
   words: WordMarks;
   writings: Writings;
+  storyPath: StoryPathProgress;
 } {
   const raw: Doc = { ...emptyProgress() };
   let words: WordMarks = {};
   let writings: Writings = {};
+  let storyPath: StoryPathProgress = {};
   for (const doc of docs) {
     if (!isRecord(doc)) continue;
     for (const [field, part] of Object.entries(doc)) {
@@ -118,6 +128,8 @@ export function fromDocs(docs: readonly unknown[]): {
         words = mergeWordMarks(words, normalizeWordMarks(part));
       else if (field === 'writings')
         writings = mergeWritings(writings, normalizeWritings(part));
+      else if (field === 'storyPath')
+        storyPath = mergeStoryPath(storyPath, normalizeStoryPath(part));
       else raw[field] = { ...(raw[field] as Doc | undefined), ...part };
     }
   }
@@ -125,6 +137,7 @@ export function fromDocs(docs: readonly unknown[]): {
     progress: normalizeProgress(raw) ?? emptyProgress(),
     words,
     writings,
+    storyPath,
   };
 }
 

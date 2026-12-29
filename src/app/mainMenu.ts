@@ -42,6 +42,7 @@ const pagesWithMenu = [
   '/hsk/:level/topics/:lesson',
   '/hsk/:level/lessons/:lesson',
   '/reading/:folder?/:story?',
+  '/story-path/:chapter?',
   '/grammar/:unit?',
   '/grammar/:unit/reference',
   '/grammar/:unit/words',

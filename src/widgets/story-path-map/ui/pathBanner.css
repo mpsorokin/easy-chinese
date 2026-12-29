@@ -1,0 +1,91 @@
+/* The pages of Story Path: their column, the card at the top and its buttons. */
+.path-page {
+  --page-width: 860px;
+  --page-mobile-gutter: clamp(10px, 3.5vw, 18px);
+  gap: 16px;
+  padding-block: 8px calc(24px + env(safe-area-inset-bottom));
+}
+
+html:has(.path-page, .path-step-page):not([data-theme='dark']) {
+  --page-background: var(--warm-page);
+}
+
+.path-banner {
+  --banner-art: url('../../../shared/art/story-path/path-day.webp');
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 4.4vw, 30px);
+  border: 1px solid var(--warm-edge);
+  border-radius: clamp(18px, 3vw, 26px);
+  background:
+    linear-gradient(
+      to top,
+      var(--warm-surface) 45%,
+      color-mix(in srgb, var(--warm-surface) 72%, transparent)
+    ),
+    var(--banner-art) right top / max(100%, 560px) auto no-repeat
+      var(--warm-surface);
+}
+
+[data-theme='dark'] .path-banner {
+  --banner-art: url('../../../shared/art/story-path/path-night.webp');
+}
+
+.path-banner h1 {
+  margin: 0;
+  font:
+    bold clamp(30px, 8.4vw, 48px) / 1.06 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.path-banner h1:focus {
+  outline: none;
+}
+
+.path-banner p {
+  max-width: 54ch;
+  margin: 6px 0 0;
+  color: var(--warm-secondary);
+  line-height: 1.45;
+}
+
+.path-banner .path-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0 0 6px;
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.path-total > span:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-bottom: 6px;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.path-banner .path-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.path-banner .btn {
+  min-height: 48px;
+  height: auto;
+  flex: 1 1 auto;
+  padding: 8px 16px;
+}
+
+.path-banner .btn.primary {
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}

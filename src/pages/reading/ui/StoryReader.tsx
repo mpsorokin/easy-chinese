@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { HskWord } from '@/entities/hanzi/index.ts';
-import type { ReadingLine, ReadingStory } from '@/entities/story/index.ts';
+import {
+  type ReadingLine,
+  type ReadingStory,
+  sentenceAt,
+  storyAudio,
+} from '@/entities/story/index.ts';
 import {
   ReaderToggles,
   RecordingPlayer,
@@ -9,6 +14,15 @@ import {
   useRecording,
   useSentenceAudio,
 } from '@/features/read-aloud/index.ts';
+import {
+  inVisit,
+  readingPlace,
+  saveReadingPlace,
+  useReadingRows,
+  VisitBar,
+  VisitReturn,
+  type PathVisit,
+} from '@/features/story-path/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { WordStatusLegend } from '@/features/word-status/index.ts';
 import {
@@ -16,10 +30,12 @@ import {
   WordDialog,
   useWordDialog,
 } from '@/widgets/dialogue-reader/index.ts';
-import { sentenceAt, storyAudio } from '@/pages/reading/model/storyAudio.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { COURSE_LEVEL, courseLessonPath } from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
+
+// Lines just brought to the top of the screen are not the next ones.
+const NEXT_BELOW_PX = 120;
 
 // The text of a story or of a chapter of a long text, sentence by sentence.
 export default function StoryReader({
@@ -28,6 +44,7 @@ export default function StoryReader({
   lines,
   starts,
   recordedSentences = false,
+  visit,
 }: {
   text: Pick<
     ReadingStory,
@@ -38,6 +55,8 @@ export default function StoryReader({
   starts?: readonly number[] | undefined; // of the sentences in the recording, in seconds
   // Every sentence can also be heard by itself in the recording.
   recordedSentences?: boolean;
+  // Opened from a step of Story Path: its lines are marked and the place in the text is kept.
+  visit?: PathVisit | undefined;
 }) {
   const [showPinyin, setPinyin] = useState(false);
   const [showEnglish, setEnglish] = useState(false);
@@ -58,6 +77,29 @@ export default function StoryReader({
   const current = showRecording ? recorded : audio.index;
   const lessons = story.lessons;
   const word = useWordDialog();
+  const visitStart = (visit?.lines[0]?.[0] ?? 1) - 1;
+  const [openAt] = useState(() =>
+    !visit ? undefined : visit.toLines ? visitStart : readingPlace(story.id),
+  );
+  useReadingRows(
+    rows,
+    openAt,
+    visit &&
+      ((row) => {
+        // The short reading may show the last line without the rest having been read.
+        if (row || !visit.toLines) saveReadingPlace(story.id, row);
+      }),
+  );
+
+  // The next marked lines below the top of the screen, else the first ones again.
+  function showNextLines() {
+    const starts = visit?.lines.map(([from]) => rows.current[from - 1]) ?? [];
+    const next =
+      starts.find(
+        (row) => row && row.getBoundingClientRect().top > NEXT_BELOW_PX,
+      ) ?? starts[0];
+    next?.scrollIntoView({ block: 'start' });
+  }
 
   useEffect(() => {
     if (recorded !== undefined)
@@ -89,6 +131,10 @@ export default function StoryReader({
     word.open(entry);
   }
 
+  const visitReturn = visit && (
+    <VisitReturn visit={visit} onNextLines={showNextLines} />
+  );
+
   return (
     <main className="app page-frame story-reader">
       <header className="reading-header story-heading">
@@ -117,6 +163,8 @@ export default function StoryReader({
           </nav>
         )}
       </header>
+
+      {visit && <VisitBar visit={visit} />}
 
       <div className="story-controls">
         <div className="story-play-buttons">
@@ -157,7 +205,11 @@ export default function StoryReader({
         {lines.map((line, index) => (
           <li
             key={index}
-            className="story-sentence"
+            className={
+              visit && inVisit(visit, index)
+                ? 'story-sentence story-sentence-marked'
+                : 'story-sentence'
+            }
             aria-current={index === current ? 'true' : undefined}
             ref={(row) => {
               if (row) rows.current[index] = row;
@@ -208,9 +260,13 @@ export default function StoryReader({
       </ol>
 
       {showRecording ? (
-        <RecordingPlayer recording={recording} onClose={closeRecording} />
+        <RecordingPlayer
+          recording={recording}
+          above={visitReturn}
+          onClose={closeRecording}
+        />
       ) : (
-        <SentencePlayer audio={audio} count={count} />
+        <SentencePlayer audio={audio} count={count} above={visitReturn} />
       )}
 
       <WordDialog {...word.dialog} />

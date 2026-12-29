@@ -1,0 +1,36 @@
+.path-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--warm-edge);
+  border-radius: var(--radius);
+  background: var(--warm-surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.path-link:hover {
+  border-color: var(--accent);
+}
+
+.path-link > span:not(.path-seal) {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
+
+.path-link small {
+  color: var(--warm-secondary);
+  font-size: 0.875rem;
+}
+
+.path-link strong {
+  font-size: 1.0625rem;
+}
+
+.path-link .write-icon {
+  flex: none;
+  color: var(--warm-secondary);
+}

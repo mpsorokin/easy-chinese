@@ -5,6 +5,7 @@ import { useSyncExternalStore } from 'react';
 import { mergeProgress, progressValue } from '@/entities/practice/index.ts';
 import { mergeWordMarks, wordMarksValue } from '@/entities/vocabulary/index.ts';
 import { mergeWritings, writingsValue } from '@/entities/grammar/index.ts';
+import { mergeStoryPath, storyPathValue } from '@/entities/story-path/index.ts';
 import { fromDocs, hashDoc, toDocs } from '@/features/account/model/docs.ts';
 import { loadSupabase } from '@/shared/api/index.ts';
 import {
@@ -30,8 +31,8 @@ export type SyncResult =
 // 2: one mistake entry per word, class bosses. 3: character attempts counted per device.
 // 4: finished rounds of every exercise, the copybook by day, removed activities.
 // 5: grammar units with their rounds, mistakes and texts. 6: word checks: their pools, the
-// statuses after Known and the dates of each word.
-const SCHEMA = 6;
+// statuses after Known and the dates of each word. 7: chapters of Story Path, with their classes.
+const SCHEMA = 7;
 // The server takes 1 MB of PostgreSQL's own text, which is a little longer than this JSON.
 const MAX_BYTES = 800_000;
 const MAX_ROUNDS = 4; // one, or two after another device's changes
@@ -76,7 +77,12 @@ export function lastSyncOf(account: string): number | undefined {
 // The documents on this device that differ from what was last exchanged.
 const changedDocs = (known: SyncState['docs']) =>
   Object.entries(
-    toDocs(progressValue.get(), wordMarksValue.get(), writingsValue.get()),
+    toDocs(
+      progressValue.get(),
+      wordMarksValue.get(),
+      writingsValue.get(),
+      storyPathValue.get(),
+    ),
   )
     .map(([doc, value]) => ({ doc, value, hash: hashDoc(value) }))
     .filter(({ doc, hash }) => hash !== known[doc]?.hash);
@@ -106,19 +112,24 @@ function parseReply(raw: unknown): Reply | undefined {
 }
 
 function mergeHere(docs: readonly ServerDoc[]): boolean {
-  const { progress, words, writings } = fromDocs(docs.map(({ data }) => data));
+  const { progress, words, writings, storyPath } = fromDocs(
+    docs.map(({ data }) => data),
+  );
   // Only what came is written: a write calls every reader, and one of the words also plans
   // another sync (autoSync.ts).
   const hasProgress = docs.some(({ doc }) => doc !== 'words');
   const hasWords = Object.keys(words).length > 0;
   const hasWritings = Object.keys(writings).length > 0;
+  const hasStoryPath = Object.keys(storyPath).length > 0;
   return (
     (!hasProgress ||
       progressValue.update((here) => mergeProgress(here, progress))) &&
     (!hasWords ||
       wordMarksValue.set(mergeWordMarks(wordMarksValue.get(), words))) &&
     (!hasWritings ||
-      writingsValue.set(mergeWritings(writingsValue.get(), writings)))
+      writingsValue.set(mergeWritings(writingsValue.get(), writings))) &&
+    (!hasStoryPath ||
+      storyPathValue.set(mergeStoryPath(storyPathValue.get(), storyPath)))
   );
 }
 

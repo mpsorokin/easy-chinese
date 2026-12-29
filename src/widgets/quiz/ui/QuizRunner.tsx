@@ -17,6 +17,7 @@ import {
   type QuizAnswer,
   type QuizReview,
 } from '@/entities/practice/index.ts';
+import type { SpeechFailure } from '@/shared/lib/index.ts';
 import { Meter, WriteIcon } from '@/shared/ui/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import TextQuestion from '@/widgets/quiz/ui/TextQuestion.tsx';
@@ -47,6 +48,9 @@ export default function QuizRunner({
   pendingReveal,
   review,
   onReview,
+  draft,
+  onDraft,
+  onSilent,
   onProgress,
   onFinish,
   onAnswer,
@@ -65,6 +69,12 @@ export default function QuizRunner({
   // A typed answer being compared with the model one when the page was left.
   review?: QuizReview;
   onReview?: (review: QuizReview) => void;
+  // The tiles placed so far in the question the round opens at, and every change of them.
+  draft?: readonly number[] | undefined;
+  onDraft?: (picked: number[]) => void;
+  // The word of a "listen" question could not be played, by itself or after a tap. The
+  // parent may put another question in its place.
+  onSilent?: (failure: SpeechFailure, tapped: boolean) => void;
   // `pending`: the feedback on the last answer stays until the learner leaves it.
   onProgress?: (answers: Answer[], pending: boolean) => void;
   onFinish?: (grade: Grade, stars: number, result: RoundResult) => void;
@@ -195,13 +205,15 @@ export default function QuizRunner({
           answered={answered}
           readUnheard={readUnheard}
           chosen={current?.picked}
+          onSilent={onSilent}
           onAnswer={(right, picked) => answer(right, { picked })}
         />
       ) : q.kind === 'build' ? (
         <BuildQuestion
           key={i}
           q={q}
-          chosen={current?.picked}
+          chosen={current?.picked ?? (i === first ? draft : undefined)}
+          onDraft={onDraft}
           onAnswer={(right, picked) => answer(right, { picked })}
         />
       ) : q.kind === 'text' ? (

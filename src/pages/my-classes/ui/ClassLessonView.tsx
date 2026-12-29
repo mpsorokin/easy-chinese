@@ -11,6 +11,8 @@ import {
   type ClassLesson,
   type SectionKind,
 } from '@/entities/class-lesson/index.ts';
+import { chapterOfLesson } from '@/entities/story-path/index.ts';
+import { PathLink } from '@/features/story-path/index.ts';
 import { lessonUnit } from '@/features/journey/index.ts';
 import ClassBlocks from '@/pages/my-classes/ui/ClassBlocks.tsx';
 import ClassCover from '@/pages/my-classes/ui/ClassCover.tsx';
@@ -32,6 +34,7 @@ export default function ClassLessonView({ lesson }: { lesson: ClassLesson }) {
   const previous = classLessons[index - 1];
   const next = classLessons[index + 1];
   const { sections } = lesson;
+  const chapter = chapterOfLesson(lesson.id);
   const page = Math.max(
     0,
     sections.findIndex(({ anchor }) => `#${anchor}` === hash),
@@ -77,6 +80,8 @@ export default function ClassLessonView({ lesson }: { lesson: ClassLesson }) {
       <ClassSectionNav lesson={lesson} current={section} />
 
       <ClassExercises unit={lessonUnit(lesson)} />
+
+      {chapter && <PathLink chapter={chapter} title={t.storyPath.tryInStory} />}
 
       {section && (
         <section

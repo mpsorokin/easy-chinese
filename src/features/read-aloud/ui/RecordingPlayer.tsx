@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import {
@@ -60,10 +61,12 @@ function TrackButton({ recording, by }: { recording: Recording; by: 1 | -1 }) {
 export default function RecordingPlayer({
   recording,
   tracks,
+  above,
   onClose,
 }: {
   recording: Recording;
   tracks?: readonly PlaylistTrack[];
+  above?: ReactNode;
   onClose: () => void;
 }) {
   const { duration, playing } = recording;
@@ -95,6 +98,7 @@ export default function RecordingPlayer({
         onChange: recording.seek,
       }}
       status={recording.error ? t.recordingError : undefined}
+      above={above}
     >
       <PlaybackSpeed
         speed={recording.speed}

@@ -1,0 +1,345 @@
+/* The map of all chapters. Each area has a landscape of its own behind the road. */
+.path-map {
+  --path-gap-head: 118px;
+  --path-stop: 78px;
+  --path-map-paper: var(--warm-page);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: clip;
+  border: 1px solid var(--warm-edge);
+  border-radius: clamp(18px, 3vw, 26px);
+  background: var(--path-map-paper);
+}
+
+[data-theme='dark'] .path-map {
+  --path-map-paper: #1b1817;
+}
+
+.path-area {
+  position: relative;
+}
+
+.path-area::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--area-art) var(--area-place, center top) /
+    var(--area-size, cover) no-repeat;
+  mask-image: linear-gradient(transparent, #000 7%, #000 86%, transparent);
+  opacity: var(--area-strength, 0.8);
+  content: '';
+}
+
+.path-area:last-child {
+  padding-bottom: 20px;
+}
+
+.path-area-first {
+  --area-art: url('../../../shared/art/journey/journey-day.webp');
+}
+
+.path-area-everyday {
+  --area-art: url('../../../shared/art/home/canal-day.webp');
+  --area-place: 78% center;
+  --area-strength: 0.62;
+}
+
+.path-area-plans {
+  --area-hills:
+    url('../../../shared/art/lesson/reference-hero.webp') right top 24px /
+      min(135%, 760px) auto no-repeat,
+    url('../../../shared/art/home/misty-pavilion.webp') right -40px bottom 0 /
+      min(140%, 840px) auto no-repeat;
+}
+
+.path-area-plans::before {
+  background: var(--area-hills);
+}
+
+[data-theme='dark'] .path-area-first {
+  --area-art: url('../../../shared/art/journey/journey-night.webp');
+}
+
+[data-theme='dark'] .path-area-everyday {
+  --area-art: url('../../../shared/art/home/canal-night.webp');
+  --area-strength: 0.5;
+}
+
+[data-theme='dark'] .path-area-plans {
+  --area-hills: url('../../../shared/art/journey/journey-night.webp') right
+    bottom / cover no-repeat;
+}
+
+.path-area-head {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  height: var(--path-gap-head);
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.path-area-head p,
+.path-area-head > span {
+  margin: 0;
+  color: var(--warm-secondary);
+  font-size: 0.875rem;
+}
+
+.path-area-head h2 {
+  margin: 0;
+  font:
+    bold clamp(24px, 7cqi, 34px) / 1.15 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.02em;
+}
+
+/* Keeps the words readable where the road runs under them. */
+.path-area-head::before {
+  position: absolute;
+  z-index: -1;
+  inset: 8px 50% 8px auto;
+  width: min(92%, 380px);
+  background: radial-gradient(
+    closest-side,
+    var(--path-map-paper) 55%,
+    transparent
+  );
+  transform: translateX(50%);
+  content: '';
+}
+
+.path-stop.last-of-area {
+  --path-gap: var(--path-gap-head);
+}
+
+.path-stop-link {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  max-width: calc(100% - 14px);
+  align-items: center;
+  gap: 8px;
+  border-radius: 40px 16px 16px 40px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.path-left .path-stop-link {
+  left: calc(var(--path-near) - var(--path-stop) / 2);
+}
+
+.path-right .path-stop-link {
+  right: calc(var(--path-near) - var(--path-stop) / 2);
+  flex-direction: row-reverse;
+  border-radius: 16px 40px 40px 16px;
+}
+
+.path-medallion {
+  position: relative;
+  flex: none;
+  width: var(--path-stop);
+  height: var(--path-stop);
+}
+
+.path-medallion img {
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--path-ring, #b9a48f);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow:
+    0 0 0 3px var(--path-map-paper),
+    0 5px 14px rgb(70 38 18 / 28%);
+  object-fit: cover;
+}
+
+[data-theme='dark'] .path-medallion img {
+  filter: brightness(0.86) saturate(0.88);
+}
+
+.path-stop.state-new:not(.current) .path-medallion img {
+  filter: saturate(0.45) opacity(0.82);
+}
+
+.path-stop.state-started {
+  --path-ring: var(--accent);
+}
+
+.path-stop.state-review {
+  --path-ring: var(--warn);
+}
+
+.path-stop.state-sealed {
+  --path-ring: var(--good);
+}
+
+.path-stop.current {
+  --path-ring: var(--accent);
+}
+
+.path-stop-link:hover .path-medallion img,
+.path-stop-link:focus-visible .path-medallion img {
+  border-color: var(--accent-strong);
+}
+
+.path-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -1px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 2px solid var(--path-map-paper);
+  border-radius: 50%;
+  background: var(--path-ring);
+  color: #fff;
+  font-size: 14px;
+}
+
+[data-theme='dark'] .path-badge {
+  color: #201512;
+}
+
+.path-stop-copy {
+  display: grid;
+  max-width: 260px;
+  gap: 1px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--warm-edge) 75%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--warm-surface) 90%, transparent);
+  line-height: 1.25;
+}
+
+.path-stop.current .path-stop-copy {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.path-stop-lesson {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 7px;
+  color: var(--warm-secondary);
+  font-size: 0.8125rem;
+}
+
+.path-stop-lesson b {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.path-stop-copy strong {
+  font-size: clamp(16px, 4.6cqi, 20px);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.path-stop-phrases {
+  color: var(--accent-strong);
+  font-size: 0.875rem;
+}
+
+.path-stop-state {
+  color: var(--warm-secondary);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.state-sealed .path-stop-state {
+  color: var(--good);
+}
+
+/* The award stands on the free side of the row. */
+.path-stop > .path-seal {
+  position: absolute;
+  z-index: 1;
+  bottom: -16px;
+}
+
+.path-left > .path-seal {
+  right: 5%;
+}
+
+.path-right > .path-seal {
+  left: 5%;
+}
+
+@container (width >= 620px) {
+  .path-map .path-rows {
+    --path-near: 38%;
+    --path-row: 164px;
+  }
+
+  .path-area {
+    --path-stop: 96px;
+  }
+
+  /* With room on both sides the cards stand outside the road. */
+  .path-left .path-stop-link {
+    right: calc(100% - var(--path-near) - var(--path-stop) / 2);
+    left: auto;
+    flex-direction: row-reverse;
+    border-radius: 16px 48px 48px 16px;
+  }
+
+  .path-right .path-stop-link {
+    right: auto;
+    left: calc(100% - var(--path-near) - var(--path-stop) / 2);
+    flex-direction: row;
+    border-radius: 48px 16px 16px 48px;
+  }
+
+  .path-stop-copy {
+    max-width: 240px;
+    padding: 10px 14px;
+  }
+
+  .path-left > .path-seal {
+    right: auto;
+    left: calc(var(--path-near) + 62px);
+    bottom: 50%;
+    translate: 0 50%;
+  }
+
+  .path-right > .path-seal {
+    right: calc(var(--path-near) + 62px);
+    left: auto;
+    bottom: 50%;
+    translate: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path-stop.current .path-medallion::before {
+    position: absolute;
+    inset: -5px;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    animation: path-pulse 2.2s ease-out infinite;
+    content: '';
+  }
+
+  @keyframes path-pulse {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+
+    70%,
+    to {
+      opacity: 0;
+      transform: scale(1.28);
+    }
+  }
+}

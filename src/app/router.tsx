@@ -51,6 +51,9 @@ const wordChecks = () => import('@/pages/words/checks/index.ts');
 const grammar = () => import('@/pages/grammar/course/index.ts');
 const grammarPractice = () => import('@/pages/grammar/practice/index.ts');
 const grammarWriting = () => import('@/pages/grammar/writing/index.ts');
+const storyPathMap = () => import('@/pages/story-path/map/index.ts');
+const storyPathChapter = () => import('@/pages/story-path/chapter/index.ts');
+const storyPathRounds = () => import('@/pages/story-path/rounds/index.ts');
 const classTranslation = () => import('@/pages/class-translation/index.ts');
 // Only login and register open without an account.
 // '/' home; '/write[/<level>]' the copybook; '/hsk' the level list;
@@ -133,6 +136,24 @@ export const router = createBrowserRouter(
               lazy: page(classTranslation, 'StoryCardsPage'),
             },
             { path: 'reading/:story?', lazy: page(reading) },
+            { path: 'story-path', lazy: page(storyPathMap) },
+            { path: 'story-path/:chapter', lazy: page(storyPathChapter) },
+            {
+              path: 'story-path/:chapter/review',
+              lazy: page(storyPathRounds, 'PathReviewPage'),
+            },
+            {
+              path: 'story-path/:chapter/practice',
+              lazy: page(storyPathRounds, 'PathPracticePage'),
+            },
+            {
+              path: 'story-path/:chapter/result',
+              lazy: page(storyPathChapter, 'PathResultPage'),
+            },
+            {
+              path: 'story-path/:chapter/:step',
+              lazy: page(storyPathRounds),
+            },
             {
               path: 'vocabulary',
               lazy: page(() => import('@/pages/vocabulary/index.ts')),

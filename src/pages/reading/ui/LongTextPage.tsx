@@ -7,6 +7,7 @@ import {
   storyMistakesPath,
   storyPracticePath,
   type ReadingStory,
+  storyAudio,
 } from '@/entities/story/index.ts';
 import {
   pendingEntries,
@@ -17,7 +18,6 @@ import { RecordingPlayer, useRecording } from '@/features/read-aloud/index.ts';
 import { storyPractice } from '@/features/story-practice/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import { folderTitles } from '@/pages/reading/model/folderTitles.ts';
-import { storyAudio } from '@/pages/reading/model/storyAudio.ts';
 import LongTextGrammar from '@/pages/reading/ui/LongTextGrammar.tsx';
 import StoryCard from '@/pages/reading/ui/StoryCard.tsx';
 import StoryIntro from '@/pages/reading/ui/StoryIntro.tsx';

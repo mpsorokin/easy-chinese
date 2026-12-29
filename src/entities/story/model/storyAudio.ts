@@ -1,4 +1,7 @@
-import { storyChapters, type ReadingStory } from '@/entities/story/index.ts';
+import {
+  storyChapters,
+  type ReadingStory,
+} from '@/entities/story/model/readingStories.ts';
 import { loadOnce } from '@/shared/lib/index.ts';
 
 // Recorded readings of the stories: /story-audio/<story id>.ogg. A file put there gives its

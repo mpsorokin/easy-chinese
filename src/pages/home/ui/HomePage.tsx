@@ -25,6 +25,7 @@ import {
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { JourneyCard } from '@/widgets/journey/index.ts';
+import StoryPathTile from '@/pages/home/ui/StoryPathTile.tsx';
 import '@/pages/home/ui/home.css';
 
 const practice = [
@@ -136,6 +137,7 @@ export default function HomePage() {
       <section className="home-practice">
         <h2>{t.homePractice}</h2>
         <div>
+          <StoryPathTile />
           {practice.map(({ to, title, hint, image }) => (
             <Link key={to} className="home-panel" to={to}>
               <img

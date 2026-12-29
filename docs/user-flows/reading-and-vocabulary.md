@@ -23,6 +23,9 @@
    ID falls back to the library. A story opened from an associated lesson offers a link back
    to that lesson.
 
+A story used by [Story Path](story-path.md) has a card of its chapter on the menu. Opened from a step
+of that chapter, the text marks the lines of the step and leads back to it.
+
 ## Practise a story's new words
 
 1. On a story's menu, **Exercises** lists Chinese → English, English → Chinese, Audio → Chinese,

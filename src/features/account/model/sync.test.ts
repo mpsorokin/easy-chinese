@@ -34,6 +34,7 @@ import {
   wordStatusesValue,
   handStatuses,
 } from '@/entities/vocabulary/index.ts';
+import { recordOutcome, storyPathValue } from '@/entities/story-path/index.ts';
 import { hashDoc, toDocs, fromDocs } from '@/features/account/model/docs.ts';
 import { syncNow } from '@/features/account/model/sync.ts';
 import { CLASS_WRITING } from '@/shared/config/index.ts';
@@ -398,7 +399,12 @@ it('ignores the order of keys and damaged documents', () => {
   expect(hashDoc({ a: 1 })).not.toBe(hashDoc({ a: 2 }));
   expect(
     fromDocs([null, 'x', { words: { 你: 7 }, chars: 5, srs: { x: 1 } }]),
-  ).toEqual({ progress: emptyProgress(), words: {}, writings: {} });
+  ).toEqual({
+    progress: emptyProgress(),
+    words: {},
+    writings: {},
+    storyPath: {},
+  });
 });
 
 it('keeps a grammar unit in a document of its own', () => {
@@ -420,7 +426,31 @@ it('keeps a grammar unit in a document of its own', () => {
     progress,
     words: {},
     writings,
+    storyPath: {},
   });
+});
+
+it('sends a chapter of Story Path with its class, without touching the class', async () => {
+  const path = recordOutcome({}, 'lesson-11', 'plot/a', 'wrong', 5);
+  const progress = { ...emptyProgress(), classPractice: { '11:zh-en:1': 5 } };
+  const docs = toDocs(progress, {}, {}, path);
+  expect(docs['class:11']).toEqual({
+    classPractice: { '11:zh-en:1': 5 },
+    storyPath: path,
+  });
+  const back = fromDocs(Object.values(docs));
+  expect(back.storyPath).toEqual(path);
+  expect(back.progress.classPractice).toEqual({ '11:zh-en:1': 5 });
+
+  storyPathValue.set(path);
+  expect(await syncNow()).toBe('ok');
+  storyPathValue.set({});
+  localStorage.removeItem('hanzi:sync');
+  _resetStoredValues();
+  expect(await syncNow()).toBe('ok');
+  expect(storyPathValue.get()).toEqual(path);
+  await syncNow();
+  expect(storyPathValue.get()).toEqual(path);
 });
 
 it('keeps a check in a document of its own', () => {
@@ -443,6 +473,7 @@ it('keeps a check in a document of its own', () => {
     progress,
     words,
     writings: {},
+    storyPath: {},
   });
 });
 

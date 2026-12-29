@@ -10,6 +10,7 @@ import {
   pendingItems,
   updateProgress,
 } from '@/entities/practice/index.ts';
+import { recordOutcome, storyPathValue } from '@/entities/story-path/index.ts';
 import ProgressBackup from '@/features/progress-backup/ui/ProgressBackup.tsx';
 import {
   exportProgress,
@@ -287,4 +288,19 @@ it('rejects a file with a part missing or from a newer version', () => {
       importProgress(JSON.stringify({ ...backup, ...change })),
     ).toThrow('Invalid backup');
   expect(() => importProgress('[]')).toThrow('Invalid backup');
+});
+
+it('carries Story Path, once however often it is imported, and accepts older files', () => {
+  const path = recordOutcome({}, 'lesson-11', 'plot/a', 'wrong', 5);
+  storyPathValue.set(path);
+  const file = exportProgress();
+  storyPathValue.set({});
+  importProgress(file);
+  importProgress(file);
+  expect(storyPathValue.get()).toEqual(path);
+
+  const old = JSON.parse(file) as Record<string, unknown>;
+  delete old.storyPath;
+  importProgress(JSON.stringify(old));
+  expect(storyPathValue.get()).toEqual(path);
 });

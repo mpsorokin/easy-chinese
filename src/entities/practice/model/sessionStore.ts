@@ -34,6 +34,7 @@ type SavedQuiz = {
   roundId?: string;
   pendingReveal?: true; // the feedback on the last answer was not left yet
   review?: QuizReview; // of the question after the last answer
+  draft?: number[]; // the tiles already placed in the question after the last answer
   elapsed?: number; // ms spent on the round so far; none in rounds saved before it existed
 };
 type SavedStory = { step: number; total: number; at: number };
@@ -68,6 +69,15 @@ const isReview = (x: unknown): x is QuizReview =>
   typeof x.given === 'string' &&
   (x.shown === undefined || x.shown === true);
 
+// Fewer tiles than the question takes: with the last one it is answered.
+const isDraft = (x: unknown, question: Question | undefined): x is number[] =>
+  question?.kind === 'build' &&
+  Array.isArray(x) &&
+  x.length > 0 &&
+  x.length < question.blanks.length &&
+  new Set(x).size === x.length &&
+  x.every((tile) => isCount(tile) && tile < question.tiles.length);
+
 function normalizeQuiz(raw: unknown, now: number): SavedQuiz | undefined {
   if (!isRecord(raw) || typeof raw.at !== 'number') return undefined;
   const { questions, answers } = raw;
@@ -93,6 +103,7 @@ function normalizeQuiz(raw: unknown, now: number): SavedQuiz | undefined {
     ...(pendingReveal && { pendingReveal }),
     ...(isReview(raw.review) &&
       questions[answers.length]?.kind === 'text' && { review: raw.review }),
+    ...(isDraft(raw.draft, questions[answers.length]) && { draft: raw.draft }),
     ...(isCount(raw.elapsed) && { elapsed: raw.elapsed }),
   };
   return isFresh(quiz, now) ? quiz : undefined;
@@ -198,8 +209,9 @@ export function useSavedStoryStep(key: string): number | undefined {
 export const loadQuiz = (key: string): SavedQuiz | undefined =>
   loadSessions().quiz[key];
 
-// Keep a round once it has an answer, or one being reviewed, through any pending feedback. A writing round
-// is kept from the start, so its first word resumes in the same order.
+// Keep a round once it has an answer, or one being put together or reviewed, through any
+// pending feedback. A writing round is kept from the start, so its first word resumes in the
+// same order.
 export function saveQuiz(
   key: string,
   questions: Question[],
@@ -208,6 +220,7 @@ export function saveQuiz(
   pendingReveal?: true,
   elapsed?: number,
   review?: QuizReview,
+  draft?: readonly number[],
 ): void {
   update((s) => {
     const quiz = { ...s.quiz };
@@ -217,6 +230,7 @@ export function saveQuiz(
       questions.length &&
       (answers.length > 0 ||
         review ||
+        draft?.length ||
         (roundId && questions.some((q) => q.kind === 'write'))) &&
       (answers.length < questions.length || pendingReveal)
     )
@@ -227,6 +241,7 @@ export function saveQuiz(
         ...(roundId && { roundId }),
         ...(pendingReveal && { pendingReveal }),
         ...(review && { review }),
+        ...(draft?.length && { draft: [...draft] }),
         ...(elapsed !== undefined && { elapsed }),
       };
     return { ...s, quiz: latestQuizzes(quiz) };

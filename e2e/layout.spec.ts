@@ -16,6 +16,11 @@ const PAGES = [
   '/reading',
   '/reading/hsk-1',
   '/reading/hsk-0/my-new-friend/read',
+  '/story-path',
+  '/story-path?view=stories',
+  '/story-path/lesson-11',
+  '/story-path/lesson-11/vocabulary',
+  '/reading/hsk-0/my-new-classmate/read?path=lesson-1/plot',
   '/grammar',
   '/grammar/unit-1',
   '/grammar/unit-1/reference',
@@ -58,7 +63,7 @@ test('a page that fails to load can be loaded again', async ({ page }) => {
   await page.route('**/assets/*.js', (route) =>
     loaded.has(route.request().url()) ? route.continue() : route.abort(),
   );
-  await page.locator('main a[href$="/vocabulary"]').click();
+  await page.locator('main a[href="/vocabulary"]').click();
   // The app reloads once by itself, in case there is a new version, then says what is wrong.
   await expect(page.getByRole('alert')).toContainText(t.errorTitle);
 

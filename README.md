@@ -230,6 +230,8 @@ src/
     copybook/             — copybook mode: useCopybook, steps, CopybookSteps,
                             SummaryOverlay, Controls, SettingsPanel
     reading/              — story list and StoryReader
+    story-path/           — Story Path: map/ (chapters and their stories), chapter/ (its steps and
+                            result), rounds/ (a step, the repeat of hard tasks)
     vocabulary/           — My Vocabulary
     vocabulary-writing/   — "Write the word" for one vocabulary word
     words/checks/         — word checks: what is ready, a started check, their statistics
@@ -246,10 +248,13 @@ src/
     dialogue-reader/      — reader of course dialogues: tappable words (TappableText),
                             WordDialog, separate pinyin and English toggles
     stats/                — practice statistics (stats.ts) and their panels
+    story-path-map/       — the winding road with chapters or steps, the card above it
     study-header/         — header of the Vocabulary and Stats pages
   features/               — user actions
     journey/              — journey map model (steps, checkpoints) over course and practice,
                             and the printed lesson report of a class (classReport)
+    story-path/           — runs a chapter: its tasks as quiz questions, saving answers, places
+                            on this device, a story opened from a step (usePathVisit)
     word-writing/         — writing a word by hand (WordWritingPractice, history)
     read-aloud/           — sentence player and word pronunciation (speech synthesis),
                             player of recorded stories,
@@ -292,6 +297,8 @@ src/
     word-writing/         — handwriting attempts and their store
     story/                — Reading stories and their glosses; the text of each is a chunk of
                             its own (loadStoryLines); useStoryRoute reads a story's address
+    story-path/           — chapters (model/chapters.ts), their tasks (data/lesson-<n>.ts, a chunk
+                            each), progress, hard tasks and seals (model/pathProgress.ts)
     class-lesson/         — teacher's notes from private-lesson-content/ (every page gets
                             only each lesson's heading and vocabulary, lib/classSummary.ts;
                             the lesson page loads the full notes, loadClassLesson), class
@@ -428,6 +435,18 @@ with no words has no practice at all. Card art is optional too
 A unit is a folder in `src/entities/grammar/data/`, listed in `GRAMMAR_UNITS` in
 `src/entities/grammar/model/units.ts`. The full steps, with the rules for its examples and
 exercises, are in [`.cursor/rules/grammar-units.mdc`](.cursor/rules/grammar-units.mdc).
+
+### Add a chapter of Story Path
+
+1. List the chapter in `src/entities/story-path/model/chapters.ts`: its lesson, two stories of
+   **Reading** with the lines it looks at (counted from 1), its seal and the titles of its steps.
+2. Write its tasks in `src/entities/story-path/data/<chapter id>.ts` with the short forms of
+   `model/tasks.ts`. The right option comes first. A line of a story is named by its number, never
+   copied.
+3. Keep the ids of chapters, steps and tasks once released: saved progress is kept under them.
+
+`src/features/story-path/model/chapters.test.ts` checks every chapter against the stories and the
+vocabulary of the class. The stories' `lessons` field belongs to HSK and is not used here.
 
 ### Add a Reading story
 

@@ -1,0 +1,76 @@
+/* Rows of stops joined by a winding road. A row stands at --path-near or, every second one,
+   as far from the other edge; the road spans the distance between the two. */
+.path-rows {
+  --path-near: 15%;
+  --path-row: 156px;
+  --path-road-bed: #efdcc0;
+  --path-road-edge: #c9a987;
+  --path-road-walked: #cf7a45;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-theme='dark'] .path-rows {
+  --path-road-bed: #54473d;
+  --path-road-edge: #2c2521;
+  --path-road-walked: #d98b5c;
+}
+
+.path-row {
+  position: relative;
+  display: flex;
+  height: var(--path-row);
+  align-items: center;
+}
+
+.path-road {
+  position: absolute;
+  top: 50%;
+  right: var(--path-near);
+  left: var(--path-near);
+  height: calc(100% + var(--path-gap, 0px));
+  pointer-events: none;
+}
+
+.path-road svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.path-road path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.path-road-edge {
+  stroke: var(--path-road-edge);
+  stroke-width: 25;
+  opacity: 0.55;
+}
+
+.path-road-bed {
+  stroke: var(--path-road-bed);
+  stroke-width: 20;
+}
+
+.path-road-walked path {
+  stroke: var(--path-road-walked);
+  stroke-width: 11;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path-road-walked {
+    animation: path-walk 0.9s 0.15s ease-out backwards;
+  }
+
+  @keyframes path-walk {
+    from {
+      clip-path: inset(-30px -30px 100% -30px);
+    }
+  }
+}

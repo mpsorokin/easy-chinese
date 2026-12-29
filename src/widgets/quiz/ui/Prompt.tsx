@@ -1,6 +1,10 @@
 import type { Audio } from '@/entities/exercise/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { canSpeak, speakChinese } from '@/shared/lib/index.ts';
+import {
+  canSpeak,
+  speakChinese,
+  type SpeechFailure,
+} from '@/shared/lib/index.ts';
 
 // A longer prompt is a sentence, in smaller characters.
 const SENTENCE = 6;
@@ -16,6 +20,7 @@ export default function Prompt({
   answered,
   listen,
   lang = small ? undefined : 'zh-Hans',
+  onError,
 }: {
   text: string;
   hint?: string;
@@ -25,6 +30,7 @@ export default function Prompt({
   answered: boolean;
   listen?: boolean; // only the sound until answered
   lang?: string;
+  onError?: ((failure: SpeechFailure) => void) | undefined; // of the speaker button
 }) {
   const supported = canSpeak();
   const playable =
@@ -44,7 +50,11 @@ export default function Prompt({
           className={hidden ? 'quiz-speak quiz-speak-big' : 'quiz-speak'}
           aria-label={t.quizListen}
           title={t.quizListen}
-          onClick={() => speakChinese(playable.text)}
+          onClick={() =>
+            onError
+              ? speakChinese(playable.text, { onError })
+              : speakChinese(playable.text)
+          }
         >
           <SpeakerIcon />
         </button>

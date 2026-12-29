@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
-import type { ReadingStory } from '@/entities/story/index.ts';
+import { type ReadingStory, storyCover } from '@/entities/story/index.ts';
 import type { MedalProgress } from '@/entities/practice/index.ts';
-import { storyCover } from '@/pages/reading/model/storyCovers.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { pad } from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';

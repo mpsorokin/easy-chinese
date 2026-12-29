@@ -4,7 +4,12 @@ import type {
   ChoiceQuestion as Question,
 } from '@/entities/exercise/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { canSpeak, speakChinese, stopSpeaking } from '@/shared/lib/index.ts';
+import {
+  canSpeak,
+  speakChinese,
+  stopSpeaking,
+  type SpeechFailure,
+} from '@/shared/lib/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import Prompt, { SpeakerIcon } from '@/widgets/quiz/ui/Prompt.tsx';
 import { useAutoplay } from '@/widgets/quiz/ui/useAutoplay.ts';
@@ -21,6 +26,7 @@ export default function ChoiceQuestion({
   answered,
   readUnheard,
   chosen,
+  onSilent,
   onAnswer,
 }: {
   q: Question;
@@ -28,6 +34,8 @@ export default function ChoiceQuestion({
   // A listening question that cannot be played is read instead.
   readUnheard?: boolean;
   chosen?: readonly number[]; // when the round is opened again on this answer
+  // The word to listen to could not be played, by itself or after a tap on the speaker.
+  onSilent?: ((failure: SpeechFailure, tapped: boolean) => void) | undefined;
   onAnswer: (right: boolean, picked: number[]) => void;
 }) {
   const [picked, setPicked] = useState(chosen?.[0]);
@@ -64,7 +72,10 @@ export default function ChoiceQuestion({
     setPicked(k);
     onAnswer(k === q.answer, [k]);
   };
-  useAutoplay(mode === 'listen' && !answered ? q.audio?.text : undefined);
+  useAutoplay(
+    mode === 'listen' && !answered ? q.audio?.text : undefined,
+    (failure) => onSilent?.(failure, false),
+  );
   return (
     <>
       <div className="quiz-question">
@@ -93,6 +104,11 @@ export default function ChoiceQuestion({
             audio={q.audio}
             answered={answered}
             listen={mode === 'listen'}
+            onError={
+              onSilent && mode === 'listen' && !answered
+                ? (failure) => onSilent(failure, true)
+                : undefined
+            }
           />
         )}
       </div>

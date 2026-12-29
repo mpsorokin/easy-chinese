@@ -10,6 +10,7 @@ state. Routes are relative to the app's base URL. A name in braces denotes a rou
 | Work through HSK dialogues, themed topics, quizzes or review | `/hsk/1` | [HSK study](hsk-study.md) |
 | Review a teacher's lesson, practice its words or transfer class progress | `/my-classes` | [My Classes](my-classes.md) |
 | Read a story, listen to Chinese or track a word | `/reading`, `/vocabulary` | [Reading and vocabulary](reading-and-vocabulary.md) |
+| Use the words of a class in real stories, chapter by chapter | `/story-path` | [Story Path](story-path.md) |
 | Learn grammar by units, write a text and have it assessed | `/grammar` | [Grammar](grammar.md) |
 | Practice handwriting or download a worksheet | `/hsk/1?tab=chars`, `/write` | [Handwriting and worksheets](handwriting-and-worksheets.md) |
 | Check activity, streak and items due for review | `/stats` | [Stats and app settings](stats-and-settings.md) |
@@ -17,7 +18,7 @@ state. Routes are relative to the app's base URL. A name in braces denotes a rou
 
 ## Home and navigation
 
-1. Open Home (`/`). Choose HSK 1, **My Classes**, **Reading**, **Grammar**, **My Vocabulary** or **Stats**.
+1. Open Home (`/`). Choose HSK 1, **My Classes**, **Story Path**, **Reading**, **Grammar**, **My Vocabulary** or **Stats**.
 2. The large card offers one thing to go on with. **Resume** opens the round of My Classes or
    Grammar left last on this device, at the same question; a round left on the feedback to an
    answer opens on that feedback. Without one, the card offers the next step of My Classes:

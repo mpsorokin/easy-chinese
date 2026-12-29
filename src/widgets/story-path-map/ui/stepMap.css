@@ -1,0 +1,187 @@
+/* The road of one chapter: eight steps and the seal at its end. */
+.path-steps {
+  --path-map-paper: var(--warm-page);
+  --path-stop: 60px;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: clip;
+  padding-block: 10px 18px;
+  border: 1px solid var(--warm-edge);
+  border-radius: clamp(18px, 3vw, 26px);
+  background: var(--path-map-paper);
+}
+
+[data-theme='dark'] .path-steps {
+  --path-map-paper: #1b1817;
+}
+
+.path-steps::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('../../../shared/art/journey/journey-day.webp') right center /
+    cover no-repeat;
+  mask-image: linear-gradient(transparent, #000 8%, #000 90%, transparent);
+  opacity: 0.6;
+  content: '';
+}
+
+[data-theme='dark'] .path-steps::before {
+  background-image: url('../../../shared/art/journey/journey-night.webp');
+}
+
+.path-steps .path-rows {
+  --path-near: 13%;
+  --path-row: 116px;
+}
+
+.path-step {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  max-width: calc(100% - 14px);
+  align-items: center;
+  gap: 9px;
+  border-radius: 32px 14px 14px 32px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.path-left .path-step {
+  left: calc(var(--path-near) - var(--path-stop) / 2);
+}
+
+.path-right .path-step {
+  right: calc(var(--path-near) - var(--path-stop) / 2);
+  flex-direction: row-reverse;
+  border-radius: 14px 32px 32px 14px;
+}
+
+.path-step-dot {
+  display: grid;
+  flex: none;
+  width: var(--path-stop);
+  height: var(--path-stop);
+  place-items: center;
+  border: 3px solid var(--step-line, #a8968a);
+  border-radius: 50%;
+  background: var(--step-fill, var(--card));
+  box-shadow:
+    0 0 0 3px var(--path-map-paper),
+    0 4px 10px rgb(70 38 18 / 22%);
+  color: var(--step-ink, var(--muted));
+  font-size: 23px;
+}
+
+.step-done {
+  --step-line: var(--good);
+  --step-fill: var(--good);
+  --step-ink: var(--card);
+}
+
+.step-review {
+  --step-line: var(--warn);
+  --step-fill: var(--warn);
+  --step-ink: #2a1c05;
+}
+
+.step-current {
+  --step-line: var(--accent);
+  --step-fill: var(--accent-fill);
+  --step-ink: var(--on-accent);
+}
+
+.path-step-copy {
+  display: grid;
+  max-width: 250px;
+  gap: 1px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--warm-edge) 75%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--warm-surface) 91%, transparent);
+  line-height: 1.22;
+}
+
+.step-current .path-step-copy {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+a.path-step:hover .path-step-copy {
+  border-color: var(--accent);
+}
+
+.path-step-kind,
+.path-step-state {
+  color: var(--warm-secondary);
+  font-size: 0.8125rem;
+}
+
+.path-step-copy strong {
+  font-size: clamp(15px, 4.4cqi, 19px);
+  text-wrap: balance;
+}
+
+.step-locked .path-step-copy strong {
+  color: var(--warm-secondary);
+  font-weight: 600;
+}
+
+.step-current .path-step-state {
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+
+.step-done .path-step-state {
+  color: var(--good);
+}
+
+.path-rows > .path-finish {
+  height: auto;
+  min-height: 150px;
+  padding-inline: 4%;
+}
+
+.path-finish > * {
+  position: relative;
+  z-index: 1;
+}
+
+@container (width >= 620px) {
+  .path-steps .path-rows {
+    --path-near: 38%;
+    --path-row: 118px;
+  }
+
+  .path-steps .path-left .path-step {
+    right: calc(100% - var(--path-near) - var(--path-stop) / 2);
+    left: auto;
+    flex-direction: row-reverse;
+    border-radius: 14px 32px 32px 14px;
+  }
+
+  .path-steps .path-right .path-step {
+    right: auto;
+    left: calc(100% - var(--path-near) - var(--path-stop) / 2);
+    flex-direction: row;
+    border-radius: 32px 14px 14px 32px;
+  }
+
+  .path-rows > .path-finish {
+    padding-inline: calc(var(--path-near) - 60px) 4%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .step-current .path-step-dot {
+    animation: path-open 0.5s 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+
+  @keyframes path-open {
+    from {
+      opacity: 0.3;
+      transform: scale(0.72);
+    }
+  }
+}

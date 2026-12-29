@@ -13,6 +13,8 @@ import {
   useProgress,
 } from '@/entities/practice/index.ts';
 import { storyPractice } from '@/features/story-practice/index.ts';
+import { chaptersOfStory } from '@/entities/story-path/index.ts';
+import { PathLink } from '@/features/story-path/index.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
   COURSE_LEVEL,
@@ -69,6 +71,14 @@ export default function StoryMenu({
           <WriteIcon name="chevron" />
         </span>
       </Link>
+
+      {chaptersOfStory(story.id).map(({ chapter }) => (
+        <PathLink
+          key={chapter.id}
+          chapter={chapter}
+          title={t.storyPath.fromStory(chapter.lesson)}
+        />
+      ))}
 
       {parts.length > 0 && (
         <section

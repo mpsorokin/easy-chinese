@@ -10,6 +10,7 @@ export default function PlayerBar({
   action,
   children,
   status,
+  above,
 }: {
   label: string;
   icon: IconName;
@@ -26,10 +27,12 @@ export default function PlayerBar({
   action?: ReactNode; // a button at the end of the heading
   children: ReactNode;
   status?: string | undefined;
+  above?: ReactNode; // stays on the screen with the player
 }) {
   const progress = seek.max ? Math.min(1, seek.value / seek.max) : 0;
   return (
     <section className="story-player" aria-label={label}>
+      {above}
       <div className="story-player-card">
         <div className="story-player-heading">
           <span>

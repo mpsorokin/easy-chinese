@@ -19,10 +19,7 @@ import {
   _resetProgressCache,
   _seedProgress,
 } from '@/entities/practice/model/progressStore.ts';
-import {
-  loadSentenceStarts,
-  storyAudio,
-} from '@/pages/reading/model/storyAudio.ts';
+import { loadSentenceStarts, storyAudio } from '@/entities/story/index.ts';
 import ReadingPage, {
   ReadingHskZeroPage,
   ReadingHskZeroPlusPage,

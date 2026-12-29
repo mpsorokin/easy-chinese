@@ -24,6 +24,8 @@ export const STORAGE_KEYS = [
   'wordWriting', // entities/word-writing
   'grammarWritings', // entities/grammar: texts handed in and their assessments
   'grammarDrafts', // entities/grammar: texts not handed in yet
+  'storyPath', // entities/story-path: steps passed, answers, seals
+  'storyPathPlaces', // features/story-path: unfinished steps and places in the stories
   'installCardDismissed', // features/install-app
   'sync', // features/account: what the account already has
   'printOptions', // pages/hsk-level

@@ -28,6 +28,12 @@ import {
   type Writings,
 } from '@/entities/grammar/index.ts';
 import {
+  mergeStoryPath,
+  normalizeStoryPath,
+  storyPathValue,
+  type StoryPathProgress,
+} from '@/entities/story-path/index.ts';
+import {
   mergeWordMarks,
   normalizeWordDates,
   normalizeWordStatuses,
@@ -58,6 +64,8 @@ type Backup = {
   wordWriting?: WordWritingJournals;
   // Files made before the grammar course have none.
   grammarWritings?: Writings;
+  // Files made before Story Path have none.
+  storyPath?: StoryPathProgress;
 };
 
 const invalid = () => new Error('Invalid backup');
@@ -132,6 +140,7 @@ function parseBackup(text: string): Backup {
     ),
     wordWriting: normalizeWordWriting(raw.wordWriting),
     grammarWritings: normalizeWritings(raw.grammarWritings),
+    storyPath: normalizeStoryPath(raw.storyPath),
   };
 }
 
@@ -148,6 +157,7 @@ export function exportProgress(): string {
       vocabularyDates: wordDatesValue.get(),
       wordWriting: wordWritingValue.get(),
       grammarWritings: writingsValue.get(),
+      storyPath: storyPathValue.get(),
     },
     null,
     2,
@@ -177,6 +187,7 @@ export function importProgress(text: string): void {
     ...change(wordMarksValue, backup.vocabulary, mergeWordMarks),
     ...change(wordWritingValue, backup.wordWriting, mergeWordWriting),
     ...change(writingsValue, backup.grammarWritings, mergeWritings),
+    ...change(storyPathValue, backup.storyPath, mergeStoryPath),
   ];
   const failed = changes.findIndex(({ save }) => !save());
   if (failed < 0) return;

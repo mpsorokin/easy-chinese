@@ -11,6 +11,10 @@ import {
   useStoryRoute,
   type ReadingStory,
   type StoryChapter,
+  isRecorded,
+  loadSentenceStarts,
+  folderCovers,
+  storyCover,
 } from '@/entities/story/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import StoryReader from '@/pages/reading/ui/StoryReader.tsx';
@@ -19,14 +23,11 @@ import LongTextPage from '@/pages/reading/ui/LongTextPage.tsx';
 import StoryCard from '@/pages/reading/ui/StoryCard.tsx';
 import { useProgress } from '@/entities/practice/index.ts';
 import { storyProgress } from '@/features/story-practice/index.ts';
+import { usePathVisit } from '@/features/story-path/index.ts';
 import { MedalRules } from '@/widgets/medals/index.ts';
-import {
-  isRecorded,
-  loadSentenceStarts,
-} from '@/pages/reading/model/storyAudio.ts';
-import { folderCovers, storyCover } from '@/pages/reading/model/storyCovers.ts';
 import { PageToolbar } from '@/features/toggle-theme/index.ts';
 import {
+  pathStepPath,
   readingHskOnePath,
   readingHskZeroPath,
   readingHskZeroPlusPath,
@@ -259,12 +260,22 @@ function StoryText({
   fromLesson?: number;
 }) {
   const starts = loadSentenceStarts(story.id); // asked for before the text is waited on
+  const visit = usePathVisit(story.id);
   return (
     <StoryReader
       text={story}
-      back={{ to: storyPath(story, fromLesson), children: story.titleEn }}
+      back={
+        visit
+          ? {
+              to: pathStepPath(visit.chapter.id, visit.step.id),
+              children: t.storyPath.backToExercise,
+            }
+          : { to: storyPath(story, fromLesson), children: story.titleEn }
+      }
       lines={use(loadStoryLines(story.id))}
       starts={use(starts)}
+      recordedSentences={visit !== undefined}
+      visit={visit}
     />
   );
 }

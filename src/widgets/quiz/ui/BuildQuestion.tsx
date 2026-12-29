@@ -20,10 +20,13 @@ const fills = (q: Question, picked: readonly number[]) =>
 export default function BuildQuestion({
   q,
   chosen,
+  onDraft,
   onAnswer,
 }: {
   q: Question;
-  chosen?: readonly number[]; // when the round is opened again on this answer
+  // When the round is opened again: the tiles of this answer, or those placed so far.
+  chosen?: readonly number[] | undefined;
+  onDraft?: ((picked: number[]) => void) | undefined; // the answer is not full yet
   onAnswer: (right: boolean, picked: number[]) => void;
 }) {
   const [picked, setPicked] = useState([...(chosen ?? [])]); // tile indexes in tap order
@@ -34,6 +37,12 @@ export default function BuildQuestion({
     const next = [...picked, k];
     setPicked(next);
     if (next.length === size) onAnswer(fills(q, next), next);
+    else onDraft?.(next);
+  };
+  const undo = () => {
+    const next = picked.slice(0, -1);
+    setPicked(next);
+    onDraft?.(next);
   };
   useAutoplay(q.mode === 'listen' && !done ? q.audio?.text : undefined);
   const pinyin = q.tileLang === 'pinyin';
@@ -79,7 +88,7 @@ export default function BuildQuestion({
         <button
           className="quiz-undo"
           disabled={done || picked.length === 0}
-          onClick={() => setPicked((p) => p.slice(0, -1))}
+          onClick={undo}
           aria-label={t.quizUndoLabel}
         >
           {t.quizUndo}

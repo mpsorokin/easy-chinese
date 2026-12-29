@@ -5,7 +5,7 @@ import {
   loadSentenceStarts,
   sentenceAt,
   storyAudio,
-} from '@/pages/reading/model/storyAudio.ts';
+} from '@/entities/story/model/storyAudio.ts';
 
 // Everything that can have a recording: the stories and the chapters of the long texts.
 const texts = readingStories.flatMap((story) =>

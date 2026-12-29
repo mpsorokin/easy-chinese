@@ -300,3 +300,24 @@ export const grammarMistakesPath = (unit: string) =>
   `${grammarUnitPath(unit)}/practice/mistakes`;
 export const grammarWritingPath = (unit: string, submission?: string) =>
   `${grammarUnitPath(unit)}/writing${submission ? `/${submission}` : ''}`;
+
+// Story Path: chapters that lead from a class to its stories, each with a map of steps.
+export const storyPathPath = '/story-path';
+export const STORY_PATH_STORIES = 'stories';
+export const storyPathStoriesPath = `${storyPathPath}?view=${STORY_PATH_STORIES}`;
+export const pathChapterPath = (chapter: string) =>
+  `${storyPathPath}/${chapter}`;
+export const pathStepPath = (chapter: string, step: string) =>
+  `${pathChapterPath(chapter)}/${step}`;
+export const pathReviewPath = (chapter: string) =>
+  `${pathChapterPath(chapter)}/review`;
+// The tasks that worked out only with help.
+export const pathPracticePath = (chapter: string) =>
+  `${pathChapterPath(chapter)}/practice`;
+export const pathResultPath = (chapter: string) =>
+  `${pathChapterPath(chapter)}/result`;
+// A story opened from a step ('lesson-11/plot') marks the lines of the step and leads back
+// to it.
+export const PATH_PARAM = 'path';
+export const withPathStep = (path: string, chapter: string, step: string) =>
+  `${path}?${PATH_PARAM}=${chapter}/${step}`;

@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi, afterEach } from 'vitest';
 import { _resetStoredValues } from '@/shared/lib/storage.ts';
-import type { ChoiceQuestion } from '@/entities/exercise/model/exercises.ts';
+import type {
+  ChoiceQuestion,
+  Question,
+} from '@/entities/exercise/model/exercises.ts';
 import { isQuestion } from '@/entities/exercise/model/questionValidation.ts';
 import {
   SESSION_TTL_MS,
@@ -65,6 +68,38 @@ describe('sessionStore', () => {
       pendingReveal: true,
     });
     expect(reload([q('人'), q('大')], { picked: ['2'] })).toBeUndefined();
+  });
+
+  it('keeps the tiles placed so far, also in the first question', () => {
+    const build: Question = {
+      kind: 'build',
+      mode: 'order',
+      prompt: 'I am busy',
+      cells: ['我', '很', '忙'],
+      blanks: [0, 1, 2],
+      tiles: ['忙', '我', '很'],
+      tileLang: 'zh',
+      reveal: '我很忙',
+    };
+    const save = (draft?: number[]) =>
+      saveQuiz(
+        'r',
+        [build],
+        [],
+        'round',
+        undefined,
+        undefined,
+        undefined,
+        draft,
+      );
+    save([1, 2]);
+    _resetStoredValues();
+    expect(loadQuiz('r')).toMatchObject({ answers: [], draft: [1, 2] });
+    save([1, 7]); // no such tile
+    _resetStoredValues();
+    expect(loadQuiz('r')).not.toHaveProperty('draft');
+    save([]);
+    expect(loadQuiz('r')).toBeUndefined();
   });
 
   it('keeps the review of a typed answer, also of the first one', () => {
