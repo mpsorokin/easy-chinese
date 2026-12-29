@@ -1,5 +1,5 @@
 import { latestClassLesson } from '@/entities/class-catalog/model/classCatalog.ts';
-import { expect, readStorage, t, test } from './fixtures.ts';
+import { expect, quizCounter, readStorage, t, test } from './fixtures.ts';
 
 test.describe('home', () => {
   test('links to every section', async ({ page }) => {
@@ -27,6 +27,34 @@ test.describe('home', () => {
         page.getByRole('heading', { level: 1 }),
       ).toHaveAccessibleName(t.appTitle);
     }
+  });
+
+  test('one tap goes on with the grammar round left last', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('.journey-card');
+    await expect(
+      card.getByRole('link', { name: t.journey.startLesson }),
+    ).toBeVisible();
+
+    await page.goto('/grammar/unit-1/practice/words');
+    await page.locator('.quiz-option').first().click();
+    const feedback = page.getByRole('status').filter({ hasText: /\S/ });
+    const said = await feedback.first().textContent();
+    // Left on the feedback, the round comes back to it.
+    await page.goto('/');
+    await card.getByRole('link', { name: t.journey.resume }).click();
+    await expect(quizCounter(page)).toHaveText(/^1 /);
+    await expect(feedback.first()).toHaveText(said!);
+    await page.getByRole('button', { name: t.nextArrow }).click();
+    await expect(quizCounter(page)).toHaveText(/^2 /);
+    const question = await page.locator('.quiz-question').textContent();
+
+    await page.goto('/');
+    await expect(card).toContainText(/Question 2 of \d+/);
+    await card.getByRole('link', { name: t.journey.resume }).click();
+    await expect(page).toHaveURL(/\/grammar\/unit-1\/practice\/words/);
+    await expect(quizCounter(page)).toHaveText(/^2 /);
+    await expect(page.locator('.quiz-question')).toHaveText(question!);
   });
 
   test('opens My Classes scrolled to the latest class', async ({ page }) => {

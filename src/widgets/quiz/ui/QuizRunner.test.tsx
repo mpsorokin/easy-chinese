@@ -317,10 +317,14 @@ it('resumes a saved round at the first unanswered question', () => {
   );
   expect(screen.getByText('2 / 2')).toBeTruthy();
   tap('one');
-  expect(onProgress).toHaveBeenCalledWith([
-    { right: false, reveal: '人' },
-    { right: true, reveal: '大' },
-  ]);
+  // It moves on by itself: nothing to come back to.
+  expect(onProgress).toHaveBeenCalledWith(
+    [
+      { right: false, reveal: '人' },
+      { right: true, reveal: '大' },
+    ],
+    false,
+  );
   // One of two right → grade 1, three of five stars.
   expect(onFinish).toHaveBeenCalledWith(1, 3, { right: 1, total: 2 });
 });
@@ -457,6 +461,42 @@ it('keeps the given characters of a sentence and undoes a tile', () => {
   tap('吗');
   expect(onFinish).toHaveBeenCalledWith(3, 5, { right: 1, total: 1 });
   expect(document.querySelector('.quiz-built.right')).toBeTruthy();
+});
+
+it('opens a built answer again as it was left', () => {
+  const question = {
+    kind: 'build',
+    prompt: 'hello',
+    mode: 'build',
+    cells: ['你', '好'],
+    blanks: [0, 1],
+    tiles: ['好', '你', '他'],
+    tileLang: 'zh',
+    reveal: '你好',
+  } as const;
+  const onAnswer = vi.fn();
+  render(
+    <QuizRunner
+      questions={[
+        {
+          ...question,
+          cells: [...question.cells],
+          blanks: [...question.blanks],
+          tiles: [...question.tiles],
+        },
+        choice('大'),
+      ]}
+      initialAnswers={[{ right: false, reveal: '你好', picked: [0, 1] }]}
+      pendingReveal
+      onAnswer={onAnswer}
+    />,
+  );
+  expect(document.querySelector('.quiz-built')!.textContent).toContain('好你');
+  expect(document.querySelector('.quiz-built.wrong')).toBeTruthy();
+  expect(screen.getByText('Not quite')).toBeTruthy();
+  tap('Next ›');
+  expect(screen.getByText('2 / 2')).toBeTruthy();
+  expect(onAnswer).not.toHaveBeenCalled();
 });
 
 it('offers Add to Mistakes only when the round records mistakes', () => {

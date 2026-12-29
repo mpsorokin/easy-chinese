@@ -7,7 +7,7 @@ import {
   unitCard,
 } from '@/entities/grammar/index.ts';
 import {
-  grammarMistakeSource,
+  grammarRoundSession,
   practiceKey,
   savePractice,
 } from '@/entities/practice/index.ts';
@@ -46,7 +46,7 @@ export default function SessionPage() {
   return (
     <QuizPage
       key={key}
-      session={`${grammarMistakeSource(unit.id)}:${session}:${part}`}
+      session={grammarRoundSession(unit.id, session, part)}
       title={title}
       resultHeading={{ kicker: name, title }}
       subtitle={<p className="grammar-round-name">{name}</p>}

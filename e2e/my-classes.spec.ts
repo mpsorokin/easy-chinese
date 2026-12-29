@@ -134,6 +134,9 @@ test.describe('my classes', () => {
       await page.getByRole('link', { name: t.journey.resume }).click();
       await expect(page).toHaveURL('/my-classes/1/practice/zh-en?from=journey');
       const counter = page.locator('.quiz-top > span:not(.meter)');
+      // The feedback was not left yet: the round opens on it.
+      await expect(counter).toHaveText(/^1 \/ \d+$/);
+      await page.getByRole('button', { name: t.nextArrow }).click();
       await expect(counter).toHaveText(/^2 \/ \d+$/);
       const prompt = await page.locator('.quiz-prompt-text').innerText();
       await page.getByRole('link', { name: t.classJourneyBack }).click();

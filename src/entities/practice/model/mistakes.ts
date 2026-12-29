@@ -28,6 +28,17 @@ export const grammarMistakeSource = (unit: string) => `grammar:${unit}`;
 // before the mistakes were written stay under the scope's own name.
 export const grammarMistakeQueues = (unit: string) =>
   `${grammarMistakeSource(unit)}:written`;
+// A round of a unit is saved under this (sessionStore.ts), and read back from it.
+export const grammarRoundSession = (
+  unit: string,
+  session: string,
+  part: number,
+) => `${grammarMistakeSource(unit)}:${session}:${part}`;
+export function parseGrammarRound(key: string) {
+  const [, unit, session, part] =
+    /^grammar:([^:]+):([^:]+):(\d+)$/.exec(key) ?? [];
+  return unit && session ? { unit, session, part: Number(part) } : undefined;
+}
 // The same as entities/radical's radicalKey: radical quiz rounds are kept under it.
 export const radicalMistakeSource = (radical: string) => `radical:${radical}`;
 

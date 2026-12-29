@@ -6,7 +6,7 @@ state. Routes are relative to the app's base URL. A name in braces denotes a rou
 
 | Learner goal | Entry point | Flow |
 | --- | --- | --- |
-| Open a section or pick up the current topic | `/` | [Home and navigation](#home-and-navigation) |
+| Open a section or go on where you left off | `/` | [Home and navigation](#home-and-navigation) |
 | Work through HSK dialogues, themed topics, quizzes or review | `/hsk/1` | [HSK study](hsk-study.md) |
 | Review a teacher's lesson, practice its words or transfer class progress | `/my-classes` | [My Classes](my-classes.md) |
 | Read a story, listen to Chinese or track a word | `/reading`, `/vocabulary` | [Reading and vocabulary](reading-and-vocabulary.md) |
@@ -18,12 +18,12 @@ state. Routes are relative to the app's base URL. A name in braces denotes a rou
 ## Home and navigation
 
 1. Open Home (`/`). Choose HSK 1, **My Classes**, **Reading**, **Grammar**, **My Vocabulary** or **Stats**.
-2. To pick up HSK Topics, select **Open lesson** on the current-topic card. Home uses topic
-   progress and the last opened topic to determine which topic to offer. Use the Journey card
-   for guided study and review.
-3. Use **Free writing** or **Print PDF** to open the corresponding level picker. Closing the
-   picker leaves you on Home. Selecting a level opens its **All characters** tab in the chosen
-   mode.
+2. The large card offers one thing to go on with. **Resume** opens the round of My Classes or
+   Grammar left last on this device, at the same question; a round left on the feedback to an
+   answer opens on that feedback. Without one, the card offers the next step of My Classes:
+   **Start lesson** at first, then **Continue**. The link beside it opens the class journey.
+3. On screens under 1140 px the main menu is a bar at the bottom, on wider ones a panel on the
+   left. Exercises, writing and the text of a story have no menu.
 4. Use the visible back or close action to return to the parent screen or browser Back to
    retrace the navigation history. An unknown top-level route returns to Home.
 

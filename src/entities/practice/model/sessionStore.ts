@@ -16,6 +16,7 @@ export type QuizAnswer = {
   reveal: string;
   skipped?: true;
   given?: string; // what was typed
+  picked?: number[]; // the option or tiles chosen, while the feedback waits for Next
   note?: string; // why the answer is right
 };
 
@@ -30,7 +31,7 @@ type SavedQuiz = {
   answers: QuizAnswer[];
   at: number;
   roundId?: string;
-  pendingReveal?: true;
+  pendingReveal?: true; // the feedback on the last answer was not left yet
   review?: QuizReview; // of the question after the last answer
   elapsed?: number; // ms spent on the round so far; none in rounds saved before it existed
 };
@@ -56,6 +57,8 @@ const isAnswer = (x: unknown): x is QuizAnswer =>
   typeof x.right === 'boolean' &&
   typeof x.reveal === 'string' &&
   (x.given === undefined || typeof x.given === 'string') &&
+  (x.picked === undefined ||
+    (Array.isArray(x.picked) && x.picked.every(isCount))) &&
   (x.note === undefined || typeof x.note === 'string') &&
   (x.skipped === undefined || (x.skipped === true && !x.right));
 
@@ -70,7 +73,11 @@ function normalizeQuiz(raw: unknown, now: number): SavedQuiz | undefined {
   if (!Array.isArray(questions) || !questions.length) return undefined;
   if (!questions.every(isQuestion)) return undefined;
   if (!Array.isArray(answers) || !answers.every(isAnswer)) return undefined;
-  const pendingReveal = raw.pendingReveal === true && answers.at(-1)?.skipped;
+  // Of a finished round only a skipped answer is still shown.
+  const pendingReveal =
+    raw.pendingReveal === true &&
+    answers.length > 0 &&
+    (answers.length < questions.length || answers.at(-1)?.skipped === true);
   if (
     answers.length > questions.length ||
     (answers.length === questions.length && !pendingReveal)
@@ -184,7 +191,7 @@ export function useSavedStoryStep(key: string): number | undefined {
 export const loadQuiz = (key: string): SavedQuiz | undefined =>
   loadSessions().quiz[key];
 
-// Keep a round once it has an answer, or one being reviewed, through any pending skip feedback. A writing round
+// Keep a round once it has an answer, or one being reviewed, through any pending feedback. A writing round
 // is kept from the start, so its first word resumes in the same order.
 export function saveQuiz(
   key: string,

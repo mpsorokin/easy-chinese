@@ -1102,6 +1102,7 @@ export const t = {
     streak: (n: number) => (n === 1 ? '1 day' : `${n} days`),
     streakLabel: 'Days in a row',
     continue: 'Continue',
+    startLesson: 'Start lesson',
     review: 'Review',
     allDone: 'Every step done — keep reviewing!',
     toMap: 'Back to map',
@@ -1111,6 +1112,11 @@ export const t = {
     resume: 'Resume',
     partial: (done: number, total: number) => `${done}/${total}`,
     viewJourney: 'View journey',
+    // The card of an unfinished grammar round.
+    grammarUnit: (unit: string) => `Grammar · ${unit}`,
+    part: (n: number) => `Part ${n}`,
+    question: (n: number, total: number) => `Question ${n} of ${total}`,
+    classJourney: 'Class journey',
     streakDays: (n: number) => `${n}-day streak`,
     stepsDone: (done: number, total: number) => `${done} / ${total} steps`,
     kinds: {

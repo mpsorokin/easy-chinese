@@ -193,6 +193,36 @@ it('waits for feedback, lists missed answers, retries and exits', () => {
   expect(screen.getByText('home')).toBeTruthy();
 });
 
+it('returns to the feedback that was not left, and counts its answer once', () => {
+  const onFinish = vi.fn();
+  renderQuiz(onFinish);
+  fireEvent.click(screen.getByRole('button', { name: 'two' }));
+  const answered = getProgress();
+  cleanup();
+
+  renderQuiz(onFinish);
+  expect(step()).toBe('1 / 3');
+  expect(screen.getByText(t.quizWrong)).toBeTruthy();
+  expect(
+    screen.getByRole('button', { name: 'two' }).classList.contains('wrong'),
+  ).toBe(true);
+  // Another option does not change it.
+  fireEvent.click(screen.getByRole('button', { name: 'one' }));
+  expect(loadQuiz('test')?.answers).toHaveLength(1);
+  expect(getProgress()).toEqual(answered);
+
+  fireEvent.click(screen.getByRole('button', { name: t.nextArrow }));
+  cleanup();
+  renderQuiz(onFinish);
+  expect(step()).toBe('2 / 3');
+  answerFirst();
+  // The score is there with the last answer: nothing of the round is left to resume.
+  fireEvent.click(screen.getByRole('button', { name: 'two' }));
+  expect(onFinish).toHaveBeenCalledOnce();
+  expect(onFinish.mock.lastCall?.[2]).toMatchObject({ right: 1, total: 3 });
+  expect(loadQuiz('test')).toBeUndefined();
+});
+
 it('puts the mistakes of an exam on the list only at its end', () => {
   const items = ['spot-1', 'spot-2', 'spot-3'];
   renderRoute(

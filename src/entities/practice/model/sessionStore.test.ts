@@ -49,6 +49,24 @@ describe('sessionStore', () => {
     expect(loadQuiz('c')).toBeUndefined();
   });
 
+  it('keeps the open feedback of an answer, of the last one only after a skip', () => {
+    const wrong = { right: false, reveal: 'x', picked: [2] };
+    const reload = (questions: ChoiceQuestion[], answer: object) => {
+      saveQuiz('p', questions, [{ ...wrong, ...answer }], 'round', true);
+      _resetStoredValues();
+      return loadQuiz('p');
+    };
+    expect(reload([q('人'), q('大')], {})).toMatchObject({
+      pendingReveal: true,
+      answers: [wrong],
+    });
+    expect(reload([q('人')], {})).toBeUndefined();
+    expect(reload([q('人')], { skipped: true })).toMatchObject({
+      pendingReveal: true,
+    });
+    expect(reload([q('人'), q('大')], { picked: ['2'] })).toBeUndefined();
+  });
+
   it('keeps the review of a typed answer, also of the first one', () => {
     const typed = {
       kind: 'text',

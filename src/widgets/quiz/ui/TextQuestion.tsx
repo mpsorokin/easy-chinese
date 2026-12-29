@@ -17,6 +17,7 @@ export default function TextQuestion({
   answered,
   exam,
   review: saved,
+  given: answer = '',
   onReview,
   onAnswer,
 }: {
@@ -25,11 +26,12 @@ export default function TextQuestion({
   exam: boolean;
   // The comparison with the model answer that was open when the page was left.
   review?: QuizReview;
+  given?: string; // the answer, when the round is opened again on it
   onReview?: (review: QuizReview) => void;
   // `next`: the question has shown its own feedback, so the round moves on at once.
   onAnswer: (right: boolean, given: string, next?: true) => void;
 }) {
-  const [text, setText] = useState(saved?.given ?? '');
+  const [text, setText] = useState(saved?.given ?? answer);
   const [clue, setClue] = useState(false);
   const [review, setReview] = useState(saved);
   const id = useId();

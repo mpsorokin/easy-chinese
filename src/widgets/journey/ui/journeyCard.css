@@ -59,6 +59,12 @@
   letter-spacing: -0.035em;
 }
 
+/* The names of grammar rounds are longer: smaller, they keep to one line beside the picture. */
+.journey-card-grammar h2 {
+  font-size: clamp(28px, 8.6vw, 40px);
+  letter-spacing: -0.02em;
+}
+
 .journey-card-step {
   margin-top: 5px;
   font-size: clamp(18px, 5.1vw, 32px);

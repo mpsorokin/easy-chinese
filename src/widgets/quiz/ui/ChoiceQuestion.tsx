@@ -20,15 +20,17 @@ export default function ChoiceQuestion({
   q,
   answered,
   readUnheard,
+  chosen,
   onAnswer,
 }: {
   q: Question;
   answered: boolean;
   // A listening question that cannot be played is read instead.
   readUnheard?: boolean;
-  onAnswer: (right: boolean) => void;
+  chosen?: readonly number[]; // when the round is opened again on this answer
+  onAnswer: (right: boolean, picked: number[]) => void;
 }) {
-  const [picked, setPicked] = useState<number>();
+  const [picked, setPicked] = useState(chosen?.[0]);
   const [heard, setHeard] = useState(false);
   const [silent, setSilent] = useState(!canSpeak());
   const [optionSpeechError, setOptionSpeechError] = useState(false);
@@ -60,7 +62,7 @@ export default function ChoiceQuestion({
   const pick = (k: number) => {
     if (answered) return;
     setPicked(k);
-    onAnswer(k === q.answer);
+    onAnswer(k === q.answer, [k]);
   };
   useAutoplay(mode === 'listen' && !answered ? q.audio?.text : undefined);
   return (

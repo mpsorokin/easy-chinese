@@ -59,9 +59,10 @@ it('shows the model answer and moves on with a mistake', () => {
   expect(onAnswer).not.toHaveBeenCalled();
   fireEvent.click(button(t.nextArrow));
   expect(onAnswer).toHaveBeenCalledWith(expect.anything(), 'wrong', 0);
-  expect(onProgress).toHaveBeenCalledWith([
-    expect.objectContaining({ right: false, given: '我看书晚上' }),
-  ]);
+  expect(onProgress).toHaveBeenCalledWith(
+    [expect.objectContaining({ right: false, given: '我看书晚上' })],
+    false,
+  );
   expect(field().value).toBe('');
 });
 

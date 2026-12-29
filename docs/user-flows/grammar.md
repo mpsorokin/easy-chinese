@@ -21,7 +21,8 @@ Activities and Places*, and Unit 3, *Frequency and Habits*, are ready.
    type Chinese. Spaces, punctuation and other usual ways to say the same do not matter. An
    answer the app does not know is shown next to the model answer; **My answer is also right**
    counts it as right, unless **Show answer** was used. Leaving a round keeps its answers for
-   14 days, an open comparison with the model answer included.
+   14 days, an open comparison with the model answer and the feedback not left yet included. Home
+   offers the round left last with **Resume**.
 4. A wrong or skipped item goes to the unit's **Mistakes**
    (`/grammar/{unit}/practice/mistakes`) and is worked through there in queues of up to six,
    harder than in the rounds: no hints, and what was chosen or built from tiles is written. A word or

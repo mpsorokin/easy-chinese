@@ -217,11 +217,16 @@ export default function QuizPage({
           persist(updated);
           setRound(updated);
         }}
-        onProgress={(next) => {
+        onProgress={(next, pending) => {
           const updated = {
             ...round,
             answers: next,
-            pendingReveal: next.at(-1)?.skipped,
+            // Kept for the one who leaves before Next; a finished round only after a skip.
+            pendingReveal:
+              pending &&
+              (next.length < questions.length || next.at(-1)?.skipped)
+                ? (true as const)
+                : undefined,
             review: undefined,
           };
           persist(updated);

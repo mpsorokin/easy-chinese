@@ -19,21 +19,23 @@ const fills = (q: Question, picked: readonly number[]) =>
 
 export default function BuildQuestion({
   q,
+  chosen,
   onAnswer,
 }: {
   q: Question;
-  onAnswer: (right: boolean) => void;
+  chosen?: readonly number[]; // when the round is opened again on this answer
+  onAnswer: (right: boolean, picked: number[]) => void;
 }) {
-  const [picked, setPicked] = useState<number[]>([]); // tile indexes in tap order
+  const [picked, setPicked] = useState([...(chosen ?? [])]); // tile indexes in tap order
   const size = q.blanks.length;
   const done = picked.length === size;
   const tap = (k: number) => {
     if (done || picked.includes(k)) return;
     const next = [...picked, k];
     setPicked(next);
-    if (next.length === size) onAnswer(fills(q, next));
+    if (next.length === size) onAnswer(fills(q, next), next);
   };
-  useAutoplay(q.mode === 'listen' ? q.audio?.text : undefined);
+  useAutoplay(q.mode === 'listen' && !done ? q.audio?.text : undefined);
   const pinyin = q.tileLang === 'pinyin';
   // Tiles as wide as their text: syllables and whole words.
   const wide = pinyin || q.mode === 'order';

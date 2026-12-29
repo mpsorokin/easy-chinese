@@ -65,7 +65,8 @@ export default function QuizRunner({
   // A typed answer being compared with the model one when the page was left.
   review?: QuizReview;
   onReview?: (review: QuizReview) => void;
-  onProgress?: (answers: Answer[]) => void;
+  // `pending`: the feedback on the last answer stays until the learner leaves it.
+  onProgress?: (answers: Answer[], pending: boolean) => void;
   onFinish?: (grade: Grade, stars: number, result: RoundResult) => void;
   onAnswer?: (
     q: Question,
@@ -91,14 +92,25 @@ export default function QuizRunner({
   const q = questions[i];
   const answered = answers.length > i;
   const current = answers[i];
+  // Whether the feedback on an answer waits for Next, or for the longer look at a skipped one.
+  const waits = ({ right, skipped }: Pick<Answer, 'right' | 'skipped'>) =>
+    skipped || manualNext || !right;
 
   // `next`: the answer needs no feedback here.
   const answer = (
     right: boolean,
-    { skipped, given, next: move }: Partial<Answer> & { next?: true } = {},
+    {
+      skipped,
+      given,
+      picked,
+      next: move,
+    }: Partial<Answer> & { next?: true } = {},
   ) => {
     if (!q || submitted.current > i) return;
     submitted.current = i + 1;
+    // A write question has its own Next button: skip the feedback row.
+    const silent = q.kind === 'write' || exam || move === true;
+    const pending = !silent && waits({ right, skipped });
     const next: Answer[] = [
       ...answers,
       {
@@ -106,12 +118,13 @@ export default function QuizRunner({
         reveal: q.reveal,
         ...(skipped && { skipped }),
         ...(given && { given }),
+        ...(pending && picked && { picked }),
         ...('explanation' in q && q.explanation && { note: q.explanation }),
       },
     ];
     setAnswers(next);
     onAnswer?.(q, skipped ? 'skipped' : right ? 'right' : 'wrong', i);
-    onProgress?.(next);
+    onProgress?.(next, pending);
     if (next.length === questions.length) {
       const right = next.filter((a) => a.right).length;
       onFinish?.(quizGrade(right, next.length), quizStars(right, next.length), {
@@ -119,15 +132,18 @@ export default function QuizRunner({
         total: next.length,
       });
     }
-    // A write question has its own Next button: skip the feedback row.
-    if (q.kind === 'write' || exam || move) setI(next.length);
+    if (silent) setI(next.length);
   };
+  const leftOpen =
+    current !== undefined &&
+    waits(current) &&
+    (current.skipped || answers.length < questions.length);
   const goNext = useCallback(() => {
     if (advanced.current >= i) return;
     advanced.current = i;
-    if (current?.skipped) onRevealComplete?.(answers);
+    if (leftOpen) onRevealComplete?.(answers);
     setI(i + 1);
-  }, [i, current, onRevealComplete, answers]);
+  }, [i, leftOpen, onRevealComplete, answers]);
 
   // A new question replaces the controls that had focus (the answered option is gone),
   // which would drop keyboard and screen-reader focus to the page: keep it in the quiz.
@@ -178,10 +194,16 @@ export default function QuizRunner({
           q={q}
           answered={answered}
           readUnheard={readUnheard}
-          onAnswer={(right) => answer(right)}
+          chosen={current?.picked}
+          onAnswer={(right, picked) => answer(right, { picked })}
         />
       ) : q.kind === 'build' ? (
-        <BuildQuestion key={i} q={q} onAnswer={(right) => answer(right)} />
+        <BuildQuestion
+          key={i}
+          q={q}
+          chosen={current?.picked}
+          onAnswer={(right, picked) => answer(right, { picked })}
+        />
       ) : q.kind === 'text' ? (
         <TextQuestion
           key={i}
@@ -189,6 +211,7 @@ export default function QuizRunner({
           answered={answered}
           exam={exam}
           review={i === first && !answered ? review : undefined}
+          given={current?.given}
           onReview={onReview}
           onAnswer={(right, given, next) =>
             answer(right, { given, ...(next && { next }) })
