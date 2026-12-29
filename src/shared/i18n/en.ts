@@ -629,6 +629,7 @@ export const t = {
     continue: 'Continue',
     start: 'Start',
     allDone: 'Unit complete',
+    resume: 'Resume',
     allDoneHint: 'Repeat any round to raise its stars.',
     locked: 'The exercises open when',
     gateKnown: (known: number, needed: number) =>

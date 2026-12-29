@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { classLessons } from '@/entities/class-lesson/index.ts';
 import {
   classMistakeSource,
-  loadSessions,
   medalProgress,
   PASS_STARS,
   pendingEntries,
+  useSessions,
   type Progress,
   type Sessions,
 } from '@/entities/practice/index.ts';
@@ -131,7 +131,7 @@ export function placeClassJourney(progress: Progress, sessions: Sessions) {
 }
 
 export function useClassJourney(progress: Progress) {
-  const [sessions] = useState(() => loadSessions());
+  const sessions = useSessions();
   return useMemo(
     () => placeClassJourney(progress, sessions),
     [progress, sessions],

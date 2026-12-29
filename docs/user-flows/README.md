@@ -21,7 +21,8 @@ state. Routes are relative to the app's base URL. A name in braces denotes a rou
 2. The large card offers one thing to go on with. **Resume** opens the round of My Classes or
    Grammar left last on this device, at the same question; a round left on the feedback to an
    answer opens on that feedback. Without one, the card offers the next step of My Classes:
-   **Start lesson** at first, then **Continue**. The link beside it opens the class journey.
+   **Start lesson** at first, then **Continue**. The card follows what is done in another tab.
+   The link beside it opens the class journey.
 3. On screens under 1140 px the main menu is a bar at the bottom, on wider ones a panel on the
    left. Exercises, writing and the text of a story have no menu.
 4. Use the visible back or close action to return to the parent screen or browser Back to

@@ -1,12 +1,21 @@
 // Loaded apart from Home, as every unit and the vocabulary come with it.
-import { sessionOf, writingsValue } from '@/entities/grammar/index.ts';
+import { writingsValue } from '@/entities/grammar/index.ts';
 import type { Progress } from '@/entities/practice/index.ts';
 import {
   isKnownStatus,
   wordStatusesValue,
 } from '@/entities/vocabulary/index.ts';
-import { isRoundOpen, progressOf } from '@/features/grammar-practice/index.ts';
+import { openRound, progressOf } from '@/features/grammar-practice/index.ts';
 import type { GrammarRound } from '@/widgets/journey/model/grammarRounds.ts';
+
+// Calls back when what opens a round, other than the progress, changes: in any tab.
+export function onGatesChange(onChange: () => void): () => void {
+  const stops = [
+    wordStatusesValue.subscribe(onChange),
+    writingsValue.subscribe(onChange),
+  ];
+  return () => stops.forEach((stop) => stop());
+}
 
 // Whether the page of the round would open it, as SessionPage decides.
 export function isOpen(
@@ -17,9 +26,5 @@ export function isOpen(
     isKnownStatus,
   ).length;
   const state = progressOf(unit, progress, writingsValue.get(), known);
-  return (
-    state !== undefined &&
-    sessionOf(state.unit, session, String(part)) !== undefined &&
-    isRoundOpen(state, session)
-  );
+  return state !== undefined && openRound(state, session, part) !== undefined;
 }

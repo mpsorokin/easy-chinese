@@ -129,6 +129,19 @@ export const isRoundOpen = (state: UnitProgress, session: SessionId) =>
     ? state.bossOpen
     : state.open || OPEN_SESSIONS.includes(session);
 
+// The round with this session and part, if there is one and its page opens it.
+export const openRound = (
+  state: UnitProgress,
+  session: SessionId,
+  part: number,
+): UnitRound | undefined =>
+  [...state.rounds, state.boss].find(
+    (round) =>
+      round.session === session &&
+      round.part === part &&
+      isRoundOpen(state, session),
+  );
+
 // Where to go on: the first open round not passed yet, then the text, then the boss, and last
 // a text that has not passed its assessment.
 export type NextStep =

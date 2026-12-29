@@ -9,9 +9,11 @@ import {
   type SessionId,
   type UnitId,
 } from '@/entities/grammar/index.ts';
+import { useSessions } from '@/entities/practice/index.ts';
 import {
   isRoundOpen,
   nextStep,
+  openRound,
   statusOf,
   UNIT_BOSS_STARS,
   UNIT_WORDS_STARS,
@@ -39,6 +41,7 @@ import {
   MistakesLink,
   type ExerciseTile,
 } from '@/widgets/exercise-grid/index.ts';
+import { savedGrammarRounds } from '@/widgets/journey/index.ts';
 import { LessonProgress, MedalRules } from '@/widgets/medals/index.ts';
 import {
   GrammarLayout,
@@ -171,7 +174,20 @@ function Row({
   );
 }
 
+// The round of the unit left last, as Home offers it, or else the next step.
 function Continue({ state }: { state: UnitProgress }) {
+  const { id } = state.unit;
+  const left = savedGrammarRounds(useSessions())
+    .filter(({ unit }) => unit === id)
+    .map(({ session, part }) => openRound(state, session, part))
+    .find((round) => round !== undefined);
+  if (left)
+    return (
+      <Link className="accent-pill" to={roundPath(id, left)}>
+        {g.resume}: {roundTitle(id, left)}
+        <WriteIcon name="arrow" />
+      </Link>
+    );
   const step = nextStep(state);
   if (!step)
     return state.open ? (
@@ -182,7 +198,6 @@ function Continue({ state }: { state: UnitProgress }) {
         </span>
       </p>
     ) : null;
-  const { id } = state.unit;
   const started = state.rounds.some(({ stars }) => stars !== undefined);
   const [to, name] =
     step.kind === 'round'

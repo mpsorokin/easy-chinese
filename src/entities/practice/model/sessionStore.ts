@@ -1,7 +1,7 @@
 // Unfinished work, so leaving a page mid-way and coming back resumes it: the questions and
 // answers of a quiz round, and the step reached in a lesson's dialogues. Stored under one
 // key, `hanzi:sessions`; old entries are dropped.
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { isQuestion, type Question } from '@/entities/exercise/@x/practice.ts';
 import { DAY_MS } from '@/entities/practice/model/srs.ts';
 import {
@@ -9,6 +9,7 @@ import {
   isCount,
   isRecord,
   mergeRecords,
+  useStoredValue,
 } from '@/shared/lib/index.ts';
 
 export type QuizAnswer = {
@@ -151,12 +152,18 @@ const filterValues = <T>(
 
 // The stored value is already valid; only the age of its entries changes with time, so a
 // read drops what has expired since without checking every question again.
-export function loadSessions(now = Date.now()): Sessions {
-  const { quiz, story } = sessions.get();
-  return {
-    quiz: filterValues(quiz, (entry) => isFresh(entry, now)),
-    story: filterValues(story, (entry) => now - entry.at <= SESSION_TTL_MS),
-  };
+const freshSessions = ({ quiz, story }: Sessions, now = Date.now()) => ({
+  quiz: filterValues(quiz, (entry) => isFresh(entry, now)),
+  story: filterValues(story, (entry) => now - entry.at <= SESSION_TTL_MS),
+});
+
+export const loadSessions = (now = Date.now()): Sessions =>
+  freshSessions(sessions.get(), now);
+
+// The same, kept up to date while the page is open: a round can go on in another tab.
+export function useSessions(): Sessions {
+  const stored = useStoredValue(sessions);
+  return useMemo(() => freshSessions(stored), [stored]);
 }
 
 // Only the most recent rounds are kept.

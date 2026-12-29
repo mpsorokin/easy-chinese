@@ -1,14 +1,16 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, it } from 'vitest';
 import type { Question } from '@/entities/exercise/index.ts';
 import {
   emptyProgress,
+  practiceKey,
   saveQuiz,
   sessionsValue,
   type Progress,
 } from '@/entities/practice/index.ts';
+import { vocabulary, wordStatusesValue } from '@/entities/vocabulary/index.ts';
 import { t } from '@/shared/i18n/en.ts';
 import JourneyCard from '@/widgets/journey/ui/JourneyCard.tsx';
 
@@ -73,6 +75,51 @@ it('resumes the round left last, of the grammar or of a class', () => {
   expect(action().getAttribute('href')).toContain(
     '/my-classes/1/practice/zh-en',
   );
+});
+
+it('follows a round left or finished in another tab', () => {
+  leave({ 'grammar:unit-1:words:2': 1 });
+  const other = localStorage.getItem('hanzi:sessions')!;
+  sessionsValue.set({ quiz: {}, story: {} });
+  card();
+  expect(action().textContent).toContain(t.journey.startLesson);
+  const write = (text: string) =>
+    act(() => {
+      localStorage.setItem('hanzi:sessions', text);
+      window.dispatchEvent(
+        new StorageEvent('storage', { key: 'hanzi:sessions' }),
+      );
+    });
+  write(other);
+  expect(action().getAttribute('href')).toBe(
+    '/grammar/unit-1/practice/words/2',
+  );
+  write('{}');
+  expect(action().textContent).toContain(t.journey.startLesson);
+});
+
+it('drops a round closed by a word that is no longer known, and brings it back', async () => {
+  leave({ 'grammar:unit-1:swap:1': 1 });
+  const know = (n: number) =>
+    wordStatusesValue.set(
+      Object.fromEntries(
+        vocabulary.slice(0, n).map(({ w }) => [w, 'known' as const]),
+      ),
+    );
+  know(20);
+  card({
+    ...emptyProgress(),
+    grammarPractice: { [practiceKey('unit-1', 'words', 1)]: 5 },
+  });
+  const swap = '/grammar/unit-1/practice/swap/1';
+  // Until the check is loaded the round is only assumed to be open.
+  await import('@/widgets/journey/model/openRounds.ts');
+  await act(async () => {});
+  expect(action().getAttribute('href')).toBe(swap);
+  act(() => void know(19));
+  expect(action().getAttribute('href')).not.toBe(swap);
+  act(() => void know(20));
+  expect(action().getAttribute('href')).toBe(swap);
 });
 
 it('passes over a grammar round that is closed or not a round', async () => {

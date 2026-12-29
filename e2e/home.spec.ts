@@ -55,6 +55,21 @@ test.describe('home', () => {
     await expect(page).toHaveURL(/\/grammar\/unit-1\/practice\/words/);
     await expect(quizCounter(page)).toHaveText(/^2 /);
     await expect(page.locator('.quiz-question')).toHaveText(question!);
+
+    // The page of the unit offers the same round.
+    await page.goto('/grammar/unit-1');
+    await page.getByRole('link', { name: /^Resume: / }).click();
+    await expect(quizCounter(page)).toHaveText(/^2 /);
+
+    // Home, open in one tab, follows what is done in another.
+    await page.goto('/');
+    await expect(card).toContainText(/Question 2 of \d+/);
+    const other = await page.context().newPage();
+    await other.goto('/grammar/unit-1/practice/words');
+    await other.locator('.quiz-option').first().click();
+    await other.getByRole('button', { name: t.nextArrow }).click();
+    await expect(quizCounter(other)).toHaveText(/^3 /);
+    await expect(card).toContainText(/Question 3 of \d+/);
   });
 
   test('opens My Classes scrolled to the latest class', async ({ page }) => {

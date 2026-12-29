@@ -3,19 +3,22 @@ import { cleanup, fireEvent, render, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, expect, it } from 'vitest';
 import { GRAMMAR_UNITS } from '@/entities/grammar/index.ts';
+import { grammarRoundSession, saveQuiz } from '@/entities/practice/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import ReferencePage from '@/pages/grammar/course/ui/ReferencePage.tsx';
+import UnitPage from '@/pages/grammar/course/ui/UnitPage.tsx';
 import WordsPage from '@/pages/grammar/course/ui/WordsPage.tsx';
 
 afterEach(cleanup);
 
 const HAN = /\p{Script=Han}/u;
-const renderPage = (unit: string, page: 'reference' | 'words') =>
+const renderPage = (unit: string, page: 'reference' | 'words' | '') =>
   render(
     <MemoryRouter initialEntries={[`/grammar/${unit}/${page}`]}>
       <Routes>
         <Route path="/grammar/:unit/reference" element={<ReferencePage />} />
         <Route path="/grammar/:unit/words" element={<WordsPage />} />
+        <Route path="/grammar/:unit" element={<UnitPage />} />
       </Routes>
     </MemoryRouter>,
   ).container;
@@ -38,6 +41,42 @@ it.each(
       .toBeTruthy();
   }
   expect(count).toBeGreaterThan(0);
+});
+
+it('goes on with the open round of the unit left last, as Home does', () => {
+  const step = () => {
+    const link = renderPage('unit-1', '').querySelector('a.accent-pill')!;
+    const found = [link.textContent, link.getAttribute('href')];
+    cleanup();
+    return found;
+  };
+  const words = '/grammar/unit-1/practice/words/1';
+  expect(step()).toEqual(['Start: Time words · 1', words]);
+  const question = {
+    kind: 'choice',
+    prompt: '人',
+    options: ['a', 'b', 'c', 'd'],
+    answer: 0,
+    reveal: 'a',
+  } as const;
+  const leave = (unit: string, session: string, part: number) =>
+    saveQuiz(
+      grammarRoundSession(unit, session, part),
+      [
+        { ...question, options: [...question.options] },
+        { ...question, options: [...question.options] },
+      ],
+      [{ right: true, reveal: 'a' }],
+    );
+  // Closed until enough words are known, and a round of another unit.
+  leave('unit-1', 'swap', 1);
+  leave('unit-2', 'words', 1);
+  expect(step()).toEqual(['Start: Time words · 1', words]);
+  leave('unit-1', 'phrases', 2);
+  expect(step()).toEqual([
+    'Resume: Phrases · 2',
+    '/grammar/unit-1/practice/phrases/2',
+  ]);
 });
 
 it('cuts a time into its words and shows the card of the tapped one', () => {
