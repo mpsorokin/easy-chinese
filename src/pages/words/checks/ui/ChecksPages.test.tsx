@@ -43,16 +43,34 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-it('shows new words after the daily look or a look by hand', () => {
+it('offers a check once enough words are ready, and adds more on a look by hand', () => {
   // Ready at 11:00: after today's look at 09:00.
   known(NOW - 169 * HOUR);
+  const { unmount } = renderRoute(routes, checksPath);
+  const heading = (n: number) =>
+    screen.queryByRole('heading', { name: t.checks.readyFor(n, 'Check 1') });
+  expect(heading(6)).toBeTruthy();
+  unmount();
+
+  // Five were ready at 09:00 already, and one more word joins the six by hand.
+  known(NOW - 200 * HOUR);
+  const { w } = vocabulary.find((word) => !words.includes(word.w))!;
+  const add = (key: string, value: unknown) =>
+    localStorage.setItem(
+      key,
+      JSON.stringify({
+        ...(JSON.parse(localStorage.getItem(key)!) as object),
+        [w]: value,
+      }),
+    );
+  add('hanzi:vocabulary', 'known');
+  add('hanzi:vocabularyDates', { known: NOW - 169 * HOUR });
+  _resetStoredValues();
   renderRoute(routes, checksPath);
-  expect(screen.getByRole('heading', { name: t.checks.newReady })).toBeTruthy();
+  expect(heading(6)).toBeTruthy();
   expect(screen.getByText(/ is ready for Check 1 now/)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: t.checks.refresh }));
-  expect(
-    screen.getByRole('heading', { name: t.checks.readyFor(6, 'Check 1') }),
-  ).toBeTruthy();
+  expect(heading(7)).toBeTruthy();
 });
 
 it('shows the words when too few are ready', () => {

@@ -80,10 +80,11 @@ unavailable. The word card can report a missing Chinese voice or a playback fail
    after Check 2. A row in My Vocabulary shows these dates.
 2. The top of the page, and the link to it in My Vocabulary, tell what to do now: **Resume
    check** for the check started last, **Start check** for a new one, or how many words are
-   ready and when there will be enough. The app looks for words that have waited long enough
-   every day at 09:00; **Refresh** looks at once. Six words are enough for a check; more than 15
-   are split evenly into several. Each stage below shows its other checks, the next word with
-   its time, and the words still waiting.
+   ready and when there will be enough. Six words are enough for a check, and it is offered as
+   soon as the sixth is ready. Words that become ready later join it by themselves until the
+   app next looks for words, every day at 09:00 or with **Refresh**; after that they join only
+   at such a look. More than 15 words are split evenly into several. Each stage below shows its
+   other checks, the next word with its time, and the words still waiting.
 3. Select **Start check**. The words of a started check no longer change. Finish the five exercises
    (writing is optional and adds no mistakes) and work through the mistakes of the check. A word gets its new status
    once every exercise is finished and it is not in the mistakes.

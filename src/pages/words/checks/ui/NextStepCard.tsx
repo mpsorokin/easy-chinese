@@ -105,11 +105,7 @@ export default function NextStepCard({
       return (
         <section className="study-card checks-card">
           <div className="checks-step" role="status">
-            <h2>
-              {step.next.readyAt <= now
-                ? t.checks.newReady
-                : t.checks.nothingReady}
-            </h2>
+            <h2>{t.checks.nothingReady}</h2>
             <p className="checks-note">{nextWordText(step.next, now)}</p>
           </div>
         </section>

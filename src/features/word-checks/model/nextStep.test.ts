@@ -30,6 +30,7 @@ function step(hours: number[], pools: Record<string, CheckPool> = {}) {
     times: {},
     checks: startedChecks({ ...emptyProgress(), checkPools: pools }),
     checkedAt: NOW,
+    now: NOW,
   });
   return nextStep(plan, statuses);
 }

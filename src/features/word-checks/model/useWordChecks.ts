@@ -58,8 +58,9 @@ export function useWordChecks() {
         times,
         checks,
         checkedAt,
+        now,
       }),
-    [statuses, dates, times, checks, checkedAt],
+    [statuses, dates, times, checks, checkedAt, now],
   );
   return {
     progress,

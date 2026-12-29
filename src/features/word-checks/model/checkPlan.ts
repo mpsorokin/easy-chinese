@@ -45,8 +45,10 @@ function poolId(stage: CheckStage, words: readonly HskWord[], at: number) {
   return `${stage}-${day}-${(hash >>> 0).toString(36)}`;
 }
 
-// The checks of every stage as of `checkedAt`. A started check keeps its words; the others
-// are put together anew each time, so that new words fill them up.
+// The checks of every stage as of `checkedAt`; a stage with too few words for a check then
+// goes by the words ready `now`: it opens as soon as there are enough, and later words join by
+// themselves until the next look. A started check keeps its words; the others are put together
+// anew each time, so that new words fill them up.
 export function checkPlan({
   words,
   statuses,
@@ -54,6 +56,7 @@ export function checkPlan({
   times,
   checks,
   checkedAt,
+  now,
 }: {
   words: readonly HskWord[];
   statuses: WordStatuses;
@@ -61,6 +64,7 @@ export function checkPlan({
   times: WordTimes; // of the changes by hand
   checks: readonly StartedCheck[];
   checkedAt: number;
+  now: number;
 }): StagePlan[] {
   return CHECK_STAGES.map((stage) => {
     const ofStage = checks.filter((check) => check.stage === stage);
@@ -78,8 +82,10 @@ export function checkPlan({
           : [{ word, readyAt }];
       })
       .sort((a, b) => a.readyAt - b.readyAt || (a.word.w < b.word.w ? -1 : 1));
-    const early = free.findIndex(({ readyAt }) => readyAt > checkedAt);
-    const readyWords = early < 0 ? free.length : early;
+    const readyBy = (time: number) =>
+      free.filter(({ readyAt }) => readyAt <= time).length;
+    const asOf = readyBy(checkedAt) >= CHECK_MIN ? checkedAt : now;
+    const readyWords = readyBy(asOf);
     const enough = readyWords >= CHECK_MIN;
     const pools = enough
       ? classTranslationParts(
@@ -96,7 +102,7 @@ export function checkPlan({
         ({ finished, entries }) => !finished && entries.length > 0,
       ),
       ready: pools.map((pool) => ({
-        id: poolId(stage, pool, checkedAt),
+        id: poolId(stage, pool, asOf),
         stage,
         words: pool,
       })),

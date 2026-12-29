@@ -1,4 +1,5 @@
-// When the pools are put together: every day at CHECK_HOUR, and whenever the learner asks.
+// When new words join the pools: every day at CHECK_HOUR, and whenever the learner asks. A
+// stage that had no pool at the last look does not wait for the next one (checkPlan.ts).
 // Nothing has to run at that hour. The pools follow from the words and the time of the last
 // check, so the app shows the same ones whenever it is opened after it. Pure data.
 import { CHECK_HOUR } from '@/shared/config/index.ts';

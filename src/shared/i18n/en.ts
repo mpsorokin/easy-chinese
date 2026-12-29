@@ -287,7 +287,6 @@ export const t = {
       `${ready} of ${CHECK_MIN} words ready for ${status}`,
     viewWords: 'View words',
     nothingReady: 'No words ready yet',
-    newReady: 'New words are ready',
     markKnown: 'Mark words as Known to start your first review',
     browse: 'Browse vocabulary',
     nearest: (word: string, status: string, left: string, date: string) =>

@@ -25,7 +25,12 @@ function plan(
   {
     pools = {},
     times = {},
-  }: { pools?: Record<string, CheckPool>; times?: WordTimes } = {},
+    checkedAt = NOW,
+  }: {
+    pools?: Record<string, CheckPool>;
+    times?: WordTimes;
+    checkedAt?: number;
+  } = {},
 ) {
   const statuses: WordStatuses = {};
   const dates: AllWordDates = {};
@@ -39,7 +44,8 @@ function plan(
     dates,
     times,
     checks: startedChecks({ ...emptyProgress(), checkPools: pools }),
-    checkedAt: NOW,
+    checkedAt,
+    now: NOW,
   });
 }
 const first = (stages: ReturnType<typeof plan>) => stages[0]!;
@@ -69,6 +75,23 @@ describe('checkPlan', () => {
     expect(first(plan(6, 168.5)).ready).toHaveLength(1);
   });
 
+  it('counts the words ready since the last look until there is a check', () => {
+    // The first five were ready at the look, the sixth is ready only now.
+    const checkedAt = NOW - 30_000;
+    const hours = 168 + 5 / 60;
+    expect(first(plan(5, hours, { checkedAt })).readyWords).toBe(5);
+    const [check, ...more] = first(plan(6, hours, { checkedAt })).ready;
+    expect(check?.words).toHaveLength(6);
+    expect(more).toEqual([]);
+    // The seventh joins by itself too, as there was no check at the look.
+    const late = first(plan(7, hours + 1 / 60, { checkedAt: NOW - 90_000 }));
+    expect(late.ready.map(({ words }) => words.length)).toEqual([7]);
+    // With a check at the look, it waits for the next one.
+    const seven = first(plan(7, 168 + 6 / 60, { checkedAt }));
+    expect(seven.ready.map(({ words }) => words.length)).toEqual([6]);
+    expect(seven.next?.readyAt).toBe(NOW);
+  });
+
   it('checks each stage from the one before, the last after 320 hours', () => {
     const at = (hours: number) => NOW - hours * HOUR;
     const six = names.slice(0, 6);
@@ -82,6 +105,7 @@ describe('checkPlan', () => {
         times: {},
         checks: [],
         checkedAt: NOW,
+        now: NOW,
       }).map(({ ready }) => ready.length);
     expect(of(168, 'check1')).toEqual([0, 1, 0]);
     expect(of(319, 'check2')).toEqual([0, 0, 0]);
