@@ -245,6 +245,13 @@ export const t = {
     new: 'New',
     learning: 'Learning',
     known: 'Known',
+  vocabularyShowMore: (n: number) => `Show ${n} more`,
+  // Why the word just written is not in the list any more.
+  vocabularyLeftWritten: (word: string) =>
+    `${word} is written now, so it left this list.`,
+  vocabularyLeftStatus: (word: string, status: string) =>
+    `${word} is under ${status} now, so it left this list.`,
+  vocabularyShowAll: 'Show all',
     check1: 'Check 1',
     check2: 'Check 2',
     mastered: 'Mastered',

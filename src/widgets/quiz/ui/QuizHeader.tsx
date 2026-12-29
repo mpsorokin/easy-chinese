@@ -8,6 +8,7 @@ import { ThemeControl } from '@/features/toggle-theme/index.ts';
 export default function QuizHeader({
   title,
   back,
+  backState,
   exitLabel,
   subtitle,
   closeIcon = t.quizExit,
@@ -15,6 +16,7 @@ export default function QuizHeader({
 }: {
   title?: ReactNode;
   back: string;
+  backState?: unknown; // the history state of the page it returns to
   exitLabel: string;
   subtitle?: ReactNode;
   closeIcon?: ReactNode;
@@ -22,7 +24,12 @@ export default function QuizHeader({
 }) {
   return (
     <header className="quiz-head">
-      <Link className="quiz-close" to={back} aria-label={exitLabel}>
+      <Link
+        className="quiz-close"
+        to={back}
+        state={backState}
+        aria-label={exitLabel}
+      >
         {closeIcon}
       </Link>
       {subtitle ? (

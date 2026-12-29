@@ -54,7 +54,9 @@ unavailable. The word card can report a missing Chinese voice or a playback fail
 
 1. Open **My Vocabulary** (`/vocabulary`) from Home or Reading. Search by Chinese, pinyin or
    English and filter by word status and writing activity. If you already have words marked
-   **Learning**, that filter is selected when the page opens.
+   **Learning**, that filter is selected when the page opens. The list shows 40 words;
+   **Show 40 more** adds the next ones. The search and the filters look through every word and
+   are kept in the address.
 2. Statuses follow your practice in classes, stories, HSK lessons and radicals, a moment after
    each answer or finished exercise. Any answer about a word, a wrong one too, moves it from
    **New** to **Learning**. It moves to **Known** once every exercise of its lesson part is
@@ -66,7 +68,8 @@ unavailable. The word card can report a missing Chinese voice or a playback fail
    new status or **All**. The status survives reload and is shared with Reading and Stats.
 4. Select **Write** or **Continue** on a word (`/vocabulary/write/{word}`). Complete the series
    or resume the unfinished repetitions when you return. The writing result and history are
-   saved for that word.
+   saved for that word. The close link and Back return to the same search, filters and word. If
+   the filters hide the word now, a note says why, and **Show all** brings it back.
 5. If there are no results, follow the empty-state action to clear your search or broaden the
    filter that is hiding matches.
 

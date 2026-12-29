@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { TOP_BOX } from '@/entities/practice/index.ts';
 import type { HskWord } from '@/entities/hanzi/index.ts';
@@ -18,7 +19,11 @@ import {
   type WordStatus,
 } from '@/entities/vocabulary/index.ts';
 import { t } from '@/shared/i18n/index.ts';
-import { CHECK_STAGES, vocabularyWritingPath } from '@/shared/config/index.ts';
+import {
+  CHECK_STAGES,
+  vocabularyRowId,
+  vocabularyWritingPath,
+} from '@/shared/config/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import { canSpeak, formatDate, speakChinese } from '@/shared/lib/index.ts';
 
@@ -76,6 +81,7 @@ export default function VocabularyRow({
   status,
   dates,
   beforeStatusChange,
+  onWrite,
 }: {
   entry: HskWord;
   practice: WordPractice;
@@ -83,12 +89,14 @@ export default function VocabularyRow({
   status: WordStatus | undefined;
   dates: WordDates | undefined;
   beforeStatusChange: (next: HandStatus, control: HTMLSelectElement) => void;
+  onWrite: (event: MouseEvent, word: string) => void;
 }) {
   const active = journal && activeWriting(journal);
   const writing = writingStatus(journal);
   const chars = [...w];
   return (
     <li
+      id={vocabularyRowId(w)}
       className="study-card"
       data-word-status={status ?? 'new'}
       data-writing-active={active ? '' : undefined}
@@ -132,7 +140,10 @@ export default function VocabularyRow({
         )}
       </span>
       <span className="vocabulary-writing-link">
-        <Link to={vocabularyWritingPath(w)}>
+        <Link
+          to={vocabularyWritingPath(w)}
+          onClick={(event) => onWrite(event, w)}
+        >
           <WriteIcon name="brush" />
           {active
             ? t.wordWritingContinue(

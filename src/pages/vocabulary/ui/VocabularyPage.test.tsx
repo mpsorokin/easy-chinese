@@ -1,11 +1,18 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { vocabulary } from '@/entities/vocabulary/model/vocabulary.ts';
 import { _resetWordWritingStore } from '@/entities/word-writing/model/wordWritingStore.ts';
 import VocabularyPage from '@/pages/vocabulary/ui/VocabularyPage.tsx';
 import { t } from '@/shared/i18n/en.ts';
+import { renderRoute } from '@/shared/lib/test/router.tsx';
 
 const HAN = /\p{Script=Han}/u;
 
@@ -72,6 +79,76 @@ it('lists every word and returns from an empty status', () => {
   expect(
     screen.getByText(t.vocabularyResultCount(vocabulary.length, false)),
   ).toBeTruthy();
+});
+
+it('adds words to the list in portions and goes on from the first new one', () => {
+  page();
+  const rows = () => document.querySelectorAll('.vocabulary-list > li');
+  expect(rows()).toHaveLength(40);
+  fireEvent.click(
+    screen.getByRole('button', { name: t.vocabularyShowMore(40) }),
+  );
+  expect(rows()).toHaveLength(80);
+  expect(document.activeElement).toBe(rows()[40]!.querySelector('a'));
+  // The search looks through every word, and another one starts from the first words again.
+  const last = vocabulary.at(-1)!;
+  const search = screen.getByRole('searchbox');
+  fireEvent.change(search, { target: { value: last.w } });
+  expect(document.getElementById(`word-${last.w}`)).toBeTruthy();
+  fireEvent.change(search, { target: { value: '' } });
+  expect(rows()).toHaveLength(40);
+});
+
+const listRoutes = [
+  { path: '/vocabulary', element: <VocabularyPage /> },
+  { path: '/vocabulary/write/:word', element: <p>writing</p> },
+];
+
+it('keeps the place in the list for "Write" and for Back', async () => {
+  Element.prototype.scrollIntoView = vi.fn();
+  const { router } = renderRoute(listRoutes, '/vocabulary?writing=unwritten');
+  fireEvent.click(
+    screen.getByRole('button', { name: t.vocabularyShowMore(40) }),
+  );
+  const { w } = vocabulary[60]!;
+  const writeLink = () =>
+    document.getElementById(`word-${w}`)?.querySelector('a');
+  fireEvent.click(writeLink()!);
+  await screen.findByText('writing');
+  const search = '?status=all&writing=unwritten';
+  expect(router.state.location.state).toEqual({ search, shown: 80 });
+
+  await router.navigate(-1);
+  await waitFor(() => expect(writeLink()).toBeTruthy());
+  expect(router.state.location.search).toBe(search);
+  expect(document.activeElement).toBe(writeLink());
+});
+
+it('tells why the written word left the list', () => {
+  Element.prototype.scrollIntoView = vi.fn();
+  const { w } = vocabulary[0]!;
+  localStorage.setItem('hanzi:vocabulary', JSON.stringify({ [w]: 'learning' }));
+  renderRoute(listRoutes, {
+    pathname: '/vocabulary',
+    search: `?q=${encodeURIComponent(w)}&status=new`,
+    state: { shown: 40, word: w },
+  });
+  expect(
+    screen.getByText(t.vocabularyLeftStatus(w, t.wordStatus.learning)),
+  ).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: t.vocabularyShowAll }));
+  expect(document.activeElement).toBe(
+    document.getElementById(`word-${w}`)!.querySelector('a'),
+  );
+});
+
+it('a menu link starts the list afresh', async () => {
+  const { router } = renderRoute(listRoutes, '/vocabulary?q=zzzz&status=known');
+  expect(screen.getByRole<HTMLInputElement>('searchbox').value).toBe('zzzz');
+  await router.navigate('/vocabulary');
+  await waitFor(() =>
+    expect(screen.getByRole<HTMLInputElement>('searchbox').value).toBe(''),
+  );
 });
 
 it('clears a search that matches nothing', () => {

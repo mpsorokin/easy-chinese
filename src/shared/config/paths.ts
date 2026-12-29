@@ -150,6 +150,26 @@ export const readingStoryMistakesPath = (
 export const vocabularyPath = '/vocabulary';
 export const vocabularyWritingPath = (word: string) =>
   `${vocabularyPath}/write/${encodeURIComponent(word)}`;
+export const vocabularyRowId = (word: string) => `word-${word}`;
+// Where the learner was in My Vocabulary, kept in the history state: how many words were
+// shown, the word that was opened, and for the writing page the search and filters to return
+// to (`?q=…`). History state survives reloads and app versions, so it is checked.
+export type VocabularyPlace = {
+  search?: string;
+  shown?: number;
+  word?: string;
+};
+export function vocabularyPlace(state: unknown): VocabularyPlace {
+  if (typeof state !== 'object' || state === null) return {};
+  const { search, shown, word } = state as Record<string, unknown>;
+  return {
+    ...(typeof search === 'string' && { search }),
+    ...(typeof shown === 'number' &&
+      Number.isInteger(shown) &&
+      shown > 0 && { shown }),
+    ...(typeof word === 'string' && { word }),
+  };
+}
 // Checks of the known words: the pools, one pool, and its rounds.
 export const checksPath = `${vocabularyPath}/checks`;
 export const checkPoolPath = (pool: string) => `${checksPath}/${pool}`;

@@ -211,7 +211,7 @@
   display: grid;
   min-width: 0;
   min-height: 96px;
-  /* Rows off screen skip layout and paint; the list has hundreds of them. */
+  /* Rows off screen skip layout and paint; the list can grow to hundreds. */
   content-visibility: auto;
   contain-intrinsic-size: auto 96px;
   grid-template-areas: 'entry write status';
@@ -473,6 +473,10 @@
   color: var(--study-jade);
 }
 
+.vocabulary-more {
+  align-self: center;
+}
+
 .vocabulary-empty {
   display: grid;
   justify-items: start;
@@ -494,7 +498,7 @@
   line-height: 1.45;
 }
 
-.vocabulary-empty button {
+:is(.vocabulary-empty button, .vocabulary-more) {
   min-height: 44px;
   margin-block-start: 3px;
   padding: 6px 12px;
@@ -506,7 +510,7 @@
   font-weight: 650;
 }
 
-.vocabulary-empty button:hover {
+:is(.vocabulary-empty button, .vocabulary-more):hover {
   border-color: var(--study-action);
 }
 

@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import {
   expect,
   readStorage,
@@ -6,6 +7,8 @@ import {
   test,
   writeWord,
 } from './fixtures.ts';
+
+const row = (page: Page, word: string) => page.locator(`[id="word-${word}"]`);
 
 test.describe('vocabulary', () => {
   test('search, mark a word as learning and find it under its status', async ({
@@ -34,6 +37,10 @@ test.describe('vocabulary', () => {
     await expect(
       filters.getByRole('button', { name: t.wordStatus.learning }),
     ).toHaveAttribute('aria-pressed', 'true');
+    // The search is kept in the URL.
+    await expect(search).toHaveValue('你好');
+    await expect(page.getByRole('status').first()).toHaveText('1 result');
+    await search.fill('');
     await expect(page.getByRole('status').first()).toHaveText('1 word');
 
     await filters.getByRole('button', { name: t.wordStatus.known }).click();
@@ -87,7 +94,46 @@ test.describe('vocabulary', () => {
     await expect(page.locator('.quiz-write .writer-host')).toHaveCount(0);
     expect(await readStorage(page, 'wordWriting')).toBeTruthy();
 
+    // Back to the search, on the word that was written.
     await page.getByRole('link', { name: t.vocabulary }).click();
-    await expect(page).toHaveURL(/\/vocabulary$/);
+    await expect(page).toHaveURL(/\/vocabulary\?q=/);
+    await expect(
+      page.getByRole('searchbox', { name: t.vocabularySearch }),
+    ).toHaveValue('你们');
+    await expect(row(page, '你们').getByRole('link')).toBeFocused();
   });
+
+  for (const [way, leave] of [
+    [
+      'the close link',
+      (page: Page) => page.getByRole('link', { name: t.vocabulary }).click(),
+    ],
+    ['Back', (page: Page) => page.goBack()],
+  ] as const)
+    test(`${way} returns from writing to the same word of the list`, async ({
+      page,
+    }) => {
+      await page.goto('/vocabulary');
+      await page
+        .getByRole('group', { name: t.vocabularyPracticeFilter })
+        .getByRole('button', { name: t.vocabularyPractice.unwritten })
+        .click();
+      await expect(page.locator('.vocabulary-list > li')).toHaveCount(40);
+      await page
+        .getByRole('button', { name: t.vocabularyShowMore(40) })
+        .click();
+      // A word past the first portion.
+      const id = await page
+        .locator('.vocabulary-list > li')
+        .nth(70)
+        .getAttribute('id');
+      const link = page.locator(`[id="${id}"]`).getByRole('link');
+      await link.click();
+      await expect(page).toHaveURL(/\/vocabulary\/write\//);
+
+      await leave(page);
+      await expect(page).toHaveURL(/writing=unwritten/);
+      await expect(link).toBeFocused();
+      await expect(link).toBeInViewport();
+    });
 });
