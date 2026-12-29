@@ -20,6 +20,8 @@ test.describe('reading', () => {
         Array.from(
           document.querySelectorAll<HTMLImageElement>('.reading-card img'),
           async (image) => {
+            // Covers below the screen are lazy: without this, decode() waits for a scroll.
+            image.loading = 'eager';
             await image.decode();
             return image.currentSrc;
           },

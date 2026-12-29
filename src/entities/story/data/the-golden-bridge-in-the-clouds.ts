@@ -1,0 +1,36 @@
+// Reading story "the-golden-bridge-in-the-clouds".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const theGoldenBridgeInTheClouds: ReadingStory = {
+  id: 'the-golden-bridge-in-the-clouds',
+  folder: 'hsk-1',
+  titleZh: '云里的金桥',
+  titleEn: 'The Golden Bridge in the Clouds',
+  titlePinyin: 'Yún lǐ de Jīnqiáo',
+  newWords: [
+    '金桥',
+    '巨大',
+    '石头',
+    '托着',
+    '门票',
+    '短袖',
+    '短裤',
+    '缆车',
+    '森林',
+    '恐高',
+    '羽绒服',
+    '好笑',
+    '山顶',
+    '雾',
+    '看不见',
+    '发抖',
+    '失望',
+    '围巾',
+    '本地人',
+    '热巧克力',
+    '吹走',
+    '出现',
+    '值得',
+  ],
+  lineCount: 27,
+};

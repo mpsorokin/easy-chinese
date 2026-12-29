@@ -27,6 +27,25 @@ import highSpeedTrain from '@/shared/art/reading/my-first-high-speed-train-ride.
 import familyDinner from '@/shared/art/reading/dinner-with-my-chinese-friend.webp';
 import shanghaiApartment from '@/shared/art/reading/finding-an-apartment-in-shanghai.webp';
 import phones from '@/shared/art/reading/buying-a-new-phone-in-china.webp';
+import shanghaiMorning from '@/shared/art/reading/a-morning-in-shanghai.webp';
+import sichuanRestaurant from '@/shared/art/reading/ordering-at-a-chinese-restaurant.webp';
+import chongqingEvening from '@/shared/art/reading/an-evening-in-chongqing.webp';
+import myDog from '@/shared/art/reading/my-dog.webp';
+import summersAtGrandmas from '@/shared/art/reading/summers-at-grandmas.webp';
+import livingInChina from '@/shared/art/reading/i-want-to-live-in-china.webp';
+import baliScooter from '@/shared/art/reading/riding-a-scooter-in-bali.webp';
+import monkeyGlasses from '@/shared/art/reading/a-monkey-took-my-glasses.webp';
+import baturSunrise from '@/shared/art/reading/sunrise-at-four-in-the-morning.webp';
+import riceFields from '@/shared/art/reading/a-little-house-in-the-rice-fields.webp';
+import firstYogaClass from '@/shared/art/reading/my-first-yoga-class.webp';
+import silentDay from '@/shared/art/reading/the-silent-day-in-bali.webp';
+import balineseCooking from '@/shared/art/reading/learning-to-cook-balinese-food.webp';
+import crossingInHanoi from '@/shared/art/reading/how-do-i-cross-the-road.webp';
+import eggCoffee from '@/shared/art/reading/what-is-egg-coffee.webp';
+import nightTrain from '@/shared/art/reading/the-night-train-to-da-nang.webp';
+import marketBargaining from '@/shared/art/reading/bargaining-at-the-market.webp';
+import dragonBridge from '@/shared/art/reading/the-dragon-bridge-in-da-nang.webp';
+import goldenBridge from '@/shared/art/reading/the-golden-bridge-in-the-clouds.webp';
 import keys from '@/shared/art/reading/where-are-my-keys.webp';
 import umbrella from '@/shared/art/reading/it-started-raining.webp';
 import books from '@/shared/art/reading/at-the-library.webp';
@@ -100,6 +119,25 @@ const covers = new Map([
   ['dinner-with-my-chinese-friend', familyDinner],
   ['finding-an-apartment-in-shanghai', shanghaiApartment],
   ['buying-a-new-phone-in-china', phones],
+  ['a-morning-in-shanghai', shanghaiMorning],
+  ['ordering-at-a-chinese-restaurant', sichuanRestaurant],
+  ['an-evening-in-chongqing', chongqingEvening],
+  ['my-dog', myDog],
+  ['summers-at-grandmas', summersAtGrandmas],
+  ['i-want-to-live-in-china', livingInChina],
+  ['riding-a-scooter-in-bali', baliScooter],
+  ['a-monkey-took-my-glasses', monkeyGlasses],
+  ['sunrise-at-four-in-the-morning', baturSunrise],
+  ['a-little-house-in-the-rice-fields', riceFields],
+  ['my-first-yoga-class', firstYogaClass],
+  ['the-silent-day-in-bali', silentDay],
+  ['learning-to-cook-balinese-food', balineseCooking],
+  ['how-do-i-cross-the-road', crossingInHanoi],
+  ['what-is-egg-coffee', eggCoffee],
+  ['the-night-train-to-da-nang', nightTrain],
+  ['bargaining-at-the-market', marketBargaining],
+  ['the-dragon-bridge-in-da-nang', dragonBridge],
+  ['the-golden-bridge-in-the-clouds', goldenBridge],
   ['the-student-who-isnt-a-student', teacherCover],
   ['the-coffee-nobody-wants', teaCup],
   ['the-wrong-chinese-notebook', notebook],

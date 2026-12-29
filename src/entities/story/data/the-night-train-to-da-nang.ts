@@ -1,0 +1,35 @@
+// Reading story "the-night-train-to-da-nang".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const theNightTrainToDaNang: ReadingStory = {
+  id: 'the-night-train-to-da-nang',
+  folder: 'hsk-1',
+  titleZh: '坐火车去岘港',
+  titleEn: 'The Night Train to Da Nang',
+  titlePinyin: 'Zuò huǒchē qù Xiàngǎng',
+  newWords: [
+    '卧铺',
+    '站台',
+    '包厢',
+    '上铺',
+    '孙女',
+    '大学生',
+    '粽子',
+    '花生',
+    '巧克力',
+    '翻译',
+    '老朋友',
+    '关灯',
+    '摇篮',
+    '打呼噜',
+    '耳塞',
+    '粥',
+    '水牛',
+    '村子',
+    '大海',
+    '老人',
+    '抱',
+    '哭',
+  ],
+  lineCount: 27,
+};

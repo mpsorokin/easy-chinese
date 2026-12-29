@@ -1,0 +1,35 @@
+// Reading story "learning-to-cook-balinese-food".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const learningToCookBalineseFood: ReadingStory = {
+  id: 'learning-to-cook-balinese-food',
+  folder: 'hsk-1',
+  titleZh: '学做巴厘岛菜',
+  titleEn: 'Learning to Cook Balinese Food',
+  titlePinyin: 'Xué zuò Bālídǎo cài',
+  newWords: [
+    '市场',
+    '香料',
+    '姜',
+    '姜黄',
+    '椰子',
+    '虾',
+    '生火',
+    '鲜花',
+    '神',
+    '石臼',
+    '磨',
+    '胳膊',
+    '香蕉叶',
+    '烤',
+    '切',
+    '洋葱',
+    '哭',
+    '泳镜',
+    '辣酱',
+    '翻译',
+    '勇敢',
+    '纪念品',
+  ],
+  lineCount: 27,
+};

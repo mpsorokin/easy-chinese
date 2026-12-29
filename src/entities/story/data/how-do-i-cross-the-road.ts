@@ -1,0 +1,36 @@
+// Reading story "how-do-i-cross-the-road".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const howDoICrossTheRoad: ReadingStory = {
+  id: 'how-do-i-cross-the-road',
+  folder: 'hsk-1',
+  titleZh: '怎么过马路？',
+  titleEn: 'How Do I Cross the Road?',
+  titlePinyin: 'Zěnme guò mǎlù?',
+  newWords: [
+    '河内',
+    '河粉',
+    '对面',
+    '马路',
+    '过马路',
+    '红绿灯',
+    '斑马线',
+    '喇叭',
+    '香味',
+    '斗笠',
+    '提着',
+    '青菜',
+    '抓住',
+    '胳膊',
+    '往前',
+    '救命',
+    '来不及',
+    '所有',
+    '身边',
+    '安全',
+    '发抖',
+    '指',
+    '转身',
+  ],
+  lineCount: 29,
+};

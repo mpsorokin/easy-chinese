@@ -1,0 +1,35 @@
+// Reading story "the-dragon-bridge-in-da-nang".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const theDragonBridgeInDaNang: ReadingStory = {
+  id: 'the-dragon-bridge-in-da-nang',
+  folder: 'hsk-1',
+  titleZh: '岘港的龙桥',
+  titleEn: 'The Dragon Bridge in Da Nang',
+  titlePinyin: 'Xiàngǎng de Lóngqiáo',
+  newWords: [
+    '桥',
+    '龙',
+    '喷火',
+    '相信',
+    '气球',
+    '玉米',
+    '甘蔗汁',
+    '位置',
+    '视频',
+    '空地',
+    '聪明',
+    '雨衣',
+    '远处',
+    '关',
+    '倒数',
+    '鼓掌',
+    '表演',
+    '张开',
+    '湿',
+    '金色',
+    '看起来',
+    '河边',
+  ],
+  lineCount: 27,
+};

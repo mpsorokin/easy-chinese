@@ -1576,7 +1576,7 @@ export const storySentences = `
 你 最 喜欢 什么 动物？|nǐ zuì xǐ huan shén me dòng wù?|What animal do you like most?
 妹妹 在 本子 上 画 动物。|mèi mei zài běn zi shang huà dòng wù.|My younger sister draws animals in her exercise book.
 动物 也 需要 朋友。|dòng wù yě xū yào péng you.|Animals need friends too.
-猴子 是 很 聪明 的 动物。|hóu zi shì hěn cōng míng de dòng wù.|Monkeys are very smart animals.
+猴子 是 很 聪明 的 动物。|hóu zi shì hěn cōng ming de dòng wù.|Monkeys are very smart animals.
 这 本 书 介绍 了 海 里 的 动物。|zhè běn shū jiè shào le hǎi lǐ de dòng wù.|This book is about the animals in the sea.
 学 汉字 比 学 数学 有趣。|xué hàn zì bǐ xué shù xué yǒu qù.|Learning characters is more fun than learning math.
 他 最后 一个 离开 办公室。|tā zuì hòu yí ge lí kāi bàn gōng shì.|He was the last to leave the office.
@@ -4019,4 +4019,2285 @@ export const storySentences = `
 蓝色 的 门 是 我 家。|lán sè de mén shì wǒ jiā.|The blue door is my home.
 他 买 了 一 辆 蓝色 的 车。|tā mǎi le yí liàng lán sè de chē.|He bought a blue car.
 蓝色 的 衣服 很 合适。|lán sè de yī fu hěn hé shì.|The blue clothes fit well.
+今天 我 又 睡过头 了。|jīn tiān wǒ yòu shuì guò tóu le.|I overslept again today.
+我 睡过头 了，没有 吃 早餐。|wǒ shuì guò tóu le, méi yǒu chī zǎo cān.|I overslept and did not have breakfast.
+昨天 睡 得 太 晚，今天 睡过头 了。|zuó tiān shuì de tài wǎn, jīn tiān shuì guò tóu le.|I went to bed too late yesterday and overslept today.
+闹钟 没 响，他 睡过头 了。|nào zhōng méi xiǎng, tā shuì guò tóu le.|The alarm clock did not ring, and he overslept.
+我 睡过头 了，没有 时间 刷牙。|wǒ shuì guò tóu le, méi yǒu shí jiān shuā yá.|I overslept and have no time to brush my teeth.
+周末 睡过头 也 没关系。|zhōu mò shuì guò tóu yě méi guān xi.|On weekends it is fine to oversleep.
+她 从来 不会 睡过头。|tā cóng lái bú huì shuì guò tóu.|She never oversleeps.
+睡过头 的 时候，我 坐 出租车 上班。|shuì guò tóu de shí hou, wǒ zuò chū zū chē shàng bān.|When I oversleep, I take a taxi to work.
+起床 以后，我 先 刷牙、洗脸。|qǐ chuáng yǐ hòu, wǒ xiān shuā yá, xǐ liǎn.|After getting up I first brush my teeth and wash my face.
+孩子 不 喜欢 刷牙。|hái zi bù xǐ huan shuā yá.|The child does not like brushing teeth.
+睡觉 以前 要 刷牙。|shuì jiào yǐ qián yào shuā yá.|You should brush your teeth before going to bed.
+你 刷牙 了 吗？|nǐ shuā yá le ma?|Have you brushed your teeth?
+他 一边 刷牙 一边 听 音乐。|tā yì biān shuā yá yì biān tīng yīn yuè.|He listens to music while brushing his teeth.
+刷牙、洗脸 要 十 分钟。|shuā yá, xǐ liǎn yào shí fēn zhōng.|Brushing my teeth and washing my face takes ten minutes.
+妈妈 教 我 刷牙 和 洗脸。|mā ma jiāo wǒ shuā yá hé xǐ liǎn.|Mom teaches me to brush my teeth and wash my face.
+我 喜欢 用 热水 洗脸。|wǒ xǐ huan yòng rè shuǐ xǐ liǎn.|I like washing my face with hot water.
+洗脸 以后 吃 早餐。|xǐ liǎn yǐ hòu chī zǎo cān.|Have breakfast after washing your face.
+水 太 热，不能 洗脸。|shuǐ tài rè, bù néng xǐ liǎn.|The water is too hot to wash my face.
+他 没 洗脸 就 出门 了。|tā méi xǐ liǎn jiù chū mén le.|He went out without washing his face.
+快 去 洗脸，早餐 好 了！|kuài qù xǐ liǎn, zǎo cān hǎo le!|Go and wash your face, breakfast is ready!
+这 件 衬衫 很 漂亮。|zhè jiàn chèn shān hěn piào liang.|This shirt is pretty.
+我 买 了 一 件 白 衬衫。|wǒ mǎi le yí jiàn bái chèn shān.|I bought a white shirt.
+爸爸 上班 穿 衬衫。|bà ba shàng bān chuān chèn shān.|Dad wears a shirt to work.
+你 的 衬衫 有点儿 脏。|nǐ de chèn shān yǒu diǎn ér zāng.|Your shirt is a little dirty.
+我 的 衬衫 在 哪儿？|wǒ de chèn shān zài nǎ ér?|Where is my shirt?
+蓝色 的 衬衫 很 好看。|lán sè de chèn shān hěn hǎo kàn.|The blue shirt looks nice.
+面试 的 时候 要 穿 衬衫。|miàn shì de shí hou yào chuān chèn shān.|Wear a shirt to a job interview.
+地铁 很 挤，我 的 衬衫 都 湿 了。|dì tiě hěn jǐ, wǒ de chèn shān dōu shī le.|The subway was so crowded that my shirt got wet.
+酒店 的 早餐 很 好吃。|jiǔ diàn de zǎo cān hěn hǎo chī.|The hotel breakfast is delicious.
+早餐 我 喝 豆浆。|zǎo cān wǒ hē dòu jiāng.|I drink soy milk for breakfast.
+上海 的 早餐 有 小笼包。|shàng hǎi de zǎo cān yǒu xiǎo lóng bāo.|Breakfast in Shanghai includes soup dumplings.
+她 每天 七 点 吃 早餐。|tā měi tiān qī diǎn chī zǎo cān.|She has breakfast at seven every day.
+早餐 店 里 有 很多 老人。|zǎo cān diàn lǐ yǒu hěn duō lǎo rén.|There are many elderly people in the breakfast shop.
+豆浆 和 油条 一共 六 块。|dòu jiāng hé yóu tiáo yí gòng liù kuài.|The soy milk and the dough sticks are six yuan in total.
+我 喜欢 甜 豆浆。|wǒ xǐ huan tián dòu jiāng.|I like sweet soy milk.
+豆浆 太 热 了，等 一下。|dòu jiāng tài rè le, děng yí xià.|The soy milk is too hot, wait a moment.
+老人 喜欢 喝 热 豆浆。|lǎo rén xǐ huan hē rè dòu jiāng.|Elderly people like hot soy milk.
+一 杯 豆浆 多少钱？|yì bēi dòu jiāng duō shao qián?|How much is a cup of soy milk?
+吃 油条 要 喝 豆浆。|chī yóu tiáo yào hē dòu jiāng.|Dough sticks go with soy milk.
+奶奶 会 做 豆浆。|nǎi nai huì zuò dòu jiāng.|Grandma can make soy milk.
+这 根 油条 很 长。|zhè gēn yóu tiáo hěn cháng.|This dough stick is long.
+两 根 油条 就 够 了。|liǎng gēn yóu tiáo jiù gòu le.|Two dough sticks are enough.
+油条 有点儿 油。|yóu tiáo yǒu diǎn ér yóu.|Dough sticks are a little oily.
+小狗 也 想 吃 油条。|xiǎo gǒu yě xiǎng chī yóu tiáo.|The puppy wants a dough stick too.
+爷爷 早上 买 油条 和 小笼包。|yé ye zǎo shang mǎi yóu tiáo hé xiǎo lóng bāo.|Grandpa buys dough sticks and soup dumplings in the morning.
+你 吃 过 油条 吗？|nǐ chī guo yóu tiáo ma?|Have you ever eaten fried dough sticks?
+小笼包 里 有 汤。|xiǎo lóng bāo lǐ yǒu tāng.|There is soup inside the dumplings.
+小心，小笼包 很 热！|xiǎo xīn, xiǎo lóng bāo hěn rè!|Careful, the soup dumplings are hot!
+我们 点 了 两 盘 小笼包。|wǒ men diǎn le liǎng pán xiǎo lóng bāo.|We ordered two plates of soup dumplings.
+外滩 附近 有 小笼包 吗？|wài tān fù jìn yǒu xiǎo lóng bāo ma?|Are there soup dumplings near the Bund?
+来 上海 一定 要 吃 小笼包。|lái shàng hǎi yí dìng yào chī xiǎo lóng bāo.|In Shanghai you must try soup dumplings.
+小笼包 比 包子 小。|xiǎo lóng bāo bǐ bāo zi xiǎo.|Soup dumplings are smaller than steamed buns.
+老人 在 公园 打 太极拳。|lǎo rén zài gōng yuán dǎ tài jí quán.|Elderly people do tai chi in the park.
+我们 要 帮助 老人。|wǒ men yào bāng zhù lǎo rén.|We should help elderly people.
+那 位 老人 八十 岁 了。|nà wèi lǎo rén bā shí suì le.|That elderly person is eighty.
+地铁 上，他 让 老人 先 坐。|dì tiě shang, tā ràng lǎo rén xiān zuò.|In the subway he lets elderly people sit first.
+两 位 老人 在 江边 散步。|liǎng wèi lǎo rén zài jiāng biān sàn bù.|Two elderly people are walking by the river.
+老人 喜欢 早起。|lǎo rén xǐ huan zǎo qǐ.|Elderly people like getting up early.
+我 想 学 太极拳。|wǒ xiǎng xué tài jí quán.|I want to learn tai chi.
+太极拳 很 慢，但是 不 容易。|tài jí quán hěn màn, dàn shì bù róng yì.|Tai chi is slow, but not easy.
+她 每天 早上 打 太极拳。|tā měi tiān zǎo shang dǎ tài jí quán.|She does tai chi every morning.
+太极拳 对 身体 很 好。|tài jí quán duì shēn tǐ hěn hǎo.|Tai chi is good for your health.
+早上 有 人 在 外滩 打 太极拳。|zǎo shang yǒu rén zài wài tān dǎ tài jí quán.|In the morning people do tai chi on the Bund.
+爷爷 教 我 打 太极拳。|yé ye jiāo wǒ dǎ tài jí quán.|Grandpa teaches me tai chi.
+太极拳 的 动作 很 漂亮。|tài jí quán de dòng zuò hěn piào liang.|The movements of tai chi are beautiful.
+现在 是 高峰期。|xiàn zài shì gāo fēng qī.|It is rush hour now.
+高峰期 地铁 很 挤。|gāo fēng qī dì tiě hěn jǐ.|The subway is crowded at rush hour.
+高峰期 到处 堵车。|gāo fēng qī dào chù dǔ chē.|At rush hour there are traffic jams everywhere.
+我 不 喜欢 高峰期 出门。|wǒ bù xǐ huan gāo fēng qī chū mén.|I do not like going out at rush hour.
+早上 八 点 是 高峰期。|zǎo shang bā diǎn shì gāo fēng qī.|Eight in the morning is rush hour.
+高峰期 没有 空座位。|gāo fēng qī méi yǒu kòng zuò wèi.|There are no empty seats at rush hour.
+高峰期 要 早 一点 出发。|gāo fēng qī yào zǎo yì diǎn chū fā.|Set off a little earlier at rush hour.
+高峰期 换乘 的 人 很多。|gāo fēng qī huàn chéng de rén hěn duō.|Many people change trains at rush hour.
+超市 里 太 挤 了。|chāo shì lǐ tài jǐ le.|The supermarket is too crowded.
+不要 挤，请 排队！|bú yào jǐ, qǐng pái duì!|Do not push, please queue!
+公共汽车 上 很 挤。|gōng gòng qì chē shang hěn jǐ.|The bus is crowded.
+周末 外滩 很 挤。|zhōu mò wài tān hěn jǐ.|The Bund is crowded on weekends.
+车 太 挤，我们 等 下 一 辆 吧。|chē tài jǐ, wǒ men děng xià yí liàng ba.|This one is too crowded, let us wait for the next.
+电梯 里 太 挤 了，我 走 楼梯。|diàn tī lǐ tài jǐ le, wǒ zǒu lóu tī.|The elevator is too crowded, I will take the stairs.
+这里 有 空座位 吗？|zhè lǐ yǒu kòng zuò wèi ma?|Are there any empty seats here?
+饭店 里 没有 空座位 了。|fàn diàn lǐ méi yǒu kòng zuò wèi le.|There are no empty seats left in the restaurant.
+我 的 旁边 是 空座位。|wǒ de páng biān shì kòng zuò wèi.|The seat next to me is empty.
+你 看，那儿 有 一个 空座位！|nǐ kàn, nà ér yǒu yí ge kòng zuò wèi!|Look, there is an empty seat over there!
+晚上 车 上 有 很多 空座位。|wǎn shang chē shang yǒu hěn duō kòng zuò wèi.|In the evening there are many empty seats on the bus.
+我们 找 空座位 吧。|wǒ men zhǎo kòng zuò wèi ba.|Let us look for empty seats.
+运气 真 好，还有 空座位！|yùn qi zhēn hǎo, hái yǒu kòng zuò wèi!|What luck, there are still empty seats!
+你 的 运气 真 好！|nǐ de yùn qi zhēn hǎo!|You are really lucky!
+今天 我 的 运气 不 好。|jīn tiān wǒ de yùn qi bù hǎo.|I am out of luck today.
+祝 你 好 运气！|zhù nǐ hǎo yùn qi!|Good luck to you!
+他 觉得 自己 没有 运气。|tā jué de zì jǐ méi yǒu yùn qi.|He thinks that he has no luck.
+参加 考试 也 要 有 运气。|cān jiā kǎo shì yě yào yǒu yùn qi.|You need some luck in an exam too.
+我 买到 票 了，运气 真 不错。|wǒ mǎi dào piào le, yùn qi zhēn bú cuò.|I got a ticket, what good luck.
+运气 不 好，又 下雨 了。|yùn qi bù hǎo, yòu xià yǔ le.|Bad luck, it is raining again.
+公园 里 到处 都 是 花。|gōng yuán lǐ dào chù dōu shì huā.|There are flowers everywhere in the park.
+春节 的 时候，到处 都 很 热闹。|chūn jié de shí hou, dào chù dōu hěn rè nao.|During the Spring Festival it is lively everywhere.
+他 的 房间 里 到处 都 是 书。|tā de fáng jiān lǐ dào chù dōu shì shū.|There are books everywhere in his room.
+我 到处 找 我 的 钥匙。|wǒ dào chù zhǎo wǒ de yào shi.|I am looking everywhere for my keys.
+外滩 到处 都 是 游客。|wài tān dào chù dōu shì yóu kè.|There are tourists everywhere on the Bund.
+重庆 到处 都 能 吃 火锅。|chóng qìng dào chù dōu néng chī huǒ guō.|You can eat hot pot everywhere in Chongqing.
+他 喜欢 到处 旅行。|tā xǐ huan dào chù lǚ xíng.|He likes traveling all over the place.
+请问，在 哪儿 换乘？|qǐng wèn, zài nǎ ér huàn chéng?|Excuse me, where do I change trains?
+我们 要 换乘 两 次。|wǒ men yào huàn chéng liǎng cì.|We have to change trains twice.
+不用 换乘，很 方便。|bú yòng huàn chéng, hěn fāng biàn.|There is no need to change trains, it is convenient.
+在 这儿 换乘 二 号线。|zài zhè ér huàn chéng èr hào xiàn.|Change to Line 2 here.
+换乘 要 走 五 分钟。|huàn chéng yào zǒu wǔ fēn zhōng.|Changing trains takes a five-minute walk.
+我 换乘 的 时候 走 错 了 方向。|wǒ huàn chéng de shí hou zǒu cuò le fāng xiàng.|I went the wrong way when changing trains.
+去 机场 要 换乘 吗？|qù jī chǎng yào huàn chéng ma?|Do I need to change trains to get to the airport?
+你 走 错 方向 了。|nǐ zǒu cuò fāng xiàng le.|You are going the wrong way.
+我 不 知道 方向。|wǒ bù zhī dào fāng xiàng.|I do not know the direction.
+外滩 在 哪个 方向？|wài tān zài nǎ ge fāng xiàng?|In which direction is the Bund?
+我们 坐 错 方向 了，快 下车！|wǒ men zuò cuò fāng xiàng le, kuài xià chē!|We are going the wrong way, quick, get off!
+请 看 地图，找 方向。|qǐng kàn dì tú, zhǎo fāng xiàng.|Look at the map and find the direction.
+一 位 老人 告诉 我 方向。|yí wèi lǎo rén gào su wǒ fāng xiàng.|An elderly person told me the direction.
+海 就 在 那个 方向。|hǎi jiù zài nà ge fāng xiàng.|The sea is in that direction.
+我 在 哪儿 下车？|wǒ zài nǎ ér xià chē?|Where do I get off?
+下车 的 时候 请 小心。|xià chē de shí hou qǐng xiǎo xīn.|Be careful when you get off.
+请 让 我 下车。|qǐng ràng wǒ xià chē.|Please let me get off.
+她 下车 以后 给 我 打电话。|tā xià chē yǐ hòu gěi wǒ dǎ diàn huà.|She called me after getting off.
+到 了，我们 下车 吧。|dào le, wǒ men xià chē ba.|We are here, let us get off.
+先 下车，然后 换乘 二 号线。|xiān xià chē, rán hòu huàn chéng èr hào xiàn.|Get off first, then change to Line 2.
+他 下车 去 买 水。|tā xià chē qù mǎi shuǐ.|He got off to buy water.
+出站 以后，一直 往前 走。|chū zhàn yǐ hòu, yì zhí wǎng qián zǒu.|After leaving the station go straight ahead.
+从 哪个 门 出站？|cóng nǎ ge mén chū zhàn?|Which gate do I leave the station by?
+出站 也 要 用 票。|chū zhàn yě yào yòng piào.|You need your ticket to leave the station too.
+我 已经 出站 了，你 在 哪儿？|wǒ yǐ jīng chū zhàn le, nǐ zài nǎ ér?|I have already left the station, where are you?
+出站 的 人 很 多。|chū zhàn de rén hěn duō.|Many people are leaving the station.
+我 在 出站 的 地方 等 你。|wǒ zài chū zhàn de dì fang děng nǐ.|I will wait for you at the station exit.
+出站 以后，左边 就 是 酒店。|chū zhàn yǐ hòu, zuǒ bian jiù shì jiǔ diàn.|After you leave the station, the hotel is on the left.
+他 找不到 票，不能 出站。|tā zhǎo bu dào piào, bù néng chū zhàn.|He cannot find his ticket and cannot leave the station.
+江 上 有 很多 船。|jiāng shang yǒu hěn duō chuán.|There are many boats on the river.
+这 条 江 很 长。|zhè tiáo jiāng hěn cháng.|This river is long.
+从 窗户 可以 看见 江。|cóng chuāng hu kě yǐ kàn jiàn jiāng.|You can see the river from the window.
+江 的 旁边 是 公园。|jiāng de páng biān shì gōng yuán.|There is a park next to the river.
+江 上 的 大桥 很 漂亮。|jiāng shang de dà qiáo hěn piào liang.|The big bridge over the river is beautiful.
+晚上，江 上 有 风。|wǎn shang, jiāng shang yǒu fēng.|In the evening there is a breeze on the river.
+酒店 离 江 很 近。|jiǔ diàn lí jiāng hěn jìn.|The hotel is close to the river.
+这 是 中国 最 长 的 江 吗？|zhè shì zhōng guó zuì cháng de jiāng ma?|Is this the longest river in China?
+我们 晚上 去 外滩 吧。|wǒ men wǎn shang qù wài tān ba.|Let us go to the Bund in the evening.
+外滩 的 夜景 很 有名。|wài tān de yè jǐng hěn yǒu míng.|The night view of the Bund is famous.
+外滩 离 这儿 不 远。|wài tān lí zhè ér bù yuǎn.|The Bund is not far from here.
+我 是 四川 人。|wǒ shì sì chuān rén.|I am from Sichuan.
+四川 菜 很 辣。|sì chuān cài hěn là.|Sichuan food is spicy.
+你 去 过 四川 吗？|nǐ qù guo sì chuān ma?|Have you been to Sichuan?
+麻婆豆腐 是 四川 菜。|má pó dòu fu shì sì chuān cài.|Mapo tofu is a Sichuan dish.
+四川 人 喜欢 吃 辣椒 和 花椒。|sì chuān rén xǐ huan chī là jiāo hé huā jiāo.|People in Sichuan like chili and Sichuan peppers.
+四川 有 很多 大熊猫。|sì chuān yǒu hěn duō dà xióng māo.|There are many giant pandas in Sichuan.
+成都 在 四川。|chéng dū zài sì chuān.|Chengdu is in Sichuan.
+四川 的 水煮鱼 很 有名。|sì chuān de shuǐ zhǔ yú hěn yǒu míng.|The boiled fish of Sichuan is famous.
+请 给 我 一 杯 热茶。|qǐng gěi wǒ yì bēi rè chá.|Please give me a cup of hot tea.
+冬天 喝 热茶 很 舒服。|dōng tiān hē rè chá hěn shū fu.|Hot tea is nice in winter.
+这 是 你 的 热茶。|zhè shì nǐ de rè chá.|Here is your hot tea.
+爷爷 喜欢 热茶，不 喜欢 冰 的。|yé ye xǐ huan rè chá, bù xǐ huan bīng de.|Grandpa likes hot tea, not iced.
+服务员 送 来 热茶 和 点心。|fú wù yuán sòng lái rè chá hé diǎn xin.|The waiter brought hot tea and pastries.
+感冒 的 时候 多 喝 热茶。|gǎn mào de shí hou duō hē rè chá.|Drink more hot tea when you have a cold.
+我们 一边 喝 热茶 一边 聊天。|wǒ men yì biān hē rè chá yì biān liáo tiān.|We chatted over hot tea.
+老奶奶 请 我 喝 热茶。|lǎo nǎi nai qǐng wǒ hē rè chá.|The old lady offered me hot tea.
+菜单 上 有 图片。|cài dān shang yǒu tú piàn.|There are pictures on the menu.
+这 张 图片 很 可爱。|zhè zhāng tú piàn hěn kě ài.|This picture is cute.
+我 看 图片 点 菜。|wǒ kàn tú piàn diǎn cài.|I order by the pictures.
+图片 里 有 一 只 猫。|tú piàn lǐ yǒu yì zhī māo.|There is a cat in the picture.
+请 看 图片，这 是 什么？|qǐng kàn tú piàn, zhè shì shén me?|Look at the picture, what is this?
+我 不 认识 汉字，所以 看 图片。|wǒ bú rèn shi hàn zì, suǒ yǐ kàn tú piàn.|I do not know the characters, so I look at the pictures.
+网上 的 图片 很 漂亮。|wǎng shang de tú piàn hěn piào liang.|The pictures online are beautiful.
+给 我 看看 你 的 图片。|gěi wǒ kàn kan nǐ de tú piàn.|Show me your pictures.
+这里 的 招牌菜 是 水煮鱼。|zhè lǐ de zhāo pái cài shì shuǐ zhǔ yú.|The signature dish here is boiled fish.
+你们 有 招牌菜 吗？|nǐ men yǒu zhāo pái cài ma?|Do you have a signature dish?
+我 想 尝 一下 招牌菜。|wǒ xiǎng cháng yí xià zhāo pái cài.|I would like to try the signature dish.
+招牌菜 比较 贵。|zhāo pái cài bǐ jiào guì.|The signature dishes are rather expensive.
+老板 介绍 了 招牌菜。|lǎo bǎn jiè shào le zhāo pái cài.|The owner told us about the signature dishes.
+这 家 店 的 招牌菜 是 麻婆豆腐。|zhè jiā diàn de zhāo pái cài shì má pó dòu fu.|The signature dish of this place is mapo tofu.
+我们 点 一个 招牌菜 吧。|wǒ men diǎn yí ge zhāo pái cài ba.|Let us order a signature dish.
+招牌菜 的 图片 在 门口。|zhāo pái cài de tú piàn zài mén kǒu.|The picture of the signature dish is at the door.
+麻婆豆腐 又 麻 又 辣。|má pó dòu fu yòu má yòu là.|Mapo tofu is numbing and spicy.
+我 会 做 麻婆豆腐。|wǒ huì zuò má pó dòu fu.|I can cook mapo tofu.
+麻婆豆腐 里 有 花椒。|má pó dòu fu lǐ yǒu huā jiāo.|There is Sichuan pepper in mapo tofu.
+请 给 我们 一 盘 麻婆豆腐。|qǐng gěi wǒ men yì pán má pó dòu fu.|A plate of mapo tofu for us, please.
+麻婆豆腐 和 米饭 一起 吃。|má pó dòu fu hé mǐ fàn yì qǐ chī.|Eat mapo tofu with rice.
+他 每次 都 点 麻婆豆腐。|tā měi cì dōu diǎn má pó dòu fu.|He orders mapo tofu every time.
+水煮鱼 里 有 很多 辣椒。|shuǐ zhǔ yú lǐ yǒu hěn duō là jiāo.|There are many chili peppers in the boiled fish.
+水煮鱼 要 微辣 的。|shuǐ zhǔ yú yào wēi là de.|The boiled fish mildly spicy, please.
+这 盘 水煮鱼 太 大 了。|zhè pán shuǐ zhǔ yú tài dà le.|This plate of boiled fish is too big.
+我 第一次 吃 水煮鱼，眼泪 都 出来 了。|wǒ dì yī cì chī shuǐ zhǔ yú, yǎn lèi dōu chū lai le.|The first time I ate boiled fish in chili oil, it brought tears to my eyes.
+水煮鱼 多少钱 一 份？|shuǐ zhǔ yú duō shao qián yí fèn?|How much is a portion of boiled fish?
+妈妈 学会 了 做 水煮鱼。|mā ma xué huì le zuò shuǐ zhǔ yú.|Mom has learned to cook boiled fish.
+鱼香肉丝 里 没有 鱼。|yú xiāng ròu sī lǐ méi yǒu yú.|There is no fish in fish-fragrant pork.
+我 最 喜欢 的 菜 是 鱼香肉丝。|wǒ zuì xǐ huan de cài shì yú xiāng ròu sī.|My favorite dish is fish-fragrant pork.
+鱼香肉丝 有点儿 甜。|yú xiāng ròu sī yǒu diǎn ér tián.|Fish-fragrant pork is a little sweet.
+一个 鱼香肉丝，两 碗 米饭。|yí ge yú xiāng ròu sī, liǎng wǎn mǐ fàn.|One fish-fragrant pork and two bowls of rice.
+鱼香肉丝 这个 菜名 很 有意思。|yú xiāng ròu sī zhè ge cài míng hěn yǒu yì si.|The name of this dish, fish-fragrant pork, is interesting.
+你 会 做 鱼香肉丝 吗？|nǐ huì zuò yú xiāng ròu sī ma?|Can you cook fish-fragrant pork?
+外卖 有 鱼香肉丝 和 青菜。|wài mài yǒu yú xiāng ròu sī hé qīng cài.|The takeout is fish-fragrant pork and greens.
+鱼香肉丝 是 用 猪肉 做 的。|yú xiāng ròu sī shì yòng zhū ròu zuò de.|Fish-fragrant pork is made with pork.
+我 只有 十 块 钱。|wǒ zhǐ yǒu shí kuài qián.|I only have ten yuan.
+家里 只有 我 一个 人。|jiā lǐ zhǐ yǒu wǒ yí ge rén.|I am the only one at home.
+教室 里 只有 三 个 学生。|jiào shì lǐ zhǐ yǒu sān ge xué shēng.|There are only three students in the classroom.
+冰箱 里 只有 青菜。|bīng xiāng lǐ zhǐ yǒu qīng cài.|There are only greens in the fridge.
+这里 只有 一 条 马路。|zhè lǐ zhǐ yǒu yì tiáo mǎ lù.|There is only one road here.
+我们 只有 五 分钟，来不及 了！|wǒ men zhǐ yǒu wǔ fēn zhōng, lái bu jí le!|We only have five minutes, we will not make it!
+只有 他 知道 这个 秘密。|zhǐ yǒu tā zhī dào zhè ge mì mì.|Only he knows this secret.
+这个 菜名 是 什么 意思？|zhè ge cài míng shì shén me yì si?|What does the name of this dish mean?
+中国 的 菜名 很 难。|zhōng guó de cài míng hěn nán.|Chinese dish names are difficult.
+我 不 知道 这个 菜名。|wǒ bù zhī dào zhè ge cài míng.|I do not know the name of this dish.
+菜名 旁边 有 图片。|cài míng páng biān yǒu tú piàn.|There is a picture next to the name of the dish.
+服务员 告诉 我 菜名。|fú wù yuán gào su wǒ cài míng.|The waiter told me the name of the dish.
+我 忘 了 那个 菜名。|wǒ wàng le nà ge cài míng.|I forgot the name of that dish.
+这些 菜名 你 都 认识 吗？|zhè xiē cài míng nǐ dōu rèn shi ma?|Do you know all these dish names?
+多 吃 一点儿 青菜。|duō chī yì diǎn ér qīng cài.|Eat more greens.
+市场 的 青菜 很 新鲜。|shì chǎng de qīng cài hěn xīn xiān.|The greens at the market are fresh.
+我 炒 了 一 盘 青菜。|wǒ chǎo le yì pán qīng cài.|I stir-fried a plate of greens.
+孩子 不 爱 吃 青菜。|hái zi bú ài chī qīng cài.|The child does not like eating greens.
+奶奶 提着 一 袋 青菜。|nǎi nai tí zhe yí dài qīng cài.|Grandma is carrying a bag of greens.
+这些 青菜 是 菜园 里 的。|zhè xiē qīng cài shì cài yuán lǐ de.|These greens are from the garden.
+我 要 微辣 的。|wǒ yào wēi là de.|I would like it mildly spicy.
+微辣 也 很 辣！|wēi là yě hěn là!|Mild is spicy too!
+你 吃 不 辣 的 还是 微辣 的？|nǐ chī bú là de hái shi wēi là de?|Do you eat it without chili or mildly spicy?
+这个 辣酱 是 微辣 的。|zhè ge là jiàng shì wēi là de.|This chili sauce is mild.
+请 做 微辣 的，谢谢。|qǐng zuò wēi là de, xiè xie.|Make it mildly spicy, please.
+微辣 的 火锅 最 好吃。|wēi là de huǒ guō zuì hǎo chī.|Mildly spicy hot pot is the best.
+对 他 来 说，微辣 不 辣。|duì tā lái shuō, wēi là bú là.|For him mild is not spicy.
+不要 放 辣椒。|bú yào fàng là jiāo.|Do not put chili peppers in.
+这个 辣椒 是 绿色 的。|zhè ge là jiāo shì lǜ sè de.|This chili pepper is green.
+他 吃 了 一个 辣椒，喝 了 三 杯 水。|tā chī le yí ge là jiāo, hē le sān bēi shuǐ.|He ate one chili pepper and drank three glasses of water.
+我 怕 辣，不 吃 辣椒。|wǒ pà là, bù chī là jiāo.|I am afraid of spicy food and do not eat chili peppers.
+红 辣椒 比 绿 辣椒 辣。|hóng là jiāo bǐ lǜ là jiāo là.|Red chili peppers are hotter than green ones.
+辣椒 和 大蒜 都 切 好 了。|là jiāo hé dà suàn dōu qiē hǎo le.|The chili peppers and the garlic are cut.
+他 的 嘴 很 大。|tā de zuǐ hěn dà.|He has a big mouth.
+请 张开 嘴。|qǐng zhāng kāi zuǐ.|Please open your mouth.
+嘴 里 有 东西 的 时候 不要 说话。|zuǐ lǐ yǒu dōng xi de shí hou bú yào shuō huà.|Do not talk with your mouth full.
+花椒 让 我 的 嘴 很 麻。|huā jiāo ràng wǒ de zuǐ hěn má.|The Sichuan pepper makes my mouth numb.
+她 的 嘴 上 有 巧克力。|tā de zuǐ shang yǒu qiǎo kè lì.|She has chocolate on her mouth.
+小鸟 的 嘴 是 黄色 的。|xiǎo niǎo de zuǐ shì huáng sè de.|The little bird has a yellow beak.
+太 辣 了，我 的 嘴 很 疼。|tài là le, wǒ de zuǐ hěn téng.|It is so spicy that my mouth hurts.
+医生 看 了 看 他 的 嘴。|yī shēng kàn le kàn tā de zuǐ.|The doctor looked at his mouth.
+我 的 腿 麻 了。|wǒ de tuǐ má le.|My leg has gone numb.
+吃 了 花椒，嘴 会 麻。|chī le huā jiāo, zuǐ huì má.|Your mouth goes numb after eating Sichuan pepper.
+坐 了 太 久，脚 都 麻 了。|zuò le tài jiǔ, jiǎo dōu má le.|I sat too long, and my feet are numb.
+我 喜欢 又 麻 又 辣 的 味道。|wǒ xǐ huan yòu má yòu là de wèi dào.|I like numbing and spicy flavors.
+手 有点儿 麻，休息 一下 吧。|shǒu yǒu diǎn ér má, xiū xi yí xià ba.|My hand is a little numb, let us rest.
+这个 汤 麻 不 麻？|zhè ge tāng má bu má?|Is this soup numbing?
+她 的 眼泪 出来 了。|tā de yǎn lèi chū lai le.|Tears came to her eyes.
+切 洋葱 的 时候 有 眼泪。|qiē yáng cōng de shí hou yǒu yǎn lèi.|Cutting onions brings tears.
+这 是 高兴 的 眼泪。|zhè shì gāo xìng de yǎn lèi.|These are tears of joy.
+他 笑 得 眼泪 都 出来 了。|tā xiào de yǎn lèi dōu chū lai le.|He laughed until he cried.
+不要 让 妈妈 看见 你 的 眼泪。|bú yào ràng mā ma kàn jiàn nǐ de yǎn lèi.|Do not let Mom see your tears.
+她 哭 了，脸 上 都 是 眼泪。|tā kū le, liǎn shang dōu shì yǎn lèi.|She cried, and her face was covered in tears.
+看 电影 的 时候，我 的 眼泪 出来 了。|kàn diàn yǐng de shí hou, wǒ de yǎn lèi chū lai le.|Tears came to my eyes during the movie.
+夏天 我 喜欢 喝 酸梅汤。|xià tiān wǒ xǐ huan hē suān méi tāng.|I like drinking plum juice in summer.
+酸梅汤 又 酸 又 甜。|suān méi tāng yòu suān yòu tián.|Plum juice is sour and sweet.
+吃 火锅 要 喝 酸梅汤。|chī huǒ guō yào hē suān méi tāng.|Plum juice goes with hot pot.
+请 给 我 一 杯 冰 酸梅汤。|qǐng gěi wǒ yì bēi bīng suān méi tāng.|An iced plum juice, please.
+酸梅汤 是 免费 的。|suān méi tāng shì miǎn fèi de.|The plum juice is free.
+奶奶 做 的 酸梅汤 最 好喝。|nǎi nai zuò de suān méi tāng zuì hǎo hē.|Grandma's plum juice tastes best.
+太 辣 了，喝 一点儿 酸梅汤 吧。|tài là le, hē yì diǎn ér suān méi tāng ba.|It is too spicy, have some plum juice.
+两 杯 酸梅汤 多少钱？|liǎng bēi suān méi tāng duō shao qián?|How much are two glasses of plum juice?
+这里 要 给 小费 吗？|zhè lǐ yào gěi xiǎo fèi ma?|Do you tip here?
+我 给 了 导游 小费。|wǒ gěi le dǎo yóu xiǎo fèi.|I gave the guide a tip.
+在 日本 也 不用 给 小费。|zài rì běn yě bú yòng gěi xiǎo fèi.|You do not need to tip in Japan either.
+美国 的 小费 很 贵。|měi guó de xiǎo fèi hěn guì.|Tips in America are expensive.
+小费 给 多少 合适？|xiǎo fèi gěi duō shao hé shì?|How much is the right tip?
+司机 不要 小费。|sī jī bú yào xiǎo fèi.|The driver does not want a tip.
+服务员 收到 小费 很 高兴。|fú wù yuán shōu dào xiǎo fèi hěn gāo xìng.|The waiter was happy to get a tip.
+这 是 给 你 的 小费。|zhè shì gěi nǐ de xiǎo fèi.|This is a tip for you.
+重庆 是 一 座 山城。|chóng qìng shì yí zuò shān chéng.|Chongqing is a mountain city.
+山城 的 路 不 好 走。|shān chéng de lù bù hǎo zǒu.|The roads of a mountain city are hard to walk.
+山城 的 夜景 特别 漂亮。|shān chéng de yè jǐng tè bié piào liang.|The night view of the mountain city is especially beautiful.
+我 喜欢 住 在 山城。|wǒ xǐ huan zhù zài shān chéng.|I like living in a mountain city.
+在 山城 要 走 很多 楼梯。|zài shān chéng yào zǒu hěn duō lóu tī.|In a mountain city you climb a lot of stairs.
+山城 里 骑 自行车 的 人 很少。|shān chéng lǐ qí zì xíng chē de rén hěn shǎo.|Few people ride bikes in a mountain city.
+本地人 说：“欢迎 来 山城！”|běn dì rén shuō: huān yíng lái shān chéng!|The locals say, "Welcome to the mountain city!"
+坐 索道 可以 看见 整个 山城。|zuò suǒ dào kě yǐ kàn jiàn zhěng gè shān chéng.|From the cableway you can see the whole mountain city.
+我 的 脚 很 疼。|wǒ de jiǎo hěn téng.|My foot hurts.
+走 了 一 天，脚 很 累。|zǒu le yì tiān, jiǎo hěn lèi.|After a day of walking my feet are tired.
+他 的 脚 很 大，买 不 到 鞋。|tā de jiǎo hěn dà, mǎi bu dào xié.|His feet are big, and he cannot find shoes.
+小猫 躺 在 我 的 脚 上。|xiǎo māo tǎng zài wǒ de jiǎo shang.|The kitten is lying on my feet.
+水 很 冷，我 的 脚 都 冷 了。|shuǐ hěn lěng, wǒ de jiǎo dōu lěng le.|The water is cold, and my feet have gone cold.
+别 动，你 的 脚 下面 有 一 只 青蛙！|bié dòng, nǐ de jiǎo xià miàn yǒu yì zhī qīng wā!|Do not move, there is a frog under your foot!
+他 用 脚 开门。|tā yòng jiǎo kāi mén.|He opened the door with his foot.
+他 是 本地人，知道 好吃 的 饭馆。|tā shì běn dì rén, zhī dào hǎo chī de fàn guǎn.|He is a local and knows good places to eat.
+我 不 是 本地人，也 迷路 了。|wǒ bú shì běn dì rén, yě mí lù le.|I am not a local, I am lost too.
+本地人 不 去 那里 吃饭。|běn dì rén bú qù nà lǐ chī fàn.|The locals do not eat there.
+你 是 本地人 吗？请问，江边 怎么 走？|nǐ shì běn dì rén ma? qǐng wèn, jiāng biān zěn me zǒu?|Are you a local? How do I get to the riverside?
+导游 是 本地人。|dǎo yóu shì běn dì rén.|The guide is a local.
+本地人 很 热情。|běn dì rén hěn rè qíng.|The locals are friendly.
+这 条 小路 只有 本地人 知道。|zhè tiáo xiǎo lù zhǐ yǒu běn dì rén zhī dào.|Only locals know this path.
+江边 的 风 很 凉快。|jiāng biān de fēng hěn liáng kuai.|The breeze by the river is cool.
+晚上 很多 人 在 江边 跑步。|wǎn shang hěn duō rén zài jiāng biān pǎo bù.|Many people run along the river in the evening.
+我们 在 江边 喝 茶 吧。|wǒ men zài jiāng biān hē chá ba.|Let us have tea by the river.
+从 江边 能 看见 大桥。|cóng jiāng biān néng kàn jiàn dà qiáo.|You can see the big bridge from the riverside.
+江边 的 灯 都 亮 了。|jiāng biān de dēng dōu liàng le.|All the lights by the river are on.
+江边 有 几 只 游船。|jiāng biān yǒu jǐ zhī yóu chuán.|There are a few cruise boats by the riverside.
+马路 上 有 很多 车。|mǎ lù shang yǒu hěn duō chē.|There are many cars on the road.
+酒店 在 马路 对面。|jiǔ diàn zài mǎ lù duì miàn.|The hotel is across the road.
+这 条 马路 很 窄。|zhè tiáo mǎ lù hěn zhǎi.|This road is narrow.
+孩子 不能 在 马路 上 玩儿。|hái zi bù néng zài mǎ lù shang wán ér.|Children must not play on the road.
+马路 两边 都 是 树。|mǎ lù liǎng biān dōu shì shù.|There are trees on both sides of the road.
+马路 上 的 喇叭 很 吵。|mǎ lù shang de lǎ ba hěn chǎo.|The horns on the road are noisy.
+晚上 马路 上 很 安静。|wǎn shang mǎ lù shang hěn ān jìng.|The road is quiet at night.
+天 亮 了，起床 吧。|tiān liàng le, qǐ chuáng ba.|It is light, time to get up.
+这个 灯 太 亮 了，我 睡不着。|zhè ge dēng tài liàng le, wǒ shuì bu zháo.|This lamp is too bright, I cannot sleep.
+手机 屏幕 突然 亮 了。|shǒu jī píng mù tū rán liàng le.|The phone screen suddenly lit up.
+星星 很 亮。|xīng xing hěn liàng.|The stars are bright.
+房间 里 不 亮，请 开灯。|fáng jiān lǐ bú liàng, qǐng kāi dēng.|It is not bright in the room, please turn on the light.
+手电筒 不 亮 了。|shǒu diàn tǒng bú liàng le.|The flashlight has stopped working.
+看见 礼物，孩子 的 眼睛 亮 了。|kàn jiàn lǐ wù, hái zi de yǎn jing liàng le.|The child's eyes lit up at the sight of the presents.
+那 座 金色 的 寺庙 很 有名。|nà zuò jīn sè de sì miào hěn yǒu míng.|That golden temple is famous.
+她 有 金色 的 头发。|tā yǒu jīn sè de tóu fa.|She has golden hair.
+太阳 出来 了，湖 是 金色 的。|tài yáng chū lai le, hú shì jīn sè de.|The sun came up, and the lake is golden.
+我 买 了 一个 金色 的 气球。|wǒ mǎi le yí ge jīn sè de qì qiú.|I bought a golden balloon.
+晚上 的 大桥 是 金色 的。|wǎn shang de dà qiáo shì jīn sè de.|At night the big bridge is golden.
+奶奶 有 一个 金色 的 盒子。|nǎi nai yǒu yí ge jīn sè de hé zi.|Grandma has a golden box.
+那些 金色 的 灯 在 哪儿 买？|nà xiē jīn sè de dēng zài nǎ ér mǎi?|Where can I buy those golden lamps?
+金色 的 龙 真 漂亮！|jīn sè de lóng zhēn piào liang!|The golden dragon is so beautiful!
+金色 的 手机壳 比较 贵。|jīn sè de shǒu jī ké bǐ jiào guì.|The golden phone case is rather expensive.
+他 好像 不 高兴。|tā hǎo xiàng bù gāo xìng.|He seems unhappy.
+天 黑 了，好像 要 下雨。|tiān hēi le, hǎo xiàng yào xià yǔ.|It got dark, as if it was going to rain.
+我 好像 见过 你。|wǒ hǎo xiàng jiàn guo nǐ.|I think I have seen you before.
+这 只 狗 好像 听懂 了 我 的 话。|zhè zhī gǒu hǎo xiàng tīng dǒng le wǒ de huà.|This dog seems to have understood me.
+她 好像 不 是 本地人。|tā hǎo xiàng bú shì běn dì rén.|She does not seem to be a local.
+白云 好像 一 只 小狗。|bái yún hǎo xiàng yì zhī xiǎo gǒu.|The white cloud looks like a little dog.
+门 关 了，里面 好像 没有 人。|mén guān le, lǐ mian hǎo xiàng méi yǒu rén.|The door is closed, there seems to be nobody inside.
+我们 走 过 大桥 吧。|wǒ men zǒu guò dà qiáo ba.|Let us walk across the big bridge.
+大桥 下面 有 游船。|dà qiáo xià miàn yǒu yóu chuán.|There is a cruise boat under the big bridge.
+这 座 大桥 有 多 长？|zhè zuò dà qiáo yǒu duō cháng?|How long is this big bridge?
+大桥 上 的 风 很 大。|dà qiáo shang de fēng hěn dà.|It is windy on the big bridge.
+高铁 从 大桥 上 过去 了。|gāo tiě cóng dà qiáo shang guò qu le.|The high-speed train went by on the big bridge.
+我们 坐 游船 看 夜景。|wǒ men zuò yóu chuán kàn yè jǐng.|We watch the night view from a cruise boat.
+游船 的 票 多少钱？|yóu chuán de piào duō shao qián?|How much is a ticket for the cruise boat?
+游船 八 点 出发。|yóu chuán bā diǎn chū fā.|The cruise boat leaves at eight.
+游船 上 有 餐厅。|yóu chuán shang yǒu cān tīng.|There is a restaurant on the cruise boat.
+那 只 游船 真 大！|nà zhī yóu chuán zhēn dà!|That cruise boat is really big!
+坐 游船 比 坐 索道 便宜。|zuò yóu chuán bǐ zuò suǒ dào pián yi.|The cruise boat is cheaper than the cableway.
+火锅 里 有 辣椒 和 花椒。|huǒ guō lǐ yǒu là jiāo hé huā jiāo.|There are chili and Sichuan peppers in the hot pot.
+我 不 喜欢 花椒 的 味道。|wǒ bù xǐ huan huā jiāo de wèi dào.|I do not like the taste of Sichuan pepper.
+少 放 花椒，谢谢。|shǎo fàng huā jiāo, xiè xie.|Less Sichuan pepper, please.
+花椒 看起来 很 小，可是 很 麻。|huā jiāo kàn qǐ lai hěn xiǎo, kě shì hěn má.|Sichuan pepper looks small, but it is very numbing.
+吃 火锅 要 放 香油。|chī huǒ guō yào fàng xiāng yóu.|You need sesame oil for hot pot.
+香油 闻起来 很 香。|xiāng yóu wén qǐ lai hěn xiāng.|Sesame oil smells good.
+碗 里 有 香油 和 大蒜。|wǎn lǐ yǒu xiāng yóu hé dà suàn.|There are sesame oil and garlic in the bowl.
+汤 里 放 一点儿 香油。|tāng lǐ fàng yì diǎn ér xiāng yóu.|Put a little sesame oil in the soup.
+这 瓶 香油 是 新 的。|zhè píng xiāng yóu shì xīn de.|This bottle of sesame oil is new.
+有 香油 就 不 那么 辣 了。|yǒu xiāng yóu jiù bú nà me là le.|With sesame oil it is not so spicy.
+家里 没有 香油 了。|jiā lǐ méi yǒu xiāng yóu le.|We are out of sesame oil at home.
+面条儿 里 的 香油 很 香。|miàn tiáo ér lǐ de xiāng yóu hěn xiāng.|The sesame oil in the noodles smells good.
+我 不 吃 大蒜。|wǒ bù chī dà suàn.|I do not eat garlic.
+吃 了 大蒜，要 刷牙。|chī le dà suàn, yào shuā yá.|Brush your teeth after eating garlic.
+大蒜 对 身体 很 好。|dà suàn duì shēn tǐ hěn hǎo.|Garlic is good for your health.
+请 帮 我 切 大蒜。|qǐng bāng wǒ qiē dà suàn.|Please help me cut the garlic.
+大蒜 的 味道 很 大。|dà suàn de wèi dào hěn dà.|Garlic has a strong smell.
+炒 青菜 要 放 大蒜。|chǎo qīng cài yào fàng dà suàn.|Stir-fried greens need garlic.
+夏天 我 想 吃 冰粉。|xià tiān wǒ xiǎng chī bīng fěn.|I want ice jelly in summer.
+冰粉 又 甜 又 凉快。|bīng fěn yòu tián yòu liáng kuai.|Ice jelly is sweet and cooling.
+吃 完 火锅，吃 冰粉。|chī wán huǒ guō, chī bīng fěn.|After the hot pot have some ice jelly.
+一 碗 冰粉 五 块 钱。|yì wǎn bīng fěn wǔ kuài qián.|A bowl of ice jelly is five yuan.
+四川 的 冰粉 很 有名。|sì chuān de bīng fěn hěn yǒu míng.|The ice jelly of Sichuan is famous.
+冰粉 里 有 花生 和 水果。|bīng fěn lǐ yǒu huā shēng hé shuǐ guǒ.|There are peanuts and fruit in the ice jelly.
+我 请 你 吃 冰粉。|wǒ qǐng nǐ chī bīng fěn.|The ice jelly is on me.
+这 碗 冰粉 太 甜 了。|zhè wǎn bīng fěn tài tián le.|This bowl of ice jelly is too sweet.
+过江 索道 很 有名。|guò jiāng suǒ dào hěn yǒu míng.|The cableway over the river is famous.
+坐 索道 要 排队。|zuò suǒ dào yào pái duì.|You have to queue for the cableway.
+索道 的 票 是 二十 块。|suǒ dào de piào shì èr shí kuài.|The cableway ticket is twenty yuan.
+我 恐高，不敢 坐 索道。|wǒ kǒng gāo, bù gǎn zuò suǒ dào.|I am afraid of heights and do not dare take the cableway.
+晚上 坐 索道，灯光 很 美。|wǎn shang zuò suǒ dào, dēng guāng hěn měi.|From the cableway at night the lights are beautiful.
+索道 几 点 关门？|suǒ dào jǐ diǎn guān mén?|What time does the cableway close?
+从 索道 上 可以 看见 江。|cóng suǒ dào shang kě yǐ kàn jiàn jiāng.|You can see the river from the cableway.
+轻轨站 在 哪儿？|qīng guǐ zhàn zài nǎ ér?|Where is the light rail station?
+轻轨站 离 酒店 很 近。|qīng guǐ zhàn lí jiǔ diàn hěn jìn.|The light rail station is close to the hotel.
+我 在 轻轨站 等 你。|wǒ zài qīng guǐ zhàn děng nǐ.|I will wait for you at the light rail station.
+轻轨站 里 人 很多。|qīng guǐ zhàn lǐ rén hěn duō.|There are many people in the light rail station.
+从 轻轨站 走 五 分钟 就 到。|cóng qīng guǐ zhàn zǒu wǔ fēn zhōng jiù dào.|It is a five-minute walk from the light rail station.
+这里 没有 轻轨站，只有 公交车。|zhè lǐ méi yǒu qīng guǐ zhàn, zhǐ yǒu gōng jiāo chē.|There is no light rail station here, only buses.
+我们 在 轻轨站 门口 见面 吧。|wǒ men zài qīng guǐ zhàn mén kǒu jiàn miàn ba.|Let us meet at the entrance of the light rail station.
+轻轨站 在 大楼 里面，真 神奇！|qīng guǐ zhàn zài dà lóu lǐ mian, zhēn shén qí!|The light rail station is inside a building, how amazing!
+我们 的 导游 会 说 汉语。|wǒ men de dǎo yóu huì shuō hàn yǔ.|Our guide speaks Chinese.
+导游 告诉 我们 几 点 出发。|dǎo yóu gào su wǒ men jǐ diǎn chū fā.|The guide told us what time we are leaving.
+他 想 当 导游。|tā xiǎng dāng dǎo yóu.|He wants to be a guide.
+导游 给 大家 讲 故事。|dǎo yóu gěi dà jiā jiǎng gù shi.|The guide tells everyone stories.
+请 跟着 导游 走。|qǐng gēn zhe dǎo yóu zǒu.|Please follow the guide.
+导游 帮 我们 买 门票。|dǎo yóu bāng wǒ men mǎi mén piào.|The guide buys the entrance tickets for us.
+我 的 猫 毛 很 长。|wǒ de māo máo hěn cháng.|My cat has long fur.
+小狗 的 毛 是 白色 的。|xiǎo gǒu de máo shì bái sè de.|The puppy's fur is white.
+沙发 上 都 是 狗 毛。|shā fā shang dōu shì gǒu máo.|The sofa is covered in dog hair.
+它 的 毛 很 软。|tā de máo hěn ruǎn.|Its fur is soft.
+这 只 猴子 的 毛 是 棕色 的。|zhè zhī hóu zi de máo shì zōng sè de.|This monkey's fur is brown.
+洗澡 以后，狗 的 毛 很 干净。|xǐ zǎo yǐ hòu, gǒu de máo hěn gān jìng.|After a bath the dog's fur is clean.
+夏天 我 的 狗 掉 很多 毛。|xià tiān wǒ de gǒu diào hěn duō máo.|In summer my dog sheds a lot of fur.
+那 只 鸭子 的 毛 是 黄色 的。|nà zhī yā zi de máo shì huáng sè de.|That duck has yellow feathers.
+我 有 一 件 棕色 的 外套。|wǒ yǒu yí jiàn zōng sè de wài tào.|I have a brown coat.
+他 的 眼睛 是 棕色 的。|tā de yǎn jing shì zōng sè de.|His eyes are brown.
+那 只 棕色 的 狗 是 谁 的？|nà zhī zōng sè de gǒu shì shéi de?|Whose is that brown dog?
+棕色 的 鞋 很 好看。|zōng sè de xié hěn hǎo kàn.|The brown shoes look nice.
+我 喜欢 棕色 的 桌子。|wǒ xǐ huan zōng sè de zhuō zi.|I like the brown table.
+她 的 头发 是 棕色 的。|tā de tóu fa shì zōng sè de.|Her hair is brown.
+你 要 黑色 的 还是 棕色 的？|nǐ yào hēi sè de hái shi zōng sè de?|Do you want the black one or the brown one?
+猫 的 耳朵 很 小。|māo de ěr duo hěn xiǎo.|A cat has small ears.
+我 的 耳朵 有点儿 疼。|wǒ de ěr duo yǒu diǎn ér téng.|My ear hurts a little.
+小狗 的 耳朵 是 棕色 的。|xiǎo gǒu de ěr duo shì zōng sè de.|The puppy's ears are brown.
+太 吵 了，我 的 耳朵 很 累。|tài chǎo le, wǒ de ěr duo hěn lèi.|It is so noisy that my ears are tired.
+大象 的 耳朵 很 大。|dà xiàng de ěr duo hěn dà.|An elephant has big ears.
+她 不 喜欢 别人 摸 她 的 耳朵。|tā bù xǐ huan bié rén mō tā de ěr duo.|She does not like people touching her ears.
+他 在 我 的 耳朵 旁边 说 了 一 句 话。|tā zài wǒ de ěr duo páng biān shuō le yí jù huà.|He said something close to my ear.
+冬天 耳朵 很 冷。|dōng tiān ěr duo hěn lěng.|Ears get cold in winter.
+我 可以 摸 你 的 狗 吗？|wǒ kě yǐ mō nǐ de gǒu ma?|May I stroke your dog?
+不要 摸，很 热！|bú yào mō, hěn rè!|Do not touch it, it is hot!
+小猫 喜欢 我 摸 它 的 头。|xiǎo māo xǐ huan wǒ mō tā de tóu.|The kitten likes me to stroke its head.
+请 不要 摸 雕像。|qǐng bú yào mō diāo xiàng.|Please do not touch the statue.
+妈妈 摸 了 摸 孩子 的 脸。|mā ma mō le mō hái zi de liǎn.|Mom stroked the child's face.
+孩子 都 想 摸 小狗 的 尾巴。|hái zi dōu xiǎng mō xiǎo gǒu de wěi ba.|All the children want to touch the puppy's tail.
+医生 摸 了 摸 我 的 膝盖。|yī shēng mō le mō wǒ de xī gài.|The doctor felt my knee.
+狗 的 爪子 很 脏。|gǒu de zhuǎ zi hěn zāng.|The dog's paws are dirty.
+小猫 的 爪子 真 可爱。|xiǎo māo de zhuǎ zi zhēn kě ài.|The kitten's paws are so cute.
+小狗 把 爪子 放在 我 手 上。|xiǎo gǒu bǎ zhuǎ zi fàng zài wǒ shǒu shang.|The puppy put its paw on my hand.
+给 我 看看 你 的 爪子。|gěi wǒ kàn kan nǐ de zhuǎ zi.|Show me your paw.
+小猫 用 爪子 洗脸。|xiǎo māo yòng zhuǎ zi xǐ liǎn.|The kitten washes its face with its paws.
+它 的 爪子 疼，不能 走路。|tā de zhuǎ zi téng, bù néng zǒu lù.|Its paw hurts, and it cannot walk.
+壁虎 的 爪子 很 小。|bì hǔ de zhuǎ zi hěn xiǎo.|A gecko has tiny feet.
+它 的 爪子 上 有 泥。|tā de zhuǎ zi shang yǒu ní.|There is mud on its paws.
+我 的 狗 不 咬 人。|wǒ de gǒu bù yǎo rén.|My dog does not bite.
+小狗 咬 坏 了 我 的 袜子。|xiǎo gǒu yǎo huài le wǒ de wà zi.|The puppy chewed up my socks.
+虫子 咬 了 我 的 腿。|chóng zi yǎo le wǒ de tuǐ.|An insect bit my leg.
+别 咬 我 的 鞋！|bié yǎo wǒ de xié!|Do not chew my shoes!
+他 咬 了 一 口 苹果。|tā yǎo le yì kǒu píng guǒ.|He took a bite of the apple.
+那 只 狗 会 咬 人 吗？|nà zhī gǒu huì yǎo rén ma?|Does that dog bite?
+小猫 咬 着 玩具 跑 了。|xiǎo māo yǎo zhe wán jù pǎo le.|The kitten ran off with a toy in its mouth.
+糖 太 大，我 咬 不 动。|táng tài dà, wǒ yǎo bu dòng.|The candy is too hard for me to bite.
+我 的 袜子 在 哪儿？|wǒ de wà zi zài nǎ ér?|Where are my socks?
+这 双 袜子 很 暖和。|zhè shuāng wà zi hěn nuǎn huo.|These socks are warm.
+他 穿 了 两 只 不 一样 的 袜子。|tā chuān le liǎng zhī bù yí yàng de wà zi.|He is wearing two different socks.
+奶奶 送 我 一 双 红色 的 袜子。|nǎi nai sòng wǒ yì shuāng hóng sè de wà zi.|Grandma gave me a pair of red socks.
+袜子 湿 了，快 换 吧。|wà zi shī le, kuài huàn ba.|Your socks are wet, change them quickly.
+脏 袜子 在 洗衣机 里。|zāng wà zi zài xǐ yī jī lǐ.|The dirty socks are in the washing machine.
+狗 喜欢 玩儿 我 的 袜子。|gǒu xǐ huan wán ér wǒ de wà zi.|The dog likes playing with my socks.
+我 的 猫 太 胖 了。|wǒ de māo tài pàng le.|My cat is too fat.
+吃 太 多 会 胖。|chī tài duō huì pàng.|You get fat if you eat too much.
+他 小时候 很 胖，现在 很 瘦。|tā xiǎo shí hou hěn pàng, xiàn zài hěn shòu.|He was fat as a child and is thin now.
+那 只 胖 猫 在 睡觉。|nà zhī pàng māo zài shuì jiào.|That fat cat is sleeping.
+冬天 我 胖 了 两 公斤。|dōng tiān wǒ pàng le liǎng gōng jīn.|I put on two kilos in winter.
+她 不 胖，也 不 瘦。|tā bú pàng, yě bú shòu.|She is neither fat nor thin.
+胖 壁虎 躺 在 墙 上。|pàng bì hǔ tǎng zài qiáng shang.|The fat gecko is on the wall.
+你 没有 胖，别 担心。|nǐ méi yǒu pàng, bié dān xīn.|You have not gained weight, do not worry.
+这个 孩子 很 聪明。|zhè ge hái zi hěn cōng ming.|This child is clever.
+猴子 很 聪明，会 开门。|hóu zi hěn cōng ming, huì kāi mén.|Monkeys are clever and can open doors.
+聪明 的 人 也 会 找 错 路。|cōng ming de rén yě huì zhǎo cuò lù.|Clever people lose their way too.
+你 真 聪明，一 看 就 懂 了！|nǐ zhēn cōng ming, yí kàn jiù dǒng le!|How clever you are, you understood at once!
+我 的 狗 又 聪明 又 可爱。|wǒ de gǒu yòu cōng ming yòu kě ài.|My dog is clever and cute.
+这 是 一个 聪明 的 办法。|zhè shì yí ge cōng ming de bàn fǎ.|This is a clever way.
+他 觉得 自己 最 聪明。|tā jué de zì jǐ zuì cōng ming.|He thinks he is the cleverest.
+她 女儿 比 我 聪明。|tā nǚ ér bǐ wǒ cōng ming.|Her daughter is cleverer than me.
+见面 的 时候，他们 握手。|jiàn miàn de shí hou, tā men wò shǒu.|They shake hands when they meet.
+我 跟 老板 握手。|wǒ gēn lǎo bǎn wò shǒu.|I shook hands with the boss.
+小狗 会 握手，真 聪明！|xiǎo gǒu huì wò shǒu, zhēn cōng ming!|The puppy can shake hands, how clever!
+他 笑着 跟 我 握手。|tā xiào zhe gēn wǒ wò shǒu.|He shook hands with me with a smile.
+比赛 以后，大家 握手。|bǐ sài yǐ hòu, dà jiā wò shǒu.|After the match everyone shakes hands.
+两 位 老人 握手 以后 坐下 了。|liǎng wèi lǎo rén wò shǒu yǐ hòu zuò xià le.|The two elderly men shook hands and sat down.
+你 教 你 的 狗 握手 了 吗？|nǐ jiāo nǐ de gǒu wò shǒu le ma?|Have you taught your dog to shake hands?
+我 的 手 很 脏，不能 握手。|wǒ de shǒu hěn zāng, bù néng wò shǒu.|My hands are dirty, I cannot shake hands.
+小狗 舔 我 的 脸。|xiǎo gǒu tiǎn wǒ de liǎn.|The puppy licks my face.
+小猫 舔 自己 的 爪子。|xiǎo māo tiǎn zì jǐ de zhuǎ zi.|The kitten licks its paws.
+狗 喜欢 舔 人。|gǒu xǐ huan tiǎn rén.|Dogs like licking people.
+它 舔 了 舔 盘子。|tā tiǎn le tiǎn pán zi.|It licked the plate.
+别 舔 我，你 吃 了 大蒜！|bié tiǎn wǒ, nǐ chī le dà suàn!|Do not lick me, you have eaten garlic!
+孩子 在 舔 冰淇淋。|hái zi zài tiǎn bīng qí lín.|The child is licking an ice cream.
+小狗 舔 着 碗 里 的 牛奶。|xiǎo gǒu tiǎn zhe wǎn lǐ de niú nǎi.|The puppy is licking up the milk in the bowl.
+每天 早上 小狗 舔 我 的 耳朵。|měi tiān zǎo shang xiǎo gǒu tiǎn wǒ de ěr duo.|Every morning the puppy licks my ear.
+我 扔 球，狗 跑 过去 拿。|wǒ rēng qiú, gǒu pǎo guò qu ná.|I throw the ball, and the dog runs to get it.
+不要 扔 我 的 东西！|bú yào rēng wǒ de dōng xi!|Do not throw my things away!
+这 双 旧 袜子 可以 扔 了。|zhè shuāng jiù wà zi kě yǐ rēng le.|These old socks can be thrown away.
+别 扔 石头！|bié rēng shí tou!|Do not throw stones!
+他 把 发票 扔 了。|tā bǎ fā piào rēng le.|He threw the receipt away.
+孩子 在 湖边 扔 石头。|hái zi zài hú biān rēng shí tou.|The child is throwing stones by the lake.
+妈妈 扔 了 我 的 旧 玩具。|mā ma rēng le wǒ de jiù wán jù.|Mom threw away my old toys.
+请 不要 在 这里 扔 东西。|qǐng bú yào zài zhè lǐ rēng dōng xi.|Please do not litter here.
+狗 最 爱 吃 骨头。|gǒu zuì ài chī gǔ tou.|Dogs love bones best.
+这 是 给 小狗 的 骨头。|zhè shì gěi xiǎo gǒu de gǔ tou.|This bone is for the puppy.
+鱼 里 有 骨头，小心！|yú lǐ yǒu gǔ tou, xiǎo xīn!|Careful, there are bones in the fish!
+它 把 骨头 放在 沙发 下面。|tā bǎ gǔ tou fàng zài shā fā xià miàn.|It put the bone under the sofa.
+小狗 咬 着 一 根 骨头。|xiǎo gǒu yǎo zhe yì gēn gǔ tou.|The puppy has a bone in its mouth.
+这 根 骨头 太 大 了。|zhè gēn gǔ tou tài dà le.|This bone is too big.
+奶奶 用 骨头 做 汤。|nǎi nai yòng gǔ tou zuò tāng.|Grandma makes soup from bones.
+院子 里 有 小狗 的 骨头。|yuàn zi lǐ yǒu xiǎo gǒu de gǔ tou.|The puppy's bones are in the yard.
+外面 在 打雷。|wài mian zài dǎ léi.|There is thunder outside.
+我 的 狗 怕 打雷。|wǒ de gǒu pà dǎ léi.|My dog is afraid of thunder.
+打雷 的 时候 不要 站 在 树 下面。|dǎ léi de shí hou bú yào zhàn zài shù xià miàn.|Do not stand under a tree when there is thunder.
+打雷 了，快 回家！|dǎ léi le, kuài huí jiā!|There is thunder, hurry home!
+昨天 半夜 打雷，我 睡不着。|zuó tiān bàn yè dǎ léi, wǒ shuì bu zháo.|There was thunder in the middle of the night, and I could not sleep.
+打雷 以后，下 了 大雨。|dǎ léi yǐ hòu, xià le dà yǔ.|After the thunder it rained hard.
+孩子 听见 打雷 就 哭 了。|hái zi tīng jiàn dǎ léi jiù kū le.|The child cried when he heard the thunder.
+打雷 的 声音 很 大。|dǎ léi de shēng yīn hěn dà.|The thunder is loud.
+狗 摇 着 尾巴 跑 过来。|gǒu yáo zhe wěi ba pǎo guò lái.|The dog ran up wagging its tail.
+它 看见 我，就 摇 尾巴。|tā kàn jiàn wǒ, jiù yáo wěi ba.|It wags its tail when it sees me.
+高兴 的 时候，小狗 摇 尾巴。|gāo xìng de shí hou, xiǎo gǒu yáo wěi ba.|The puppy wags its tail when it is happy.
+奶奶 摇 着 摇篮。|nǎi nai yáo zhe yáo lán.|Grandma is rocking the cradle.
+风 在 摇 树。|fēng zài yáo shù.|The wind is shaking the trees.
+喝 以前 要 摇 一下。|hē yǐ qián yào yáo yí xià.|Shake it before you drink.
+船 一直 在 摇，我 的 头 很 晕。|chuán yì zhí zài yáo, wǒ de tóu hěn yūn.|The boat keeps rocking, and I feel dizzy.
+别 摇 桌子！|bié yáo zhuō zi!|Do not shake the table!
+猫 的 尾巴 很 长。|māo de wěi ba hěn cháng.|The cat has a long tail.
+猴子 的 尾巴 比 手 长。|hóu zi de wěi ba bǐ shǒu cháng.|A monkey's tail is longer than its arms.
+别 摸 猫 的 尾巴。|bié mō māo de wěi ba.|Do not touch the cat's tail.
+这 只 狗 没有 尾巴。|zhè zhī gǒu méi yǒu wěi ba.|This dog has no tail.
+壁虎 的 尾巴 掉 了。|bì hǔ de wěi ba diào le.|The gecko lost its tail.
+我 家 有 一个 小 院子。|wǒ jiā yǒu yí ge xiǎo yuàn zi.|My home has a small yard.
+狗 在 院子 里 玩儿。|gǒu zài yuàn zi lǐ wán ér.|The dog is playing in the yard.
+院子 里 有 一 棵 苹果树。|yuàn zi lǐ yǒu yì kē píng guǒ shù.|There is an apple tree in the yard.
+我们 在 院子 里 吃饭 吧。|wǒ men zài yuàn zi lǐ chī fàn ba.|Let us eat in the yard.
+奶奶 在 院子 里 给 花 浇水。|nǎi nai zài yuàn zi lǐ gěi huā jiāo shuǐ.|Grandma is watering the flowers in the yard.
+院子 里 的 公鸡 每天 叫。|yuàn zi lǐ de gōng jī měi tiān jiào.|The rooster in the yard crows every day.
+晚上 我们 坐 在 院子 里 看 星星。|wǎn shang wǒ men zuò zài yuàn zi lǐ kàn xīng xing.|In the evening we sit in the yard and watch the stars.
+我 应该 跟 她 道歉。|wǒ yīng gāi gēn tā dào qiàn.|I should apologize to her.
+他 道歉 了，我 不 生气 了。|tā dào qiàn le, wǒ bù shēng qì le.|He apologized, and I am not angry anymore.
+你 要 给 妈妈 道歉。|nǐ yào gěi mā ma dào qiàn.|You must apologize to Mom.
+不用 道歉，没事。|bú yòng dào qiàn, méi shì.|No need to apologize, it is fine.
+我 想 跟 你 道歉。|wǒ xiǎng gēn nǐ dào qiàn.|I want to apologize to you.
+道歉 不 难，说“对不起”就 好。|dào qiàn bù nán, shuō duì bu qǐ jiù hǎo.|Apologizing is not hard, just say "sorry".
+他 从来 不 道歉。|tā cóng lái bú dào qiàn.|He never apologizes.
+店员 道歉 了，给 我 换 了 一个。|diàn yuán dào qiàn le, gěi wǒ huàn le yí ge.|The shop assistant apologized and gave me another one.
+周末 我 陪 奶奶 去 市场。|zhōu mò wǒ péi nǎi nai qù shì chǎng.|On weekends I go to the market with Grandma.
+你 可以 陪 我 去 医院 吗？|nǐ kě yǐ péi wǒ qù yī yuàn ma?|Can you go to the hospital with me?
+爸爸 陪 孩子 玩儿。|bà ba péi hái zi wán ér.|Dad keeps the child company and plays with him.
+谢谢 你 陪 我 聊天。|xiè xie nǐ péi wǒ liáo tiān.|Thank you for keeping me company and talking.
+我 陪 她 去 买 衬衫。|wǒ péi tā qù mǎi chèn shān.|I went with her to buy a shirt.
+生病 的 时候，妈妈 陪 着 我。|shēng bìng de shí hou, mā ma péi zhe wǒ.|Mom stays with me when I am ill.
+我 每天 早上 去 遛狗。|wǒ měi tiān zǎo shang qù liù gǒu.|I walk the dog every morning.
+下雨 也 要 遛狗。|xià yǔ yě yào liù gǒu.|You have to walk the dog even in the rain.
+爷爷 在 江边 遛狗。|yé ye zài jiāng biān liù gǒu.|Grandpa walks the dog by the river.
+今天 谁 去 遛狗？|jīn tiān shéi qù liù gǒu?|Who is walking the dog today?
+遛狗 的 时候，我 认识 了 邻居。|liù gǒu de shí hou, wǒ rèn shi le lín jū.|I met my neighbors while walking the dog.
+我 一边 遛狗 一边 听 音乐。|wǒ yì biān liù gǒu yì biān tīng yīn yuè.|I listen to music while walking the dog.
+遛狗 对 身体 很 好。|liù gǒu duì shēn tǐ hěn hǎo.|Walking the dog is good for your health.
+我 陪 你 去 遛狗 吧。|wǒ péi nǐ qù liù gǒu ba.|I will go with you to walk the dog.
+小时候 我 住 在 乡下。|xiǎo shí hou wǒ zhù zài xiāng xià.|I lived in the countryside as a child.
+小时候 我 怕 打雷。|xiǎo shí hou wǒ pà dǎ léi.|I was afraid of thunder as a child.
+你 小时候 喜欢 吃 什么？|nǐ xiǎo shí hou xǐ huan chī shén me?|What did you like to eat as a child?
+这 是 我 小时候 的 照片。|zhè shì wǒ xiǎo shí hou de zhào piàn.|This is a photo of me as a child.
+小时候 爷爷 教 我 钓鱼。|xiǎo shí hou yé ye jiāo wǒ diào yú.|Grandpa taught me to fish when I was little.
+小时候 我 常常 跟 表哥 玩儿。|xiǎo shí hou wǒ cháng cháng gēn biǎo gē wán ér.|As a child I often played with my cousin.
+我 小时候 的 梦想 是 当 医生。|wǒ xiǎo shí hou de mèng xiǎng shì dāng yī shēng.|My childhood dream was to be a doctor.
+他 小时候 就 很 聪明。|tā xiǎo shí hou jiù hěn cōng ming.|He was clever even as a child.
+奶奶 住 在 乡下。|nǎi nai zhù zài xiāng xià.|Grandma lives in the countryside.
+乡下 的 空气 很 好。|xiāng xià de kōng qì hěn hǎo.|The air in the countryside is good.
+周末 我们 去 乡下 吧。|zhōu mò wǒ men qù xiāng xià ba.|Let us go to the countryside this weekend.
+乡下 晚上 有 很多 星星。|xiāng xià wǎn shang yǒu hěn duō xīng xing.|There are many stars at night in the countryside.
+乡下 的 生活 很 安静。|xiāng xià de shēng huó hěn ān jìng.|Life in the countryside is quiet.
+我 喜欢 乡下，不 喜欢 大 城市。|wǒ xǐ huan xiāng xià, bù xǐ huan dà chéng shì.|I like the countryside and not big cities.
+乡下 的 路 很 窄。|xiāng xià de lù hěn zhǎi.|The roads in the countryside are narrow.
+公鸡 早上 五 点 就 叫。|gōng jī zǎo shang wǔ diǎn jiù jiào.|The rooster crows at five in the morning.
+邻居 家 有 一 只 公鸡。|lín jū jiā yǒu yì zhī gōng jī.|My neighbors have a rooster.
+公鸡 太 吵，我 睡不着。|gōng jī tài chǎo, wǒ shuì bu zháo.|The rooster is too noisy, I cannot sleep.
+这 只 公鸡 真 漂亮。|zhè zhī gōng jī zhēn piào liang.|This rooster is beautiful.
+公鸡 在 草地 上 吃 虫子。|gōng jī zài cǎo dì shang chī chóng zi.|The rooster is eating insects on the grass.
+小狗 怕 那 只 大 公鸡。|xiǎo gǒu pà nà zhī dà gōng jī.|The puppy is afraid of that big rooster.
+乡下 没有 闹钟，只有 公鸡。|xiāng xià méi yǒu nào zhōng, zhǐ yǒu gōng jī.|In the countryside there are no alarm clocks, only roosters.
+这些 草莓 很 甜。|zhè xiē cǎo méi hěn tián.|These strawberries are sweet.
+我 想 吃 草莓 蛋糕。|wǒ xiǎng chī cǎo méi dàn gāo.|I want some strawberry cake.
+草莓 多少钱 一 斤？|cǎo méi duō shao qián yì jīn?|How much are strawberries per jin?
+菜园 里 的 草莓 红 了。|cài yuán lǐ de cǎo méi hóng le.|The strawberries in the garden are ripe.
+小鸟 也 喜欢 吃 草莓。|xiǎo niǎo yě xǐ huan chī cǎo méi.|Birds like strawberries too.
+草莓 要 先 洗 一下。|cǎo méi yào xiān xǐ yí xià.|Wash the strawberries first.
+妹妹 吃 了 所有 的 草莓。|mèi mei chī le suǒ yǒu de cǎo méi.|My little sister ate all the strawberries.
+早餐 有 酸奶 和 草莓。|zǎo cān yǒu suān nǎi hé cǎo méi.|There is yogurt and strawberries for breakfast.
+奶奶 在 菜园 里 干活。|nǎi nai zài cài yuán lǐ gàn huó.|Grandma is working in the vegetable garden.
+我们 的 菜园 里 有 黄瓜。|wǒ men de cài yuán lǐ yǒu huáng guā.|There are cucumbers in our vegetable garden.
+菜园 在 房子 后面。|cài yuán zài fáng zi hòu mian.|The vegetable garden is behind the house.
+爷爷 每天 去 菜园。|yé ye měi tiān qù cài yuán.|Grandpa goes to the vegetable garden every day.
+鸭子 在 菜园 里 吃 虫子。|yā zi zài cài yuán lǐ chī chóng zi.|The ducks are eating insects in the vegetable garden.
+菜园 很 小，可是 菜 很 多。|cài yuán hěn xiǎo, kě shì cài hěn duō.|The garden is small, but there are lots of vegetables.
+我 想 有 一个 自己 的 菜园。|wǒ xiǎng yǒu yí ge zì jǐ de cài yuán.|I want a vegetable garden of my own.
+别 忘 了 给 花 浇水。|bié wàng le gěi huā jiāo shuǐ.|Do not forget to water the flowers.
+我 每天 给 草莓 浇水。|wǒ měi tiān gěi cǎo méi jiāo shuǐ.|I water the strawberries every day.
+下雨 了，不用 浇水。|xià yǔ le, bú yòng jiāo shuǐ.|It is raining, there is no need to water.
+孩子 喜欢 帮 奶奶 浇水。|hái zi xǐ huan bāng nǎi nai jiāo shuǐ.|The child likes helping Grandma water the plants.
+早上 浇水 最 好。|zǎo shang jiāo shuǐ zuì hǎo.|It is best to water in the morning.
+谁 给 菜园 浇水？|shéi gěi cài yuán jiāo shuǐ?|Who waters the vegetable garden?
+昨天 我 忘记 浇水 了。|zuó tiān wǒ wàng jì jiāo shuǐ le.|I forgot to water the plants yesterday.
+小鸟 在 树 上 唱歌。|xiǎo niǎo zài shù shang chàng gē.|The little bird is singing in the tree.
+窗外 有 一 只 小鸟。|chuāng wài yǒu yì zhī xiǎo niǎo.|There is a little bird outside the window.
+小鸟 不 怕 我。|xiǎo niǎo bú pà wǒ.|The little bird is not afraid of me.
+小鸟 在 喝 水。|xiǎo niǎo zài hē shuǐ.|The little bird is drinking water.
+我 每天 听见 小鸟 的 声音。|wǒ měi tiān tīng jiàn xiǎo niǎo de shēng yīn.|I hear the birds every day.
+猫 看着 小鸟，不 动。|māo kàn zhe xiǎo niǎo, bú dòng.|The cat watches the bird without moving.
+那 只 小鸟 是 蓝色 的。|nà zhī xiǎo niǎo shì lán sè de.|That little bird is blue.
+表哥 比 我 大 三 岁。|biǎo gē bǐ wǒ dà sān suì.|My cousin is three years older than me.
+我 和 表哥 一起 去 钓鱼。|wǒ hé biǎo gē yì qǐ qù diào yú.|My cousin and I go fishing together.
+表哥 会 骑 摩托车。|biǎo gē huì qí mó tuō chē.|My cousin can ride a motorbike.
+表哥 在 北京 上 大学。|biǎo gē zài běi jīng shàng dà xué.|My cousin goes to university in Beijing.
+我 表哥 下 个 月 结婚。|wǒ biǎo gē xià ge yuè jié hūn.|My cousin is getting married next month.
+表哥 给 我 买 了 冰淇淋。|biǎo gē gěi wǒ mǎi le bīng qí lín.|My cousin bought me an ice cream.
+这 是 我 表哥 的 自行车。|zhè shì wǒ biǎo gē de zì xíng chē.|This is my cousin's bike.
+周末 爸爸 去 河边 钓鱼。|zhōu mò bà ba qù hé biān diào yú.|On weekends Dad goes fishing by the river.
+钓鱼 要 很 安静。|diào yú yào hěn ān jìng.|You have to be quiet when fishing.
+我 不 会 钓鱼，你 教 我 吧。|wǒ bú huì diào yú, nǐ jiāo wǒ ba.|I cannot fish, teach me.
+湖 里 可以 钓鱼 吗？|hú lǐ kě yǐ diào yú ma?|Can you fish in the lake?
+钓鱼 的 老人 睡着 了。|diào yú de lǎo rén shuì zháo le.|The old man who was fishing fell asleep.
+我 觉得 钓鱼 很 无聊。|wǒ jué de diào yú hěn wú liáo.|I find fishing boring.
+我 躺 在 床 上 看 书。|wǒ tǎng zài chuáng shang kàn shū.|I am lying in bed reading.
+小猫 躺 在 沙发 上。|xiǎo māo tǎng zài shā fā shang.|The kitten is lying on the sofa.
+我们 躺 着 看 星星。|wǒ men tǎng zhe kàn xīng xing.|We lay watching the stars.
+你 累 了，躺 一会儿 吧。|nǐ lèi le, tǎng yí huì ér ba.|You are tired, lie down for a while.
+医生 让 我 躺 在 床 上。|yī shēng ràng wǒ tǎng zài chuáng shang.|The doctor told me to lie on the bed.
+他 躺 在 垫子 上 休息。|tā tǎng zài diàn zi shang xiū xi.|He is resting on the mat.
+草地 上 躺 着 一 只 大 狗。|cǎo dì shang tǎng zhe yì zhī dà gǒu.|A big dog is lying on the grass.
+躺 着 看 手机 对 眼睛 不 好。|tǎng zhe kàn shǒu jī duì yǎn jing bù hǎo.|Looking at your phone lying down is bad for your eyes.
+孩子 们 在 草地 上 跑。|hái zi men zài cǎo dì shang pǎo.|The children are running on the grass.
+草地 很 湿，不要 坐。|cǎo dì hěn shī, bú yào zuò.|The grass is wet, do not sit on it.
+公园 里 有 大 草地。|gōng yuán lǐ yǒu dà cǎo dì.|There is a big lawn in the park.
+我们 坐 在 草地 上 吃 水果。|wǒ men zuò zài cǎo dì shang chī shuǐ guǒ.|We sat on the grass eating fruit.
+草地 上 有 很多 小 花。|cǎo dì shang yǒu hěn duō xiǎo huā.|There are many little flowers on the grass.
+鸭子 在 草地 上 睡觉。|yā zi zài cǎo dì shang shuì jiào.|The ducks are sleeping on the grass.
+我 的 鞋 上 都 是 泥。|wǒ de xié shang dōu shì ní.|My shoes are covered in mud.
+下雨 以后，路上 有 泥。|xià yǔ yǐ hòu, lù shang yǒu ní.|After the rain there is mud on the road.
+小狗 喜欢 在 泥 里 玩儿。|xiǎo gǒu xǐ huan zài ní lǐ wán ér.|The puppy likes playing in the mud.
+你 的 脸 上 有 泥。|nǐ de liǎn shang yǒu ní.|There is mud on your face.
+水牛 躺 在 泥 里。|shuǐ niú tǎng zài ní lǐ.|The water buffalo is lying in the mud.
+裤子 上 的 泥 洗 不 干净。|kù zi shang de ní xǐ bu gān jìng.|The mud on the trousers will not wash off.
+青蛙 住 在 泥 里。|qīng wā zhù zài ní lǐ.|The frog lives in the mud.
+小心，前面 有 泥。|xiǎo xīn, qián mian yǒu ní.|Careful, there is mud ahead.
+森林 里 有 很多 树。|sēn lín lǐ yǒu hěn duō shù.|There are many trees in the forest.
+我们 在 森林 里 迷路 了。|wǒ men zài sēn lín lǐ mí lù le.|We got lost in the forest.
+森林 里 很 凉快。|sēn lín lǐ hěn liáng kuai.|It is cool in the forest.
+晚上 不要 去 森林。|wǎn shang bú yào qù sēn lín.|Do not go to the forest at night.
+森林 里 有 蘑菇 和 草莓。|sēn lín lǐ yǒu mó gu hé cǎo méi.|There are mushrooms and strawberries in the forest.
+这个 森林 里 有 猴子 吗？|zhè ge sēn lín lǐ yǒu hóu zi ma?|Are there monkeys in this forest?
+从 山顶 能 看见 森林。|cóng shān dǐng néng kàn jiàn sēn lín.|You can see the forest from the mountaintop.
+森林 的 空气 很 新鲜。|sēn lín de kōng qì hěn xīn xiān.|The air in the forest is fresh.
+我们 去 采 蘑菇 吧。|wǒ men qù cǎi mó gu ba.|Let us go and pick mushrooms.
+奶奶 在 院子 里 采 花。|nǎi nai zài yuàn zi lǐ cǎi huā.|Grandma is picking flowers in the yard.
+我 采 了 很多 草莓。|wǒ cǎi le hěn duō cǎo méi.|I picked a lot of strawberries.
+不要 采 公园 里 的 花。|bú yào cǎi gōng yuán lǐ de huā.|Do not pick the flowers in the park.
+他们 在 山 上 采 茶。|tā men zài shān shang cǎi chá.|They are picking tea on the mountain.
+采 蘑菇 要 早起。|cǎi mó gu yào zǎo qǐ.|You have to get up early to pick mushrooms.
+表哥 在 树 上 采 苹果。|biǎo gē zài shù shang cǎi píng guǒ.|My cousin is up in the tree picking apples.
+这 种 蘑菇 不能 采。|zhè zhǒng mó gu bù néng cǎi.|You must not pick this kind of mushroom.
+蘑菇 汤 很 香。|mó gu tāng hěn xiāng.|The mushroom soup smells good.
+我 不 喜欢 吃 蘑菇。|wǒ bù xǐ huan chī mó gu.|I do not like mushrooms.
+下雨 以后 有 很多 蘑菇。|xià yǔ yǐ hòu yǒu hěn duō mó gu.|After the rain there are many mushrooms.
+白色 的 蘑菇 可能 有毒。|bái sè de mó gu kě néng yǒu dú.|White mushrooms may be poisonous.
+红 蘑菇 很 漂亮，可是 有毒。|hóng mó gu hěn piào liang, kě shì yǒu dú.|Red mushrooms are pretty but poisonous.
+这个 有毒，不能 吃！|zhè ge yǒu dú, bù néng chī!|This is poisonous, do not eat it!
+有毒 的 蘑菇 在 哪儿？|yǒu dú de mó gu zài nǎ ér?|Where are the poisonous mushrooms?
+有毒 的 东西 有时候 很 好看。|yǒu dú de dōng xi yǒu shí hou hěn hǎo kàn.|Poisonous things are sometimes pretty.
+这 种 花 有毒 吗？|zhè zhǒng huā yǒu dú ma?|Is this flower poisonous?
+爷爷 知道 哪些 花 有毒。|yé ye zhī dào nǎ xiē huā yǒu dú.|Grandpa knows which flowers are poisonous.
+狗 不能 吃 巧克力，对 狗 有毒。|gǒu bù néng chī qiǎo kè lì, duì gǒu yǒu dú.|Dogs cannot eat chocolate, it is poisonous to them.
+有毒 的 虫子 是 什么 颜色？|yǒu dú de chóng zi shì shén me yán sè?|What color are poisonous insects?
+苹果树 上 有 很多 苹果。|píng guǒ shù shang yǒu hěn duō píng guǒ.|There are many apples on the apple tree.
+爷爷 坐 在 苹果树 下面。|yé ye zuò zài píng guǒ shù xià miàn.|Grandpa is sitting under the apple tree.
+这 棵 苹果树 五十 岁 了。|zhè kē píng guǒ shù wǔ shí suì le.|This apple tree is fifty years old.
+小鸟 住 在 苹果树 上。|xiǎo niǎo zhù zài píng guǒ shù shang.|The little bird lives in the apple tree.
+苹果树 的 花 是 白色 的。|píng guǒ shù de huā shì bái sè de.|The flowers of the apple tree are white.
+表哥 爬 上 了 苹果树。|biǎo gē pá shàng le píng guǒ shù.|My cousin climbed the apple tree.
+我们 家 有 三 棵 苹果树。|wǒ men jiā yǒu sān kē píng guǒ shù.|We have three apple trees at home.
+夏天 可以 看见 萤火虫。|xià tiān kě yǐ kàn jiàn yíng huǒ chóng.|You can see fireflies in summer.
+萤火虫 只有 晚上 才 亮。|yíng huǒ chóng zhǐ yǒu wǎn shang cái liàng.|Fireflies only glow at night.
+城市 里 没有 萤火虫。|chéng shì lǐ méi yǒu yíng huǒ chóng.|There are no fireflies in the city.
+草地 上 有 萤火虫。|cǎo dì shang yǒu yíng huǒ chóng.|There are fireflies on the grass.
+我 第一次 看见 萤火虫。|wǒ dì yī cì kàn jiàn yíng huǒ chóng.|I am seeing fireflies for the first time.
+孩子 想 抓住 萤火虫。|hái zi xiǎng zhuā zhù yíng huǒ chóng.|The child wants to catch a firefly.
+萤火虫 好像 小 灯。|yíng huǒ chóng hǎo xiàng xiǎo dēng.|Fireflies are like little lamps.
+森林 里 的 萤火虫 真 美。|sēn lín lǐ de yíng huǒ chóng zhēn měi.|The fireflies in the forest are so beautiful.
+今天 晚上 没有 星星。|jīn tiān wǎn shang méi yǒu xīng xing.|There are no stars tonight.
+这么 多 星星，真 美！|zhè me duō xīng xing, zhēn měi!|So many stars, how beautiful!
+孩子 在 数 星星。|hái zi zài shǔ xīng xing.|The child is counting the stars.
+山顶 的 星星 特别 亮。|shān dǐng de xīng xing tè bié liàng.|The stars on the mountaintop are especially bright.
+孩子 已经 睡着 了。|hái zi yǐ jīng shuì zháo le.|The child has already fallen asleep.
+我 十 点 就 睡着 了。|wǒ shí diǎn jiù shuì zháo le.|I was asleep by ten.
+他 在 地铁 上 睡着 了。|tā zài dì tiě shang shuì zháo le.|He fell asleep in the subway.
+听 着 雨 声，我 睡着 了。|tīng zhe yǔ shēng, wǒ shuì zháo le.|I fell asleep listening to the rain.
+小狗 在 我 的 脚 旁边 睡着 了。|xiǎo gǒu zài wǒ de jiǎo páng biān shuì zháo le.|The puppy fell asleep at my feet.
+昨天 我 两 点 才 睡着。|zuó tiān wǒ liǎng diǎn cái shuì zháo.|I only fell asleep at two last night.
+看 电影 的 时候，爸爸 睡着 了。|kàn diàn yǐng de shí hou, bà ba shuì zháo le.|Dad fell asleep during the movie.
+孩子 长大 了。|hái zi zhǎng dà le.|The child has grown up.
+我 在 乡下 长大。|wǒ zài xiāng xià zhǎng dà.|I grew up in the countryside.
+长大 以后，你 想 做 什么？|zhǎng dà yǐ hòu, nǐ xiǎng zuò shén me?|What do you want to do when you grow up?
+小猫 很 快 就 长大 了。|xiǎo māo hěn kuài jiù zhǎng dà le.|The kitten grew up quickly.
+她 在 北京 长大。|tā zài běi jīng zhǎng dà.|She grew up in Beijing.
+长大 以后 我 想 当 设计师。|zhǎng dà yǐ hòu wǒ xiǎng dāng shè jì shī.|When I grow up I want to be a designer.
+我们 一起 长大，是 老朋友。|wǒ men yì qǐ zhǎng dà, shì lǎo péng you.|We grew up together and are old friends.
+奶奶 说：“你 长大 了！”|nǎi nai shuō: nǐ zhǎng dà le!|Grandma said, "You have grown up!"
+她 是 有名 的 设计师。|tā shì yǒu míng de shè jì shī.|She is a famous designer.
+设计师 用 电脑 工作。|shè jì shī yòng diàn nǎo gōng zuò.|Designers work on a computer.
+我们 公司 需要 设计师。|wǒ men gōng sī xū yào shè jì shī.|Our company needs a designer.
+这 件 衣服 的 设计师 是 谁？|zhè jiàn yī fu de shè jì shī shì shéi?|Who is the designer of these clothes?
+设计师 说 要 用 金色。|shè jì shī shuō yào yòng jīn sè.|The designer says we should use gold.
+他 是 网站 设计师 吗？|tā shì wǎng zhàn shè jì shī ma?|Is he a web designer?
+做 设计师 不 容易。|zuò shè jì shī bù róng yì.|Being a designer is not easy.
+我 爱上 了 这个 城市。|wǒ ài shang le zhè ge chéng shì.|I fell in love with this city.
+她 爱上 了 一个 中国人。|tā ài shang le yí ge zhōng guó rén.|She fell in love with a Chinese man.
+来 四川 以后，我 爱上 了 火锅。|lái sì chuān yǐ hòu, wǒ ài shang le huǒ guō.|After coming to Sichuan I fell in love with hot pot.
+他 爱上 了 瑜伽。|tā ài shang le yú jiā.|He fell in love with yoga.
+我 第一次 喝 就 爱上 了 豆浆。|wǒ dì yī cì hē jiù ài shang le dòu jiāng.|I fell in love with soy milk the first time I drank it.
+我 爱上 了 这 只 小狗。|wǒ ài shang le zhè zhī xiǎo gǒu.|I fell in love with this puppy.
+去 过 巴厘岛 的 人 都 会 爱上 它。|qù guo bā lí dǎo de rén dōu huì ài shang tā.|Everyone who has been to Bali falls in love with it.
+你 是 什么 时候 爱上 汉语 的？|nǐ shì shén me shí hou ài shang hàn yǔ de?|When did you fall in love with Chinese?
+人们 都 在 看 表演。|rén men dōu zài kàn biǎo yǎn.|People are all watching the show.
+春节 的 时候 人们 回家。|chūn jié de shí hou rén men huí jiā.|People go home for the Spring Festival.
+早上 人们 在 公园 运动。|zǎo shang rén men zài gōng yuán yùn dòng.|In the morning people exercise in the park.
+这里 的 人们 很 热情。|zhè lǐ de rén men hěn rè qíng.|The people here are friendly.
+人们 都 说 他 很 聪明。|rén men dōu shuō tā hěn cōng ming.|People all say that he is clever.
+下雨 了，人们 都 跑 了。|xià yǔ le, rén men dōu pǎo le.|It started raining, and people ran away.
+人们 在 江边 看 烟花。|rén men zài jiāng biān kàn yān huā.|People are watching the fireworks by the river.
+人们 用 手机 付钱。|rén men yòng shǒu jī fù qián.|People pay with their phones.
+北京 的 冬天 很 干燥。|běi jīng de dōng tiān hěn gān zào.|Winter in Beijing is dry.
+这里 太 干燥，要 多 喝 水。|zhè lǐ tài gān zào, yào duō hē shuǐ.|It is too dry here, drink more water.
+空调 让 空气 很 干燥。|kōng tiáo ràng kōng qì hěn gān zào.|The air conditioning makes the air dry.
+我 不 喜欢 干燥 的 天气。|wǒ bù xǐ huan gān zào de tiān qì.|I do not like dry weather.
+天气 干燥 的 时候，我 的 手 很 疼。|tiān qì gān zào de shí hou, wǒ de shǒu hěn téng.|My hands hurt when the weather is dry.
+上海 不 干燥，常常 下雨。|shàng hǎi bù gān zào, cháng cháng xià yǔ.|Shanghai is not dry, it often rains.
+房间 里 太 干燥 了。|fáng jiān lǐ tài gān zào le.|It is too dry in the room.
+飞机 上 的 空气 很 干燥。|fēi jī shang de kōng qì hěn gān zào.|The air on a plane is dry.
+我 想 去 成都 看 大熊猫。|wǒ xiǎng qù chéng dū kàn dà xióng māo.|I want to go to Chengdu to see the giant pandas.
+成都 的 火锅 很 好吃。|chéng dū de huǒ guō hěn hǎo chī.|The hot pot in Chengdu is delicious.
+从 重庆 到 成都 坐 高铁 很 快。|cóng chóng qìng dào chéng dū zuò gāo tiě hěn kuài.|It is quick from Chongqing to Chengdu by high-speed train.
+他 在 成都 当 设计师。|tā zài chéng dū dāng shè jì shī.|He works as a designer in Chengdu.
+成都 人 喜欢 喝 茶。|chéng dū rén xǐ huan hē chá.|People in Chengdu like drinking tea.
+成都 的 房租 不 太 贵。|chéng dū de fáng zū bú tài guì.|The rent in Chengdu is not too high.
+我 爱上 了 成都 的 生活。|wǒ ài shang le chéng dū de shēng huó.|I fell in love with life in Chengdu.
+大熊猫 每天 吃 很多。|dà xióng māo měi tiān chī hěn duō.|Giant pandas eat a lot every day.
+大熊猫 又 胖 又 可爱。|dà xióng māo yòu pàng yòu kě ài.|Giant pandas are fat and cute.
+那 只 大熊猫 在 爬 树。|nà zhī dà xióng māo zài pá shù.|That giant panda is climbing a tree.
+大熊猫 是 中国 的 动物。|dà xióng māo shì zhōng guó de dòng wù.|The giant panda is a Chinese animal.
+看 大熊猫 要 早 一点 去。|kàn dà xióng māo yào zǎo yì diǎn qù.|Go early to see the giant pandas.
+大熊猫 躺 着 吃 东西。|dà xióng māo tǎng zhe chī dōng xi.|The giant panda eats lying down.
+你 的 梦想 是 什么？|nǐ de mèng xiǎng shì shén me?|What is your dream?
+我 的 梦想 是 去 中国 生活。|wǒ de mèng xiǎng shì qù zhōng guó shēng huó.|My dream is to live in China.
+有 梦想 的 人 很 幸福。|yǒu mèng xiǎng de rén hěn xìng fú.|People with a dream are happy.
+她 的 梦想 是 开 一 家 咖啡店。|tā de mèng xiǎng shì kāi yì jiā kā fēi diàn.|Her dream is to open a coffee shop.
+不要 放弃 你 的 梦想。|bú yào fàng qì nǐ de mèng xiǎng.|Do not give up your dream.
+他 小时候 的 梦想 是 当 司机。|tā xiǎo shí hou de mèng xiǎng shì dāng sī jī.|His childhood dream was to be a driver.
+这 是 我们 两 个 人 的 梦想。|zhè shì wǒ men liǎng ge rén de mèng xiǎng.|This is the dream of both of us.
+我 想 参加 比赛。|wǒ xiǎng cān jiā bǐ sài.|I want to take part in the competition.
+你 参加 他 的 生日 派对 吗？|nǐ cān jiā tā de shēng rì pài duì ma?|Are you going to his birthday party?
+她 参加 了 汉语 考试。|tā cān jiā le hàn yǔ kǎo shì.|She took a Chinese exam.
+明天 我 要 参加 面试。|míng tiān wǒ yào cān jiā miàn shì.|Tomorrow I have a job interview.
+很多 人 参加 了 表演。|hěn duō rén cān jiā le biǎo yǎn.|Many people took part in the show.
+我们 一起 参加 瑜伽 课 吧。|wǒ men yì qǐ cān jiā yú jiā kè ba.|Let us take a yoga class together.
+参加 这个 活动 要 报名。|cān jiā zhè ge huó dòng yào bào míng.|You have to sign up to take part.
+我 要 存钱 买 房子。|wǒ yào cún qián mǎi fáng zi.|I need to save money to buy a home.
+她 每个 月 存钱。|tā měi ge yuè cún qián.|She saves money every month.
+存钱 很 难，买 东西 很 容易。|cún qián hěn nán, mǎi dōng xi hěn róng yì.|Saving money is hard, shopping is easy.
+我 不 点 外卖 了，我 在 存钱。|wǒ bù diǎn wài mài le, wǒ zài cún qián.|I do not order takeout anymore, I am saving money.
+他 存钱 去 巴厘岛 旅行。|tā cún qián qù bā lí dǎo lǚ xíng.|He is saving money for a trip to Bali.
+你 会 存钱 吗？|nǐ huì cún qián ma?|Are you good at saving money?
+我 开始 存钱，想 去 旅行。|wǒ kāi shǐ cún qián, xiǎng qù lǚ xíng.|I started saving money because I want to travel.
+从 今天 开始 存钱 吧。|cóng jīn tiān kāi shǐ cún qián ba.|Start saving money today.
+我 想 申请 去 中国 留学。|wǒ xiǎng shēn qǐng qù zhōng guó liú xué.|I want to apply to study in China.
+申请 签证 要 护照。|shēn qǐng qiān zhèng yào hù zhào.|You need a passport to apply for a visa.
+他 申请 了 新 工作。|tā shēn qǐng le xīn gōng zuò.|He applied for a new job.
+在 网上 可以 申请。|zài wǎng shang kě yǐ shēn qǐng.|You can apply online.
+申请 要 等 两 个 星期。|shēn qǐng yào děng liǎng ge xīng qī.|The application takes two weeks.
+你 申请 哪个 大学？|nǐ shēn qǐng nǎ ge dà xué?|Which university are you applying to?
+我 的 申请 成功 了！|wǒ de shēn qǐng chéng gōng le!|My application was successful!
+申请 的 时候 要 写 名字。|shēn qǐng de shí hou yào xiě míng zi.|Write your name when you apply.
+去 越南 需要 签证 吗？|qù yuè nán xū yào qiān zhèng ma?|Do you need a visa for Vietnam?
+我 的 签证 只有 一个 月。|wǒ de qiān zhèng zhǐ yǒu yí ge yuè.|My visa is only for one month.
+签证 多少钱？|qiān zhèng duō shao qián?|How much is the visa?
+他 没有 签证，不能 去。|tā méi yǒu qiān zhèng, bù néng qù.|He has no visa and cannot go.
+我 收到 签证 了！|wǒ shōu dào qiān zhèng le!|I have got my visa!
+中国 签证 容易 申请 吗？|zhōng guó qiān zhèng róng yì shēn qǐng ma?|Is it easy to apply for a Chinese visa?
+护照 和 签证 都 在 包 里。|hù zhào hé qiān zhèng dōu zài bāo lǐ.|My passport and visa are in my bag.
+你 当然 可以 来。|nǐ dāng rán kě yǐ lái.|Of course you can come.
+当然 可以！|dāng rán kě yǐ!|Of course you can!
+我 当然 想 去 巴厘岛。|wǒ dāng rán xiǎng qù bā lí dǎo.|Of course I want to go to Bali.
+学 汉语 当然 不 容易。|xué hàn yǔ dāng rán bù róng yì.|Of course learning Chinese is not easy.
+他 当然 知道 你 的 名字。|tā dāng rán zhī dào nǐ de míng zi.|Of course he knows your name.
+“你 喜欢 狗 吗？”“当然！”|nǐ xǐ huan gǒu ma? dāng rán!|"Do you like dogs?" "Of course!"
+妈妈 当然 会 担心。|mā ma dāng rán huì dān xīn.|Of course Mom will worry.
+当然，你 也 可以 不 参加。|dāng rán, nǐ yě kě yǐ bù cān jiā.|Of course, you do not have to take part.
+一个 人 住，有点儿 孤单。|yí ge rén zhù, yǒu diǎn ér gū dān.|Living alone is a little lonely.
+有 了 小狗，奶奶 不 孤单 了。|yǒu le xiǎo gǒu, nǎi nai bù gū dān le.|With the puppy Grandma is not lonely anymore.
+我 喜欢 安静，不 觉得 孤单。|wǒ xǐ huan ān jìng, bù jué de gū dān.|I like quiet and do not feel lonely.
+刚 到 中国 的 时候，我 很 孤单。|gāng dào zhōng guó de shí hou, wǒ hěn gū dān.|I was lonely when I first came to China.
+你 孤单 的 时候 做 什么？|nǐ gū dān de shí hou zuò shén me?|What do you do when you are lonely?
+孤单 的 时候，我 给 妈妈 打电话。|gū dān de shí hou, wǒ gěi mā ma dǎ diàn huà.|When I am lonely, I call my mom.
+我 陪 你，你 不会 孤单。|wǒ péi nǐ, nǐ bú huì gū dān.|I will stay with you, you will not be lonely.
+那 只 猫 看起来 很 孤单。|nà zhī māo kàn qǐ lai hěn gū dān.|That cat looks lonely.
+春节 的 时候 我 很 想家。|chūn jié de shí hou wǒ hěn xiǎng jiā.|I am very homesick during the Spring Festival.
+她 想家 了，所以 哭 了。|tā xiǎng jiā le, suǒ yǐ kū le.|She was homesick, so she cried.
+留学生 常常 想家。|liú xué shēng cháng cháng xiǎng jiā.|International students are often homesick.
+喝 到 奶奶 的 汤，就 不 想家 了。|hē dào nǎi nai de tāng, jiù bù xiǎng jiā le.|With Grandma's soup I stop being homesick.
+你 想家 吗？|nǐ xiǎng jiā ma?|Are you homesick?
+刚 来 的 时候，我 每天 想家。|gāng lái de shí hou, wǒ měi tiān xiǎng jiā.|When I first came, I was homesick every day.
+听见 这 首 歌，我 就 想家。|tīng jiàn zhè shǒu gē, wǒ jiù xiǎng jiā.|This song makes me homesick.
+想家 的 时候 看看 照片。|xiǎng jiā de shí hou kàn kan zhào piàn.|Look at photos when you are homesick.
+我 刚 下班。|wǒ gāng xià bān.|I have just finished work.
+我 适应 了 这里 的 天气。|wǒ shì yìng le zhè lǐ de tiān qì.|I have got used to the weather here.
+她 很 快 就 适应 了 新 工作。|tā hěn kuài jiù shì yìng le xīn gōng zuò.|She quickly got used to the new job.
+我 还 不 适应 早起。|wǒ hái bú shì yìng zǎo qǐ.|I am still not used to getting up early.
+你 适应 中国 的 生活 了 吗？|nǐ shì yìng zhōng guó de shēng huó le ma?|Have you got used to life in China?
+适应 新 城市 需要 时间。|shì yìng xīn chéng shì xū yào shí jiān.|Getting used to a new city takes time.
+小狗 在 适应 新 家。|xiǎo gǒu zài shì yìng xīn jiā.|The puppy is getting used to its new home.
+别 担心，慢慢 就 适应 了。|bié dān xīn, màn màn jiù shì yìng le.|Do not worry, you will get used to it.
+我 不 适应 干燥 的 天气。|wǒ bú shì yìng gān zào de tiān qì.|I am not used to dry weather.
+我 在 看 一个 很 好笑 的 视频。|wǒ zài kàn yí ge hěn hǎo xiào de shì pín.|I am watching a very funny video.
+他 每天 拍 视频。|tā měi tiān pāi shì pín.|He makes videos every day.
+这个 视频 有 多 长？|zhè ge shì pín yǒu duō cháng?|How long is this video?
+我 跟 妈妈 视频 聊天。|wǒ gēn mā ma shì pín liáo tiān.|I video chat with my mom.
+把 视频 发 给 我 吧。|bǎ shì pín fā gěi wǒ ba.|Send me the video.
+我 看 视频 学 瑜伽。|wǒ kàn shì pín xué yú jiā.|I learn yoga from videos.
+猴子 的 视频 真 好笑。|hóu zi de shì pín zhēn hǎo xiào.|The monkey video is so funny.
+晚上 我 看 汉语 视频。|wǎn shang wǒ kàn hàn yǔ shì pín.|In the evening I watch videos in Chinese.
+面试 的 时候 我 很 紧张。|miàn shì de shí hou wǒ hěn jǐn zhāng.|I was nervous at the interview.
+面试 是 几 点？|miàn shì shì jǐ diǎn?|What time is the interview?
+他 的 面试 成功 了。|tā de miàn shì chéng gōng le.|His interview was a success.
+我 准备 了 三 天 面试。|wǒ zhǔn bèi le sān tiān miàn shì.|I prepared for the interview for three days.
+面试 以后，他们 握手。|miàn shì yǐ hòu, tā men wò shǒu.|After the interview they shook hands.
+今天 的 面试 不 难。|jīn tiān de miàn shì bù nán.|Today's interview was not hard.
+我 在 巴厘岛 学 瑜伽。|wǒ zài bā lí dǎo xué yú jiā.|I am learning yoga in Bali.
+巴厘岛 有 很多 寺庙。|bā lí dǎo yǒu hěn duō sì miào.|There are many temples in Bali.
+巴厘岛 的 海 很 漂亮。|bā lí dǎo de hǎi hěn piào liang.|The sea in Bali is beautiful.
+在 巴厘岛 骑 摩托车 要 靠左。|zài bā lí dǎo qí mó tuō chē yào kào zuǒ.|In Bali you ride on the left.
+巴厘岛 的 椰子 又 大 又 便宜。|bā lí dǎo de yē zi yòu dà yòu pián yi.|Coconuts in Bali are big and cheap.
+摩托车 的 声音 很 大。|mó tuō chē de shēng yīn hěn dà.|The motorbike is loud.
+我 不敢 骑 摩托车。|wǒ bù gǎn qí mó tuō chē.|I do not dare ride a motorbike.
+他 的 摩托车 是 绿色 的。|tā de mó tuō chē shì lǜ sè de.|His motorbike is green.
+骑 摩托车 要 戴 头盔。|qí mó tuō chē yào dài tóu kuī.|You must wear a helmet on a motorbike.
+摩托车 的 喇叭 坏 了。|mó tuō chē de lǎ ba huài le.|The horn of the motorbike is broken.
+这 辆 摩托车 没有 刹车！|zhè liàng mó tuō chē méi yǒu shā chē!|This motorbike has no brakes!
+我 想 租车 去 海边。|wǒ xiǎng zū chē qù hǎi biān.|I want to rent a car to go to the sea.
+租车 需要 驾照。|zū chē xū yào jià zhào.|You need a license to rent a car.
+在 哪儿 可以 租车？|zài nǎ ér kě yǐ zū chē?|Where can I rent a car?
+租车 一 天 多少钱？|zū chē yì tiān duō shao qián?|How much is it to rent a car for a day?
+租车 比 坐 出租车 便宜。|zū chē bǐ zuò chū zū chē pián yi.|Renting a car is cheaper than taking a taxi.
+租车 的 时候 要 检查 刹车。|zū chē de shí hou yào jiǎn chá shā chē.|Check the brakes when you rent a car.
+我们 租车 去 看 火山 吧。|wǒ men zū chē qù kàn huǒ shān ba.|Let us rent a car and go to see the volcano.
+这 家 租车 的 店 很 有名。|zhè jiā zū chē de diàn hěn yǒu míng.|This rental shop is well known.
+头盔 太 大 了，有 小 一点儿 的 吗？|tóu kuī tài dà le, yǒu xiǎo yì diǎn ér de ma?|The helmet is too big, do you have a smaller one?
+不要 忘记 戴 头盔！|bú yào wàng jì dài tóu kuī!|Do not forget to put on your helmet!
+她 的 头盔 是 紫色 的。|tā de tóu kuī shì zǐ sè de.|Her helmet is purple.
+这个 头盔 很 重。|zhè ge tóu kuī hěn zhòng.|This helmet is heavy.
+没有 头盔 不能 骑。|méi yǒu tóu kuī bù néng qí.|You cannot ride without a helmet.
+老板 给 了 我们 两 个 头盔。|lǎo bǎn gěi le wǒ men liǎng ge tóu kuī.|The owner gave us two helmets.
+他 的 头盔 下面 还有 帽子。|tā de tóu kuī xià miàn hái yǒu mào zi.|He has a cap under his helmet.
+请 靠左 走。|qǐng kào zuǒ zǒu.|Please keep to the left.
+请问，这里 开车 靠左 吗？|qǐng wèn, zhè lǐ kāi chē kào zuǒ ma?|Excuse me, do you drive on the left here?
+英国 也 是 靠左 走。|yīng guó yě shì kào zuǒ zǒu.|In Britain they keep to the left too.
+靠左 开车，我 还 不 适应。|kào zuǒ kāi chē, wǒ hái bú shì yìng.|I am still not used to driving on the left.
+在 楼梯 上 请 靠左。|zài lóu tī shang qǐng kào zuǒ.|Keep to the left on the stairs, please.
+走路 的 人 也 要 靠左。|zǒu lù de rén yě yào kào zuǒ.|People on foot should keep to the left too.
+日本 的 车 靠左 走。|rì běn de chē kào zuǒ zǒu.|Cars keep to the left in Japan.
+我 需要 换 印尼盾。|wǒ xū yào huàn yìn ní dùn.|I need to change money into rupiah.
+这个 椰子 要 两万 印尼盾。|zhè ge yē zi yào liǎng wàn yìn ní dùn.|This coconut costs twenty thousand rupiah.
+印尼盾 的 零 太 多 了。|yìn ní dùn de líng tài duō le.|Rupiah have too many zeros.
+这里 只能 用 印尼盾，不能 用 人民币。|zhè lǐ zhǐ néng yòng yìn ní dùn, bù néng yòng rén mín bì.|You can only use rupiah here, not yuan.
+一百 块 人民币 是 多少 印尼盾？|yì bǎi kuài rén mín bì shì duō shao yìn ní dùn?|How many rupiah is a hundred yuan?
+钱包 里 只有 印尼盾。|qián bāo lǐ zhǐ yǒu yìn ní dùn.|There are only rupiah in my wallet.
+门票 是 十万 印尼盾。|mén piào shì shí wàn yìn ní dùn.|The entrance ticket is a hundred thousand rupiah.
+十万 印尼盾 的 钞票 是 红色 的。|shí wàn yìn ní dùn de chāo piào shì hóng sè de.|The hundred thousand rupiah note is red.
+刹车 有点儿 问题。|shā chē yǒu diǎn ér wèn tí.|There is a problem with the brakes.
+自行车 的 刹车 坏 了。|zì xíng chē de shā chē huài le.|The brakes of the bike are broken.
+快 刹车，前面 有 人！|kuài shā chē, qián mian yǒu rén!|Brake, there is someone ahead!
+司机 突然 刹车，我们 都 很 害怕。|sī jī tū rán shā chē, wǒ men dōu hěn hài pà.|The driver braked suddenly, and we were all scared.
+下山 的 时候 要 慢慢 刹车。|xià shān de shí hou yào màn màn shā chē.|Brake gently when going downhill.
+雨天 刹车 要 小心。|yǔ tiān shā chē yào xiǎo xīn.|Brake carefully on rainy days.
+我 很 紧张，手心 都 湿 了。|wǒ hěn jǐn zhāng, shǒu xīn dōu shī le.|I am so nervous that my palms are wet.
+她 的 手心 很 热。|tā de shǒu xīn hěn rè.|Her palm is hot.
+小鸟 在 我 的 手心 里。|xiǎo niǎo zài wǒ de shǒu xīn lǐ.|The little bird is in my palm.
+他 把 糖 放在 孩子 的 手心 里。|tā bǎ táng fàng zài hái zi de shǒu xīn lǐ.|He put a candy in the child's palm.
+面试 以前，我 的 手心 出汗 了。|miàn shì yǐ qián, wǒ de shǒu xīn chū hàn le.|Before the interview my palms were sweating.
+小狗 舔 我 的 手心。|xiǎo gǒu tiǎn wǒ de shǒu xīn.|The puppy licks my palm.
+她 在 手心 上 写 了 一个 字。|tā zài shǒu xīn shang xiě le yí ge zì.|She wrote a character on her palm.
+给 我 看看 你 的 手心。|gěi wǒ kàn kan nǐ de shǒu xīn.|Show me your palm.
+这 条 巷子 很 窄。|zhè tiáo xiàng zi hěn zhǎi.|This alley is narrow.
+门 太 窄，沙发 进 不 去。|mén tài zhǎi, shā fā jìn bu qù.|The door is too narrow for the sofa.
+这 张 床 有点儿 窄。|zhè zhāng chuáng yǒu diǎn ér zhǎi.|This bed is a little narrow.
+楼梯 又 窄 又 陡。|lóu tī yòu zhǎi yòu dǒu.|The stairs are narrow and steep.
+桥 很 窄，只有 一个 人 能 过。|qiáo hěn zhǎi, zhǐ yǒu yí ge rén néng guò.|The bridge is narrow, only one person can cross.
+窄 的 路 上 不能 停车。|zhǎi de lù shang bù néng tíng chē.|You cannot park on a narrow road.
+稻田 是 绿色 的。|dào tián shì lǜ sè de.|The rice fields are green.
+她 穿 了 一 件 绿色 的 雨衣。|tā chuān le yí jiàn lǜ sè de yǔ yī.|She is wearing a green raincoat.
+绿色 的 青蛙 在 叫。|lǜ sè de qīng wā zài jiào.|The green frog is croaking.
+森林 里 到处 都 是 绿色。|sēn lín lǐ dào chù dōu shì lǜ sè.|There is green everywhere in the forest.
+我 要 那个 绿色 的 气球。|wǒ yào nà ge lǜ sè de qì qiú.|I want that green balloon.
+绿色 的 门 是 入口。|lǜ sè de mén shì rù kǒu.|The green door is the entrance.
+这 座 寺庙 有 一千 年 了。|zhè zuò sì miào yǒu yì qiān nián le.|This temple is a thousand years old.
+去 寺庙 不能 穿 短裤。|qù sì miào bù néng chuān duǎn kù.|You cannot wear shorts in a temple.
+寺庙 里 要 安静。|sì miào lǐ yào ān jìng.|Be quiet in the temple.
+寺庙 的 院子 里 有 雕像。|sì miào de yuàn zi lǐ yǒu diāo xiàng.|There are statues in the yard of the temple.
+人们 在 寺庙 门口 放 鲜花。|rén men zài sì miào mén kǒu fàng xiān huā.|People put fresh flowers at the door of the temple.
+那 座 寺庙 在 火山 下面。|nà zuò sì miào zài huǒ shān xià miàn.|That temple is at the foot of the volcano.
+海边 的 寺庙 很 有名。|hǎi biān de sì miào hěn yǒu míng.|The temple by the sea is famous.
+风 吹 得 很 舒服。|fēng chuī de hěn shū fu.|The breeze feels good.
+风 把 我 的 帽子 吹 到 了 马路 上。|fēng bǎ wǒ de mào zi chuī dào le mǎ lù shang.|The wind blew my hat onto the road.
+他 在 吹 气球。|tā zài chuī qì qiú.|He is blowing up a balloon.
+汤 太 热，吹 一 吹。|tāng tài rè, chuī yi chuī.|The soup is too hot, blow on it.
+不要 对着 空调 吹。|bú yào duì zhe kōng tiáo chuī.|Do not sit right in front of the air conditioner.
+风 吹 着 稻田。|fēng chuī zhe dào tián.|The wind is blowing over the rice fields.
+她 吹 了 蜡烛，许愿 了。|tā chuī le là zhú, xǔ yuàn le.|She blew out the candles and made a wish.
+海 上 吹 来 凉快 的 风。|hǎi shang chuī lái liáng kuai de fēng.|A cool wind blows from the sea.
+前面 有 红绿灯。|qián mian yǒu hóng lǜ dēng.|There is a traffic light ahead.
+前面 那个 人 是 我 表哥。|qián mian nà ge rén shì wǒ biǎo gē.|The person ahead is my cousin.
+我 听见 了 喇叭 的 声音。|wǒ tīng jiàn le lǎ ba de shēng yīn.|I heard a horn.
+医院 附近 不能 按 喇叭。|yī yuàn fù jìn bù néng àn lǎ ba.|You must not honk near a hospital.
+这个 司机 一直 按 喇叭。|zhè ge sī jī yì zhí àn lǎ ba.|This driver keeps honking.
+他 按 喇叭，前面 的 车 不 动。|tā àn lǎ ba, qián mian de chē bú dòng.|He honked, but the car in front did not move.
+喇叭 太 大声 了！|lǎ ba tài dà shēng le!|The horn is too loud!
+晚上 请 不要 按 喇叭。|wǎn shang qǐng bú yào àn lǎ ba.|Please do not honk at night.
+山 上 的 小路 很 陡。|shān shang de xiǎo lù hěn dǒu.|The path up the mountain is steep.
+从 小路 走 比较 近。|cóng xiǎo lù zǒu bǐ jiào jìn.|It is shorter by the path.
+这 条 小路 在 地图 上 没有。|zhè tiáo xiǎo lù zài dì tú shang méi yǒu.|This path is not on the map.
+小路 上 都 是 泥。|xiǎo lù shang dōu shì ní.|The path is all mud.
+我们 走 小路 还是 大路？|wǒ men zǒu xiǎo lù hái shi dà lù?|Shall we take the path or the main road?
+森林 里 有 一 条 小路。|sēn lín lǐ yǒu yì tiáo xiǎo lù.|There is a path in the forest.
+小路 的 前面 就 是 湖。|xiǎo lù de qián mian jiù shì hú.|The lake is right at the end of the path.
+在 前面 拐弯。|zài qián mian guǎi wān.|Turn up ahead.
+拐弯 的 时候 要 慢。|guǎi wān de shí hou yào màn.|Slow down when you turn.
+到 了 红绿灯 再 拐弯。|dào le hóng lǜ dēng zài guǎi wān.|Turn when you get to the traffic light.
+这里 不能 拐弯。|zhè lǐ bù néng guǎi wān.|You cannot turn here.
+拐弯 以前 先 看看 后面。|guǎi wān yǐ qián xiān kàn kan hòu mian.|Look behind you before you turn.
+出租车 突然 拐弯 了。|chū zū chē tū rán guǎi wān le.|The taxi suddenly turned.
+拐弯 就 能 看见 寺庙。|guǎi wān jiù néng kàn jiàn sì miào.|Turn the corner and you will see the temple.
+往前 走，不要 拐弯。|wǎng qián zǒu, bú yào guǎi wān.|Go straight on, do not turn.
+我 喜欢 喝 椰子 里 的 水。|wǒ xǐ huan hē yē zi lǐ de shuǐ.|I like drinking the water of a coconut.
+他 爬 上 树 采 椰子。|tā pá shàng shù cǎi yē zi.|He climbed the tree to pick coconuts.
+这个 椰子 很 重。|zhè ge yē zi hěn zhòng.|This coconut is heavy.
+椰子 多少钱 一个？|yē zi duō shao qián yí ge?|How much is one coconut?
+海边 到处 都 是 椰子。|hǎi biān dào chù dōu shì yē zi.|There are coconuts everywhere by the sea.
+椰子 蛋糕 很 好吃。|yē zi dàn gāo hěn hǎo chī.|Coconut cake is delicious.
+小心，椰子 掉 下来 了！|xiǎo xīn, yē zi diào xià lai le!|Careful, a coconut is falling!
+奶奶 有 两 个 孙子。|nǎi nai yǒu liǎng ge sūn zi.|Grandma has two grandsons.
+爷爷 教 孙子 钓鱼。|yé ye jiāo sūn zi diào yú.|Grandpa teaches his grandson to fish.
+她 的 孙子 今年 五 岁。|tā de sūn zi jīn nián wǔ suì.|Her grandson is five this year.
+孙子 陪 爷爷 散步。|sūn zi péi yé ye sàn bù.|The grandson goes for a walk with his grandpa.
+老人 等 孙子 回家 吃饭。|lǎo rén děng sūn zi huí jiā chī fàn.|The old man waits for his grandson to come home to eat.
+孙子 长大 了，在 上海 工作。|sūn zi zhǎng dà le, zài shàng hǎi gōng zuò.|The grandson has grown up and works in Shanghai.
+奶奶 给 孙子 讲 故事。|nǎi nai gěi sūn zi jiǎng gù shi.|Grandma tells her grandson stories.
+这 是 我 孙子 的 照片。|zhè shì wǒ sūn zi de zhào piàn.|This is a photo of my grandson.
+他 摇头 说：“不行。”|tā yáo tóu shuō: bù xíng.|He shook his head and said, "No."
+她 没 说话，只是 摇头。|tā méi shuō huà, zhǐ shì yáo tóu.|She said nothing and only shook her head.
+我 问 他，他 摇头 了。|wǒ wèn tā, tā yáo tóu le.|I asked him, and he shook his head.
+孩子 摇头，不 想 吃 青菜。|hái zi yáo tóu, bù xiǎng chī qīng cài.|The child shook his head and did not want the greens.
+医生 看 了 看，摇头 说：“不要 喝 咖啡。”|yī shēng kàn le kàn, yáo tóu shuō: bú yào hē kā fēi.|The doctor had a look, shook her head and said, "No coffee."
+摇头 是“不”的 意思。|yáo tóu shì bù de yì si.|Shaking your head means "no".
+老板 摇头，不 想 便宜。|lǎo bǎn yáo tóu, bù xiǎng pián yi.|The seller shook his head and would not lower the price.
+他 一边 摇头 一边 笑。|tā yì biān yáo tóu yì biān xiào.|He shook his head and laughed.
+再见，一路平安！|zài jiàn, yí lù píng ān!|Goodbye, have a safe trip!
+妈妈 说：“一路平安！”|mā ma shuō: yí lù píng ān!|Mom said, "Have a safe trip!"
+祝 你 一路平安！|zhù nǐ yí lù píng ān!|I wish you a safe trip!
+一路平安，到 了 给 我 发 短信。|yí lù píng ān, dào le gěi wǒ fā duǎn xìn.|Have a safe trip, and text me when you arrive.
+司机，一路平安！|sī jī, yí lù píng ān!|Have a safe drive!
+朋友 在 机场 说：“一路平安！”|péng you zài jī chǎng shuō: yí lù píng ān!|At the airport my friend said, "Have a safe trip!"
+请 帮 我 写“一路平安”。|qǐng bāng wǒ xiě yí lù píng ān.|Please help me write "have a safe trip".
+祝 大家 一路平安！|zhù dà jiā yí lù píng ān!|A safe trip to everyone!
+公园 的 入口 在 哪儿？|gōng yuán de rù kǒu zài nǎ ér?|Where is the entrance to the park?
+我们 在 入口 见面。|wǒ men zài rù kǒu jiàn miàn.|Let us meet at the entrance.
+入口 有 一个 大 牌子。|rù kǒu yǒu yí ge dà pái zi.|There is a big sign at the entrance.
+入口 的 管理员 检查 门票。|rù kǒu de guǎn lǐ yuán jiǎn chá mén piào.|The keeper at the entrance checks the tickets.
+地铁站 的 入口 在 对面。|dì tiě zhàn de rù kǒu zài duì miàn.|The entrance to the subway station is across the street.
+请问，这 是 入口 吗？|qǐng wèn, zhè shì rù kǒu ma?|Excuse me, is this the entrance?
+入口 有 两 个 石头 雕像。|rù kǒu yǒu liǎng ge shí tou diāo xiàng.|There are two stone statues at the entrance.
+牌子 上 写着 什么？|pái zi shang xiě zhe shén me?|What does the sign say?
+那个 牌子 我 看不清楚。|nà ge pái zi wǒ kàn bu qīng chu.|I cannot see that sign clearly.
+牌子 上 有 猴子 的 图片。|pái zi shang yǒu hóu zi de tú piàn.|There is a picture of a monkey on the sign.
+请 看 牌子，这里 不能 拍照。|qǐng kàn pái zi, zhè lǐ bù néng pāi zhào.|Look at the sign, you cannot take photos here.
+蓝色 的 牌子 上 是 路 的 名字。|lán sè de pái zi shang shì lù de míng zi.|The blue sign has the name of the road.
+我 没 看见 牌子，走 错 了。|wǒ méi kàn jiàn pái zi, zǒu cuò le.|I did not see the sign and went the wrong way.
+门口 的 牌子 上 写着“关门”。|mén kǒu de pái zi shang xiě zhe guān mén.|The sign on the door says "closed".
+太阳 太 大，戴 帽子 吧。|tài yáng tài dà, dài mào zi ba.|The sun is strong, put on a hat.
+我 的 帽子 在 哪儿？|wǒ de mào zi zài nǎ ér?|Where is my hat?
+猴子 拿走 了 她 的 帽子。|hóu zi ná zǒu le tā de mào zi.|The monkey took her hat.
+这 顶 帽子 很 好看。|zhè dǐng mào zi hěn hǎo kàn.|This hat looks nice.
+爷爷 有 很多 帽子。|yé ye yǒu hěn duō mào zi.|Grandpa has many hats.
+在 房间 里 不用 戴 帽子。|zài fáng jiān lǐ bú yòng dài mào zi.|You do not need a hat indoors.
+冬天 要 戴 帽子 和 围巾。|dōng tiān yào dài mào zi hé wéi jīn.|Wear a hat and a scarf in winter.
+我 近视，要 戴 眼镜。|wǒ jìn shì, yào dài yǎn jìng.|I am nearsighted and have to wear glasses.
+她 从 十 岁 开始 近视。|tā cóng shí suì kāi shǐ jìn shì.|She has been nearsighted since she was ten.
+你 近视 吗？|nǐ jìn shì ma?|Are you nearsighted?
+太 近 看 手机 会 近视。|tài jìn kàn shǒu jī huì jìn shì.|Looking at your phone too close makes you nearsighted.
+我们 家 的 人 都 近视。|wǒ men jiā de rén dōu jìn shì.|Everyone in my family is nearsighted.
+我 不 近视，看得见 那个 牌子。|wǒ bú jìn shì, kàn de jiàn nà ge pái zi.|I am not nearsighted, I can see that sign.
+他 近视，没有 眼镜 看不见 黑板。|tā jìn shì, méi yǒu yǎn jìng kàn bu jiàn hēi bǎn.|He is nearsighted and cannot see the blackboard without glasses.
+很多 学生 都 近视。|hěn duō xué shēng dōu jìn shì.|Many students are nearsighted.
+今天 很 凉快，我们 出去 吧。|jīn tiān hěn liáng kuai, wǒ men chū qu ba.|It is pleasantly cool today, let us go out.
+山 上 比 山 下 凉快。|shān shang bǐ shān xià liáng kuai.|It is cooler on the mountain than below.
+下雨 以后 凉快 多 了。|xià yǔ yǐ hòu liáng kuai duō le.|It is much cooler after the rain.
+这 块 石头 很 重。|zhè kuài shí tou hěn zhòng.|This stone is heavy.
+我们 坐 在 石头 上 休息。|wǒ men zuò zài shí tou shang xiū xi.|We sat on a rock and rested.
+河边 有 很多 小 石头。|hé biān yǒu hěn duō xiǎo shí tou.|There are many little stones by the river.
+青蛙 坐 在 石头 上。|qīng wā zuò zài shí tou shang.|The frog is sitting on a stone.
+小心 脚 下面 的 石头。|xiǎo xīn jiǎo xià miàn de shí tou.|Watch out for the stones under your feet.
+这 座 桥 是 用 石头 做 的。|zhè zuò qiáo shì yòng shí tou zuò de.|This bridge is made of stone.
+这个 雕像 很 有名。|zhè ge diāo xiàng hěn yǒu míng.|This statue is famous.
+雕像 是 金色 的。|diāo xiàng shì jīn sè de.|The statue is golden.
+猴子 坐 在 雕像 上。|hóu zi zuò zài diāo xiàng shang.|A monkey is sitting on the statue.
+我 跟 雕像 拍 了 照片。|wǒ gēn diāo xiàng pāi le zhào piàn.|I took a photo with the statue.
+巨大 的 雕像 在 山顶。|jù dà de diāo xiàng zài shān dǐng.|There is a huge statue on the mountaintop.
+这个 雕像 好像 真 的 人。|zhè ge diāo xiàng hǎo xiàng zhēn de rén.|This statue looks like a real person.
+小狗 盯着 我 的 早餐。|xiǎo gǒu dīng zhe wǒ de zǎo cān.|The puppy is staring at my breakfast.
+你 为什么 盯着 我？|nǐ wèi shén me dīng zhe wǒ?|Why are you staring at me?
+猫 盯着 小鸟。|māo dīng zhe xiǎo niǎo.|The cat is staring at the bird.
+不要 一直 盯着 屏幕。|bú yào yì zhí dīng zhe píng mù.|Do not stare at the screen all the time.
+他 盯着 地图，还是 找不到 路。|tā dīng zhe dì tú, hái shi zhǎo bu dào lù.|He stared at the map and still could not find the way.
+壁虎 盯着 虫子。|bì hǔ dīng zhe chóng zi.|The gecko is staring at the insect.
+老师 盯着 他，他 不敢 说话。|lǎo shī dīng zhe tā, tā bù gǎn shuō huà.|The teacher stared at him, and he did not dare speak.
+猴子 盯着 游客 的 帽子。|hóu zi dīng zhe yóu kè de mào zi.|The monkey is staring at the tourist's hat.
+他 蹲 在 路口 等 朋友。|tā dūn zài lù kǒu děng péng you.|He is squatting at the crossroads waiting for a friend.
+请 蹲 下来。|qǐng dūn xià lai.|Please crouch down.
+我 蹲 了 太 久，腿 麻 了。|wǒ dūn le tài jiǔ, tuǐ má le.|I squatted too long, and my legs are numb.
+孩子 蹲 在 地上 看 虫子。|hái zi dūn zài dì shang kàn chóng zi.|The child is squatting on the ground looking at an insect.
+她 蹲 下来 摸 小狗。|tā dūn xià lai mō xiǎo gǒu.|She crouched down to stroke the puppy.
+青蛙 蹲 在 石头 上。|qīng wā dūn zài shí tou shang.|The frog is squatting on a stone.
+后面 的 人 站着，前面 的 人 蹲 着。|hòu mian de rén zhàn zhe, qián mian de rén dūn zhe.|The people at the back stand, and those in front squat.
+爷爷 蹲 着 给 草莓 浇水。|yé ye dūn zhe gěi cǎo méi jiāo shuǐ.|Grandpa is squatting and watering the strawberries.
+我 的 肩膀 很 疼。|wǒ de jiān bǎng hěn téng.|My shoulder hurts.
+小鸟 坐 在 他 的 肩膀 上。|xiǎo niǎo zuò zài tā de jiān bǎng shang.|The little bird is sitting on his shoulder.
+他 拍 了 拍 我 的 肩膀。|tā pāi le pāi wǒ de jiān bǎng.|He patted me on the shoulder.
+孩子 坐 在 爸爸 的 肩膀 上 看 表演。|hái zi zuò zài bà ba de jiān bǎng shang kàn biǎo yǎn.|The child watched the show sitting on Dad's shoulders.
+书包 太 重，肩膀 很 累。|shū bāo tài zhòng, jiān bǎng hěn lèi.|The schoolbag is heavy, and my shoulders are tired.
+放松 你 的 肩膀。|fàng sōng nǐ de jiān bǎng.|Relax your shoulders.
+她 的 头发 到 肩膀。|tā de tóu fa dào jiān bǎng.|Her hair comes down to her shoulders.
+瑜伽 对 肩膀 很 好。|yú jiā duì jiān bǎng hěn hǎo.|Yoga is good for the shoulders.
+猴子 抢走 了 我 的 帽子。|hóu zi qiǎng zǒu le wǒ de mào zi.|The monkey snatched my hat.
+小狗 抢走 了 我 的 袜子。|xiǎo gǒu qiǎng zǒu le wǒ de wà zi.|The puppy snatched my socks.
+别 抢走 弟弟 的 玩具！|bié qiǎng zǒu dì di de wán jù!|Do not take your little brother's toy away!
+它 抢走 香蕉 就 跑 了。|tā qiǎng zǒu xiāng jiāo jiù pǎo le.|It snatched the banana and ran.
+他 抢走 了 我 的 手机！|tā qiǎng zǒu le wǒ de shǒu jī!|He snatched my phone!
+小鸟 抢走 了 孩子 的 面包。|xiǎo niǎo qiǎng zǒu le hái zi de miàn bāo.|A bird snatched the child's bread.
+小心，猴子 会 抢走 你 的 东西。|xiǎo xīn, hóu zi huì qiǎng zǒu nǐ de dōng xi.|Careful, the monkeys will snatch your things.
+谁 抢走 了 最后 一个 粽子？|shéi qiǎng zǒu le zuì hòu yí ge zòng zi?|Who grabbed the last rice dumpling?
+他 大声 喊 我 的 名字。|tā dà shēng hǎn wǒ de míng zi.|He shouted my name.
+别 喊，孩子 在 睡觉。|bié hǎn, hái zi zài shuì jiào.|Do not shout, the child is sleeping.
+摊主 喊：“便宜 了，便宜 了！”|tān zhǔ hǎn: pián yi le, pián yi le!|The stall owner shouted, "Cheap, cheap!"
+有人 在 喊 救命！|yǒu rén zài hǎn jiù mìng!|Somebody is shouting for help!
+她 高兴 得 喊 了 起来。|tā gāo xìng de hǎn le qǐ lai.|She shouted for joy.
+你 喊 什么？我 听见 了。|nǐ hǎn shén me? wǒ tīng jiàn le.|Why are you shouting? I heard you.
+妈妈 喊 我们 吃饭。|mā ma hǎn wǒ men chī fàn.|Mom is calling us to eat.
+小猫 会 爬 树。|xiǎo māo huì pá shù.|The kitten can climb trees.
+我 爬 不 动 了，休息 吧。|wǒ pá bu dòng le, xiū xi ba.|I cannot climb any further, let us rest.
+我们 爬 到 山顶 看 日出。|wǒ men pá dào shān dǐng kàn rì chū.|We climbed to the top to see the sunrise.
+游客 在 入口 排队。|yóu kè zài rù kǒu pái duì.|The tourists are queuing at the entrance.
+夏天 游客 特别 多。|xià tiān yóu kè tè bié duō.|There are especially many tourists in summer.
+导游 带着 二十 个 游客。|dǎo yóu dài zhe èr shí ge yóu kè.|The guide is leading twenty tourists.
+我 不 是 游客，我 住 在 这儿。|wǒ bú shì yóu kè, wǒ zhù zài zhè ér.|I am not a tourist, I live here.
+游客 都 喜欢 买 纪念品。|yóu kè dōu xǐ huan mǎi jì niàn pǐn.|All tourists like buying souvenirs.
+一 位 游客 掉 了 钱包。|yí wèi yóu kè diào le qián bāo.|A tourist dropped a wallet.
+本地人 比 游客 少。|běn dì rén bǐ yóu kè shǎo.|There are fewer locals than tourists.
+管理员 不 让 我们 进去。|guǎn lǐ yuán bú ràng wǒ men jìn qù.|The keeper would not let us in.
+图书馆 的 管理员 很 热情。|tú shū guǎn de guǎn lǐ yuán hěn rè qíng.|The librarian is friendly.
+管理员 晚上 九 点 关门。|guǎn lǐ yuán wǎn shang jiǔ diǎn guān mén.|The keeper closes the gate at nine in the evening.
+他 是 森林 公园 的 管理员。|tā shì sēn lín gōng yuán de guǎn lǐ yuán.|He is a keeper at the forest park.
+请 问 管理员。|qǐng wèn guǎn lǐ yuán.|Please ask the keeper.
+管理员 每天 给 猴子 香蕉。|guǎn lǐ yuán měi tiān gěi hóu zi xiāng jiāo.|The keeper gives the monkeys bananas every day.
+管理员 找到 了 我 的 口袋 书。|guǎn lǐ yuán zhǎo dào le wǒ de kǒu dai shū.|The keeper found my pocket book.
+我 的 口袋 里 有 糖。|wǒ de kǒu dai lǐ yǒu táng.|There is candy in my pocket.
+手机 在 口袋 里。|shǒu jī zài kǒu dai lǐ.|The phone is in my pocket.
+他 从 口袋 里 拿出 钥匙。|tā cóng kǒu dai lǐ ná chū yào shi.|He took the keys out of his pocket.
+这 条 裤子 没有 口袋。|zhè tiáo kù zi méi yǒu kǒu dai.|These trousers have no pockets.
+衬衫 的 口袋 太 小 了。|chèn shān de kǒu dai tài xiǎo le.|The shirt pocket is too small.
+孩子 的 口袋 里 都 是 石头。|hái zi de kǒu dai lǐ dōu shì shí tou.|The child's pocket is full of stones.
+我 忘 了 口袋 里 有 钱。|wǒ wàng le kǒu dai lǐ yǒu qián.|I forgot that I had money in my pocket.
+我 买 了 五 根 香蕉。|wǒ mǎi le wǔ gēn xiāng jiāo.|I bought five bananas.
+给 小狗 一 根 骨头 吧。|gěi xiǎo gǒu yì gēn gǔ tou ba.|Give the puppy a bone.
+这 根 蜡烛 很 长。|zhè gēn là zhú hěn cháng.|This candle is long.
+桌子 上 有 一 根 黄瓜。|zhuō zi shang yǒu yì gēn huáng guā.|There is a cucumber on the table.
+时间 不够 了，快 走！|shí jiān bú gòu le, kuài zǒu!|There is not enough time, hurry!
+这些 钱 不够。|zhè xiē qián bú gòu.|This money is not enough.
+一 碗 不够，再 来 一 碗。|yì wǎn bú gòu, zài lái yì wǎn.|One bowl is not enough, another one, please.
+我 睡 得 不够，很 困。|wǒ shuì de bú gòu, hěn kùn.|I did not sleep enough and am sleepy.
+椅子 不够，我 坐 在 地上。|yǐ zi bú gòu, wǒ zuò zài dì shang.|There are not enough chairs, I will sit on the floor.
+两 根 香蕉 不够 吗？|liǎng gēn xiāng jiāo bú gòu ma?|Are two bananas not enough?
+五 个 粽子 不够 吃。|wǔ ge zòng zi bú gòu chī.|Five rice dumplings are not enough.
+房间 不够 亮。|fáng jiān bú gòu liàng.|The room is not bright enough.
+你 的 手 太 脏 了，去 洗 一下。|nǐ de shǒu tài zāng le, qù xǐ yí xià.|Your hands are too dirty, go and wash them.
+这 双 鞋 很 脏。|zhè shuāng xié hěn zāng.|These shoes are dirty.
+眼镜 脏 了，我 看不清楚。|yǎn jìng zāng le, wǒ kàn bu qīng chu.|My glasses are dirty, and I cannot see clearly.
+地板 不 脏，可以 坐。|dì bǎn bù zāng, kě yǐ zuò.|The floor is not dirty, you can sit on it.
+摊主 大声 喊：“新鲜 的 玉米！”|tān zhǔ dà shēng hǎn: xīn xiān de yù mǐ!|The stall owner shouted, "Fresh corn!"
+这 座 火山 有 多 高？|zhè zuò huǒ shān yǒu duō gāo?|How high is this volcano?
+火山 上 没有 树。|huǒ shān shang méi yǒu shù.|There are no trees on the volcano.
+爬 火山 要 穿 好 鞋。|pá huǒ shān yào chuān hǎo xié.|You need good shoes to climb a volcano.
+火山 的 石头 是 黑色 的。|huǒ shān de shí tou shì hēi sè de.|The rocks of the volcano are black.
+从 酒店 可以 看见 火山。|cóng jiǔ diàn kě yǐ kàn jiàn huǒ shān.|You can see the volcano from the hotel.
+火山 附近 有 热水。|huǒ shān fù jìn yǒu rè shuǐ.|There is hot water near the volcano.
+海边 的 日出 真 美。|hǎi biān de rì chū zhēn měi.|The sunrise by the sea is so beautiful.
+我 从来 没 看 过 日出。|wǒ cóng lái méi kàn guo rì chū.|I have never seen a sunrise.
+看 日出 要 早起。|kàn rì chū yào zǎo qǐ.|You have to get up early to see the sunrise.
+日出 是 五 点 四十 分。|rì chū shì wǔ diǎn sì shí fēn.|Sunrise is at five forty.
+他们 在 山顶 等 日出。|tā men zài shān dǐng děng rì chū.|They are waiting for the sunrise on the mountaintop.
+她 拍 了 很多 日出 的 照片。|tā pāi le hěn duō rì chū de zhào piàn.|She took many photos of the sunrise.
+司机 说 前面 堵车。|sī jī shuō qián mian dǔ chē.|The driver says there is a traffic jam ahead.
+司机 在 酒店 门口 等 我们。|sī jī zài jiǔ diàn mén kǒu děng wǒ men.|The driver is waiting for us at the hotel door.
+我 爸爸 是 司机。|wǒ bà ba shì sī jī.|My dad is a driver.
+山脚 有 一 家 咖啡店。|shān jiǎo yǒu yì jiā kā fēi diàn.|There is a coffee shop at the foot of the mountain.
+我们 在 山脚 见面。|wǒ men zài shān jiǎo jiàn miàn.|Let us meet at the foot of the mountain.
+从 山脚 到 山顶 要 三 个 小时。|cóng shān jiǎo dào shān dǐng yào sān ge xiǎo shí.|It takes three hours from the foot to the top.
+山脚 很 热，山顶 很 冷。|shān jiǎo hěn rè, shān dǐng hěn lěng.|It is hot at the foot and cold at the top.
+车 停 在 山脚。|chē tíng zài shān jiǎo.|The car is parked at the foot of the mountain.
+山脚 的 村子 很 小。|shān jiǎo de cūn zi hěn xiǎo.|The village at the foot of the mountain is small.
+缆车 从 山脚 出发。|lǎn chē cóng shān jiǎo chū fā.|The cable car leaves from the foot of the mountain.
+他们 住 在 火山 的 山脚。|tā men zhù zài huǒ shān de shān jiǎo.|They live at the foot of the volcano.
+我 忘 了 带 手电筒。|wǒ wàng le dài shǒu diàn tǒng.|I forgot to bring a flashlight.
+手机 也 可以 当 手电筒。|shǒu jī yě kě yǐ dāng shǒu diàn tǒng.|A phone can also serve as a flashlight.
+手电筒 在 我 的 口袋 里。|shǒu diàn tǒng zài wǒ de kǒu dai lǐ.|The flashlight is in my pocket.
+路 很 暗，打开 手电筒 吧。|lù hěn àn, dǎ kāi shǒu diàn tǒng ba.|The road is dark, turn on the flashlight.
+导游 有 五 个 手电筒。|dǎo yóu yǒu wǔ ge shǒu diàn tǒng.|The guide has five flashlights.
+手电筒 没 电 了。|shǒu diàn tǒng méi diàn le.|The flashlight has run out of battery.
+这个 手电筒 很 亮。|zhè ge shǒu diàn tǒng hěn liàng.|This flashlight is bright.
+山顶 的 风 很 大。|shān dǐng de fēng hěn dà.|It is windy on the mountaintop.
+坐 缆车 可以 到 山顶。|zuò lǎn chē kě yǐ dào shān dǐng.|You can get to the top by cable car.
+山顶 上 都 是 雾。|shān dǐng shang dōu shì wù.|The mountaintop is covered in fog.
+我们 在 山顶 吃 午饭。|wǒ men zài shān dǐng chī wǔ fàn.|We had lunch on the mountaintop.
+这 条 路 太 陡 了。|zhè tiáo lù tài dǒu le.|This road is too steep.
+很 陡 的 山 不 好 爬。|hěn dǒu de shān bù hǎo pá.|Steep mountains are hard to climb.
+路 很 陡，摩托车 上 不 去。|lù hěn dǒu, mó tuō chē shàng bu qù.|The road is so steep that the motorbike cannot get up.
+陡 的 地方 要 慢慢 走。|dǒu de dì fang yào màn màn zǒu.|Walk slowly where it is steep.
+山 不 高，可是 很 陡。|shān bù gāo, kě shì hěn dǒu.|The mountain is not high, but it is steep.
+这个 楼梯 陡 不 陡？|zhè ge lóu tī dǒu bu dǒu?|Are these stairs steep?
+他 跑 得 很 快，喘 得 很 厉害。|tā pǎo de hěn kuài, chuǎn de hěn lì hai.|He ran fast and is panting hard.
+小狗 跑 完，一直 在 喘。|xiǎo gǒu pǎo wán, yì zhí zài chuǎn.|The puppy kept panting after its run.
+爬 到 五 楼，我 就 喘 了。|pá dào wǔ lóu, wǒ jiù chuǎn le.|I was out of breath by the fifth floor.
+她 喘 得 说 不 出 话。|tā chuǎn de shuō bu chū huà.|She was panting too hard to speak.
+路 太 陡，大家 都 在 喘。|lù tài dǒu, dà jiā dōu zài chuǎn.|The road was so steep that everyone was panting.
+爷爷 一边 喘 一边 笑。|yé ye yì biān chuǎn yì biān xiào.|Grandpa was panting and laughing.
+你 为什么 喘？你 跑 了 吗？|nǐ wèi shén me chuǎn? nǐ pǎo le ma?|Why are you panting? Did you run?
+我 运动 太 少，走 快 一点 就 喘。|wǒ yùn dòng tài shǎo, zǒu kuài yì diǎn jiù chuǎn.|I exercise too little and pant when I walk fast.
+城市 的 灯光 很 漂亮。|chéng shì de dēng guāng hěn piào liang.|The lights of the city are beautiful.
+房间 的 灯光 有点儿 暗。|fáng jiān de dēng guāng yǒu diǎn ér àn.|The light in the room is a little dim.
+远处 有 灯光。|yuǎn chù yǒu dēng guāng.|There are lights in the distance.
+江 上 的 灯光 好像 星星。|jiāng shang de dēng guāng hǎo xiàng xīng xing.|The lights on the river are like stars.
+灯光 太 亮，看不见 银河。|dēng guāng tài liàng, kàn bu jiàn yín hé.|The lights are too bright to see the Milky Way.
+关灯 以后，没有 灯光 了。|guān dēng yǐ hòu, méi yǒu dēng guāng le.|After the light was turned off, it was dark.
+大桥 的 灯光 变成 了 紫色。|dà qiáo de dēng guāng biàn chéng le zǐ sè.|The lights of the bridge turned purple.
+中国 人 喜欢 龙。|zhōng guó rén xǐ huan lóng.|Chinese people like dragons.
+这 条 龙 是 用 纸 做 的。|zhè tiáo lóng shì yòng zhǐ zuò de.|This dragon is made of paper.
+桥 看起来 像 龙。|qiáo kàn qǐ lai xiàng lóng.|The bridge looks like a dragon.
+衣服 上 有 一 条 金色 的 龙。|yī fu shang yǒu yì tiáo jīn sè de lóng.|There is a golden dragon on the clothes.
+孩子 问：“真 的 有 龙 吗？”|hái zi wèn: zhēn de yǒu lóng ma?|The child asked, "Are dragons real?"
+那 条 龙 会 喷火。|nà tiáo lóng huì pēn huǒ.|That dragon can breathe fire.
+龙 张开 了 嘴。|lóng zhāng kāi le zuǐ.|The dragon opened its mouth.
+外面 冷，穿 外套 吧。|wài mian lěng, chuān wài tào ba.|It is cold outside, put on a coat.
+我 的 外套 湿 了。|wǒ de wài tào shī le.|My coat is wet.
+这 件 外套 太 大 了。|zhè jiàn wài tào tài dà le.|This coat is too big.
+山顶 很 冷，要 带 外套。|shān dǐng hěn lěng, yào dài wài tào.|It is cold at the top, bring a jacket.
+她 把 外套 给 了 我。|tā bǎ wài tào gěi le wǒ.|She gave me her coat.
+外套 在 椅子 上。|wài tào zài yǐ zi shang.|The coat is on the chair.
+你 的 外套 真 好看！|nǐ de wài tào zhēn hǎo kàn!|Your coat looks great!
+我 冷 得 发抖。|wǒ lěng de fā dǒu.|I am shivering with cold.
+小狗 怕 打雷，一直 发抖。|xiǎo gǒu pà dǎ léi, yì zhí fā dǒu.|The puppy is afraid of thunder and keeps trembling.
+她 的 手 在 发抖。|tā de shǒu zài fā dǒu.|Her hands are trembling.
+他 紧张 得 发抖。|tā jǐn zhāng de fā dǒu.|He is trembling with nerves.
+你 在 发抖，穿 上 外套 吧。|nǐ zài fā dǒu, chuān shang wài tào ba.|You are shivering, put on a coat.
+小鸟 湿 了，在 发抖。|xiǎo niǎo shī le, zài fā dǒu.|The little bird is wet and shivering.
+我 发抖 不 是 因为 冷，是 因为 怕。|wǒ fā dǒu bú shì yīn wèi lěng, shì yīn wèi pà.|I am trembling not from cold but from fear.
+喝 了 热茶，我 不 发抖 了。|hē le rè chá, wǒ bù fā dǒu le.|After the hot tea I stopped shivering.
+她 喜欢 紫色 的 花。|tā xǐ huan zǐ sè de huā.|She likes purple flowers.
+天空 是 紫色 的。|tiān kōng shì zǐ sè de.|The sky is purple.
+紫色 的 袜子 是 谁 的？|zǐ sè de wà zi shì shéi de?|Whose are the purple socks?
+这 件 紫色 的 羽绒服 很 贵。|zhè jiàn zǐ sè de yǔ róng fú hěn guì.|This purple down jacket is expensive.
+红色 和 蓝色 可以 变成 紫色。|hóng sè hé lán sè kě yǐ biàn chéng zǐ sè.|Red and blue make purple.
+太阳 变成 了 橙色。|tài yáng biàn chéng le chéng sè.|The sun turned orange.
+橙色 的 雨衣 很 好看。|chéng sè de yǔ yī hěn hǎo kàn.|The orange raincoat looks nice.
+我 买 了 橙色 的 头盔。|wǒ mǎi le chéng sè de tóu kuī.|I bought an orange helmet.
+那 只 橙色 的 猫 很 胖。|nà zhī chéng sè de māo hěn pàng.|That orange cat is fat.
+橙色 的 灯光 很 舒服。|chéng sè de dēng guāng hěn shū fu.|The orange light is pleasant.
+橘子 是 橙色 的。|jú zi shì chéng sè de.|Tangerines are orange.
+她 不 喜欢 橙色 的 裤子。|tā bù xǐ huan chéng sè de kù zi.|She does not like orange trousers.
+橙色 的 门票 是 今天 的。|chéng sè de mén piào shì jīn tiān de.|The orange tickets are for today.
+远处 有 一 座 山。|yuǎn chù yǒu yí zuò shān.|There is a mountain in the distance.
+我 近视，看不见 远处 的 东西。|wǒ jìn shì, kàn bu jiàn yuǎn chù de dōng xi.|I am nearsighted and cannot see things far away.
+远处 有 人 在 唱歌。|yuǎn chù yǒu rén zài chàng gē.|Someone is singing in the distance.
+从 远处 看，桥 很 小。|cóng yuǎn chù kàn, qiáo hěn xiǎo.|From a distance the bridge is small.
+远处 的 村子 很 安静。|yuǎn chù de cūn zi hěn ān jìng.|The village in the distance is quiet.
+她 站 在 远处 等 我。|tā zhàn zài yuǎn chù děng wǒ.|She stood in the distance waiting for me.
+远处 有 鼓声。|yuǎn chù yǒu gǔ shēng.|There are drums in the distance.
+湖 里 有 很多 鱼。|hú lǐ yǒu hěn duō yú.|There are many fish in the lake.
+我们 坐 在 湖 旁边。|wǒ men zuò zài hú páng biān.|We are sitting by the lake.
+湖 的 水 很 干净。|hú de shuǐ hěn gān jìng.|The water of the lake is clean.
+冬天 可以 在 湖 上 滑冰。|dōng tiān kě yǐ zài hú shang huá bīng.|In winter you can skate on the lake.
+山顶 有 一个 小 湖。|shān dǐng yǒu yí ge xiǎo hú.|There is a small lake on the mountaintop.
+汤 的 热气 很 香。|tāng de rè qì hěn xiāng.|The steam of the soup smells good.
+火山 里 有 热气。|huǒ shān lǐ yǒu rè qì.|There is steam inside the volcano.
+咖啡 的 热气 上来 了。|kā fēi de rè qì shàng lái le.|Steam is rising from the coffee.
+小心 热气，锅 很 热！|xiǎo xīn rè qì, guō hěn rè!|Careful, there is steam, the pot is hot!
+洗澡 以后，镜子 上 都 是 热气。|xǐ zǎo yǐ hòu, jìng zi shang dōu shì rè qì.|After a shower the mirror is covered in steam.
+打开 锅，热气 出来 了。|dǎ kāi guō, rè qì chū lai le.|I opened the pot, and steam came out.
+热气 让 房间 很 暖和。|rè qì ràng fáng jiān hěn nuǎn huo.|The steam makes the room warm.
+粥 还有 热气，等 一下 再 吃。|zhōu hái yǒu rè qì, děng yí xià zài chī.|The porridge is still steaming, wait before you eat it.
+我 讨厌 早起。|wǒ tǎo yàn zǎo qǐ.|I hate getting up early.
+她 讨厌 洗碗。|tā tǎo yàn xǐ wǎn.|She hates washing the dishes.
+我 讨厌 下雨 天。|wǒ tǎo yàn xià yǔ tiān.|I hate rainy days.
+你 为什么 讨厌 他？|nǐ wèi shén me tǎo yàn tā?|Why do you hate him?
+猫 讨厌 洗澡。|māo tǎo yàn xǐ zǎo.|Cats hate baths.
+我 讨厌 大蒜 的 味道。|wǒ tǎo yàn dà suàn de wèi dào.|I hate the smell of garlic.
+孩子 都 讨厌 吃 药。|hái zi dōu tǎo yàn chī yào.|All children hate taking medicine.
+高峰期 真 讨厌！|gāo fēng qī zhēn tǎo yàn!|Rush hour is so annoying!
+这 本 书 值得 看。|zhè běn shū zhí dé kàn.|This book is worth reading.
+这个 地方 值得 去。|zhè ge dì fang zhí dé qù.|This place is worth visiting.
+排队 两 个 小时，值得 吗？|pái duì liǎng ge xiǎo shí, zhí dé ma?|Two hours in the queue, is it worth it?
+外套 很 贵，可是 值得。|wài tào hěn guì, kě shì zhí dé.|The coat is expensive, but worth it.
+早起 看 日出 很 值得。|zǎo qǐ kàn rì chū hěn zhí dé.|It is worth getting up early for the sunrise.
+这样 的 朋友 值得 相信。|zhè yàng de péng you zhí dé xiāng xìn.|A friend like that deserves your trust.
+门票 不 便宜，但是 值得。|mén piào bù pián yi, dàn shì zhí dé.|The ticket is not cheap, but it is worth it.
+这个 电影 不 值得 看。|zhè ge diàn yǐng bù zhí dé kàn.|This movie is not worth watching.
+我 想 住 在 小木屋 里。|wǒ xiǎng zhù zài xiǎo mù wū lǐ.|I want to live in a wooden cabin.
+小木屋 在 森林 里。|xiǎo mù wū zài sēn lín lǐ.|The cabin is in the forest.
+小木屋 里 有 蜡烛，没有 灯。|xiǎo mù wū lǐ yǒu là zhú, méi yǒu dēng.|There are candles in the cabin and no lamps.
+小木屋 的 墙 上 有 壁虎。|xiǎo mù wū de qiáng shang yǒu bì hǔ.|There is a gecko on the wall of the cabin.
+我们 租 了 一个 小木屋。|wǒ men zū le yí ge xiǎo mù wū.|We rented a wooden cabin.
+小木屋 旁边 有 湖。|xiǎo mù wū páng biān yǒu hú.|There is a lake next to the cabin.
+小木屋 很 小，但是 很 舒服。|xiǎo mù wū hěn xiǎo, dàn shì hěn shū fu.|The cabin is small but comfortable.
+爷爷 自己 做 了 一个 小木屋。|yé ye zì jǐ zuò le yí ge xiǎo mù wū.|Grandpa built a wooden cabin himself.
+稻田 里 有 青蛙。|dào tián lǐ yǒu qīng wā.|There are frogs in the rice fields.
+水牛 在 稻田 里 干活。|shuǐ niú zài dào tián lǐ gàn huó.|The water buffalo is working in the rice field.
+从 窗户 能 看见 稻田。|cóng chuāng hu néng kàn jiàn dào tián.|You can see the rice fields from the window.
+农民 在 稻田 里 很 忙。|nóng mín zài dào tián lǐ hěn máng.|The farmers are busy in the rice fields.
+稻田 的 中间 有 一 条 小路。|dào tián de zhōng jiān yǒu yì tiáo xiǎo lù.|There is a path in the middle of the rice field.
+下雨 以后，稻田 很 漂亮。|xià yǔ yǐ hòu, dào tián hěn piào liang.|The rice fields are beautiful after the rain.
+桌子 在 房间 中间。|zhuō zi zài fáng jiān zhōng jiān.|The table is in the middle of the room.
+我 坐 在 他们 两 个 中间。|wǒ zuò zài tā men liǎng ge zhōng jiān.|I am sitting between the two of them.
+湖 中间 有 一个 小 岛。|hú zhōng jiān yǒu yí ge xiǎo dǎo.|There is a small island in the middle of the lake.
+不要 站 在 马路 中间！|bú yào zhàn zài mǎ lù zhōng jiān!|Do not stand in the middle of the road!
+照片 中间 的 人 是 我 奶奶。|zhào piàn zhōng jiān de rén shì wǒ nǎi nai.|The person in the middle of the photo is my grandma.
+院子 中间 有 一 棵 树。|yuàn zi zhōng jiān yǒu yì kē shù.|There is a tree in the middle of the yard.
+请 站 在 垫子 中间。|qǐng zhàn zài diàn zi zhōng jiān.|Please stand in the middle of the mat.
+这里 没有 网络。|zhè lǐ méi yǒu wǎng luò.|There is no internet here.
+酒店 的 网络 很 慢。|jiǔ diàn de wǎng luò hěn màn.|The internet at the hotel is slow.
+网络 坏 了，不能 上网。|wǎng luò huài le, bù néng shàng wǎng.|The network is down, I cannot go online.
+没有 网络，我 看 不 了 视频。|méi yǒu wǎng luò, wǒ kàn bu liǎo shì pín.|I cannot watch videos without the internet.
+飞机 上 有 网络 吗？|fēi jī shang yǒu wǎng luò ma?|Is there internet on the plane?
+咖啡店 的 网络 是 免费 的。|kā fēi diàn de wǎng luò shì miǎn fèi de.|The internet at the coffee shop is free.
+网络 不 好，视频 停 了。|wǎng luò bù hǎo, shì pín tíng le.|The connection is bad, and the video stopped.
+乡下 也 有 网络。|xiāng xià yě yǒu wǎng luò.|There is internet in the countryside too.
+他们 是 夫妻。|tā men shì fū qī.|They are husband and wife.
+这 对 夫妻 开 了 一 家 早餐 店。|zhè duì fū qī kāi le yì jiā zǎo cān diàn.|This couple opened a breakfast shop.
+夫妻 两 个 人 都 是 设计师。|fū qī liǎng ge rén dōu shì shè jì shī.|Both husband and wife are designers.
+楼上 住着 一 对 年轻 夫妻。|lóu shàng zhù zhe yí duì nián qīng fū qī.|A young couple lives upstairs.
+那 对 夫妻 每天 去 遛狗。|nà duì fū qī měi tiān qù liù gǒu.|That couple walks the dog every day.
+老 夫妻 坐 在 湖边。|lǎo fū qī zuò zài hú biān.|The old couple is sitting by the lake.
+夫妻 一起 做饭，很 幸福。|fū qī yì qǐ zuò fàn, hěn xìng fú.|The couple cooks together and is happy.
+这 对 夫妻 没有 孩子。|zhè duì fū qī méi yǒu hái zi.|This couple has no children.
+我 睡不着，在 数 星星。|wǒ shuì bu zháo, zài shǔ xīng xing.|I cannot sleep and am counting the stars.
+喝 了 黑咖啡，我 睡不着。|hē le hēi kā fēi, wǒ shuì bu zháo.|I cannot sleep after black coffee.
+睡不着 的 时候，我 听 音乐。|shuì bu zháo de shí hou, wǒ tīng yīn yuè.|When I cannot sleep, I listen to music.
+外面 在 刮风，我 睡不着。|wài mian zài guā fēng, wǒ shuì bu zháo.|The wind is blowing outside, and I cannot sleep.
+这 辆 汽车 是 红色 的。|zhè liàng qì chē shì hóng sè de.|This car is red.
+汽车 停 在 马路 旁边。|qì chē tíng zài mǎ lù páng biān.|The car is parked by the road.
+城市 里 汽车 太 多。|chéng shì lǐ qì chē tài duō.|There are too many cars in the city.
+我 爸爸 会 修 汽车。|wǒ bà ba huì xiū qì chē.|My dad can repair cars.
+汽车 比 摩托车 贵。|qì chē bǐ mó tuō chē guì.|Cars are more expensive than motorbikes.
+这 条 巷子 汽车 进 不 去。|zhè tiáo xiàng zi qì chē jìn bu qù.|Cars cannot get into this alley.
+汽车 的 喇叭 响 了。|qì chē de lǎ ba xiǎng le.|The car horn sounded.
+孩子 有 一个 玩具 汽车。|hái zi yǒu yí ge wán jù qì chē.|The child has a toy car.
+湖 里 有 几百 只 青蛙。|hú lǐ yǒu jǐ bǎi zhī qīng wā.|There are hundreds of frogs in the lake.
+青蛙 吃 虫子。|qīng wā chī chóng zi.|Frogs eat insects.
+雨 停 了，青蛙 开始 叫。|yǔ tíng le, qīng wā kāi shǐ jiào.|The rain stopped, and the frogs began to croak.
+壁虎 喜欢 吃 虫子。|bì hǔ xǐ huan chī chóng zi.|Geckos like eating insects.
+别 怕，壁虎 不 咬 人。|bié pà, bì hǔ bù yǎo rén.|Do not be afraid, geckos do not bite.
+房间 里 有 一 只 壁虎！|fáng jiān lǐ yǒu yì zhī bì hǔ!|There is a gecko in the room!
+壁虎 在 灯 旁边 等 虫子。|bì hǔ zài dēng páng biān děng chóng zi.|The gecko waits for insects by the lamp.
+爸爸 在 院子 里 干活。|bà ba zài yuàn zi lǐ gàn huó.|Dad is working in the yard.
+干活 以后 要 休息。|gàn huó yǐ hòu yào xiū xi.|Rest after the work.
+夫妻 两 个 人 一起 干活。|fū qī liǎng ge rén yì qǐ gàn huó.|Husband and wife work together.
+他 早上 五 点 就 开始 干活。|tā zǎo shang wǔ diǎn jiù kāi shǐ gàn huó.|He starts work at five in the morning.
+我 不 会 干活，可是 我 可以 学。|wǒ bú huì gàn huó, kě shì wǒ kě yǐ xué.|I do not know how to do this work, but I can learn.
+干活 的 时候 要 戴 手套。|gàn huó de shí hou yào dài shǒu tào.|Wear gloves when you work.
+农民 每天 在 田 里 干活。|nóng mín měi tiān zài tián lǐ gàn huó.|The farmers work in the fields every day.
+请 数 一下，一共 几 个？|qǐng shǔ yí xià, yí gòng jǐ ge?|Please count them, how many are there?
+孩子 会 数 到 一百。|hái zi huì shǔ dào yì bǎi.|The child can count to a hundred.
+她 数 了 数 口袋 里 的 钱。|tā shǔ le shǔ kǒu dai lǐ de qián.|She counted the money in her pocket.
+我 数 错 了，再 数 一 遍。|wǒ shǔ cuò le, zài shǔ yí biàn.|I counted wrong, let me count again.
+老师 在 数 学生。|lǎo shī zài shǔ xué shēng.|The teacher is counting the students.
+他 数 钞票 很 快。|tā shǔ chāo piào hěn kuài.|He counts banknotes fast.
+摊主 数 了 三 遍 钱。|tān zhǔ shǔ le sān biàn qián.|The stall owner counted the money three times.
+我 躺 在 吊床 上 看 海。|wǒ tǎng zài diào chuáng shang kàn hǎi.|I am lying in the hammock looking at the sea.
+两 棵 树 中间 有 一个 吊床。|liǎng kē shù zhōng jiān yǒu yí ge diào chuáng.|There is a hammock between the two trees.
+吊床 比 沙发 舒服。|diào chuáng bǐ shā fā shū fu.|A hammock is more comfortable than a sofa.
+小猫 在 吊床 里 睡觉。|xiǎo māo zài diào chuáng lǐ shuì jiào.|The kitten is sleeping in the hammock.
+吊床 坏 了，他 掉 下来 了。|diào chuáng huài le, tā diào xià lai le.|The hammock broke, and he fell out.
+我 想 买 一个 吊床。|wǒ xiǎng mǎi yí ge diào chuáng.|I want to buy a hammock.
+吊床 一直 在 摇。|diào chuáng yì zhí zài yáo.|The hammock keeps swinging.
+下午 我们 都 在 吊床 上 休息。|xià wǔ wǒ men dōu zài diào chuáng shang xiū xi.|In the afternoon we all rest in hammocks.
+早上 的 空气 真 新鲜。|zǎo shang de kōng qì zhēn xīn xiān.|The morning air is so fresh.
+打开 窗户，让 空气 进来。|dǎ kāi chuāng hu, ràng kōng qì jìn lai.|Open the window and let the air in.
+空气 里 有 大海 的 味道。|kōng qì lǐ yǒu dà hǎi de wèi dào.|There is a smell of the sea in the air.
+高峰期 的 空气 不 好。|gāo fēng qī de kōng qì bù hǎo.|The air at rush hour is bad.
+泥土 是 黑色 的。|ní tǔ shì hēi sè de.|The soil is black.
+下雨 以后 有 泥土 的 味道。|xià yǔ yǐ hòu yǒu ní tǔ de wèi dào.|After the rain it smells of earth.
+他 的 手 上 都 是 泥土。|tā de shǒu shang dōu shì ní tǔ.|His hands are covered in soil.
+这里 的 泥土 很 干燥。|zhè lǐ de ní tǔ hěn gān zào.|The soil here is dry.
+虫子 住 在 泥土 里。|chóng zi zhù zài ní tǔ lǐ.|Insects live in the soil.
+菜园 的 泥土 很 软。|cài yuán de ní tǔ hěn ruǎn.|The soil of the vegetable garden is soft.
+火山 附近 的 泥土 很 好。|huǒ shān fù jìn de ní tǔ hěn hǎo.|The soil near a volcano is good.
+草莓 上 有 泥土，先 洗 一下。|cǎo méi shang yǒu ní tǔ, xiān xǐ yí xià.|There is soil on the strawberries, wash them first.
+夏天 可以 看见 银河。|xià tiān kě yǐ kàn jiàn yín hé.|You can see the Milky Way in summer.
+银河 里 有 很多 星星。|yín hé lǐ yǒu hěn duō xīng xing.|There are many stars in the Milky Way.
+城市 里 看不见 银河。|chéng shì lǐ kàn bu jiàn yín hé.|You cannot see the Milky Way in the city.
+今天 的 夜空 有 银河。|jīn tiān de yè kōng yǒu yín hé.|There is the Milky Way in the sky tonight.
+银河 好像 一 条 大 河。|yín hé hǎo xiàng yì tiáo dà hé.|The Milky Way is like a big river.
+爷爷 给 我 讲 银河 的 故事。|yé ye gěi wǒ jiǎng yín hé de gù shi.|Grandpa told me the story of the Milky Way.
+山顶 的 银河 特别 亮。|shān dǐng de yín hé tè bié liàng.|The Milky Way is especially bright from the mountaintop.
+我 用 手机 拍 银河。|wǒ yòng shǒu jī pāi yín hé.|I take photos of the Milky Way with my phone.
+这个 手势 是 什么 意思？|zhè ge shǒu shì shì shén me yì si?|What does this gesture mean?
+他 用 手势 告诉 我“不要”。|tā yòng shǒu shì gào su wǒ bú yào.|He told me "no" with a gesture.
+手势 比 说话 快。|shǒu shì bǐ shuō huà kuài.|Gestures are quicker than talking.
+每个 国家 的 手势 不 一样。|měi ge guó jiā de shǒu shì bù yí yàng.|Gestures are different in every country.
+我 听不懂，只好 用 手势。|wǒ tīng bu dǒng, zhǐ hǎo yòng shǒu shì.|I did not understand and had to use gestures.
+摊主 用 手势 说 价钱。|tān zhǔ yòng shǒu shì shuō jià qián.|The stall owner showed the price with gestures.
+这个 手势 是“三”的 意思。|zhè ge shǒu shì shì sān de yì si.|This gesture means "three".
+导游 的 手势 我 看懂 了。|dǎo yóu de shǒu shì wǒ kàn dǒng le.|I understood the guide's gesture.
+瑜伽 不 是 比赛。|yú jiā bú shì bǐ sài.|Yoga is not a competition.
+瑜伽 老师 给 我们 姜茶。|yú jiā lǎo shī gěi wǒ men jiāng chá.|The yoga teacher gave us ginger tea.
+我 每个 星期 做 两 次 瑜伽。|wǒ měi ge xīng qī zuò liǎng cì yú jiā.|I do yoga twice a week.
+做 瑜伽 要 用 垫子。|zuò yú jiā yào yòng diàn zi.|You need a mat for yoga.
+我 的 后背 很 疼。|wǒ de hòu bèi hěn téng.|My back hurts.
+坐 太 久，后背 会 疼。|zuò tài jiǔ, hòu bèi huì téng.|Your back hurts if you sit too long.
+他 的 后背 上 都 是 汗。|tā de hòu bèi shang dōu shì hàn.|His back is covered in sweat.
+奶奶 让 我 帮 她 按 后背。|nǎi nai ràng wǒ bāng tā àn hòu bèi.|Grandma asked me to massage her back.
+小猴子 在 妈妈 的 后背 上。|xiǎo hóu zi zài mā ma de hòu bèi shang.|The baby monkey is on its mother's back.
+做 瑜伽 以后，后背 很 舒服。|zuò yú jiā yǐ hòu, hòu bèi hěn shū fu.|My back feels good after yoga.
+医生 检查 了 我 的 后背。|yī shēng jiǎn chá le wǒ de hòu bèi.|The doctor checked my back.
+躺 的 时候，后背 要 放松。|tǎng de shí hou, hòu bèi yào fàng sōng.|Relax your back when you lie down.
+我 想 报名 学 汉语。|wǒ xiǎng bào míng xué hàn yǔ.|I want to sign up to learn Chinese.
+报名 要 多少钱？|bào míng yào duō shao qián?|How much does it cost to sign up?
+在 网上 可以 报名。|zài wǎng shang kě yǐ bào míng.|You can sign up online.
+你 报名 参加 比赛 了 吗？|nǐ bào míng cān jiā bǐ sài le ma?|Have you signed up for the competition?
+今天 是 报名 的 最后 一 天。|jīn tiān shì bào míng de zuì hòu yì tiān.|Today is the last day to sign up.
+初级 课 还 可以 报名。|chū jí kè hái kě yǐ bào míng.|You can still sign up for the beginner class.
+报名 的 人 太 多 了。|bào míng de rén tài duō le.|Too many people have signed up.
+花园 里 有 很多 小鸟。|huā yuán lǐ yǒu hěn duō xiǎo niǎo.|There are many birds in the garden.
+奶奶 在 花园 里 浇水。|nǎi nai zài huā yuán lǐ jiāo shuǐ.|Grandma is watering the garden.
+酒店 后面 有 一个 花园。|jiǔ diàn hòu mian yǒu yí ge huā yuán.|There is a garden behind the hotel.
+我们 在 花园 里 喝 茶。|wǒ men zài huā yuán lǐ hē chá.|We are having tea in the garden.
+花园 里 的 花 真 香。|huā yuán lǐ de huā zhēn xiāng.|The flowers in the garden smell so good.
+孩子 在 花园 里 找 虫子。|hái zi zài huā yuán lǐ zhǎo chóng zi.|The child is looking for insects in the garden.
+这个 花园 有 三百 年 了。|zhè ge huā yuán yǒu sān bǎi nián le.|This garden is three hundred years old.
+从 房间 能 看见 花园。|cóng fáng jiān néng kàn jiàn huā yuán.|You can see the garden from the room.
+我 喜欢 穿 牛仔裤。|wǒ xǐ huan chuān niú zǎi kù.|I like wearing jeans.
+这 条 牛仔裤 太 短 了。|zhè tiáo niú zǎi kù tài duǎn le.|These jeans are too short.
+牛仔裤 的 口袋 里 有 票。|niú zǎi kù de kǒu dai lǐ yǒu piào.|The ticket is in the pocket of the jeans.
+穿 牛仔裤 不能 去 面试。|chuān niú zǎi kù bù néng qù miàn shì.|You cannot go to an interview in jeans.
+我 的 牛仔裤 脏 了。|wǒ de niú zǎi kù zāng le.|My jeans are dirty.
+白 衬衫 和 牛仔裤 很 好看。|bái chèn shān hé niú zǎi kù hěn hǎo kàn.|A white shirt and jeans look good.
+夏天 穿 牛仔裤 太 热。|xià tiān chuān niú zǎi kù tài rè.|Jeans are too hot in summer.
+这 条 蓝色 的 牛仔裤 多少钱？|zhè tiáo lán sè de niú zǎi kù duō shao qián?|How much are these blue jeans?
+我 在 上 初级 汉语 课。|wǒ zài shàng chū jí hàn yǔ kè.|I am taking a beginner Chinese class.
+初级 班 有 十 个 学生。|chū jí bān yǒu shí ge xué shēng.|There are ten students in the beginner group.
+这 本 书 是 初级 的。|zhè běn shū shì chū jí de.|This book is for beginners.
+初级 课 不 太 难。|chū jí kè bú tài nán.|The beginner class is not too hard.
+我 的 汉语 还是 初级 水平。|wǒ de hàn yǔ hái shi chū jí shuǐ píng.|My Chinese is still at beginner level.
+先 学 初级，再 学 高级。|xiān xué chū jí, zài xué gāo jí.|First learn the beginner level, then the advanced one.
+初级 瑜伽 很 适合 老人。|chū jí yú jiā hěn shì hé lǎo rén.|Beginner yoga suits elderly people.
+高级 课 太 难 了。|gāo jí kè tài nán le.|The advanced class is too hard.
+她 是 高级 设计师。|tā shì gāo jí shè jì shī.|She is a senior designer.
+这 是 高级 动作，要 小心。|zhè shì gāo jí dòng zuò, yào xiǎo xīn.|This is an advanced move, be careful.
+你 的 汉语 是 高级 水平！|nǐ de hàn yǔ shì gāo jí shuǐ píng!|Your Chinese is at an advanced level!
+高级 班 的 学生 会 看 小说。|gāo jí bān de xué shēng huì kàn xiǎo shuō.|The students of the advanced group can read novels.
+我 想 住 高级 酒店。|wǒ xiǎng zhù gāo jí jiǔ diàn.|I want to stay at a fancy hotel.
+两 年 以后，我 要 上 高级 课。|liǎng nián yǐ hòu, wǒ yào shàng gāo jí kè.|In two years I want to take the advanced class.
+她 会 倒立。|tā huì dào lì.|She can do a headstand.
+倒立 的 时候，脸 会 红。|dào lì de shí hou, liǎn huì hóng.|Your face turns red in a headstand.
+我 不敢 倒立。|wǒ bù gǎn dào lì.|I do not dare do a headstand.
+老师 教 我们 倒立。|lǎo shī jiāo wǒ men dào lì.|The teacher taught us to do a headstand.
+他 倒立 了 一 分钟。|tā dào lì le yì fēn zhōng.|He did a headstand for a minute.
+倒立 是 高级 动作。|dào lì shì gāo jí dòng zuò.|The headstand is an advanced move.
+墙 旁边 可以 练习 倒立。|qiáng páng biān kě yǐ liàn xí dào lì.|You can practice headstands by the wall.
+倒立 对 后背 好 吗？|dào lì duì hòu bèi hǎo ma?|Are headstands good for the back?
+猴子 从 门口 逃走 了。|hóu zi cóng mén kǒu táo zǒu le.|The monkey escaped through the door.
+我 紧张 得 想 逃走。|wǒ jǐn zhāng de xiǎng táo zǒu.|I was so nervous that I wanted to run away.
+小狗 不 想 洗澡，逃走 了。|xiǎo gǒu bù xiǎng xǐ zǎo, táo zǒu le.|The puppy did not want a bath and ran away.
+别 逃走，我们 还 没 说完！|bié táo zǒu, wǒ men hái méi shuō wán!|Do not run away, we have not finished talking!
+公鸡 从 院子 里 逃走 了。|gōng jī cóng yuàn zi lǐ táo zǒu le.|The rooster escaped from the yard.
+他 拿 了 钱 就 逃走 了。|tā ná le qián jiù táo zǒu le.|He took the money and ran.
+听见 喇叭，猫 逃走 了。|tīng jiàn lǎ ba, māo táo zǒu le.|The cat ran away when it heard the horn.
+学生 从 数学 课 逃走 了。|xué shēng cóng shù xué kè táo zǒu le.|The student ran away from the math class.
+请 闭上 眼睛。|qǐng bì shang yǎn jing.|Please close your eyes.
+闭上 嘴，听 我 说。|bì shang zuǐ, tīng wǒ shuō.|Close your mouth and listen to me.
+她 闭上 眼睛 许愿。|tā bì shang yǎn jing xǔ yuàn.|She closed her eyes and made a wish.
+我 一 闭上 眼睛 就 睡着 了。|wǒ yí bì shang yǎn jing jiù shuì zháo le.|I fell asleep as soon as I closed my eyes.
+闭上 眼睛，听 大海 的 声音。|bì shang yǎn jing, tīng dà hǎi de shēng yīn.|Close your eyes and listen to the sea.
+坐 缆车 的 时候，我 闭上 了 眼睛。|zuò lǎn chē de shí hou, wǒ bì shang le yǎn jing.|I closed my eyes in the cable car.
+太阳 太 亮，我 闭上 眼睛。|tài yáng tài liàng, wǒ bì shang yǎn jing.|The sun was too bright, and I closed my eyes.
+紧张 的 时候 要 深呼吸。|jǐn zhāng de shí hou yào shēn hū xī.|Breathe deeply when you are nervous.
+面试 以前，我 做 了 三 次 深呼吸。|miàn shì yǐ qián, wǒ zuò le sān cì shēn hū xī.|I took three deep breaths before the interview.
+深呼吸 对 身体 很 好。|shēn hū xī duì shēn tǐ hěn hǎo.|Deep breathing is good for you.
+闭上 眼睛，做 一个 深呼吸。|bì shang yǎn jing, zuò yí ge shēn hū xī.|Close your eyes and take a deep breath.
+别 着急，先 深呼吸。|bié zháo jí, xiān shēn hū xī.|Do not hurry, take a deep breath first.
+山 上 空气 好，深呼吸 吧！|shān shang kōng qì hǎo, shēn hū xī ba!|The air on the mountain is good, breathe deeply!
+深呼吸 以后，我 不 生气 了。|shēn hū xī yǐ hòu, wǒ bù shēng qì le.|After a deep breath I was not angry anymore.
+老师 说：“弯腰，深呼吸。”|lǎo shī shuō: wān yāo, shēn hū xī.|The teacher said, "Bend down and breathe deeply."
+你 会 说 五 种 语言，真 厉害！|nǐ huì shuō wǔ zhǒng yǔ yán, zhēn lì hai!|You speak five languages, how impressive!
+她 打 乒乓球 很 厉害。|tā dǎ pīng pāng qiú hěn lì hai.|She is great at table tennis.
+这个 孩子 数学 很 厉害。|zhè ge hái zi shù xué hěn lì hai.|This child is great at math.
+我 的 头 疼 得 厉害。|wǒ de tóu téng de lì hai.|My head hurts badly.
+你 会 倒立？太 厉害 了！|nǐ huì dào lì? tài lì hai le!|You can do a headstand? Awesome!
+昨天 风 吹 得 很 厉害。|zuó tiān fēng chuī de hěn lì hai.|The wind blew hard yesterday.
+我 弯腰 的 时候 后背 疼。|wǒ wān yāo de shí hou hòu bèi téng.|My back hurts when I bend down.
+他 弯腰 拿 起来 一 块 石头。|tā wān yāo ná qǐ lai yí kuài shí tou.|He bent down and picked up a stone.
+奶奶 不能 弯腰 了。|nǎi nai bù néng wān yāo le.|Grandma cannot bend down anymore.
+请 慢慢 弯腰。|qǐng màn màn wān yāo.|Please bend down slowly.
+弯腰 以前 先 放松。|wān yāo yǐ qián xiān fàng sōng.|Relax before you bend down.
+农民 在 稻田 里 弯腰 干活。|nóng mín zài dào tián lǐ wān yāo gàn huó.|The farmers bend down to work in the rice fields.
+门 很 矮，要 弯腰 进去。|mén hěn ǎi, yào wān yāo jìn qù.|The door is low, you have to bend down to go in.
+我 每天 洗 地板。|wǒ měi tiān xǐ dì bǎn.|I wash the floor every day.
+小狗 睡 在 地板 上。|xiǎo gǒu shuì zài dì bǎn shang.|The puppy sleeps on the floor.
+地板 很 冷，穿 袜子 吧。|dì bǎn hěn lěng, chuān wà zi ba.|The floor is cold, put on socks.
+手机 掉 在 地板 上 了。|shǒu jī diào zài dì bǎn shang le.|The phone fell on the floor.
+这个 地板 是 新 的。|zhè ge dì bǎn shì xīn de.|This floor is new.
+地板 上 有 水，小心！|dì bǎn shang yǒu shuǐ, xiǎo xīn!|There is water on the floor, be careful!
+孩子 坐 在 地板 上 玩儿 玩具。|hái zi zuò zài dì bǎn shang wán ér wán jù.|The child is sitting on the floor playing with toys.
+我 的 膝盖 有点儿 疼。|wǒ de xī gài yǒu diǎn ér téng.|My knee hurts a little.
+爬 山 以后 膝盖 很 累。|pá shān yǐ hòu xī gài hěn lèi.|My knees are tired after climbing the mountain.
+裤子 到 膝盖，不 长。|kù zi dào xī gài, bù cháng.|The trousers are knee-length, not long.
+小猫 睡 在 我 的 膝盖 上。|xiǎo māo shuì zài wǒ de xī gài shang.|The kitten is sleeping on my knees.
+他 的 膝盖 上 有 泥。|tā de xī gài shang yǒu ní.|There is mud on his knee.
+跑步 对 膝盖 好 不 好？|pǎo bù duì xī gài hǎo bu hǎo?|Is running good for the knees?
+水 到 我 的 膝盖 了。|shuǐ dào wǒ de xī gài le.|The water came up to my knees.
+瑜伽 垫子 多少钱？|yú jiā diàn zi duō shao qián?|How much is a yoga mat?
+请 坐 在 垫子 上。|qǐng zuò zài diàn zi shang.|Please sit on the mat.
+这个 垫子 是 紫色 的。|zhè ge diàn zi shì zǐ sè de.|This mat is purple.
+我 忘 了 带 垫子。|wǒ wàng le dài diàn zi.|I forgot to bring my mat.
+小狗 有 自己 的 垫子。|xiǎo gǒu yǒu zì jǐ de diàn zi.|The puppy has its own mat.
+垫子 太 软 了。|diàn zi tài ruǎn le.|The mat is too soft.
+椅子 上 有 一个 垫子。|yǐ zi shang yǒu yí ge diàn zi.|There is a cushion on the chair.
+这个 动作 很 容易。|zhè ge dòng zuò hěn róng yì.|This move is easy.
+请 再 做 一 遍 这个 动作。|qǐng zài zuò yí biàn zhè ge dòng zuò.|Please do this move again.
+她 的 动作 很 快。|tā de dòng zuò hěn kuài.|Her movements are quick.
+我 看 视频 学 动作。|wǒ kàn shì pín xué dòng zuò.|I learn the moves from videos.
+老人 的 动作 比较 慢。|lǎo rén de dòng zuò bǐ jiào màn.|Elderly people move rather slowly.
+这个 动作 对 膝盖 不 好。|zhè ge dòng zuò duì xī gài bù hǎo.|This move is bad for the knees.
+晚上 冷，要 盖 好。|wǎn shang lěng, yào gài hǎo.|It is cold at night, cover yourself well.
+妈妈 给 孩子 盖 毯子。|mā ma gěi hái zi gài tǎn zi.|Mom covers the child with a blanket.
+雪 盖 着 房子。|xuě gài zhe fáng zi.|Snow covers the house.
+他 用 帽子 盖 着 脸 睡觉。|tā yòng mào zi gài zhe liǎn shuì jiào.|He sleeps with his hat over his face.
+我 盖 了 两 条 毯子，还 冷。|wǒ gài le liǎng tiáo tǎn zi, hái lěng.|I have two blankets on and am still cold.
+请 把 锅 盖 上。|qǐng bǎ guō gài shang.|Please cover the pot.
+云 盖 着 山顶。|yún gài zhe shān dǐng.|Clouds cover the mountaintop.
+这 条 毯子 很 暖和。|zhè tiáo tǎn zi hěn nuǎn huo.|This blanket is warm.
+飞机 上 有 毯子 吗？|fēi jī shang yǒu tǎn zi ma?|Are there blankets on the plane?
+小狗 躺 在 毯子 上。|xiǎo gǒu tǎng zài tǎn zi shang.|The puppy is lying on the blanket.
+奶奶 送 我 一 条 毯子。|nǎi nai sòng wǒ yì tiáo tǎn zi.|Grandma gave me a blanket.
+她 在 草地 上 放 了 一 条 毯子。|tā zài cǎo dì shang fàng le yì tiáo tǎn zi.|She put a blanket on the grass.
+卧铺 有 毯子 和 热水。|wò pù yǒu tǎn zi hé rè shuǐ.|The sleeper has blankets and hot water.
+感冒 了 要 喝 姜茶。|gǎn mào le yào hē jiāng chá.|Drink ginger tea when you have a cold.
+姜茶 有点儿 辣。|jiāng chá yǒu diǎn ér là.|Ginger tea is a little spicy.
+奶奶 给 我 做 了 姜茶。|nǎi nai gěi wǒ zuò le jiāng chá.|Grandma made me ginger tea.
+姜茶 里 放 一点儿 糖。|jiāng chá lǐ fàng yì diǎn ér táng.|Put a little sugar in the ginger tea.
+冬天 我 每天 喝 姜茶。|dōng tiān wǒ měi tiān hē jiāng chá.|In winter I drink ginger tea every day.
+一 杯 姜茶，谢谢。|yì bēi jiāng chá, xiè xie.|A cup of ginger tea, please.
+喝 了 姜茶，我 不 冷 了。|hē le jiāng chá, wǒ bù lěng le.|I am not cold anymore after the ginger tea.
+瑜伽 以后，我们 一起 喝 姜茶。|yú jiā yǐ hòu, wǒ men yì qǐ hē jiāng chá.|After yoga we have ginger tea together.
+今天 是 什么 节日？|jīn tiān shì shén me jié rì?|What holiday is it today?
+春节 是 中国 最 重要 的 节日。|chūn jié shì zhōng guó zuì zhòng yào de jié rì.|The Spring Festival is the most important Chinese holiday.
+节日 的 时候，街上 很 热闹。|jié rì de shí hou, jiē shang hěn rè nao.|The streets are lively during the festival.
+我 喜欢 过 节日。|wǒ xǐ huan guò jié rì.|I like celebrating holidays.
+每个 国家 都 有 自己 的 节日。|měi ge guó jiā dōu yǒu zì jǐ de jié rì.|Every country has its own holidays.
+节日 快乐！|jié rì kuài lè!|Happy holidays!
+这个 节日 要 吃 粽子。|zhè ge jié rì yào chī zòng zi.|You eat rice dumplings at this festival.
+节日 的 时候，孩子 有 礼物。|jié rì de shí hou, hái zi yǒu lǐ wù.|Children get presents at the festival.
+街上 有 很多 人。|jiē shang yǒu hěn duō rén.|There are many people in the street.
+晚上 街上 很 安静。|wǎn shang jiē shang hěn ān jìng.|The streets are quiet at night.
+街上 的 灯 都 亮 了。|jiē shang de dēng dōu liàng le.|All the lights in the street are on.
+街上 到处 都 是 摩托车。|jiē shang dào chù dōu shì mó tuō chē.|There are motorbikes everywhere in the streets.
+下雨 了，街上 没有 人。|xià yǔ le, jiē shang méi yǒu rén.|It is raining, and there is nobody in the street.
+我 在 街上 遇到 了 老朋友。|wǒ zài jiē shang yù dào le lǎo péng you.|I met an old friend in the street.
+狗 在 街上 跑来跑去。|gǒu zài jiē shang pǎo lái pǎo qù.|The dog is running about in the street.
+我们 一起 抬 桌子。|wǒ men yì qǐ tái zhuō zi.|Let us carry the table together.
+这个 冰箱 要 四 个 人 抬。|zhè ge bīng xiāng yào sì ge rén tái.|It takes four people to carry this fridge.
+沙发 太 重，我 抬 不 动。|shā fā tài zhòng, wǒ tái bu dòng.|The sofa is too heavy for me to lift.
+请 帮 我 抬 一下。|qǐng bāng wǒ tái yí xià.|Please help me carry this.
+他们 抬 着 一 条 龙。|tā men tái zhe yì tiáo lóng.|They are carrying a dragon.
+抬 的 时候 要 小心 后背。|tái de shí hou yào xiǎo xīn hòu bèi.|Mind your back when you lift.
+他们 把 雕像 抬 到 寺庙 里。|tā men bǎ diāo xiàng tái dào sì miào lǐ.|They carried the statue into the temple.
+人们 抬 着 巨大 的 妖怪。|rén men tái zhe jù dà de yāo guài.|People are carrying a huge monster.
+海边 有 一 块 巨大 的 石头。|hǎi biān yǒu yí kuài jù dà de shí tou.|There is a huge rock by the sea.
+这 是 一 座 巨大 的 火山。|zhè shì yí zuò jù dà de huǒ shān.|This is a huge volcano.
+他 有 一个 巨大 的 梦想。|tā yǒu yí ge jù dà de mèng xiǎng.|He has a huge dream.
+门口 有 一个 巨大 的 雕像。|mén kǒu yǒu yí ge jù dà de diāo xiàng.|There is a huge statue at the door.
+我 看见 了 一 条 巨大 的 鱼。|wǒ kàn jiàn le yì tiáo jù dà de yú.|I saw a huge fish.
+树 下面 有 巨大 的 蘑菇。|shù xià miàn yǒu jù dà de mó gu.|There are huge mushrooms under the tree.
+这个 巨大 的 气球 真 好看。|zhè ge jù dà de qì qiú zhēn hǎo kàn.|This huge balloon looks great.
+孩子 怕 妖怪。|hái zi pà yāo guài.|Children are afraid of monsters.
+故事 里 有 一个 妖怪。|gù shi lǐ yǒu yí ge yāo guài.|There is a monster in the story.
+妖怪 的 眼睛 是 红色 的。|yāo guài de yǎn jing shì hóng sè de.|The monster has red eyes.
+床 下面 没有 妖怪。|chuáng xià miàn méi yǒu yāo guài.|There is no monster under the bed.
+他 画 了 一个 妖怪。|tā huà le yí ge yāo guài.|He drew a monster.
+妖怪 不 是 真 的。|yāo guài bú shì zhēn de.|Monsters are not real.
+那个 妖怪 很 好笑，不 可怕。|nà ge yāo guài hěn hǎo xiào, bù kě pà.|That monster is funny, not scary.
+我 听见 了 鼓声。|wǒ tīng jiàn le gǔ shēng.|I heard drums.
+鼓声 越来越 大。|gǔ shēng yuè lái yuè dà.|The drums are getting louder and louder.
+鼓声 停 了，表演 结束 了。|gǔ shēng tíng le, biǎo yǎn jié shù le.|The drums stopped, and the show was over.
+寺庙 里 有 鼓声。|sì miào lǐ yǒu gǔ shēng.|There is the sound of drums in the temple.
+鼓声 太 大，孩子 哭 了。|gǔ shēng tài dà, hái zi kū le.|The drums were too loud, and the child cried.
+听见 鼓声，大家 开始 跳舞。|tīng jiàn gǔ shēng, dà jiā kāi shǐ tiào wǔ.|Everyone started dancing when they heard the drums.
+外面 是 打雷 还是 鼓声？|wài mian shì dǎ léi hái shi gǔ shēng?|Is that thunder or drums outside?
+节日 的 鼓声 很 好听。|jié rì de gǔ shēng hěn hǎo tīng.|The drums of the festival sound good.
+他 假装 睡着 了。|tā jiǎ zhuāng shuì zháo le.|He pretended to be asleep.
+别 假装 不 知道！|bié jiǎ zhuāng bù zhī dào!|Do not pretend you do not know!
+小狗 假装 没 听见。|xiǎo gǒu jiǎ zhuāng méi tīng jiàn.|The puppy pretended not to hear.
+我 假装 很 忙。|wǒ jiǎ zhuāng hěn máng.|I pretended to be busy.
+孩子 假装 生病，不 想 上学。|hái zi jiǎ zhuāng shēng bìng, bù xiǎng shàng xué.|The child pretended to be ill and did not want to go to school.
+她 假装 不 认识 我。|tā jiǎ zhuāng bú rèn shi wǒ.|She pretended not to know me.
+我们 假装 是 本地人 吧。|wǒ men jiǎ zhuāng shì běn dì rén ba.|Let us pretend to be locals.
+他 假装 自己 是 妖怪。|tā jiǎ zhuāng zì jǐ shì yāo guài.|He pretended to be a monster.
+太 暗 了，请 开灯。|tài àn le, qǐng kāi dēng.|It is too dark, please turn on the light.
+白天 不用 开灯。|bái tiān bú yòng kāi dēng.|You do not need the light on in the daytime.
+他 回家 以后 先 开灯。|tā huí jiā yǐ hòu xiān kāi dēng.|He turns on the light first when he comes home.
+半夜 别 开灯，孩子 在 睡觉。|bàn yè bié kāi dēng, hái zi zài shuì jiào.|Do not turn on the light in the middle of the night, the child is sleeping.
+我 忘 了 开灯，走 到 了 墙 上。|wǒ wàng le kāi dēng, zǒu dào le qiáng shang.|I forgot to turn on the light and walked into the wall.
+开灯 以后，壁虎 逃走 了。|kāi dēng yǐ hòu, bì hǔ táo zǒu le.|When the light was turned on, the gecko ran away.
+你 喜欢 开灯 睡觉 吗？|nǐ xǐ huan kāi dēng shuì jiào ma?|Do you like sleeping with the light on?
+商店 几 点 关门？|shāng diàn jǐ diǎn guān mén?|What time does the shop close?
+超市 已经 关门 了。|chāo shì yǐ jīng guān mén le.|The supermarket is already closed.
+春节 的 时候，很多 饭馆 关门。|chūn jié de shí hou, hěn duō fàn guǎn guān mén.|Many restaurants close during the Spring Festival.
+外面 冷，请 关门。|wài mian lěng, qǐng guān mén.|It is cold outside, please close the door.
+银行 五 点 关门。|yín háng wǔ diǎn guān mén.|The bank closes at five.
+机场 今天 关闭。|jī chǎng jīn tiān guān bì.|The airport is closed today.
+下 大雪，路 关闭 了。|xià dà xuě, lù guān bì le.|It snowed hard, and the road was closed.
+请 关闭 手机。|qǐng guān bì shǒu jī.|Please switch off your phone.
+火山 附近 的 公园 关闭 了。|huǒ shān fù jìn de gōng yuán guān bì le.|The park near the volcano is closed.
+地铁站 晚上 十一 点 关闭。|dì tiě zhàn wǎn shang shí yī diǎn guān bì.|The subway station closes at eleven at night.
+这个 入口 关闭 了，请 走 那边。|zhè ge rù kǒu guān bì le, qǐng zǒu nà biān.|This entrance is closed, please go that way.
+索道 关闭 了，因为 风 太 大。|suǒ dào guān bì le, yīn wèi fēng tài dà.|The cableway is closed because of the wind.
+网站 要 关闭 两 天。|wǎng zhàn yào guān bì liǎng tiān.|The website will be down for two days.
+晚上 只能 听见 风声。|wǎn shang zhǐ néng tīng jiàn fēng shēng.|At night you can only hear the wind.
+风声 太 大，我 睡不着。|fēng shēng tài dà, wǒ shuì bu zháo.|The wind is too loud, I cannot sleep.
+风声 好像 有人 在 哭。|fēng shēng hǎo xiàng yǒu rén zài kū.|The wind sounds like somebody crying.
+山顶 有 很 大 的 风声。|shān dǐng yǒu hěn dà de fēng shēng.|There is a loud sound of wind on the mountaintop.
+关 上 窗户 就 没有 风声 了。|guān shang chuāng hu jiù méi yǒu fēng shēng le.|Close the window and you will not hear the wind.
+小狗 怕 风声。|xiǎo gǒu pà fēng shēng.|The puppy is afraid of the sound of the wind.
+闭上 眼睛，听 风声。|bì shang yǎn jing, tīng fēng shēng.|Close your eyes and listen to the wind.
+雨 停 了，只有 风声。|yǔ tíng le, zhǐ yǒu fēng shēng.|The rain stopped, and there was only the sound of the wind.
+晚上 有人 在 街上 巡逻。|wǎn shang yǒu rén zài jiē shang xún luó.|At night someone patrols the streets.
+管理员 每 小时 巡逻 一次。|guǎn lǐ yuán měi xiǎo shí xún luó yí cì.|The keeper goes on patrol every hour.
+巡逻 的 人 有 手电筒。|xún luó de rén yǒu shǒu diàn tǒng.|The people on patrol have flashlights.
+狗 陪 他 巡逻。|gǒu péi tā xún luó.|The dog goes on patrol with him.
+他们 在 机场 巡逻。|tā men zài jī chǎng xún luó.|They patrol the airport.
+今天 谁 去 巡逻？|jīn tiān shéi qù xún luó?|Who is on patrol today?
+巡逻 的 时候 不能 睡觉。|xún luó de shí hou bù néng shuì jiào.|You must not sleep on patrol.
+我 的 猫 每天 在 院子 里 巡逻。|wǒ de māo měi tiān zài yuàn zi lǐ xún luó.|My cat patrols the yard every day.
+中午 我 要 睡 午觉。|zhōng wǔ wǒ yào shuì wǔ jiào.|I take a nap at noon.
+孩子 在 睡 午觉，小声 一点。|hái zi zài shuì wǔ jiào, xiǎo shēng yì diǎn.|The child is taking a nap, keep your voice down.
+爷爷 每天 睡 午觉。|yé ye měi tiān shuì wǔ jiào.|Grandpa takes a nap every day.
+午觉 睡 太 久，晚上 睡不着。|wǔ jiào shuì tài jiǔ, wǎn shang shuì bu zháo.|If you nap too long, you cannot sleep at night.
+午觉 睡 半个 小时 就 够 了。|wǔ jiào shuì bàn ge xiǎo shí jiù gòu le.|Half an hour is enough for a nap.
+吊床 很 适合 睡 午觉。|diào chuáng hěn shì hé shuì wǔ jiào.|A hammock is good for a nap.
+睡 了 午觉，我 不 困 了。|shuì le wǔ jiào, wǒ bú kùn le.|I am not sleepy anymore after my nap.
+公司 里 不能 睡 午觉。|gōng sī lǐ bù néng shuì wǔ jiào.|You cannot take a nap at the office.
+你 将来 想 做 什么？|nǐ jiāng lái xiǎng zuò shén me?|What do you want to do in the future?
+将来 我 想 住 在 巴厘岛。|jiāng lái wǒ xiǎng zhù zài bā lí dǎo.|In the future I want to live in Bali.
+没有 人 知道 将来 的 事。|méi yǒu rén zhī dào jiāng lái de shì.|Nobody knows the future.
+他 在 存钱，将来 想 买 房子。|tā zài cún qián, jiāng lái xiǎng mǎi fáng zi.|He is saving money and wants to buy a home in the future.
+我们 聊 了 将来 的 计划。|wǒ men liáo le jiāng lái de jì huà.|We talked about our plans for the future.
+将来 的 汽车 不用 司机。|jiāng lái de qì chē bú yòng sī jī.|The cars of the future will need no driver.
+别 担心 将来。|bié dān xīn jiāng lái.|Do not worry about the future.
+将来 他 想 当 医生。|jiāng lái tā xiǎng dāng yī shēng.|He wants to be a doctor in the future.
+我 睡 了 整个 上午。|wǒ shuì le zhěng gè shàng wǔ.|I slept the whole morning.
+整个 城市 都 没 电 了。|zhěng gè chéng shì dōu méi diàn le.|The whole city was without power.
+他 一个 人 吃 了 整个 西瓜。|tā yí ge rén chī le zhěng gè xī guā.|He ate the whole watermelon by himself.
+整个 村子 都 认识 他。|zhěng gè cūn zi dōu rèn shi tā.|The whole village knows him.
+整个 夏天 我 都 在 乡下。|zhěng gè xià tiān wǒ dōu zài xiāng xià.|I was in the countryside the whole summer.
+火山 上 能 看见 整个 岛。|huǒ shān shang néng kàn jiàn zhěng gè dǎo.|From the volcano you can see the whole island.
+生日 蛋糕 上 有 六 根 蜡烛。|shēng rì dàn gāo shang yǒu liù gēn là zhú.|There are six candles on the birthday cake.
+没 电 了，点 蜡烛 吧。|méi diàn le, diǎn là zhú ba.|The power is out, let us light a candle.
+蜡烛 的 灯光 很 暖和。|là zhú de dēng guāng hěn nuǎn huo.|Candlelight is warm.
+寺庙 里 有 很多 蜡烛。|sì miào lǐ yǒu hěn duō là zhú.|There are many candles in the temple.
+风 吹 进来，蜡烛 不 亮 了。|fēng chuī jìn lai, là zhú bú liàng le.|The wind blew in, and the candle went out.
+我 抬头 看 星星。|wǒ tái tóu kàn xīng xing.|I look up at the stars.
+他 一直 看 手机，没有 抬头。|tā yì zhí kàn shǒu jī, méi yǒu tái tóu.|He kept looking at his phone and did not look up.
+抬头 看，银河 真 漂亮！|tái tóu kàn, yín hé zhēn piào liang!|Look up, the Milky Way is so beautiful!
+老师 说：“请 抬头 看 黑板。”|lǎo shī shuō: qǐng tái tóu kàn hēi bǎn.|The teacher said, "Look up at the blackboard."
+她 抬头 对 我 微笑。|tā tái tóu duì wǒ wēi xiào.|She looked up and smiled at me.
+我 一 抬头 就 看见 了 他。|wǒ yì tái tóu jiù kàn jiàn le tā.|I looked up and saw him.
+抬头 太 久，肩膀 会 疼。|tái tóu tài jiǔ, jiān bǎng huì téng.|Your shoulders hurt if you look up for too long.
+小狗 抬头 看着 我。|xiǎo gǒu tái tóu kàn zhe wǒ.|The puppy looked up at me.
+夜空 里 有 很多 星星。|yè kōng lǐ yǒu hěn duō xīng xing.|There are many stars in the night sky.
+今天 的 夜空 很 亮。|jīn tiān de yè kōng hěn liàng.|The night sky is bright today.
+我们 躺 着 看 夜空。|wǒ men tǎng zhe kàn yè kōng.|We lay looking at the night sky.
+烟花 在 夜空 里 真 美。|yān huā zài yè kōng lǐ zhēn měi.|The fireworks are so beautiful in the night sky.
+夜空 是 黑色 的 还是 蓝色 的？|yè kōng shì hēi sè de hái shi lán sè de?|Is the night sky black or blue?
+城市 的 夜空 没有 星星。|chéng shì de yè kōng méi yǒu xīng xing.|There are no stars in the night sky of the city.
+我 喜欢 拍 夜空。|wǒ xǐ huan pāi yè kōng.|I like taking photos of the night sky.
+她 的 微笑 很 漂亮。|tā de wēi xiào hěn piào liang.|She has a beautiful smile.
+店员 微笑 着 跟 我们 打招呼。|diàn yuán wēi xiào zhe gēn wǒ men dǎ zhāo hu.|The shop assistant greeted us with a smile.
+请 微笑，我们 拍照 了！|qǐng wēi xiào, wǒ men pāi zhào le!|Smile, we are taking a photo!
+他 对 每个 人 微笑。|tā duì měi ge rén wēi xiào.|He smiles at everyone.
+老人 微笑 着 摇头。|lǎo rén wēi xiào zhe yáo tóu.|The old man shook his head with a smile.
+微笑 不用 翻译。|wēi xiào bú yòng fān yì.|A smile needs no translation.
+她 没 说话，只是 微笑。|tā méi shuō huà, zhǐ shì wēi xiào.|She said nothing and only smiled.
+他 做 菜 很 厉害。|tā zuò cài hěn lì hai.|He is great at cooking.
+奶奶 给 我 盖 上 了 外套。|nǎi nai gěi wǒ gài shang le wài tào.|Grandma covered me with a coat.
+市场 里 有 很多 香料。|shì chǎng lǐ yǒu hěn duō xiāng liào.|There are many spices at the market.
+这 种 香料 很 香。|zhè zhǒng xiāng liào hěn xiāng.|This spice smells good.
+火锅 里 有 十 种 香料。|huǒ guō lǐ yǒu shí zhǒng xiāng liào.|There are ten spices in the hot pot.
+香料 要 先 磨 一下。|xiāng liào yào xiān mó yí xià.|The spices have to be ground first.
+我 不 认识 这些 香料。|wǒ bú rèn shi zhè xiē xiāng liào.|I do not know these spices.
+香料 的 颜色 真 漂亮。|xiāng liào de yán sè zhēn piào liang.|The colors of the spices are beautiful.
+放 太 多 香料 不 好吃。|fàng tài duō xiāng liào bù hǎo chī.|It does not taste good with too much spice.
+我 买 了 香料 当 纪念品。|wǒ mǎi le xiāng liào dāng jì niàn pǐn.|I bought spices as a souvenir.
+姜 对 感冒 很 好。|jiāng duì gǎn mào hěn hǎo.|Ginger is good for a cold.
+汤 里 有 姜 和 大蒜。|tāng lǐ yǒu jiāng hé dà suàn.|There are ginger and garlic in the soup.
+我 不 喜欢 吃 姜。|wǒ bù xǐ huan chī jiāng.|I do not like ginger.
+请 切 一点儿 姜。|qǐng qiē yì diǎn ér jiāng.|Please cut a little ginger.
+做 鱼 要 放 姜，就 不 腥 了。|zuò yú yào fàng jiāng, jiù bù xīng le.|Cook fish with ginger, and it will not smell fishy.
+姜 有点儿 辣。|jiāng yǒu diǎn ér là.|Ginger is a little spicy.
+这 不 是 土豆，是 姜！|zhè bú shì tǔ dòu, shì jiāng!|This is not a potato, it is ginger!
+姜 和 姜黄 看起来 差不多。|jiāng hé jiāng huáng kàn qǐ lai chà bu duō.|Ginger and turmeric look much the same.
+姜黄 是 黄色 的 香料。|jiāng huáng shì huáng sè de xiāng liào.|Turmeric is a yellow spice.
+米饭 里 放 姜黄，就 变成 黄色。|mǐ fàn lǐ fàng jiāng huáng, jiù biàn chéng huáng sè.|With turmeric the rice turns yellow.
+姜黄 对 身体 很 好。|jiāng huáng duì shēn tǐ hěn hǎo.|Turmeric is good for your health.
+我 的 手 上 都 是 姜黄。|wǒ de shǒu shang dōu shì jiāng huáng.|My hands are covered in turmeric.
+姜黄 洗 不 掉。|jiāng huáng xǐ bu diào.|Turmeric does not wash off.
+姜黄 和 椰子 一起 煮。|jiāng huáng hé yē zi yì qǐ zhǔ.|Cook the turmeric together with coconut.
+这 是 姜黄，不 是 姜。|zhè shì jiāng huáng, bú shì jiāng.|This is turmeric, not ginger.
+虾 和 鱼 都 很 新鲜。|xiā hé yú dōu hěn xīn xiān.|The shrimp and the fish are both fresh.
+我 想 吃 烤 虾。|wǒ xiǎng chī kǎo xiā.|I want grilled shrimp.
+虾 多少钱 一 斤？|xiā duō shao qián yì jīn?|How much are the shrimp per jin?
+她 不 能 吃 虾。|tā bù néng chī xiā.|She cannot eat shrimp.
+饺子 里 有 虾 和 猪肉。|jiǎo zi lǐ yǒu xiā hé zhū ròu.|There are shrimp and pork in the dumplings.
+河粉 里 可以 放 虾。|hé fěn lǐ kě yǐ fàng xiā.|You can put shrimp in the rice noodles.
+这 只 虾 真 大！|zhè zhī xiā zhēn dà!|This shrimp is so big!
+海边 的 虾 比较 便宜。|hǎi biān de xiā bǐ jiào pián yi.|Shrimp are cheaper by the sea.
+爷爷 会 生火。|yé ye huì shēng huǒ.|Grandpa can make a fire.
+生火 以后 开始 做饭。|shēng huǒ yǐ hòu kāi shǐ zuò fàn.|Start cooking after making the fire.
+我 不 会 生火，你 教 我 吧。|wǒ bú huì shēng huǒ, nǐ jiāo wǒ ba.|I cannot make a fire, teach me.
+森林 里 不能 生火。|sēn lín lǐ bù néng shēng huǒ.|You must not make a fire in the forest.
+下雨 了，不能 生火。|xià yǔ le, bù néng shēng huǒ.|It is raining, we cannot make a fire.
+生火 烤 鱼 吧。|shēng huǒ kǎo yú ba.|Let us make a fire and grill the fish.
+奶奶 每天 早上 生火 煮 粥。|nǎi nai měi tiān zǎo shang shēng huǒ zhǔ zhōu.|Grandma makes a fire every morning and cooks porridge.
+他 生火 的 时候 很 小心。|tā shēng huǒ de shí hou hěn xiǎo xīn.|He is careful when he makes a fire.
+这些 鲜花 真 漂亮。|zhè xiē xiān huā zhēn piào liang.|These fresh flowers are beautiful.
+他 送 我 鲜花 和 巧克力。|tā sòng wǒ xiān huā hé qiǎo kè lì.|He gave me flowers and chocolate.
+桌子 上 有 鲜花。|zhuō zi shang yǒu xiān huā.|There are fresh flowers on the table.
+市场 里 有人 卖 鲜花。|shì chǎng lǐ yǒu rén mài xiān huā.|Someone sells fresh flowers at the market.
+这里 每天 都 有 鲜花。|zhè lǐ měi tiān dōu yǒu xiān huā.|There are fresh flowers here every day.
+她 喜欢 鲜花 的 香味。|tā xǐ huan xiān huā de xiāng wèi.|She likes the smell of fresh flowers.
+节日 的 时候 要 买 鲜花。|jié rì de shí hou yào mǎi xiān huā.|People buy fresh flowers for the festival.
+这 座 寺庙 里 有 很多 神。|zhè zuò sì miào lǐ yǒu hěn duō shén.|There are many gods in this temple.
+人们 给 神 送 鲜花。|rén men gěi shén sòng xiān huā.|People bring fresh flowers to the gods.
+海 里 也 有 神 吗？|hǎi lǐ yě yǒu shén ma?|Are there gods in the sea too?
+他 相信 有 神。|tā xiāng xìn yǒu shén.|He believes in gods.
+这个 雕像 是 雨 神。|zhè ge diāo xiàng shì yǔ shén.|This statue is the rain god.
+故事 里 的 神 住 在 火山 上。|gù shi lǐ de shén zhù zài huǒ shān shang.|The god in the story lives on the volcano.
+奶奶 每天 跟 神 说话。|nǎi nai měi tiān gēn shén shuō huà.|Grandma talks to the gods every day.
+米饭 是 给 神 的，不能 吃。|mǐ fàn shì gěi shén de, bù néng chī.|The rice is for the gods, you cannot eat it.
+石臼 很 重。|shí jiù hěn zhòng.|The stone mortar is heavy.
+用 石臼 磨 香料 最 香。|yòng shí jiù mó xiāng liào zuì xiāng.|Spices smell best when ground in a stone mortar.
+奶奶 的 石臼 五十 岁 了。|nǎi nai de shí jiù wǔ shí suì le.|Grandma's stone mortar is fifty years old.
+我 没有 石臼，用 杯子 可以 吗？|wǒ méi yǒu shí jiù, yòng bēi zi kě yǐ ma?|I have no stone mortar, can I use a cup?
+石臼 里 有 辣椒 和 大蒜。|shí jiù lǐ yǒu là jiāo hé dà suàn.|There are chili peppers and garlic in the mortar.
+请 把 石臼 洗 干净。|qǐng bǎ shí jiù xǐ gān jìng.|Please wash the stone mortar clean.
+石臼 是 用 石头 做 的。|shí jiù shì yòng shí tou zuò de.|The mortar is made of stone.
+她 用 石臼 做 辣酱。|tā yòng shí jiù zuò là jiàng.|She makes chili sauce in a stone mortar.
+咖啡豆 要 磨 一下。|kā fēi dòu yào mó yí xià.|The coffee beans need grinding.
+我 自己 磨 咖啡豆。|wǒ zì jǐ mó kā fēi dòu.|I grind my own coffee beans.
+磨 辣椒 的 时候，我 哭 了。|mó là jiāo de shí hou, wǒ kū le.|I cried while grinding the chili peppers.
+磨 香料 要 多 长 时间？|mó xiāng liào yào duō cháng shí jiān?|How long does it take to grind the spices?
+奶奶 磨 得 很 快。|nǎi nai mó de hěn kuài.|Grandma grinds fast.
+姜黄 也 要 磨 吗？|jiāng huáng yě yào mó ma?|Does the turmeric need grinding too?
+我 的 胳膊 很 累。|wǒ de gē bo hěn lèi.|My arms are tired.
+他 的 胳膊 很 长。|tā de gē bo hěn cháng.|He has long arms.
+她 抓住 了 我 的 胳膊。|tā zhuā zhù le wǒ de gē bo.|She grabbed my arm.
+虫子 咬 了 我 的 胳膊。|chóng zi yǎo le wǒ de gē bo.|An insect bit my arm.
+胳膊 疼，不能 打 乒乓球。|gē bo téng, bù néng dǎ pīng pāng qiú.|My arm hurts, I cannot play table tennis.
+做 瑜伽 以后，胳膊 和 腿 都 疼。|zuò yú jiā yǐ hòu, gē bo hé tuǐ dōu téng.|After yoga my arms and legs hurt.
+孩子 睡 在 妈妈 的 胳膊 上。|hái zi shuì zài mā ma de gē bo shang.|The child is sleeping on its mother's arm.
+请 把 胳膊 放 下来。|qǐng bǎ gē bo fàng xià lai.|Please put your arms down.
+香蕉叶 可以 当 盘子。|xiāng jiāo yè kě yǐ dāng pán zi.|A banana leaf can serve as a plate.
+粽子 是 用 香蕉叶 包 的。|zòng zi shì yòng xiāng jiāo yè bāo de.|The rice dumplings are wrapped in banana leaves.
+香蕉叶 很 大，也 很 绿。|xiāng jiāo yè hěn dà, yě hěn lǜ.|Banana leaves are big and green.
+下雨 的 时候，香蕉叶 可以 当 雨伞。|xià yǔ de shí hou, xiāng jiāo yè kě yǐ dāng yǔ sǎn.|A banana leaf can be an umbrella when it rains.
+烤 鱼 下面 有 香蕉叶。|kǎo yú xià miàn yǒu xiāng jiāo yè.|There is a banana leaf under the grilled fish.
+他 去 院子 里 拿 香蕉叶。|tā qù yuàn zi lǐ ná xiāng jiāo yè.|He went to the yard to get banana leaves.
+香蕉叶 不能 吃。|xiāng jiāo yè bù néng chī.|You cannot eat banana leaves.
+米饭 在 香蕉叶 里，很 香。|mǐ fàn zài xiāng jiāo yè lǐ, hěn xiāng.|The rice in the banana leaf smells good.
+烤 玉米 很 香。|kǎo yù mǐ hěn xiāng.|The grilled corn smells good.
+我们 在 海边 烤 鱼。|wǒ men zài hǎi biān kǎo yú.|We are grilling fish by the sea.
+妈妈 在 烤 蛋糕。|mā ma zài kǎo dàn gāo.|Mom is baking a cake.
+烤 了 二十 分钟，可以 吃 了。|kǎo le èr shí fēn zhōng, kě yǐ chī le.|It has been grilling for twenty minutes, it is ready.
+你 喜欢 吃 烤 的 还是 煮 的？|nǐ xǐ huan chī kǎo de hái shi zhǔ de?|Do you like it grilled or boiled?
+请 帮 我 切 蛋糕。|qǐng bāng wǒ qiē dàn gāo.|Please help me cut the cake.
+妈妈 在 切 西瓜。|mā ma zài qiē xī guā.|Mom is cutting a watermelon.
+切 辣椒 以后 要 洗 手。|qiē là jiāo yǐ hòu yào xǐ shǒu.|Wash your hands after cutting chili peppers.
+别 哭，我 陪 你。|bié kū, wǒ péi nǐ.|Do not cry, I am with you.
+孩子 为什么 哭？|hái zi wèi shén me kū?|Why is the child crying?
+他 看 电影 的 时候 哭 了。|tā kàn diàn yǐng de shí hou kū le.|He cried during the movie.
+泳镜 在 游泳池 旁边。|yǒng jìng zài yóu yǒng chí páng biān.|The goggles are by the swimming pool.
+游泳 要 戴 泳镜。|yóu yǒng yào dài yǒng jìng.|Wear goggles when you swim.
+我 的 泳镜 坏 了。|wǒ de yǒng jìng huài le.|My goggles are broken.
+切 洋葱 的 时候，他 戴 泳镜。|qiē yáng cōng de shí hou, tā dài yǒng jìng.|He wears goggles when cutting onions.
+泳镜 太 小 了，不 舒服。|yǒng jìng tài xiǎo le, bù shū fu.|The goggles are too small and uncomfortable.
+我 忘 了 带 泳镜。|wǒ wàng le dài yǒng jìng.|I forgot to bring my goggles.
+蓝色 的 泳镜 是 弟弟 的。|lán sè de yǒng jìng shì dì di de.|The blue goggles are my little brother's.
+戴 泳镜 可以 看见 鱼。|dài yǒng jìng kě yǐ kàn jiàn yú.|With goggles you can see the fish.
+这个 辣酱 太 辣 了！|zhè ge là jiàng tài là le!|This chili sauce is too spicy!
+吃 虾 要 放 辣酱。|chī xiā yào fàng là jiàng.|Shrimp go with chili sauce.
+辣酱 是 奶奶 自己 做 的。|là jiàng shì nǎi nai zì jǐ zuò de.|Grandma made the chili sauce herself.
+河粉 里 放 一点儿 辣酱。|hé fěn lǐ fàng yì diǎn ér là jiàng.|Put a little chili sauce in the pho.
+辣酱 里 有 辣椒 和 姜。|là jiàng lǐ yǒu là jiāo hé jiāng.|There are chili peppers and ginger in the sauce.
+我 买 了 两 瓶 辣酱。|wǒ mǎi le liǎng píng là jiàng.|I bought two bottles of chili sauce.
+没有 辣酱，他 不 吃饭。|méi yǒu là jiàng, tā bù chī fàn.|He does not eat without chili sauce.
+我 给 朋友 买 纪念品。|wǒ gěi péng you mǎi jì niàn pǐn.|I am buying souvenirs for my friends.
+这个 纪念品 是 用 石头 做 的。|zhè ge jì niàn pǐn shì yòng shí tou zuò de.|This souvenir is made of stone.
+纪念品 店 在 入口 旁边。|jì niàn pǐn diàn zài rù kǒu páng biān.|The souvenir shop is next to the entrance.
+这里 的 纪念品 太 贵 了。|zhè lǐ de jì niàn pǐn tài guì le.|The souvenirs here are too expensive.
+草帽 是 很 好 的 纪念品。|cǎo mào shì hěn hǎo de jì niàn pǐn.|A straw hat is a good souvenir.
+照片 也 是 纪念品。|zhào piàn yě shì jì niàn pǐn.|Photos are souvenirs too.
+河内 是 越南 的 城市。|hé nèi shì yuè nán de chéng shì.|Hanoi is a city in Vietnam.
+河内 有 很多 摩托车。|hé nèi yǒu hěn duō mó tuō chē.|There are many motorbikes in Hanoi.
+我 在 河内 吃 了 河粉。|wǒ zài hé nèi chī le hé fěn.|I ate pho in Hanoi.
+河内 的 巷子 很 窄。|hé nèi de xiàng zi hěn zhǎi.|The alleys of Hanoi are narrow.
+从 北京 到 河内 坐 飞机 要 四 个 小时。|cóng běi jīng dào hé nèi zuò fēi jī yào sì ge xiǎo shí.|It takes four hours to fly from Beijing to Hanoi.
+河内 的 冬天 不 太 冷。|hé nèi de dōng tiān bú tài lěng.|Winter in Hanoi is not too cold.
+河内 的 咖啡 很 浓。|hé nèi de kā fēi hěn nóng.|The coffee in Hanoi is strong.
+她 是 河内 人，汉语 很 好。|tā shì hé nèi rén, hàn yǔ hěn hǎo.|She is from Hanoi, and her Chinese is very good.
+我 要 一 碗 牛肉 河粉。|wǒ yào yì wǎn niú ròu hé fěn.|I would like a bowl of beef pho.
+越南 人 早餐 吃 河粉。|yuè nán rén zǎo cān chī hé fěn.|People in Vietnam have pho for breakfast.
+这 家 河粉 店 很 有名。|zhè jiā hé fěn diàn hěn yǒu míng.|This pho place is famous.
+河粉 又 便宜 又 好吃。|hé fěn yòu pián yi yòu hǎo chī.|Pho is cheap and delicious.
+河粉 的 汤 很 香。|hé fěn de tāng hěn xiāng.|The broth of the pho smells good.
+你 会 做 河粉 吗？|nǐ huì zuò hé fěn ma?|Can you make pho?
+过马路 要 小心。|guò mǎ lù yào xiǎo xīn.|Be careful when you cross the road.
+老人 过马路 比较 慢。|lǎo rén guò mǎ lù bǐ jiào màn.|Elderly people cross the road rather slowly.
+过马路 的 时候 不要 看 手机。|guò mǎ lù de shí hou bú yào kàn shǒu jī.|Do not look at your phone when crossing the road.
+我 陪 奶奶 过马路。|wǒ péi nǎi nai guò mǎ lù.|I help Grandma cross the road.
+绿 灯 亮 了，可以 过马路。|lǜ dēng liàng le, kě yǐ guò mǎ lù.|The light is green, you can cross the road.
+过马路 要 走 斑马线。|guò mǎ lù yào zǒu bān mǎ xiàn.|Use the crosswalk to cross the road.
+小狗 不敢 过马路。|xiǎo gǒu bù gǎn guò mǎ lù.|The puppy does not dare cross the road.
+在 河内 过马路 很 难。|zài hé nèi guò mǎ lù hěn nán.|Crossing the road in Hanoi is hard.
+红绿灯 坏 了。|hóng lǜ dēng huài le.|The traffic light is broken.
+这里 没有 红绿灯，要 小心。|zhè lǐ méi yǒu hóng lǜ dēng, yào xiǎo xīn.|There is no traffic light here, be careful.
+在 第二 个 红绿灯 往前 走。|zài dì èr ge hóng lǜ dēng wǎng qián zǒu.|Go straight ahead at the second traffic light.
+红绿灯 旁边 有 斑马线。|hóng lǜ dēng páng biān yǒu bān mǎ xiàn.|There is a crosswalk by the traffic light.
+等 红绿灯 的 时候，我 听 音乐。|děng hóng lǜ dēng de shí hou, wǒ tīng yīn yuè.|I listen to music while waiting for the traffic light.
+乡下 没有 红绿灯。|xiāng xià méi yǒu hóng lǜ dēng.|There are no traffic lights in the countryside.
+斑马线 在 前面。|bān mǎ xiàn zài qián mian.|The crosswalk is ahead.
+车 停 在 斑马线 上 了。|chē tíng zài bān mǎ xiàn shang le.|The car stopped on the crosswalk.
+斑马线 是 白色 的。|bān mǎ xiàn shì bái sè de.|The crosswalk is white.
+妈妈 说：“看见 斑马线 再 走。”|mā ma shuō: kàn jiàn bān mǎ xiàn zài zǒu.|Mom said, "Walk where you see the crosswalk."
+学校 门口 有 斑马线。|xué xiào mén kǒu yǒu bān mǎ xiàn.|There is a crosswalk in front of the school.
+斑马线 上 都 是 人。|bān mǎ xiàn shang dōu shì rén.|The crosswalk is full of people.
+斗笠 很 轻。|dǒu lì hěn qīng.|A conical hat is light.
+越南 的 斗笠 很 有名。|yuè nán de dǒu lì hěn yǒu míng.|The conical hats of Vietnam are famous.
+她 戴着 斗笠 在 稻田 里 干活。|tā dài zhe dǒu lì zài dào tián lǐ gàn huó.|She works in the rice field in a conical hat.
+下雨 的 时候 戴 斗笠。|xià yǔ de shí hou dài dǒu lì.|Wear a conical hat when it rains.
+我 买 了 一 顶 斗笠。|wǒ mǎi le yì dǐng dǒu lì.|I bought a conical hat.
+奶奶 的 斗笠 是 自己 做 的。|nǎi nai de dǒu lì shì zì jǐ zuò de.|Grandma made her conical hat herself.
+斗笠 比 帽子 大。|dǒu lì bǐ mào zi dà.|A conical hat is bigger than a cap.
+太阳 太 大，这 顶 斗笠 给 你。|tài yáng tài dà, zhè dǐng dǒu lì gěi nǐ.|The sun is strong, this conical hat is for you.
+他 提着 两 个 大 袋子。|tā tí zhe liǎng ge dà dài zi.|He is carrying two big bags.
+妈妈 提着 菜 回家 了。|mā ma tí zhe cài huí jiā le.|Mom came home carrying vegetables.
+她 提着 灯笼 在 街上 走。|tā tí zhe dēng long zài jiē shang zǒu.|She walks down the street carrying a lantern.
+你 提着 什么？很 重 吗？|nǐ tí zhe shén me? hěn zhòng ma?|What are you carrying? Is it heavy?
+我 提着 行李箱 上 楼梯。|wǒ tí zhe xíng li xiāng shàng lóu tī.|I carried my suitcase up the stairs.
+摊主 提着 一 袋 草莓。|tān zhǔ tí zhe yí dài cǎo méi.|The stall owner is carrying a bag of strawberries.
+爸爸 提着 鱼，很 高兴。|bà ba tí zhe yú, hěn gāo xìng.|Dad is carrying a fish and is happy.
+抓住 我 的 手！|zhuā zhù wǒ de shǒu!|Grab my hand!
+小猫 抓住 了 一 只 虫子。|xiǎo māo zhuā zhù le yì zhī chóng zi.|The kitten caught an insect.
+车 很 快，请 抓住 椅子。|chē hěn kuài, qǐng zhuā zhù yǐ zi.|The bus is fast, hold on to the seat.
+他 抓住 了 气球。|tā zhuā zhù le qì qiú.|He caught the balloon.
+孩子 抓住 妈妈 的 外套。|hái zi zhuā zhù mā ma de wài tào.|The child is holding on to Mom's coat.
+我 抓住 了 这个 机会。|wǒ zhuā zhù le zhè ge jī huì.|I seized this opportunity.
+猴子 抓住 了 树。|hóu zi zhuā zhù le shù.|The monkey grabbed the tree.
+往前 走 一百 米 就 到。|wǎng qián zǒu yì bǎi mǐ jiù dào.|Walk a hundred meters ahead and you are there.
+请 往前 走，不要 停。|qǐng wǎng qián zǒu, bú yào tíng.|Please move forward, do not stop.
+往前 看，别 看 手机。|wǎng qián kàn, bié kàn shǒu jī.|Look ahead, not at your phone.
+我们 往前 坐 吧。|wǒ men wǎng qián zuò ba.|Let us sit further forward.
+往前 是 江，往后 是 山。|wǎng qián shì jiāng, wǎng hòu shì shān.|Ahead is the river, and behind is the mountain.
+救命，有 妖怪！|jiù mìng, yǒu yāo guài!|Help, a monster!
+他 在 水 里 喊：“救命！”|tā zài shuǐ lǐ hǎn: jiù mìng!|He shouted from the water, "Help!"
+救命 啊，我 不 会 游泳！|jiù mìng a, wǒ bú huì yóu yǒng!|Help, I cannot swim!
+听见 有人 喊 救命，我 跑 过去 了。|tīng jiàn yǒu rén hǎn jiù mìng, wǒ pǎo guò qu le.|I heard someone shout for help and ran over.
+救命，这个 太 辣 了！|jiù mìng, zhè ge tài là le!|Help, this is too spicy!
+“救命”是 很 重要 的 词。|jiù mìng shì hěn zhòng yào de cí.|"Help" is an important word.
+壁虎！救命！|bì hǔ! jiù mìng!|A gecko! Help!
+火车 要 开 了，来不及 了！|huǒ chē yào kāi le, lái bu jí le!|The train is leaving, it is too late!
+来不及 吃 早餐 了，走 吧。|lái bu jí chī zǎo cān le, zǒu ba.|There is no time for breakfast, let us go.
+我 睡过头 了，来不及 洗脸。|wǒ shuì guò tóu le, lái bu jí xǐ liǎn.|I overslept and have no time to wash my face.
+银行 要 关门 了，来不及 了。|yín háng yào guān mén le, lái bu jí le.|The bank is closing, it is too late.
+快 一点，来不及 了！|kuài yì diǎn, lái bu jí le!|Hurry up, we will be late!
+来不及 说 再见，车 就 开 了。|lái bu jí shuō zài jiàn, chē jiù kāi le.|The bus left before we could say goodbye.
+我 来不及 换 衣服。|wǒ lái bu jí huàn yī fu.|I have no time to change clothes.
+坐 地铁 来不及，坐 出租车 吧。|zuò dì tiě lái bu jí, zuò chū zū chē ba.|The subway is too slow, let us take a taxi.
+所有 的 商店 都 关门 了。|suǒ yǒu de shāng diàn dōu guān mén le.|All the shops are closed.
+所有 人 都 在 笑。|suǒ yǒu rén dōu zài xiào.|Everyone is laughing.
+我 吃 了 所有 的 饺子。|wǒ chī le suǒ yǒu de jiǎo zi.|I ate all the dumplings.
+所有 的 房间 都 有 空调。|suǒ yǒu de fáng jiān dōu yǒu kōng tiáo.|All the rooms have air conditioning.
+他 认识 所有 的 邻居。|tā rèn shi suǒ yǒu de lín jū.|He knows all the neighbors.
+她 一直 在 我 身边。|tā yì zhí zài wǒ shēn biān.|She is always by my side.
+我 的 小狗 睡 在 我 身边。|wǒ de xiǎo gǒu shuì zài wǒ shēn biān.|My puppy sleeps by my side.
+朋友 在 身边，我 不 孤单。|péng you zài shēn biān, wǒ bù gū dān.|With my friends around I am not lonely.
+身边 的 人 都 在 看 手机。|shēn biān de rén dōu zài kàn shǒu jī.|Everyone around me is looking at a phone.
+摩托车 从 我 身边 过去 了。|mó tuō chē cóng wǒ shēn biān guò qu le.|A motorbike went past me.
+护照 要 放 在 身边。|hù zhào yào fàng zài shēn biān.|Keep your passport with you.
+我 身边 没有 钱。|wǒ shēn biān méi yǒu qián.|I have no money on me.
+老人 的 孙子 在 他 身边。|lǎo rén de sūn zi zài tā shēn biān.|The old man's grandson is at his side.
+他 用 手 指 了 指 门。|tā yòng shǒu zhǐ le zhǐ mén.|He pointed at the door with his hand.
+不要 指 别人。|bú yào zhǐ bié rén.|Do not point at people.
+我 指 着 图片 点 菜。|wǒ zhǐ zhe tú piàn diǎn cài.|I order by pointing at the pictures.
+孩子 指 着 星星 问：“那 是 什么？”|hái zi zhǐ zhe xīng xing wèn: nà shì shén me?|The child pointed at a star and asked, "What is that?"
+老师 指 着 黑板 上 的 字。|lǎo shī zhǐ zhe hēi bǎn shang de zì.|The teacher is pointing at the character on the blackboard.
+她 指 着 自己 说：“是 我！”|tā zhǐ zhe zì jǐ shuō: shì wǒ!|She pointed at herself and said, "It is me!"
+司机 指 着 前面 的 牌子。|sī jī zhǐ zhe qián mian de pái zi.|The driver is pointing at the sign ahead.
+地图 上 你 指 的 是 哪儿？|dì tú shang nǐ zhǐ de shì nǎ ér?|Where are you pointing on the map?
+她 转身 走 了。|tā zhuǎn shēn zǒu le.|She turned around and left.
+我 一 转身，猴子 就 抢走 了 香蕉。|wǒ yì zhuǎn shēn, hóu zi jiù qiǎng zǒu le xiāng jiāo.|I turned around, and the monkey snatched the banana.
+请 转身，看 后面。|qǐng zhuǎn shēn, kàn hòu mian.|Please turn around and look behind you.
+他 转身 跟 我 说 再见。|tā zhuǎn shēn gēn wǒ shuō zài jiàn.|He turned around and said goodbye to me.
+听见 我 的 名字，我 转身 了。|tīng jiàn wǒ de míng zi, wǒ zhuǎn shēn le.|I heard my name and turned around.
+小狗 转身 跑 回家 了。|xiǎo gǒu zhuǎn shēn pǎo huí jiā le.|The puppy turned around and ran home.
+转身 的 时候 小心 后面 的 人。|zhuǎn shēn de shí hou xiǎo xīn hòu mian de rén.|Mind the people behind you when you turn around.
+她 转身 微笑 了。|tā zhuǎn shēn wēi xiào le.|She turned around and smiled.
+对不起，我 听错 了。|duì bu qǐ, wǒ tīng cuò le.|Sorry, I misheard.
+你 没有 听错。|nǐ méi yǒu tīng cuò.|You heard right.
+我 听错 了 时间，迟到 了。|wǒ tīng cuò le shí jiān, chí dào le.|I misheard the time and was late.
+服务员 听错 了，拿 来 了 两 碗。|fú wù yuán tīng cuò le, ná lái le liǎng wǎn.|The waiter misheard and brought two bowls.
+奶奶 常常 听错 我 的 话。|nǎi nai cháng cháng tīng cuò wǒ de huà.|Grandma often mishears me.
+是“四”还是“十”？我 常常 听错。|shì sì hái shi shí? wǒ cháng cháng tīng cuò.|Is it "four" or "ten"? I often mishear it.
+我 听错 了 价钱，以为 很 便宜。|wǒ tīng cuò le jià qián, yǐ wéi hěn pián yi.|I misheard the price and thought it was cheap.
+请 再 说 一 遍，我 怕 听错。|qǐng zài shuō yí biàn, wǒ pà tīng cuò.|Please say it again, I am afraid of mishearing.
+巷子 里 有 一 家 咖啡店。|xiàng zi lǐ yǒu yì jiā kā fēi diàn.|There is a coffee shop in the alley.
+这 条 巷子 很 安静。|zhè tiáo xiàng zi hěn ān jìng.|This alley is quiet.
+我 在 巷子 里 迷路 了。|wǒ zài xiàng zi lǐ mí lù le.|I got lost in the alleys.
+巷子 里 有 很多 猫。|xiàng zi lǐ yǒu hěn duō māo.|There are many cats in the alley.
+巷子 太 暗，我 有点儿 怕。|xiàng zi tài àn, wǒ yǒu diǎn ér pà.|The alley is too dark, I am a little scared.
+小时候 我们 在 巷子 里 玩儿。|xiǎo shí hou wǒ men zài xiàng zi lǐ wán ér.|As children we played in the alley.
+天 暗 了，回家 吧。|tiān àn le, huí jiā ba.|It is getting dark, let us go home.
+咖啡店 里 有点儿 暗。|kā fēi diàn lǐ yǒu diǎn ér àn.|It is a little dark in the coffee shop.
+房间 太 暗，看 书 对 眼睛 不 好。|fáng jiān tài àn, kàn shū duì yǎn jing bù hǎo.|The room is too dark, reading is bad for your eyes.
+墙 上 挂 着 一 张 地图。|qiáng shang guà zhe yì zhāng dì tú.|A map is hanging on the wall.
+外套 挂 在 门 后面。|wài tào guà zài mén hòu mian.|The coat is hanging behind the door.
+他 把 照片 挂 在 墙 上。|tā bǎ zhào piàn guà zài qiáng shang.|He hung the photo on the wall.
+门口 挂 着 红 灯笼。|mén kǒu guà zhe hóng dēng long.|Red lanterns are hanging at the door.
+树 上 挂 着 一个 吊床。|shù shang guà zhe yí ge diào chuáng.|A hammock is hanging from the trees.
+请 帮 我 挂 衣服。|qǐng bāng wǒ guà yī fu.|Please help me hang up the clothes.
+你 的 照片 挂 在 哪儿？|nǐ de zhào piàn guà zài nǎ ér?|Where is your photo hanging?
+草帽 挂 在 摊主 后面。|cǎo mào guà zài tān zhǔ hòu mian.|The straw hats are hanging behind the stall owner.
+塑料 凳子 很 便宜。|sù liào dèng zi hěn pián yi.|Plastic stools are cheap.
+不要 用 塑料 杯子。|bú yào yòng sù liào bēi zi.|Do not use plastic cups.
+海 里 有 太 多 塑料。|hǎi lǐ yǒu tài duō sù liào.|There is too much plastic in the sea.
+这个 椅子 是 塑料 的。|zhè ge yǐ zi shì sù liào de.|This chair is plastic.
+塑料 盒子 比 纸 盒子 好 用。|sù liào hé zi bǐ zhǐ hé zi hǎo yòng.|Plastic boxes are handier than paper ones.
+塑料 勺子 不 好用。|sù liào sháo zi bù hǎo yòng.|Plastic spoons are not handy.
+孩子 有 很多 塑料 玩具。|hái zi yǒu hěn duō sù liào wán jù.|The child has many plastic toys.
+塑料 的 东西 很 轻。|sù liào de dōng xi hěn qīng.|Plastic things are light.
+请 坐 在 凳子 上。|qǐng zuò zài dèng zi shang.|Please sit on the stool.
+这个 凳子 太 矮 了。|zhè ge dèng zi tài ǎi le.|This stool is too low.
+我们 需要 三 个 凳子。|wǒ men xū yào sān ge dèng zi.|We need three stools.
+小猫 睡 在 凳子 下面。|xiǎo māo shuì zài dèng zi xià miàn.|The kitten sleeps under the stool.
+凳子 坏 了，不要 坐。|dèng zi huài le, bú yào zuò.|The stool is broken, do not sit on it.
+街上 的 人 坐 在 小 凳子 上 吃饭。|jiē shang de rén zuò zài xiǎo dèng zi shang chī fàn.|In the street people sit on little stools and eat.
+爷爷 坐 在 凳子 上 钓鱼。|yé ye zuò zài dèng zi shang diào yú.|Grandpa is fishing, sitting on a stool.
+这 条 鱼 很 腥。|zhè tiáo yú hěn xīng.|This fish smells strong.
+新鲜 的 虾 不 腥。|xīn xiān de xiā bù xīng.|Fresh shrimp do not smell.
+这 碗 汤 有点儿 腥。|zhè wǎn tāng yǒu diǎn ér xīng.|This soup smells a little fishy.
+我 不 喜欢 腥 的 东西。|wǒ bù xǐ huan xīng de dōng xi.|I do not like things that smell fishy.
+市场 里 很 腥，都 是 鱼。|shì chǎng lǐ hěn xīng, dōu shì yú.|The market smells of fish.
+这个 鸡蛋 闻起来 很 腥。|zhè ge jī dàn wén qǐ lai hěn xīng.|This egg smells bad.
+洗 了 手，还是 很 腥。|xǐ le shǒu, hái shi hěn xīng.|I washed my hands, but they still smell of fish.
+我 只是 一个 普通 人。|wǒ zhǐ shì yí ge pǔ tōng rén.|I am just an ordinary person.
+这 是 很 普通 的 衬衫。|zhè shì hěn pǔ tōng de chèn shān.|This is a very ordinary shirt.
+我 要 普通 的 咖啡，不要 牛奶。|wǒ yào pǔ tōng de kā fēi, bú yào niú nǎi.|I would like ordinary coffee without milk.
+今天 是 普通 的 一 天。|jīn tiān shì pǔ tōng de yì tiān.|Today is an ordinary day.
+普通 的 房间 多少钱？|pǔ tōng de fáng jiān duō shao qián?|How much is a standard room?
+这个 菜 很 普通，可是 很 好吃。|zhè ge cài hěn pǔ tōng, kě shì hěn hǎo chī.|This dish is ordinary but delicious.
+他 开 一 辆 普通 的 汽车。|tā kāi yí liàng pǔ tōng de qì chē.|He drives an ordinary car.
+普通 火车 比 高铁 慢。|pǔ tōng huǒ chē bǐ gāo tiě màn.|Ordinary trains are slower than high-speed trains.
+黑咖啡 很 苦。|hēi kā fēi hěn kǔ.|Black coffee is bitter.
+我 早上 喝 黑咖啡。|wǒ zǎo shang hē hēi kā fēi.|I drink black coffee in the morning.
+黑咖啡 不 放 糖。|hēi kā fēi bú fàng táng.|Black coffee has no sugar.
+一 杯 黑咖啡，谢谢。|yì bēi hēi kā fēi, xiè xie.|A black coffee, please.
+下午 喝 黑咖啡，晚上 睡不着。|xià wǔ hē hēi kā fēi, wǎn shang shuì bu zháo.|Black coffee in the afternoon keeps me awake at night.
+黑咖啡 对 我 来 说 太 浓 了。|hēi kā fēi duì wǒ lái shuō tài nóng le.|Black coffee is too strong for me.
+爸爸 只喝 黑咖啡。|bà ba zhǐ hē hēi kā fēi.|Dad only drinks black coffee.
+蛋黄 是 黄色 的。|dàn huáng shì huáng sè de.|The egg yolk is yellow.
+我 喜欢 吃 蛋黄。|wǒ xǐ huan chī dàn huáng.|I like egg yolk.
+做 蛋糕 要 三 个 蛋黄。|zuò dàn gāo yào sān ge dàn huáng.|You need three egg yolks for the cake.
+小狗 可以 吃 蛋黄 吗？|xiǎo gǒu kě yǐ chī dàn huáng ma?|Can the puppy eat egg yolk?
+粽子 里 有 一个 蛋黄。|zòng zi lǐ yǒu yí ge dàn huáng.|There is an egg yolk in the rice dumpling.
+蛋黄 和 糖 放 在 一起。|dàn huáng hé táng fàng zài yì qǐ.|Put the egg yolk and the sugar together.
+太阳 好像 一个 大 蛋黄。|tài yáng hǎo xiàng yí ge dà dàn huáng.|The sun looks like a big egg yolk.
+他 不 吃 蛋黄。|tā bù chī dàn huáng.|He does not eat egg yolk.
+越南 咖啡 里 有 炼乳。|yuè nán kā fēi lǐ yǒu liàn rǔ.|There is condensed milk in Vietnamese coffee.
+炼乳 很 甜。|liàn rǔ hěn tián.|Condensed milk is sweet.
+面包 和 炼乳 很 好吃。|miàn bāo hé liàn rǔ hěn hǎo chī.|Bread with condensed milk is delicious.
+我 要 少 一点儿 炼乳。|wǒ yào shǎo yì diǎn ér liàn rǔ.|I would like less condensed milk.
+炼乳 在 冰箱 里。|liàn rǔ zài bīng xiāng lǐ.|The condensed milk is in the fridge.
+草莓 和 炼乳 一起 吃 很 香。|cǎo méi hé liàn rǔ yì qǐ chī hěn xiāng.|Strawberries are good with condensed milk.
+没有 牛奶 的 时候 用 炼乳。|méi yǒu niú nǎi de shí hou yòng liàn rǔ.|Use condensed milk when there is no milk.
+这 杯 咖啡 里 炼乳 太 多 了。|zhè bēi kā fēi lǐ liàn rǔ tài duō le.|There is too much condensed milk in this coffee.
+水 变成 了 冰。|shuǐ biàn chéng le bīng.|The water turned into ice.
+他 变成 了 有名 的 设计师。|tā biàn chéng le yǒu míng de shè jì shī.|He became a famous designer.
+小 村子 变成 了 大 城市。|xiǎo cūn zi biàn chéng le dà chéng shì.|The little village turned into a big city.
+天空 变成 了 金色。|tiān kōng biàn chéng le jīn sè.|The sky turned golden.
+雨 变成 了 雪。|yǔ biàn chéng le xuě.|The rain turned into snow.
+咖啡 上面 有 泡沫。|kā fēi shàng mian yǒu pào mò.|There is foam on top of the coffee.
+我 喜欢 牛奶 泡沫。|wǒ xǐ huan niú nǎi pào mò.|I like milk foam.
+啤酒 的 泡沫 太 多 了。|pí jiǔ de pào mò tài duō le.|There is too much foam on the beer.
+泡沫 很 软，好像 云。|pào mò hěn ruǎn, hǎo xiàng yún.|The foam is soft like a cloud.
+孩子 在 玩儿 泡沫。|hái zi zài wán ér pào mò.|The child is playing with the foam.
+洗澡 的 时候 有 很多 泡沫。|xǐ zǎo de shí hou yǒu hěn duō pào mò.|There is a lot of foam in the shower.
+你 的 嘴 上 有 泡沫。|nǐ de zuǐ shang yǒu pào mò.|There is foam on your lips.
+泡沫 要 先 吃，还是 先 喝 咖啡？|pào mò yào xiān chī, hái shi xiān hē kā fēi?|Do you eat the foam first or drink the coffee first?
+奶油 蛋糕 太 甜 了。|nǎi yóu dàn gāo tài tián le.|The cream cake is too sweet.
+草莓 上面 放 奶油。|cǎo méi shàng mian fàng nǎi yóu.|Put cream on the strawberries.
+这个 汤 里 有 奶油。|zhè ge tāng lǐ yǒu nǎi yóu.|There is cream in this soup.
+小猫 舔 了 我 的 奶油。|xiǎo māo tiǎn le wǒ de nǎi yóu.|The kitten licked my cream.
+奶油 蘑菇 汤 很 好喝。|nǎi yóu mó gu tāng hěn hǎo hē.|Cream of mushroom soup is delicious.
+我 不 喜欢 奶油。|wǒ bù xǐ huan nǎi yóu.|I do not like cream.
+她 的 脸 上 有 奶油。|tā de liǎn shang yǒu nǎi yóu.|There is cream on her face.
+奶油 不能 放 太 久。|nǎi yóu bù néng fàng tài jiǔ.|Cream does not keep for long.
+没有 牛奶，用 椰子 代替 吧。|méi yǒu niú nǎi, yòng yē zi dài tì ba.|There is no milk, let us use coconut instead.
+没有 人 能 代替 妈妈。|méi yǒu rén néng dài tì mā ma.|Nobody can replace Mom.
+今天 他 代替 老师 上课。|jīn tiān tā dài tì lǎo shī shàng kè.|Today he is teaching in place of the teacher.
+可以 用 糖 代替 炼乳。|kě yǐ yòng táng dài tì liàn rǔ.|You can use sugar instead of condensed milk.
+手机 不能 代替 朋友。|shǒu jī bù néng dài tì péng you.|A phone cannot replace friends.
+电脑 不能 代替 设计师。|diàn nǎo bù néng dài tì shè jì shī.|Computers cannot replace designers.
+我 用 手势 代替 说话。|wǒ yòng shǒu shì dài tì shuō huà.|I use gestures instead of words.
+没有 盘子，用 香蕉叶 代替。|méi yǒu pán zi, yòng xiāng jiāo yè dài tì.|There are no plates, use banana leaves instead.
+请 给 我 一个 勺子。|qǐng gěi wǒ yí ge sháo zi.|Please give me a spoon.
+我 用 勺子 喝 汤。|wǒ yòng sháo zi hē tāng.|I eat soup with a spoon.
+勺子 掉 在 地上 了。|sháo zi diào zài dì shang le.|The spoon fell on the floor.
+孩子 会 用 勺子 了。|hái zi huì yòng sháo zi le.|The child can use a spoon now.
+冰粉 要 用 勺子 吃。|bīng fěn yào yòng sháo zi chī.|You eat ice jelly with a spoon.
+勺子 在 碗 旁边。|sháo zi zài wǎn páng biān.|The spoon is next to the bowl.
+这个 勺子 太 大，我 的 嘴 很 小。|zhè ge sháo zi tài dà, wǒ de zuǐ hěn xiǎo.|This spoon is too big, my mouth is small.
+这个 面包 很 软。|zhè ge miàn bāo hěn ruǎn.|This bread is soft.
+我 喜欢 软 的 床。|wǒ xǐ huan ruǎn de chuáng.|I like a soft bed.
+草地 很 软，躺 下来 吧。|cǎo dì hěn ruǎn, tǎng xià lai ba.|The grass is soft, lie down.
+毯子 又 软 又 暖和。|tǎn zi yòu ruǎn yòu nuǎn huo.|The blanket is soft and warm.
+泥 太 软，车 不能 走。|ní tài ruǎn, chē bù néng zǒu.|The mud is too soft for the car to move.
+这 杯 茶 太 浓 了。|zhè bēi chá tài nóng le.|This tea is too strong.
+我 喜欢 浓 咖啡。|wǒ xǐ huan nóng kā fēi.|I like strong coffee.
+汤 很 浓，也 很 香。|tāng hěn nóng, yě hěn xiāng.|The soup is thick and smells good.
+浓 茶 让 我 睡不着。|nóng chá ràng wǒ shuì bu zháo.|Strong tea keeps me awake.
+今天 的 雾 很 浓。|jīn tiān de wù hěn nóng.|The fog is thick today.
+早上 我 需要 一 杯 浓 咖啡。|zǎo shang wǒ xū yào yì bēi nóng kā fēi.|I need a strong coffee in the morning.
+这 种 茶 不 浓。|zhè zhǒng chá bù nóng.|This tea is not strong.
+我 买 了 两 张 卧铺 票。|wǒ mǎi le liǎng zhāng wò pù piào.|I bought two sleeper tickets.
+卧铺 比 座位 贵。|wò pù bǐ zuò wèi guì.|A berth costs more than a seat.
+卧铺 很 窄，但是 舒服。|wò pù hěn zhǎi, dàn shì shū fu.|The berth is narrow but comfortable.
+坐 十 个 小时 太 累，买 卧铺 吧。|zuò shí ge xiǎo shí tài lèi, mǎi wò pù ba.|Sitting for ten hours is tiring, buy a sleeper.
+孩子 喜欢 睡 卧铺。|hái zi xǐ huan shuì wò pù.|Children like sleeping in a berth.
+卧铺 票 卖 完 了。|wò pù piào mài wán le.|The sleeper tickets are sold out.
+请问，卧铺 在 几 号 车厢？|qǐng wèn, wò pù zài jǐ hào chē xiāng?|Excuse me, in which carriage are the sleepers?
+包厢 里 有 四 个 卧铺。|bāo xiāng lǐ yǒu sì ge wò pù.|There are four berths in the compartment.
+我们 的 包厢 很 安静。|wǒ men de bāo xiāng hěn ān jìng.|Our compartment is quiet.
+包厢 的 门 坏 了。|bāo xiāng de mén huài le.|The door of the compartment is broken.
+包厢 里 还有 一 对 夫妻。|bāo xiāng lǐ hái yǒu yí duì fū qī.|There is also a couple in the compartment.
+饭店 有 包厢 吗？|fàn diàn yǒu bāo xiāng ma?|Does the restaurant have a private room?
+包厢 里 有 毯子 和 热水。|bāo xiāng lǐ yǒu tǎn zi hé rè shuǐ.|There are blankets and hot water in the compartment.
+晚上 包厢 里 有点儿 冷。|wǎn shang bāo xiāng lǐ yǒu diǎn ér lěng.|It is a little cold in the compartment at night.
+他们 在 包厢 里 吃 花生。|tā men zài bāo xiāng lǐ chī huā shēng.|They are eating peanuts in the compartment.
+我 睡 上铺，你 睡 下面。|wǒ shuì shàng pù, nǐ shuì xià miàn.|I will take the upper berth, and you sleep below.
+上铺 比较 便宜。|shàng pù bǐ jiào pián yi.|The upper berth is cheaper.
+爬 到 上铺 不 容易。|pá dào shàng pù bù róng yì.|Climbing to the upper berth is not easy.
+老人 不能 睡 上铺。|lǎo rén bù néng shuì shàng pù.|Elderly people cannot sleep in the upper berth.
+孩子 都 喜欢 上铺。|hái zi dōu xǐ huan shàng pù.|Children all like the upper berth.
+上铺 离 灯 太 近。|shàng pù lí dēng tài jìn.|The upper berth is too close to the lamp.
+我 的 外套 在 上铺。|wǒ de wài tào zài shàng pù.|My coat is on the upper berth.
+宿舍 里 我 睡 上铺。|sù shè lǐ wǒ shuì shàng pù.|I sleep in the upper bunk at the dormitory.
+奶奶 有 三 个 孙女。|nǎi nai yǒu sān ge sūn nǚ.|Grandma has three granddaughters.
+孙女 给 爷爷 唱歌。|sūn nǚ gěi yé ye chàng gē.|The granddaughter sings for Grandpa.
+他 的 孙女 很 聪明。|tā de sūn nǚ hěn cōng ming.|His granddaughter is clever.
+孙女 教 奶奶 用 手机。|sūn nǚ jiāo nǎi nai yòng shǒu jī.|The granddaughter teaches Grandma to use a phone.
+老人 陪 孙女 去 学校。|lǎo rén péi sūn nǚ qù xué xiào.|The old man goes to school with his granddaughter.
+我 孙女 爱 吃 草莓。|wǒ sūn nǚ ài chī cǎo méi.|My granddaughter loves strawberries.
+爷爷 给 孙女 买 了 一个 气球。|yé ye gěi sūn nǚ mǎi le yí ge qì qiú.|Grandpa bought his granddaughter a balloon.
+孙女 长大 了，是 大学生。|sūn nǚ zhǎng dà le, shì dà xué shēng.|The granddaughter has grown up and is a university student.
+我 弟弟 是 大学生。|wǒ dì di shì dà xué shēng.|My younger brother is a university student.
+大学生 没有 很多 钱。|dà xué shēng méi yǒu hěn duō qián.|University students do not have much money.
+她 是 河内 的 大学生。|tā shì hé nèi de dà xué shēng.|She is a university student in Hanoi.
+大学生 住 在 宿舍 里。|dà xué shēng zhù zài sù shè lǐ.|University students live in dormitories.
+那个 大学生 会 说 四 种 语言。|nà ge dà xué shēng huì shuō sì zhǒng yǔ yán.|That university student speaks four languages.
+大学生 的 票 比较 便宜。|dà xué shēng de piào bǐ jiào pián yi.|Tickets for university students are cheaper.
+这里 有 很多 大学生。|zhè lǐ yǒu hěn duō dà xué shēng.|There are many university students here.
+奶奶 包 的 粽子 最 好吃。|nǎi nai bāo de zòng zi zuì hǎo chī.|Grandma's rice dumplings are the best.
+这个 粽子 是 甜 的。|zhè ge zòng zi shì tián de.|This rice dumpling is sweet.
+你 吃 过 粽子 吗？|nǐ chī guo zòng zi ma?|Have you ever eaten a rice dumpling?
+我 一 天 吃 了 三 个 粽子。|wǒ yì tiān chī le sān ge zòng zi.|I ate three rice dumplings in one day.
+粽子 里 有 猪肉 和 花生。|zòng zi lǐ yǒu zhū ròu hé huā shēng.|There are pork and peanuts in the rice dumpling.
+我 喜欢 吃 花生。|wǒ xǐ huan chī huā shēng.|I like peanuts.
+爷爷 一边 喝 啤酒 一边 吃 花生。|yé ye yì biān hē pí jiǔ yì biān chī huā shēng.|Grandpa eats peanuts with his beer.
+花生 糖 很 甜。|huā shēng táng hěn tián.|Peanut candy is sweet.
+他 不 能 吃 花生。|tā bù néng chī huā shēng.|He cannot eat peanuts.
+我 跟 老朋友 见面 了。|wǒ gēn lǎo péng you jiàn miàn le.|I met up with an old friend.
+老朋友 从 成都 来 看 我。|lǎo péng you cóng chéng dū lái kàn wǒ.|An old friend came from Chengdu to see me.
+他们 是 三十 年 的 老朋友。|tā men shì sān shí nián de lǎo péng you.|They have been friends for thirty years.
+老朋友 见面，有 很多 话 说。|lǎo péng you jiàn miàn, yǒu hěn duō huà shuō.|Old friends have a lot to talk about when they meet.
+我 想 给 老朋友 打电话。|wǒ xiǎng gěi lǎo péng you dǎ diàn huà.|I want to call an old friend.
+很 晚 了，关灯 吧。|hěn wǎn le, guān dēng ba.|It is late, turn off the light.
+关灯 以后，我 才 睡着。|guān dēng yǐ hòu, wǒ cái shuì zháo.|I only fell asleep after the light was turned off.
+出门 以前 要 关灯。|chū mén yǐ qián yào guān dēng.|Turn off the light before you go out.
+宿舍 十一 点 关灯。|sù shè shí yī diǎn guān dēng.|The dormitory turns off the lights at eleven.
+孩子 怕 关灯。|hái zi pà guān dēng.|The child is afraid when the light is turned off.
+关灯 可以 看见 萤火虫。|guān dēng kě yǐ kàn jiàn yíng huǒ chóng.|With the light off you can see the fireflies.
+你 忘 了 关灯！|nǐ wàng le guān dēng!|You forgot to turn off the light!
+孩子 在 摇篮 里 睡觉。|hái zi zài yáo lán lǐ shuì jiào.|The child is sleeping in the cradle.
+这个 摇篮 是 爷爷 做 的。|zhè ge yáo lán shì yé ye zuò de.|Grandpa made this cradle.
+小猫 睡 在 摇篮 里。|xiǎo māo shuì zài yáo lán lǐ.|The kitten is sleeping in the cradle.
+摇篮 很 旧，但是 很 漂亮。|yáo lán hěn jiù, dàn shì hěn piào liang.|The cradle is old but beautiful.
+船 摇 得 好像 摇篮。|chuán yáo de hǎo xiàng yáo lán.|The boat rocks like a cradle.
+她 坐 在 摇篮 旁边 唱歌。|tā zuò zài yáo lán páng biān chàng gē.|She sits by the cradle and sings.
+摇篮 太 小 了，孩子 长大 了。|yáo lán tài xiǎo le, hái zi zhǎng dà le.|The cradle is too small, the child has grown.
+爸爸 晚上 打呼噜。|bà ba wǎn shang dǎ hū lu.|Dad snores at night.
+我 不 打呼噜！|wǒ bù dǎ hū lu!|I do not snore!
+他 打呼噜，我 睡不着。|tā dǎ hū lu, wǒ shuì bu zháo.|He snores, and I cannot sleep.
+我 的 狗 也 打呼噜。|wǒ de gǒu yě dǎ hū lu.|My dog snores too.
+谁 在 打呼噜？|shéi zài dǎ hū lu?|Who is snoring?
+累 的 时候，我 会 打呼噜。|lèi de shí hou, wǒ huì dǎ hū lu.|I snore when I am tired.
+同屋 打呼噜，我 要 买 耳塞。|tóng wū dǎ hū lu, wǒ yào mǎi ěr sāi.|My roommate snores, I need to buy earplugs.
+打呼噜 的 声音 好像 打雷。|dǎ hū lu de shēng yīn hǎo xiàng dǎ léi.|The snoring sounds like thunder.
+我 睡觉 要 戴 耳塞。|wǒ shuì jiào yào dài ěr sāi.|I wear earplugs to sleep.
+飞机 上 有 耳塞 吗？|fēi jī shang yǒu ěr sāi ma?|Are there earplugs on the plane?
+戴 上 耳塞，我 就 睡着 了。|dài shang ěr sāi, wǒ jiù shuì zháo le.|I put in the earplugs and fell asleep.
+这 副 耳塞 很 软。|zhè fù ěr sāi hěn ruǎn.|These earplugs are soft.
+耳塞 在 药店 可以 买。|ěr sāi zài yào diàn kě yǐ mǎi.|You can buy earplugs at the pharmacy.
+青蛙 太 吵，给 我 耳塞 吧。|qīng wā tài chǎo, gěi wǒ ěr sāi ba.|The frogs are too noisy, give me earplugs.
+我 的 耳塞 掉 了 一个。|wǒ de ěr sāi diào le yí ge.|I lost one of my earplugs.
+早上 我 喝 粥。|zǎo shang wǒ hē zhōu.|I have porridge in the morning.
+生病 的 时候 要 喝 粥。|shēng bìng de shí hou yào hē zhōu.|Eat porridge when you are ill.
+粥 太 热 了。|zhōu tài rè le.|The porridge is too hot.
+奶奶 煮 的 粥 很 香。|nǎi nai zhǔ de zhōu hěn xiāng.|Grandma's porridge smells good.
+粥 里 有 虾 和 姜。|zhōu lǐ yǒu xiā hé jiāng.|There are shrimp and ginger in the porridge.
+一 碗 粥 和 一 根 油条。|yì wǎn zhōu hé yì gēn yóu tiáo.|A bowl of porridge and a dough stick.
+我 不 喜欢 甜 粥。|wǒ bù xǐ huan tián zhōu.|I do not like sweet porridge.
+水牛 很 大，可是 不 可怕。|shuǐ niú hěn dà, kě shì bù kě pà.|Water buffaloes are big but not scary.
+孩子 坐 在 水牛 上。|hái zi zuò zài shuǐ niú shang.|The child is sitting on the water buffalo.
+水牛 喜欢 水。|shuǐ niú xǐ huan shuǐ.|Water buffaloes like water.
+小鸟 站 在 水牛 的 后背 上。|xiǎo niǎo zhàn zài shuǐ niú de hòu bèi shang.|A little bird is standing on the water buffalo's back.
+爷爷 有 两 只 水牛。|yé ye yǒu liǎng zhī shuǐ niú.|Grandpa has two water buffaloes.
+水牛 走 得 很 慢。|shuǐ niú zǒu de hěn màn.|The water buffalo walks slowly.
+村子 里 只有 五十 个 人。|cūn zi lǐ zhǐ yǒu wǔ shí ge rén.|There are only fifty people in the village.
+我 奶奶 住 在 小 村子 里。|wǒ nǎi nai zhù zài xiǎo cūn zi lǐ.|My grandma lives in a small village.
+村子 旁边 有 稻田。|cūn zi páng biān yǒu dào tián.|There are rice fields next to the village.
+从 村子 到 城市 要 两 个 小时。|cóng cūn zi dào chéng shì yào liǎng ge xiǎo shí.|It takes two hours from the village to the city.
+这个 村子 没有 网络。|zhè ge cūn zi méi yǒu wǎng luò.|This village has no internet.
+妈妈 抱 着 孩子。|mā ma bào zhe hái zi.|Mom is holding the child in her arms.
+我 想 抱 一下 小猫。|wǒ xiǎng bào yí xià xiǎo māo.|I want to hold the kitten.
+小猴子 抱 着 妈妈。|xiǎo hóu zi bào zhe mā ma.|The baby monkey is hugging its mother.
+她 抱 着 一个 玩具熊 睡觉。|tā bào zhe yí ge wán jù xióng shuì jiào.|She sleeps hugging a teddy bear.
+他们 抱 在 一起 哭 了。|tā men bào zài yì qǐ kū le.|They hugged each other and cried.
+别 抱 我，我 感冒 了。|bié bào wǒ, wǒ gǎn mào le.|Do not hug me, I have a cold.
+爸爸 抱 着 孩子 过马路。|bà ba bào zhe hái zi guò mǎ lù.|Dad crossed the road with the child in his arms.
+孙女 抱 着 爷爷 说 再见。|sūn nǚ bào zhe yé ye shuō zài jiàn.|The granddaughter hugged Grandpa and said goodbye.
+孩子 找不到 妈妈，哭 了。|hái zi zhǎo bu dào mā ma, kū le.|The child could not find Mom and cried.
+她 高兴 得 哭 了。|tā gāo xìng de kū le.|She cried for joy.
+别 哭 了，吃 冰淇淋 吧。|bié kū le, chī bīng qí lín ba.|Stop crying and have some ice cream.
+灯光 很 暗，我 看不清楚 菜单。|dēng guāng hěn àn, wǒ kàn bu qīng chu cài dān.|The light is dim, and I cannot see the menu clearly.
+市场 里 的 花生 很 新鲜。|shì chǎng lǐ de huā shēng hěn xīn xiān.|The peanuts at the market are fresh.
+老朋友 送 我 一 顶 草帽。|lǎo péng you sòng wǒ yì dǐng cǎo mào.|An old friend gave me a straw hat.
+我 不 会 讲价。|wǒ bú huì jiǎng jià.|I am not good at bargaining.
+在 商场 不能 讲价。|zài shāng chǎng bù néng jiǎng jià.|You cannot bargain in a shopping mall.
+妈妈 讲价 很 厉害。|mā ma jiǎng jià hěn lì hai.|Mom is great at bargaining.
+买 纪念品 的 时候 可以 讲价。|mǎi jì niàn pǐn de shí hou kě yǐ jiǎng jià.|You can bargain when you buy souvenirs.
+讲价 的 时候 要 微笑。|jiǎng jià de shí hou yào wēi xiào.|Smile when you bargain.
+我 跟 摊主 讲价 了 十 分钟。|wǒ gēn tān zhǔ jiǎng jià le shí fēn zhōng.|I bargained with the stall owner for ten minutes.
+你 教 我 讲价 吧。|nǐ jiāo wǒ jiǎng jià ba.|Teach me to bargain.
+讲价 以后，草帽 便宜 了 一半。|jiǎng jià yǐ hòu, cǎo mào pián yi le yí bàn.|After some bargaining the straw hat was half the price.
+这些 咖啡豆 很 香。|zhè xiē kā fēi dòu hěn xiāng.|These coffee beans smell good.
+我 买 了 一 袋 咖啡豆。|wǒ mǎi le yí dài kā fēi dòu.|I bought a bag of coffee beans.
+越南 的 咖啡豆 很 有名。|yuè nán de kā fēi dòu hěn yǒu míng.|Coffee beans from Vietnam are famous.
+咖啡豆 多少钱 一 公斤？|kā fēi dòu duō shao qián yì gōng jīn?|How much are the coffee beans per kilo?
+家里 没有 咖啡豆 了。|jiā lǐ méi yǒu kā fēi dòu le.|We are out of coffee beans at home.
+新鲜 的 咖啡豆 最 好。|xīn xiān de kā fēi dòu zuì hǎo.|Fresh coffee beans are best.
+那 顶 帽子 是 谁 的？|nà dǐng mào zi shì shéi de?|Whose hat is that?
+我 有 三 顶 帽子。|wǒ yǒu sān dǐng mào zi.|I have three hats.
+他 买 了 一 顶 橙色 的 头盔 吗？|tā mǎi le yì dǐng chéng sè de tóu kuī ma?|Did he buy an orange helmet?
+这 顶 草帽 很 适合 你。|zhè dǐng cǎo mào hěn shì hé nǐ.|This straw hat suits you.
+哪 顶 比较 便宜？|nǎ dǐng bǐ jiào pián yi?|Which hat is cheaper?
+去 海边 要 戴 草帽。|qù hǎi biān yào dài cǎo mào.|Wear a straw hat to the sea.
+风 吹走 了 我 的 草帽。|fēng chuī zǒu le wǒ de cǎo mào.|The wind blew my straw hat away.
+奶奶 戴着 草帽 在 菜园 里 干活。|nǎi nai dài zhe cǎo mào zài cài yuán lǐ gàn huó.|Grandma works in the garden in a straw hat.
+摊主 找钱 给 我。|tān zhǔ zhǎo qián gěi wǒ.|The stall owner gave me my change.
+这个 摊主 会 说 汉语。|zhè ge tān zhǔ huì shuō hàn yǔ.|This stall owner speaks Chinese.
+摊主 说：“成交！”|tān zhǔ shuō: chéng jiāo!|The stall owner said, "Deal!"
+一 块 人民币 是 多少 越南盾？|yí kuài rén mín bì shì duō shao yuè nán dùn?|How many Vietnamese dong is one yuan?
+我 没有 越南盾 了。|wǒ méi yǒu yuè nán dùn le.|I have no Vietnamese dong left.
+河粉 是 五万 越南盾。|hé fěn shì wǔ wàn yuè nán dùn.|The pho is fifty thousand dong.
+在 机场 可以 换 越南盾。|zài jī chǎng kě yǐ huàn yuè nán dùn.|You can change money into dong at the airport.
+越南盾 的 钞票 很 漂亮。|yuè nán dùn de chāo piào hěn piào liang.|Vietnamese banknotes are beautiful.
+这 杯 咖啡 要 两万 越南盾。|zhè bēi kā fēi yào liǎng wàn yuè nán dùn.|This coffee costs twenty thousand dong.
+越南盾 有 太 多 零。|yuè nán dùn yǒu tài duō líng.|Dong have too many zeros.
+请 数 一下 越南盾。|qǐng shǔ yí xià yuè nán dùn.|Please count the dong.
+十万 越南盾 不 是 很多 钱。|shí wàn yuè nán dùn bú shì hěn duō qián.|A hundred thousand dong is not much money.
+这里 可以 用 人民币 吗？|zhè lǐ kě yǐ yòng rén mín bì ma?|Can I use yuan here?
+我 想 换 一百 块 人民币。|wǒ xiǎng huàn yì bǎi kuài rén mín bì.|I would like to change a hundred yuan.
+门票 是 五十 块 人民币。|mén piào shì wǔ shí kuài rén mín bì.|The entrance ticket is fifty yuan.
+人民币 的 颜色 不 一样。|rén mín bì de yán sè bù yí yàng.|The yuan notes are different colors.
+在 越南 不能 用 人民币。|zài yuè nán bù néng yòng rén mín bì.|You cannot use yuan in Vietnam.
+我 的 头 有点儿 晕。|wǒ de tóu yǒu diǎn ér yūn.|I feel a little dizzy.
+坐 船 的 时候，我 很 晕。|zuò chuán de shí hou, wǒ hěn yūn.|I feel dizzy on boats.
+太阳 太 大，她 晕 了。|tài yáng tài dà, tā yūn le.|The sun was too strong, and she felt dizzy.
+倒立 以后，我 的 头 很 晕。|dào lì yǐ hòu, wǒ de tóu hěn yūn.|I was dizzy after the headstand.
+数字 太 多，我 看 晕 了。|shù zì tài duō, wǒ kàn yūn le.|So many numbers make me dizzy.
+没有 吃 早餐，我 有点儿 晕。|méi yǒu chī zǎo cān, wǒ yǒu diǎn ér yūn.|I skipped breakfast and feel a little dizzy.
+站 在 山顶 往 下 看，我 晕 了。|zhàn zài shān dǐng wǎng xià kàn, wǒ yūn le.|I felt dizzy looking down from the top.
+你 为什么 这么 伤心？|nǐ wèi shén me zhè me shāng xīn?|Why are you so sad?
+手机 坏 了，他 很 伤心。|shǒu jī huài le, tā hěn shāng xīn.|His phone broke, and he is sad.
+别 伤心，我们 再 买 一个。|bié shāng xīn, wǒ men zài mǎi yí ge.|Do not be sad, we will buy another one.
+这个 电影 很 伤心，我 哭 了。|zhè ge diàn yǐng hěn shāng xīn, wǒ kū le.|The movie was sad, and I cried.
+她 伤心 的 时候 吃 巧克力。|tā shāng xīn de shí hou chī qiǎo kè lì.|She eats chocolate when she is sad.
+朋友 走 了，我 有点儿 伤心。|péng you zǒu le, wǒ yǒu diǎn ér shāng xīn.|My friend left, and I am a little sad.
+气球 吹走 了，孩子 很 伤心。|qì qiú chuī zǒu le, hái zi hěn shāng xīn.|The balloon blew away, and the child was sad.
+小狗 找不到 骨头，很 伤心。|xiǎo gǒu zhǎo bu dào gǔ tou, hěn shāng xīn.|The puppy cannot find its bone and is sad.
+十 块？成交！|shí kuài? chéng jiāo!|Ten yuan? Deal!
+我们 握手，成交 了。|wǒ men wò shǒu, chéng jiāo le.|We shook hands on the deal.
+讲价 讲 了 很 久，最后 成交 了。|jiǎng jià jiǎng le hěn jiǔ, zuì hòu chéng jiāo le.|After long bargaining we had a deal.
+房子 昨天 成交 了。|fáng zi zuó tiān chéng jiāo le.|The house was sold yesterday.
+两 顶 二十 块，成交 吗？|liǎng dǐng èr shí kuài, chéng jiāo ma?|Two hats for twenty yuan, deal?
+卖家 说：“好 吧，成交。”|mài jiā shuō: hǎo ba, chéng jiāo.|The seller said, "All right, deal."
+价钱 太 高，没有 成交。|jià qián tài gāo, méi yǒu chéng jiāo.|The price was too high, and there was no deal.
+这 张 钞票 是 新 的。|zhè zhāng chāo piào shì xīn de.|This banknote is new.
+我 掉 了 一 张 钞票。|wǒ diào le yì zhāng chāo piào.|I dropped a banknote.
+钞票 上 有 几 个 零？|chāo piào shang yǒu jǐ ge líng?|How many zeros are there on the banknote?
+口袋 里 有 一 张 旧 钞票。|kǒu dai lǐ yǒu yì zhāng jiù chāo piào.|There is an old banknote in the pocket.
+你 有 小 一点儿 的 钞票 吗？|nǐ yǒu xiǎo yì diǎn ér de chāo piào ma?|Do you have a smaller banknote?
+现在 很多 人 不用 钞票。|xiàn zài hěn duō rén bú yòng chāo piào.|Many people do not use banknotes now.
+不用 找钱 了，谢谢。|bú yòng zhǎo qián le, xiè xie.|Keep the change, thank you.
+你 还 没 给 我 找钱。|nǐ hái méi gěi wǒ zhǎo qián.|You have not given me my change yet.
+司机 没有 小 钞票，不能 找钱。|sī jī méi yǒu xiǎo chāo piào, bù néng zhǎo qián.|The driver has no small notes and cannot give change.
+收银员 找钱 很 快。|shōu yín yuán zhǎo qián hěn kuài.|The cashier gives change quickly.
+她 找钱 找 错 了。|tā zhǎo qián zhǎo cuò le.|She gave me the wrong change.
+扫码 付钱 就 不用 找钱。|sǎo mǎ fù qián jiù bú yòng zhǎo qián.|If you pay by scanning a code, no change is needed.
+我 在 等 摊主 找钱。|wǒ zài děng tān zhǔ zhǎo qián.|I am waiting for the stall owner to give me my change.
+找钱 的 时候 要 数 一 遍。|zhǎo qián de shí hou yào shǔ yí biàn.|Count the money when you get change.
+桥 下面 有 船。|qiáo xià miàn yǒu chuán.|There are boats under the bridge.
+我们 在 桥 上 见面 吧。|wǒ men zài qiáo shang jiàn miàn ba.|Let us meet on the bridge.
+这 座 桥 有 一百 年 了。|zhè zuò qiáo yǒu yì bǎi nián le.|This bridge is a hundred years old.
+过 了 桥 就 是 市场。|guò le qiáo jiù shì shì chǎng.|The market is right across the bridge.
+龙 几 点 喷火？|lóng jǐ diǎn pēn huǒ?|What time does the dragon breathe fire?
+孩子 喜欢 看 喷火。|hái zi xǐ huan kàn pēn huǒ.|Children like watching the fire.
+火山 今天 会不会 喷火？|huǒ shān jīn tiān huì bu huì pēn huǒ?|Will the volcano spit fire today?
+喷火 的 表演 很 可怕。|pēn huǒ de biǎo yǎn hěn kě pà.|The fire show is scary.
+龙 喷火 的 时候，大家 都 鼓掌。|lóng pēn huǒ de shí hou, dà jiā dōu gǔ zhǎng.|Everyone claps when the dragon breathes fire.
+今天 下雨，龙 还 会 喷火 吗？|jīn tiān xià yǔ, lóng hái huì pēn huǒ ma?|It is raining today, will the dragon still breathe fire?
+我 拍 了 喷火 的 视频。|wǒ pāi le pēn huǒ de shì pín.|I took a video of the fire.
+我 辣 得 好像 要 喷火！|wǒ là de hǎo xiàng yào pēn huǒ!|It is so spicy that I could breathe fire!
+红色 的 气球 多少钱？|hóng sè de qì qiú duō shao qián?|How much is the red balloon?
+门口 有 很多 气球。|mén kǒu yǒu hěn duō qì qiú.|There are many balloons at the door.
+煮 玉米 比 烤 玉米 甜。|zhǔ yù mǐ bǐ kǎo yù mǐ tián.|Boiled corn is sweeter than grilled corn.
+我 早餐 吃 了 一 根 玉米。|wǒ zǎo cān chī le yì gēn yù mǐ.|I had an ear of corn for breakfast.
+玉米 是 黄色 的。|yù mǐ shì huáng sè de.|Corn is yellow.
+乡下 的 玉米 特别 甜。|xiāng xià de yù mǐ tè bié tián.|Corn from the countryside is especially sweet.
+农民 在 卖 玉米。|nóng mín zài mài yù mǐ.|A farmer is selling corn.
+公鸡 喜欢 吃 玉米。|gōng jī xǐ huan chī yù mǐ.|Roosters like corn.
+甘蔗汁 很 甜。|gān zhe zhī hěn tián.|Sugarcane juice is sweet.
+我 要 一 杯 冰 甘蔗汁。|wǒ yào yì bēi bīng gān zhe zhī.|I would like an iced sugarcane juice.
+夏天 街上 有人 卖 甘蔗汁。|xià tiān jiē shang yǒu rén mài gān zhe zhī.|In summer people sell sugarcane juice in the streets.
+甘蔗汁 是 绿色 的 还是 黄色 的？|gān zhe zhī shì lǜ sè de hái shi huáng sè de?|Is sugarcane juice green or yellow?
+越南 的 甘蔗汁 很 便宜。|yuè nán de gān zhe zhī hěn pián yi.|Sugarcane juice is cheap in Vietnam.
+甘蔗汁 里 不用 放 糖。|gān zhe zhī lǐ bú yòng fàng táng.|You do not need sugar in sugarcane juice.
+一边 走 一边 喝 甘蔗汁，真 舒服。|yì biān zǒu yì biān hē gān zhe zhī, zhēn shū fu.|It is nice to walk along drinking sugarcane juice.
+你 喝 过 甘蔗汁 吗？|nǐ hē guo gān zhe zhī ma?|Have you ever had sugarcane juice?
+这个 位置 很 好。|zhè ge wèi zhi hěn hǎo.|This is a good spot.
+我们 找 一个 靠窗 的 位置 吧。|wǒ men zhǎo yí ge kào chuāng de wèi zhi ba.|Let us find a place by the window.
+请 把 你 的 位置 发 给 我。|qǐng bǎ nǐ de wèi zhi fā gěi wǒ.|Please send me your location.
+酒店 的 位置 很 方便。|jiǔ diàn de wèi zhi hěn fāng biàn.|The hotel is in a convenient location.
+这 是 我 的 位置，对不起。|zhè shì wǒ de wèi zhi, duì bu qǐ.|Sorry, this is my place.
+后面 还有 位置 吗？|hòu mian hái yǒu wèi zhi ma?|Is there still room at the back?
+看 表演，这个 位置 最 好。|kàn biǎo yǎn, zhè ge wèi zhi zuì hǎo.|This is the best spot for watching the show.
+地图 上 没有 我 的 位置。|dì tú shang méi yǒu wǒ de wèi zhi.|My location is not on the map.
+孩子 在 空地 上 玩儿 球。|hái zi zài kòng dì shang wán ér qiú.|The children are playing ball on the empty lot.
+这 块 空地 可以 停车。|zhè kuài kòng dì kě yǐ tíng chē.|You can park on this empty lot.
+村子 前面 有 一 块 空地。|cūn zi qián mian yǒu yí kuài kòng dì.|There is an open space in front of the village.
+空地 上 有 人 在 跳舞。|kòng dì shang yǒu rén zài tiào wǔ.|People are dancing in the open space.
+我们 在 空地 上 放 风筝。|wǒ men zài kòng dì shang fàng fēng zheng.|We are flying kites on the open ground.
+学校 后面 是 空地。|xué xiào hòu mian shì kòng dì.|There is an empty lot behind the school.
+这 块 空地 太 小 了。|zhè kuài kòng dì tài xiǎo le.|This empty lot is too small.
+晚上 空地 变成 了 夜市。|wǎn shang kòng dì biàn chéng le yè shì.|In the evening the empty lot turns into a night market.
+下雨 了，穿 雨衣 吧。|xià yǔ le, chuān yǔ yī ba.|It is raining, put on a raincoat.
+骑 摩托车 要 穿 雨衣。|qí mó tuō chē yào chuān yǔ yī.|Wear a raincoat on a motorbike.
+我 的 雨衣 是 紫色 的。|wǒ de yǔ yī shì zǐ sè de.|My raincoat is purple.
+小狗 也 有 雨衣。|xiǎo gǒu yě yǒu yǔ yī.|The puppy has a raincoat too.
+雨衣 比 雨伞 方便。|yǔ yī bǐ yǔ sǎn fāng biàn.|A raincoat is handier than an umbrella.
+这 件 雨衣 太 短 了。|zhè jiàn yǔ yī tài duǎn le.|This raincoat is too short.
+新年 的 时候，大家 一起 倒数。|xīn nián de shí hou, dà jiā yì qǐ dào shǔ.|At New Year everyone counts down together.
+倒数 以后，烟花 开始 了。|dào shǔ yǐ hòu, yān huā kāi shǐ le.|After the countdown the fireworks began.
+我们 从 十 开始 倒数。|wǒ men cóng shí kāi shǐ dào shǔ.|We count down from ten.
+孩子 学会 了 倒数。|hái zi xué huì le dào shǔ.|The child has learned to count backwards.
+还有 十 秒，倒数 吧！|hái yǒu shí miǎo, dào shǔ ba!|Ten seconds left, start the countdown!
+倒数 的 时候 我 很 兴奋。|dào shǔ de shí hou wǒ hěn xīng fèn.|I am excited during the countdown.
+倒数 三 天，我 就 去 巴厘岛 了！|dào shǔ sān tiān, wǒ jiù qù bā lí dǎo le!|Three days to go, and I am off to Bali!
+裁判 开始 倒数 了。|cái pàn kāi shǐ dào shǔ le.|The referee began the countdown.
+大家 都 在 鼓掌。|dà jiā dōu zài gǔ zhǎng.|Everyone is clapping.
+表演 结束，人们 鼓掌。|biǎo yǎn jié shù, rén men gǔ zhǎng.|The show ended, and people clapped.
+她 唱 完 歌，我们 大声 鼓掌。|tā chàng wán gē, wǒ men dà shēng gǔ zhǎng.|She finished her song, and we clapped loudly.
+请 大家 鼓掌！|qǐng dà jiā gǔ zhǎng!|Please clap, everyone!
+老师 微笑 着 鼓掌。|lǎo shī wēi xiào zhe gǔ zhǎng.|The teacher clapped with a smile.
+没有 人 鼓掌，他 很 伤心。|méi yǒu rén gǔ zhǎng, tā hěn shāng xīn.|Nobody clapped, and he was sad.
+鼓掌 的 声音 很 大。|gǔ zhǎng de shēng yīn hěn dà.|The applause is loud.
+孙女 跳舞，爷爷 鼓掌。|sūn nǚ tiào wǔ, yé ye gǔ zhǎng.|The granddaughter dances, and Grandpa claps.
+表演 几 点 开始？|biǎo yǎn jǐ diǎn kāi shǐ?|What time does the show start?
+昨天 的 表演 很 有意思。|zuó tiān de biǎo yǎn hěn yǒu yì si.|Yesterday's show was interesting.
+学生 们 在 准备 表演。|xué shēng men zài zhǔn bèi biǎo yǎn.|The students are preparing a show.
+张开 嘴，说“啊”。|zhāng kāi zuǐ, shuō a.|Open your mouth and say "ah".
+小鸟 张开 嘴 等 虫子。|xiǎo niǎo zhāng kāi zuǐ děng chóng zi.|The little bird opened its beak and waited for an insect.
+她 张开 胳膊 抱 我。|tā zhāng kāi gē bo bào wǒ.|She opened her arms and hugged me.
+请 张开 你 的 手。|qǐng zhāng kāi nǐ de shǒu.|Please open your hand.
+孩子 张开 手 说：“没有 糖 了。”|hái zi zhāng kāi shǒu shuō: méi yǒu táng le.|The child opened his hand and said, "No more candy."
+小猫 张开 嘴，好像 在 笑。|xiǎo māo zhāng kāi zuǐ, hǎo xiàng zài xiào.|The kitten opened its mouth as if it were smiling.
+这个 蛋糕 看起来 很 好吃。|zhè ge dàn gāo kàn qǐ lai hěn hǎo chī.|This cake looks delicious.
+你 今天 看起来 很 累。|nǐ jīn tiān kàn qǐ lai hěn lèi.|You look tired today.
+他 看起来 不 高兴。|tā kàn qǐ lai bù gāo xìng.|He looks unhappy.
+这个 菜 看起来 很 辣。|zhè ge cài kàn qǐ lai hěn là.|This dish looks spicy.
+金桥 在 山 上。|jīn qiáo zài shān shang.|The Golden Bridge is on a mountain.
+我 想 去 岘港 看 金桥。|wǒ xiǎng qù xiàn gǎng kàn jīn qiáo.|I want to go to Da Nang to see the Golden Bridge.
+从 金桥 可以 看见 大海。|cóng jīn qiáo kě yǐ kàn jiàn dà hǎi.|You can see the sea from the Golden Bridge.
+金桥 上 有 很多 游客。|jīn qiáo shang yǒu hěn duō yóu kè.|There are many tourists on the Golden Bridge.
+早上 去 金桥，人 比较 少。|zǎo shang qù jīn qiáo, rén bǐ jiào shǎo.|There are fewer people if you go to the Golden Bridge in the morning.
+坐 缆车 去 金桥。|zuò lǎn chē qù jīn qiáo.|Take the cable car to the Golden Bridge.
+今天 金桥 上 有 雾。|jīn tiān jīn qiáo shang yǒu wù.|There is fog on the Golden Bridge today.
+金桥 真 的 是 金色 的。|jīn qiáo zhēn de shì jīn sè de.|The Golden Bridge really is golden.
+她 托着 一 杯 热茶。|tā tuō zhe yì bēi rè chá.|She is holding a cup of hot tea on her palm.
+两 只 手 托着 金桥。|liǎng zhī shǒu tuō zhe jīn qiáo.|Two hands hold up the Golden Bridge.
+服务员 托着 盘子 走 过来。|fú wù yuán tuō zhe pán zi zǒu guò lái.|The waiter came up carrying a plate.
+他 托着 小鸟，不敢 动。|tā tuō zhe xiǎo niǎo, bù gǎn dòng.|He held the little bird on his palm and did not dare move.
+孩子 托着 脸 想 问题。|hái zi tuō zhe liǎn xiǎng wèn tí.|The child thinks with his face in his hands.
+雕像 的 手 托着 一个 球。|diāo xiàng de shǒu tuō zhe yí ge qiú.|The statue holds up a ball in its hand.
+爸爸 托着 孩子 爬 树。|bà ba tuō zhe hái zi pá shù.|Dad held the child up to climb the tree.
+她 托着 蛋糕，慢慢 走。|tā tuō zhe dàn gāo, màn màn zǒu.|She walked slowly, carrying the cake on her hands.
+门票 多少钱？|mén piào duō shao qián?|How much is the entrance ticket?
+我 在 网上 买 了 门票。|wǒ zài wǎng shang mǎi le mén piào.|I bought the entrance tickets online.
+孩子 不用 买 门票。|hái zi bú yòng mǎi mén piào.|Children do not need an entrance ticket.
+天气 热，穿 短袖 吧。|tiān qì rè, chuān duǎn xiù ba.|It is hot, wear a T-shirt.
+这 件 短袖 是 新 的。|zhè jiàn duǎn xiù shì xīn de.|This T-shirt is new.
+晚上 冷，短袖 不够 暖和。|wǎn shang lěng, duǎn xiù bú gòu nuǎn huo.|It is cold in the evening, a T-shirt is not warm enough.
+我 买 了 两 件 短袖。|wǒ mǎi le liǎng jiàn duǎn xiù.|I bought two T-shirts.
+冬天 他 也 穿 短袖。|dōng tiān tā yě chuān duǎn xiù.|He wears a T-shirt even in winter.
+绿色 的 短袖 很 好看。|lǜ sè de duǎn xiù hěn hǎo kàn.|The green T-shirt looks nice.
+短袖 和 短裤 都 在 行李箱 里。|duǎn xiù hé duǎn kù dōu zài xíng li xiāng lǐ.|The T-shirts and shorts are in the suitcase.
+在 巴厘岛 每天 穿 短袖 和 短裤。|zài bā lí dǎo měi tiān chuān duǎn xiù hé duǎn kù.|In Bali I wear a T-shirt and shorts every day.
+夏天 我 喜欢 穿 短裤。|xià tiān wǒ xǐ huan chuān duǎn kù.|I like wearing shorts in summer.
+这 条 短裤 没有 口袋。|zhè tiáo duǎn kù méi yǒu kǒu dai.|These shorts have no pockets.
+跑步 要 穿 短裤。|pǎo bù yào chuān duǎn kù.|Wear shorts for running.
+他 穿着 短裤 去 上班。|tā chuān zhe duǎn kù qù shàng bān.|He goes to work in shorts.
+我 的 短裤 湿 了。|wǒ de duǎn kù shī le.|My shorts are wet.
+缆车 很 慢，但是 很 舒服。|lǎn chē hěn màn, dàn shì hěn shū fu.|The cable car is slow but comfortable.
+缆车 里 可以 坐 八 个 人。|lǎn chē lǐ kě yǐ zuò bā ge rén.|Eight people can sit in the cable car.
+从 缆车 上 看，森林 真 美。|cóng lǎn chē shang kàn, sēn lín zhēn měi.|The forest is beautiful from the cable car.
+缆车 停 了，大家 很 紧张。|lǎn chē tíng le, dà jiā hěn jǐn zhāng.|The cable car stopped, and everyone was nervous.
+坐 缆车 要 买 票 吗？|zuò lǎn chē yào mǎi piào ma?|Do you need a ticket for the cable car?
+我 恐高，不 坐 飞机。|wǒ kǒng gāo, bú zuò fēi jī.|I am afraid of heights and do not fly.
+你 恐高 吗？|nǐ kǒng gāo ma?|Are you afraid of heights?
+她 恐高，可是 想 坐 缆车。|tā kǒng gāo, kě shì xiǎng zuò lǎn chē.|She is afraid of heights but wants to take the cable car.
+恐高 的 人 不 喜欢 大桥。|kǒng gāo de rén bù xǐ huan dà qiáo.|People afraid of heights do not like big bridges.
+爸爸 恐高，不敢 往 下 看。|bà ba kǒng gāo, bù gǎn wǎng xià kàn.|Dad is afraid of heights and does not dare look down.
+我 小时候 不 恐高。|wǒ xiǎo shí hou bù kǒng gāo.|I was not afraid of heights as a child.
+他 恐高，腿 在 发抖。|tā kǒng gāo, tuǐ zài fā dǒu.|He is afraid of heights, and his legs are shaking.
+冬天 要 穿 羽绒服。|dōng tiān yào chuān yǔ róng fú.|Wear a down jacket in winter.
+这 件 羽绒服 很 轻。|zhè jiàn yǔ róng fú hěn qīng.|This down jacket is light.
+羽绒服 又 暖和 又 软。|yǔ róng fú yòu nuǎn huo yòu ruǎn.|The down jacket is warm and soft.
+我 的 羽绒服 是 黑色 的。|wǒ de yǔ róng fú shì hēi sè de.|My down jacket is black.
+羽绒服 太 贵 了，便宜 一点儿 吧。|yǔ róng fú tài guì le, pián yi yì diǎn ér ba.|The down jacket is too expensive, make it cheaper.
+在 海边 不用 穿 羽绒服。|zài hǎi biān bú yòng chuān yǔ róng fú.|You do not need a down jacket by the sea.
+她 冷，我 把 羽绒服 给 她 了。|tā lěng, wǒ bǎ yǔ róng fú gěi tā le.|She was cold, and I gave her my down jacket.
+你 的 帽子 真 好笑。|nǐ de mào zi zhēn hǎo xiào.|Your hat is so funny.
+这 不 好笑！|zhè bù hǎo xiào!|This is not funny!
+爷爷 讲 了 一个 好笑 的 故事。|yé ye jiǎng le yí ge hǎo xiào de gù shi.|Grandpa told a funny story.
+小猴子 的 动作 很 好笑。|xiǎo hóu zi de dòng zuò hěn hǎo xiào.|The baby monkey's movements are funny.
+他 觉得 自己 很 好笑。|tā jué de zì jǐ hěn hǎo xiào.|He thinks he is funny.
+早上 有 雾，开车 要 小心。|zǎo shang yǒu wù, kāi chē yào xiǎo xīn.|It is foggy in the morning, drive carefully.
+雾 太 大，飞机 不能 出发。|wù tài dà, fēi jī bù néng chū fā.|The fog is too thick for the plane to leave.
+山 在 雾 里，我们 看不见。|shān zài wù lǐ, wǒ men kàn bu jiàn.|The mountain is in the fog, and we cannot see it.
+雾 里 有人 在 喊。|wù lǐ yǒu rén zài hǎn.|Someone is shouting in the fog.
+太阳 出来，雾 就 没有 了。|tài yáng chū lai, wù jiù méi yǒu le.|The sun came out, and the fog was gone.
+湖 上 都 是 雾。|hú shang dōu shì wù.|The lake is covered in fog.
+有 雾，看不见 远处 的 桥。|yǒu wù, kàn bu jiàn yuǎn chù de qiáo.|It is foggy, I cannot see the bridge in the distance.
+关灯 以后，我 什么 都 看不见。|guān dēng yǐ hòu, wǒ shén me dōu kàn bu jiàn.|With the light off I cannot see anything.
+坐 在 后面 看不见 屏幕。|zuò zài hòu mian kàn bu jiàn píng mù.|You cannot see the screen from the back.
+太 暗 了，我 看不见 你。|tài àn le, wǒ kàn bu jiàn nǐ.|It is too dark, I cannot see you.
+冬天 我 想 喝 热巧克力。|dōng tiān wǒ xiǎng hē rè qiǎo kè lì.|I want hot chocolate in winter.
+一 杯 热巧克力，谢谢。|yì bēi rè qiǎo kè lì, xiè xie.|A hot chocolate, please.
+热巧克力 上面 有 奶油。|rè qiǎo kè lì shàng mian yǒu nǎi yóu.|There is cream on the hot chocolate.
+热巧克力 比 咖啡 甜。|rè qiǎo kè lì bǐ kā fēi tián.|Hot chocolate is sweeter than coffee.
+孩子 都 爱 喝 热巧克力。|hái zi dōu ài hē rè qiǎo kè lì.|Children all love hot chocolate.
+喝 了 热巧克力，我 不 发抖 了。|hē le rè qiǎo kè lì, wǒ bù fā dǒu le.|I stopped shivering after the hot chocolate.
+山顶 的 热巧克力 很 贵。|shān dǐng de rè qiǎo kè lì hěn guì.|The hot chocolate on the mountaintop is expensive.
+我们 一边 喝 热巧克力 一边 看 雪。|wǒ men yì biān hē rè qiǎo kè lì yì biān kàn xuě.|We drink hot chocolate and watch the snow.
+风 吹走 了 我 的 帽子。|fēng chuī zǒu le wǒ de mào zi.|The wind blew my hat away.
+地图 吹走 了，怎么办？|dì tú chuī zǒu le, zěn me bàn?|The map has blown away, what now?
+我 的 钱 吹走 了！|wǒ de qián chuī zǒu le!|My money has blown away!
+气球 吹走 了，孩子 哭 了。|qì qiú chuī zǒu le, hái zi kū le.|The balloon blew away, and the child cried.
+风 把 云 吹走 了。|fēng bǎ yún chuī zǒu le.|The wind blew the clouds away.
+小心，别 让 风 吹走 门票。|xiǎo xīn, bié ràng fēng chuī zǒu mén piào.|Careful, do not let the wind blow the tickets away.
+风 太 大，雨伞 吹走 了。|fēng tài dà, yǔ sǎn chuī zǒu le.|It was so windy that my umbrella blew away.
+太阳 出现 了。|tài yáng chū xiàn le.|The sun appeared.
+夜空 里 出现 了 银河。|yè kōng lǐ chū xiàn le yín hé.|The Milky Way appeared in the night sky.
+森林 里 突然 出现 一 只 猴子。|sēn lín lǐ tū rán chū xiàn yì zhī hóu zi.|A monkey suddenly appeared in the forest.
+门口 出现 了 一个 陌生 人。|mén kǒu chū xiàn le yí ge mò shēng rén.|A stranger appeared at the door.
+手机 上 出现 了 一 条 消息。|shǒu jī shang chū xiàn le yì tiáo xiāo xi.|A message appeared on the phone.
+雾 里 出现 了 灯光。|wù lǐ chū xiàn le dēng guāng.|Lights appeared in the fog.
+龙 只有 在 故事 里 才 出现。|lóng zhǐ yǒu zài gù shi lǐ cái chū xiàn.|Dragons only appear in stories.
+我 的 猫 吃饭 的 时候 才 出现。|wǒ de māo chī fàn de shí hou cái chū xiàn.|My cat only appears at mealtimes.
 `;

@@ -1,0 +1,36 @@
+// Reading story "the-silent-day-in-bali".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const theSilentDayInBali: ReadingStory = {
+  id: 'the-silent-day-in-bali',
+  folder: 'hsk-1',
+  titleZh: '巴厘岛的安静日',
+  titleEn: 'The Silent Day in Bali',
+  titlePinyin: 'Bālídǎo de ānjìng rì',
+  newWords: [
+    '节日',
+    '新年',
+    '街上',
+    '抬',
+    '巨大',
+    '妖怪',
+    '鼓声',
+    '兴奋',
+    '假装',
+    '开灯',
+    '关门',
+    '关闭',
+    '提前',
+    '风声',
+    '巡逻',
+    '午觉',
+    '将来',
+    '整个',
+    '蜡烛',
+    '抬头',
+    '星星',
+    '夜空',
+    '微笑',
+  ],
+  lineCount: 26,
+};

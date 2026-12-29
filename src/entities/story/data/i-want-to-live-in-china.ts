@@ -1,0 +1,35 @@
+// Reading story "i-want-to-live-in-china".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const iWantToLiveInChina: ReadingStory = {
+  id: 'i-want-to-live-in-china',
+  folder: 'hsk-1',
+  titleZh: '我想去中国生活',
+  titleEn: 'I Want to Live in China',
+  titlePinyin: 'Wǒ xiǎng qù Zhōngguó shēnghuó',
+  newWords: [
+    '设计师',
+    '爱上',
+    '安全',
+    '人们',
+    '干燥',
+    '机会',
+    '房租',
+    '成都',
+    '大熊猫',
+    '梦想',
+    '参加',
+    '存钱',
+    '申请',
+    '签证',
+    '当然',
+    '担心',
+    '孤单',
+    '想家',
+    '刚',
+    '适应',
+    '视频',
+    '面试',
+  ],
+  lineCount: 27,
+};

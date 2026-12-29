@@ -56,6 +56,25 @@ import { myFirstHighSpeedTrainRide } from '../data/my-first-high-speed-train-rid
 import { dinnerWithMyChineseFriend } from '../data/dinner-with-my-chinese-friend.ts';
 import { findingAnApartmentInShanghai } from '../data/finding-an-apartment-in-shanghai.ts';
 import { buyingANewPhoneInChina } from '../data/buying-a-new-phone-in-china.ts';
+import { aMorningInShanghai } from '../data/a-morning-in-shanghai.ts';
+import { orderingAtAChineseRestaurant } from '../data/ordering-at-a-chinese-restaurant.ts';
+import { anEveningInChongqing } from '../data/an-evening-in-chongqing.ts';
+import { myDog } from '../data/my-dog.ts';
+import { summersAtGrandmas } from '../data/summers-at-grandmas.ts';
+import { iWantToLiveInChina } from '../data/i-want-to-live-in-china.ts';
+import { ridingAScooterInBali } from '../data/riding-a-scooter-in-bali.ts';
+import { aMonkeyTookMyGlasses } from '../data/a-monkey-took-my-glasses.ts';
+import { sunriseAtFourInTheMorning } from '../data/sunrise-at-four-in-the-morning.ts';
+import { aLittleHouseInTheRiceFields } from '../data/a-little-house-in-the-rice-fields.ts';
+import { myFirstYogaClass } from '../data/my-first-yoga-class.ts';
+import { theSilentDayInBali } from '../data/the-silent-day-in-bali.ts';
+import { learningToCookBalineseFood } from '../data/learning-to-cook-balinese-food.ts';
+import { howDoICrossTheRoad } from '../data/how-do-i-cross-the-road.ts';
+import { whatIsEggCoffee } from '../data/what-is-egg-coffee.ts';
+import { theNightTrainToDaNang } from '../data/the-night-train-to-da-nang.ts';
+import { bargainingAtTheMarket } from '../data/bargaining-at-the-market.ts';
+import { theDragonBridgeInDaNang } from '../data/the-dragon-bridge-in-da-nang.ts';
+import { theGoldenBridgeInTheClouds } from '../data/the-golden-bridge-in-the-clouds.ts';
 import { orderingAtAChineseCafe } from '../data/ordering-at-a-chinese-cafe.ts';
 import { shoppingAtAChineseSupermarket } from '../data/shopping-at-a-chinese-supermarket.ts';
 
@@ -115,6 +134,25 @@ export const readingStories: readonly ReadingStory[] = [
   dinnerWithMyChineseFriend,
   findingAnApartmentInShanghai,
   buyingANewPhoneInChina,
+  aMorningInShanghai,
+  orderingAtAChineseRestaurant,
+  anEveningInChongqing,
+  myDog,
+  summersAtGrandmas,
+  iWantToLiveInChina,
+  ridingAScooterInBali,
+  aMonkeyTookMyGlasses,
+  sunriseAtFourInTheMorning,
+  aLittleHouseInTheRiceFields,
+  myFirstYogaClass,
+  theSilentDayInBali,
+  learningToCookBalineseFood,
+  howDoICrossTheRoad,
+  whatIsEggCoffee,
+  theNightTrainToDaNang,
+  bargainingAtTheMarket,
+  theDragonBridgeInDaNang,
+  theGoldenBridgeInTheClouds,
   orderingAtAChineseCafe,
   shoppingAtAChineseSupermarket,
 ];

@@ -1,0 +1,35 @@
+// Reading story "summers-at-grandmas".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const summersAtGrandmas: ReadingStory = {
+  id: 'summers-at-grandmas',
+  folder: 'hsk-1',
+  titleZh: '小时候的夏天',
+  titleEn: "Summers at Grandma's",
+  titlePinyin: 'Xiǎoshíhou de xiàtiān',
+  newWords: [
+    '小时候',
+    '乡下',
+    '公鸡',
+    '草莓',
+    '菜园',
+    '浇水',
+    '小鸟',
+    '嘴',
+    '表哥',
+    '钓鱼',
+    '躺',
+    '草地',
+    '泥',
+    '森林',
+    '采',
+    '蘑菇',
+    '有毒',
+    '苹果树',
+    '萤火虫',
+    '星星',
+    '睡着',
+    '长大',
+  ],
+  lineCount: 28,
+};

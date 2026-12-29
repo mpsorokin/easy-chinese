@@ -1,0 +1,35 @@
+// Reading story "riding-a-scooter-in-bali".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const ridingAScooterInBali: ReadingStory = {
+  id: 'riding-a-scooter-in-bali',
+  folder: 'hsk-1',
+  titleZh: '我在巴厘岛骑摩托车',
+  titleEn: 'Riding a Scooter in Bali',
+  titlePinyin: 'Wǒ zài Bālídǎo qí mótuōchē',
+  newWords: [
+    '巴厘岛',
+    '摩托车',
+    '租车',
+    '驾照',
+    '头盔',
+    '靠左',
+    '印尼盾',
+    '刹车',
+    '手心',
+    '窄',
+    '绿色',
+    '寺庙',
+    '吹',
+    '前面',
+    '喇叭',
+    '小路',
+    '拐弯',
+    '院子',
+    '椰子',
+    '孙子',
+    '摇头',
+    '一路平安',
+  ],
+  lineCount: 28,
+};

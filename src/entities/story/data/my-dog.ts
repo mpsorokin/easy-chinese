@@ -1,0 +1,35 @@
+// Reading story "my-dog".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const myDog: ReadingStory = {
+  id: 'my-dog',
+  folder: 'hsk-1',
+  titleZh: '我的狗',
+  titleEn: 'My Dog',
+  titlePinyin: 'Wǒ de gǒu',
+  newWords: [
+    '毛',
+    '棕色',
+    '耳朵',
+    '摸',
+    '爪子',
+    '咬',
+    '袜子',
+    '生气',
+    '胖',
+    '聪明',
+    '握手',
+    '舔',
+    '扔',
+    '骨头',
+    '打雷',
+    '摇',
+    '尾巴',
+    '偷偷',
+    '院子',
+    '道歉',
+    '陪',
+    '遛狗',
+  ],
+  lineCount: 26,
+};

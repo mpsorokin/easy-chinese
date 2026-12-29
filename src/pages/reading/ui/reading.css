@@ -328,17 +328,33 @@ html:has(.reading-catalog):not([data-theme='dark']) {
     .reading-card:is(
       [href$='/my-first-high-speed-train-ride'],
       [href$='/dinner-with-my-chinese-friend'],
-      [href$='/buying-a-new-phone-in-china']
+      [href$='/buying-a-new-phone-in-china'],
+      [href$='/ordering-at-a-chinese-restaurant'],
+      [href$='/summers-at-grandmas'],
+      [href$='/sunrise-at-four-in-the-morning'],
+      [href$='/learning-to-cook-balinese-food'],
+      [href$='/how-do-i-cross-the-road'],
+      [href$='/the-night-train-to-da-nang'],
+      [href$='/bargaining-at-the-market'],
+      [href$='/the-dragon-bridge-in-da-nang']
     )
     img {
     max-height: min(21vw, 105px);
   }
 
-  .reading-card[href$='/my-first-high-speed-train-ride'] img {
+  .reading-card[href$='/sunrise-at-four-in-the-morning'] img,
+  .reading-card[href$='/the-night-train-to-da-nang'] img {
+    object-position: 15% center;
+  }
+
+  .reading-card[href$='/my-first-high-speed-train-ride'] img,
+  .reading-card[href$='/summers-at-grandmas'] img,
+  .reading-card[href$='/how-do-i-cross-the-road'] img {
     object-position: 70% center;
   }
 
-  .reading-card[href$='/buying-a-new-phone-in-china'] img {
+  .reading-card[href$='/buying-a-new-phone-in-china'] img,
+  .reading-card[href$='/the-dragon-bridge-in-da-nang'] img {
     object-position: 77% center;
   }
 

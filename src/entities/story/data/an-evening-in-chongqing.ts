@@ -1,0 +1,35 @@
+// Reading story "an-evening-in-chongqing".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const anEveningInChongqing: ReadingStory = {
+  id: 'an-evening-in-chongqing',
+  folder: 'hsk-1',
+  titleZh: '重庆的晚上',
+  titleEn: 'An Evening in Chongqing',
+  titlePinyin: 'Chóngqìng de wǎnshang',
+  newWords: [
+    '山城',
+    '夜景',
+    '楼梯',
+    '迷路',
+    '脚',
+    '本地人',
+    '江边',
+    '马路',
+    '神奇',
+    '亮',
+    '金色',
+    '好像',
+    '大桥',
+    '游船',
+    '火锅',
+    '花椒',
+    '香油',
+    '大蒜',
+    '冰粉',
+    '索道',
+    '轻轨站',
+    '导游',
+  ],
+  lineCount: 29,
+};

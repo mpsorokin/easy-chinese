@@ -1,0 +1,35 @@
+// Reading story "bargaining-at-the-market".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const bargainingAtTheMarket: ReadingStory = {
+  id: 'bargaining-at-the-market',
+  folder: 'hsk-1',
+  titleZh: '在市场讲价',
+  titleEn: 'Bargaining at the Market',
+  titlePinyin: 'Zài shìchǎng jiǎngjià',
+  newWords: [
+    '讲价',
+    '市场',
+    '咖啡豆',
+    '纪念品',
+    '顶',
+    '草帽',
+    '摊主',
+    '越南盾',
+    '人民币',
+    '晕',
+    '假装',
+    '伤心',
+    '喊',
+    '肩膀',
+    '成交',
+    '得意',
+    '钞票',
+    '找钱',
+    '零',
+    '脸',
+    '数学',
+    '付钱',
+  ],
+  lineCount: 30,
+};

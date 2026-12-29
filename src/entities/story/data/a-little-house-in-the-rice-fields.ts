@@ -1,0 +1,35 @@
+// Reading story "a-little-house-in-the-rice-fields".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const aLittleHouseInTheRiceFields: ReadingStory = {
+  id: 'a-little-house-in-the-rice-fields',
+  folder: 'hsk-1',
+  titleZh: '稻田里的小房子',
+  titleEn: 'A Little House in the Rice Fields',
+  titlePinyin: 'Dàotián lǐ de xiǎo fángzi',
+  newWords: [
+    '小木屋',
+    '稻田',
+    '中间',
+    '网络',
+    '夫妻',
+    '睡不着',
+    '吵',
+    '汽车',
+    '青蛙',
+    '墙',
+    '壁虎',
+    '消息',
+    '干活',
+    '虫子',
+    '数',
+    '大雨',
+    '吊床',
+    '空气',
+    '泥土',
+    '银河',
+    '手势',
+    '离开',
+  ],
+  lineCount: 27,
+};

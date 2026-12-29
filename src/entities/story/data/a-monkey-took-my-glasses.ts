@@ -1,0 +1,35 @@
+// Reading story "a-monkey-took-my-glasses".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const aMonkeyTookMyGlasses: ReadingStory = {
+  id: 'a-monkey-took-my-glasses',
+  folder: 'hsk-1',
+  titleZh: '猴子拿了我的眼镜',
+  titleEn: 'A Monkey Took My Glasses',
+  titlePinyin: 'Hóuzi ná le wǒ de yǎnjìng',
+  newWords: [
+    '森林',
+    '入口',
+    '牌子',
+    '帽子',
+    '近视',
+    '凉快',
+    '石头',
+    '雕像',
+    '盯着',
+    '蹲',
+    '肩膀',
+    '抢走',
+    '喊',
+    '爬',
+    '树',
+    '游客',
+    '管理员',
+    '口袋',
+    '根',
+    '香蕉',
+    '不够',
+    '脏',
+  ],
+  lineCount: 28,
+};

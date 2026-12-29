@@ -1,0 +1,35 @@
+// Reading story "sunrise-at-four-in-the-morning".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const sunriseAtFourInTheMorning: ReadingStory = {
+  id: 'sunrise-at-four-in-the-morning',
+  folder: 'hsk-1',
+  titleZh: '早上四点去看日出',
+  titleEn: 'Up at Four to See the Sunrise',
+  titlePinyin: 'Zǎoshang sì diǎn qù kàn rìchū',
+  newWords: [
+    '半夜',
+    '火山',
+    '日出',
+    '司机',
+    '山脚',
+    '导游',
+    '手电筒',
+    '山顶',
+    '陡',
+    '石头',
+    '喘',
+    '灯光',
+    '龙',
+    '外套',
+    '发抖',
+    '紫色',
+    '橙色',
+    '远处',
+    '湖',
+    '热气',
+    '讨厌',
+    '值得',
+  ],
+  lineCount: 28,
+};

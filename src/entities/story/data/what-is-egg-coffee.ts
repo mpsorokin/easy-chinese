@@ -1,0 +1,35 @@
+// Reading story "what-is-egg-coffee".
+import type { ReadingStory } from '@/entities/story/model/storyTypes.ts';
+
+export const whatIsEggCoffee: ReadingStory = {
+  id: 'what-is-egg-coffee',
+  folder: 'hsk-1',
+  titleZh: '鸡蛋咖啡是什么？',
+  titleEn: 'What Is Egg Coffee?',
+  titlePinyin: 'Jīdàn kāfēi shì shénme?',
+  newWords: [
+    '听错',
+    '巷子',
+    '窄',
+    '暗',
+    '挂',
+    '塑料',
+    '凳子',
+    '腥',
+    '普通',
+    '黑咖啡',
+    '蛋黄',
+    '炼乳',
+    '变成',
+    '泡沫',
+    '奶油',
+    '代替',
+    '勺子',
+    '闭上',
+    '软',
+    '浓',
+    '担心',
+    '睡不着',
+  ],
+  lineCount: 26,
+};
