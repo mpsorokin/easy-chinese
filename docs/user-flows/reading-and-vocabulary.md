@@ -56,7 +56,8 @@ unavailable. The word card can report a missing Chinese voice or a playback fail
    English and filter by word status and writing activity. If you already have words marked
    **Learning**, that filter is selected when the page opens. The list shows 40 words;
    **Show 40 more** adds the next ones. The search and the filters look through every word and
-   are kept in the address.
+   are kept in the address. On a phone the filters are two menus, and **Clear filters** resets
+   both.
 2. Statuses follow your practice in classes, stories, HSK lessons and radicals, a moment after
    each answer or finished exercise. Any answer about a word, a wrong one too, moves it from
    **New** to **Learning**. It moves to **Known** once every exercise of its lesson part is

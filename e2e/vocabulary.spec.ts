@@ -10,6 +10,22 @@ import {
 
 const row = (page: Page, word: string) => page.locator(`[id="word-${word}"]`);
 
+// The filters are menus on a phone and buttons on a wider screen.
+async function choose(
+  page: Page,
+  label: string,
+  { value, name }: { value: string; name: string },
+) {
+  await expect(page.locator('.vocabulary-controls')).toBeVisible();
+  const menu = page.getByRole('combobox', { name: label });
+  if (await menu.isVisible()) await menu.selectOption(value);
+  else
+    await page
+      .getByRole('group', { name: label })
+      .getByRole('button', { name })
+      .click();
+}
+
 test.describe('vocabulary', () => {
   test('search, mark a word as learning and find it under its status', async ({
     page,
@@ -33,17 +49,24 @@ test.describe('vocabulary', () => {
 
     // A word in Learning makes Learning the filter the page opens on.
     await page.reload();
-    const filters = page.getByRole('group', { name: t.vocabularyFilter });
-    await expect(
-      filters.getByRole('button', { name: t.wordStatus.learning }),
-    ).toHaveAttribute('aria-pressed', 'true');
+    const chosen = page
+      .getByRole('group', { name: t.vocabularyFilter })
+      .locator('[aria-pressed="true"]')
+      .or(page.getByRole('combobox', { name: t.vocabularyFilter }))
+      .filter({ visible: true });
+    await expect(chosen).toContainText(t.wordStatus.learning);
+    if (await chosen.evaluate((el) => el instanceof HTMLSelectElement))
+      await expect(chosen).toHaveValue('learning');
     // The search is kept in the URL.
     await expect(search).toHaveValue('你好');
     await expect(page.getByRole('status').first()).toHaveText('1 result');
     await search.fill('');
     await expect(page.getByRole('status').first()).toHaveText('1 word');
 
-    await filters.getByRole('button', { name: t.wordStatus.known }).click();
+    await choose(page, t.vocabularyFilter, {
+      value: 'known',
+      name: t.wordStatus.known,
+    });
     await expect(page.getByText(t.vocabularyEmptyStatus.known)).toBeVisible();
   });
 
@@ -114,14 +137,19 @@ test.describe('vocabulary', () => {
       page,
     }) => {
       await page.goto('/vocabulary');
-      await page
-        .getByRole('group', { name: t.vocabularyPracticeFilter })
-        .getByRole('button', { name: t.vocabularyPractice.unwritten })
-        .click();
-      await expect(page.locator('.vocabulary-list > li')).toHaveCount(40);
-      await page
-        .getByRole('button', { name: t.vocabularyShowMore(40) })
-        .click();
+      await choose(page, t.vocabularyPracticeFilter, {
+        value: 'unwritten',
+        name: t.vocabularyPractice.unwritten,
+      });
+      const rows = page.locator('.vocabulary-list > li');
+      await expect(rows).toHaveCount(40);
+      const more = page.getByRole('button', { name: t.vocabularyShowMore(40) });
+      await more.evaluate((button) => button.scrollIntoView({ block: 'end' }));
+      await more.press('Enter');
+      // The focus goes to the first new word, on the screen.
+      const firstNew = rows.nth(40).getByRole('link');
+      await expect(firstNew).toBeFocused();
+      await expect(firstNew).toBeInViewport({ ratio: 1 });
       // A word past the first portion.
       const id = await page
         .locator('.vocabulary-list > li')

@@ -23,8 +23,12 @@ const page = () =>
     </MemoryRouter>,
   );
 
+const scrollIntoView = vi.fn();
+
 beforeEach(() => {
   _resetWordWritingStore();
+  scrollIntoView.mockClear();
+  Element.prototype.scrollIntoView = scrollIntoView;
 });
 afterEach(() => {
   cleanup();
@@ -90,6 +94,7 @@ it('adds words to the list in portions and goes on from the first new one', () =
   );
   expect(rows()).toHaveLength(80);
   expect(document.activeElement).toBe(rows()[40]!.querySelector('a'));
+  expect(scrollIntoView.mock.contexts[0]).toBe(rows()[40]);
   // The search looks through every word, and another one starts from the first words again.
   const last = vocabulary.at(-1)!;
   const search = screen.getByRole('searchbox');
@@ -105,7 +110,6 @@ const listRoutes = [
 ];
 
 it('keeps the place in the list for "Write" and for Back', async () => {
-  Element.prototype.scrollIntoView = vi.fn();
   const { router } = renderRoute(listRoutes, '/vocabulary?writing=unwritten');
   fireEvent.click(
     screen.getByRole('button', { name: t.vocabularyShowMore(40) }),
@@ -125,7 +129,6 @@ it('keeps the place in the list for "Write" and for Back', async () => {
 });
 
 it('tells why the written word left the list', () => {
-  Element.prototype.scrollIntoView = vi.fn();
   const { w } = vocabulary[0]!;
   localStorage.setItem('hanzi:vocabulary', JSON.stringify({ [w]: 'learning' }));
   renderRoute(listRoutes, {
@@ -189,6 +192,30 @@ it('points a narrow search at the status that holds the match', () => {
     screen.getByRole('button', { name: t.vocabularyShowResults }),
   );
   expect(screen.getByText(known.en)).toBeTruthy();
+});
+
+it('filters by menus on a phone, and clears both at once', () => {
+  const { w } = vocabulary[0]!;
+  localStorage.setItem('hanzi:vocabulary', JSON.stringify({ [w]: 'known' }));
+  page();
+  const menu = (name: string) =>
+    screen.getByRole<HTMLSelectElement>('combobox', { name });
+  const clear = () =>
+    screen.queryByRole('button', { name: t.vocabularyClearFilters });
+  expect(clear()).toBeNull();
+  expect(menu(t.vocabularyFilter).textContent).toContain(
+    t.vocabularyStatusCount(t.wordStatus.known, 1),
+  );
+  fireEvent.change(menu(t.vocabularyFilter), { target: { value: 'known' } });
+  expect(document.querySelectorAll('.vocabulary-list > li')).toHaveLength(1);
+  fireEvent.change(menu(t.vocabularyPracticeFilter), {
+    target: { value: 'written' },
+  });
+  expect(screen.getByText(t.vocabularyPracticeEmptyHint)).toBeTruthy();
+  fireEvent.click(clear()!);
+  expect(menu(t.vocabularyFilter).value).toBe('all');
+  expect(menu(t.vocabularyPracticeFilter).value).toBe('any');
+  expect(clear()).toBeNull();
 });
 
 it('starts on Learning when a word is already there', () => {

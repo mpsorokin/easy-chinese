@@ -29,6 +29,7 @@ import {
   writingStatus,
   useWordWritingJournals,
 } from '@/entities/word-writing/index.ts';
+import CompactFilters from '@/pages/vocabulary/ui/CompactFilters.tsx';
 import VocabularyRow from '@/pages/vocabulary/ui/VocabularyRow.tsx';
 import { wordPractice } from '@/widgets/stats/index.ts';
 import {
@@ -40,6 +41,17 @@ import { checksPath, vocabularyRowId } from '@/shared/config/index.ts';
 import { t } from '@/shared/i18n/index.ts';
 import { WriteIcon } from '@/shared/ui/index.ts';
 import '@/pages/vocabulary/ui/vocabulary.css';
+
+// Scrolls to a row, and once more when the rows around it are painted: until then those off
+// screen have a guessed height.
+function showRow(row: Element, block: ScrollLogicalPosition) {
+  const scroll = () => row.scrollIntoView({ block });
+  scroll();
+  let frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(scroll);
+  });
+  return () => cancelAnimationFrame(frame);
+}
 
 // Where the known words are checked: the check to go on with or to start, or the next word.
 function ChecksLink() {
@@ -78,6 +90,7 @@ export default function VocabularyPage() {
   const firstNewRow = useRef<number>(undefined);
   const searchField = useRef<HTMLInputElement>(null);
   const filterGroup = useRef<HTMLDivElement>(null);
+  const filterMenus = useRef<HTMLDivElement>(null);
   const counts = statusCounts(vocabulary, statuses);
   // Practice of every word, worked out once per progress change rather than per keystroke;
   // the same object per word also lets an unchanged row skip rendering.
@@ -111,8 +124,7 @@ export default function VocabularyPage() {
         ? t.vocabularyLeftWritten(word)
         : t.vocabularyLeftStatus(word, t.wordStatus[statuses[word] ?? 'new']);
 
-  // Return to that word, on Back too: the scroll position the router restores there misses it,
-  // as the rows off screen have a guessed height until they are painted.
+  // Return to that word, on Back too: the scroll position the router restores there misses it.
   useEffect(() => {
     if (word === undefined) return;
     const row = document.getElementById(vocabularyRowId(word));
@@ -125,22 +137,17 @@ export default function VocabularyPage() {
       leftNotice.current?.scrollIntoView({ block: 'nearest' });
       return;
     }
-    // Again once the rows around it are painted.
-    const toWord = () => row.scrollIntoView({ block: 'center' });
-    toWord();
-    let frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(toWord);
-    });
-    return () => cancelAnimationFrame(frame);
+    return showRow(row, 'center');
   }, [word, visit]);
 
   // After "Show more" the focus goes on to the first of the new rows.
   useEffect(() => {
     if (firstNewRow.current === undefined) return;
-    list.current?.children[firstNewRow.current]
-      ?.querySelector('a')
-      ?.focus({ preventScroll: true });
+    const row = list.current?.children[firstNewRow.current];
     firstNewRow.current = undefined;
+    if (!row) return;
+    row.querySelector('a')?.focus({ preventScroll: true });
+    return showRow(row, 'nearest');
   }, [limit]);
 
   function showMore() {
@@ -156,9 +163,25 @@ export default function VocabularyPage() {
     void write(w, limit);
   }
 
+  // The filters are menus on a phone and buttons on a wider screen: the hidden ones take no
+  // focus.
+  function focusStatusFilter(button = 'button[aria-pressed="true"]') {
+    filterMenus.current
+      ?.querySelector('select')
+      ?.focus({ preventScroll: true });
+    filterGroup.current
+      ?.querySelector<HTMLButtonElement>(button)
+      ?.focus({ preventScroll: true });
+  }
+
   function showAll() {
     void show({ status: 'all' });
-    filterGroup.current?.querySelector<HTMLButtonElement>('button')?.focus();
+    focusStatusFilter('button');
+  }
+
+  function clearFilters() {
+    void show({ status: 'all', practice: 'any' });
+    focusStatusFilter('button');
   }
 
   function moveFocusBeforeRemovingWord(
@@ -168,12 +191,9 @@ export default function VocabularyPage() {
     if (filter === 'all' || filter === next) return;
     const row = control.closest('li');
     const neighbor = row?.nextElementSibling ?? row?.previousElementSibling;
-    const target =
-      neighbor?.querySelector('select') ??
-      filterGroup.current?.querySelector<HTMLButtonElement>(
-        'button[aria-pressed="true"]',
-      );
-    target?.focus({ preventScroll: true });
+    const target = neighbor?.querySelector('select');
+    if (target) target.focus({ preventScroll: true });
+    else focusStatusFilter();
   }
 
   return (
@@ -200,6 +220,13 @@ export default function VocabularyPage() {
             onChange={(event) => void show({ query: event.target.value })}
           />
         </div>
+        <CompactFilters
+          ref={filterMenus}
+          status={filter}
+          practice={practice}
+          counts={counts}
+          onChange={(change) => void show(change)}
+        />
         <div
           className="vocabulary-filters vocabulary-status-filters"
           role="group"
@@ -241,6 +268,15 @@ export default function VocabularyPage() {
           <p className="vocabulary-result-count" role="status">
             {t.vocabularyResultCount(results.length, searching)}
           </p>
+          {(filter !== 'all' || practice !== 'any') && (
+            <button
+              type="button"
+              className="vocabulary-clear"
+              onClick={clearFilters}
+            >
+              {t.vocabularyClearFilters}
+            </button>
+          )}
         </div>
       </div>
       {left && (

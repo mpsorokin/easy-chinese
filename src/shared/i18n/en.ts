@@ -217,6 +217,10 @@ export const t = {
   vocabularySearchPlaceholder: 'Chinese, pinyin, or English',
   vocabularyFilter: 'Filter by word status',
   vocabularyAllFilter: 'All',
+  // The filters as menus, on a phone.
+  vocabularyAnyWriting: 'Any writing',
+  vocabularyStatusCount: (status: string, n: number) => `${status} · ${n}`,
+  vocabularyClearFilters: 'Clear filters',
   vocabularyResultCount: (n: number, searching: boolean) =>
     count(n, searching ? 'result' : 'word'),
   vocabularyEmpty: 'No words match.',
@@ -625,10 +629,10 @@ export const t = {
     alwaysOpen: 'Learn',
     practice: 'Practise',
     apply: 'Use it',
+    resume: 'Resume',
     continue: 'Continue',
     start: 'Start',
     allDone: 'Unit complete',
-    resume: 'Resume',
     allDoneHint: 'Repeat any round to raise its stars.',
     locked: 'The exercises open when',
     gateKnown: (known: number, needed: number) =>

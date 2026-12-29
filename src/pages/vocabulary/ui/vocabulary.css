@@ -726,9 +726,83 @@
   padding-inline: 9px 24px;
 }
 
+/* A phone: the filters are two menus, which leaves the room to the words. */
+.vocabulary-menus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vocabulary-menu {
+  position: relative;
+}
+
+.vocabulary-menu select {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 28px 6px 12px;
+  border: 1px solid var(--study-panel-edge);
+  border-radius: 11px;
+  background: var(--study-panel);
+  color: var(--study-ink);
+  font: inherit;
+  font-size: 0.91rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.vocabulary-menu select[data-on] {
+  border-color: var(--study-action);
+  background: color-mix(in srgb, var(--study-rose) 12%, var(--study-panel));
+  color: var(--study-action);
+}
+
+.vocabulary-menu option {
+  background: var(--study-panel);
+  color: var(--study-ink);
+}
+
+.vocabulary-menu .write-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 9px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%) rotate(90deg);
+  pointer-events: none;
+}
+
+.vocabulary-clear {
+  min-height: 44px;
+  margin-block: -11px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--study-action);
+  font-size: 0.91rem;
+  font-weight: 650;
+}
+
+@media (width < 760px) {
+  .vocabulary-filters {
+    display: none;
+  }
+
+  .vocabulary-filter-footer {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+}
+
 /* A wide screen: the same rows, two to a line when they fit, and the practice filters
    beside the count. */
 @media (width >= 760px) {
+  .vocabulary-menus,
+  .vocabulary-clear {
+    display: none;
+  }
+
   /* Two to a line once each row has room for both actions beside a two-character word. */
   .vocabulary-list {
     grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
