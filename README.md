@@ -487,7 +487,7 @@ about 9000 characters.
 - **Colors**: interface colors are the variables at the top of `src/app/styles/base.css`.
   Canvas and writing-cell colors are in `src/shared/config/theme.ts`.
 - **Screen widths**: the layout changes at 370, 420, 620, 760, 850 and 1140 px (the side
-  menu, `src/app/styles/sideNav.css`) and nowhere else
+  menu, `src/app/styles/sideNav.css`, instead of the bottom bar) and nowhere else
   (`src/app/styles/breakpoints.test.ts` checks this). Write them as `(width < 760px)` or
   `(width >= 760px)`; a component that depends on its own width uses `@container`.
 - **Quiz writing feel** (stroke width, animation speed): the `new HanziWriter(...)` call in

@@ -1,4 +1,4 @@
-// The main menu: the phone's bottom bar (TabBar) and the side panel of wide screens (SideNav).
+// The main menu: the bottom bar of phones and tablets (TabBar) and the side panel of wide screens (SideNav).
 import { matchPath } from 'react-router';
 import {
   accountPath,
@@ -26,7 +26,7 @@ export const sections: readonly MenuItem[] = [
   { to: readingPath, label: t.reading, icon: 'book' },
   { to: accountPath, label: t.account.title, icon: 'user' },
 ];
-// Opened from Home on a phone, one tap away on a wide screen.
+// Opened from Home where the menu is the bottom bar, one tap away on a wide screen.
 export const practice: readonly MenuItem[] = [
   { to: vocabularyPath, label: t.homeVocabulary, icon: 'layers' },
   { to: grammarPath, label: t.grammar.title, icon: 'pencil' },

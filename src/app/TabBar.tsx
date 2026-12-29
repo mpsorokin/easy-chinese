@@ -6,7 +6,8 @@ import '@/app/styles/tabBar.css';
 
 const tabs = [home, ...sections];
 
-// The phone's main menu, fixed to the bottom of the screen; hidden on wide screens (CSS).
+// The main menu of phones and tablets, fixed to the bottom of the screen; hidden on wide
+// screens (CSS), which have the side panel.
 export default function TabBar() {
   const { pathname } = useLocation();
   if (!hasMenu(pathname)) return null;

@@ -1,10 +1,11 @@
-/* app/TabBar: the main menu of phones. --tab-bar-height (0 without the bar, see base.css)
-   lifts whatever else sticks to the bottom of the screen. */
+/* app/TabBar: the main menu of phones and tablets, up to the width where the side panel takes
+   over (sideNav.css). --tab-bar-height (0 without the bar, see base.css) lifts whatever else
+   sticks to the bottom of the screen. */
 .tab-bar {
   display: none;
 }
 
-@media (width < 760px) {
+@media (width < 1140px) {
   :root:has(.tab-bar) {
     --tab-bar-height: calc(58px + env(safe-area-inset-bottom));
     scroll-padding-bottom: var(--tab-bar-height);

@@ -75,6 +75,43 @@ test.describe('navigation', () => {
     }
   });
 
+  test.describe('at every width', () => {
+    // The widths are set here, so once is enough.
+    test.skip(({ isMobile }) => isMobile);
+
+    for (const width of [759, 760, 820, 1024, 1139, 1140])
+      test(`one main menu is on screen at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        const menus = page
+          .locator('.tab-bar, .side-nav')
+          .filter({ visible: true });
+        for (const path of ['/', '/grammar/unit-1', '/hsk/1?tab=chars']) {
+          await page.goto(path);
+          await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+          await expect(menus).toHaveCount(1);
+        }
+        await menus
+          .getByRole('link', { name: t.account.title, exact: true })
+          .click();
+        await expect(page).toHaveURL('/account');
+
+        await page.goto('/reading/hsk-0/my-new-friend/read');
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(menus).toHaveCount(0);
+      });
+
+    test('the bottom bar does not cover what sticks above it', async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1024, height: 900 });
+      await page.goto('/hsk/1?tab=chars');
+      await page.locator('.hsk-card').last().click();
+      await page.getByRole('button', { name: t.write }).click();
+      await expect(page).toHaveURL(/\/write\/1\?set=/);
+      await expect(page.locator('.writer-host').first()).toBeVisible();
+    });
+  });
+
   test('the main menu opens the sections and leaves the exercises alone', async ({
     page,
     isMobile,
