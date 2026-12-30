@@ -7,7 +7,9 @@ import {
 } from '@/shared/config/index.ts';
 
 const CHINESE = /([\p{Script=Han}，。！？、；：]+)/u;
-const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
+// A run of underscores is a gap to fill in ("______"): taken whole, it opens no italics.
+const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|_{2,}|_[^_]+_|\[[^\]]+\]\([^)]+\))/g;
+const ITALIC = /^(?:\*[^*]+\*|_[^_]+_)$/;
 const LINK = /^\[([^\]]+)\]\(([^)]+)\)$/;
 // The notes link course lessons by their source file (old or current folder), or the
 // folder itself for several lessons at once.
@@ -36,13 +38,13 @@ function chinese(text: string) {
   );
 }
 
-// A line of class notes: **bold**, *italic* and links to course lessons, with Chinese
-// runs marked as such for fonts and screen readers.
+// A line of class notes: **bold**, *italic* or _italic_ and links to course lessons, with
+// Chinese runs marked as such for fonts and screen readers.
 export default function ClassText({ text }: { text: string }) {
   return text.split(INLINE).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4)
       return <strong key={index}>{chinese(part.slice(2, -2))}</strong>;
-    if (part.startsWith('*') && part.endsWith('*') && part.length > 2)
+    if (ITALIC.test(part))
       return <em key={index}>{chinese(part.slice(1, -1))}</em>;
 
     const link = LINK.exec(part);

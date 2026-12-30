@@ -45,12 +45,28 @@ it('opens the lesson list from the folder and keeps only the label elsewhere', (
   expect(container.textContent).toContain('Other');
 });
 
-it('shows no raw Markdown links in any class notes', () => {
+it('shows both kinds of italics and leaves the gaps of an exercise alone', () => {
+  const { container } = renderText(
+    '**老师** (_lǎoshī_), *nǐ hǎo*: 请______，请______。',
+  );
+  expect(
+    [...container.querySelectorAll('em')].map((em) => em.textContent),
+  ).toEqual(['lǎoshī', 'nǐ hǎo']);
+  expect(container.textContent).toBe(
+    '老师 (lǎoshī), nǐ hǎo: 请______，请______。',
+  );
+});
+
+it('shows no raw Markdown links or italics in any class notes', () => {
   const files = Object.values(notes);
   expect(files.length).toBeGreaterThan(0);
   for (const line of files.flatMap((text) => text.split('\n'))) {
     const { container } = renderText(line);
     expect(container.textContent).not.toMatch(/\]\(/);
+    // A single underscore at the edge of a word: gaps have several, file names have it inside.
+    expect(container.textContent).not.toMatch(
+      /(?<![_\p{L}\p{N}])_(?!_)|(?<!_)_(?![_\p{L}\p{N}])/u,
+    );
     cleanup();
   }
 });
