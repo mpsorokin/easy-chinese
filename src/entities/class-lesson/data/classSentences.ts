@@ -1594,4 +1594,221 @@ export const classSentences = `
 妹妹 在 学 骑 自行车。|mèi mei zài xué qí zì xíng chē.|My younger sister is learning to ride a bicycle.
 我们 骑 自行车 去 公园 吧。|wǒ men qí zì xíng chē qù gōng yuán ba.|Let's go to the park by bicycle.
 我 的 自行车 坏 了。|wǒ de zì xíng chē huài le.|My bicycle is broken.
+我 会 说 中文。|wǒ huì shuō zhōng wén.|I can speak Chinese.
+你 的 中文 很 好。|nǐ de zhōng wén hěn hǎo.|Your Chinese is good.
+我们 一起 学 中文 吧。|wǒ men yì qǐ xué zhōng wén ba.|Let's study Chinese together.
+你 的 中文 名字 是 什么？|nǐ de zhōng wén míng zi shì shén me?|What is your Chinese name?
+她 是 我 的 中文 老师。|tā shì wǒ de zhōng wén lǎo shī.|She is my Chinese teacher.
+这 本 书 是 中文 的。|zhè běn shū shì zhōng wén de.|This book is in Chinese.
+我 是 中文 系 的 学生。|wǒ shì zhōng wén xì de xué sheng.|I am a student of the Chinese department.
+中文 很 难，也 很 有趣。|zhōng wén hěn nán, yě hěn yǒu qù.|Chinese is difficult and also interesting.
+你 学习 什么 专业？|nǐ xué xí shén me zhuān yè?|What is your major?
+我 的 专业 是 历史。|wǒ de zhuān yè shì lì shǐ.|My major is history.
+她 的 专业 是 美术。|tā de zhuān yè shì měi shù.|Her major is fine arts.
+哥哥 的 专业 是 经济。|gē ge de zhuān yè shì jīng jì.|My older brother's major is economics.
+你 为什么 学 这 个 专业？|nǐ wèi shén me xué zhè gè zhuān yè?|Why are you studying this major?
+我 很 喜欢 我 的 专业。|wǒ hěn xǐ huan wǒ de zhuān yè.|I like my major very much.
+这 个 专业 难 吗？|zhè gè zhuān yè nán ma?|Is this major difficult?
+我们 的 专业 都 是 数学。|wǒ men de zhuān yè dōu shì shù xué.|Our major is mathematics for all of us.
+你 在 哪 个 系？|nǐ zài nǎ gè xì?|Which department are you in?
+我们 系 有 十 个 老师。|wǒ men xì yǒu shí gè lǎo shī.|Our department has ten teachers.
+历史 系 在 三 层。|lì shǐ xì zài sān céng.|The history department is on the third floor.
+他 是 数学 系 的 教授。|tā shì shù xué xì de jiào shòu.|He is a professor in the mathematics department.
+她 在 物理 系 学习。|tā zài wù lǐ xì xué xí.|She studies in the physics department.
+经济 系 的 学生 很 多。|jīng jì xì de xué sheng hěn duō.|The economics department has many students.
+你们 系 有 留学生 吗？|nǐ men xì yǒu liú xué shēng ma?|Are there international students in your department?
+我 妹妹 喜欢 美术。|wǒ mèi mei xǐ huan měi shù.|My younger sister likes art.
+今天 下午 有 美术 课。|jīn tiān xià wǔ yǒu měi shù kè.|There is an art class this afternoon.
+美术 老师 教 我们 画 花。|měi shù lǎo shī jiāo wǒ men huà huā.|The art teacher teaches us to draw flowers.
+她 在 美术 学院 学习。|tā zài měi shù xué yuàn xué xí.|She studies at an art institute.
+姐姐 是 学 美术 的。|jiě jie shì xué měi shù de.|My older sister studies fine arts.
+我 选修 了 美术。|wǒ xuǎn xiū le měi shù.|I took fine arts as an elective.
+你 喜欢 美术 还是 音乐？|nǐ xǐ huan měi shù hái shi yīn yuè?|Do you like art or music?
+我 喜欢 中国 文学。|wǒ xǐ huan zhōng guó wén xué.|I like Chinese literature.
+他 在 大学 学习 文学。|tā zài dà xué xué xí wén xué.|He studies literature at university.
+文学 课 很 有趣。|wén xué kè hěn yǒu qù.|The literature class is interesting.
+她 是 文学 系 的 学生。|tā shì wén xué xì de xué sheng.|She is a student of the literature department.
+你 喜欢 读 文学 书 吗？|nǐ xǐ huan dú wén xué shū ma?|Do you like reading literature?
+爸爸 教 俄罗斯 文学。|bà ba jiāo é luó sī wén xué.|Dad teaches Russian literature.
+我 选修 了 法国 文学。|wǒ xuǎn xiū le fǎ guó wén xué.|I took French literature as an elective.
+这 位 教授 的 专业 是 文学。|zhè wèi jiào shòu de zhuān yè shì wén xué.|This professor's field is literature.
+我 喜欢 中国 文化。|wǒ xǐ huan zhōng guó wén huà.|I like Chinese culture.
+你 想 学习 中国 文化 吗？|nǐ xiǎng xué xí zhōng guó wén huà ma?|Do you want to study Chinese culture?
+日本 文化 很 有趣。|rì běn wén huà hěn yǒu qù.|Japanese culture is interesting.
+老师 给 我们 介绍 中国 文化。|lǎo shī gěi wǒ men jiè shào zhōng guó wén huà.|The teacher tells us about Chinese culture.
+中国 的 茶 文化 很 有意思。|zhōng guó de chá wén huà hěn yǒu yì si.|Chinese tea culture is interesting.
+我 选修 中国 文化。|wǒ xuǎn xiū zhōng guó wén huà.|I am taking Chinese culture as an elective.
+这 本 书 介绍 法国 文化。|zhè běn shū jiè shào fǎ guó wén huà.|This book is about French culture.
+我 不 太 懂 日本 文化。|wǒ bú tài dǒng rì běn wén huà.|I do not understand Japanese culture very well.
+我 喜欢 看 历史 书。|wǒ xǐ huan kàn lì shǐ shū.|I like reading history books.
+这 座 城市 的 历史 很 长。|zhè zuò chéng shì de lì shǐ hěn cháng.|This city has a long history.
+历史 老师 很 有意思。|lì shǐ lǎo shī hěn yǒu yì si.|The history teacher is interesting.
+爷爷 教过 历史。|yé ye jiāo guo lì shǐ.|Grandpa used to teach history.
+明天 有 没有 历史 课？|míng tiān yǒu méi yǒu lì shǐ kè?|Is there a history class tomorrow?
+我 想 学习 中国 历史。|wǒ xiǎng xué xí zhōng guó lì shǐ.|I want to study Chinese history.
+他 的 专业 是 哲学。|tā de zhuān yè shì zhé xué.|His major is philosophy.
+哲学 很 难 懂。|zhé xué hěn nán dǒng.|Philosophy is hard to understand.
+爸爸 喜欢 看 哲学 书。|bà ba xǐ huan kàn zhé xué shū.|Dad likes reading philosophy books.
+你 想 选修 哲学 吗？|nǐ xiǎng xuǎn xiū zhé xué ma?|Do you want to take philosophy as an elective?
+哲学 课 上 我们 有 很 多 问题。|zhé xué kè shang wǒ men yǒu hěn duō wèn tí.|We have many questions in the philosophy class.
+哲学 教授 很 有名。|zhé xué jiào shòu hěn yǒu míng.|The philosophy professor is famous.
+我 觉得 哲学 很 有趣。|wǒ jué de zhé xué hěn yǒu qù.|I find philosophy interesting.
+我 不 懂 哲学。|wǒ bù dǒng zhé xué.|I do not understand philosophy.
+我 不 太 懂 经济。|wǒ bú tài dǒng jīng jì.|I do not know much about economics.
+他 想 学习 经济。|tā xiǎng xué xí jīng jì.|He wants to study economics.
+经济 课 在 上午。|jīng jì kè zài shàng wǔ.|The economics class is in the morning.
+这 位 教授 教 经济。|zhè wèi jiào shòu jiāo jīng jì.|This professor teaches economics.
+现在 德国 的 经济 怎么样？|xiàn zài dé guó de jīng jì zěn me yàng?|How is the German economy now?
+我 在 看 一 本 经济 杂志。|wǒ zài kàn yì běn jīng jì zá zhì.|I am reading an economics magazine.
+弟弟 的 数学 很 好。|dì di de shù xué hěn hǎo.|My younger brother is good at mathematics.
+数学 作业 太 难 了。|shù xué zuò yè tài nán le.|The mathematics homework is too difficult.
+数学 课 几 点 开始？|shù xué kè jǐ diǎn kāi shǐ?|What time does the mathematics class start?
+我 不 喜欢 数学。|wǒ bù xǐ huan shù xué.|I do not like mathematics.
+谁 教 你们 数学？|shéi jiāo nǐ men shù xué?|Who teaches you mathematics?
+这 个 数学 问题 很 难。|zhè gè shù xué wèn tí hěn nán.|This mathematics problem is difficult.
+我 觉得 物理 很 难。|wǒ jué de wù lǐ hěn nán.|I find physics difficult.
+物理 老师 很 高。|wù lǐ lǎo shī hěn gāo.|The physics teacher is tall.
+我 的 物理 不 好。|wǒ de wù lǐ bù hǎo.|I am not good at physics.
+你 懂 物理 吗？|nǐ dǒng wù lǐ ma?|Do you understand physics?
+今天 没有 物理 课。|jīn tiān méi yǒu wù lǐ kè.|There is no physics class today.
+哥哥 在 写 物理 作业。|gē ge zài xiě wù lǐ zuò yè.|My older brother is doing his physics homework.
+你 喜欢 物理 还是 化学？|nǐ xǐ huan wù lǐ hái shi huà xué?|Do you like physics or chemistry?
+化学 老师 姓 陈。|huà xué lǎo shī xìng chén.|The chemistry teacher's surname is Chen.
+今天 的 化学 课 很 有趣。|jīn tiān de huà xué kè hěn yǒu qù.|Today's chemistry class is interesting.
+我 妈妈 教 化学。|wǒ mā ma jiāo huà xué.|My mom teaches chemistry.
+你 写 化学 作业 了 吗？|nǐ xiě huà xué zuò yè le ma?|Have you done the chemistry homework?
+她 想 学 化学。|tā xiǎng xué huà xué.|She wants to study chemistry.
+这 是 我 的 化学 课本。|zhè shì wǒ de huà xué kè běn.|This is my chemistry textbook.
+化学 难 不 难？|huà xué nán bu nán?|Is chemistry difficult?
+我 的 专业 是 教育。|wǒ de zhuān yè shì jiào yù.|My major is education.
+这 个 学校 的 教育 很 好。|zhè gè xué xiào de jiào yù hěn hǎo.|The education at this school is good.
+她 在 教育 学院 工作。|tā zài jiào yù xué yuàn gōng zuò.|She works at an institute of education.
+教育 很 重要。|jiào yù hěn zhòng yào.|Education is important.
+妈妈 在 大学 学过 教育。|mā ma zài dà xué xué guo jiào yù.|Mom studied education at university.
+他 在 看 一 本 教育 杂志。|tā zài kàn yì běn jiào yù zá zhì.|He is reading an education magazine.
+你 觉得 德国 的 教育 怎么样？|nǐ jué de dé guó de jiào yù zěn me yàng?|What do you think of education in Germany?
+我 想 做 教育 工作。|wǒ xiǎng zuò jiào yù gōng zuò.|I want to work in education.
+你 选修 什么？|nǐ xuǎn xiū shén me?|Which elective are you taking?
+他 选修 了 两 门 课。|tā xuǎn xiū le liǎng mén kè.|He took two elective classes.
+我 想 选修 音乐。|wǒ xiǎng xuǎn xiū yīn yuè.|I want to take music as an elective.
+我们 可以 选修 日语 吗？|wǒ men kě yǐ xuǎn xiū rì yǔ ma?|Can we take Japanese as an elective?
+汉字 很 漂亮。|hàn zì hěn piào liang.|Chinese characters are beautiful.
+这 个 汉字 怎么 读？|zhè gè hàn zì zěn me dú?|How do you read this Chinese character?
+你 会 写 多少 汉字？|nǐ huì xiě duō shao hàn zì?|How many Chinese characters can you write?
+我 每天 写 十 个 汉字。|wǒ měi tiān xiě shí gè hàn zì.|I write ten Chinese characters every day.
+汉字 难 写 吗？|hàn zì nán xiě ma?|Are Chinese characters hard to write?
+我 不 认识 这 个 汉字。|wǒ bú rèn shi zhè gè hàn zì.|I do not know this Chinese character.
+这 个 汉字 是 什么 意思？|zhè gè hàn zì shì shén me yì si?|What does this Chinese character mean?
+我 今天 有 很 多 课。|wǒ jīn tiān yǒu hěn duō kè.|I have many classes today.
+我 想 买 新 衣服。|wǒ xiǎng mǎi xīn yī fu.|I want to buy new clothes.
+这 是 我们 的 新 老师。|zhè shì wǒ men de xīn lǎo shī.|This is our new teacher.
+她 的 自行车 是 新 的。|tā de zì xíng chē shì xīn de.|Her bicycle is new.
+我们 今天 学 新 汉字。|wǒ men jīn tiān xué xīn hàn zì.|We are learning new Chinese characters today.
+新 宿舍 很 好。|xīn sù shè hěn hǎo.|The new dormitory is good.
+这 是 你 的 新 书包 吗？|zhè shì nǐ de xīn shū bāo ma?|Is this your new schoolbag?
+我 有 一 个 新 朋友。|wǒ yǒu yí gè xīn péng you.|I have a new friend.
+她 是 翻译。|tā shì fān yì.|She is a translator.
+我 想 做 翻译。|wǒ xiǎng zuò fān yì.|I want to be a translator.
+请 你 翻译 一下。|qǐng nǐ fān yì yí xià.|Please translate this.
+这 个 汉字 怎么 翻译？|zhè gè hàn zì zěn me fān yì?|How do you translate this Chinese character?
+他 在 翻译 一 本 书。|tā zài fān yì yì běn shū.|He is translating a book.
+翻译 的 工作 很 累。|fān yì de gōng zuò hěn lèi.|A translator's work is tiring.
+我 姐姐 是 英语 翻译。|wǒ jiě jie shì yīng yǔ fān yì.|My older sister is an English translator.
+你 能 给 我 翻译 吗？|nǐ néng gěi wǒ fān yì ma?|Can you translate for me?
+我 听 懂 了。|wǒ tīng dǒng le.|I understood what I heard.
+你 懂 了 吗？|nǐ dǒng le ma?|Do you understand now?
+老师 说 的 我 都 懂。|lǎo shī shuō de wǒ dōu dǒng.|I understand everything the teacher says.
+这 本 书 我 看 不 懂。|zhè běn shū wǒ kàn bu dǒng.|I cannot understand this book.
+这 个 电影 真 有趣！|zhè gè diàn yǐng zhēn yǒu qù!|This film is really interesting!
+他 说 的 很 有趣。|tā shuō de hěn yǒu qù.|What he says is interesting.
+这 本 杂志 不 太 有趣。|zhè běn zá zhì bú tài yǒu qù.|This magazine is not very interesting.
+我 没 来，因为 我 生病 了。|wǒ méi lái, yīn wèi wǒ shēng bìng le.|I did not come because I fell ill.
+我 很 高兴，因为 明天 放假。|wǒ hěn gāo xìng, yīn wèi míng tiān fàng jià.|I am happy because tomorrow is a day off.
+她 学 中文，因为 她 喜欢 中国。|tā xué zhōng wén, yīn wèi tā xǐ huan zhōng guó.|She studies Chinese because she likes China.
+我 喜欢 冬天，因为 可以 滑雪。|wǒ xǐ huan dōng tiān, yīn wèi kě yǐ huá xuě.|I like winter because I can ski.
+他 不 去，因为 他 很 忙。|tā bú qù, yīn wèi tā hěn máng.|He is not going because he is busy.
+因为 下雨，我们 没 去 公园。|yīn wèi xià yǔ, wǒ men méi qù gōng yuán.|We did not go to the park because it was raining.
+大家 都 喜欢 她，因为 她 很 可爱。|dà jiā dōu xǐ huan tā, yīn wèi tā hěn kě ài.|Everyone likes her because she is lovely.
+我 不 买，因为 我 没 带 钱。|wǒ bù mǎi, yīn wèi wǒ méi dài qián.|I am not buying it because I did not bring any money.
+他 家 有 几 口 人？|tā jiā yǒu jǐ kǒu rén?|How many people are there in his family?
+我 家 有 五 口 人。|wǒ jiā yǒu wǔ kǒu rén.|There are five people in my family.
+你 家 在 哪儿？|nǐ jiā zài nǎ ér?|Where is your home?
+他 不 在 家。|tā bú zài jiā.|He is not at home.
+我 想 回 家。|wǒ xiǎng huí jiā.|I want to go home.
+他们 家 有 三 口 人。|tā men jiā yǒu sān kǒu rén.|There are three people in their family.
+你们 家 一共 有 几 口 人？|nǐ men jiā yí gòng yǒu jǐ kǒu rén?|How many people are there in your family altogether?
+我们 家 一共 有 六 口 人。|wǒ men jiā yí gòng yǒu liù kǒu rén.|There are six people in our family altogether.
+奶奶 家 有 两 口 人。|nǎi nai jiā yǒu liǎng kǒu rén.|There are two people in Grandma's home.
+这儿 住 着 四 口 人。|zhè ér zhù zhe sì kǒu rén.|A family of four lives here.
+老师 家 有 几 口 人？|lǎo shī jiā yǒu jǐ kǒu rén?|How many people are there in the teacher's family?
+我 有 一 个 姐姐。|wǒ yǒu yí gè jiě jie.|I have an older sister.
+你 姐姐 真 漂亮！|nǐ jiě jie zhēn piào liang!|Your older sister is so beautiful!
+我 没有 姐姐。|wǒ méi yǒu jiě jie.|I do not have an older sister.
+这 是 我 姐姐 的 照片。|zhè shì wǒ jiě jie de zhào piàn.|This is a photo of my older sister.
+姐姐 在 厨房 做+饭。|jiě jie zài chú fáng zuò fàn.|My older sister is cooking in the kitchen.
+姐姐 比 我 大 三 岁。|jiě jie bǐ wǒ dà sān suì.|My older sister is three years older than me.
+这 是 我们 家 的 照片。|zhè shì wǒ men jiā de zhào piàn.|This is a photo of our family.
+你 有 没有 照片？|nǐ yǒu méi yǒu zhào piàn?|Do you have a photo?
+这 张 照片 真 好看！|zhè zhāng zhào piàn zhēn hǎo kàn!|This photo is so pretty!
+照片 上 的 人 是 谁？|zhào piàn shang de rén shì shéi?|Who is the person in the photo?
+我 想 看 你 的 照片。|wǒ xiǎng kàn nǐ de zhào piàn.|I want to see your photos.
+桌子 上 有 两 张 照片。|zhuō zi shang yǒu liǎng zhāng zhào piàn.|There are two photos on the table.
+这 不+是 我 的 照片。|zhè bú shì wǒ de zhào piàn.|This is not my photo.
+他 还 在 宿舍。|tā hái zài sù shè.|He is still in the dormitory.
+你 还 有 问题 吗？|nǐ hái yǒu wèn tí ma?|Do you still have questions?
+我 还 想 喝 茶。|wǒ hái xiǎng hē chá.|I want some more tea.
+你 工作 还 忙 吗？|nǐ gōng zuò hái máng ma?|Are you still busy at work?
+你 还 有 多少 钱？|nǐ hái yǒu duō shao qián?|How much money do you still have?
+她 还 会 说 法语。|tā hái huì shuō fǎ yǔ.|She can also speak French.
+这些 水果 一共 多少 钱？|zhè xiē shuǐ guǒ yí gòng duō shao qián?|How much is this fruit altogether?
+一共 十 块 钱。|yí gòng shí kuài qián.|It is ten yuan altogether.
+我们 班 一共 有 十 个 人。|wǒ men bān yí gòng yǒu shí gè rén.|There are ten people in our class altogether.
+你 一共 买 了 几 本 书？|nǐ yí gòng mǎi le jǐ běn shū?|How many books did you buy altogether?
+我 一共 有 四 张 名片。|wǒ yí gòng yǒu sì zhāng míng piàn.|I have four business cards altogether.
+桌子 上 一共 有 六 个 苹果。|zhuō zi shang yí gòng yǒu liù gè píng guǒ.|There are six apples on the table altogether.
+我 有 一 只 小+狗。|wǒ yǒu yì zhī xiǎo gǒu.|I have a puppy.
+小+狗 真 可爱！|xiǎo gǒu zhēn kě ài!|The puppy is so cute!
+你们 家 有 没有 小+狗？|nǐ men jiā yǒu méi yǒu xiǎo gǒu?|Does your family have a puppy?
+小+狗 在 喝 水。|xiǎo gǒu zài hē shuǐ.|The puppy is drinking water.
+这 只 小+狗 叫 什么 名字？|zhè zhī xiǎo gǒu jiào shén me míng zi?|What is this puppy's name?
+妹妹 和 小+狗 在 公园 玩。|mèi mei hé xiǎo gǒu zài gōng yuán wán.|My younger sister is playing with the puppy in the park.
+小+狗 睡觉 了。|xiǎo gǒu shuì jiào le.|The puppy has gone to sleep.
+我 爱 我 的 小+狗。|wǒ ài wǒ de xiǎo gǒu.|I love my puppy.
+你 当然 可以 进来。|nǐ dāng rán kě yǐ jìn lai.|Of course you can come in.
+你 当然 能 去。|nǐ dāng rán néng qù.|Of course you can go.
+我 当然 认识 她。|wǒ dāng rán rèn shi tā.|Of course I know her.
+当然，我们 是 朋友。|dāng rán, wǒ men shì péng you.|Of course, we are friends.
+我 当然 喜欢 中国。|wǒ dāng rán xǐ huan zhōng guó.|Of course I like China.
+他 当然 会 说 汉语。|tā dāng rán huì shuō hàn yǔ.|Of course he can speak Chinese.
+当然 不+是！|dāng rán bú shì!|Of course not!
+妈妈 当然 爱 我们。|mā ma dāng rán ài wǒ men.|Of course Mom loves us.
+这 是 什么 东西？|zhè shì shén me dōng xi?|What is this thing?
+我 想 去 商店 买 东西。|wǒ xiǎng qù shāng diàn mǎi dōng xi.|I want to go to the shop to buy some things.
+这 个 东西 是 谁 的？|zhè gè dōng xi shì shéi de?|Whose thing is this?
+书包 里 有 很 多 东西。|shū bāo lǐ yǒu hěn duō dōng xi.|There are many things in the schoolbag.
+你 想 吃 什么 东西？|nǐ xiǎng chī shén me dōng xi?|What would you like to eat?
+我 的 东西 在 宿舍。|wǒ de dōng xi zài sù shè.|My things are in the dormitory.
+他 在 找 东西。|tā zài zhǎo dōng xi.|He is looking for something.
+今天 我们 学 了 很 多 新 东西。|jīn tiān wǒ men xué le hěn duō xīn dōng xi.|We learned many new things today.
+你 喜欢 这 座 城市 吗？|nǐ xǐ huan zhè zuò chéng shì ma?|Do you like this city?
+上海 是 一 座 大 城市。|shàng hǎi shì yí zuò dà chéng shì.|Shanghai is a big city.
+这 座 城市 很 漂亮。|zhè zuò chéng shì hěn piào liang.|This city is beautiful.
+我 住 在 一 座 小 城市。|wǒ zhù zài yí zuò xiǎo chéng shì.|I live in a small city.
+你 去过 中国 的 哪 座 城市？|nǐ qù guo zhōng guó de nǎ zuò chéng shì?|Which city in China have you been to?
+这 座 城市 有 很 多 公园。|zhè zuò chéng shì yǒu hěn duō gōng yuán.|This city has many parks.
+请 介绍 一下 你 的 城市。|qǐng jiè shào yí xià nǐ de chéng shì.|Please tell us a little about your city.
+春天 来 了！|chūn tiān lái le!|Spring has come!
+我 最 喜欢 春天。|wǒ zuì xǐ huan chūn tiān.|I like spring most.
+春天 的 花 很 漂亮。|chūn tiān de huā hěn piào liang.|Spring flowers are beautiful.
+春天 我们 去 爬山 吧。|chūn tiān wǒ men qù pá shān ba.|Let's go hiking in spring.
+这儿 的 春天 很 暖和。|zhè ér de chūn tiān hěn nuǎn huo.|Spring here is warm.
+你 喜欢 春天 还是 夏天？|nǐ xǐ huan chūn tiān hái shi xià tiān?|Do you like spring or summer?
+春天 天气 很 好。|chūn tiān tiān qì hěn hǎo.|The weather is good in spring.
+今年 春天 我 想 去 中国。|jīn nián chūn tiān wǒ xiǎng qù zhōng guó.|This spring I want to go to China.
+你 几 岁 了？|nǐ jǐ suì le?|How old are you?
+我 哥哥 二 十 岁。|wǒ gē ge èr shí suì.|My older brother is twenty years old.
+这 只 猫 两 岁 了。|zhè zhī māo liǎng suì le.|This cat is two years old now.
+小+狗 一 岁 了。|xiǎo gǒu yí suì le.|The puppy is one year old now.
+我 没有 钱 买 新 自行车。|wǒ méi yǒu qián mǎi xīn zì xíng chē.|I have no money to buy a new bicycle.
+这 本 词典 多少 钱？|zhè běn cí diǎn duō shao qián?|How much is this dictionary?
 `;

@@ -9,6 +9,7 @@ import people from '@/shared/art/lesson/level/people.webp';
 import politeness from '@/shared/art/lesson/level/politeness.webp';
 import school from '@/shared/art/lesson/level/school.webp';
 import where from '@/shared/art/lesson/level/where.webp';
+import calligraphy from '@/shared/art/lesson/exercises/calligraphy.webp';
 import work from '@/shared/art/lesson/exercises/name-card.webp';
 import type { ClassLesson } from '@/entities/class-lesson/index.ts';
 
@@ -24,6 +25,7 @@ const covers = new Map([
   [9, activities],
   [10, dates],
   [11, school],
+  [12, calligraphy],
 ]);
 
 // The picture of a class, on its catalog card and at the top of its page. Catalog cards

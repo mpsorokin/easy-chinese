@@ -81,4 +81,11 @@ export const classCatalogCopy: Partial<Record<number, ClassCatalogCopy>> = {
       zh: '练习问别人有没有时间、认识不认识某人，约人打球，请对方再说一遍，礼貌地拒绝，并谈谈开学和教授。',
     },
   },
+  12: {
+    title: 'What is your major?',
+    summary: {
+      en: 'Introduce friends to each other, ask about majors and departments, give a reason with “because,” and say how many people are in your family.',
+      zh: '练习介绍朋友，问别人学什么专业、在哪个系，用“因为”说明原因，并说说家里有几口人。',
+    },
+  },
 };

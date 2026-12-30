@@ -225,15 +225,20 @@ again).
    lesson files into packs `public/hanzi/pack-<n>.json`, which Writing needs. It prints
    `No data for: …` when a character has none; replace that character in the lesson file,
    or the stroke-data test fails.
-4. **Checks.** Run `npm test` (each part needs at least 4 distinct meanings; a test checks that
+4. **Flashcard sentences.** Every practice word needs at least 8 example sentences in
+   `src/entities/class-lesson/data/classSentences.ts`, or `classExamples.test.ts` fails. The
+   format is at the top of that file. Sentences of earlier lessons count too, so first check
+   which words still lack some. A sentence must not repeat one there or in
+   `src/features/story-practice/model/storySentences.ts`.
+5. **Checks.** Run `npm test` (each part needs at least 4 distinct meanings; a test checks that
    the stroke packs hold exactly the characters used), `npm run typecheck`, `npm run lint` and
    `npm run e2e -- my-classes`.
-5. **HSK counter.** The tiles under the progress backup on My Classes (words in classes,
+6. **HSK counter.** The tiles under the progress backup on My Classes (words in classes,
    HSK 1 · X / 300, HSK 2 · Y / 200, HSK 3 · Z / 500) are counted from the bold words of every `Основная
    лексика` and update by themselves; nothing to edit. Check that the numbers grew after
    the new lesson. The HSK 2 and HSK 3 lists (2025 syllabus) live in
    `src/entities/hanzi/data/presets/hsk2-words.json` and `hsk3-words.json`.
-6. **Look at the page.** Open My Classes, check the card title and cover, the part buttons,
+7. **Look at the page.** Open My Classes, check the card title and cover, the part buttons,
    the section nav, the tables on a narrow screen and that answers appear under their
    exercises.
 
@@ -251,4 +256,5 @@ again).
 - [ ] Pinyin with tone marks, 不/一 sandhi marked
 - [ ] `npm run data` prints no `No data for: …` (no 〇)
 - [ ] Sources list the PDF, pages and corrected mistakes
+- [ ] Every practice word has 8 flashcard sentences
 - [ ] Glosses and cover added, `npm run data`, `npm test`, typecheck and lint pass
